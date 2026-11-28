@@ -120,3 +120,6 @@ Consulta el proyecto Example y el registro de tests para cobertura ejecutable. L
 ## 22. Documentación relacionada
 
 [Índice de documentación](../../index/README.es.md) · [Arquitectura](../../architecture/ARCHITECTURE.md) · [Calidad](../../maintainers/QUALITY.md)
+
+### RSSI de una conexión activa
+`try await connection.readRSSI(timeout: 3)` devuelve el RSSI actual del periférico conectado en dBm, no un valor de escaneo. Una cancelación o un tiempo de espera no desconectan GATT; se rechaza otra lectura hasta recibir la devolución pendiente o terminar la conexión. RSSI no demuestra distancia física.

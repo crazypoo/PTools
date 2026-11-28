@@ -120,3 +120,6 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
+
+### Connected RSSI
+`try await connection.readRSSI(timeout: 3)` returns the latest connected peripheral RSSI in dBm, not the scan cache. A timeout or cancellation does not disconnect GATT; another RSSI read for that link is rejected until the outstanding callback is drained (or the link ends). Use freshness and hysteresis for proximity; RSSI is not proof of physical distance.

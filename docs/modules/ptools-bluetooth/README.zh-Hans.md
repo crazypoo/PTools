@@ -120,3 +120,6 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
+
+### 已连接设备的 RSSI
+`try await connection.readRSSI(timeout: 3)` 获取已连接设备本次 RSSI（dBm），不是扫描缓存。超时或取消不会断开 GATT；旧回调到达或连接结束前，同一连接不会发起第二次 RSSI 读取。距离判断需结合时效与滞回，RSSI 不能证明实际物理距离。

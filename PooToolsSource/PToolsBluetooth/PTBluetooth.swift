@@ -163,6 +163,15 @@ struct PTBluetoothRequestRegistry<Value> {
     mutating func removeValue(forKey key: String) -> Value? { entries.removeValue(forKey: key)?.value }
 }
 
+/// A cancelled/timed-out read still owns its callback until it arrives or the link ends.
+struct PTRSSICallbackFence {
+    private var peers: Set<String> = []
+    func contains(_ peer: String) -> Bool { peers.contains(peer) }
+    mutating func start(_ peer: String) -> Bool { peers.insert(peer).inserted }
+    mutating func consume(_ peer: String) -> Bool { peers.remove(peer) != nil }
+    mutating func invalidate(_ peer: String) { peers.remove(peer) }
+}
+
 #if canImport(CoreBluetooth)
 @MainActor
 private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralManagerDelegate, @preconcurrency CBPeripheralDelegate {
@@ -188,7 +197,7 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
     private var generations: [String: UUID] = [:]
     private var quarantined: Set<String> = []
     // RSSI callbacks have no request ID. After timeout/cancel, drain the old callback before another read.
-    private var rssiOutstanding: Set<String> = []
+    private var rssiOutstanding = PTRSSICallbackFence()
     private var pending = PTBluetoothRequestRegistry<Pending>()
     private var closingSubscriptions: [UUID: Task<Void, Never>] = [:]
     private var subscriptions: [String: Subscription] = [:]
@@ -338,7 +347,7 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
 
     private func invalidate(peer: String, error: Error) {
         generations.removeValue(forKey: peer)
-        rssiOutstanding.remove(peer)
+        rssiOutstanding.invalidate(peer)
         for k in pending.keys.filter({ pending[$0]?.peer == peer }) {
             complete(k, result: .failure(error))
         }
@@ -452,7 +461,7 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
         let peripheral = try connected(identifier, generation: generation)
         guard !rssiOutstanding.contains(identifier) else { throw PTBluetoothError.operationFailed("RSSI callback pending") }
         let data = try await perform(key:key(identifier,"rssi"),peer:identifier,timeout:timeout,disconnectOnFailure:false) {
-            rssiOutstanding.insert(identifier)
+            _ = rssiOutstanding.start(identifier)
             peripheral.readRSSI()
         }
         _ = try connected(identifier,generation:generation)
@@ -650,7 +659,7 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
     }
     func peripheral(_ peripheral: CBPeripheral, didReadRSSI RSSI: NSNumber, error: Error?) {
         let peer = peripheral.identifier.uuidString
-        guard generations[peer] != nil,!quarantined.contains(peer),rssiOutstanding.remove(peer) != nil else { return }
+        guard generations[peer] != nil,!quarantined.contains(peer),rssiOutstanding.consume(peer) else { return }
         let k = key(peer,"rssi")
         if let error { complete(k,result:.failure(error)); return }
         let value = RSSI.intValue

@@ -42,3 +42,21 @@ final class PTBluetoothRequestRegistryTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(PTBluetoothSystemState.self, from: JSONEncoder().encode(state)), state)
     }
 }
+
+
+extension PTBluetoothRequestRegistryTests {
+    func testRSSICallbackFenceDrainsLateCallbackBeforeNextRequest() {
+        var fence = PTRSSICallbackFence()
+        XCTAssertTrue(fence.start("a"))
+        XCTAssertTrue(fence.contains("a"))
+        // Timeouts/cancellations release the continuation but retain the callback fence.
+        XCTAssertFalse(fence.start("a"))
+        XCTAssertTrue(fence.start("b"))
+        XCTAssertTrue(fence.consume("a"))
+        XCTAssertFalse(fence.consume("a"))
+        XCTAssertTrue(fence.start("a"))
+        fence.invalidate("a")
+        XCTAssertFalse(fence.contains("a"))
+        XCTAssertTrue(fence.contains("b"))
+    }
+}
