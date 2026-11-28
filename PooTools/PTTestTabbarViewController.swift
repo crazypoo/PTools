@@ -50,7 +50,26 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
         let yoNav1 = PTBaseNavControl(rootViewController: yoVC1)
         let yo1 = PTTabBarItemConfig(title: "2222", content: PTTabBarImageContent(normal: "https://assets8.lottiefiles.com/packages/lf20_hp09atmh.json", selected: "https://assets8.lottiefiles.com/packages/lf20_hp09atmh.json"), viewController: yoNav1)
 
-        let itemsss = [home,yo,yo1]
+        // G0 device probe: seven real business controllers plus the existing center action.
+        // Keep the original three items and their login/accessory behavior.
+        let additionalTabs: [(title: String, symbol: String)] = [
+            ("收藏", "heart"),
+            ("订单", "list.bullet.rectangle"),
+            ("消息", "envelope"),
+            ("设置", "gearshape")
+        ]
+        let probes = additionalTabs.enumerated().map { offset, entry in
+            let index = offset + 3
+            let root = PTTabBarOverflowProbeViewController(realIndex: index, tabTitle: entry.title)
+            let navigation = PTBaseNavControl(rootViewController: root)
+            navigation.tabBarItem.title = entry.title
+            let icon = UIImage(systemName: entry.symbol) ?? UIImage()
+            return PTTabBarItemConfig(identifier: "demo-tab-\(index)",
+                                      title: entry.title,
+                                      content: PTTabBarImageContent(normal: icon),
+                                      viewController: navigation)
+        }
+        let itemsss = [home, yo, yo1] + probes
         configure(items: itemsss)
 
         ptCustomBar.willSelectIndex = { index in
@@ -75,8 +94,15 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
             PTNSLogConsole("123123123123123123123123")
         }
         ptCustomBar.didSelectIndex = { [weak self] index in
-            self?.selectedIndex = index
-            self?.selectedViewController = itemsss[index].viewController
+            guard let self, itemsss.indices.contains(index) else { return }
+            self.selectedIndex = index
+            self.selectedViewController = itemsss[index].viewController
+            #if DEBUG
+            let expected = itemsss[index].viewController
+            let matches = self.selectedViewController === expected
+            let usesMore = self.selectedViewController === self.moreNavigationController
+            PTNSLogConsole("[TabBarProbe] requested=\(index) actual=\(self.selectedIndex) identityMatches=\(matches) usesMore=\(usesMore)")
+            #endif
         }
 
         
@@ -134,6 +160,66 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
         ptCustomBar.setup(configs: items,layoutStyle: .centerRaised,centerContent: aaaaaa)
         ptCustomBar.badge(index: 0,badgeValue: "10",badgeCanDrag: true)
         ptCustomBar.badge(index: 1,badgeValue: "10",badgeStyle: .redDot)
+        if items.indices.contains(4) {
+            ptCustomBar.badge(index: 4, badgeValue: 8)
+        }
+        if items.indices.contains(6) {
+            ptCustomBar.badge(index: 6, badgeValue: 12)
+        }
         self.centerRaisedSet = true
+    }
+}
+
+// Existing Example source membership: no new project file registration required.
+// A distinct root and detail per real tab make navigation-stack regressions visible.
+private final class PTTabBarOverflowProbeViewController: PTBaseViewController {
+    private let realIndex: Int
+    private let tabTitle: String
+    private let depth: Int
+
+    init(realIndex: Int, tabTitle: String, depth: Int = 0) {
+        self.realIndex = realIndex
+        self.tabTitle = tabTitle
+        self.depth = depth
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        pt_Title = "\(tabTitle) · \(realIndex + 1)"
+
+        let label = UILabel()
+        label.text = "Tab \(realIndex + 1) · \(tabTitle)\n真实索引：\(realIndex)\n导航深度：\(depth)"
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.adjustsFontForContentSizeCategory = true
+
+        let push = UIButton(type: .system)
+        push.setTitle("Push 下一层", for: .normal)
+        push.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            let detail = PTTabBarOverflowProbeViewController(realIndex: self.realIndex,
+                                                            tabTitle: self.tabTitle,
+                                                            depth: self.depth + 1)
+            self.navigationController?.pushViewController(detail, animated: true)
+        }, for: .touchUpInside)
+
+        let stack = UIStackView(arrangedSubviews: [label, push])
+        stack.axis = .vertical
+        stack.spacing = 20
+        stack.alignment = .fill
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+            stack.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
+            push.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
+        ])
     }
 }
