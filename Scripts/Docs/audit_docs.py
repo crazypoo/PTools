@@ -192,8 +192,9 @@ def modules_registry() -> list[dict[str, Any]]:
                 "define one canonical module_id and aliases in Scripts/module_registry.json"
             )
         used_ids.add(module_id)
-        category = str(metadata.get("category") or ("compatibility" if spm is None else "unclassified"))
-        status = "stable" if metadata else ("compatibility" if spm is None else "review")
+        shared_tabbar = spm == "PooToolsTabbar" and pod == "Tabbar"
+        category = str(metadata.get("category") or ("compatibility" if spm is None or shared_tabbar else "unclassified"))
+        status = "stable" if metadata else ("compatibility" if spm is None or shared_tabbar else "review")
         entries.append(
             {
                 "id": module_id,
@@ -218,7 +219,11 @@ def modules_registry() -> list[dict[str, Any]]:
     for product in products:
         metadata = old.get(product)
         pod = str(metadata.get("pod_subspec")) if metadata and metadata.get("pod_subspec") in subspecs else None
-        add(product, product, pod)
+        if product == "PooToolsTabbar" and "Tabbar" in subspecs:
+            # Shared ptools target: retain the existing Tabbar guide.
+            add("Tabbar", product, "Tabbar")
+        else:
+            add(product, product, pod)
     for subspec in subspecs:
         if subspec not in mapped_pod and not any(item["cocoapods_subspec"] == subspec for item in entries):
             add(subspec, None, subspec)
@@ -295,7 +300,8 @@ def module_document(item: dict[str, Any], language: str) -> str:
     canonical = language == "en"
     spm = item["swiftpm_product"]
     pod = item["cocoapods_subspec"]
-    import_line = f"import {spm}" if spm else "// This entry is CocoaPods-only; import the module exposed by the selected subspec."
+    import_line = ("// Select the PooToolsTabbar product in SwiftPM.\nimport ptools" if spm == "PooToolsTabbar"
+                   else f"import {spm}" if spm else "// This entry is CocoaPods-only; import the module exposed by the selected subspec.")
     pod_line = f"pod 'PooTools/{pod}'" if pod else "# No standalone CocoaPods subspec is published for this product."
     dependencies = ", ".join(item["dependencies"]) if item["dependencies"] else "None declared by the registry."
     intro = {

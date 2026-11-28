@@ -3787,7 +3787,7 @@
 -
   id: "tabbar"
   name: "Tabbar"
-  swiftpm_product: ""
+  swiftpm_product: "PooToolsTabbar"
   cocoapods_subspec: "Tabbar"
   source: ""
   category: "compatibility"

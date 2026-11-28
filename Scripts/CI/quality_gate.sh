@@ -156,11 +156,12 @@ run_named_gate() {
             --disable-swift-testing \
             --no-parallel
         done
-        for test_target in PToolsP2Tests PToolsMediaTests PToolsNetworkRuntimeTests PToolsFontRuntimeTests PToolsDebugTests PToolsDebugStudioBridgeTests; do
+        for test_target in PToolsP2Tests PToolsMediaTests PToolsNetworkRuntimeTests PToolsFontRuntimeTests PToolsDebugTests PToolsDebugStudioBridgeTests PToolsUIFoundationTests; do
           swift build \
             --triple arm64-apple-ios17.0-simulator \
             --target "$test_target"
         done
+        bash Scripts/CI/test_tabbar_dynamic.sh
       '
       ;;
     concurrency)

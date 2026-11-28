@@ -5,7 +5,7 @@ language: "en"
 status: "compatibility"
 minimum_ios: "17.0"
 swift: "6+"
-swiftpm_product: "null"
+swiftpm_product: "PooToolsTabbar"
 cocoapods_subspec: "Tabbar"
 source: "manifest-only"
 category: "compatibility"
@@ -34,7 +34,8 @@ Tabbar is a PTools compatibility module. This guide is generated from the canoni
 Swift Package Manager:
 
 ```swift
-// This entry is CocoaPods-only; import the module exposed by the selected subspec.
+// Select the PooToolsTabbar product in SwiftPM.
+import ptools
 ```
 
 CocoaPods:
@@ -46,7 +47,8 @@ pod 'PooTools/Tabbar'
 ## 4. Import
 
 ```swift
-// This entry is CocoaPods-only; import the module exposed by the selected subspec.
+// Select the PooToolsTabbar product in SwiftPM.
+import ptools
 ```
 
 ## 5. Quick Start

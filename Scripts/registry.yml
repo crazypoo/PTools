@@ -42,6 +42,11 @@ scripts:
     category: validation
     owner: device
     status: active
+  - id: ci.tabbar-dynamic
+    path: Scripts/CI/test_tabbar_dynamic.sh
+    category: gate
+    owner: ci
+    status: active
   - id: ci.quality
     path: Scripts/CI/quality_gate.sh
     category: gate
