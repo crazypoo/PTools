@@ -4,6 +4,29 @@ import XCTest
 
 @MainActor
 final class PTTabBarDynamicVisualTests: XCTestCase {
+    func testOverflowIndicatorAppearanceSupportsImagesOffsetsAndHiddenState() {
+        let closed = UIImage(systemName: "chevron.compact.up")
+        let open = UIImage(systemName: "chevron.compact.down")
+        var appearance = PTTabBarOverflowIndicatorAppearance(collapsedImage: closed,
+                                                               expandedImage: open,
+                                                               size: CGSize(width: 18, height: 12),
+                                                               offsetX: -6, offsetY: 4,
+                                                               tintColor: .systemOrange)
+        XCTAssertTrue(appearance.image(isExpanded: false) === closed)
+        XCTAssertTrue(appearance.image(isExpanded: true) === open)
+        XCTAssertEqual(appearance.resolvedSize, CGSize(width: 18, height: 12))
+        XCTAssertEqual(appearance.resolvedX, -6)
+        XCTAssertEqual(appearance.resolvedY, 4)
+        appearance.expandedImage = nil
+        XCTAssertNil(appearance.image(isExpanded: true))
+        appearance.offsetX = .infinity
+        appearance.offsetY = .nan
+        appearance.size = CGSize(width: -.infinity, height: -2)
+        XCTAssertEqual(appearance.resolvedX, 0)
+        XCTAssertEqual(appearance.resolvedY, 0)
+        XCTAssertEqual(appearance.resolvedSize, CGSize(width: 13, height: 0))
+    }
+
     func testBadgeAggregateAndIdentityRemoval() {
         var store = PTTabBarDynamicBadgeStore()
         let ids = ["a", "b", "c"]

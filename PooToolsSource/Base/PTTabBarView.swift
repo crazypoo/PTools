@@ -91,6 +91,48 @@ public struct PTTabBarItemConfig {
     }
 }
 
+/// Appearance of the overflow affordance, independent of the Sendable capacity policy.
+/// Offset is measured in points from the default top-trailing position.
+/// Positive X moves physically right, positive Y moves down, in both LTR and RTL.
+@MainActor
+public struct PTTabBarOverflowIndicatorAppearance {
+    /// Image shown when the overflow menu is closed. nil hides the indicator.
+    public var collapsedImage: UIImage?
+    /// Image shown when the overflow menu is open. nil hides the indicator.
+    public var expandedImage: UIImage?
+    public var size: CGSize
+    public var offsetX: CGFloat
+    public var offsetY: CGFloat
+    /// Set nil to inherit tint, or use an original-rendering UIImage for its own colors.
+    public var tintColor: UIColor?
+
+    public init(collapsedImage: UIImage? = UIImage(systemName: "chevron.up"),
+                expandedImage: UIImage? = UIImage(systemName: "chevron.down"),
+                size: CGSize = CGSize(width: 13, height: 13),
+                offsetX: CGFloat = 0,
+                offsetY: CGFloat = 0,
+                tintColor: UIColor? = .label) {
+        self.collapsedImage = collapsedImage
+        self.expandedImage = expandedImage
+        self.size = size
+        self.offsetX = offsetX
+        self.offsetY = offsetY
+        self.tintColor = tintColor
+    }
+
+    var resolvedSize: CGSize {
+        CGSize(width: size.width.isFinite ? max(0, size.width) : 13,
+               height: size.height.isFinite ? max(0, size.height) : 13)
+    }
+
+    var resolvedX: CGFloat { offsetX.isFinite ? offsetX : 0 }
+    var resolvedY: CGFloat { offsetY.isFinite ? offsetY : 0 }
+
+    func image(isExpanded: Bool) -> UIImage? {
+        isExpanded ? expandedImage : collapsedImage
+    }
+}
+
 @MainActor
 final public class PTTabBarView: UIView {
 
@@ -124,6 +166,11 @@ final public class PTTabBarView: UIView {
             setNeedsLayout()
         }
     }
+    /// Live visual customization; never rebuilds tabs, controllers, badges or the overflow menu.
+    public var overflowIndicatorAppearance = PTTabBarOverflowIndicatorAppearance() {
+        didSet { updateOverflowIndicatorAppearance(updateGeometry: true) }
+    }
+    private var dynamicIndicatorLayoutDirection: UIUserInterfaceLayoutDirection?
     private var dynamicConfigs: [PTTabBarItemConfig] = []
     private var dynamicBadges = PTTabBarDynamicBadgeStore()
     private var dynamicSurface: PTTabBarDynamicSurface?
@@ -942,15 +989,12 @@ final public class PTTabBarView: UIView {
             for index in indices { dynamicStack.addArrangedSubview(items[index]) }
             if let representative {
                 let item = items[representative]
-                dynamicChevron.tintColor = .label
                 dynamicChevron.contentMode = .scaleAspectFit
                 dynamicChevron.isUserInteractionEnabled = false
+                dynamicChevron.isAccessibilityElement = false
+                dynamicChevron.accessibilityIdentifier = "PTTabBar.overflowIndicator"
                 item.addSubview(dynamicChevron)
-                dynamicChevron.snp.makeConstraints { make in
-                    make.trailing.equalToSuperview().inset(4)
-                    make.top.equalToSuperview().offset(3)
-                    make.size.equalTo(13)
-                }
+                updateOverflowIndicatorAppearance(updateGeometry: true)
                 dynamicAggregate.font = .systemFont(ofSize: 10, weight: .semibold)
                 dynamicAggregate.textAlignment = .center
                 dynamicAggregate.textColor = .white
@@ -961,7 +1005,8 @@ final public class PTTabBarView: UIView {
                 item.addSubview(dynamicAggregate)
                 dynamicAggregate.snp.makeConstraints { make in
                     make.trailing.equalToSuperview().inset(2)
-                    make.top.equalTo(dynamicChevron.snp.bottom).offset(2)
+                    // Keep badge positioning independent of the customizable arrow.
+                    make.top.equalToSuperview().offset(18)
                     make.height.equalTo(16)
                     make.width.greaterThanOrEqualTo(16)
                 }
@@ -970,6 +1015,33 @@ final public class PTTabBarView: UIView {
             dynamicStack.layoutIfNeeded()
             updateDynamicBadgePresentation()
         }
+        if let item = dynamicChevron.superview,
+           dynamicIndicatorLayoutDirection != item.effectiveUserInterfaceLayoutDirection {
+            updateOverflowIndicatorAppearance(updateGeometry: true)
+        }
+    }
+
+    private func updateOverflowIndicatorAppearance(updateGeometry: Bool = false) {
+        let appearance = overflowIndicatorAppearance
+        let size = appearance.resolvedSize
+        dynamicChevron.image = appearance.image(isExpanded: dynamicMenuOpen)
+        dynamicChevron.tintColor = appearance.tintColor
+        dynamicChevron.isHidden = dynamicChevron.image == nil || size.width == 0 || size.height == 0
+        guard updateGeometry, let item = dynamicChevron.superview else { return }
+
+        let direction = item.effectiveUserInterfaceLayoutDirection
+        dynamicIndicatorLayoutDirection = direction
+        dynamicChevron.snp.remakeConstraints { make in
+            // Physical anchors give X the same sign in either reading direction.
+            if direction == .rightToLeft {
+                make.left.equalToSuperview().offset(4 + appearance.resolvedX)
+            } else {
+                make.right.equalToSuperview().offset(-4 + appearance.resolvedX)
+            }
+            make.top.equalToSuperview().offset(3 + appearance.resolvedY)
+            make.size.equalTo(size)
+        }
+        item.setNeedsLayout()
     }
 
     private func updateDynamicBadgePresentation() {
@@ -1010,7 +1082,7 @@ final public class PTTabBarView: UIView {
         dynamicMenuOpen = true
         host.bringSubviewToFront(self)
         dynamicMenuVisibilityChanged?(true)
-        dynamicChevron.image = UIImage(systemName: "chevron.down")
+        updateOverflowIndicatorAppearance()
         surface.menuView.accessibilityViewIsModal = true
         let safeTop = host.safeAreaLayoutGuide.layoutFrame.minY
         let keyboardTop = keyboard.height > host.safeAreaInsets.bottom + 1 && keyboard.maxY <= row.minY
@@ -1030,7 +1102,7 @@ final public class PTTabBarView: UIView {
         guard dynamicMenuOpen, let surface = dynamicSurface else { return }
         dynamicMenuOpen = false
         tabBarState.dynamicSelection?.independentAction {}
-        dynamicChevron.image = UIImage(systemName: "chevron.up")
+        updateOverflowIndicatorAppearance()
         surface.menuView.accessibilityViewIsModal = false
         surface.transition(open: false, maxMenuHeight: 0, animated: animated)
         dynamicMenuVisibilityChanged?(false)

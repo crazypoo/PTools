@@ -162,6 +162,9 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
         configuration.overflowPresentation = .morphingGlass
         configuration.actionPlacement = .trailing
         ptCustomBar.dynamicConfiguration = configuration
+        // Example: change the arrow independently of overflow capacity.
+        ptCustomBar.overflowIndicatorAppearance.offsetX = -2
+        ptCustomBar.overflowIndicatorAppearance.offsetY = 2
         super.configure(items: items)
         let aaaaaa = PTTabBarImageContent(normal: "https://assets8.lottiefiles.com/packages/lf20_hp09atmh.json")//PTTabBarBigImageContent(normal: UIImage(named: "image_aircondition_gray")!)//PTTabBarBigLottieContent(normal: "camera")
         ptCustomBar.setup(configs: items,layoutStyle: .centerRaised,centerContent: aaaaaa)
