@@ -34,6 +34,7 @@ extension PTTabBarView {
             items[currentIndex].restoreIconLayout()
         }
 
+        if currentIndex != index { closeDynamicMenu(animated: false) }
         currentIndex = index
         for (itemIndex, item) in items.enumerated() {
             item.isSelectedItem = itemIndex == index
@@ -48,6 +49,7 @@ extension PTTabBarView {
                 make.size.equalTo(items[index].itemImageSize())
             }
         }
+        refreshDynamicProjection()
         updateSelectionMaskFrame(to: index, animated: false)
     }
     
@@ -61,6 +63,7 @@ extension PTTabBarView {
 
         // 如果是重复点击
         if index == currentIndex {
+            closeDynamicMenu(animated: true)
             for i in items.indices {
                 items[i].isSelectedItem = i == index
             }
@@ -83,7 +86,9 @@ extension PTTabBarView {
             item.isSelectedItem = (i == index)
         }
 
+        closeDynamicMenu(animated: true)
         currentIndex = index
+        refreshDynamicProjection()
         // 🌟 触发底色游标的丝滑平移过渡
         updateSelectionMaskFrame(to: index, animated: true)
         // 4️⃣ 已选中
@@ -121,7 +126,7 @@ extension PTTabBarView {
         guard let stackView = targetItem.superview else { return }
         
         // 决定计算坐标系的参考层
-        let targetContainer = (glassBackgroundView.superview != nil) ? glassBackgroundView.contentView : self
+        let targetContainer = sharedSelectionMaskView.superview ?? self
         
         // 坐标系转换：把目标 Item 在 StackView 里的 frame 转换到当前参照层中
         let convertedFrame = stackView.convert(targetItem.frame, to: targetContainer)

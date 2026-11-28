@@ -155,6 +155,13 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
     }
     
     override func configure(items: [PTTabBarItemConfig]) {
+        // Explicitly exercise the new horizontal overflow renderer on device.
+        adaptiveBarPresentationPolicy = .legacyClassic
+        var configuration = PTTabBarDynamicConfiguration()
+        configuration.overflowPolicy = .automatic
+        configuration.overflowPresentation = .morphingGlass
+        configuration.actionPlacement = .trailing
+        ptCustomBar.dynamicConfiguration = configuration
         super.configure(items: items)
         let aaaaaa = PTTabBarImageContent(normal: "https://assets8.lottiefiles.com/packages/lf20_hp09atmh.json")//PTTabBarBigImageContent(normal: UIImage(named: "image_aircondition_gray")!)//PTTabBarBigLottieContent(normal: "camera")
         ptCustomBar.setup(configs: items,layoutStyle: .centerRaised,centerContent: aaaaaa)
@@ -166,7 +173,7 @@ class PTTestTabbarViewController: PTBaseTabBarViewController {
         if items.indices.contains(6) {
             ptCustomBar.badge(index: 6, badgeValue: 12)
         }
-        self.centerRaisedSet = true
+        self.centerRaisedSet = false // The independent action is trailing, not raised.
     }
 }
 

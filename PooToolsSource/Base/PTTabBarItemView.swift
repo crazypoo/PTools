@@ -251,3 +251,277 @@ final public class PTTabBarItemView: UIControl {
         return self
     }    
 }
+
+// G2 staging: menu rows are lightweight, independently owned representations.
+// Never move a live tab's imageContent/Lottie view into a reused table cell.
+@MainActor
+struct PTTabBarDynamicMenuRow {
+    let id: String
+    let title: String
+    let image: UIImage?
+    let selected: Bool
+    let badge: PTBadgeContent?
+
+    static func rows(configs: [PTTabBarItemConfig], state: PTTabBarDynamicState,
+                     badges: PTTabBarDynamicBadgeStore) -> [Self] {
+        var byID: [String: PTTabBarItemConfig] = [:]
+        for config in configs { byID[config.dynamicIdentity] = config }
+        return state.projection.overflowIDs.compactMap { id in
+            guard let config = byID[id] else { return nil }
+            let selected = state.selectedID == id
+            let image = selected ? (config.content.systemSelectedImage ?? config.content.systemImage) : config.content.systemImage
+            return Self(id: id, title: config.title, image: image, selected: selected, badge: badges.values[id])
+        }
+    }
+}
+
+@MainActor
+final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewDelegate {
+    let tableView = UITableView(frame: .zero, style: .plain)
+    private(set) var rows: [PTTabBarDynamicMenuRow] = []
+    var onSelect: ((String) -> Void)?
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        tableView.backgroundColor = .clear
+        tableView.separatorStyle = .none
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 52
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "overflow")
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(tableView)
+        NSLayoutConstraint.activate([
+            tableView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            tableView.topAnchor.constraint(equalTo: topAnchor),
+            tableView.bottomAnchor.constraint(equalTo: bottomAnchor)
+        ])
+        accessibilityViewIsModal = false
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    func apply(rows: [PTTabBarDynamicMenuRow], revealSelection: Bool = false) {
+        self.rows = rows
+        tableView.reloadData()
+        if revealSelection, let index = rows.firstIndex(where: { $0.selected }) {
+            tableView.layoutIfNeeded()
+            tableView.scrollToRow(at: IndexPath(row: index, section: 0), at: .none, animated: false)
+        }
+    }
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { rows.count }
+
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        UITableView.automaticDimension
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "overflow", for: indexPath)
+        let row = rows[indexPath.row]
+        var content = UIListContentConfiguration.cell()
+        content.text = row.title.isEmpty ? NSLocalizedString("Tab", comment: "Overflow tab fallback") : row.title
+        content.textProperties.numberOfLines = 0
+        content.secondaryTextProperties.numberOfLines = 0
+        content.image = row.image ?? UIImage(systemName: "circle")
+        content.imageProperties.maximumSize = CGSize(width: 28, height: 28)
+        if let badge = row.badge {
+            content.secondaryText = PTBadgeLayoutMetrics.displayText(for: badge, configuration: .init())
+                ?? NSLocalizedString("Unread", comment: "Unread tab badge")
+            content.secondaryTextProperties.color = .systemRed
+        }
+        cell.contentConfiguration = content
+        cell.backgroundColor = .clear
+        cell.accessoryType = row.selected ? .checkmark : .none
+        cell.accessibilityTraits = row.selected ? [.button, .selected] : [.button]
+        cell.accessibilityValue = content.secondaryText
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: false)
+        guard rows.indices.contains(indexPath.row) else { return }
+        onSelect?(rows[indexPath.row].id)
+    }
+}
+
+// G2 staging surface: host supplies the existing bar row and selection mask.
+// Used by the explicit opt-in horizontal renderer.
+@MainActor
+final class PTTabBarDynamicSurface: UIView {
+    let fusionHost = UIVisualEffectView()
+    let barSurface = UIVisualEffectView()
+    let actionSurface = UIVisualEffectView()
+    let menuView = PTTabBarDynamicMenuView(frame: .zero)
+    let rowHost = UIView()
+    let actionButton = UIControl()
+    private var actionContent: PTTabBarItemContent?
+    private var animator: UIViewPropertyAnimator?
+    private var generation: UInt64 = 0
+    private var expanded = false
+    private var expandedHeight: CGFloat = 0
+    private var placement: PTTabBarActionPlacement = .trailing
+    private var visualStyle: PTVisualStyle = .automatic
+    var rowHeight: CGFloat = 56
+    var onAction: (() -> Void)?
+    var onEscape: (() -> Bool)?
+
+    override func accessibilityPerformEscape() -> Bool { onEscape?() ?? false }
+
+    // Host calls this on a trait/accessibility change; reuse the existing resolver.
+    func refreshMaterial() {
+        applyMaterial(style: visualStyle)
+        // The lifecycle owner settles any active transition before refreshing
+        // material, so the state machine's completion is never discarded.
+    }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(fusionHost)
+        fusionHost.contentView.addSubview(barSurface)
+        fusionHost.contentView.addSubview(actionSurface)
+        barSurface.contentView.addSubview(menuView)
+        barSurface.contentView.addSubview(rowHost)
+        actionSurface.contentView.addSubview(actionButton)
+        actionButton.accessibilityTraits = .button
+        actionButton.addAction(UIAction { [weak self] _ in self?.onAction?() }, for: .touchUpInside)
+        menuView.alpha = 0
+        menuView.isHidden = true
+        actionSurface.isHidden = true
+        applyMaterial(style: .automatic)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    func applyMaterial(style: PTVisualStyle) {
+        visualStyle = style
+        fusionHost.effect = nil
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *), !UIAccessibility.isReduceTransparencyEnabled,
+           style == .automatic || style == .glass {
+            let effect = UIGlassContainerEffect()
+            effect.spacing = 8
+            fusionHost.effect = effect
+        }
+        #endif
+        for surface in [barSurface, actionSurface] {
+            PTVisualStyleResolver.apply(to: surface, style: style,
+                                        blurStyle: .systemUltraThinMaterial,
+                                        fallbackColor: .secondarySystemBackground,
+                                        interactive: true)
+            surface.layer.cornerCurve = .continuous
+            // Native glass is allowed to extend its optical boundary.
+            surface.clipsToBounds = fusionHost.effect == nil
+        }
+    }
+
+    // Returns false instead of stealing a content view owned by another live item.
+    @discardableResult
+    func configureAction(content: PTTabBarItemContent?, placement: PTTabBarActionPlacement,
+                         title: String) -> Bool {
+        if let content, let parent = content.view.superview, parent !== actionButton { return false }
+        actionContent?.view.removeFromSuperview()
+        actionContent = content
+        self.placement = placement
+        actionSurface.isHidden = content == nil
+        actionButton.accessibilityLabel = title
+        if let content {
+            let child = content.view
+            child.isUserInteractionEnabled = false
+            actionButton.addSubview(child)
+            content.setSelected(false, animated: false)
+        }
+        setNeedsLayout()
+        return true
+    }
+
+    private func frames(menuHeight: CGFloat) -> (bar: CGRect, action: CGRect) {
+        let width = max(0, bounds.width)
+        let height = min(max(0, bounds.height), rowHeight)
+        let actionSize = min(height, width)
+        let hasAction = actionContent != nil
+        let trailing = hasAction && placement == .trailing
+        let barWidth = max(0, width - (trailing ? actionSize + 8 : 0))
+        let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
+        let barX: CGFloat = trailing && rtl ? width - barWidth : 0
+        let totalHeight = min(max(0, bounds.height), height + max(0, menuHeight))
+        let bar = CGRect(x: barX, y: bounds.height - totalHeight, width: barWidth, height: totalHeight)
+        let actionX = trailing ? (rtl ? 0 : width - actionSize) : (width - actionSize) / 2
+        let actionY = trailing ? bounds.height - height : max(0, bounds.height - height - actionSize / 2)
+        return (bar, CGRect(x: actionX, y: actionY, width: actionSize, height: actionSize))
+    }
+
+    private func applyFrames(menuHeight: CGFloat) {
+        let geometry = frames(menuHeight: menuHeight)
+        barSurface.frame = geometry.bar
+        let row = min(rowHeight, geometry.bar.height)
+        rowHost.frame = CGRect(x: 0, y: geometry.bar.height - row, width: geometry.bar.width, height: row)
+        menuView.frame = CGRect(x: 0, y: 0, width: geometry.bar.width, height: max(0, geometry.bar.height - row))
+        barSurface.layer.cornerRadius = min(28, min(geometry.bar.width, geometry.bar.height) / 2)
+        actionSurface.frame = geometry.action
+        actionSurface.layer.cornerRadius = min(geometry.action.width, geometry.action.height) / 2
+        actionButton.frame = actionSurface.bounds
+        actionContent?.view.frame = actionButton.bounds.insetBy(dx: 12, dy: 12).intersection(actionButton.bounds)
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        fusionHost.frame = bounds
+        if animator == nil { applyFrames(menuHeight: expanded ? expandedHeight : 0) }
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard !isHidden, alpha > 0.01, isUserInteractionEnabled else { return nil }
+        for surface in [actionSurface, barSurface] where !surface.isHidden {
+            let local = surface.convert(point, from: self)
+            if surface.bounds.contains(local), let hit = surface.hitTest(local, with: event) { return hit }
+        }
+        return nil
+    }
+
+    // Caller supplies a measured maximum from its own safe area; no global window lookup.
+    // Invalidation owns one generation; stale animation completions cannot mutate the new state.
+    func transition(open: Bool, maxMenuHeight: CGFloat, animated: Bool = true,
+                    completion: (() -> Void)? = nil) {
+        generation &+= 1
+        let token = generation
+        let currentHeight = barSurface.layer.presentation()?.frame.height ?? barSurface.frame.height
+        let currentAlpha = CGFloat(menuView.layer.presentation()?.opacity ?? Float(menuView.alpha))
+        animator?.stopAnimation(true)
+        animator = nil
+        applyFrames(menuHeight: max(0, currentHeight - rowHeight))
+        menuView.alpha = currentAlpha
+        let limit = maxMenuHeight.isFinite ? max(0, maxMenuHeight) : 0
+        let rowEstimate = max(52, UIFontMetrics.default.scaledValue(for: 44))
+        expandedHeight = min(limit, CGFloat(menuView.rows.count) * rowEstimate, max(0, bounds.height - rowHeight))
+        expanded = open && expandedHeight > 0
+        menuView.isHidden = false
+        menuView.isUserInteractionEnabled = expanded
+        let changes = { [weak self] in
+            guard let self else { return }
+            self.applyFrames(menuHeight: self.expanded ? self.expandedHeight : 0)
+            self.menuView.alpha = self.expanded ? 1 : 0
+        }
+        let finish = { [weak self] in
+            guard let self, self.generation == token else { return }
+            self.animator = nil
+            self.menuView.isHidden = !self.expanded
+            completion?()
+        }
+        guard animated, !UIAccessibility.isReduceMotionEnabled else {
+            changes()
+            finish()
+            return
+        }
+        let animation = UIViewPropertyAnimator(duration: 0.35, dampingRatio: 0.8, animations: changes)
+        animator = animation
+        animation.addCompletion { _ in finish() }
+        animation.startAnimation()
+    }
+
+    func reset() {
+        transition(open: false, maxMenuHeight: 0, animated: false)
+    }
+}

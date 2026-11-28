@@ -115,6 +115,33 @@ final public class PTTabBarView: UIView {
     // 中文：为当前 TabBar 的所有项目保存一份不可变外观快照。
     public private(set) var appearanceSnapshot: PTTabBarAppearance
     var tabBarState = PTTabBarState()
+
+    /// Opt-in overflow rendering. Existing callers retain the legacy layout.
+    public var dynamicConfiguration = PTTabBarDynamicConfiguration() {
+        didSet {
+            guard oldValue != dynamicConfiguration else { return }
+            uninstallDynamicSurface()
+            setNeedsLayout()
+        }
+    }
+    private var dynamicConfigs: [PTTabBarItemConfig] = []
+    private var dynamicBadges = PTTabBarDynamicBadgeStore()
+    private var dynamicSurface: PTTabBarDynamicSurface?
+    private let dynamicStack = UIStackView()
+    private let dynamicChevron = UIImageView(image: UIImage(systemName: "chevron.up"))
+    private let dynamicAggregate = UILabel()
+    private var dynamicVisibleIndices: [Int] = []
+    private var dynamicRepresentativeIndex: Int?
+    private(set) var dynamicMenuOpen = false
+    var dynamicMenuVisibilityChanged: ((Bool) -> Void)?
+    var dynamicVisibleRealIndices: [Int] { dynamicVisibleIndices }
+
+    override public var isHidden: Bool {
+        didSet {
+            if isHidden { closeDynamicMenu(animated: false) }
+            else { setNeedsLayout() }
+        }
+    }
     var currentIndex: Int {
         get { tabBarState.currentIndex }
         set { tabBarState.currentIndex = newValue }
@@ -164,7 +191,7 @@ final public class PTTabBarView: UIView {
     public private(set) var adaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
 
     public var hasCenterAction: Bool {
-        centerContent != nil && !centerButton.isHidden
+        centerContent != nil && (dynamicSurface != nil || !centerButton.isHidden)
     }
 
     // English: Reuse raster center content in a native TabBar without creating a fake controller.
@@ -270,6 +297,8 @@ final public class PTTabBarView: UIView {
 
     @objc private func accessibilityAppearanceDidChange() {
         updateVisualAppearance()
+        closeDynamicMenu(animated: false)
+        dynamicSurface?.refreshMaterial()
     }
 
     // MARK: - Setup
@@ -412,6 +441,11 @@ final public class PTTabBarView: UIView {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        refreshDynamicProjection()
+        if dynamicSurface != nil {
+            updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+            return
+        }
         if usesGlassSurfaceContainer {
             if adaptiveAxis == .verticalEdge, !bounds.isEmpty {
                 // English: A vertical rail needs a full-height glass surface so its items are not compressed into the classic bar height.
@@ -448,6 +482,9 @@ final public class PTTabBarView: UIView {
     public func setup(configs: [PTTabBarItemConfig],
                       layoutStyle: PTTabBarLayoutStyle = .normal,
                       centerContent:PTTabBarItemContent? = nil) {
+        uninstallDynamicSurface()
+        dynamicConfigs = configs
+        dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
         self.layoutStyle = layoutStyle
         self.centerContent = centerContent
         configureItems(configs,centerContent: centerContent)
@@ -539,6 +576,10 @@ final public class PTTabBarView: UIView {
     @MainActor
     private func applyAdaptiveAxisLayout() {
         let vertical = adaptiveAxis == .verticalEdge
+        if dynamicSurface != nil {
+            if !vertical { return }
+            uninstallDynamicSurface()
+        }
         if usesGlassSurfaceContainer, glassBackgroundView.superview != nil {
             glassBackgroundView.snp.remakeConstraints { make in
                 if vertical {
@@ -671,7 +712,12 @@ final public class PTTabBarView: UIView {
         )
 
         item.addAction(UIAction { [weak self] _ in
-            self?.select(index, userInitiated: true)
+            guard let self else { return }
+            if self.dynamicRepresentativeIndex == index, self.dynamicSurface != nil {
+                self.toggleDynamicMenu()
+            } else {
+                self.select(index, userInitiated: true)
+            }
         }, for: .touchUpInside)
 
         // 🌟 新增：2. 实例化并配置双击手势
@@ -743,11 +789,21 @@ final public class PTTabBarView: UIView {
         config.centerOffset = CGPointMake(offX, 7)
         item.imageContent.badgeConfig = config
         item.imageContent.showBadge(content, animation: animationType)
+        if dynamicConfigs.indices.contains(index) {
+            _ = dynamicBadges.set(content, for: dynamicConfigs[index].dynamicIdentity,
+                                  validIDs: dynamicConfigs.map(\.dynamicIdentity))
+            updateDynamicBadgePresentation()
+        }
         if !badgeCanDrag {
             item.imageContent.isUserInteractionEnabled = true
         }
         item.imageContent.badgeRemoveCallback = { [weak self] in
             guard let self, self.items.indices.contains(index) else { return }
+            if self.dynamicConfigs.indices.contains(index) {
+                _ = self.dynamicBadges.remove(id: self.dynamicConfigs[index].dynamicIdentity,
+                                             validIDs: self.dynamicConfigs.map(\.dynamicIdentity))
+                self.updateDynamicBadgePresentation()
+            }
             self.badgeDragRemoveIndex?(index)
         }
     }
@@ -755,10 +811,266 @@ final public class PTTabBarView: UIView {
     public func removeBadge(index:Int) {
         guard items.indices.contains(index) else { return }
         items[index].imageContent.clearBadge()
+        if dynamicConfigs.indices.contains(index) {
+            _ = dynamicBadges.remove(id: dynamicConfigs[index].dynamicIdentity, validIDs: dynamicConfigs.map(\.dynamicIdentity))
+            updateDynamicBadgePresentation()
+        }
+    }
+
+
+    // Render real item instances according to the shared G1 projection. The
+    // overflow entry is the representative's existing item, never a fake VC.
+    func refreshDynamicProjection() {
+        guard dynamicConfiguration.overflowPolicy != .disabled,
+              adaptiveAxis == .horizontalClassic,
+              minimizedCenterView.superview == nil, !isHidden,
+              !dynamicConfigs.isEmpty, items.count == dynamicConfigs.count,
+              let host = superview, bounds.width > 0 else {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
+        // The new horizontal renderer presently supports trailing independent
+        // actions. Keep centerRaised on the existing renderer until its slot
+        // reservation is verified.
+        let hasAction = layoutStyle == .centerRaised && centerContent != nil
+        guard !hasAction || dynamicConfiguration.actionPlacement == .trailing else {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
+        let inset = max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing)
+        let width = max(0, bounds.width - inset * 2)
+        let rowHeight = max(56, min(80, glassSurfaceHeight))
+        var input = PTTabBarProjectionInput()
+        input.configuration = dynamicConfiguration
+        input.hasConfiguredAction = hasAction
+        input.availableWidth = Double(width)
+        input.actionWidth = Double(rowHeight)
+        input.actionGap = 8
+        let previous = tabBarState.dynamicSelection?.state.projection
+        do {
+            try stageDynamicSelection(configs: dynamicConfigs, input: input)
+        } catch {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
+        guard let transaction = tabBarState.dynamicSelection else { return }
+        if dynamicConfigs.indices.contains(currentIndex) {
+            transaction.synchronize(id: dynamicConfigs[currentIndex].dynamicIdentity)
+        }
+        let projection = transaction.state.projection
+        guard !projection.requiresCompactFallback else {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
+        let byID = Dictionary(uniqueKeysWithValues: dynamicConfigs.enumerated().map { ($0.element.dynamicIdentity, $0.offset) })
+        let indices = projection.visibleIDs.compactMap { byID[$0] }
+        let representative = projection.representativeID.flatMap { byID[$0] }
+        if previous != projection, dynamicMenuOpen { closeDynamicMenu(animated: false) }
+        if dynamicSurface == nil {
+            let surface = PTTabBarDynamicSurface(frame: .zero)
+            surface.applyMaterial(style: appearanceSnapshot.visualStyle.coreStyle)
+            surface.onAction = { [weak self] in
+                self?.closeDynamicMenu(animated: false)
+                self?.triggerCenterAction()
+            }
+            surface.onEscape = { [weak self] in
+                guard let self, self.dynamicMenuOpen else { return false }
+                self.closeDynamicMenu(animated: true)
+                return true
+            }
+            surface.menuView.onSelect = { [weak self] id in
+                guard let self, let index = self.dynamicConfigs.firstIndex(where: { $0.dynamicIdentity == id }) else { return }
+                self.select(index, userInitiated: true)
+            }
+            if hasAction, let centerContent {
+                centerContent.view.snp.removeConstraints()
+                centerContent.view.removeFromSuperview()
+                _ = surface.configureAction(content: centerContent, placement: .trailing, title: centerTitle.isEmpty ? "Action" : centerTitle)
+            }
+            dynamicStack.axis = .horizontal
+            dynamicStack.distribution = .fillEqually
+            dynamicStack.alignment = .fill
+            dynamicStack.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            surface.rowHost.addSubview(dynamicStack)
+            if appearanceSnapshot.layout.tabSelectedMetail {
+                surface.rowHost.insertSubview(sharedSelectionMaskView, at: 0)
+            }
+            addSubview(surface)
+            dynamicSurface = surface
+            glassBackgroundView.isHidden = true
+            leftStackView.isHidden = true
+            rightStackView.isHidden = true
+            centerButton.isHidden = true
+            centerNameLabel.isHidden = true
+        }
+        guard let surface = dynamicSurface else { return }
+        let bottom = min(bounds.height, glassSurfaceHeight)
+        let safeTop = convert(CGPoint(x: 0, y: host.safeAreaLayoutGuide.layoutFrame.minY), from: host).y
+        let top = min(0, safeTop)
+        let nextFrame = CGRect(x: inset, y: top, width: width, height: max(0, bottom - top))
+        if surface.frame != nextFrame {
+            if dynamicMenuOpen { closeDynamicMenu(animated: false) }
+            surface.frame = nextFrame
+        }
+        surface.rowHeight = rowHeight
+        surface.setNeedsLayout()
+        surface.layoutIfNeeded()
+        dynamicStack.frame = surface.rowHost.bounds
+        if dynamicVisibleIndices != indices || dynamicRepresentativeIndex != representative || dynamicStack.arrangedSubviews.isEmpty {
+            if let previousRepresentative = dynamicRepresentativeIndex, items.indices.contains(previousRepresentative),
+               dynamicBadges.values[dynamicConfigs[previousRepresentative].dynamicIdentity] != nil {
+                items[previousRepresentative].imageContent.resumeBadge()
+            }
+            dynamicChevron.removeFromSuperview()
+            dynamicAggregate.removeFromSuperview()
+            for stack in [leftStackView, rightStackView, dynamicStack] {
+                for child in stack.arrangedSubviews {
+                    stack.removeArrangedSubview(child)
+                    child.removeFromSuperview()
+                }
+            }
+            dynamicVisibleIndices = indices
+            dynamicRepresentativeIndex = representative
+            for (index, config) in dynamicConfigs.enumerated() {
+                (config.content as? PTTabBarImageContent)?.setDynamicRenderingSuspended(!indices.contains(index))
+            }
+            for index in indices { dynamicStack.addArrangedSubview(items[index]) }
+            if let representative {
+                let item = items[representative]
+                dynamicChevron.tintColor = .label
+                dynamicChevron.contentMode = .scaleAspectFit
+                dynamicChevron.isUserInteractionEnabled = false
+                item.addSubview(dynamicChevron)
+                dynamicChevron.snp.makeConstraints { make in
+                    make.trailing.equalToSuperview().inset(4)
+                    make.top.equalToSuperview().offset(3)
+                    make.size.equalTo(13)
+                }
+                dynamicAggregate.font = .systemFont(ofSize: 10, weight: .semibold)
+                dynamicAggregate.textAlignment = .center
+                dynamicAggregate.textColor = .white
+                dynamicAggregate.backgroundColor = .systemRed
+                dynamicAggregate.clipsToBounds = true
+                dynamicAggregate.layer.cornerRadius = 8
+                dynamicAggregate.isUserInteractionEnabled = false
+                item.addSubview(dynamicAggregate)
+                dynamicAggregate.snp.makeConstraints { make in
+                    make.trailing.equalToSuperview().inset(2)
+                    make.top.equalTo(dynamicChevron.snp.bottom).offset(2)
+                    make.height.equalTo(16)
+                    make.width.greaterThanOrEqualTo(16)
+                }
+                item.accessibilityHint = "Opens more tabs"
+            }
+            dynamicStack.layoutIfNeeded()
+            updateDynamicBadgePresentation()
+        }
+    }
+
+    private func updateDynamicBadgePresentation() {
+        guard let surface = dynamicSurface, let transaction = tabBarState.dynamicSelection else { return }
+        if let representative = dynamicRepresentativeIndex {
+            items[representative].imageContent.clearBadge()
+            let badge = dynamicBadges.aggregate(ids: transaction.state.projection.overflowIDs)
+            dynamicAggregate.isHidden = badge == nil
+            if let badge {
+                let value = PTBadgeLayoutMetrics.displayText(for: badge, configuration: .init())
+                dynamicAggregate.text = value.map { " \($0) " } ?? "•"
+            }
+        }
+        if dynamicMenuOpen { refreshDynamicMenuRows(surface) }
+    }
+
+    private func refreshDynamicMenuRows(_ surface: PTTabBarDynamicSurface) {
+        guard let transaction = tabBarState.dynamicSelection else { return }
+        let rows = PTTabBarDynamicMenuRow.rows(configs: dynamicConfigs, state: transaction.state, badges: dynamicBadges)
+        surface.menuView.apply(rows: rows.map { row in
+            let index = dynamicConfigs.firstIndex { $0.dynamicIdentity == row.id }
+            let title = index.flatMap { items[$0].titleLabelForLayout?.text } ?? row.title
+            return PTTabBarDynamicMenuRow(id: row.id, title: title, image: row.image, selected: row.selected, badge: row.badge)
+        })
+    }
+
+    private func toggleDynamicMenu() {
+        guard let surface = dynamicSurface, let host = superview else { return }
+        if dynamicMenuOpen {
+            closeDynamicMenu(animated: true)
+            return
+        }
+        let row = surface.rowHost.convert(surface.rowHost.bounds, to: host)
+        let keyboard = host.keyboardLayoutGuide.layoutFrame
+        guard keyboard.height <= host.safeAreaInsets.bottom + 1 || !row.intersects(keyboard) else { return }
+        refreshDynamicMenuRows(surface)
+        guard !surface.menuView.rows.isEmpty, let token = tabBarState.dynamicSelection?.toggleMenu() else { return }
+        dynamicMenuOpen = true
+        host.bringSubviewToFront(self)
+        dynamicMenuVisibilityChanged?(true)
+        dynamicChevron.image = UIImage(systemName: "chevron.down")
+        surface.menuView.accessibilityViewIsModal = true
+        surface.transition(open: true, maxMenuHeight: max(0, surface.bounds.height - surface.rowHeight)) { [weak self] in
+            self?.tabBarState.dynamicSelection?.completeMenu(generation: token)
+        }
+    }
+
+    func closeDynamicMenu(animated: Bool) {
+        guard dynamicMenuOpen, let surface = dynamicSurface else { return }
+        dynamicMenuOpen = false
+        tabBarState.dynamicSelection?.independentAction {}
+        dynamicChevron.image = UIImage(systemName: "chevron.up")
+        surface.menuView.accessibilityViewIsModal = false
+        surface.transition(open: false, maxMenuHeight: 0, animated: animated)
+        dynamicMenuVisibilityChanged?(false)
+    }
+
+    private func uninstallDynamicSurface() {
+        guard let surface = dynamicSurface else { return }
+        closeDynamicMenu(animated: false)
+        if let index = dynamicRepresentativeIndex, items.indices.contains(index),
+           dynamicConfigs.indices.contains(index), dynamicBadges.values[dynamicConfigs[index].dynamicIdentity] != nil {
+            items[index].imageContent.resumeBadge()
+        }
+        dynamicChevron.removeFromSuperview()
+        dynamicAggregate.removeFromSuperview()
+        for child in dynamicStack.arrangedSubviews {
+            dynamicStack.removeArrangedSubview(child)
+            child.removeFromSuperview()
+        }
+        _ = surface.configureAction(content: nil, placement: .trailing, title: "")
+        if let centerContent, layoutStyle == .centerRaised {
+            centerButton.addSubview(centerContent.view)
+            centerContent.view.snp.remakeConstraints { make in
+                make.edges.equalToSuperview().inset(appearanceSnapshot.layout.tabbarCenterInsideOffset)
+            }
+            centerButton.isHidden = false
+            centerContent.setSelected(true, animated: false)
+        }
+        let split = layoutStyle == .centerRaised && centerContent != nil
+        for (index, item) in items.enumerated() {
+            (split && index >= items.count / 2 ? rightStackView : leftStackView).addArrangedSubview(item)
+            item.accessibilityHint = nil
+        }
+        dynamicConfigs.forEach { ($0.content as? PTTabBarImageContent)?.setDynamicRenderingSuspended(false) }
+        if appearanceSnapshot.layout.tabSelectedMetail {
+            let target = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
+            target.insertSubview(sharedSelectionMaskView, at: 0)
+        }
+        surface.removeFromSuperview()
+        dynamicSurface = nil
+        dynamicVisibleIndices = []
+        dynamicRepresentativeIndex = nil
+        glassBackgroundView.isHidden = false
+        leftStackView.isHidden = false
+        rightStackView.isHidden = !split
+        centerNameLabel.isHidden = centerTitle.isEmpty
+        applyAdaptiveAxisLayout()
     }
 
     // MARK: - HitTest (支持凸起点击)
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard !isHidden, alpha > 0.01, isUserInteractionEnabled else { return nil }
+        if let surface = dynamicSurface {
+            return surface.hitTest(convert(point, to: surface), with: event)
+        }
         if layoutStyle == .centerRaised && centerButton.alpha > 0.01 && !centerButton.isHidden {
             let centerPoint = convert(point, to: centerButton)
             if centerButton.bounds.contains(centerPoint) {
@@ -772,6 +1084,7 @@ final public class PTTabBarView: UIView {
     // 🌟 新增：处理最小化/正常状态的内部 UI 切换
     public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {
         guard selectedIndex >= 0 && selectedIndex < items.count else { return }
+        if isMinimized { uninstallDynamicSurface() }
         let selectedItem = items[selectedIndex]
         let circleRadius: CGFloat = appearanceSnapshot.layout.tabbarMiniSize / 2
 
@@ -841,6 +1154,7 @@ final public class PTTabBarView: UIView {
             }
             
             sharedSelectionMaskView.alpha = 1 // 🌟 展开时恢复共享游标
+            setNeedsLayout()
             DispatchQueue.main.async {
                 self.updateSelectionMaskFrame(to: self.currentIndex, animated: false)
             }
@@ -1030,6 +1344,7 @@ public extension PTTabBarView {
 
             self.setNeedsLayout()
             self.layoutIfNeeded()
+            if let surface = self.dynamicSurface, self.dynamicMenuOpen { self.refreshDynamicMenuRows(surface) }
         }
 
         if animated && !UIAccessibility.isReduceMotionEnabled {
