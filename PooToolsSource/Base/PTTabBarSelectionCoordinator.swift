@@ -92,6 +92,18 @@ extension PTTabBarView {
         if userInitiated { PTFeedbackCenter.shared.emit(.selectionChanged) }
     }
     
+    // TAB-006: resolve the existing shared mask against a rendered slot, not the hidden item.
+    // Staged only: the actual slot host must be installed before invoking this path.
+    func dynamicSelectionFrame(id: String, projection: PTTabBarSlotProjection,
+                               anchors: [UIView], container: UIView) -> CGRect? {
+        guard let slot = projection.slot(for: id), anchors.indices.contains(slot),
+              anchors[slot].isDescendant(of: container) else { return nil }
+        let anchor = anchors[slot]
+        let frame = anchor.convert(anchor.bounds, to: container)
+        return PTTabBarLayoutEngine.selectionFrame(frame: frame,
+                         insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
+    }
+
     // 🌟 新增核心算法：追踪目标 Item 并执行 Frame 平移动画
     func updateSelectionMaskFrame(to index: Int,
                                   animated: Bool,
