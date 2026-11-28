@@ -8,4 +8,6 @@ import UIKit
 struct PTTabBarState {
     var currentIndex: Int = 0
     var layoutStyle: PTTabBarLayoutStyle = .normal
+    // G1 staging only. The legacy index is untouched until a verified container bridge is enabled.
+    var dynamicSelection: PTTabBarDynamicSelectionTransaction?
 }

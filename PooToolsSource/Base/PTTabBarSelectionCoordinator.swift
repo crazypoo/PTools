@@ -14,6 +14,14 @@ import PToolsCore
 @MainActor
 extension PTTabBarView {
 
+    // G1 staging boundary: create/reconcile the transaction using stable real identities.
+    // No callback or UIKit containment wiring until the G0 runtime gate is satisfied.
+    func stageDynamicSelection(configs: [PTTabBarItemConfig], input: PTTabBarProjectionInput) throws {
+        let transaction = tabBarState.dynamicSelection ?? PTTabBarDynamicSelectionTransaction()
+        try transaction.reconcile(ids: configs.map(\.dynamicIdentity), input: input)
+        tabBarState.dynamicSelection = transaction
+    }
+
     /// Updates the visual selection without invoking selection callbacks.
     /// Used by PTBaseTabBarViewController when UIKit changes selectedIndex
     /// programmatically.

@@ -45,6 +45,8 @@ public extension PTTabBarItemContent {
 @MainActor
 public struct PTTabBarItemConfig {
     public let title: String
+    // Optional stable business identity; existing callers retain controller-instance identity.
+    public let identifier: String?
     public let content: PTTabBarItemContent
     public let viewController: UIViewController
     // English: Optional per-item padding overrides the global content inset.
@@ -62,10 +64,30 @@ public struct PTTabBarItemConfig {
                 contentInsets: UIEdgeInsets? = nil,
                 contentOffset: UIOffset? = nil) {
         self.title = title
+        self.identifier = nil
         self.content = content
         self.viewController = viewController
         self.contentInsets = contentInsets
         self.contentOffset = contentOffset
+    }
+
+    public init(identifier: String,
+                title: String,
+                content: PTTabBarItemContent,
+                viewController: UIViewController,
+                contentInsets: UIEdgeInsets? = nil,
+                contentOffset: UIOffset? = nil) {
+        self.identifier = identifier
+        self.title = title
+        self.content = content
+        self.viewController = viewController
+        self.contentInsets = contentInsets
+        self.contentOffset = contentOffset
+    }
+
+    var dynamicIdentity: String {
+        if let identifier { return "explicit:" + identifier }
+        return "controller:" + String(describing: ObjectIdentifier(viewController))
     }
 }
 
