@@ -378,18 +378,20 @@ final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewD
         tableView.dataSource = self
         tableView.delegate = self
         tableView.register(PTTabBarDynamicMenuCell.self, forCellReuseIdentifier: "overflow")
-        tableView.translatesAutoresizingMaskIntoConstraints = false
         addSubview(tableView)
-        NSLayoutConstraint.activate([
-            tableView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: horizontalPadding),
-            tableView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -horizontalPadding),
-            tableView.topAnchor.constraint(equalTo: topAnchor, constant: verticalPadding),
-            tableView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -verticalPadding)
-        ])
         accessibilityViewIsModal = false
     }
 
     required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // Closing to zero height must never create negative table geometry.
+        let x = min(horizontalPadding, max(0, bounds.width / 2))
+        let y = min(verticalPadding, max(0, bounds.height / 2))
+        tableView.frame = CGRect(x: x, y: y, width: max(0, bounds.width - x * 2),
+                                 height: max(0, bounds.height - y * 2))
+    }
 
     private func rowHeight(_ row: PTTabBarDynamicMenuRow, width: CGFloat) -> CGFloat {
         let font = UIFont.preferredFont(forTextStyle: .body)
@@ -463,7 +465,6 @@ final class PTTabBarDynamicSurface: UIView {
     let actionButton = UIControl()
     private var actionContent: PTTabBarItemContent?
     private var actionContentConstraints: [NSLayoutConstraint] = []
-    private var actionContentInsets: CGFloat = 8
     private var animator: UIViewPropertyAnimator?
     private var generation: UInt64 = 0
     private var expanded = false
@@ -532,13 +533,12 @@ final class PTTabBarDynamicSurface: UIView {
     // Returns false instead of stealing a content view owned by another live item.
     @discardableResult
     func configureAction(content: PTTabBarItemContent?, placement: PTTabBarActionPlacement,
-                         title: String, contentInset: CGFloat = 8) -> Bool {
+                         title: String) -> Bool {
         if let content, let parent = content.view.superview, parent !== actionButton { return false }
         NSLayoutConstraint.deactivate(actionContentConstraints)
         actionContentConstraints.removeAll()
         actionContent?.view.removeFromSuperview()
         actionContent = content
-        actionContentInsets = contentInset.isFinite ? max(0, contentInset) : 8
         self.placement = placement
         actionSurface.isHidden = content == nil
         actionButton.isHidden = content == nil
@@ -604,6 +604,8 @@ final class PTTabBarDynamicSurface: UIView {
         actionButton.setNeedsLayout()
         actionButton.layoutIfNeeded()
         actionContent?.view.layoutIfNeeded()
+        menuView.setNeedsLayout()
+        menuView.layoutIfNeeded()
     }
 
     override func layoutSubviews() {

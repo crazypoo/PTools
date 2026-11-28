@@ -45,6 +45,37 @@ final class PTTabBarDynamicVisualTests: XCTestCase {
         XCTAssertEqual(surface.menuView.frame.height, 0)
     }
 
+    func testFourOverflowRowsFitWithoutScrollAndKeepActionContentVisible() {
+        let surface = PTTabBarDynamicSurface(frame: CGRect(x: 0, y: 0, width: 390, height: 400))
+        let content = PTTabBarImageContent(normal: UIImage(systemName: "plus.circle") ?? UIImage())
+        XCTAssertTrue(surface.configureAction(content: content, placement: .trailing, title: "Action"))
+        surface.menuView.apply(rows: [
+            .init(id: "3", title: "收藏", image: UIImage(systemName: "heart"), selected: false, badge: nil),
+            .init(id: "4", title: "订单", image: nil, selected: true, badge: .number(8)),
+            .init(id: "5", title: "消息", image: nil, selected: false, badge: nil),
+            .init(id: "6", title: "设置", image: nil, selected: false, badge: .number(12))
+        ])
+        surface.layoutIfNeeded()
+        let actionFrame = surface.actionButton.frame
+        XCTAssertGreaterThan(content.view.bounds.width, 0)
+        XCTAssertGreaterThan(content.view.bounds.height, 0)
+        XCTAssertTrue(content.view.superview === surface.actionButton)
+        XCTAssertTrue(surface.actionButton.superview === surface)
+        surface.transition(open: true, maxMenuHeight: 340, animated: false)
+        surface.menuView.tableView.layoutIfNeeded()
+        let table = surface.menuView.tableView
+        XCTAssertFalse(table.isScrollEnabled)
+        XCTAssertLessThanOrEqual(table.contentSize.height, table.bounds.height + 1)
+        XCTAssertEqual(table.adjustedContentInset, .zero)
+        XCTAssertEqual(table.indexPathsForVisibleRows?.count, 4)
+        XCTAssertEqual(surface.actionButton.frame, actionFrame)
+        XCTAssertGreaterThan(content.view.bounds.width, 0)
+        surface.reset()
+        XCTAssertEqual(surface.menuView.frame.height, 0)
+        XCTAssertEqual(table.frame.height, 0)
+        XCTAssertEqual(surface.actionButton.frame, actionFrame)
+    }
+
     func testActionDoesNotStealContentAndUsesIndependentControl() {
         let surface = PTTabBarDynamicSurface(frame: CGRect(x: 0, y: 0, width: 390, height: 300))
         let content = PTTabBarImageContent(normal: UIImage())
