@@ -848,13 +848,17 @@ final public class PTTabBarView: UIView {
         input.actionGap = 8
         let previous = tabBarState.dynamicSelection?.state.projection
         do {
-            try stageDynamicSelection(configs: dynamicConfigs, input: input)
+            let ids = dynamicConfigs.map(\.dynamicIdentity)
+            if tabBarState.dynamicSelection?.state.ids != ids || tabBarState.dynamicSelection?.state.input != input {
+                try stageDynamicSelection(configs: dynamicConfigs, input: input)
+            }
         } catch {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
         guard let transaction = tabBarState.dynamicSelection else { return }
-        if dynamicConfigs.indices.contains(currentIndex) {
+        if dynamicConfigs.indices.contains(currentIndex),
+           transaction.state.selectedID != dynamicConfigs[currentIndex].dynamicIdentity {
             transaction.synchronize(id: dynamicConfigs[currentIndex].dynamicIdentity)
         }
         let projection = transaction.state.projection
@@ -885,7 +889,8 @@ final public class PTTabBarView: UIView {
             if hasAction, let centerContent {
                 centerContent.view.snp.removeConstraints()
                 centerContent.view.removeFromSuperview()
-                _ = surface.configureAction(content: centerContent, placement: .trailing, title: centerTitle.isEmpty ? "Action" : centerTitle)
+                _ = surface.configureAction(content: centerContent, placement: .trailing,
+                                            title: centerTitle.isEmpty ? "Action" : centerTitle)
             }
             dynamicStack.axis = .horizontal
             dynamicStack.distribution = .fillEqually
@@ -1007,8 +1012,17 @@ final public class PTTabBarView: UIView {
         dynamicMenuVisibilityChanged?(true)
         dynamicChevron.image = UIImage(systemName: "chevron.down")
         surface.menuView.accessibilityViewIsModal = true
-        surface.transition(open: true, maxMenuHeight: max(0, surface.bounds.height - surface.rowHeight)) { [weak self] in
-            self?.tabBarState.dynamicSelection?.completeMenu(generation: token)
+        let safeTop = host.safeAreaLayoutGuide.layoutFrame.minY
+        let keyboardTop = keyboard.height > host.safeAreaInsets.bottom + 1 && keyboard.maxY <= row.minY
+            ? keyboard.maxY : safeTop
+        let limit = max(0, min(surface.bounds.height - surface.rowHeight, row.minY - max(safeTop, keyboardTop) - 8))
+        surface.transition(open: true, maxMenuHeight: limit) { [weak self, weak surface] in
+            guard let self, self.dynamicMenuOpen else { return }
+            self.tabBarState.dynamicSelection?.completeMenu(generation: token)
+            if let surface {
+                surface.menuView.layoutIfNeeded()
+                UIAccessibility.post(notification: .layoutChanged, argument: surface.menuView.tableView)
+            }
         }
     }
 

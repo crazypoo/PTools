@@ -75,6 +75,24 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
     }
 
+    // Preserve the configured Center visual when it becomes a trailing action.
+    // Reparenting must not restart a pending remote Lottie load.
+    func resumeDynamicActionPresentation() {
+        if dynamicRenderingSuspended {
+            latestSelected = true
+            setDynamicRenderingSuspended(false)
+        } else if !latestSelected {
+            setSelected(true, animated: false)
+        } else if lottieLoadTask == nil {
+            if lottieView.animation != nil, !lottieView.isHidden {
+                updateLottieMotionState()
+            } else if imageView.isHidden {
+                imageSet(media: selectedImage ?? normalImage)
+            }
+        }
+        container.setNeedsLayout()
+    }
+
     // TAB-035: the dynamic host may suspend detached content without changing legacy rendering.
     func setDynamicRenderingSuspended(_ value: Bool) {
         guard dynamicRenderingSuspended != value else { return }
