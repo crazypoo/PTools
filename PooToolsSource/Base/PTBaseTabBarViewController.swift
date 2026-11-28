@@ -232,6 +232,16 @@ open class PTBaseTabBarViewController: UITabBarController {
             $0.height.equalTo(CGFloat.kTabbarHeight_Total)
         }
         
+        ptCustomBar.dynamicMenuVisibilityChanged = { [weak self] open in
+            guard let self else { return }
+            if open {
+                self.accessoryContainerView.isHidden = true
+                self.accessoryContainerView.isUserInteractionEnabled = false
+            } else if !self.isTabBarGloballyHidden {
+                self.accessoryContainerView.isUserInteractionEnabled = true
+                self.refreshCurrentAccessoryViewIfNeeded()
+            }
+        }
         ptCustomBar.didSelectInsideIndex =  { [weak self] index in
             guard let self,
                   self.viewControllers?.indices.contains(index) == true else { return }
@@ -598,6 +608,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     private func updateTabBarMinimizeState(shouldMinimize: Bool, animated: Bool = true, force: Bool = false) {
         
         if isTabBarGloballyHidden && !force { return }
+        if ptCustomBar.dynamicMenuOpen && shouldMinimize { return }
         
         let stateChanged = (isTabBarMinimized != shouldMinimize)
         guard force || stateChanged else { return }
@@ -702,6 +713,7 @@ extension PTBaseTabBarViewController {
     }
     
     public func setTabBar(hidden: Bool, animated: Bool) {
+        if hidden { ptCustomBar.closeDynamicMenu(animated: false) }
         tabBarVisibilityGeneration &+= 1
         let generation = tabBarVisibilityGeneration
 
@@ -949,7 +961,7 @@ extension PTBaseTabBarViewController {
 extension PTBaseTabBarViewController {
     // 🌟 修复处 2：新增暴露给协议调用的即时刷新接口
     public func refreshCurrentAccessoryViewIfNeeded() {
-        guard let targetVC = currentContentViewController() else { return }
+        guard !ptCustomBar.dynamicMenuOpen, let targetVC = currentContentViewController() else { return }
         // 只有当全局没有隐藏 TabBar 时，才去主动切换卡槽内容
         if !isTabBarGloballyHidden {
             switchAccessoryView(to: targetVC.pt_tabBarAccessoryView, animated: true)

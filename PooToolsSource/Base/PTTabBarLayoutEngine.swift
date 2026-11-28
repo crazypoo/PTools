@@ -11,6 +11,13 @@ import UIKit
 
 @MainActor
 enum PTTabBarLayoutEngine {
+    // G1: the existing layout engine consumes the shared projection, not a second geometry owner.
+    static func slotProjection(ids: [String], selectedID: String?, rememberedID: String?,
+                               input: PTTabBarProjectionInput) throws -> PTTabBarSlotProjection {
+        try PTTabBarSlotProjection.resolve(ids: ids, selectedID: selectedID,
+                                           rememberedID: rememberedID, input: input)
+    }
+
     static func itemWidth(
         containerWidth: CGFloat,
         itemCount: Int,

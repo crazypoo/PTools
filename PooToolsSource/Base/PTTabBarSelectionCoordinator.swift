@@ -14,6 +14,14 @@ import PToolsCore
 @MainActor
 extension PTTabBarView {
 
+    // G1 staging boundary: create/reconcile the transaction using stable real identities.
+    // No callback or UIKit containment wiring until the G0 runtime gate is satisfied.
+    func stageDynamicSelection(configs: [PTTabBarItemConfig], input: PTTabBarProjectionInput) throws {
+        let transaction = tabBarState.dynamicSelection ?? PTTabBarDynamicSelectionTransaction()
+        try transaction.reconcile(ids: configs.map(\.dynamicIdentity), input: input)
+        tabBarState.dynamicSelection = transaction
+    }
+
     /// Updates the visual selection without invoking selection callbacks.
     /// Used by PTBaseTabBarViewController when UIKit changes selectedIndex
     /// programmatically.
@@ -26,6 +34,7 @@ extension PTTabBarView {
             items[currentIndex].restoreIconLayout()
         }
 
+        if currentIndex != index { closeDynamicMenu(animated: false) }
         currentIndex = index
         for (itemIndex, item) in items.enumerated() {
             item.isSelectedItem = itemIndex == index
@@ -40,6 +49,7 @@ extension PTTabBarView {
                 make.size.equalTo(items[index].itemImageSize())
             }
         }
+        refreshDynamicProjection()
         updateSelectionMaskFrame(to: index, animated: false)
     }
     
@@ -53,6 +63,7 @@ extension PTTabBarView {
 
         // 如果是重复点击
         if index == currentIndex {
+            closeDynamicMenu(animated: true)
             for i in items.indices {
                 items[i].isSelectedItem = i == index
             }
@@ -75,7 +86,9 @@ extension PTTabBarView {
             item.isSelectedItem = (i == index)
         }
 
+        closeDynamicMenu(animated: true)
         currentIndex = index
+        refreshDynamicProjection()
         // 🌟 触发底色游标的丝滑平移过渡
         updateSelectionMaskFrame(to: index, animated: true)
         // 4️⃣ 已选中
@@ -84,6 +97,18 @@ extension PTTabBarView {
         if userInitiated { PTFeedbackCenter.shared.emit(.selectionChanged) }
     }
     
+    // TAB-006: resolve the existing shared mask against a rendered slot, not the hidden item.
+    // Staged only: the actual slot host must be installed before invoking this path.
+    func dynamicSelectionFrame(id: String, projection: PTTabBarSlotProjection,
+                               anchors: [UIView], container: UIView) -> CGRect? {
+        guard let slot = projection.slot(for: id), anchors.indices.contains(slot),
+              anchors[slot].isDescendant(of: container) else { return nil }
+        let anchor = anchors[slot]
+        let frame = anchor.convert(anchor.bounds, to: container)
+        return PTTabBarLayoutEngine.selectionFrame(frame: frame,
+                         insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
+    }
+
     // 🌟 新增核心算法：追踪目标 Item 并执行 Frame 平移动画
     func updateSelectionMaskFrame(to index: Int,
                                   animated: Bool,
@@ -101,7 +126,7 @@ extension PTTabBarView {
         guard let stackView = targetItem.superview else { return }
         
         // 决定计算坐标系的参考层
-        let targetContainer = (glassBackgroundView.superview != nil) ? glassBackgroundView.contentView : self
+        let targetContainer = sharedSelectionMaskView.superview ?? self
         
         // 坐标系转换：把目标 Item 在 StackView 里的 frame 转换到当前参照层中
         let convertedFrame = stackView.convert(targetItem.frame, to: targetContainer)

@@ -1,0 +1,198 @@
+import UIKit
+import XCTest
+@testable import ptools
+
+// G0 / TAB-027: exercise the existing UIKit owner, not a mock selection model.
+// TAB-001: preserve the legacy public selection contract while probing >5 controllers.
+@MainActor
+final class PTTabBarSelectionIntegrationTests: XCTestCase {
+    @MainActor
+    private final class ProbeContent: PTTabBarItemContent {
+        let view = UIView()
+        func setSelected(_ selected: Bool, animated: Bool) {}
+    }
+
+    private func withHost(count: Int,
+                          centerAction: Bool,
+                          exercise: (PTBaseTabBarViewController, [UINavigationController], [UIViewController], UIWindow) -> Void) {
+        let host = PTBaseTabBarViewController()
+        host.adaptiveBarPresentationPolicy = .legacyClassic
+        let roots = (0..<count).map { index -> UIViewController in
+            let root = UIViewController()
+            root.title = "G0 tab \(index)"
+            root.view.backgroundColor = .systemBackground
+            root.view.accessibilityIdentifier = "g0-root-\(index)"
+            return root
+        }
+        let navigations: [UINavigationController] = roots.map {
+            host.configViewController(viewController: $0, title: $0.title ?? "")
+        }
+        let configs = zip(roots, navigations).map { root, navigation in
+            PTTabBarItemConfig(title: root.title ?? "",
+                               content: ProbeContent(),
+                               viewController: navigation)
+        }
+
+        // Match PTTestTabbarViewController's ordering: UIKit controllers first,
+        // then the custom item configuration, then callbacks.
+        host.loadViewIfNeeded()
+        host.configure(items: configs)
+        host.ptCustomBar.setup(configs: configs,
+                               layoutStyle: centerAction ? .centerRaised : .normal,
+                               centerContent: centerAction ? ProbeContent() : nil)
+        host.centerRaisedSet = centerAction
+
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        let priorKey = scene?.windows.first(where: { $0.isKeyWindow })
+        let window: UIWindow
+        if let scene {
+            window = UIWindow(windowScene: scene)
+        } else {
+            // An app-less XCTest runner may not attach a real scene. The
+            // visible-content assertions below must fail rather than pass
+            // merely because selectedIndex changed on an unattached controller.
+            window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        }
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+            priorKey?.makeKey()
+        }
+        settle(host)
+        XCTAssertEqual(host.viewControllers?.count, count)
+        XCTAssertEqual(host.ptCustomBar.items.count, count)
+        XCTAssertEqual(host.ptCustomBar.hasCenterAction, centerAction)
+        exercise(host, navigations, roots, window)
+    }
+
+    private func settle(_ host: PTBaseTabBarViewController) {
+        host.view.setNeedsLayout()
+        host.view.layoutIfNeeded()
+        // Allow UIKit to commit containment and non-animated navigation changes.
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+        host.view.layoutIfNeeded()
+    }
+
+    private func assertSelection(_ host: PTBaseTabBarViewController,
+                                 navigations: [UINavigationController],
+                                 index: Int,
+                                 visible: UIViewController,
+                                 window: UIWindow,
+                                 file: StaticString = #filePath,
+                                 line: UInt = #line) {
+        settle(host)
+        let context = "count=\(navigations.count), index=\(index), selected=\(host.selectedIndex), OS=\(UIDevice.current.systemVersion)"
+        XCTAssertEqual(host.selectedIndex, index, context, file: file, line: line)
+        XCTAssertTrue(host.selectedViewController === navigations[index], context, file: file, line: line)
+        XCTAssertFalse(host.selectedViewController === host.moreNavigationController, context, file: file, line: line)
+        XCTAssertEqual(host.ptCustomBar.currentIndex, index, context, file: file, line: line)
+        XCTAssertEqual(host.ptCustomBar.items.indices.filter { host.ptCustomBar.items[$0].isSelectedItem },
+                       [index], context, file: file, line: line)
+        XCTAssertTrue(host.viewControllers?.indices.contains(index) == true, context, file: file, line: line)
+        XCTAssertTrue(host.viewControllers?[index] === navigations[index], context, file: file, line: line)
+        XCTAssertTrue(navigations[index].visibleViewController === visible, context, file: file, line: line)
+        XCTAssertTrue(visible.tabBarController === host, context, file: file, line: line)
+        XCTAssertTrue(visible.viewIfLoaded?.window === window, "Visible-content host/More gate: \(context)", file: file, line: line)
+        XCTAssertTrue(visible.viewIfLoaded?.isDescendant(of: host.view) == true, context, file: file, line: line)
+        XCTAssertFalse(visible.viewIfLoaded?.isHidden ?? true, context, file: file, line: line)
+    }
+
+    private func verifyRoutes(count: Int, centerAction: Bool) {
+        withHost(count: count, centerAction: centerAction) { host, navigations, roots, window in
+            // All indices, including UIKit's usual overflow range, via both public routes.
+            for index in navigations.indices {
+                host.ptCustomBar.select(index, userInitiated: true)
+                assertSelection(host, navigations: navigations, index: index, visible: roots[index], window: window)
+            }
+            for index in navigations.indices.reversed() {
+                host.selectedIndex = index
+                assertSelection(host, navigations: navigations, index: index, visible: roots[index], window: window)
+                host.selectedViewController = navigations[index]
+                assertSelection(host, navigations: navigations, index: index, visible: roots[index], window: window)
+            }
+
+            // Every real controller receives a distinct stack; revisit all stacks,
+            // verify object identity and pop back to the original root.
+            let details = navigations.indices.map { index -> UIViewController in
+                host.ptCustomBar.select(index)
+                settle(host)
+                let detail = UIViewController()
+                detail.view.backgroundColor = .systemBackground
+                detail.view.accessibilityIdentifier = "g0-detail-\(index)"
+                navigations[index].pushViewController(detail, animated: false)
+                assertSelection(host, navigations: navigations, index: index, visible: detail, window: window)
+                return detail
+            }
+            for index in navigations.indices.reversed() {
+                host.ptCustomBar.select(index)
+                assertSelection(host, navigations: navigations, index: index, visible: details[index], window: window)
+                XCTAssertEqual(navigations[index].viewControllers.count, 2)
+                XCTAssertTrue(navigations[index].viewControllers.first === roots[index])
+                XCTAssertTrue(navigations[index].popViewController(animated: false) === details[index])
+                assertSelection(host, navigations: navigations, index: index, visible: roots[index], window: window)
+                XCTAssertEqual(navigations[index].viewControllers.count, 1)
+            }
+        }
+    }
+
+    func testSixRealControllersWithoutIndependentAction() {
+        verifyRoutes(count: 6, centerAction: false)
+    }
+
+    func testSevenRealControllersWithoutIndependentAction() {
+        verifyRoutes(count: 7, centerAction: false)
+    }
+
+    func testTwelveRealControllersWithoutIndependentAction() {
+        verifyRoutes(count: 12, centerAction: false)
+    }
+
+    func testSixRealControllersWithLegacyCenterAction() {
+        verifyRoutes(count: 6, centerAction: true)
+    }
+
+    func testSevenRealControllersWithLegacyCenterAction() {
+        verifyRoutes(count: 7, centerAction: true)
+    }
+
+    func testTwelveRealControllersWithLegacyCenterAction() {
+        verifyRoutes(count: 12, centerAction: true)
+    }
+
+    func testLegacyCallbacksAndCenterActionDoNotChangeControllerIdentity() {
+        withHost(count: 4, centerAction: true) { host, navigations, roots, window in
+            host.ptCustomBar.select(0)
+            var events: [String] = []
+            host.ptCustomBar.shouldSelectIndex = { index in
+                events.append("should:\(index)")
+                return index != 2
+            }
+            host.ptCustomBar.willSelectIndex = { events.append("will:\($0)") }
+            host.ptCustomBar.didSelectIndex = { events.append("did:\($0)") }
+            host.ptCustomBar.didTapCenter = { events.append("center") }
+
+            host.ptCustomBar.select(1)
+            XCTAssertEqual(events, ["should:1", "will:1", "did:1"])
+            assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
+            events.removeAll()
+            host.ptCustomBar.select(2)
+            XCTAssertEqual(events, ["should:2"])
+            assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
+            events.removeAll()
+            host.ptCustomBar.select(1)
+            XCTAssertEqual(events, ["did:1"])
+            events.removeAll()
+            host.ptCustomBar.triggerCenterAction()
+            XCTAssertEqual(events, ["center"])
+            assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
+            events.removeAll()
+            host.selectedIndex = 3
+            assertSelection(host, navigations: navigations, index: 3, visible: roots[3], window: window)
+            XCTAssertTrue(events.isEmpty, "Programmatic synchronization must not emit custom callbacks")
+        }
+    }
+}

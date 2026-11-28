@@ -10,6 +10,26 @@
 import UIKit
 
 public enum PTAdaptiveBarLayoutResolver {
+    // G1: derive a horizontal projection from the existing geometry. Vertical and system
+    // renderer ownership remain unchanged until TAB-015/029. No live caller is switched.
+    static func resolveHorizontalProjection(context: PTAdaptiveBarLayoutContext,
+                                            configuration: PTAdaptiveBarConfiguration,
+                                            navigationActionCount: Int,
+                                            tabItemIDs: [String], selectedTabID: String?,
+                                            rememberedID: String?, accessoryHeight: CGFloat = 0,
+                                            input: PTTabBarProjectionInput) throws -> PTTabBarSlotProjection? {
+        let geometry = resolve(context: context, configuration: configuration,
+                               navigationActionCount: navigationActionCount, tabItemIDs: tabItemIDs,
+                               selectedTabID: selectedTabID, accessoryHeight: accessoryHeight)
+        guard geometry.axis == .horizontalClassic else { return nil }
+        var resolved = input
+        let width = Double(geometry.tabItemsRect.width)
+        resolved.availableWidth = input.availableWidth.map { min($0, width) } ?? width
+        resolved.minimumTouchTarget = max(input.minimumTouchTarget, Double(configuration.minimumTouchTarget))
+        return try PTTabBarSlotProjection.resolve(ids: tabItemIDs, selectedID: selectedTabID,
+                                                  rememberedID: rememberedID, input: resolved)
+    }
+
     public static func resolve(context: PTAdaptiveBarLayoutContext,
                                configuration: PTAdaptiveBarConfiguration,
                                navigationActionCount: Int,
