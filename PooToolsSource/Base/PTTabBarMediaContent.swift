@@ -26,6 +26,8 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     private let appearance: PTTabBarAppearance
     private var lottieLoadTask: Task<Void, Never>?
     private var mediaGeneration = 0
+    private var dynamicRenderingSuspended = false
+    private var latestSelected = false
 
     public init(normal: Any,
                 selected: Any? = nil,
@@ -68,7 +70,23 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     }
 
     @MainActor public func setSelected(_ selected: Bool, animated: Bool) {
+        latestSelected = selected
+        guard !dynamicRenderingSuspended else { return }
         imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
+    }
+
+    // TAB-035: the dynamic host may suspend detached content without changing legacy rendering.
+    func setDynamicRenderingSuspended(_ value: Bool) {
+        guard dynamicRenderingSuspended != value else { return }
+        dynamicRenderingSuspended = value
+        if value {
+            mediaGeneration &+= 1
+            lottieLoadTask?.cancel()
+            lottieLoadTask = nil
+            lottieView.stop()
+        } else {
+            imageSet(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
+        }
     }
 
     // English: Native UIKit bars may tint automatic raster images; preserve ordinary assets while keeping explicit symbol modes.
@@ -176,7 +194,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     // 中文：开启“减弱动态效果”时停止 Lottie，允许动态效果时恢复播放。
     private func updateLottieMotionState() {
         guard lottieView.animation != nil else { return }
-        if UIAccessibility.isReduceMotionEnabled || lottieView.isHidden {
+        if dynamicRenderingSuspended || UIAccessibility.isReduceMotionEnabled || lottieView.isHidden {
             lottieView.stop()
         } else {
             lottieView.play()

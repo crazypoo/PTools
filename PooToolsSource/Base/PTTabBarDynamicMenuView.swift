@@ -46,7 +46,7 @@ final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewD
             tableView.topAnchor.constraint(equalTo: topAnchor),
             tableView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
-        accessibilityViewIsModal = true
+        accessibilityViewIsModal = false
     }
 
     required init?(coder: NSCoder) { nil }
@@ -63,7 +63,7 @@ final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewD
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { rows.count }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        max(52, UIFontMetrics.default.scaledValue(for: 44))
+        UITableView.automaticDimension
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -71,6 +71,8 @@ final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewD
         let row = rows[indexPath.row]
         var content = UIListContentConfiguration.cell()
         content.text = row.title.isEmpty ? NSLocalizedString("Tab", comment: "Overflow tab fallback") : row.title
+        content.textProperties.numberOfLines = 0
+        content.secondaryTextProperties.numberOfLines = 0
         content.image = row.image ?? UIImage(systemName: "circle")
         content.imageProperties.maximumSize = CGSize(width: 28, height: 28)
         if let badge = row.badge {

@@ -1,4 +1,7 @@
 import UIKit
+#if canImport(PToolsCore)
+import PToolsCore
+#endif
 
 // G2 staging surface: host supplies the existing bar row and selection mask.
 // The production PTTabBarView never installs this until G0/G1 are approved.
@@ -19,6 +22,17 @@ final class PTTabBarDynamicSurface: UIView {
     private var visualStyle: PTVisualStyle = .automatic
     private let rowHeight: CGFloat = 56
     var onAction: (() -> Void)?
+    var onEscape: (() -> Bool)?
+
+    override func accessibilityPerformEscape() -> Bool { onEscape?() ?? false }
+
+    // Host calls this on a trait/accessibility change; reuse the existing resolver.
+    func refreshMaterial() {
+        applyMaterial(style: visualStyle)
+        if UIAccessibility.isReduceMotionEnabled, animator != nil {
+            transition(open: expanded, maxMenuHeight: expandedHeight, animated: false)
+        }
+    }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
