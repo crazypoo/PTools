@@ -1317,6 +1317,8 @@ let package = Package(
         // English: Keep iOS-only quality targets for Core, UI, Network, list, navigation, media, and permission regression checks.
         // Español: Mantiene objetivos de calidad exclusivos de iOS para las regresiones de Core, UI, Network, listas, navegación, medios y permisos.
         // 中文：保留仅面向 iOS 的质量测试目标，覆盖 Core、UI、Network、列表、导航、媒体和权限回归。
+        .testTarget(name: "PToolsBluetoothTests", dependencies: ["PToolsBluetooth"], path: "Tests/PToolsBluetoothTests"),
+        .testTarget(name: "PooToolsMotionTests", dependencies: ["PooToolsMotion"], path: "Tests/PooToolsMotionTests"),
         .testTarget(name: "PToolsStudioProtocolCoreTests", dependencies: ["PToolsStudioProtocolCore"], path: "Tests/PToolsStudioProtocolCoreTests"),
         .testTarget(
             name: "PToolsCoreTests",

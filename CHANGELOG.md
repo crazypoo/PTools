@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- PToolsBluetooth：新增蓝牙系统状态、可抛错扫描、协商写长度、无响应写背压、确认式通知订阅及连接代际隔离；超时/取消按请求 token 隔离并在回调无法归属时关闭连接。保留旧公开入口。新增 PTDeviceMotionSession 手机轻姿态采样、零点校准及独立生命周期。真机与宿主验收见 `docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md`。
+
 版本唯一来源为根目录 `VERSION`；外部依赖构建阻断解决并完成宿主回归后再创建正式 tag。
 
 - PTLayout 5.67.1 专项记录：已撤销的全仓 SnapKit → PTLayout 迁移不重新执行；本轮只修复引擎语义、增加运行时 XCTest 和严格门禁，生产模块继续保留 `.snp` 兼容路径。
