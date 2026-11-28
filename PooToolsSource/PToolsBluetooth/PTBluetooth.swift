@@ -187,6 +187,8 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
     private var discoveredSnapshots: [String: PTDiscoveredPeripheral] = [:]
     private var generations: [String: UUID] = [:]
     private var quarantined: Set<String> = []
+    // RSSI callbacks have no request ID. After timeout/cancel, drain the old callback before another read.
+    private var rssiOutstanding: Set<String> = []
     private var pending = PTBluetoothRequestRegistry<Pending>()
     private var closingSubscriptions: [UUID: Task<Void, Never>] = [:]
     private var subscriptions: [String: Subscription] = [:]
@@ -336,6 +338,7 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
 
     private func invalidate(peer: String, error: Error) {
         generations.removeValue(forKey: peer)
+        rssiOutstanding.remove(peer)
         for k in pending.keys.filter({ pending[$0]?.peer == peer }) {
             complete(k, result: .failure(error))
         }
@@ -443,6 +446,18 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
             throw PTBluetoothError.characteristicUnavailable
         }
         return value
+    }
+
+    func readRSSI(identifier: String, generation: UUID, timeout: TimeInterval) async throws -> Int {
+        let peripheral = try connected(identifier, generation: generation)
+        guard !rssiOutstanding.contains(identifier) else { throw PTBluetoothError.operationFailed("RSSI callback pending") }
+        let data = try await perform(key:key(identifier,"rssi"),peer:identifier,timeout:timeout,disconnectOnFailure:false) {
+            rssiOutstanding.insert(identifier)
+            peripheral.readRSSI()
+        }
+        _ = try connected(identifier,generation:generation)
+        guard let byte = data.first,data.count == 1 else { throw PTBluetoothError.operationFailed("Invalid RSSI") }
+        return Int(Int8(bitPattern:byte))
     }
 
     func read(identifier: String, generation: UUID, service: PTBluetoothUUID, characteristic: PTBluetoothUUID, timeout: TimeInterval) async throws -> Data {
@@ -633,6 +648,15 @@ private final class PTCoreBluetoothDriver: NSObject, @preconcurrency CBCentralMa
         guard let services = peripheral.services, services.allSatisfy({ $0.characteristics != nil }) else { return }
         ready(peripheral)
     }
+    func peripheral(_ peripheral: CBPeripheral, didReadRSSI RSSI: NSNumber, error: Error?) {
+        let peer = peripheral.identifier.uuidString
+        guard generations[peer] != nil,!quarantined.contains(peer),rssiOutstanding.remove(peer) != nil else { return }
+        let k = key(peer,"rssi")
+        if let error { complete(k,result:.failure(error)); return }
+        let value = RSSI.intValue
+        guard (-127...0).contains(value) else { complete(k,result:.failure(PTBluetoothError.operationFailed("RSSI unavailable"))); return }
+        complete(k,result:.success(Data([UInt8(bitPattern:Int8(value))])))
+    }
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
         let peer = peripheral.identifier.uuidString
         guard generations[peer] != nil, !quarantined.contains(peer) else { return }
@@ -710,6 +734,14 @@ public actor PTBluetoothConnection {
     public func maximumWriteValueLength(withResponse: Bool = true) async throws -> Int {
         #if canImport(CoreBluetooth)
         return try await driver.maximumWriteLength(identifier: identifier, generation: generation, withResponse: withResponse)
+        #else
+        throw PTBluetoothError.unavailable
+        #endif
+    }
+    /// Read the current connected peripheral signal in dBm, not a cached scan sample.
+    public func readRSSI(timeout: TimeInterval = 3) async throws -> Int {
+        #if canImport(CoreBluetooth)
+        return try await driver.readRSSI(identifier:identifier,generation:generation,timeout:timeout)
         #else
         throw PTBluetoothError.unavailable
         #endif
