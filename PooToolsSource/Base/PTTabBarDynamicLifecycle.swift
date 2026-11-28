@@ -68,7 +68,6 @@ final class PTTabBarDynamicLifecycle {
     private weak var host: UIView?
     private weak var accessory: PTAccessoryContainerView?
     private weak var overflowControl: UIControl?
-    private weak var accessoryContent: UIView?
     let selection: PTTabBarDynamicSelectionTransaction
     private let shield = UIControl()
     private var menuLimit: CGFloat = 0
@@ -116,6 +115,17 @@ final class PTTabBarDynamicLifecycle {
         overflowControl.accessibilityTraits = .button
         updateAccessibility(open: false)
         return true
+    }
+
+    // The owner forwards accessibility/trait changes here; settle the logical
+    // and visual states together before updating the effect.
+    func refreshAccessibilityEnvironment() {
+        guard attached else { return }
+        if UIAccessibility.isReduceMotionEnabled || UIAccessibility.isReduceTransparencyEnabled {
+            close(animated: false, restoreFocus: false)
+        }
+        surface?.refreshMaterial()
+        refreshRows()
     }
 
     func refreshRows(revealSelection: Bool = false) {
@@ -213,7 +223,11 @@ final class PTTabBarDynamicLifecycle {
         surface?.menuView.accessibilityViewIsModal = false
         surface?.transition(open: false, maxMenuHeight: 0, animated: animated) { [weak self] in
             guard let self, self.selection.state.menu == .closed else { return }
-            self.restoreSuppressedAccessory()
+            if self.selection.state.hidden {
+                self.accessorySuppressed = false
+            } else {
+                self.restoreSuppressedAccessory()
+            }
             self.selection.setMinimized(self.latestMinimize)
             self.onMinimize?(self.selection.state.minimized)
             if wasActive && restoreFocus {
@@ -237,7 +251,6 @@ final class PTTabBarDynamicLifecycle {
     private func suppressAccessory() {
         guard let accessory, !accessorySuppressed else { return }
         accessorySuppressed = true
-        accessoryContent = accessory.subviews.first(where: { !$0.isHidden })
         accessory.isHidden = true
         accessory.isUserInteractionEnabled = false
     }
@@ -245,7 +258,6 @@ final class PTTabBarDynamicLifecycle {
     private func restoreSuppressedAccessory() {
         guard accessorySuppressed else { return }
         accessorySuppressed = false
-        accessoryContent = nil
         // Never unhide an old VC's accessory: the actual owner resolves the current one.
         restoreAccessory?()
     }

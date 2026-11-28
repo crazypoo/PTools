@@ -29,9 +29,8 @@ final class PTTabBarDynamicSurface: UIView {
     // Host calls this on a trait/accessibility change; reuse the existing resolver.
     func refreshMaterial() {
         applyMaterial(style: visualStyle)
-        if UIAccessibility.isReduceMotionEnabled, animator != nil {
-            transition(open: expanded, maxMenuHeight: expandedHeight, animated: false)
-        }
+        // The lifecycle owner settles any active transition before refreshing
+        // material, so the state machine's completion is never discarded.
     }
 
     override init(frame: CGRect) {
