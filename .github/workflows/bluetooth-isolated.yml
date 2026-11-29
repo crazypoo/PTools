@@ -1,0 +1,25 @@
+name: Bluetooth isolated Swift 6
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'PooToolsSource/PToolsBluetooth/**'
+      - 'Tests/PToolsBluetoothTests/**'
+      - 'Scripts/validate_bluetooth_isolated.sh'
+      - '.github/workflows/bluetooth-isolated.yml'
+  pull_request:
+    paths:
+      - 'PooToolsSource/PToolsBluetooth/**'
+      - 'Tests/PToolsBluetoothTests/**'
+      - 'Scripts/validate_bluetooth_isolated.sh'
+      - '.github/workflows/bluetooth-isolated.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bluetooth:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash Scripts/validate_bluetooth_isolated.sh
