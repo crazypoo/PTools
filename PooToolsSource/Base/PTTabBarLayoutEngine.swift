@@ -184,6 +184,19 @@ enum PTTabBarLayoutEngine {
         return min(half, CGFloat(count) * validSpacing(touchTarget))
     }
 
+    /// Prefer a title-free region; retain locked badge content if it cannot fit.
+    static func badgeRegion(slot: CGRect, title: CGRect?, badgeSize: CGSize,
+                            allowsCompression: Bool) -> CGRect {
+        let region = slot.insetBy(dx: 2, dy: 2)
+        guard region.width > 0, region.height > 0 else { return .zero }
+        guard let title, !title.isEmpty, title.intersects(region) else { return region }
+        let upper = CGRect(x: region.minX, y: region.minY, width: region.width,
+                           height: max(0, min(region.maxY, title.minY - 1) - region.minY))
+        if upper.height >= badgeSize.height && upper.width >= badgeSize.width { return upper }
+        if allowsCompression && upper.height > 0 && upper.width > 0 { return upper }
+        return region
+    }
+
     /// Clamp only the effective translation when the complete content group cannot fit.
     /// The input UIOffset remains immutable and is restored when space becomes available.
     static func fittedContentOffset(_ requested: UIOffset, slot: CGSize, group: CGSize) -> UIOffset {
