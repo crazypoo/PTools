@@ -146,6 +146,8 @@ public struct PTTabBarLayoutAppearance {
     public let tabbarTopLeft: CGFloat
     public let tabbarTopRight: CGFloat
     public let tabbarValueLabelColor: UIColor
+    /// Optional dedicated TabBar value font; nil retains the historical image-load font.
+    public let tabbarValueLabelFont: UIFont?
 
     public init(loadImageShowValueFont: UIFont = .systemFont(ofSize: 16),
                 tab26BottomSpacing: CGFloat = 15,
@@ -184,7 +186,8 @@ public struct PTTabBarLayoutAppearance {
                 tabSelectedMetailInsets: UIEdgeInsets? = nil,
                 tabSelectedMetailStyle: PTVisualStyle? = nil,
                 adaptiveConfiguration: PTTabBarAdaptiveConfiguration = .init(),
-                selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration = .init()) {
+                selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration = .init(),
+                tabbarValueLabelFont: UIFont? = nil) {
         self.adaptiveConfiguration = adaptiveConfiguration
         self.selectionAnimationConfiguration = selectionAnimationConfiguration
         self.loadImageShowValueFont = loadImageShowValueFont
@@ -226,6 +229,7 @@ public struct PTTabBarLayoutAppearance {
         self.tabbarTopLeft = tabbarTopLeft
         self.tabbarTopRight = tabbarTopRight
         self.tabbarValueLabelColor = tabbarValueLabelColor
+        self.tabbarValueLabelFont = tabbarValueLabelFont
     }
 
     public static var legacyDefault: PTTabBarLayoutAppearance {
@@ -267,7 +271,8 @@ public struct PTTabBarLayoutAppearance {
                                         tabSelectedMetailInsets: config.tabSelectedMetailInsets,
                                         tabSelectedMetailStyle: config.tabSelectedMetailStyle,
                                          adaptiveConfiguration: config.tabBarAdaptiveConfiguration,
-                                         selectionAnimationConfiguration: config.tabBarSelectionAnimationConfiguration)
+                                         selectionAnimationConfiguration: config.tabBarSelectionAnimationConfiguration,
+                                         tabbarValueLabelFont: config.hasExplicitTabBarValueLabelFont ? config.tabbarValueLabelFont : nil)
     }
 }
 
