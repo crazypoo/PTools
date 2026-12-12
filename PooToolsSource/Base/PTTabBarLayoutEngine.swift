@@ -33,6 +33,58 @@ enum PTTabBarLayoutEngine {
 
     static func validSpacing(_ value: CGFloat) -> CGFloat { value.isFinite ? max(0, value) : 0 }
 
+    struct SideInsets: Equatable {
+        let left: CGFloat
+        let right: CGFloat
+        var total: CGFloat { left + right }
+    }
+
+    static func sideInsets(width: CGFloat, safeLeft: CGFloat, safeRight: CGFloat,
+                           preferred: CGFloat, required: CGFloat,
+                           allowsCompression: Bool) -> SideInsets {
+        let desired = validSpacing(preferred)
+        guard width.isFinite, width > 0 else { return .init(left: desired, right: desired) }
+        let left = min(width, validSpacing(safeLeft))
+        let right = min(width - left, validSpacing(safeRight))
+        let remaining = width - left - right
+        let margin = allowsCompression
+            ? min(desired, max(0, (remaining - validSpacing(required)) / 2))
+            : min(desired, remaining / 2)
+        return .init(left: left + margin, right: right + margin)
+    }
+
+    /// On externally constrained standalone bars, protect the actual row
+    /// before reserving a floating gap, safe-bottom padding or content spacing.
+    struct RowInsets: Equatable {
+        let floatingGap: CGFloat
+        let top: CGFloat
+        let bottom: CGFloat
+    }
+
+    static func rowInsets(height: CGFloat, metrics: HorizontalMetrics,
+                          appearance: PTTabBarLayoutAppearance,
+                          hasGlassContainer: Bool, touchTarget: CGFloat) -> RowInsets {
+        let height = validSpacing(height)
+        let minimum = min(height, validSpacing(touchTarget))
+        let reserve = max(0, height - minimum)
+        let floating = min(reserve, metrics.floatingGap)
+        let safe = min(max(0, reserve - floating), metrics.classicSafeArea)
+        let availablePadding = max(0, reserve - floating - safe)
+        let top = validSpacing(appearance.tabTopSpacing)
+        let bottom = validSpacing(appearance.tabBottomSpacing)
+        let scale = top + bottom > 0 ? min(1, availablePadding / (top + bottom)) : 1
+        return .init(floatingGap: floating, top: top * scale,
+                     bottom: safe + bottom * scale + (hasGlassContainer ? 0 : floating))
+    }
+
+    /// Divide the rail around a centered action without overlapping either group.
+    static func railGroupLength(total: CGFloat, actionSize: CGFloat, count: Int,
+                                touchTarget: CGFloat) -> CGFloat {
+        guard count > 0 else { return 0 }
+        let half = max(0, (validSpacing(total) - validSpacing(actionSize)) / 2)
+        return min(half, CGFloat(count) * validSpacing(touchTarget))
+    }
+
     /// Clamp only the effective translation when the complete content group cannot fit.
     /// The input UIOffset remains immutable and is restored when space becomes available.
     static func fittedContentOffset(_ requested: UIOffset, slot: CGSize, group: CGSize) -> UIOffset {
