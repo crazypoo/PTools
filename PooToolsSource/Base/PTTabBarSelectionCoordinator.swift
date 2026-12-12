@@ -143,8 +143,18 @@ extension PTTabBarView {
     func repeatSelectionFeedback() {
         guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
               selectionAnimator == nil, minimizedCenterView.superview == nil else { return }
-        beginSelectionPress(at: currentIndex)
-        endSelectionPress()
+        let value = selectionAnimationConfiguration.pressedScale
+        let scale = value.isFinite ? min(1.15, max(0.85, value)) : 0.96
+        selectionPressActive = false
+        UIView.animateKeyframes(withDuration: 0.24, delay: 0,
+                                options: [.beginFromCurrentState, .allowUserInteraction]) {
+            UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.4) {
+                self.sharedMaskGlassView.transform = CGAffineTransform(scaleX: scale, y: scale)
+            }
+            UIView.addKeyframe(withRelativeStartTime: 0.4, relativeDuration: 0.6) {
+                self.sharedMaskGlassView.transform = .identity
+            }
+        }
     }
 
     func cancelSelectionPreview() {
@@ -245,9 +255,6 @@ extension PTTabBarView {
 
         cancelSelectionPreview()
         let wasMinimized = minimizedCenterView.superview != nil
-        if wasMinimized, currentIndex >= 0, currentIndex < items.count {
-            items[currentIndex].restoreIconLayout()
-        }
 
         if currentIndex != index { closeDynamicMenu(animated: false) }
         currentIndex = index
@@ -255,17 +262,7 @@ extension PTTabBarView {
             item.isSelectedItem = itemIndex == index
         }
 
-        if wasMinimized {
-            let selectedIcon = items[index].imageContent
-            items[index].detachContentForMinimize()
-            minimizedCenterView.addSubview(selectedIcon)
-            selectedIcon.snp.remakeConstraints { make in
-                make.center.equalToSuperview()
-                let size = PTTabBarLayoutEngine.fittedSize(contentSize: items[index].resolvedContentSize,
-                    inside: minimizedCenterView.bounds.size)
-                make.size.equalTo(size)
-            }
-        }
+        if wasMinimized { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
         updateSelectionMaskFrame(to: index, animated: false)
     }
@@ -311,6 +308,7 @@ extension PTTabBarView {
 
         closeDynamicMenu(animated: true)
         currentIndex = index
+        if minimizedCenterView.superview != nil { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
         // 🌟 触发底色游标的丝滑平移过渡
         updateSelectionMaskFrame(to: index, animated: true)
@@ -371,6 +369,7 @@ extension PTTabBarView {
         let cornerRadiusChanged = sharedSelectionMaskView.layer.cornerRadius != cornerRadius
             || sharedMaskGlassView.layer.cornerRadius != cornerRadius
         if !animated, selectionAnimator != nil, selectionTargetFrame == finalFrame { return }
+        if !animated, selectionPressActive, !frameChanged && !cornerRadiusChanged { return }
         let deformed = sharedMaskGlassView.transform != .identity || selectionTrailView.alpha > 0
         guard frameChanged || cornerRadiusChanged || deformed else { return }
         
