@@ -328,7 +328,18 @@ final public class PTTabBarView: UIView {
     }
     var selectionAnimator: UIViewPropertyAnimator?
     var selectionAnimationGeneration: UInt = 0
-    var selectionPreviewIndex: Int?
+    var selectionPreviewIndex: Int? {
+        didSet {
+            guard oldValue != selectionPreviewIndex else { return }
+            if let oldValue, items.indices.contains(oldValue) {
+                items[oldValue].setSelectionDragPreview(false, showFallbackSurface: false)
+            }
+            if let index = selectionPreviewIndex, items.indices.contains(index) {
+                items[index].setSelectionDragPreview(true,
+                    showFallbackSurface: !appearanceSnapshot.layout.tabSelectedMetail)
+            }
+        }
+    }
     lazy var selectionPanGesture: UIPanGestureRecognizer = {
         let gesture = UIPanGestureRecognizer(target: self, action: #selector(handleSelectionPan(_:)))
         gesture.maximumNumberOfTouches = 1
@@ -537,8 +548,7 @@ final public class PTTabBarView: UIView {
         setupGlassEffect()
         setupSharedSelectionMask() // 🌟 1. 优先初始化共享遮罩（保证在 StackView 底层）
         addGestureRecognizer(selectionPanGesture)
-        selectionPanGesture.isEnabled = appearanceSnapshot.layout.tabSelectedMetail &&
-            selectionAnimationConfiguration.allowsInteractiveDragging
+        selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
         setupStackView()
         setupShadow()
         setupCenterButton()
@@ -1798,20 +1808,14 @@ final public class PTTabBarView: UIView {
 
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard gestureRecognizer === selectionPanGesture else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
-        guard selectionAnimationConfiguration.allowsInteractiveDragging,
-              appearanceSnapshot.layout.tabSelectedMetail,
-              minimizedCenterView.superview == nil, !dynamicMenuOpen, !isHidden,
+        guard canTrackSelectionDrag,
               let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
         let velocity = pan.velocity(in: self)
         guard selectionUsesVerticalAxis ? abs(velocity.y) > abs(velocity.x) : abs(velocity.x) > abs(velocity.y) else { return false }
         let point = pan.location(in: self)
         let translation = pan.translation(in: self)
         let start = CGPoint(x: point.x - translation.x, y: point.y - translation.y)
-        return selectionDragIndices.contains { index in
-            let item = items[index]
-            return item.isDescendant(of: self) && !item.isHidden && item.alpha > 0.01 &&
-                item.bounds.contains(convert(start, to: item))
-        }
+        return selectionDragIndex(at: start) != nil
     }
 
     // MARK: - HitTest (支持凸起点击)
