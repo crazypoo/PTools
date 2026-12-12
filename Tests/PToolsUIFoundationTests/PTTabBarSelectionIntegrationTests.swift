@@ -470,4 +470,30 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertEqual(bar.currentIndex, 0)
     }
 
+
+    func testSetupRestoresTrackedBadgeByIdentityNotIndex() {
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70))
+        func configs(_ ids: [String]) -> [PTTabBarItemConfig] {
+            ids.map { id in
+                PTTabBarItemConfig(identifier: id, title: id,
+                    content: ProbeContent(), viewController: UIViewController())
+            }
+        }
+        bar.setup(configs: configs(["a", "b", "c"]))
+        bar.invalidateLayout()
+        bar.badge(index: 1, content: .number(7), badgeCanDrag: true)
+        let retiredMedia = bar.items[1].imageContent
+        bar.setup(configs: configs(["b", "a", "d"]))
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.items[0].imageContent.badge?.text, "7")
+        XCTAssertTrue(bar.items[0].imageContent.badgeConfig.canDragToDelete)
+        XCTAssertTrue(retiredMedia.badge?.isHidden == true)
+        XCTAssertNil(retiredMedia.badgeRemoveCallback)
+        XCTAssertTrue(bar.items[1].imageContent.badge == nil || bar.items[1].imageContent.badge?.isHidden == true)
+        bar.removeBadge(index: 0)
+        bar.setup(configs: configs(["b", "a"]))
+        bar.invalidateLayout()
+        XCTAssertTrue(bar.items[0].imageContent.badge == nil || bar.items[0].imageContent.badge?.isHidden == true)
+    }
+
 }
