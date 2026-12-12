@@ -195,4 +195,30 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
             XCTAssertTrue(events.isEmpty, "Programmatic synchronization must not emit custom callbacks")
         }
     }
+
+    func testLiquidSelectionInterruptionAndBlockedSelectionKeepCommittedIndex() {
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, tabSelectedMetailStyle: .classic)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70),
+                               appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<4).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.layoutIfNeeded()
+        bar.selectionAnimationConfiguration.style = .liquid
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        bar.shouldSelectIndex = { $0 != 3 }
+        bar.select(1)
+        bar.select(2)
+        bar.select(3)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(events, [1, 2])
+        bar.interruptSelectionAnimation()
+        bar.updateSelectionMaskFrame(to: 2, animated: false)
+        XCTAssertNil(bar.selectionAnimator)
+        XCTAssertNil(bar.selectionTargetFrame)
+        XCTAssertEqual(bar.sharedMaskGlassView.transform, .identity)
+    }
+
 }
