@@ -15,7 +15,13 @@ public enum PTTabBarSelectionAnimationStyle: Sendable, Equatable {
     case automatic, none, slide, spring, liquid
 }
 
-/// Animation policy only: explicit classic/material appearance always remains authoritative.
+/// Material used during interaction, independently of the persistent selected background.
+public enum PTTabBarInteractionSurfaceStyle: Sendable, Equatable {
+    case automatic, none, classic, material, glass
+}
+
+/// Motion and temporary interaction surface policy. The persistent selected
+/// background still uses the existing layout appearance and its overrides.
 public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var style: PTTabBarSelectionAnimationStyle = .automatic
     public var duration: TimeInterval = 0.35
@@ -26,6 +32,9 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
         if #available(iOS 26.0, *) { return true }
         return false
     }()
+    public var interactionSurfaceStyle: PTTabBarInteractionSurfaceStyle = .automatic
+    public var allowsTransientSelectionSurface = true
+    public var interactionSurfaceFadeDuration: TimeInterval = 0.2
     public var allowsMorphing = true
     public var maximumStretchScale: CGFloat = 1.12
     public var allowsHapticFeedback = true
@@ -43,11 +52,41 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
 @MainActor
 extension PTTabBarView {
 
+    var hasPersistentSelectionSurface: Bool { appearanceSnapshot.layout.tabSelectedMetail }
+
+    var allowsTransientSelectionSurface: Bool {
+        selectionAnimationConfiguration.allowsTransientSelectionSurface &&
+        selectionAnimationConfiguration.interactionSurfaceStyle != .none
+    }
+
+    var hasSelectionSurface: Bool { hasPersistentSelectionSurface || allowsTransientSelectionSurface }
+
+    var interactionSelectionVisualStyle: PTVisualStyle {
+        guard allowsTransientSelectionSurface else { return selectedSurfaceVisualStyle }
+        switch selectionAnimationConfiguration.interactionSurfaceStyle {
+        case .none: return selectedSurfaceVisualStyle
+        case .classic: return .classic
+        case .material: return .material
+        case .glass: return .glass
+        case .automatic:
+            if let explicit = appearanceSnapshot.layout.tabSelectedMetailStyle { return explicit }
+            if !hasPersistentSelectionSurface {
+                if #available(iOS 26.0, *) { return .glass }
+            }
+            return selectedSurfaceVisualStyle
+        }
+    }
+
+    private var renderedSelectionVisualStyle: PTVisualStyle {
+        if hasPersistentSelectionSurface && !selectionInteractionActive { return selectedSurfaceVisualStyle }
+        return interactionSelectionVisualStyle
+    }
+
     var resolvedSelectionAnimationStyle: PTTabBarSelectionAnimationStyle {
         if selectionAnimationConfiguration.style != .automatic { return selectionAnimationConfiguration.style }
         #if compiler(>=6.2)
         if #available(iOS 26.0, *),
-           selectedSurfaceVisualStyle == .automatic || selectedSurfaceVisualStyle == .glass {
+           interactionSelectionVisualStyle == .automatic || interactionSelectionVisualStyle == .glass {
             return .liquid
         }
         #endif
@@ -56,8 +95,10 @@ extension PTTabBarView {
 
     func refreshSelectionMaterial() {
         selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
+        guard hasSelectionSurface, selectionFusionView.superview === sharedSelectionMaskView else { return }
+        let visualStyle = renderedSelectionVisualStyle
         let color = appearanceSnapshot.layout.tabSelectedMetailColor
-        PTVisualStyleResolver.apply(to: sharedMaskGlassView, style: selectedSurfaceVisualStyle,
+        PTVisualStyleResolver.apply(to: sharedMaskGlassView, style: visualStyle,
             blurStyle: .systemUltraThinMaterialDark, fallbackColor: color,
             interactive: resolvedSelectionAnimationStyle == .liquid)
         #if compiler(>=6.2)
@@ -83,14 +124,70 @@ extension PTTabBarView {
         #endif
         selectionFusionView.effect = nil
         selectionTrailView.effect = nil
-        let morphSolid = selectedSurfaceVisualStyle == .classic && resolvedSelectionAnimationStyle == .liquid
-        sharedSelectionMaskView.backgroundColor = morphSolid ? .clear : color
+        let morphSolid = resolvedSelectionAnimationStyle == .liquid
+        // The effect view already owns its solid fallback color; avoid
+        // compositing the same translucent tint twice.
+        sharedSelectionMaskView.backgroundColor = .clear
         sharedSelectionMaskView.clipsToBounds = !morphSolid
     }
 
     private var permitsLiquidMotion: Bool {
         resolvedSelectionAnimationStyle == .liquid && !UIAccessibility.isReduceMotionEnabled &&
-            appearanceSnapshot.layout.tabSelectedMetail
+            hasSelectionSurface
+    }
+
+    private var canPresentSelectionSurface: Bool {
+        hasSelectionSurface && sharedSelectionMaskView.superview != nil &&
+        minimizedCenterView.superview == nil && !isHidden && !dynamicMenuOpen &&
+        !items.isEmpty
+    }
+
+    /// A single surface is reused across all phases. Only its active material
+    /// and idle visibility change. No per-frame effect allocation.
+    func beginSelectionInteraction() {
+        guard canPresentSelectionSurface else { return }
+        selectionFadeAnimator?.stopAnimation(true)
+        selectionFadeAnimator = nil
+        sharedSelectionMaskView.layer.removeAllAnimations()
+        let previousStyle = renderedSelectionVisualStyle
+        selectionInteractionActive = true
+        if previousStyle != renderedSelectionVisualStyle { refreshSelectionMaterial() }
+        sharedSelectionMaskView.alpha = 1
+        sharedSelectionMaskView.isHidden = false
+    }
+
+    func settleSelectionSurface(animated: Bool) {
+        selectionFadeAnimator?.stopAnimation(true)
+        selectionFadeAnimator = nil
+        let previousStyle = renderedSelectionVisualStyle
+        selectionInteractionActive = false
+        if previousStyle != renderedSelectionVisualStyle { refreshSelectionMaterial() }
+        if hasPersistentSelectionSurface && canPresentSelectionSurface {
+            sharedSelectionMaskView.alpha = 1
+            sharedSelectionMaskView.isHidden = false
+            return
+        }
+        let value = selectionAnimationConfiguration.interactionSurfaceFadeDuration
+        let duration = value.isFinite ? min(1, max(0, value)) : 0.2
+        guard animated, duration > 0, !UIAccessibility.isReduceMotionEnabled,
+              canPresentSelectionSurface, !sharedSelectionMaskView.isHidden else {
+            sharedSelectionMaskView.isHidden = true
+            sharedSelectionMaskView.alpha = minimizedCenterView.superview == nil ? 1 : 0
+            return
+        }
+        let generation = selectionAnimationGeneration
+        let animator = UIViewPropertyAnimator(duration: duration, curve: .easeOut) {
+            self.sharedSelectionMaskView.alpha = 0
+        }
+        selectionFadeAnimator = animator
+        animator.addCompletion { [weak self, weak animator] _ in
+            guard let self, self.selectionAnimationGeneration == generation,
+                  self.selectionFadeAnimator === animator else { return }
+            self.selectionFadeAnimator = nil
+            self.sharedSelectionMaskView.isHidden = true
+            self.sharedSelectionMaskView.alpha = 1
+        }
+        animator.startAnimation()
     }
 
     static func selectionStretch(velocity: CGFloat, configuration: PTTabBarSelectionAnimationConfiguration) -> CGFloat {
@@ -132,10 +229,14 @@ extension PTTabBarView {
     }
 
     func beginSelectionPress(at index: Int) {
-        guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
+        guard permitsLiquidMotion, canPresentSelectionSurface,
+              selectionAnimationConfiguration.allowsPressFeedback,
               selectionDisplayIndex(for: currentIndex) == index,
-              selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
-              !dynamicMenuOpen, selectionAnimator == nil else { return }
+              selectionDragIndices.contains(index),
+              selectionPreviewIndex == nil, selectionAnimator == nil else { return }
+        interruptSelectionAnimation()
+        updateSelectionMaskFrame(to: currentIndex, animated: false)
+        beginSelectionInteraction()
         selectionPressActive = true
         let transform = pressedSelectionTransform
         UIView.animate(withDuration: 0.12, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
@@ -146,18 +247,33 @@ extension PTTabBarView {
     func endSelectionPress() {
         guard selectionPressActive else { return }
         selectionPressActive = false
-        guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil else { return }
-        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.16,
-                       delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
-            self.sharedMaskGlassView.transform = .identity
+        guard selectionPreviewIndex == nil, selectionAnimator == nil else { return }
+        if UIAccessibility.isReduceMotionEnabled {
+            sharedMaskGlassView.transform = .identity
+            settleSelectionSurface(animated: false)
+            return
         }
+        selectionFeedbackActive = true
+        let generation = selectionAnimationGeneration
+        UIView.animate(withDuration: 0.16, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction], animations: {
+            self.sharedMaskGlassView.transform = .identity
+        }, completion: { [weak self] _ in
+            guard let self, self.selectionAnimationGeneration == generation else { return }
+            self.selectionFeedbackActive = false
+            self.settleSelectionSurface(animated: true)
+        })
     }
 
     func repeatSelectionFeedback() {
-        guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
-              selectionAnimator == nil, minimizedCenterView.superview == nil else { return }
+        guard permitsLiquidMotion, canPresentSelectionSurface,
+              selectionAnimationConfiguration.allowsPressFeedback,
+              selectionAnimator == nil else { return }
+        interruptSelectionAnimation()
+        updateSelectionMaskFrame(to: currentIndex, animated: false)
+        beginSelectionInteraction()
         let transform = pressedSelectionTransform
-        selectionPressActive = false
+        selectionFeedbackActive = true
+        let generation = selectionAnimationGeneration
         UIView.animateKeyframes(withDuration: 0.24, delay: 0,
                                 options: [.beginFromCurrentState, .allowUserInteraction], animations: {
             UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.4) {
@@ -166,15 +282,19 @@ extension PTTabBarView {
             UIView.addKeyframe(withRelativeStartTime: 0.4, relativeDuration: 0.6) {
                 self.sharedMaskGlassView.transform = .identity
             }
-        }, completion: nil)
+        }, completion: { [weak self] _ in
+            guard let self, self.selectionAnimationGeneration == generation else { return }
+            self.selectionFeedbackActive = false
+            self.settleSelectionSurface(animated: true)
+        })
     }
 
     func cancelSelectionPreview() {
         let hadPreview = selectionPreviewIndex != nil
+        let hadInteraction = selectionPressActive || selectionFeedbackActive || selectionInteractionActive
         selectionPreviewIndex = nil
         selectionReleaseVelocity = 0
-        endSelectionPress()
-        if hadPreview {
+        if hadPreview || hadInteraction {
             interruptSelectionAnimation()
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
         }
@@ -224,11 +344,11 @@ extension PTTabBarView {
             abs((vertical ? $1.frame.midY : $1.frame.midX) - (vertical ? point.y : point.x))
         }) else { return false }
         if selectionPreviewIndex == nil {
-            endSelectionPress()
-            interruptSelectionAnimation()
+            interruptSelectionAnimation(preservingSurface: true)
+            beginSelectionInteraction()
         }
         selectionPreviewIndex = nearest.index
-        guard appearanceSnapshot.layout.tabSelectedMetail,
+        guard hasSelectionSurface,
               let host = sharedSelectionMaskView.superview else { return true }
         let frame = PTTabBarLayoutEngine.selectionFrame(frame: convert(nearest.frame, to: host),
             insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
@@ -288,8 +408,10 @@ extension PTTabBarView {
         if selectionAnimator == nil { updateSelectionMaskFrame(to: currentIndex, animated: true) }
     }
 
-    func interruptSelectionAnimation() {
+    func interruptSelectionAnimation(preservingSurface: Bool = false) {
         selectionAnimationGeneration &+= 1
+        selectionFadeAnimator?.stopAnimation(true)
+        selectionFadeAnimator = nil
         if let animator = selectionAnimator {
             let presentationFrame = sharedSelectionMaskView.layer.presentation()?.frame
             animator.stopAnimation(true)
@@ -298,9 +420,11 @@ extension PTTabBarView {
         }
         selectionTargetFrame = nil
         selectionPressActive = false
+        selectionFeedbackActive = false
         sharedMaskGlassView.layer.removeAllAnimations()
         sharedMaskGlassView.transform = .identity
         selectionTrailView.isHidden = true
+        if !preservingSurface { settleSelectionSurface(animated: false) }
     }
 
     // G1 staging boundary: create/reconcile the transaction using stable real identities.
@@ -325,6 +449,7 @@ extension PTTabBarView {
             selectionRequestGeneration == request && items.indices.contains(index) && items[index] === targetItem
         }
         cancelSelectionPreview()
+        interruptSelectionAnimation()
         let wasMinimized = minimizedCenterView.superview != nil
 
         if currentIndex != index { closeDynamicMenu(animated: false) }
@@ -431,9 +556,8 @@ extension PTTabBarView {
     func updateSelectionMaskFrame(to index: Int,
                                   animated: Bool,
                                   ensuringLayout: Bool = true) {
-        guard appearanceSnapshot.layout.tabSelectedMetail,
-              index >= 0,
-              index < items.count else { return }
+        guard hasSelectionSurface,
+              index >= 0, index < items.count else { return }
         
         guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
               sharedSelectionMaskView.superview != nil else { return }
@@ -469,9 +593,17 @@ extension PTTabBarView {
         let cornerRadiusChanged = sharedSelectionMaskView.layer.cornerRadius != cornerRadius
             || sharedMaskGlassView.layer.cornerRadius != cornerRadius
         if !animated, selectionAnimator != nil, selectionTargetFrame == finalFrame { return }
-        if !animated, selectionPressActive, !frameChanged && !cornerRadiusChanged { return }
+        if !animated, (selectionPressActive || selectionFeedbackActive || selectionFadeAnimator != nil),
+           !frameChanged && !cornerRadiusChanged { return }
         let deformed = sharedMaskGlassView.transform != .identity || !selectionTrailView.isHidden
-        guard frameChanged || cornerRadiusChanged || deformed else { return }
+        guard frameChanged || cornerRadiusChanged || deformed else {
+            if animated && selectionInteractionActive {
+                settleSelectionSurface(animated: true)
+            } else if !animated && !selectionInteractionActive && selectionFadeAnimator == nil {
+                settleSelectionSurface(animated: false)
+            }
+            return
+        }
         
         let layoutUpdates = {
             self.sharedSelectionMaskView.frame = finalFrame
@@ -489,9 +621,11 @@ extension PTTabBarView {
             layoutUpdates()
             sharedMaskGlassView.transform = .identity
             selectionTrailView.isHidden = true
+            settleSelectionSurface(animated: false)
             return
         }
-        interruptSelectionAnimation()
+        interruptSelectionAnimation(preservingSurface: true)
+        beginSelectionInteraction()
         let damping = config.allowsBounce ? (config.damping.isFinite ? min(1, max(0.1, config.damping)) : 0.75) : 1
         let animator: UIViewPropertyAnimator
         if style == .slide {
@@ -521,6 +655,7 @@ extension PTTabBarView {
             self.selectionTargetFrame = nil
             self.sharedMaskGlassView.transform = .identity
             self.selectionTrailView.isHidden = true
+            self.settleSelectionSurface(animated: true)
         }
         animator.startAnimation()
     }
