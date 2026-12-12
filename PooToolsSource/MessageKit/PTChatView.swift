@@ -339,8 +339,12 @@ public class PTChatView: UIView {
             return cell
         }
         view.collectionViewDidScroll = { [weak self] _ in self?.refreshVisibleMessages() }
-        view.collectionWillDisplay = { [weak self] _, _, _, _ in self?.requestVisibilityRefresh() }
+        view.collectionWillDisplay = { [weak self] _, cell, _, _ in
+            (cell as? PTChatBaseCell)?.willDisplayMessage()
+            self?.requestVisibilityRefresh()
+        }
         view.collectionDidEndDisplay = { [weak self] _, cell, _, _ in
+            (cell as? PTChatBaseCell)?.didEndMessageDisplay()
             guard let self else { return }
             if let voice = cell as? PTChatVoiceCell, self.configuration.stopVoiceOnEndDisplay {
                 voice.stopPlaying()

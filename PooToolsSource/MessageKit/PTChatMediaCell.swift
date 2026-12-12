@@ -28,7 +28,8 @@ public class PTChatMediaCell: PTChatBaseCell {
 
     private var loadGeneration = 0
     private var downloadGeneration = 0
-    private var thumbnailTask: Task<Void, Never>?
+    private static let thumbnailBroker = PTChatResourceBroker<UIImage>(maximumActive: 2)
+    private var thumbnailToken: UUID?
 
     public var cellModel: PTChatListModel! {
         didSet {
@@ -74,8 +75,8 @@ public class PTChatMediaCell: PTChatBaseCell {
         super.prepareForReuse()
         loadGeneration += 1
         downloadGeneration += 1
-        thumbnailTask?.cancel()
-        thumbnailTask = nil
+        Self.thumbnailBroker.cancel(thumbnailToken)
+        thumbnailToken = nil
         contentImageView.cancelImageLoad()
         contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
         mediaPlayImageView.removeTargerAndAction()
@@ -113,8 +114,8 @@ public class PTChatMediaCell: PTChatBaseCell {
     private func updateCellModel(cellModel: PTChatListModel) {
         loadGeneration += 1
         downloadGeneration += 1
-        thumbnailTask?.cancel()
-        thumbnailTask = nil
+        Self.thumbnailBroker.cancel(thumbnailToken)
+        thumbnailToken = nil
         contentImageView.cancelImageLoad()
         contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
         mediaPlayImageView.removeTargerAndAction()
@@ -148,8 +149,10 @@ public class PTChatMediaCell: PTChatBaseCell {
     private func checkAndLoadMediaContent(cellModel: PTChatListModel, generation: Int) {
         guard let msgContent = cellModel.msgContent else {
             self.contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
+            updateResourceState(.failed)
             return
         }
+        updateResourceState(.loading)
         checkIsVideo(msgContent: msgContent, generation: generation)
     }
 
@@ -168,6 +171,7 @@ public class PTChatMediaCell: PTChatBaseCell {
             handlePHAsset(asset)
         } else {
             self.contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
+            updateResourceState(.failed)
         }
     }
 
@@ -181,6 +185,7 @@ public class PTChatMediaCell: PTChatBaseCell {
                                                                 height: chatConfiguration.imageMessageImageHeight),
                                              loadFinish: { [weak self] _ in
                                                  guard let self, self.loadGeneration == generation else { return }
+                                                 self.updateResourceState(.ready)
                                              })
         } else {
             needLoadVideo = true
@@ -193,40 +198,41 @@ public class PTChatMediaCell: PTChatBaseCell {
     private func handleAVPlayerItem(_ avItem: AVPlayerItem, generation: Int) {
         self.mediaPlayImageView.isHidden = false
         self.mediaPlayImageView.isUserInteractionEnabled = true
-        avItem.generateThumbnail(maximumSize: CGSize(width: self.chatConfiguration.mediaMessageVideoWidth,
-                                                     height: self.chatConfiguration.mediaMessageVideoHeight)) { [weak self] image in
-            PTMainActorBridge.perform { [weak self] in
-                guard let self, self.loadGeneration == generation else { return }
-                self.contentImageView.image = image ?? PTAppBaseConfig.share.defaultEmptyImage
-            }
-        }
+        handleAVAsset(avItem.asset, generation: generation)
     }
 
     private func handleAVAsset(_ avAsset: AVAsset, generation: Int) {
-        self.mediaPlayImageView.isHidden = false
-        self.mediaPlayImageView.isUserInteractionEnabled = true
-        let maximumSize = CGSize(width: chatConfiguration.mediaMessageVideoWidth,
-                                 height: chatConfiguration.mediaMessageVideoHeight)
-        thumbnailTask = Task { @MainActor [weak self] in
-            let image = await PTVideoThumbnailService.image(
-                for: avAsset,
-                frameNumber: 1,
-                maximumSize: maximumSize
-            )
-            guard !Task.isCancelled,
-                  let self,
-                  self.loadGeneration == generation else { return }
+        mediaPlayImageView.isHidden = false
+        mediaPlayImageView.isUserInteractionEnabled = false
+        let size = chatConfiguration.contentSize(for: outputModel, containerWidth: Self.adaptiveContainerWidth(for: contentView))
+        let assetKey = (avAsset as? AVURLAsset)?.url.absoluteString ?? String(describing: ObjectIdentifier(avAsset))
+        let key = "\(assetKey)|\(size.width)|\(size.height)"
+        thumbnailToken = Self.thumbnailBroker.request(key: key, start: { finish in
+            let task = Task { @MainActor in
+                let image = await PTVideoThumbnailService.image(for: avAsset, frameNumber: 1, maximumSize: size)
+                finish(Task.isCancelled ? nil : image)
+            }
+            return { task.cancel() }
+        }, completion: { [weak self] image in
+            guard let self, self.loadGeneration == generation else { return }
+            self.thumbnailToken = nil
             self.contentImageView.image = image ?? PTAppBaseConfig.share.defaultEmptyImage
-            self.thumbnailTask = nil
-        }
+            self.updateResourceState(image == nil ? .failed : .ready)
+            self.contentImageView.accessibilityLabel = image == nil ? "Video preview unavailable" : "Video preview"
+        })
     }
 
     private func handlePHAsset(_ asset: PHAsset) {
         self.mediaPlayImageView.isHidden = true
         self.mediaPlayImageView.isUserInteractionEnabled = false
+        let generation = loadGeneration
         self.contentImageView.loadImage(contentData: asset,
             targetSize: CGSize(width: chatConfiguration.imageMessageImageWidth,
-                               height: chatConfiguration.imageMessageImageHeight))
+                               height: chatConfiguration.imageMessageImageHeight),
+            loadFinish: { [weak self] _ in
+                guard let self, self.loadGeneration == generation else { return }
+                self.updateResourceState(.ready)
+            })
     }
 
     private func videoUrlLoad(url: String, generation: Int) {
@@ -240,6 +246,7 @@ public class PTChatMediaCell: PTChatBaseCell {
                                            autoCacheVideo: false) { [weak self] item in
             guard let self, self.loadGeneration == generation else { return }
             self.contentImageView.image = item.coverImage ?? PTAppBaseConfig.share.defaultEmptyImage
+            self.updateResourceState(item.coverImage == nil ? .failed : .ready)
         } videoReady: { [weak self] item in
             guard let self, self.loadGeneration == generation else { return }
             self.videoCacheURL = item.localVideoURL
@@ -293,6 +300,21 @@ public class PTChatMediaCell: PTChatBaseCell {
         })
     }
     
+    public override func didEndMessageDisplay() {
+        guard resourceState == .loading, loadingView.superview == nil else { return }
+        loadGeneration += 1
+        Self.thumbnailBroker.cancel(thumbnailToken)
+        thumbnailToken = nil
+        contentImageView.cancelImageLoad()
+        updateResourceState(.cancelled)
+    }
+
+    public override func willDisplayMessage() {
+        if resourceState == .cancelled, let model = outputModel {
+            checkAndLoadMediaContent(cellModel: model, generation: loadGeneration)
+        }
+    }
+
     func mediaPlayButtonImageSet() {
         if let _ = self.videoCacheURL {
             mediaPlayImageView.setImage(self.chatConfiguration.mediaPlayButton, for: .normal)

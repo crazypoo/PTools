@@ -54,6 +54,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private var receiptLayoutSignature: String?
     // Data model
     public var outputModel: PTChatListModel!
+    public private(set) var resourceState: PTChatResourceState = .idle
+    open func updateResourceState(_ state: PTChatResourceState) { resourceState = state }
     private weak var lifecycleModel: PTChatListModel?
 
     /// Hooks for custom cells. Do not load content in layout-only or receipt-only hooks.
@@ -155,6 +157,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         super.prepareForReuse()
         if let model = lifecycleModel { didUnbindMessage(model) }
         lifecycleModel = nil
+        updateResourceState(.idle)
         expirationTask?.cancel()
         expirationTask = nil
         waitImageView.removeTargerAndAction()

@@ -24,30 +24,53 @@ public class PTChatFileCell: PTChatBaseCell {
 
     private var fileInfoGeneration = 0
     private static var fileInfoCache: [URL: (size: UInt64, expiry: TimeInterval)] = [:]
-    private static var fileInfoWaiters: [URL: [(UInt64) -> Void]] = [:]
+    private static let broker = PTChatResourceBroker<UInt64>(maximumActive: 4)
+    private var resourceToken: UUID?
     internal static func clearFileInfoCache() { fileInfoCache.removeAll() }
 
-    private static func queryFileSize(_ url: URL, completion: @escaping (UInt64) -> Void) {
+    private static func queryFileSize(_ url: URL, completion: @escaping @MainActor (UInt64?) -> Void) -> UUID? {
         let now = ProcessInfo.processInfo.systemUptime
-        if let entry = fileInfoCache[url], entry.expiry > now { completion(entry.size); return }
-        if fileInfoWaiters[url] != nil { fileInfoWaiters[url]?.append(completion); return }
-        fileInfoWaiters[url] = [completion]
-        url.getFileSizeOnline { size in
-            Task { @MainActor in
-                let callbacks = PTChatFileCell.fileInfoWaiters.removeValue(forKey: url) ?? []
-                if size > 0 {
-                    if PTChatFileCell.fileInfoCache.count >= 128 { PTChatFileCell.fileInfoCache.removeAll() }
-                    PTChatFileCell.fileInfoCache[url] = (size, ProcessInfo.processInfo.systemUptime + 60)
-                }
-                callbacks.forEach { $0(size) }
-            }
+        if let entry = fileInfoCache[url], entry.expiry > now {
+            completion(entry.size)
+            return nil
         }
+        return broker.request(key: url.absoluteString, start: { finish in
+            let task = Task { @MainActor in
+                let size: UInt64?
+                if url.isFileURL {
+                    size = await Task.detached(priority: .utility) {
+                        let keys: Set<URLResourceKey> = [.fileSizeKey, .isRegularFileKey]
+                        guard let values = try? url.resourceValues(forKeys: keys),
+                              values.isRegularFile == true, let bytes = values.fileSize, bytes >= 0 else { return nil as UInt64? }
+                        return UInt64(bytes)
+                    }.value
+                } else if ["http", "https"].contains(url.scheme?.lowercased() ?? "") {
+                    var request = URLRequest(url: url)
+                    request.httpMethod = "HEAD"
+                    request.timeoutInterval = 15
+                    if let (_, response) = try? await URLSession.shared.data(for: request),
+                       let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+                       response.expectedContentLength >= 0 {
+                        size = UInt64(response.expectedContentLength)
+                    } else { size = nil }
+                } else { size = nil }
+                guard !Task.isCancelled else { finish(nil); return }
+                if let size, !url.isFileURL {
+                    if fileInfoCache.count >= 128 { fileInfoCache.removeAll() }
+                    fileInfoCache[url] = (size, ProcessInfo.processInfo.systemUptime + 60)
+                }
+                finish(size)
+            }
+            return { task.cancel() }
+        }, completion: completion)
     }
 
     public var cellModel: PTChatListModel! {
         didSet {
             guard let cellModel else { return }
             fileInfoGeneration += 1
+            Self.broker.cancel(resourceToken)
+            resourceToken = nil
             setBaseSubviews(cellModel: cellModel)
             dataContentSets(cellModel: cellModel)
         }
@@ -78,6 +101,8 @@ public class PTChatFileCell: PTChatBaseCell {
     public override func prepareForReuse() {
         super.prepareForReuse()
         fileInfoGeneration += 1
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
         fileNameInfo.attributedText = nil
         cellModel = nil
     }
@@ -114,6 +139,7 @@ public class PTChatFileCell: PTChatBaseCell {
 
         updateFileLayout(cellModel)
         if let url = extractURL(from: cellModel.msgContent) { updateFileInfo(with: url) }
+        else { updateResourceState(.failed); fileNameInfo.text = "File unavailable" }
         resetSubviewsFrame(cellModel: cellModel)
     }
 
@@ -152,17 +178,29 @@ public class PTChatFileCell: PTChatBaseCell {
         fileInfoGeneration += 1
         let generation = fileInfoGeneration
 
-        if url.isFileURL, FileManager.default.fileExists(atPath: url.path) {
-            // 本地文件
-            let fileSizeString = FileManager.pt.fileOrDirectorySize(path: url.path)
-            setFileInfo(name: url.lastPathComponent, size: fileSizeString)
-        } else {
-            // 在线文件大小
-            Self.queryFileSize(url) { [weak self] fileSize in
-                guard let self, self.fileInfoGeneration == generation else { return }
-                let fileSizeString = FileManager.pt.covertUInt64ToString(with: fileSize)
-                self.setFileInfo(name: url.lastPathComponent, size: fileSizeString)
-            }
+        updateResourceState(.loading)
+        setFileInfo(name: url.lastPathComponent, size: "…")
+        resourceToken = Self.queryFileSize(url) { [weak self] fileSize in
+            guard let self, self.fileInfoGeneration == generation else { return }
+            self.resourceToken = nil
+            self.updateResourceState(fileSize == nil ? .failed : .ready)
+            let size = fileSize.map { FileManager.pt.covertUInt64ToString(with: $0) } ?? "—"
+            self.setFileInfo(name: url.lastPathComponent, size: size)
+            self.fileNameInfo.accessibilityLabel = url.lastPathComponent + ", " + size
+        }
+    }
+
+    public override func didEndMessageDisplay() {
+        guard resourceState == .loading else { return }
+        fileInfoGeneration += 1
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
+        updateResourceState(.cancelled)
+    }
+
+    public override func willDisplayMessage() {
+        if resourceState == .cancelled, let model = outputModel, let url = extractURL(from: model.msgContent) {
+            updateFileInfo(with: url)
         }
     }
 

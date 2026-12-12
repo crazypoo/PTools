@@ -24,7 +24,8 @@ public class PTChatMapCell: PTChatBaseCell {
     internal static func clearSnapshotCache() { snapshotCache.removeAllObjects() }
 
     private var mapGeneration = 0
-    private var snapshotter: MKMapSnapshotter?
+    private static let broker = PTChatResourceBroker<UIImage>(maximumActive: 2)
+    private var resourceToken: UUID?
 
     public var cellModel:PTChatListModel! {
         didSet {
@@ -53,8 +54,8 @@ public class PTChatMapCell: PTChatBaseCell {
     public override func prepareForReuse() {
         super.prepareForReuse()
         mapGeneration += 1
-        snapshotter?.cancel()
-        snapshotter = nil
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
         appleMap.image = PTAppBaseConfig.share.defaultEmptyImage
         cellModel = nil
     }
@@ -70,8 +71,8 @@ public class PTChatMapCell: PTChatBaseCell {
     // 更新 cellModel 时的逻辑
     private func updateCellModel(cellModel: PTChatListModel) {
         mapGeneration += 1
-        snapshotter?.cancel()
-        snapshotter = nil
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
         appleMap.image = PTAppBaseConfig.share.defaultEmptyImage
         setBaseSubviews(cellModel: cellModel)
         updateConstraintsForCellModel(cellModel)
@@ -113,7 +114,11 @@ public class PTChatMapCell: PTChatBaseCell {
         default:
             location = nil
         }
-        guard let location, CLLocationCoordinate2DIsValid(location) else { return }
+        guard let location, CLLocationCoordinate2DIsValid(location) else {
+            updateResourceState(.failed)
+            appleMap.accessibilityLabel = "Map unavailable"
+            return
+        }
         setBaseMapView(location2D: location, generation: generation)
     }
 
@@ -140,9 +145,7 @@ public class PTChatMapCell: PTChatBaseCell {
 
     private func setBaseMapView(location2D:CLLocationCoordinate2D, generation: Int) {
         let pinImage = self.chatConfiguration.mapCellPinImage
-        let annotationView = MKAnnotationView(annotation: nil, reuseIdentifier: nil)
-        annotationView.image = pinImage
-        annotationView.centerOffset = CGPoint(x: 0,y: -pinImage.size.height / 2)
+        let pinOffset = CGPoint(x: pinImage.size.width / 2, y: pinImage.size.height)
         
         let snapshotOptions = MKMapSnapshotter.Options()
         let configuredSpan = chatConfiguration.span
@@ -152,41 +155,54 @@ public class PTChatMapCell: PTChatBaseCell {
         snapshotOptions.region = MKCoordinateRegion(center: location2D, span: span)
         snapshotOptions.showsBuildings = self.chatConfiguration.showBuilding
         snapshotOptions.pointOfInterestFilter = self.chatConfiguration.showsPointsOfInterest ? .includingAll : .excludingAll
-        snapshotOptions.size = CGSize(width: self.chatConfiguration.mapMessageImageWidth,
-                                      height: self.chatConfiguration.mapMessageImageHeight)
+        snapshotOptions.size = chatConfiguration.contentSize(for: outputModel, containerWidth: Self.adaptiveContainerWidth(for: contentView))
         snapshotOptions.traitCollection = traitCollection
         let key = "\(location2D.latitude)|\(location2D.longitude)|\(span.latitudeDelta)|\(span.longitudeDelta)|\(snapshotOptions.size)|\(chatConfiguration.showBuilding)|\(chatConfiguration.showsPointsOfInterest)|\(traitCollection.userInterfaceStyle.rawValue)|\(traitCollection.displayScale)|\(ObjectIdentifier(pinImage))" as NSString
         if let cached = Self.snapshotCache.object(forKey: key) {
             appleMap.image = cached
+            updateResourceState(.ready)
+            appleMap.accessibilityLabel = "Map"
             return
         }
-        let snapShotter = MKMapSnapshotter(options: snapshotOptions)
-        snapshotter = snapShotter
-        snapShotter.start { [weak self] snapshot, error in
-            guard let self,
-                  self.mapGeneration == generation,
-                  let snapshot,
-                  error == nil else {
-              return
+        updateResourceState(.loading)
+        appleMap.accessibilityLabel = "Loading map"
+        resourceToken = Self.broker.request(key: key as String, start: { finish in
+            let snapshotter = MKMapSnapshotter(options: snapshotOptions)
+            let task = Task { @MainActor in
+                guard let snapshot = try? await snapshotter.start(), !Task.isCancelled else {
+                    finish(nil)
+                    return
+                }
+                let point = snapshot.point(for: location2D)
+                let image = UIGraphicsImageRenderer(size: snapshotOptions.size).image { _ in
+                    snapshot.image.draw(at: .zero)
+                    pinImage.draw(at: CGPoint(x: point.x - pinOffset.x, y: point.y - pinOffset.y))
+                }
+                let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 1
+                PTChatMapCell.snapshotCache.setObject(image, forKey: key, cost: cost)
+                finish(image)
             }
+            return { task.cancel(); snapshotter.cancel() }
+        }, completion: { [weak self] image in
+            guard let self, self.mapGeneration == generation else { return }
+            self.resourceToken = nil
+            self.appleMap.image = image ?? PTAppBaseConfig.share.defaultEmptyImage
+            self.updateResourceState(image == nil ? .failed : .ready)
+            self.appleMap.accessibilityLabel = image == nil ? "Map unavailable" : "Map"
+        })
+    }
 
-            var point = snapshot.point(for: location2D)
-            point.x -= annotationView.bounds.size.width / 2
-            point.y -= annotationView.bounds.size.height / 2
-            point.x += annotationView.centerOffset.x
-            point.y += annotationView.centerOffset.y
+    public override func didEndMessageDisplay() {
+        guard resourceState == .loading else { return }
+        mapGeneration += 1
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
+        updateResourceState(.cancelled)
+    }
 
-            let renderer = UIGraphicsImageRenderer(size: snapshotOptions.size)
-            let image = renderer.image { _ in
-                snapshot.image.draw(at: .zero)
-                annotationView.image?.draw(at: point)
-            }
-            self.appleMap.image = image
-            let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 1
-            Self.snapshotCache.setObject(image, forKey: key, cost: cost)
-            if self.snapshotter === snapShotter {
-                self.snapshotter = nil
-            }
+    public override func willDisplayMessage() {
+        if resourceState == .cancelled, let model = outputModel {
+            configureMapContent(cellModel: model, generation: mapGeneration)
         }
     }
 }

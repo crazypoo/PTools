@@ -23,6 +23,9 @@ public class PTChatVoiceCell: PTChatBaseCell {
     internal var requestPlayback: (() -> Void)?
     private var playAfterLoad = false
     private var durationLoading = false
+    private struct AudioInfo { let duration: Float; let url: URL }
+    private static let broker = PTChatResourceBroker<AudioInfo>(maximumActive: 3)
+    private var audioToken: UUID?
 
     public var cellModel:PTChatListModel! {
         didSet {
@@ -96,6 +99,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
     public override func prepareForReuse() {
         super.prepareForReuse()
         audioGeneration += 1
+        Self.broker.cancel(audioToken)
+        audioToken = nil
         requestPlayback = nil
         durationLoading = false
         playAfterLoad = false
@@ -173,6 +178,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
     // 配置音频内容
     func configureContent(cellModel: PTChatListModel) {
         audioGeneration += 1
+        Self.broker.cancel(audioToken)
+        audioToken = nil
         let generation = audioGeneration
         progressTask?.cancel()
         progressTask = nil
@@ -193,29 +200,52 @@ public class PTChatVoiceCell: PTChatBaseCell {
         
         if let url = audioURL {
             durationLoading = true
+            updateResourceState(.loading)
             durationLabel.text = "…"
             durationLabel.accessibilityLabel = nil
-            PTAudioService.shared.fetchDuration(for: url, completion: { [weak self] duration, url in
-                PTMainActorBridge.perform { [weak self] in
-                    guard let self, self.audioGeneration == generation else { return }
-                    self.durationLoading = false
-                    self.audioDuration = duration
-                    self.audioCachePath = url
-                    self.durationLabel.text = duration.floatToPlayTimeString()
-                    self.durationLabel.accessibilityLabel = self.durationLabel.text
-                    if self.playAfterLoad, let url {
-                        self.playAfterLoad = false
-                        self.startAudioPlayback(from: url)
-                    } else if url == nil {
-                        self.playAfterLoad = false
-                        self.playButton.isSelected = false
-                        self.durationLabel.text = "—"
+            audioToken = Self.broker.request(key: url.absoluteString, start: { finish in
+                PTAudioService.shared.fetchDuration(for: url, completion: { duration, local in
+                    PTMainActorBridge.perform {
+                        finish(local.map { AudioInfo(duration: duration, url: $0) })
                     }
+                })
+                // The shared audio service cannot cancel an individual subscriber.
+                return nil
+            }, completion: { [weak self] info in
+                guard let self, self.audioGeneration == generation else { return }
+                self.audioToken = nil
+                self.durationLoading = false
+                self.audioDuration = info?.duration ?? 0
+                self.audioCachePath = info?.url
+                self.durationLabel.text = info.map { $0.duration.floatToPlayTimeString() } ?? "—"
+                self.durationLabel.accessibilityLabel = info == nil ? "Audio unavailable" : self.durationLabel.text
+                self.updateResourceState(info == nil ? .failed : .ready)
+                if self.playAfterLoad, let url = info?.url {
+                    self.playAfterLoad = false
+                    self.startAudioPlayback(from: url)
+                } else if info == nil {
+                    self.playAfterLoad = false
+                    self.playButton.isSelected = false
                 }
             })
-        }
+        } else { updateResourceState(.failed) }
     }
-    
+
+    public override func didEndMessageDisplay() {
+        guard resourceState == .loading, chatConfiguration.stopVoiceOnEndDisplay else { return }
+        audioGeneration += 1
+        Self.broker.cancel(audioToken)
+        audioToken = nil
+        durationLoading = false
+        playAfterLoad = false
+        playButton.isSelected = false
+        updateResourceState(.cancelled)
+    }
+
+    public override func willDisplayMessage() {
+        if resourceState == .cancelled, let model = outputModel { configureContent(cellModel: model) }
+    }
+
     // 播放音频
     func startAudioPlayback(from url: URL) {
         if self.isPaused {
