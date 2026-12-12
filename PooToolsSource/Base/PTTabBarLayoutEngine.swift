@@ -12,7 +12,7 @@ import UIKit
 @MainActor
 enum PTTabBarLayoutEngine {
     /// Resolve the horizontal bar from the owning host, not device family.
-    /// The floating gap is a portion of the actual safe area, never a second deduction.
+    /// Reserve the configured floating gap without reducing the usable row below its minimum.
     struct HorizontalMetrics: Equatable {
         let containerHeight: CGFloat
         let surfaceHeight: CGFloat
@@ -25,8 +25,8 @@ enum PTTabBarLayoutEngine {
         let safe = safeBottom.isFinite ? max(0, safeBottom) : 0
         let row = minimumRowHeight.isFinite ? max(44, minimumRowHeight) : 49
         let configuredGap = appearance.tab26BottomSpacing.isFinite ? max(0, appearance.tab26BottomSpacing) : 0
-        let gap = appearance.tab26Mode ? min(safe, configuredGap) : 0
-        let total = row + safe
+        let gap = appearance.tab26Mode ? configuredGap : 0
+        let total = row + max(safe, gap)
         return .init(containerHeight: total, surfaceHeight: total - gap,
                      floatingGap: gap, classicSafeArea: appearance.tab26Mode ? 0 : safe)
     }
