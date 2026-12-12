@@ -53,8 +53,13 @@ enum PTTabBarLayoutEngine {
         let translation = safeContentOffset(offset)
         let title = titleHeight.isFinite ? max(0, titleHeight) : 0
         let gap = spacing.isFinite ? max(0, spacing) : 0
-        let available = CGSize(width: max(0, slot.width - abs(translation.horizontal) * 2),
-                               height: max(0, slot.height - abs(translation.vertical) * 2 - title - gap))
+        let availableHeight = max(0, slot.height - title - gap)
+        // Keep at least the smaller of the preferred media size and an 18pt
+        // budget when the slot permits it; excessive offsets are clamped later.
+        let minWidth = min(slot.width, min(18, max(0, preferred.width)))
+        let minHeight = min(availableHeight, min(18, max(0, preferred.height)))
+        let available = CGSize(width: max(minWidth, slot.width - abs(translation.horizontal) * 2),
+                               height: max(minHeight, availableHeight - abs(translation.vertical) * 2))
         return fittedSize(contentSize: preferred, inside: available)
     }
 
