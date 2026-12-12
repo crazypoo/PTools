@@ -98,7 +98,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 037 | I | 数字/文本/红点极限降级策略 | allowsBadgeCompression：超限数字/文本显示红点，原内容保持，扩宽后恢复 |
 | 038 | I | RTL Badge 与选择指示器联动 | Badge 按 effectiveUserInterfaceLayoutDirection 锚定；Overflow Indicator 原物理方向语义保留 |
 | 039 | I | 暗黑/透明度/材质变化重渲染 | 局部 style/contrast/Dynamic Type/方向变化观察、Reduce Transparency/Motion 联动刷新 |
-| 040 | P | 视觉截图对比基线 | 原有几何截图 XCTest 保留；本轮新增 renderer/RTL action frame 测试；实际附件和 native glass 对比待采集 |
+| 040 | P | 视觉截图对比基线 | 截图生成 XCTest 已有；新 CI 将分别留存 iPhone/iPad xcresult，未取得实际截图及原生光学对比 |
 
 ### Advanced
 
@@ -121,14 +121,14 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 |---|---|---|---|
 | 051 | I | 窗口几何变化触发重新布局 | 现有 transition/布局回调 + 新签名 |
 | 052 | P | macOS 小窗口运行时复现与验证 | 增加极窄窗口及 Center/Rail 容量回归用例；macOS 宿主现场未运行 |
-| 053 | P | iPad 分屏/Stage Manager | 新增非对称窗口/跨轴恢复、Accessory 安全区代码与测试；iPad/Stage Manager 现场未运行 |
+| 053 | P | iPad 分屏/Stage Manager | 新增 iPad simulator 独立测试矩阵；实际分屏、Stage Manager 和真机尚待验证 |
 | 054 | I | 多语言刷新及标题重新测量 | 本地化标题、centerTitle 真正读写覆盖与局部字体行高刷新，旧 API 和媒体身份保留 |
 | 055 | I | RTL 及物理 Offset 方向 | 局部布局方向观察、物理 Offset/RTL Badge 语义保留，Demo 可切换 LTR/RTL |
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
-| 057 | P | Swift 6 类型检查及并发审计 | 修复 endSelectionPress 中未定义 animated 引用；最新专项 CI 48963767584 queued，尚无 Apple SDK 类型检查结论 |
-| 058 | P | CocoaPods/SPM 源文件归属兼容 | 继续复用现有文件；最新 SwiftPM matrix 48963006903 queued，CocoaPods lint 未运行 |
+| 057 | P | Swift 6 类型检查及并发审计 | 旧提交 567d0e5 的 Apple runner Swift 源码语法检查通过；尚未进行完整类型检查，最新代码对应 CI 48964809340 queued |
+| 058 | P | CocoaPods/SPM 源文件归属兼容 | 旧 CI 通过 SwiftPM ownership/iOS 17 manifest 检查；本轮增加独立构建契约及 Tabbar CocoaPods subspec lint job，尚无实际通过结果 |
 | 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
-| 060 | P | 完整迁移文档及发布验证 | 补充极端约束优先级、选中回调重入及取消手势语义；尚缺实际发布验证 |
+| 060 | P | 完整迁移文档及发布验证 | 增加可复现的精确提交 worktree 测试、iPad/分发命令及验收证据规则；尚未完成发布验证 |
 
 ### Native Glass
 
@@ -184,10 +184,10 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 3 个回归用例：required 超大媒体保留标题、取消拖动/拦截/正常提交、回调重入保护 |
-| 097 | P | 全交互状态与回调测试 | 修复被取消的拖动不能再次提交、回调重入代际检查、Badge 旧身份校验及无可用高度时禁止展开菜单；新增状态回归，尚未取得真实触摸注入和全模式执行证据 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 最新代码 567d0e5c606d658ec981e70eb0bc30a256c3838d 对应专项 CI 48963767584 queued；未获得 XCTest 或编译通过证据 |
-| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 此前 SwiftPM full module matrix 48963006903 在本轮开始时仍 queued；CocoaPods lint 未执行 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增自定义媒体选中回调重入、Rail/Mini 取消预览两个 XCTest；CI 必须验证全部八个指定测试套件存在 |
+| 097 | P | 全交互状态与回调测试 | 补充同步/主动选中经过菜单和媒体回调的重入保护、嵌套 pending 状态恢复；两项新增回归，真实触摸及全模式运行仍未验证 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 48963767584 失败于 Package Test Scheme 发现（语法与 manifest 检查已通过）；已修复隔离工作树测试入口，最新 48964809340 queued，尚无编译/XCTest 通过证据 |
+| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 新增 iPhone/iPad 与独立 CocoaPods Tabbar subspec lint job；48964809340 queued，SwiftPM full matrix 48964508160 queued，无分发通过证据 |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
 ## Compatibility and migration (round 2)
@@ -265,6 +265,28 @@ let layout = PTTabBarLayoutAppearance(
 - Fixed an out-of-scope `animated` reference in `endSelectionPress()`. No Apple SDK compilation result is available yet.
 - Three additional XCTest cases cover oversized required custom content, cancelled/blocked/accepted drag releases and nested selection callbacks. They are source changes only until the runner executes them.
 
+## Round 6: CI entry repair and remaining callback regressions
+
+- Run [48963767584](https://github.com/crazypoo/PTools/actions/runs/48963767584) reached the Apple SDK runner. Its Swift syntax step and package ownership/iOS 17 manifest check passed. Its regression command stopped with `BLOCKED: set PTTABBAR_TEST_SCHEME to the discovered package test scheme` before compilation or XCTest. This is not a successful build.
+- The repository has both an example Xcode project/workspace and a Swift package. The corrected test script creates a disposable detached worktree of HEAD and moves only its root-level example project/workspace out of the package root. The original checkout is untouched. It prints discovered schemes, chooses the manifest-named package scheme or explicit override, and retains the actual destination and test case tree. Tracked edits must be committed first, so that the recorded SHA matches the source under test.
+- The scoped workflow now contains iPhone and iPad simulator jobs plus a separate Tabbar CocoaPods lint/distribution contract job. An iPad simulator run alone is not proof of Stage Manager or split-view support.
+- Selection request generation is checked after menu callbacks and each custom content selection callback. A nested transaction must not be overwritten by the older transaction; nested pending state is restored on return. Added two targeted integration XCTest cases.
+- Latest scoped run [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) is queued at this record (code and test SHA `4775d866e4a0e27d8554811ed6e5276f7aa5ae28`). Previous matrix [48964508160](https://github.com/crazypoo/PTools/actions/runs/48964508160) is queued. No test result is assumed.
+
+### Local repeatable gates
+
+From a clean, committed feature-branch checkout on macOS with Xcode:
+
+```bash
+QUALITY_REPORT_DIR=/tmp/pttools-tabbar-iphone PTTABBAR_SIMULATOR_FAMILY=iPhone bash Scripts/CI/test_tabbar_dynamic.sh
+QUALITY_REPORT_DIR=/tmp/pttools-tabbar-ipad PTTABBAR_SIMULATOR_FAMILY=iPad bash Scripts/CI/test_tabbar_dynamic.sh
+bash Scripts/validate_build_entries.sh
+bash Scripts/validate_distribution_parity.sh
+pod lib lint PooTools.podspec --subspec=Tabbar --allow-warnings --skip-tests
+```
+
+The test gate requires nonzero executed cases, zero failures and skips, and evidence of all eight requested test suites. Archive the SHA, toolchain, destination, xcodebuild logs, xcresult and lint output. Physical devices, optical recordings and Instruments evidence remain separate release gates.
+
 ## Verification
 
 Run on macOS/Xcode with iOS Simulator installed:
@@ -275,7 +297,7 @@ git switch feature/pt-tabbar-adaptive-001-100
 bash Scripts/CI/test_tabbar_dynamic.sh
 ```
 
-The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit test has been executed in the current environment. Latest code under test: `567d0e5c606d658ec981e70eb0bc30a256c3838d`; [PTTabBar Adaptive 48963767584](https://github.com/crazypoo/PTools/actions/runs/48963767584) was queued at inspection. The earlier [SwiftPM full module matrix 48963006903](https://github.com/crazypoo/PTools/actions/runs/48963006903) was queued at the beginning of round 5. This documentation-only change does not alter source test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
+The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit XCTest execution has yet been confirmed. The prior Apple runner passed syntax and manifest checks but failed before compilation at scheme discovery. The latest scoped run [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) was queued at inspection, testing `4775d866e4a0e27d8554811ed6e5276f7aa5ae28`. This documentation-only change does not alter source test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
 
 ## Remaining priority
 
