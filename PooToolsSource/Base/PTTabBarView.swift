@@ -1477,10 +1477,21 @@ final public class PTTabBarView: UIView {
         let byID = Dictionary(uniqueKeysWithValues: dynamicConfigs.enumerated().map { ($0.element.dynamicIdentity, $0.offset) })
         let indices = projection.visibleIDs.compactMap { byID[$0] }
         let representative = projection.representativeID.flatMap { byID[$0] }
-        if previous != projection {
+        if previous != projection || (dynamicMenuOpen && transaction.state.menu == .closed) {
             cancelSelectionPreview()
             interruptSelectionAnimation()
-            if dynamicMenuOpen { closeDynamicMenu(animated: false) }
+            if dynamicMenuOpen {
+                let request = selectionRequestGeneration
+                closeDynamicMenu(animated: false)
+                // A callback may synchronously change the selection or configuration.
+                guard selectionRequestGeneration == request,
+                      tabBarState.dynamicSelection === transaction,
+                      transaction.state.projection == projection,
+                      dynamicConfiguration == input.configuration else {
+                    setNeedsLayout()
+                    return
+                }
+            }
         }
         if dynamicSurface == nil {
             removeClassicScrollFallback()
