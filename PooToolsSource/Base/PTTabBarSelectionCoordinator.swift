@@ -20,7 +20,12 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var style: PTTabBarSelectionAnimationStyle = .automatic
     public var duration: TimeInterval = 0.35
     public var damping: CGFloat = 0.75
-    public var allowsInteractiveDragging = false
+    /// Match the system's drag-to-select interaction on iOS 26 and later.
+    /// Assign false explicitly to keep tap-only behavior, or true to opt in on older systems.
+    public var allowsInteractiveDragging: Bool = {
+        if #available(iOS 26.0, *) { return true }
+        return false
+    }()
     public var allowsMorphing = true
     public var maximumStretchScale: CGFloat = 1.12
     public var allowsHapticFeedback = true
@@ -50,8 +55,7 @@ extension PTTabBarView {
     }
 
     func refreshSelectionMaterial() {
-        selectionPanGesture.isEnabled = appearanceSnapshot.layout.tabSelectedMetail &&
-            selectionAnimationConfiguration.allowsInteractiveDragging
+        selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
         let color = appearanceSnapshot.layout.tabSelectedMetailColor
         PTVisualStyleResolver.apply(to: sharedMaskGlassView, style: selectedSurfaceVisualStyle,
             blurStyle: .systemUltraThinMaterialDark, fallbackColor: color,
@@ -176,76 +180,110 @@ extension PTTabBarView {
         }
     }
 
+    /// Gesture eligibility is independent of the persistent selection decoration.
+    var canTrackSelectionDrag: Bool {
+        selectionAnimationConfiguration.allowsInteractiveDragging &&
+        !isHidden && alpha > 0.01 && isUserInteractionEnabled &&
+        minimizedCenterView.superview == nil && !dynamicMenuOpen &&
+        selectionDragIndices.count > 1
+    }
+
+    private var selectionDragTargets: [(index: Int, frame: CGRect)] {
+        selectionDragIndices.compactMap { index in
+            guard items.indices.contains(index) else { return nil }
+            let item = items[index]
+            guard !item.isHidden, item.alpha > 0.01, item.isUserInteractionEnabled,
+                  item.isEnabled, item.isDescendant(of: self) else { return nil }
+            let rect = item.convert(item.bounds, to: self)
+            return rect.isEmpty ? nil : (index, rect)
+        }
+    }
+
+    /// A release must hit an actual selectable slot. The independent action,
+    /// overflow representative, and space outside the bar never commit a tab.
+    func selectionDragIndex(at point: CGPoint) -> Int? {
+        selectionDragTargets.first { $0.frame.contains(point) }?.index
+    }
+
+    /// Preview only; no selected controller, Lottie selection, or business callback changes.
+    @discardableResult
+    func updateSelectionDragPreview(at point: CGPoint, velocity: CGFloat) -> Bool {
+        guard canTrackSelectionDrag else { return false }
+        let candidates = selectionDragTargets
+        guard candidates.count > 1 else { return false }
+        let vertical = selectionUsesVerticalAxis
+        let extent = candidates.reduce(CGRect.null) { $0.union($1.frame) }
+        // Allow a finger to drift slightly off-axis, but cancel a gesture that
+        // leaves the row entirely instead of navigating unexpectedly.
+        let cross: CGFloat = vertical ? point.x : point.y
+        let crossMin = vertical ? extent.minX : extent.minY
+        let crossMax = vertical ? extent.maxX : extent.maxY
+        guard cross >= crossMin - 28, cross <= crossMax + 28 else { return false }
+        guard let nearest = candidates.min(by: {
+            abs((vertical ? $0.frame.midY : $0.frame.midX) - (vertical ? point.y : point.x)) <
+            abs((vertical ? $1.frame.midY : $1.frame.midX) - (vertical ? point.y : point.x))
+        }) else { return false }
+        if selectionPreviewIndex == nil {
+            endSelectionPress()
+            interruptSelectionAnimation()
+        }
+        selectionPreviewIndex = nearest.index
+        guard appearanceSnapshot.layout.tabSelectedMetail,
+              let host = sharedSelectionMaskView.superview else { return true }
+        let frame = PTTabBarLayoutEngine.selectionFrame(frame: convert(nearest.frame, to: host),
+            insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
+        let range = convert(extent, to: host)
+        let location = convert(point, to: host)
+        let lower = vertical ? range.minY : range.minX
+        let upper = vertical ? range.maxY : range.maxX
+        let length = vertical ? frame.height : frame.width
+        let position = min(max((vertical ? location.y : location.x) - length / 2, lower), max(lower, upper - length))
+        let target = CGRect(x: vertical ? frame.minX : position, y: vertical ? position : frame.minY,
+                            width: frame.width, height: frame.height)
+        UIView.performWithoutAnimation {
+            self.sharedSelectionMaskView.frame = target
+            let radius = min(target.width, target.height) / 2
+            self.sharedSelectionMaskView.layer.cornerRadius = radius
+            self.sharedMaskGlassView.layer.cornerRadius = radius
+            self.applyLiquidDeformation(velocity: velocity)
+        }
+        return true
+    }
+
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
         if gesture.state == .cancelled || gesture.state == .failed {
             cancelSelectionPreview()
             return
         }
-        // A resize, programmatic selection or renderer transition may cancel
-        // a pan while UIKit continues sending changed/ended for that touch.
         guard gesture.state == .began || selectionPreviewIndex != nil else { return }
-        guard selectionAnimationConfiguration.allowsInteractiveDragging,
-              appearanceSnapshot.layout.tabSelectedMetail, minimizedCenterView.superview == nil,
-              !dynamicMenuOpen, !isHidden, let host = sharedSelectionMaskView.superview else {
-            cancelSelectionPreview()
-            return
-        }
-        let point = gesture.location(in: host)
-        let vertical = selectionUsesVerticalAxis
-        let velocity = gesture.velocity(in: host)
-        let speed = vertical ? velocity.y : velocity.x
-        let candidates = selectionDragIndices.compactMap { index -> (Int, CGRect)? in
-            let item = items[index]
-            guard !item.isHidden, item.isDescendant(of: self), let parent = item.superview else { return nil }
-            let rect = parent.convert(item.frame, to: host)
-            return rect.isEmpty ? nil : (index, rect)
-        }
-        guard let nearest = candidates.min(by: {
-            abs((vertical ? $0.1.midY : $0.1.midX) - (vertical ? point.y : point.x)) <
-            abs((vertical ? $1.1.midY : $1.1.midX) - (vertical ? point.y : point.x))
-        }) else { cancelSelectionPreview(); return }
+        guard canTrackSelectionDrag else { cancelSelectionPreview(); return }
+        let point = gesture.location(in: self)
+        let velocity = gesture.velocity(in: self)
+        let speed = selectionUsesVerticalAxis ? velocity.y : velocity.x
         switch gesture.state {
         case .began, .changed:
-            if selectionPreviewIndex == nil {
-                endSelectionPress()
-                interruptSelectionAnimation()
-            }
-            selectionPreviewIndex = nearest.0
-            let frame = PTTabBarLayoutEngine.selectionFrame(frame: nearest.1,
-                insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
-            let lower = candidates.map { vertical ? $0.1.minY : $0.1.minX }.min() ?? 0
-            let upper = candidates.map { vertical ? $0.1.maxY : $0.1.maxX }.max() ?? 0
-            let length = vertical ? frame.height : frame.width
-            let position = min(max((vertical ? point.y : point.x) - length / 2, lower), max(lower, upper - length))
-            let target = CGRect(x: vertical ? frame.minX : position, y: vertical ? position : frame.minY,
-                                width: frame.width, height: frame.height)
-            UIView.performWithoutAnimation {
-                self.sharedSelectionMaskView.frame = target
-                let radius = min(target.width, target.height) / 2
-                self.sharedSelectionMaskView.layer.cornerRadius = radius
-                self.sharedMaskGlassView.layer.cornerRadius = radius
-                self.applyLiquidDeformation(velocity: speed)
-            }
+            if !updateSelectionDragPreview(at: point, velocity: speed) { cancelSelectionPreview() }
         case .ended:
-            finishSelectionPreview(at: nearest.0, velocity: speed)
-        case .cancelled, .failed:
-            cancelSelectionPreview()
+            finishSelectionPreview(at: selectionDragIndex(at: point), velocity: speed)
         default: break
         }
     }
 
     /// Shared release transaction, also exercisable without synthesizing private UIKit touch events.
-    func finishSelectionPreview(at index: Int, velocity: CGFloat) {
+    func finishSelectionPreview(at index: Int?, velocity: CGFloat) {
         guard selectionPreviewIndex != nil else { return }
+        // Protect the finger-tracked position from a passive layout pass between
+        // clearing preview state and committing the normal selection transaction.
+        let previousPending = selectionTransitionPending
+        selectionTransitionPending = true
+        defer { selectionTransitionPending = previousPending; selectionReleaseVelocity = 0 }
         selectionPreviewIndex = nil
-        guard selectionDragIndices.contains(index), !isHidden, !dynamicMenuOpen,
-              minimizedCenterView.superview == nil else {
-            selectionReleaseVelocity = 0
-            updateSelectionMaskFrame(to: currentIndex, animated: false)
+        selectionReleaseVelocity = velocity.isFinite ? velocity : 0
+        guard canTrackSelectionDrag, let index, selectionDragIndices.contains(index),
+              items.indices.contains(index), items[index].isEnabled else {
+            updateSelectionMaskFrame(to: currentIndex, animated: true)
             return
         }
-        selectionReleaseVelocity = velocity.isFinite ? velocity : 0
-        defer { selectionReleaseVelocity = 0 }
         if index != currentIndex { select(index, userInitiated: true) }
         if selectionAnimator == nil { updateSelectionMaskFrame(to: currentIndex, animated: true) }
     }
@@ -494,7 +532,8 @@ extension PTTabBarView: UIGestureRecognizerDelegate {
 
     public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         guard gestureRecognizer === selectionPanGesture else { return true }
-        guard let touched = touch.view else { return false }
+        guard canTrackSelectionDrag, let touched = touch.view,
+              selectionDragIndex(at: touch.location(in: self)) != nil else { return false }
         return !items.contains { item in
             guard let badge = item.imageContent.badge,
                   item.imageContent.badgeConfig.canDragToDelete else { return false }
