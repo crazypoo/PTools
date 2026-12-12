@@ -298,6 +298,7 @@ extension PTTabBarView {
         }
 
         if wasMinimized { moveMinimizedContent(to: index) }
+        guard isCurrentRequest() else { return }
         refreshDynamicProjection()
         guard isCurrentRequest() else { return }
         revealSelectedScrollableTab(animated: false)
@@ -363,6 +364,7 @@ extension PTTabBarView {
             guard isCurrentRequest() else { return }
         }
         if minimizedCenterView.superview != nil { moveMinimizedContent(to: index) }
+        guard isCurrentRequest() else { return }
         refreshDynamicProjection()
         guard isCurrentRequest() else { return }
         revealSelectedScrollableTab(animated: true)
@@ -404,7 +406,8 @@ extension PTTabBarView {
             self.layoutIfNeeded()
         }
         
-        guard let displayIndex = selectionDisplayIndex(for: index) else { return }
+        guard let displayIndex = selectionDisplayIndex(for: index),
+              items.indices.contains(displayIndex) else { return }
         let targetItem = items[displayIndex]
         guard targetItem.isDescendant(of: self), let stackView = targetItem.superview else { return }
         
