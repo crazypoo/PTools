@@ -88,7 +88,14 @@ final class PTTabBarAndGradientTests: XCTestCase {
         let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, tabSelectedMetailStyle: .classic)
         let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 64),
                                appearance: PTTabBarAppearance(layout: layout))
-        XCTAssertFalse(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+        if #available(iOS 26.0, *) {
+            XCTAssertTrue(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+            XCTAssertTrue(bar.selectionPanGesture.isEnabled)
+        } else {
+            XCTAssertFalse(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+        }
+        bar.selectionAnimationConfiguration.allowsInteractiveDragging = false
+        XCTAssertFalse(bar.selectionPanGesture.isEnabled)
         bar.selectionAnimationConfiguration.style = .liquid
         XCTAssertEqual(bar.resolvedSelectionAnimationStyle, .liquid)
         XCTAssertEqual(bar.appearanceSnapshot.layout.tabSelectedMetailStyle, .classic)
