@@ -200,7 +200,10 @@ public class PTAppBaseConfig: NSObject {
     public var tabbarBorderWidth: CGFloat = 0
     public var tabbarBorderColor: UIColor = .clear
     public var tabbarShowValueLabel: Bool = false
-    public var tabbarValueLabelFont: UIFont = .appfont(size: 10)
+    internal private(set) var hasExplicitTabBarValueLabelFont = false
+    public var tabbarValueLabelFont: UIFont = .appfont(size: 10) {
+        didSet { hasExplicitTabBarValueLabelFont = true }
+    }
     public var tabbarValueLabelColor: UIColor = .systemBlue
     
     public var tabBarAccessoryHeight: CGFloat = 44
