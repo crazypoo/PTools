@@ -225,7 +225,9 @@ extension UIView: @MainActor PTBadgeProtocol {
     private func applyBadgeGeometry(_ label: UILabel, state: PTBadgeState) {
         let configuration = state.configuration
         let originalSize = PTBadgeMetrics.size(for: state.content, configuration: configuration)
-        let originalText = PTBadgeMetrics.accessibilityText(for: state.content, configuration: configuration)
+        let originalText = state.tabBarBadgeRegion != nil
+            ? PTBadgeMetrics.accessibilityText(for: state.content, configuration: configuration)
+            : PTBadgeMetrics.displayText(for: state.content, configuration: configuration)
         var displayedContent = state.content
         if let region = state.tabBarBadgeRegion,
            !hasValidBadgeFrame(configuration.frame),
