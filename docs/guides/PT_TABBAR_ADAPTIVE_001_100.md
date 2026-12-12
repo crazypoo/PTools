@@ -125,10 +125,10 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 054 | I | 多语言刷新及标题重新测量 | 本地化标题、centerTitle 真正读写覆盖与局部字体行高刷新，旧 API 和媒体身份保留 |
 | 055 | I | RTL 及物理 Offset 方向 | 局部布局方向观察、物理 Offset/RTL Badge 语义保留，Demo 可切换 LTR/RTL |
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
-| 057 | P | Swift 6 类型检查及并发审计 | 旧提交 567d0e5 的 Apple runner Swift 源码语法检查通过；尚未进行完整类型检查，最新代码对应 CI 48964809340 queued |
-| 058 | P | CocoaPods/SPM 源文件归属兼容 | 旧 CI 通过 SwiftPM ownership/iOS 17 manifest 检查；本轮增加独立构建契约及 Tabbar CocoaPods subspec lint job，尚无实际通过结果 |
+| 057 | P | Swift 6 类型检查及并发审计 | 旧提交 567d0e5 在 Apple runner Swift 语法检查通过；最新源码尚未得到完整类型检查结果，48965118800 queued |
+| 058 | P | CocoaPods/SPM 源文件归属兼容 | 旧 CI 已通过 SPM ownership/iOS 17 manifest；48964809340 分发 job 通过 Swift 6/iOS 17 与 Core 源目录检查，但历史 boundary 脚本缺 rg；修复工具准备顺序，尚无 lint 通过结果 |
 | 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
-| 060 | P | 完整迁移文档及发布验证 | 增加可复现的精确提交 worktree 测试、iPad/分发命令及验收证据规则；尚未完成发布验证 |
+| 060 | P | 完整迁移文档及发布验证 | 精确提交 worktree/iPad/分发验收命令及实际 CI 阻塞记录已补；发布验证未完成 |
 
 ### Native Glass
 
@@ -186,8 +186,8 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
 | 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增自定义媒体选中回调重入、Rail/Mini 取消预览两个 XCTest；CI 必须验证全部八个指定测试套件存在 |
 | 097 | P | 全交互状态与回调测试 | 补充同步/主动选中经过菜单和媒体回调的重入保护、嵌套 pending 状态恢复；两项新增回归，真实触摸及全模式运行仍未验证 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 48963767584 失败于 Package Test Scheme 发现（语法与 manifest 检查已通过）；已修复隔离工作树测试入口，最新 48964809340 queued，尚无编译/XCTest 通过证据 |
-| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 新增 iPhone/iPad 与独立 CocoaPods Tabbar subspec lint job；48964809340 queued，SwiftPM full matrix 48964508160 queued，无分发通过证据 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 48963767584 在 Scheme 发现失败；已修复测试入口，48964809340 iPhone/iPad jobs 后续取消，48965118800 最新双平台 jobs queued，尚无编译或 XCTest 结果 |
+| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 48964809340 distribution job 因 rg 缺失失败，未执行 CocoaPods lint；已先准备质量门禁工具，48965118800 distribution queued；SwiftPM matrix 48964508160 inventory queued |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
 ## Compatibility and migration (round 2)
@@ -287,6 +287,14 @@ pod lib lint PooTools.podspec --subspec=Tabbar --allow-warnings --skip-tests
 
 The test gate requires nonzero executed cases, zero failures and skips, and evidence of all eight requested test suites. Archive the SHA, toolchain, destination, xcodebuild logs, xcresult and lint output. Physical devices, optical recordings and Instruments evidence remain separate release gates.
 
+## Round 7: distribution runner prerequisite
+
+The distribution job of [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) passed the initial Swift 6/iOS 17 configuration checks, Core directory ownership and Example ownership, then failed in `Scripts/validate_core_boundary_5_12.sh` because `rg` was missing. Its subsequent CocoaPods preparation and lint steps were skipped. The iPhone/iPad jobs were later cancelled without compilation results.
+
+Commit `1372b16e6741a37573077b7ed01302f957511abd` moves the existing `prepare_quality_environment.sh` tool bootstrap before the distribution contracts. The historical Core boundary gate is neither disabled nor relaxed. CocoaPods lint still runs against the local checkout after contract checks pass.
+
+Latest [48965118800](https://github.com/crazypoo/PTools/actions/runs/48965118800): distribution, iPhone and iPad jobs queued at inspection. [SwiftPM full matrix 48964508160](https://github.com/crazypoo/PTools/actions/runs/48964508160): inventory queued. No new runtime evidence yet. Avoid unnecessary source pushes that cancel the active CI. The code-implementation count remains 89/100; do not increment validation tasks without passing evidence.
+
 ## Verification
 
 Run on macOS/Xcode with iOS Simulator installed:
@@ -297,7 +305,7 @@ git switch feature/pt-tabbar-adaptive-001-100
 bash Scripts/CI/test_tabbar_dynamic.sh
 ```
 
-The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit XCTest execution has yet been confirmed. The prior Apple runner passed syntax and manifest checks but failed before compilation at scheme discovery. The latest scoped run [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) was queued at inspection, testing `4775d866e4a0e27d8554811ed6e5276f7aa5ae28`. This documentation-only change does not alter source test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
+The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit XCTest execution has yet been confirmed. The prior Apple runner passed syntax and manifest checks but failed before compilation at scheme discovery. The latest scoped run [48965118800](https://github.com/crazypoo/PTools/actions/runs/48965118800) was queued at inspection, testing `1372b16e6741a37573077b7ed01302f957511abd`. This documentation-only change does not alter source test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
 
 ## Remaining priority
 
