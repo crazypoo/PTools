@@ -11,8 +11,115 @@ import UIKit
 import PToolsCore
 #endif
 
+public enum PTTabBarSelectionAnimationStyle: Sendable, Equatable {
+    case automatic, none, slide, spring, liquid
+}
+
+/// Animation policy only: explicit classic/material appearance always remains authoritative.
+public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
+    public var style: PTTabBarSelectionAnimationStyle = .automatic
+    public var duration: TimeInterval = 0.35
+    public var damping: CGFloat = 0.75
+    public var allowsInteractiveDragging = false
+    public var allowsMorphing = true
+    public var maximumStretchScale: CGFloat = 1.12
+    public init() {}
+}
+
 @MainActor
 extension PTTabBarView {
+
+    var resolvedSelectionAnimationStyle: PTTabBarSelectionAnimationStyle {
+        if selectionAnimationConfiguration.style != .automatic { return selectionAnimationConfiguration.style }
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *),
+           selectedSurfaceVisualStyle == .automatic || selectedSurfaceVisualStyle == .glass {
+            return .liquid
+        }
+        #endif
+        return .spring
+    }
+
+    func refreshSelectionMaterial() {
+        selectionPanGesture.isEnabled = appearanceSnapshot.layout.tabSelectedMetail &&
+            selectionAnimationConfiguration.allowsInteractiveDragging
+        let color = appearanceSnapshot.layout.tabSelectedMetailColor
+        PTVisualStyleResolver.apply(to: sharedMaskGlassView, style: selectedSurfaceVisualStyle,
+            blurStyle: .systemUltraThinMaterialDark, fallbackColor: color,
+            interactive: resolvedSelectionAnimationStyle == .liquid)
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *), let effect = sharedMaskGlassView.effect as? UIGlassEffect {
+            effect.tintColor = color
+            sharedMaskGlassView.effect = effect
+            sharedSelectionMaskView.backgroundColor = .clear
+            sharedSelectionMaskView.clipsToBounds = false
+            return
+        }
+        #endif
+        sharedSelectionMaskView.backgroundColor = color
+        sharedSelectionMaskView.clipsToBounds = true
+    }
+
+    func cancelSelectionPreview() {
+        guard selectionPreviewIndex != nil else { return }
+        selectionPreviewIndex = nil
+        updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+    }
+
+    @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
+        guard appearanceSnapshot.layout.tabSelectedMetail, adaptiveAxis == .horizontalClassic,
+              minimizedCenterView.superview == nil, !dynamicMenuOpen,
+              dynamicVisibleRealIndices.isEmpty, !isHidden else {
+            cancelSelectionPreview()
+            return
+        }
+        guard let host = sharedSelectionMaskView.superview else { return }
+        let point = gesture.location(in: host)
+        let candidates = items.enumerated().compactMap { index, item -> (Int, CGRect)? in
+            guard !item.isHidden, let parent = item.superview else { return nil }
+            let rect = parent.convert(item.frame, to: host)
+            return rect.isEmpty ? nil : (index, rect)
+        }
+        guard let nearest = candidates.min(by: { abs($0.1.midX - point.x) < abs($1.1.midX - point.x) }) else { return }
+        switch gesture.state {
+        case .began, .changed:
+            if selectionPreviewIndex == nil {
+                guard candidates.contains(where: { $0.1.insetBy(dx: 0, dy: -4).contains(point) }) else { return }
+                interruptSelectionAnimation()
+            }
+            selectionPreviewIndex = nearest.0
+            let frame = PTTabBarLayoutEngine.selectionFrame(frame: nearest.1,
+                insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
+            let minX = candidates.map { $0.1.minX }.min() ?? frame.minX
+            let maxX = candidates.map { $0.1.maxX }.max() ?? frame.maxX
+            let x = min(max(point.x - frame.width / 2, minX), max(minX, maxX - frame.width))
+            let target = CGRect(x: x, y: frame.minY, width: frame.width, height: frame.height)
+            UIView.performWithoutAnimation {
+                self.sharedSelectionMaskView.frame = target
+                let radius = min(target.width, target.height) / 2
+                self.sharedSelectionMaskView.layer.cornerRadius = radius
+                self.sharedMaskGlassView.layer.cornerRadius = radius
+            }
+        case .ended:
+            guard let target = selectionPreviewIndex else { return }
+            selectionPreviewIndex = nil
+            if target != currentIndex { select(target, userInitiated: true) }
+            updateSelectionMaskFrame(to: currentIndex, animated: true)
+        case .cancelled, .failed:
+            cancelSelectionPreview()
+        default: break
+        }
+    }
+
+    func interruptSelectionAnimation() {
+        guard let animator = selectionAnimator else { return }
+        let presentationFrame = sharedSelectionMaskView.layer.presentation()?.frame
+        selectionAnimationGeneration &+= 1
+        animator.stopAnimation(true)
+        selectionAnimator = nil
+        if let presentationFrame { sharedSelectionMaskView.frame = presentationFrame }
+        sharedMaskGlassView.transform = .identity
+    }
 
     // G1 staging boundary: create/reconcile the transaction using stable real identities.
     // No callback or UIKit containment wiring until the G0 runtime gate is satisfied.
@@ -29,6 +136,7 @@ extension PTTabBarView {
     func synchronizeSelection(to index: Int) {
         guard index >= 0, index < items.count else { return }
 
+        cancelSelectionPreview()
         let wasMinimized = minimizedCenterView.superview != nil
         if wasMinimized, currentIndex >= 0, currentIndex < items.count {
             items[currentIndex].restoreIconLayout()
@@ -46,7 +154,9 @@ extension PTTabBarView {
             minimizedCenterView.addSubview(selectedIcon)
             selectedIcon.snp.remakeConstraints { make in
                 make.center.equalToSuperview()
-                make.size.equalTo(items[index].itemImageSize())
+                let size = PTTabBarLayoutEngine.fittedSize(contentSize: items[index].resolvedContentSize,
+                    inside: minimizedCenterView.bounds.size)
+                make.size.equalTo(size)
             }
         }
         refreshDynamicProjection()
@@ -117,6 +227,8 @@ extension PTTabBarView {
               index >= 0,
               index < items.count else { return }
         
+        guard selectionPreviewIndex == nil else { return }
+
         // 确保布局刷新完毕，拿到最真实的子视图 Frame
         if ensuringLayout {
             self.layoutIfNeeded()
@@ -153,20 +265,39 @@ extension PTTabBarView {
             self.sharedMaskGlassView.layer.cornerCurve = .continuous
         }
         
-        // 仅在非首次加载且开启了动画时执行 Spring 过渡
-        if animated && !UIAccessibility.isReduceMotionEnabled && sharedSelectionMaskView.frame != .zero {
-            // 参数调整说明：damping 0.75 带有轻微Q弹的高级感，velocity 响应灵敏
-            UIView.animate(withDuration: 0.35,
-                           delay: 0,
-                           usingSpringWithDamping: 0.75,
-                           initialSpringVelocity: 0.2,
-                           options: [.curveEaseInOut, .allowUserInteraction, .beginFromCurrentState],
-                           animations: {
-                layoutUpdates()
-            })
-        } else {
+        let style = resolvedSelectionAnimationStyle
+        let config = selectionAnimationConfiguration
+        let duration = config.duration.isFinite ? max(0, min(2, config.duration)) : 0.35
+        if !animated || style == .none || UIAccessibility.isReduceMotionEnabled ||
+            sharedSelectionMaskView.frame.isEmpty || duration == 0 {
+            interruptSelectionAnimation()
             layoutUpdates()
+            return
         }
+        interruptSelectionAnimation()
+        let damping = config.damping.isFinite ? min(1, max(0.1, config.damping)) : 0.75
+        let animator: UIViewPropertyAnimator
+        if style == .slide {
+            animator = UIViewPropertyAnimator(duration: duration, curve: .easeInOut, animations: layoutUpdates)
+        } else {
+            animator = UIViewPropertyAnimator(duration: duration, dampingRatio: damping, animations: layoutUpdates)
+        }
+        if style == .liquid, config.allowsMorphing {
+            let scale = config.maximumStretchScale.isFinite ? max(1, min(1.25, config.maximumStretchScale)) : 1.12
+            let axis = adaptiveAxis == .verticalEdge
+            sharedMaskGlassView.transform = CGAffineTransform(scaleX: axis ? 1 / scale : scale,
+                                                              y: axis ? scale : 1 / scale)
+            animator.addAnimations { self.sharedMaskGlassView.transform = .identity }
+        }
+        selectionAnimationGeneration &+= 1
+        let generation = selectionAnimationGeneration
+        selectionAnimator = animator
+        animator.addCompletion { [weak self] _ in
+            guard let self, self.selectionAnimationGeneration == generation else { return }
+            self.selectionAnimator = nil
+            self.sharedMaskGlassView.transform = .identity
+        }
+        animator.startAnimation()
     }
 
 }
