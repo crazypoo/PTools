@@ -246,4 +246,64 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertEqual(bar.sharedSelectionMaskView.alpha, 1)
     }
 
+
+    func testCancelledPreviewCannotCommitAfterExternalSelection() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        motion.allowsHapticFeedback = false
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70),
+                               appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<4).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        bar.selectionPreviewIndex = 2
+        bar.select(1)
+        bar.finishSelectionPreview(at: 2, velocity: 700)
+        XCTAssertEqual(bar.currentIndex, 1)
+        XCTAssertEqual(events, [1])
+        XCTAssertNil(bar.selectionPreviewIndex)
+
+        bar.selectionPreviewIndex = 3
+        bar.shouldSelectIndex = { $0 != 3 }
+        bar.finishSelectionPreview(at: 3, velocity: 700)
+        XCTAssertEqual(bar.currentIndex, 1)
+        XCTAssertEqual(events, [1])
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertEqual(bar.selectionReleaseVelocity, 0)
+
+        bar.selectionPreviewIndex = 2
+        bar.finishSelectionPreview(at: 2, velocity: 700)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(events, [1, 2])
+    }
+
+    func testNestedSelectionCannotRestoreStaleInternalCallback() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                tabSelectedMetail: true, selectionAnimationConfiguration: motion)))
+        bar.setup(configs: (0..<4).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        var internalEvents: [Int] = []
+        bar.didSelectInsideIndex = { internalEvents.append($0) }
+        bar.didSelectIndex = { [weak bar] index in
+            if index == 1 { bar?.select(2) }
+        }
+        bar.select(1)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(internalEvents, [2])
+        XCTAssertEqual(bar.items.indices.filter { bar.items[$0].isSelectedItem }, [2])
+        XCTAssertFalse(bar.selectionTransitionPending)
+    }
+
 }
