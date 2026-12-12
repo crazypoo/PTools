@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import QuartzCore
 import Lottie
 import SnapKit
 #if canImport(PToolsCore)
@@ -319,6 +320,12 @@ final public class PTTabBarView: UIView {
     var selectionMaterialNeedsRefresh = false
     var selectionFadeAnimator: UIViewPropertyAnimator?
     var selectionReleaseVelocity: CGFloat = 0
+    var selectionReleaseFromDrag = false
+    var selectionDragMotion: PTTabBarDragMotion?
+    var selectionDragDisplayLink: CADisplayLink?
+    var selectionDragLastTimestamp: CFTimeInterval = 0
+    var selectionDragLastInputTime: CFTimeInterval = 0
+    var selectionDragGrabOffset: CGFloat = 0
     var selectionTargetFrame: CGRect?
     /// Runtime animation policy is independent of the appearance/material snapshot.
     public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() {
@@ -509,7 +516,25 @@ final public class PTTabBarView: UIView {
         NotificationCenter.default.removeObserver(self)
     }
 
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            cancelSelectionPreview()
+            interruptSelectionAnimation()
+        }
+    }
+
+    @objc private func selectionApplicationWillResignActive() {
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+    }
+
     private func installAccessibilityObservers() {
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(selectionApplicationWillResignActive),
+                                               name: UIApplication.willResignActiveNotification,
+                                               object: nil)
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(accessibilityAppearanceDidChange),
                                                name: UIAccessibility.reduceTransparencyStatusDidChangeNotification,
