@@ -127,9 +127,12 @@ final public class PTTabBarItemView: UIControl {
                         PTUIAccessibility.scaledFont(appearance.selectedFont).lineHeight))
     }
 
+    var preferredContentSize: CGSize {
+        PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(), insets: resolvedContentInsets)
+    }
+
     var resolvedContentSize: CGSize {
-        let preferred = PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(),
-                                                          insets: resolvedContentInsets)
+        let preferred = preferredContentSize
         let policy = appearance.layout.adaptiveConfiguration
         guard policy.adapts && policy.allowsIconScaling else { return preferred }
         return PTTabBarLayoutEngine.fittedItemContent(preferred: preferred, slot: bounds.size,
@@ -144,15 +147,21 @@ final public class PTTabBarItemView: UIControl {
         }
     }
     
+    private var appliedSelection: Bool?
     public var isSelectedItem = false {
-        didSet {
-            content.setSelected(isSelectedItem, animated: true)
-            titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
-            PTUIAccessibility.applyDynamicType(to: titleLabel,
-                                               font: isSelectedItem ? appearance.selectedFont : appearance.normalFont)
-            accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
-            accessibilityLabel = titleLabel.text
-        }
+        didSet { applySelectionAppearance(force: false) }
+    }
+
+    func applySelectionAppearance(force: Bool) {
+        guard force || appliedSelection != isSelectedItem else { return }
+        appliedSelection = isSelectedItem
+        content.setSelected(isSelectedItem, animated: true)
+        titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
+        PTUIAccessibility.applyDynamicType(to: titleLabel,
+                                           font: isSelectedItem ? appearance.selectedFont : appearance.normalFont)
+        accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
+        accessibilityLabel = titleLabel.text
+        setNeedsLayout()
     }
     
     public init(content: PTTabBarItemContent, title: String) {
@@ -208,24 +217,16 @@ final public class PTTabBarItemView: UIControl {
         accessibilityLabel = title
 
         applyContentLayout(force: true)
-        
-        if appearance.layout.tabSelectedMetail {
-            PTMainActorBridge.after(0.1) { [weak self] in
-                self?.layoutMetailView()
-            }
-        }
-    }
-    
-    private func layoutMetailView() {
-        self.layoutSubviews()
     }
     
     // 🌟 新增方法：用于恢复 Icon 的初始布局
     public func restoreIconLayout() {
         if content.view.superview !== contentStackView {
+            content.view.snp.removeConstraints()
             contentStackView.insertArrangedSubview(content.view, at: 0)
         }
         applyContentLayout(force: true)
+        setNeedsLayout()
     }
 
     // English: Detach only the content view when the selected tab enters minimized mode.
