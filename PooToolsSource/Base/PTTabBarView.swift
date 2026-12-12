@@ -297,11 +297,21 @@ final public class PTTabBarView: UIView {
         }
     }
 
+    private var lastHorizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics?
+    var horizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics {
+        PTTabBarLayoutEngine.horizontalMetrics(safeBottom: superview?.safeAreaInsets.bottom ?? safeAreaInsets.bottom,
+                                               appearance: appearanceSnapshot.layout)
+    }
+
     private var glassSurfaceHeight: CGFloat {
-        if appearanceSnapshot.layout.tab26Mode {
-            return max(0, CGFloat.kTabbarHeight_Total - appearanceSnapshot.layout.tab26BottomSpacing)
-        }
-        return CGFloat.kTabbarHeight_Total
+        let available = bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight
+        return max(0, available - horizontalMetrics.floatingGap)
+    }
+
+    private var classicRowBottomInset: CGFloat {
+        let safe = usesGlassSurfaceContainer ? horizontalMetrics.classicSafeArea :
+            horizontalMetrics.classicSafeArea + horizontalMetrics.floatingGap
+        return safe + max(0, appearanceSnapshot.layout.tabBottomSpacing)
     }
 
     // MARK: - Init
@@ -363,20 +373,7 @@ final public class PTTabBarView: UIView {
 
     private func setupGlassEffect() {
 
-        var tabContainerHeight:CGFloat = 0
-        
-        if appearanceSnapshot.layout.tab26Mode {
-            // English: Keep the configured iOS 26 surface size without guessing the device family.
-            // Español: Conserva el tamaño configurado de la superficie iOS 26 sin adivinar la familia del dispositivo.
-            // 中文：保留 iOS 26 配置的表面尺寸，不再猜测设备类型。
-            tabContainerHeight = max(0, CGFloat.kTabbarHeight_Total - appearanceSnapshot.layout.tab26BottomSpacing)
-        } else {
-            if appearanceSnapshot.layout.tabbarMetailMode {
-                tabContainerHeight = CGFloat.kTabbarHeight_Total
-            } else {
-                tabContainerHeight = CGFloat.kTabbarHeight_Total
-            }
-        }
+        let tabContainerHeight = horizontalMetrics.surfaceHeight
 
         if usesGlassSurfaceContainer {
             PTVisualStyleResolver.apply(to: glassBackgroundView,
@@ -393,7 +390,7 @@ final public class PTTabBarView: UIView {
                 } else {
                     $0.left.right.equalToSuperview()
                 }
-                $0.height.equalTo(tabContainerHeight)
+                $0.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
             }
 
             if appearanceSnapshot.layout.tab26Mode {
@@ -488,6 +485,11 @@ final public class PTTabBarView: UIView {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        if adaptiveAxis == .horizontalClassic, minimizedCenterView.superview == nil,
+           lastHorizontalMetrics != horizontalMetrics {
+            lastHorizontalMetrics = horizontalMetrics
+            applyAdaptiveAxisLayout()
+        }
         refreshDynamicProjection()
         if dynamicSurface != nil {
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
@@ -500,6 +502,12 @@ final public class PTTabBarView: UIView {
                 // 中文：垂直 Rail 必须使用完整高度的玻璃背景，避免项目被压缩到传统 TabBar 高度。
                 glassBackgroundView.layer.cornerRadius = min(bounds.width, bounds.height) / 2
                 highlightLayer.cornerRadius = glassBackgroundView.layer.cornerRadius
+            }
+            if adaptiveAxis == .horizontalClassic, appearanceSnapshot.layout.tab26Mode,
+               minimizedCenterView.superview == nil {
+                let radius = min(glassBackgroundView.bounds.width, glassBackgroundView.bounds.height) / 2
+                glassBackgroundView.layer.cornerRadius = radius
+                highlightLayer.cornerRadius = radius
             }
             if highlightLayer.frame != glassBackgroundView.bounds {
                 highlightLayer.frame = glassBackgroundView.bounds
@@ -577,11 +585,7 @@ final public class PTTabBarView: UIView {
                 leftStackView.snp.remakeConstraints {
                     $0.left.equalToSuperview()
                     $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
-                    if appearanceSnapshot.layout.tab26Mode {
-                        $0.bottom.equalToSuperview().inset(appearanceSnapshot.layout.tabBottomSpacing)
-                    } else {
-                        $0.height.equalTo(CGFloat.kTabbarHeight)
-                    }
+                    $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
                 }
 
@@ -638,7 +642,7 @@ final public class PTTabBarView: UIView {
                     } else {
                         make.left.right.equalToSuperview()
                     }
-                    make.height.equalTo(glassSurfaceHeight)
+                    make.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
                 }
             }
         }
@@ -689,22 +693,14 @@ final public class PTTabBarView: UIView {
             leftStackView.snp.remakeConstraints { make in
                 make.left.right.equalToSuperview()
                 make.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
-                if appearanceSnapshot.layout.tab26Mode {
-                    make.bottom.equalToSuperview().inset(appearanceSnapshot.layout.tabBottomSpacing)
-                } else {
-                    make.height.equalTo(CGFloat.kTabbarHeight)
-                }
+                make.bottom.equalToSuperview().inset(classicRowBottomInset)
             }
         } else {
             rightStackView.isHidden = false
             leftStackView.snp.remakeConstraints {
                 $0.left.equalToSuperview()
                 $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
-                if appearanceSnapshot.layout.tab26Mode {
-                    $0.bottom.equalToSuperview().inset(appearanceSnapshot.layout.tabBottomSpacing)
-                } else {
-                    $0.height.equalTo(CGFloat.kTabbarHeight)
-                }
+                $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
             }
             centerButton.snp.remakeConstraints {
@@ -739,11 +735,7 @@ final public class PTTabBarView: UIView {
         leftStackView.snp.remakeConstraints {
             $0.left.right.equalToSuperview()
             $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
-            if appearanceSnapshot.layout.tab26Mode {
-                $0.bottom.equalToSuperview().inset(appearanceSnapshot.layout.tabBottomSpacing)
-            } else {
-                $0.height.equalTo(CGFloat.kTabbarHeight)
-            }
+            $0.bottom.equalToSuperview().inset(classicRowBottomInset)
         }
     }
     
@@ -886,7 +878,7 @@ final public class PTTabBarView: UIView {
         }
         let inset = max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing)
         let width = max(0, bounds.width - inset * 2)
-        let rowHeight = max(56, min(80, glassSurfaceHeight))
+        let rowHeight = max(0, min(80, glassSurfaceHeight))
         var input = PTTabBarProjectionInput()
         input.configuration = dynamicConfiguration
         input.hasConfiguredAction = hasAction
@@ -1224,7 +1216,7 @@ final public class PTTabBarView: UIView {
 
             // 3. ✅ 安全校验：恢复毛玻璃背景的正常约束
             if glassBackgroundView.superview != nil {
-                let tabContainerHeight = appearanceSnapshot.layout.tab26Mode ? (CGFloat.kTabbarHeight_Total - appearanceSnapshot.layout.tab26BottomSpacing) : CGFloat.kTabbarHeight_Total
+                let tabContainerHeight = horizontalMetrics.surfaceHeight
                 glassBackgroundView.snp.remakeConstraints { make in
                     make.top.equalToSuperview()
                     if appearanceSnapshot.layout.tab26Mode {
@@ -1232,7 +1224,7 @@ final public class PTTabBarView: UIView {
                     } else {
                         make.left.right.equalToSuperview()
                     }
-                    make.height.equalTo(tabContainerHeight)
+                    make.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
                 }
                 let normalRadius = appearanceSnapshot.layout.tab26Mode ? tabContainerHeight / 2 : 0
                 glassBackgroundView.layer.cornerRadius = normalRadius
