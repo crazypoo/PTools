@@ -15,10 +15,21 @@ import PToolsCore
 #endif
 
 @MainActor
+private final class PTTabBarRasterView: UIImageView {
+    var onValidLayout: (() -> Void)?
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if bounds.width > 0, bounds.height > 0 { onValidLayout?() }
+    }
+}
+
+@MainActor
 final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
 
     private let container = UIView()
-    private let imageView = UIImageView()
+    private let imageView = PTTabBarRasterView()
+    private var pendingRasterMedia: Any?
+    var hasPendingRasterLayout: Bool { pendingRasterMedia != nil }
     private let lottieView = LottieAnimationView()
 
     private let normalImage: Any
@@ -40,6 +51,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         container.isUserInteractionEnabled = false
         imageView.isHidden = true
         imageView.contentMode = .scaleAspectFit
+        imageView.onValidLayout = { [weak self] in self?.startPendingRasterIfPossible() }
 
         container.addSubviews([imageView, lottieView])
         imageView.snp.makeConstraints { make in
@@ -118,6 +130,11 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
             }
             // Pause rather than stop: a previously loaded animation retains progress.
             lottieView.pause()
+            if pendingRasterMedia != nil { rasterAppearanceDirty = true }
+            pendingRasterMedia = nil
+            imageView.cancelImageLoad()
+            // A cancelled raster may have only displayed a placeholder.
+            if !imageView.isHidden { rasterAppearanceDirty = true }
         } else if renderedSelection == latestSelected, !lottieView.isHidden, lottieView.animation != nil {
             updateLottieMotionState()
         } else if renderedSelection == latestSelected, !imageView.isHidden, !rasterAppearanceDirty {
@@ -164,6 +181,9 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         let generation = mediaGeneration
         lottieLoadTask?.cancel()
         lottieLoadTask = nil
+        pendingRasterMedia = nil
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
 
         switch media {
         case let string as String:
@@ -207,6 +227,33 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         imageView.isHidden = false
         lottieView.isHidden = true
         lottieView.pause()
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
+        applyPersistentRasterStyle()
+        // UIImageView's shared loader only retries a zero-sized view once.
+        // Wait for the actual media slot, even after several layout passes.
+        pendingRasterMedia = media
+        startPendingRasterIfPossible()
+    }
+
+    private func applyPersistentRasterStyle() {
+        let layout = appearance.layout
+        guard layout.adaptiveConfiguration.appliesPersistentMediaCorners else {
+            imageView.removeViewCorner()
+            return
+        }
+        imageView.viewCornerRectCorner(radius: layout.tabbarRadius,
+            topLeft: layout.tabbarTopLeft, topRight: layout.tabbarTopRight,
+            bottomLeft: layout.tabbarBottomLeft, bottomRight: layout.tabbarBottomRight,
+            borderWidth: layout.tabbarBorderWidth, borderColor: layout.tabbarBorderColor,
+            corner: layout.tabbarCorner, capsule: layout.tabbarCapsule)
+    }
+
+    private func startPendingRasterIfPossible() {
+        guard !dynamicRenderingSuspended, !imageView.isHidden,
+              imageView.bounds.width > 0, imageView.bounds.height > 0,
+              let media = pendingRasterMedia else { return }
+        pendingRasterMedia = nil
         imageView.loadImage(contentData: media,
                             radius: appearance.layout.tabbarRadius,
                             topLeft: appearance.layout.tabbarTopLeft,
@@ -223,6 +270,9 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     }
 
     private func lottieAnimationSet(findAnimation: LottieAnimation) {
+        pendingRasterMedia = nil
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
         lottieView.contentMode = .scaleAspectFit
         imageView.isHidden = true
         lottieView.isHidden = false
