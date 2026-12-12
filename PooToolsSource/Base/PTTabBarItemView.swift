@@ -311,7 +311,7 @@ final public class PTTabBarItemView: UIControl {
     }
 
     func updateAdaptiveBadgeLayout() {
-        guard let badge = imageContent.badge else { return }
+        guard content.view.superview === contentStackView, let badge = imageContent.badge else { return }
         let policy = appearance.layout.adaptiveConfiguration
         let adapts = policy.adapts && policy.allowsBadgeRepositioning
         let titleRect = titleLabel.superview === contentStackView && !titleLabel.isHidden
