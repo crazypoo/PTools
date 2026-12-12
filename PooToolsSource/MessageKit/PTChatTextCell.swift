@@ -52,12 +52,14 @@ public class PTChatTextCell: PTChatBaseCell {
     }
 
     private var lastContentContainerWidth: CGFloat = 0
+    private var lastContentLayoutDirection: UIUserInterfaceLayoutDirection?
 
     public override func prepareForReuse() {
         super.prepareForReuse()
         activeLabel.text = nil
         cellModel = nil
         lastContentContainerWidth = 0
+        lastContentLayoutDirection = nil
         hashtagCallback = nil; mentionCallback = nil; chinaPhoneCallback = nil
         urlCallback = nil; customCallback = nil
     }
@@ -66,13 +68,14 @@ public class PTChatTextCell: PTChatBaseCell {
         super.layoutSubviews()
         guard let model = cellModel, contentView.bounds.width > 0 else { return }
         let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
-        guard abs(width - lastContentContainerWidth) > 0.5 else { return }
+        guard abs(width - lastContentContainerWidth) > 0.5 || lastContentLayoutDirection != effectiveUserInterfaceLayoutDirection else { return }
         updateTextLayout(for: model)
     }
 
     private func updateTextLayout(for model: PTChatListModel) {
         let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
         lastContentContainerWidth = width
+        lastContentLayoutDirection = effectiveUserInterfaceLayoutDirection
         let metrics = chatConfiguration.textMetrics(for: model.msgContent as? String ?? "",
             outgoing: model.isOutgoing(ownerId: chatConfiguration.imOwnerId), containerWidth: width)
         setupConstraints(for: model, contentHeight: metrics.height, contentWidth: metrics.width,
@@ -88,7 +91,7 @@ public class PTChatTextCell: PTChatBaseCell {
         dataContent.snp.remakeConstraints { make in
             make.top.equalTo(senderNameLabel.snp.bottom)
             make.height.equalTo(contentHeight)
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(cellModel) {
                 make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)

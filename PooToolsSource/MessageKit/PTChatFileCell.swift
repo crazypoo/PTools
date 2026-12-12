@@ -112,48 +112,27 @@ public class PTChatFileCell: PTChatBaseCell {
             dataContentStatusView.setBackgroundImage(config.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
         }
 
-        // 处理URL
-        guard let url = extractURL(from: cellModel.msgContent) else {
-            fileNameInfo.attributedText = nil
-            dataContent.snp.remakeConstraints { make in
-                if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
-                    make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
-                } else {
-                    make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
-                }
-                make.top.equalTo(senderNameLabel.snp.bottom)
-                make.height.equalTo(PTChatFileCell.FileCellHeight)
-                make.width.equalTo(PTChatFileCell.FileConentWidth)
-            }
-            resetSubviewsFrame(cellModel: cellModel)
-            return
-        }
+        updateFileLayout(cellModel)
+        if let url = extractURL(from: cellModel.msgContent) { updateFileInfo(with: url) }
+        resetSubviewsFrame(cellModel: cellModel)
+    }
 
-        // 计算动态高度
-        var cellHeight: CGFloat = PTChatFileCell.FileCellHeight
-        let nameHeight = UIView.sizeFor(
-            string: url.lastPathComponent,
-            font: config.fileNameFont,
-            lineSpacing: config.fileContentSpace,
-            width: PTChatFileCell.FileConentWidth - PTChatFileCell.FileCellImageHeight - PTChatFileCell.FileCellConentFixbel * 3
-        ).height
-        let fileSizeHeight = config.fileSizeFont.pointSize + 2 + PTChatFileCell.FileCellConentFixbel * 2
-        cellHeight = max(cellHeight, nameHeight + fileSizeHeight)
+    @nonobjc public override func didChangeMessageLayout(_ context: PTChatLayoutContext) {
+        if let model = outputModel { updateFileLayout(model) }
+    }
 
+    private func updateFileLayout(_ model: PTChatListModel) {
+        let size = chatConfiguration.contentSize(for: model, containerWidth: Self.adaptiveContainerWidth(for: contentView))
+        fileImageView.snp.updateConstraints { make in make.size.equalTo(chatConfiguration.fileIconSide(contentWidth: size.width)) }
         dataContent.snp.remakeConstraints { make in
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(model) {
                 make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(senderNameLabel.snp.bottom)
-            make.height.equalTo(cellHeight)
-            make.width.equalTo(PTChatFileCell.FileConentWidth)
+            make.size.equalTo(size)
         }
-
-        // 更新文件信息
-        updateFileInfo(with: url)
-        resetSubviewsFrame(cellModel: cellModel)
     }
 
     // 从 msgContent 中提取 URL

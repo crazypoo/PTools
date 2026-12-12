@@ -75,20 +75,25 @@ public class PTChatMapCell: PTChatBaseCell {
         appleMap.image = PTAppBaseConfig.share.defaultEmptyImage
         setBaseSubviews(cellModel: cellModel)
         updateConstraintsForCellModel(cellModel)
+        resetSubviewsFrame(cellModel: cellModel)
         configureMapContent(cellModel: cellModel, generation: mapGeneration)
     }
 
+    @nonobjc public override func didChangeMessageLayout(_ context: PTChatLayoutContext) {
+        if let model = outputModel { updateConstraintsForCellModel(model) }
+    }
+
     private func updateConstraintsForCellModel(_ cellModel: PTChatListModel) {
+        let size = chatConfiguration.contentSize(for: cellModel, containerWidth: Self.adaptiveContainerWidth(for: contentView))
         dataContent.viewCorner(radius: self.chatConfiguration.mapMessageImageCorner)
         dataContent.snp.remakeConstraints { make in
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(cellModel) {
                 make.right.equalTo(self.userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(self.userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(self.senderNameLabel.snp.bottom)
-            make.height.equalTo(self.chatConfiguration.mapMessageImageHeight)
-            make.width.equalTo(self.chatConfiguration.mapMessageImageWidth)
+            make.size.equalTo(size)
         }
     }
     

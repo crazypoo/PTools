@@ -87,6 +87,7 @@ public class PTChatMediaCell: PTChatBaseCell {
         needLoadVideo = false
         mediaPlayButtonTapCallback = nil
         mediaDownloadFinishCallback = nil
+        cellModel = nil
     }
     
     // 提前设置约束，避免每次都重新设置
@@ -103,42 +104,12 @@ public class PTChatMediaCell: PTChatBaseCell {
         }
     }
 
-    public var isImage:Bool {
-        get {
-            guard let cellModel else { return true }
-            if let mediaString = cellModel.msgContent as? String {
-                switch mediaString.nsString.contentTypeForUrl() {
-                case .MOV, .MP4, .ThreeGP:
-                    return false
-                default:
-                    return true
-                }
-            } else if let mediaURL = cellModel.msgContent as? URL {
-                switch mediaURL.absoluteString.nsString.contentTypeForUrl() {
-                case .MOV, .MP4, .ThreeGP:
-                    return false
-                default:
-                    return true
-                }
-            } else if let _ = cellModel.msgContent as? AVPlayerItem {
-                return false
-            } else if let _ = cellModel.msgContent as? AVAsset {
-                return false
-            } else if let asset = cellModel.msgContent as? PHAsset {
-                switch asset.mediaType {
-                case .image:
-                    return true
-                case .video:
-                    return false
-                default:
-                    return true
-                }
-            } else {
-                return true
-            }
-        }
+    public var isImage: Bool { !chatConfiguration.isVideoContent(cellModel?.msgContent) }
+
+    @nonobjc public override func didChangeMessageLayout(_ context: PTChatLayoutContext) {
+        if let model = outputModel { updateConstraintsForCellModel(model) }
     }
-    
+
     private func updateCellModel(cellModel: PTChatListModel) {
         loadGeneration += 1
         downloadGeneration += 1
@@ -157,51 +128,20 @@ public class PTChatMediaCell: PTChatBaseCell {
         contentImageView.viewCorner(radius: chatConfiguration.imageMessageImageCorner)
         mediaPlayImageView.snp.updateConstraints { make in make.size.equalTo(self.chatConfiguration.mediaPlayButtonSize) }
         updateConstraintsForCellModel(cellModel)
+        resetSubviewsFrame(cellModel: cellModel)
         checkAndLoadMediaContent(cellModel: cellModel, generation: loadGeneration)
     }
 
     private func updateConstraintsForCellModel(_ cellModel: PTChatListModel) {
+        let size = chatConfiguration.contentSize(for: cellModel, containerWidth: Self.adaptiveContainerWidth(for: contentView))
         dataContent.snp.remakeConstraints { make in
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(cellModel) {
                 make.right.equalTo(self.userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(self.userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(self.senderNameLabel.snp.bottom)
-            if let _ = cellModel.msgContent as? String {
-                if self.isImage {
-                    make.height.equalTo(self.chatConfiguration.imageMessageImageHeight)
-                    make.width.equalTo(self.chatConfiguration.imageMessageImageWidth)
-                } else {
-                    make.height.equalTo(self.chatConfiguration.mediaMessageVideoHeight)
-                    make.width.equalTo(self.chatConfiguration.mediaMessageVideoWidth)
-                }
-            } else if let _ = cellModel.msgContent as? URL {
-                if self.isImage {
-                    make.height.equalTo(self.chatConfiguration.imageMessageImageHeight)
-                    make.width.equalTo(self.chatConfiguration.imageMessageImageWidth)
-                } else {
-                    make.height.equalTo(self.chatConfiguration.mediaMessageVideoHeight)
-                    make.width.equalTo(self.chatConfiguration.mediaMessageVideoWidth)
-                }
-            } else if let _ = cellModel.msgContent as? AVPlayerItem {
-                make.height.equalTo(self.chatConfiguration.mediaMessageVideoHeight)
-                make.width.equalTo(self.chatConfiguration.mediaMessageVideoWidth)
-            } else if let _ = cellModel.msgContent as? AVAsset {
-                make.height.equalTo(self.chatConfiguration.mediaMessageVideoHeight)
-                make.width.equalTo(self.chatConfiguration.mediaMessageVideoWidth)
-            } else if let _ = cellModel.msgContent as? PHAsset {
-                if self.isImage {
-                    make.height.equalTo(self.chatConfiguration.imageMessageImageHeight)
-                    make.width.equalTo(self.chatConfiguration.imageMessageImageWidth)
-                } else {
-                    make.height.equalTo(self.chatConfiguration.mediaMessageVideoHeight)
-                    make.width.equalTo(self.chatConfiguration.mediaMessageVideoWidth)
-                }
-            } else {
-                make.height.equalTo(self.chatConfiguration.imageMessageImageHeight)
-                make.width.equalTo(self.chatConfiguration.imageMessageImageWidth)
-            }
+            make.size.equalTo(size)
         }
     }
 

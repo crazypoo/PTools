@@ -192,6 +192,9 @@ public class PTChatConfig: NSObject {
     public var retryInPlace = false
     public var stopVoiceOnEndDisplay = true
     public var skipsUnchangedMessageReconfigure = false
+    /// Legacy physical-right outgoing alignment remains the default.
+    public var mirrorsMessageDirectionInRTL = false
+    public private(set) var layoutConfigurationRevision: UInt64 = 0
     @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)?
     @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)?
     @nonobjc public var readStatusPresentationProvider: ((PTChatListModel) -> PTChatReceiptPresentation?)?
@@ -210,7 +213,10 @@ public class PTChatConfig: NSObject {
     }
     private var textMetricsCache: [TextMeasureKey: PTChatTextMetrics] = [:]
 
-    public func clearMessageLayoutCache() { textMetricsCache.removeAll(keepingCapacity: false) }
+    public func clearMessageLayoutCache() {
+        textMetricsCache.removeAll(keepingCapacity: false)
+        layoutConfigurationRevision &+= 1
+    }
 
     /// Shared bounded measurement used by both the built-in cell and list layout.
     @nonobjc public func textMetrics(for text: String, outgoing: Bool,

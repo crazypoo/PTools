@@ -54,6 +54,28 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private var receiptLayoutSignature: String?
     // Data model
     public var outputModel: PTChatListModel!
+    private weak var lifecycleModel: PTChatListModel?
+
+    /// Hooks for custom cells. Do not load content in layout-only or receipt-only hooks.
+    open func didBindMessage(_ model: PTChatListModel) {}
+    open func didUpdateMessage(_ model: PTChatListModel) {}
+    open func didUnbindMessage(_ model: PTChatListModel) {}
+    @nonobjc open func didChangeMessageLayout(_ context: PTChatLayoutContext) {}
+    open func didEndMessageDisplay() {}
+    open func willDisplayMessage() {}
+
+    public func isMessageOnRight(_ model: PTChatListModel) -> Bool {
+        let outgoing = model.isOutgoing(ownerId: chatConfiguration.imOwnerId)
+        return chatConfiguration.mirrorsMessageDirectionInRTL && effectiveUserInterfaceLayoutDirection == .rightToLeft
+            ? !outgoing : outgoing
+    }
+
+    private func bindLifecycle(_ model: PTChatListModel) {
+        if lifecycleModel === model { return }
+        if let previous = lifecycleModel { didUnbindMessage(previous) }
+        lifecycleModel = model
+        didBindMessage(model)
+    }
     
     // UI Components
     open lazy var userIcon: UIButton = {
@@ -116,16 +138,23 @@ open class PTChatBaseCell: PTBaseNormalCell {
         super.layoutSubviews()
         guard let model = outputModel, !contentView.bounds.isEmpty else { return }
         let region = PTAdaptiveVisibleRegionResolver.region(for: contentView)
-        let signature = "\(region.signature)|\(contentView.bounds.integral)"
+        let signature = "\(region.signature)|\(contentView.bounds.integral)|\(effectiveUserInterfaceLayoutDirection.rawValue)|\(traitCollection.preferredContentSizeCategory.rawValue)|\(chatConfiguration.layoutConfigurationRevision)"
         guard signature != lastAdaptiveLayoutSignature else { return }
         lastAdaptiveLayoutSignature = signature
         setupUserIconConstraints(cellModel: model)
         setupSenderNameConstraints(cellModel: model)
         setupReadStatusLabelConstraints(cellModel: model)
+        setupWaitImageViewConstraints(cellModel: model)
+        didChangeMessageLayout(PTChatLayoutContext(containerWidth: Self.adaptiveContainerWidth(for: contentView),
+            visibleRect: adaptiveVisibleRect(), layoutDirection: effectiveUserInterfaceLayoutDirection,
+            contentSizeCategory: traitCollection.preferredContentSizeCategory,
+            configurationRevision: chatConfiguration.layoutConfigurationRevision))
     }
 
     open override func prepareForReuse() {
         super.prepareForReuse()
+        if let model = lifecycleModel { didUnbindMessage(model) }
+        lifecycleModel = nil
         expirationTask?.cancel()
         expirationTask = nil
         waitImageView.removeTargerAndAction()
@@ -167,17 +196,20 @@ open class PTChatBaseCell: PTBaseNormalCell {
     
     open func setBaseSubviews(cellModel: PTChatListModel) {
         outputModel = cellModel
+        bindLifecycle(cellModel)
         setupUIWithModel(cellModel: cellModel)
     }
     
     open func resetSubviewsFrame(cellModel: PTChatListModel) {
         outputModel = cellModel
+        bindLifecycle(cellModel)
         setupUIWithModel(cellModel: cellModel)
         waitImageView.removeTargerAndAction()
         waitImageView.addActionHandlers { [weak self] sender in
             self?.sendMessageError?(cellModel)
         }
         checkCellSendStatus(cellModel: cellModel)
+        didUpdateMessage(cellModel)
     }
     
     // MARK: - Common UI Setup Method
@@ -226,7 +258,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         userIcon.snp.remakeConstraints { make in
             make.size.equalTo(self.chatConfiguration.messageUserIconSize)
             make.top.equalTo(messageTimeLabel.snp.bottom).offset(self.chatConfiguration.userIconTopSpacing)
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(cellModel) {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
                 make.left.equalToSuperview().offset(leadingInset)
@@ -235,13 +267,13 @@ open class PTChatBaseCell: PTBaseNormalCell {
     }
     
     private func setupSenderNameConstraints(cellModel: PTChatListModel) {
-        senderNameLabel.textAlignment = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? .right : .left
+        senderNameLabel.textAlignment = isMessageOnRight(cellModel) ? .right : .left
         senderNameLabel.text = cellModel.senderName
         senderNameLabel.textColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameColor : self.chatConfiguration.receiverNameColor
         senderNameLabel.backgroundColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameBackgroundColor : self.chatConfiguration.receiverNameBackgroundColor
         senderNameLabel.snp.remakeConstraints { make in
             make.top.equalTo(userIcon)
-            make.rightOrLeftEqualToSuperView(belongToMe: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId),equalView: userIcon, inset: PTChatBaseCell.dataContentUserIconInset)
+            make.rightOrLeftEqualToSuperView(belongToMe: self.isMessageOnRight(cellModel),equalView: userIcon, inset: PTChatBaseCell.dataContentUserIconInset)
             make.height.equalTo(self.chatConfiguration.showSenderName ? (self.chatConfiguration.senderNameFont.pointSize + 10) : 0)
         }
     }
@@ -263,6 +295,9 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.titleLabel?.font = presentation.font
         readStatusLabel.titleLabel?.adjustsFontSizeToFitWidth = true
         readStatusLabel.titleLabel?.minimumScaleFactor = 0.7
+        readStatusLabel.titleLabel?.lineBreakMode = .byTruncatingTail
+        readStatusLabel.titleLabel?.adjustsFontForContentSizeCategory = false
+        readStatusLabel.contentHorizontalAlignment = isMessageOnRight(cellModel) ? .right : .left
         readStatusLabel.tintColor = presentation.color
         for state: UIControl.State in [.normal, .selected] {
             readStatusLabel.setTitle(presentation.text, for: state)
@@ -283,7 +318,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let leadingInset = visibleRect.minX + PTChatBaseCell.dataContentUserIconInset
         let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + PTChatBaseCell.dataContentUserIconInset
         readStatusLabel.isSelected = cellModel.isRead
-        let outgoing = cellModel.isOutgoing(ownerId: chatConfiguration.imOwnerId)
+        let outgoing = isMessageOnRight(cellModel)
         readStatusLabel.titleLabel?.textAlignment = outgoing ? .right : .left
         let signature = "\(visibleRect.integral)|\(outgoing)|\(presentation.height)|\(presentation.spacing)"
         guard receiptLayoutSignature != signature else { return }
@@ -291,7 +326,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.snp.remakeConstraints { make in
             make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
             make.width.lessThanOrEqualTo(max(1, visibleRect.width - PTChatBaseCell.dataContentUserIconInset * 2))
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(cellModel) {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
                 make.left.equalToSuperview().offset(leadingInset)
@@ -313,7 +348,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func setupWaitImageViewConstraints(cellModel: PTChatListModel) {
         waitImageView.snp.remakeConstraints { make in
             make.size.equalTo(PTChatBaseCell.waitImageSize)
-            make.rightOrLeftEqualToDataContent(belongToMe: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId),equalView: dataContent, inset: PTChatBaseCell.dataContentWaitImageInset)
+            make.rightOrLeftEqualToDataContent(belongToMe: self.isMessageOnRight(cellModel),equalView: dataContent, inset: PTChatBaseCell.dataContentWaitImageInset)
             make.bottom.equalTo(dataContent)
         }
     }

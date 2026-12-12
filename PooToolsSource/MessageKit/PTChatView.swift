@@ -170,73 +170,11 @@ public class PTChatView: UIView {
                 }
                 var cellHeight:CGFloat = 0
                 
-                let timeHeight = (config.showTimeLabel ? (config.chatTimeFont.pointSize + 15) : 0)
-                let nameHeight = (config.showSenderName ? (config.senderNameFont.pointSize + 10) : 0)
-                let readStatusHeight = config.readStatusHeight(for: cellModel,
-                    isLastOutgoing: lastReceiptID == cellModel.diffId)
-                let spaceHeight = config.timeTopSpace * 2
-                
                 switch cellModel.messageType {
-                case .Text:
-                    let metrics = config.textMetrics(for: cellModel.msgContent as? String ?? "",
-                        outgoing: cellModel.isOutgoing(ownerId: config.imOwnerId), containerWidth: containerWidth)
-                    cellHeight = config.messageHeight(for: cellModel, contentHeight: metrics.height,
+                case .Text, .Map, .Media, .Voice, .File:
+                    let size = config.contentSize(for: cellModel, containerWidth: containerWidth)
+                    cellHeight = config.messageHeight(for: cellModel, contentHeight: size.height,
                                                        isLastOutgoing: lastReceiptID == cellModel.diffId)
-                case .Map:
-                    let mapHeight = config.mapMessageImageHeight
-                    cellHeight = timeHeight + nameHeight + mapHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
-                case .Media:
-                    var imageHeight = config.imageMessageImageHeight
-                    if let mediaString = cellModel.msgContent as? String {
-                        switch mediaString.nsString.contentTypeForUrl() {
-                        case .MOV, .MP4, .ThreeGP:
-                            imageHeight = config.mediaMessageVideoHeight
-                        default:
-                            imageHeight = config.imageMessageImageHeight
-                        }
-                    } else if let mediaURL = cellModel.msgContent as? URL {
-                        switch mediaURL.absoluteString.nsString.contentTypeForUrl() {
-                        case .MOV, .MP4, .ThreeGP:
-                            imageHeight = config.mediaMessageVideoHeight
-                        default:
-                            imageHeight = config.imageMessageImageHeight
-                        }
-                    } else if let avItem = cellModel.msgContent as? AVPlayerItem {
-                        imageHeight = config.mediaMessageVideoHeight
-                    } else if let avAsset = cellModel.msgContent as? AVAsset {
-                        imageHeight = config.mediaMessageVideoHeight
-                    } else if let asset = cellModel.msgContent as? PHAsset {
-                        switch asset.mediaType {
-                        case .image:
-                            imageHeight = config.imageMessageImageHeight
-                        case .video:
-                            imageHeight = config.mediaMessageVideoHeight
-                        default:
-                            imageHeight = config.imageMessageImageHeight
-                        }
-                    }
-                    cellHeight = timeHeight + nameHeight + imageHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
-                case .Voice:
-                    let voiceHeight:CGFloat = 38
-                    cellHeight = timeHeight + nameHeight + voiceHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
-                case .File:
-                    var url:URL?
-                    if let contentString = cellModel.msgContent as? String {
-                        url = URL(string: contentString)
-                    } else if let contentURL = cellModel.msgContent as? URL {
-                        url = contentURL
-                    }
-                    
-                    var contentHeight:CGFloat = PTChatFileCell.FileCellHeight
-                    if let findURL = url {
-                        let nameHeight = UIView.sizeFor(string: findURL.lastPathComponent, font: config.fileNameFont,lineSpacing: config.fileContentSpace,width: PTChatFileCell.FileConentWidth - PTChatFileCell.FileCellImageHeight - PTChatFileCell.FileCellConentFixbel * 3).height
-                        let fileSizeHeight = config.fileSizeFont.pointSize + 2 + PTChatFileCell.FileCellConentFixbel * 2
-                        let total = nameHeight + fileSizeHeight
-                        if total >= contentHeight {
-                            contentHeight = total
-                        }
-                    }
-                    cellHeight = timeHeight + contentHeight + nameHeight + config.timeTopSpace * 3 + readStatusHeight + config.userIconTopSpacing
                 case .SystemMessage:
                     let timeHeight = UIView.sizeFor(string: cellModel.messageTimeStamp.timeToDate().dateFormat(formatString: "yyyy-MM-dd HH:mm:ss"), font: config.chatTimeFont,lineSpacing: 2,width: contentMaxWidth).height
                     var contentHeight:CGFloat = 0
@@ -253,7 +191,7 @@ public class PTChatView: UIView {
                             isLastOutgoing: lastReceiptID == cellModel.diffId)
                     } else { cellHeight = 44 }
                 }
-                return cellHeight
+                return cellHeight.isFinite && cellHeight > 0 ? cellHeight : 44
             }
         }
         view.cellInCollection = { [weak self] collectionView, sectionModel, indexPath in
@@ -289,8 +227,10 @@ public class PTChatView: UIView {
                 guard let cell = self.customerCellHandler?(collectionView, sectionModel, indexPath, baseCell) else {
                     return nil
                 }
+                cell.chatConfiguration = self.configuration
                 cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
                 cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
+                if cell.outputModel !== cellModel { cell.setBaseSubviews(cellModel: cellModel) }
                 cell.refreshReadStatus(cellModel: cellModel)
                 cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
                 let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
@@ -479,6 +419,13 @@ public class PTChatView: UIView {
                                                name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(chatMemoryWarning(_:)),
                                                name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(chatContentSizeChanged(_:)),
+                                               name: UIContentSizeCategory.didChangeNotification, object: nil)
+    }
+
+    @objc private func chatContentSizeChanged(_ notification: Notification) {
+        configuration.clearMessageLayoutCache()
+        refreshReadStatusConfiguration()
     }
 
     @objc private func chatMemoryWarning(_ notification: Notification) {

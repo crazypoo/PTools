@@ -129,18 +129,25 @@ public class PTChatVoiceCell: PTChatBaseCell {
             dataContentStatusView.setBackgroundImage(self.chatConfiguration.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
         }
         
+        updateVoiceLayout(cellModel)
+        resetSubviewsFrame(cellModel: cellModel)
+    }
+
+    @nonobjc public override func didChangeMessageLayout(_ context: PTChatLayoutContext) {
+        if let model = outputModel { updateVoiceLayout(model) }
+    }
+
+    private func updateVoiceLayout(_ model: PTChatListModel) {
+        let size = chatConfiguration.contentSize(for: model, containerWidth: Self.adaptiveContainerWidth(for: contentView))
         dataContent.snp.remakeConstraints { make in
-            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            if self.isMessageOnRight(model) {
                 make.right.equalTo(self.userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(self.userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(self.senderNameLabel.snp.bottom)
-            make.height.equalTo(38)
-            make.width.equalTo(self.chatConfiguration.audioMessageImageWidth)
+            make.size.equalTo(size)
         }
-
-        resetSubviewsFrame(cellModel: cellModel)
     }
 
     private func setupSubviews() {
