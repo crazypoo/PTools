@@ -100,6 +100,24 @@ enum PTTabBarLayoutEngine {
               centerLength: validSpacing(center), leadingCount: max(0, leading), trailingCount: max(0, trailing))
     }
 
+    /// Keep an accessory inside the local safe rectangle. A keyboard only
+    /// obstructs it when their horizontal ranges overlap; never move the bar itself.
+    static func accessoryFrame(preferred: CGRect, safe: CGRect, keyboard: CGRect) -> CGRect {
+        guard !preferred.isEmpty, !safe.isEmpty,
+              [preferred.minX, preferred.minY, preferred.width, preferred.height,
+               safe.minX, safe.minY, safe.width, safe.height].allSatisfy(\.isFinite) else { return .zero }
+        let width = min(preferred.width, safe.width)
+        let x = min(max(preferred.minX, safe.minX), safe.maxX - width)
+        var bottom = min(preferred.maxY, safe.maxY)
+        if !keyboard.isEmpty, keyboard.minX < x + width, keyboard.maxX > x,
+           keyboard.maxY > preferred.minY, keyboard.minY < bottom {
+            bottom = min(bottom, keyboard.minY)
+        }
+        let height = min(preferred.height, max(0, bottom - safe.minY))
+        guard height > 0, width > 0 else { return .zero }
+        return CGRect(x: x, y: bottom - height, width: width, height: height)
+    }
+
     /// Divide the rail around a centered action without overlapping either group.
     static func railGroupLength(total: CGFloat, actionSize: CGFloat, count: Int,
                                 touchTarget: CGFloat) -> CGFloat {
