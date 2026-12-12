@@ -29,7 +29,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     // 中文：返回消息内容在实际宿主可视面板中的可用宽度。
     public class func adaptiveContainerWidth(for view: UIView) -> CGFloat {
         let region = PTAdaptiveVisibleRegionResolver.region(for: view)
-        return region.visibleRect.width > 0 ? region.visibleRect.width : max(1, view.bounds.width)
+        return region.visibleRect.width > 0 ? region.visibleRect.width : (view.bounds.width > 0 ? view.bounds.width : 320)
     }
     
     // Handlers
@@ -165,6 +165,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let signature = "\(region.signature)|\(contentView.bounds.integral)|\(effectiveUserInterfaceLayoutDirection.rawValue)|\(traitCollection.preferredContentSizeCategory.rawValue)|\(chatConfiguration.layoutConfigurationRevision)"
         guard signature != lastAdaptiveLayoutSignature else { return }
         lastAdaptiveLayoutSignature = signature
+        setupTimeLabelConstraints()
         setupUserIconConstraints(cellModel: model)
         setupSenderNameConstraints(cellModel: model)
         setupReadStatusLabelConstraints(cellModel: model)
@@ -272,7 +273,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let timeLabelHeight = self.chatConfiguration.showTimeLabel ? (self.chatConfiguration.chatTimeFont.pointSize + 15) : 0
         messageTimeLabel.snp.remakeConstraints { make in
             make.centerX.equalToSuperview()
-            make.width.equalTo(self.messageTimeLabel.sizeFor(height: timeLabelHeight).width + self.chatConfiguration.chatTimeContentFixel * 2)
+            let width = self.messageTimeLabel.sizeFor(height: max(1, timeLabelHeight)).width + self.chatConfiguration.chatTimeContentFixel * 2
+            make.width.equalTo(min(width, self.chatConfiguration.receiptMaximumWidth(containerWidth: Self.adaptiveContainerWidth(for: self.contentView))))
             make.top.equalToSuperview().inset(self.chatConfiguration.timeTopSpace)
             make.height.equalTo(timeLabelHeight)
         }
@@ -297,11 +299,13 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func setupSenderNameConstraints(cellModel: PTChatListModel) {
         senderNameLabel.textAlignment = isMessageOnRight(cellModel) ? .right : .left
         senderNameLabel.text = cellModel.senderName
+        senderNameLabel.lineBreakMode = .byTruncatingTail
         senderNameLabel.textColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameColor : self.chatConfiguration.receiverNameColor
         senderNameLabel.backgroundColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameBackgroundColor : self.chatConfiguration.receiverNameBackgroundColor
         senderNameLabel.snp.remakeConstraints { make in
             make.top.equalTo(userIcon)
             make.rightOrLeftEqualToSuperView(belongToMe: self.isMessageOnRight(cellModel),equalView: userIcon, inset: PTChatBaseCell.dataContentUserIconInset)
+            make.width.lessThanOrEqualTo(self.chatConfiguration.availableContentWidth(containerWidth: Self.adaptiveContainerWidth(for: self.contentView)))
             make.height.equalTo(self.chatConfiguration.showSenderName ? (self.chatConfiguration.senderNameFont.pointSize + 10) : 0)
         }
     }
@@ -313,17 +317,20 @@ open class PTChatBaseCell: PTBaseNormalCell {
     }
 
     private func setupReadStatusLabelConstraints(cellModel: PTChatListModel) {
+        let width = Self.adaptiveContainerWidth(for: contentView)
         let presentation = self.chatConfiguration.receiptPresentation(for: cellModel,
-                                                                   isLastOutgoing: isLastOutgoingReceipt)
+            isLastOutgoing: isLastOutgoingReceipt, containerWidth: width, traits: traitCollection)
+        let wraps = chatConfiguration.readStatusWrapsText || chatConfiguration.readStatusScalesWithDynamicType
         readStatusLabel.isHidden = presentation.isHidden
         readStatusLabel.isUserInteractionEnabled = chatConfiguration.readStatusVisibility == .legacyAll && !presentation.isHidden
         readStatusLabel.isAccessibilityElement = !presentation.isHidden
         readStatusLabel.accessibilityLabel = presentation.accessibilityText
         readStatusLabel.accessibilityTraits = .staticText
         readStatusLabel.titleLabel?.font = presentation.font
-        readStatusLabel.titleLabel?.adjustsFontSizeToFitWidth = true
+        readStatusLabel.titleLabel?.numberOfLines = wraps ? 0 : 1
+        readStatusLabel.titleLabel?.adjustsFontSizeToFitWidth = !wraps
         readStatusLabel.titleLabel?.minimumScaleFactor = chatConfiguration.readStatusScalesWithDynamicType ? 0.9 : 0.7
-        readStatusLabel.titleLabel?.lineBreakMode = .byTruncatingTail
+        readStatusLabel.titleLabel?.lineBreakMode = wraps ? .byCharWrapping : .byTruncatingTail
         readStatusLabel.titleLabel?.adjustsFontForContentSizeCategory = false
         readStatusLabel.contentHorizontalAlignment = isMessageOnRight(cellModel) ? .right : .left
         readStatusLabel.tintColor = presentation.color
@@ -336,7 +343,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
            chatConfiguration.readStatusDisplayMode == .text,
            chatConfiguration.readStatusTextProvider == nil,
            chatConfiguration.readStatusPresentationProvider == nil,
-           !chatConfiguration.showReadTime, !chatConfiguration.showReadCount {
+           !chatConfiguration.showReadTime, !chatConfiguration.showReadCount, !chatConfiguration.readStatusUseSemanticColors {
             readStatusLabel.setTitle(chatConfiguration.unreadStatusName, for: .normal)
             readStatusLabel.setTitle(chatConfiguration.readStatusName, for: .selected)
             readStatusLabel.setTitleColor(chatConfiguration.readStatusUnreadColor ?? chatConfiguration.readStatusColor, for: .normal)
@@ -348,12 +355,14 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.isSelected = cellModel.isRead
         let outgoing = isMessageOnRight(cellModel)
         readStatusLabel.titleLabel?.textAlignment = outgoing ? .right : .left
-        let signature = "\(visibleRect.integral)|\(outgoing)|\(presentation.height)|\(presentation.spacing)"
+        let signature = "\(visibleRect.integral)|\(outgoing)|\(presentation.height)|\(presentation.spacing)|\(wraps)"
         guard receiptLayoutSignature != signature else { return }
         receiptLayoutSignature = signature
         readStatusLabel.snp.remakeConstraints { make in
             make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
-            make.width.lessThanOrEqualTo(max(1, visibleRect.width - PTChatBaseCell.dataContentUserIconInset * 2))
+            let maxWidth = self.chatConfiguration.receiptMaximumWidth(containerWidth: width)
+            if wraps { make.width.equalTo(maxWidth) }
+            else { make.width.lessThanOrEqualTo(maxWidth) }
             if self.isMessageOnRight(cellModel) {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {

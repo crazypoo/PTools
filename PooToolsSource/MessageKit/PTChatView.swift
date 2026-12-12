@@ -155,6 +155,7 @@ public class PTChatView: UIView {
         view.customerLayoutWithEnvironment = { [weak self] sectionIndex, sectionModel, environment in
             let config = self?.configuration ?? PTChatConfig.share
             let lastReceiptID = self?.lastOutgoingReceiptID
+            let traits = environment.traitCollection
             let customerCellHeightHandler = self?.customerCellHeightHandler
             let customerCellContentHeightHandler = self?.customerCellContentHeightHandler
             let environmentWidth = environment.container.contentSize.width
@@ -184,7 +185,7 @@ public class PTChatView: UIView {
                 case .Text, .Map, .Media, .Voice, .File:
                     let size = config.contentSize(for: cellModel, containerWidth: containerWidth)
                     cellHeight = config.messageHeight(for: cellModel, contentHeight: size.height,
-                                                       isLastOutgoing: lastReceiptID == cellModel.diffId)
+                                                       isLastOutgoing: lastReceiptID == cellModel.diffId, containerWidth: containerWidth, traits: traits)
                 case .SystemMessage:
                     let timeHeight = UIView.sizeFor(string: cellModel.messageTimeStamp.timeToDate().dateFormat(formatString: "yyyy-MM-dd HH:mm:ss"), font: config.chatTimeFont,lineSpacing: 2,width: contentMaxWidth).height
                     var contentHeight:CGFloat = 0
@@ -198,7 +199,7 @@ public class PTChatView: UIView {
                     if let fullHeight = customerCellHeightHandler?(cellModel,index) { cellHeight = fullHeight }
                     else if let height = customerCellContentHeightHandler?(cellModel,index) {
                         cellHeight = config.messageHeight(for: cellModel, contentHeight: height,
-                            isLastOutgoing: lastReceiptID == cellModel.diffId)
+                            isLastOutgoing: lastReceiptID == cellModel.diffId, containerWidth: containerWidth, traits: traits)
                     } else { cellHeight = 44 }
                 }
                 return cellHeight.isFinite && cellHeight > 0 ? cellHeight : 44
@@ -861,7 +862,6 @@ public class PTChatView: UIView {
         }
         ensureMessageIndex()
         let previousLast = lastOutgoingReceiptID
-        let config = configuration
         var outcomes: [PTChatMutationOutcome] = []
         var changed: [String: PTChatListModel] = [:]
         var before: [String: PTChatMessageStateSnapshot] = [:]
@@ -873,8 +873,7 @@ public class PTChatView: UIView {
             guard model.supportsReadReceipt else { outcomes.append(.ineligible); continue }
             if before[mutation.identity] == nil {
                 before[mutation.identity] = model.stateSnapshot
-                beforeHeight[mutation.identity] = config.readStatusHeight(for: model,
-                    isLastOutgoing: previousLast == mutation.identity)
+                beforeHeight[mutation.identity] = receiptHeight(for: model, last: previousLast == mutation.identity)
             }
             if model.applyStateChange(mutation.change) {
                 outcomes.append(.changed)
@@ -883,7 +882,7 @@ public class PTChatView: UIView {
         }
         let last = lastOutgoingReceiptID
         let layoutChanged = previousLast != last || changed.contains { identity, model in
-            beforeHeight[identity] != config.readStatusHeight(for: model, isLastOutgoing: last == identity)
+            beforeHeight[identity] != receiptHeight(for: model, last: last == identity)
         }
         if !changed.isEmpty {
             for section in listCollection.collectionSectionDatas {
@@ -946,6 +945,11 @@ public class PTChatView: UIView {
         }
     }
 
+    private func receiptHeight(for model: PTChatListModel, last: Bool) -> CGFloat {
+        configuration.readStatusHeight(for: model, isLastOutgoing: last,
+            containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: listCollection.contentCollectionView), traits: traitCollection)
+    }
+
     private func invalidateChatLayout() {
         diagnostics.layoutInvalidations += 1
         listCollection.invalidateRuntimeLayout()
@@ -992,7 +996,6 @@ public class PTChatView: UIView {
     @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                           authoritative: Bool = false) -> PTChatReceiptBatchResult {
         ensureMessageIndex()
-        let config = configuration
         let lastID = lastOutgoingReceiptID
         var result = PTChatReceiptBatchResult()
         var changedModels: [PTChatListModel] = []
@@ -1004,13 +1007,13 @@ public class PTChatView: UIView {
             }
             guard model.supportsReadReceipt else { result.ineligible.insert(id); continue }
             let last = lastID == model.diffId
-            let before = config.readStatusHeight(for: model, isLastOutgoing: last)
+            let before = receiptHeight(for: model, last: last)
             guard model.applyReadReceipt(receipt, authoritative: authoritative) else {
                 result.unchanged.insert(id); continue
             }
             result.changed.insert(id)
             changedModels.append(model)
-            layoutChanged = layoutChanged || before != config.readStatusHeight(for: model, isLastOutgoing: last)
+            layoutChanged = layoutChanged || before != receiptHeight(for: model, last: last)
         }
         diagnostics.receiptBatches += 1
         let diagnostic = PTChatDiagnosticEvent.receiptBatch(changed: result.changed.count, missing: result.missing.count,

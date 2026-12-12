@@ -207,9 +207,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
             durationLabel.accessibilityLabel = nil
             audioToken = Self.broker.request(key: url.absoluteString, start: { finish in
                 PTAudioService.shared.fetchDuration(for: url, completion: { duration, local in
-                    PTMainActorBridge.perform {
-                        finish(local.map { AudioInfo(duration: duration, url: $0) })
-                    }
+                    // PTAudioService delivers its completion from MainActor.
+                    finish(local.map { AudioInfo(duration: duration, url: $0) })
                 })
                 // The shared audio service cannot cancel an individual subscriber.
                 return nil

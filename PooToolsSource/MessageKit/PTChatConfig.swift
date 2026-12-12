@@ -187,6 +187,8 @@ public class PTChatConfig: NSObject {
     public var hideReadStatusWhenSending = true
     public var hideReadStatusWhenFailed = true
     public var readStatusScalesWithDynamicType = false
+    /// Wrap rather than truncate long receipt text. Dynamic Type also enables wrapping.
+    public var readStatusWrapsText = false
     /// Opt in to list-owned expiration. Legacy direct-cell consumers keep their timer.
     public var managesSendTimeouts = false
     public var retryInPlace = false
@@ -257,10 +259,11 @@ public class PTChatConfig: NSObject {
 
     /// A complete content height with the same common chrome used by standard messages.
     @nonobjc public func messageHeight(for model: PTChatListModel, contentHeight: CGFloat,
-                                       isLastOutgoing: Bool = true) -> CGFloat {
+                                       isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil,
+                                       traits: UITraitCollection? = nil) -> CGFloat {
         let time = showTimeLabel ? chatTimeFont.pointSize + 15 : 0
         let name = showSenderName ? senderNameFont.pointSize + 10 : 0
-        let receipt = readStatusHeight(for: model, isLastOutgoing: isLastOutgoing)
+        let receipt = readStatusHeight(for: model, isLastOutgoing: isLastOutgoing, containerWidth: containerWidth, traits: traits)
         let safeContent = contentHeight.isFinite ? max(0, contentHeight) : contentBaseHeight
         return time + max(messageUserIconSize, name + safeContent + receipt)
             + timeTopSpace * 2 + userIconTopSpacing
@@ -268,10 +271,11 @@ public class PTChatConfig: NSObject {
 
     /// Pass false for messages outside the last-outgoing selection.
     @nonobjc public func receiptPresentation(for model: PTChatListModel,
-                                               isLastOutgoing: Bool = true) -> PTChatReceiptPresentation {
+                                               isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil,
+                                               traits: UITraitCollection? = nil) -> PTChatReceiptPresentation {
         let legacy = readStatusVisibility == .legacyAll
         let font = readStatusScalesWithDynamicType
-            ? UIFontMetrics(forTextStyle: .caption1).scaledFont(for: readStatusFont) : readStatusFont
+            ? UIFontMetrics(forTextStyle: .caption1).scaledFont(for: readStatusFont, compatibleWith: traits) : readStatusFont
         let hidden = PTChatReceiptPresentation(text: nil, image: nil, color: readStatusColor,
                                                font: font, height: 0, spacing: 0, accessibilityText: nil)
         guard showReadStatus, readStatusDisplayMode != .hidden, model.supportsReadReceipt,
@@ -305,9 +309,20 @@ public class PTChatConfig: NSObject {
         let showText = readStatusDisplayMode != .icon || image == nil || unknown
         let spacing = readStatusSpacing.isFinite ? max(0, readStatusSpacing) : 0
         let padding = readStatusVerticalPadding.isFinite ? max(0, readStatusVerticalPadding) : 10
-        let rowHeight = max(font.lineHeight, showImage && image != nil ? font.pointSize + 4 : 0) + padding
+        let visibleImage = showImage ? image : nil
+        let iconHeight = visibleImage?.size.height ?? 0
+        var textHeight = showText ? font.lineHeight : 0
+        if showText, readStatusWrapsText || readStatusScalesWithDynamicType, let containerWidth {
+            let iconWidth = visibleImage?.size.width ?? 0
+            let width = max(1, receiptMaximumWidth(containerWidth: containerWidth) - iconWidth - (visibleImage == nil ? 0 : 4))
+            textHeight = max(textHeight, ceil((title as NSString).boundingRect(
+                with: CGSize(width: width, height: .greatestFiniteMagnitude),
+                options: [.usesLineFragmentOrigin, .usesFontLeading],
+                attributes: [.font: font], context: nil).height))
+        }
+        let rowHeight = max(textHeight, iconHeight, showImage && image != nil ? font.pointSize + 4 : 0) + padding
         // Preserve the original pointSize + 10 height for legacy text clients.
-        let height = legacy && readStatusDisplayMode == .text && !readStatusScalesWithDynamicType
+        let height = legacy && readStatusDisplayMode == .text && !readStatusScalesWithDynamicType && !readStatusWrapsText
             ? font.pointSize + padding : rowHeight
         return PTChatReceiptPresentation(text: showText ? title : nil,
                                          image: showImage ? image : nil, color: color, font: font,
@@ -315,9 +330,14 @@ public class PTChatConfig: NSObject {
     }
 
     @nonobjc public func readStatusHeight(for model: PTChatListModel,
-                                          isLastOutgoing: Bool = true) -> CGFloat {
-        let presentation = receiptPresentation(for: model, isLastOutgoing: isLastOutgoing)
+                                          isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil,
+                                          traits: UITraitCollection? = nil) -> CGFloat {
+        let presentation = receiptPresentation(for: model, isLastOutgoing: isLastOutgoing, containerWidth: containerWidth, traits: traits)
         return presentation.height + presentation.spacing
+    }
+    public func receiptMaximumWidth(containerWidth: CGFloat) -> CGFloat {
+        let width = containerWidth.isFinite && containerWidth > 0 ? containerWidth : 320
+        return max(1, width - PTChatBaseCell.dataContentUserIconInset * 2)
     }
     /// Opt-in built-in receipt translations. Business clients may supply their own provider.
     public func useReadStatusLanguage(_ languageCode: String) {

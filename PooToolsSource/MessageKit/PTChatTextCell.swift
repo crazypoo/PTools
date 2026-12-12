@@ -53,6 +53,7 @@ public class PTChatTextCell: PTChatBaseCell {
 
     private var lastContentContainerWidth: CGFloat = 0
     private var lastContentLayoutDirection: UIUserInterfaceLayoutDirection?
+    private var lastLayoutRevision: UInt64?
 
     public override func prepareForReuse() {
         super.prepareForReuse()
@@ -60,6 +61,7 @@ public class PTChatTextCell: PTChatBaseCell {
         cellModel = nil
         lastContentContainerWidth = 0
         lastContentLayoutDirection = nil
+        lastLayoutRevision = nil
         hashtagCallback = nil; mentionCallback = nil; chinaPhoneCallback = nil
         urlCallback = nil; customCallback = nil
     }
@@ -68,7 +70,7 @@ public class PTChatTextCell: PTChatBaseCell {
         super.layoutSubviews()
         guard let model = cellModel, contentView.bounds.width > 0 else { return }
         let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
-        guard abs(width - lastContentContainerWidth) > 0.5 || lastContentLayoutDirection != effectiveUserInterfaceLayoutDirection else { return }
+        guard abs(width - lastContentContainerWidth) > 0.5 || lastContentLayoutDirection != effectiveUserInterfaceLayoutDirection || lastLayoutRevision != chatConfiguration.layoutConfigurationRevision else { return }
         updateTextLayout(for: model)
     }
 
@@ -76,6 +78,7 @@ public class PTChatTextCell: PTChatBaseCell {
         let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
         lastContentContainerWidth = width
         lastContentLayoutDirection = effectiveUserInterfaceLayoutDirection
+        lastLayoutRevision = chatConfiguration.layoutConfigurationRevision
         let metrics = chatConfiguration.textMetrics(for: model.msgContent as? String ?? "",
             outgoing: model.isOutgoing(ownerId: chatConfiguration.imOwnerId), containerWidth: width)
         setupConstraints(for: model, contentHeight: metrics.height, contentWidth: metrics.width,

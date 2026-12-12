@@ -13,7 +13,7 @@ internal final class PTChatResourceBroker<Value> {
     typealias Cancel = @MainActor () -> Void
     typealias Start = @MainActor (@escaping Completion) -> Cancel?
 
-    private final class Job {
+    @MainActor private final class Job {
         let id = UUID()
         let key: String
         let start: Start
@@ -77,7 +77,11 @@ internal final class PTChatResourceBroker<Value> {
             job.running = true
             activeCount += 1
             let cancellation = job.start { [weak self] value in self?.finish(id, value: value) }
-            if jobs[id] != nil { job.cancel = cancellation }
+            if jobs[id] != nil {
+                job.cancel = cancellation
+                // A synchronous/reentrant provider may cancel before returning its handler.
+                if job.waiters.isEmpty { cancellation?() }
+            }
         }
     }
 
