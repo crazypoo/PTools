@@ -23,7 +23,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
 
     private let normalImage: Any
     private let selectedImage: Any?
-    private let appearance: PTTabBarAppearance
+    private var appearance: PTTabBarAppearance
     private var lottieLoadTask: Task<Void, Never>?
     private var mediaGeneration = 0
     private var dynamicRenderingSuspended = false
@@ -73,6 +73,14 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         latestSelected = selected
         guard !dynamicRenderingSuspended else { return }
         imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
+    }
+
+    public func applyTabBarAppearance(_ appearance: PTTabBarAppearance) {
+        self.appearance = appearance
+        // Pending asynchronous loads use the new snapshot at completion.
+        // Active Lottie progress is not reset by a theme change.
+        guard !dynamicRenderingSuspended, lottieLoadTask == nil, !imageView.isHidden else { return }
+        displayRasterImage(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
     }
 
     // Preserve the configured Center visual when it becomes a trailing action.
