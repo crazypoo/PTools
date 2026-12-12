@@ -85,6 +85,9 @@ public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable {
     public var allowsBadgeCompression = false
     /// Keep every normal horizontal tab reachable when minimum touch widths cannot fit.
     public var allowsScrollableFallback = true
+    /// The historic raster corner/border fields configure the load-progress
+    /// decoration. Opt in to also apply them to the loaded raster view.
+    public var appliesPersistentMediaCorners = false
     public init() {}
 
     var adapts: Bool { policy != .disabled }
