@@ -397,10 +397,14 @@ final public class PTTabBarView: UIView {
 
     private func resolveSideInsets(preferred: CGFloat) -> PTTabBarLayoutEngine.SideInsets {
         let policy = appearanceSnapshot.layout.adaptiveConfiguration
-        let center = layoutStyle == .centerRaised && centerContent != nil ? resolvedCenterButtonSize : 0
+        let split = layoutStyle == .centerRaised && centerContent != nil
+        let center = split ? max(effectiveTouchTarget, resolvedCenterButtonSize) : 0
+        let capacity = PTTabBarLayoutEngine.axisCapacity(viewport: bounds.width, touchTarget: effectiveTouchTarget,
+            center: center, leading: split ? items.count / 2 : items.count,
+            trailing: split ? items.count - items.count / 2 : 0)
         return PTTabBarLayoutEngine.sideInsets(width: bounds.width,
             safeLeft: hostSideInsets.left, safeRight: hostSideInsets.right,
-            preferred: preferred, required: CGFloat(items.count) * effectiveTouchTarget + center,
+            preferred: preferred, required: capacity.centeredRequiredLength,
             allowsCompression: policy.adapts && policy.allowsHorizontalInsetCompression)
     }
 
@@ -424,7 +428,9 @@ final public class PTTabBarView: UIView {
         }
         guard bounds.width > 0, policy.adapts, policy.allowsCenterButtonScaling else { return configured }
         let available = max(0, bounds.width - hostSideInsets.left - hostSideInsets.right)
-        return min(configured, max(effectiveTouchTarget, available - CGFloat(items.count) * effectiveTouchTarget))
+        let itemCount = layoutStyle == .centerRaised && centerContent != nil
+            ? max(items.count / 2, items.count - items.count / 2) * 2 : items.count
+        return min(configured, max(effectiveTouchTarget, available - CGFloat(itemCount) * effectiveTouchTarget))
     }
 
     private var lastHorizontalInsets: PTTabBarLayoutEngine.SideInsets?
