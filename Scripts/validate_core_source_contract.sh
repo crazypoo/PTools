@@ -101,6 +101,15 @@ foundation_files = {
     PooToolsSource/PToolsCore/PTMainActorBridge.swift
     PooToolsSource/PToolsCore/PTCoreContracts.swift
     PooToolsSource/PToolsCore/PTCoreCodable.swift
+    PooToolsSource/PToolsCore/PTSessionScope.swift
+    PooToolsSource/PToolsCore/PTTimeScheduler.swift
+    PooToolsSource/PToolsCore/PTAsyncUtilities.swift
+    PooToolsSource/PToolsCore/PTSingleFlight.swift
+    PooToolsSource/PToolsCore/PTEventDeduplicator.swift
+    PooToolsSource/PToolsCore/PTMotionPolicy.swift
+    PooToolsSource/PToolsCore/PTStateRestoration.swift
+    PooToolsSource/PToolsCore/PTResourceBudget.swift
+    PooToolsSource/PToolsCore/PTBindingCoordinator.swift
   ],
   "PToolsUIFoundation" => %w[
     PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift

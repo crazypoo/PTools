@@ -127,7 +127,7 @@ public final class PTCancellationRegistration: Sendable {
     private let cancellation: @Sendable () -> Void
     private let didCancel = PTAtomic(false)
 
-    fileprivate init(_ cancellation: @escaping @Sendable () -> Void) {
+    internal init(_ cancellation: @escaping @Sendable () -> Void) {
         self.cancellation = cancellation
     }
 

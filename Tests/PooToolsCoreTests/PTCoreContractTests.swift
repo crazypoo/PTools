@@ -99,6 +99,56 @@ final class PTCoreContractTests: XCTestCase {
         XCTAssertEqual(failure.failureError, .cancelled)
     }
 
+    // English: Verify that advancing a session invalidates the previous token.
+    // Español: Verifica que avanzar una sesión invalide el token anterior.
+    // 中文：验证推进会话会让旧令牌失效。
+    func testSessionCoordinatorRejectsStaleToken() {
+        let coordinator = PTSessionCoordinator()
+        let first = coordinator.begin()
+        let second = coordinator.advance()
+
+        XCTAssertFalse(coordinator.isCurrent(first))
+        XCTAssertTrue(coordinator.isCurrent(second))
+        coordinator.invalidate()
+        XCTAssertNil(coordinator.current)
+    }
+
+    // English: Verify a completion gate stays exactly once under repeated callbacks.
+    // Español: Verifica que una compuerta de finalización permanezca una sola vez ante callbacks repetidos.
+    // 中文：验证完成门面对重复回调仍只执行一次。
+    func testCompletionGateIsExactlyOnce() {
+        let gate = PTCompletionGate()
+        let count = PTLocked(0)
+
+        XCTAssertTrue(gate.complete { count.withLock { $0 += 1 } })
+        XCTAssertFalse(gate.complete { count.withLock { $0 += 1 } })
+        XCTAssertEqual(count.value, 1)
+    }
+
+    // English: Verify a duplicate event is accepted once within its TTL.
+    // Español: Verifica que un evento duplicado se acepte una sola vez dentro de su TTL.
+    // 中文：验证事件在 TTL 内只接受首次记录。
+    func testEventDeduplicatorAcceptsOnlyFirstEvent() async {
+        let deduplicator = PTEventDeduplicator<String>(policy: .init(capacity: 4, ttl: 60))
+        let first = await deduplicator.record("event")
+        let second = await deduplicator.record("event")
+        let contains = await deduplicator.contains("event")
+        XCTAssertTrue(first)
+        XCTAssertFalse(second)
+        XCTAssertTrue(contains)
+    }
+
+    // English: Verify resource pressure lowers concurrency and requests cache eviction.
+    // Español: Verifica que la presión de recursos reduzca la concurrencia y solicite expulsión de caché.
+    // 中文：验证资源压力会降低并发并要求清理缓存。
+    func testResourceBudgetDecisionRespondsToPressure() async {
+        let coordinator = PTResourcePressureCoordinator(snapshot: .init(level: .critical,
+                                                                         activeTaskCount: 3))
+        let decision = await coordinator.decision(for: .init(maxConcurrentTasks: 8))
+        XCTAssertEqual(decision.maxConcurrentTasks, 1)
+        XCTAssertTrue(decision.shouldEvictCache)
+    }
+
     // English: Verify that a refresh invalidates an older pagination response.
     // Español: Verifica que una actualización invalide una respuesta de paginación anterior.
     // 中文：验证刷新会让旧分页回包失效。

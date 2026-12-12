@@ -577,11 +577,23 @@ final class AppMacNetworkDebugManager {
         }
     }
 
-    /// Present from any existing Debug settings screen, not on normal launch.
+    // English: Present the Studio pairing screen only in Debug builds; Release keeps a safe informational fallback.
+    // Español: Presenta la pantalla de emparejamiento de Studio solo en Debug; Release conserva un fallback informativo seguro.
+    // 中文：仅在 Debug 构建中展示 Studio 配对页面；Release 使用安全的提示页，避免引用调试专属视图。
     func presentStudioPairing(from presenter: UIViewController) {
+        #if DEBUG
         let screen = UIHostingController(rootView:
             NavigationStack { PTStudioPairingView() })
         presenter.present(screen, animated: true)
+        #else
+        let alert = UIAlertController(
+            title: "Studio Bridge",
+            message: "This diagnostic screen is available in Debug builds only.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        presenter.present(alert, animated: true)
+        #endif
     }
 
     /// Pair only after the developer picks a discovered Mac and confirms the

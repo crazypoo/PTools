@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- PTools 公共能力反哺阶段 4：新增 Foundation-only 的会话、可注入时间调度、异步作用域、SingleFlight、事件去重、动效策略、状态恢复、资源预算和列表绑定协调器；新增 typed `PTKeychainService`，保留 `PTKeyChain` 兼容入口。完整契约、兼容矩阵、50 项进度和 Release Candidate 记录见 `Docs/Backflow202612/`。本轮不改版本号、不创建 6.0 tag；PToolsCore、PooToolsCoreTests、PooToolsKeyChain 目标及 CocoaPods Example Debug/Release Simulator 构建已通过，SwiftPM 全量测试仍受既有 macOS UIKit feature target 阻断。
 - PToolsBluetooth：新增蓝牙系统状态、可抛错扫描、协商写长度、无响应写背压、确认式通知订阅及连接代际隔离；超时/取消按请求 token 隔离并在回调无法归属时关闭连接。保留旧公开入口。新增 PTDeviceMotionSession 手机轻姿态采样、零点校准及独立生命周期。真机与宿主验收见 `docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md`。
 
 版本唯一来源为根目录 `VERSION`；外部依赖构建阻断解决并完成宿主回归后再创建正式 tag。
