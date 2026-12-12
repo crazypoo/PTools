@@ -397,7 +397,9 @@ final public class PTTabBarView: UIView {
             touchTarget: effectiveTouchTarget, menuTop: menuTop)
     }
 
-    private var glassSurfaceHeight: CGFloat { rendererGeometry.surface.height }
+    private var rendererFloatingGap: CGFloat {
+        max(0, (bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight) - rendererGeometry.surface.height)
+    }
 
     private var hostSideInsets: UIEdgeInsets {
         // Local safe area already intersects the host with this bar's actual frame.
@@ -447,8 +449,13 @@ final public class PTTabBarView: UIView {
     private var lastRowInsets: PTTabBarLayoutEngine.RowInsets?
     private var lastCenterButtonSize: CGFloat?
     private var lastRailBounds: CGSize?
-    private var classicRowBottomInset: CGFloat { actualRowInsets.bottom }
-    private var classicRowTopInset: CGFloat { actualRowInsets.top }
+    private var classicRowBottomInset: CGFloat {
+        let geometry = rendererGeometry
+        let parentHeight = usesGlassSurfaceContainer ? geometry.surface.height :
+            (bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight)
+        return max(0, parentHeight - geometry.row.maxY)
+    }
+    private var classicRowTopInset: CGFloat { rendererGeometry.row.minY }
 
     // MARK: - Init
     public override init(frame: CGRect) {
@@ -620,7 +627,7 @@ final public class PTTabBarView: UIView {
                 $0.top.equalToSuperview()
                 $0.left.equalToSuperview().offset(surfaceSideInsets.left)
                 $0.right.equalToSuperview().inset(surfaceSideInsets.right)
-                $0.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
+                $0.bottom.equalToSuperview().inset(rendererFloatingGap)
             }
 
             glassBackgroundView.layer.cornerRadius = appearanceSnapshot.layout.tab26Mode ? tabContainerHeight / 2 : 0
@@ -956,7 +963,7 @@ final public class PTTabBarView: UIView {
                     make.top.equalToSuperview()
                     make.left.equalToSuperview().offset(surfaceSideInsets.left)
                     make.right.equalToSuperview().inset(surfaceSideInsets.right)
-                    make.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
+                    make.bottom.equalToSuperview().inset(rendererFloatingGap)
                 }
             }
         }
