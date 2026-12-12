@@ -202,7 +202,14 @@ final public class PTTabBarView: UIView {
     private let rightStackView = UIStackView()
     private let classicScrollView = UIScrollView()
     private let classicScrollRow = UIView()
-    private var lastScrollGeometry: CGRect?
+    private let classicScrollAction = UIView()
+    private struct ScrollGeometry: Equatable {
+        let viewportInsets: UIEdgeInsets
+        let capacity: PTTabBarLayoutEngine.AxisCapacity
+        let vertical: Bool
+        let crossLength: CGFloat
+    }
+    private var lastScrollGeometry: ScrollGeometry?
     public var usesScrollableFallback: Bool { classicScrollView.superview != nil }
     private var centerButton = UIView()
     private let centerEffectView = UIVisualEffectView()
@@ -832,11 +839,8 @@ final public class PTTabBarView: UIView {
         }
         items.forEach { $0.setAdaptiveAxis(adaptiveAxis) }
         if usesScrollableFallback {
-            if !vertical && layoutStyle == .normal {
-                updateClassicScrollGeometry()
-                return
-            }
-            removeClassicScrollFallback()
+            updateClassicScrollGeometry()
+            return
         }
 
         if vertical {
@@ -911,18 +915,34 @@ final public class PTTabBarView: UIView {
                 $0.height.equalTo(self.leftStackView)
                 $0.left.equalTo(self.centerButton.snp.right)
             }
+            centerNameLabel.snp.remakeConstraints {
+                $0.left.right.equalTo(centerButton)
+                $0.top.equalTo(centerButton.snp.bottom).offset(appearanceSnapshot.layout.tabbarCenterNameContentSpacing)
+                $0.bottom.lessThanOrEqualTo(rightStackView).priority(999)
+            }
         }
     }
 
-    /// Narrow-window fallback is intentionally limited to ordinary horizontal tabs.
-    /// It never overrides an enabled Overflow projection or a center action.
+    private var hasScrollableCenterAction: Bool {
+        layoutStyle == .centerRaised && centerContent != nil
+    }
+
+    private var scrollCapacity: PTTabBarLayoutEngine.AxisCapacity {
+        let vertical = adaptiveAxis == .verticalEdge
+        let viewport = vertical ? bounds.height : max(0, bounds.width - surfaceSideInsets.total)
+        let split = hasScrollableCenterAction
+        return PTTabBarLayoutEngine.axisCapacity(viewport: viewport, touchTarget: effectiveTouchTarget,
+            center: split ? max(effectiveTouchTarget, resolvedCenterButtonSize) : 0,
+            leading: split ? items.count / 2 : items.count,
+            trailing: split ? items.count - items.count / 2 : 0)
+    }
+
+    /// All modes preserve original media/control instances. An active dynamic
+    /// projection takes precedence; an infeasible projection falls back to scrolling.
     private func refreshClassicScrollFallback() {
         let policy = appearanceSnapshot.layout.adaptiveConfiguration
-        let required = CGFloat(items.count) * effectiveTouchTarget
-        let available = max(0, bounds.width - surfaceSideInsets.total)
         let needsScroll = policy.adapts && policy.allowsScrollableFallback &&
-            adaptiveAxis == .horizontalClassic && layoutStyle == .normal &&
-            dynamicSurface == nil && bounds.width > 0 && required > available + 0.5
+            dynamicSurface == nil && scrollCapacity.requiresScroll
         if !needsScroll {
             if usesScrollableFallback {
                 removeClassicScrollFallback()
@@ -934,17 +954,32 @@ final public class PTTabBarView: UIView {
             cancelSelectionPreview()
             interruptSelectionAnimation()
             let parent = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
-            leftStackView.snp.removeConstraints()
-            leftStackView.removeFromSuperview()
+            for stack in [leftStackView, rightStackView] {
+                stack.snp.removeConstraints()
+                stack.removeFromSuperview()
+            }
             classicScrollView.showsHorizontalScrollIndicator = false
             classicScrollView.showsVerticalScrollIndicator = false
-            classicScrollView.alwaysBounceHorizontal = false
             classicScrollView.contentInsetAdjustmentBehavior = .never
             classicScrollView.clipsToBounds = true
             parent.addSubview(classicScrollView)
             classicScrollView.addSubview(classicScrollRow)
             classicScrollRow.addSubview(leftStackView)
-            leftStackView.snp.makeConstraints { $0.edges.equalToSuperview() }
+            classicScrollRow.addSubview(rightStackView)
+            if hasScrollableCenterAction {
+                centerButton.snp.removeConstraints()
+                centerNameLabel.snp.removeConstraints()
+                centerButton.removeFromSuperview()
+                centerNameLabel.removeFromSuperview()
+                classicScrollRow.addSubview(classicScrollAction)
+                classicScrollAction.addSubview(centerButton)
+                classicScrollAction.addSubview(centerNameLabel)
+                centerButton.isHidden = false
+                centerButton.isAccessibilityElement = true
+                centerButton.accessibilityTraits = .button
+                centerButton.accessibilityLabel = centerTitle.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : centerTitle
+                rightStackView.isHidden = false
+            }
             if appearanceSnapshot.layout.tabSelectedMetail {
                 classicScrollRow.insertSubview(sharedSelectionMaskView, at: 0)
             }
@@ -959,27 +994,83 @@ final public class PTTabBarView: UIView {
 
     private func updateClassicScrollGeometry() {
         guard usesScrollableFallback else { return }
-        let left = usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left
-        let right = usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right
-        let top = classicRowTopInset
-        let bottom = classicRowBottomInset
-        let required = max(CGFloat(items.count) * effectiveTouchTarget, bounds.width - surfaceSideInsets.total)
-        let signature = CGRect(x: left, y: top, width: required, height: bottom)
-        // Right inset is derived from the geometry and also changes the viewport;
-        // keep it separately encoded by updating when the host signature changes.
-        if lastScrollGeometry == signature && abs(classicScrollView.frame.maxX -
-            (classicScrollView.superview?.bounds.width ?? bounds.width) + right) < 0.5 { return }
+        let vertical = adaptiveAxis == .verticalEdge
+        let insets = vertical ? UIEdgeInsets.zero : UIEdgeInsets(top: classicRowTopInset,
+            left: usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left, bottom: classicRowBottomInset,
+            right: usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
+        let crossLength = vertical ? bounds.width : max(0, glassSurfaceHeight - classicRowTopInset - classicRowBottomInset + (usesGlassSurfaceContainer ? 0 : actualRowInsets.floatingGap))
+        let capacity = scrollCapacity
+        let signature = ScrollGeometry(viewportInsets: insets, capacity: capacity, vertical: vertical, crossLength: crossLength)
+        guard lastScrollGeometry != signature else { return }
         lastScrollGeometry = signature
-        classicScrollView.snp.remakeConstraints {
-            $0.left.equalToSuperview().offset(left)
-            $0.right.equalToSuperview().inset(right)
-            $0.top.equalToSuperview().offset(top)
-            $0.bottom.equalToSuperview().inset(bottom)
-        }
+        classicScrollView.alwaysBounceHorizontal = !vertical
+        classicScrollView.alwaysBounceVertical = vertical
+        classicScrollView.snp.remakeConstraints { $0.edges.equalToSuperview().inset(insets) }
         classicScrollRow.snp.remakeConstraints {
             $0.edges.equalTo(classicScrollView.contentLayoutGuide)
-            $0.height.equalTo(classicScrollView.frameLayoutGuide)
-            $0.width.equalTo(required)
+            if vertical {
+                $0.width.equalTo(classicScrollView.frameLayoutGuide)
+                $0.height.equalTo(capacity.contentLength)
+            } else {
+                $0.height.equalTo(classicScrollView.frameLayoutGuide)
+                $0.width.equalTo(capacity.contentLength)
+            }
+        }
+        let extra = max(0, capacity.contentLength - capacity.requiredLength)
+        let leftLength = CGFloat(capacity.leadingCount) * capacity.itemLength + (capacity.trailingCount == 0 ? extra : extra / 2)
+        let rightLength = CGFloat(capacity.trailingCount) * capacity.itemLength + (capacity.trailingCount == 0 ? 0 : extra / 2)
+        leftStackView.snp.remakeConstraints {
+            if vertical {
+                $0.top.left.right.equalToSuperview()
+                $0.height.equalTo(leftLength)
+            } else {
+                $0.leading.top.bottom.equalToSuperview()
+                $0.width.equalTo(leftLength)
+            }
+        }
+        rightStackView.snp.remakeConstraints {
+            if vertical {
+                $0.bottom.left.right.equalToSuperview()
+                $0.height.equalTo(rightLength)
+            } else {
+                $0.trailing.top.bottom.equalToSuperview()
+                $0.width.equalTo(rightLength)
+            }
+        }
+        if hasScrollableCenterAction, classicScrollAction.superview === classicScrollRow {
+            classicScrollAction.snp.remakeConstraints {
+                if vertical {
+                    $0.top.equalTo(leftStackView.snp.bottom)
+                    $0.bottom.equalTo(rightStackView.snp.top)
+                    $0.left.right.equalToSuperview()
+                } else {
+                    $0.leading.equalTo(leftStackView.snp.trailing)
+                    $0.trailing.equalTo(rightStackView.snp.leading)
+                    $0.top.bottom.equalToSuperview()
+                }
+            }
+            // In fallback the raised action is contained inside the scroll viewport;
+            // its original media/gesture stays intact, and the title remains accessible.
+            let diameter = min(capacity.centerLength, max(0, crossLength), resolvedCenterButtonSize)
+            let labelHeight = ceil(centerNameLabel.font.lineHeight)
+            let gap = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterNameContentSpacing)
+            let showTitle = !vertical && !centerTitle.isEmpty && crossLength >= diameter + labelHeight + gap
+            centerNameLabel.isHidden = !showTitle
+            centerButton.snp.remakeConstraints {
+                $0.centerX.equalToSuperview()
+                $0.centerY.equalToSuperview().offset(showTitle ? -(labelHeight + gap) / 2 : 0)
+                $0.size.equalTo(diameter)
+            }
+            centerNameLabel.snp.remakeConstraints {
+                $0.leading.trailing.equalToSuperview()
+                $0.top.equalTo(centerButton.snp.bottom).offset(gap)
+            }
+            centerButton.layer.cornerRadius = diameter / 2
+            centerEffectView.layer.cornerRadius = diameter / 2
+            if let content = centerContent?.view, content.superview === centerButton {
+                let offset = min(resolvedCenterInsideOffset, diameter / 2)
+                content.snp.updateConstraints { $0.edges.equalToSuperview().inset(offset) }
+            }
         }
     }
 
@@ -987,10 +1078,25 @@ final public class PTTabBarView: UIView {
         guard usesScrollableFallback else { return }
         cancelSelectionPreview()
         interruptSelectionAnimation()
-        leftStackView.snp.removeConstraints()
-        leftStackView.removeFromSuperview()
         let parent = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
-        parent.addSubview(leftStackView)
+        for stack in [leftStackView, rightStackView] {
+            stack.snp.removeConstraints()
+            stack.removeFromSuperview()
+            parent.addSubview(stack)
+        }
+        if classicScrollAction.superview != nil {
+            centerNameLabel.snp.removeConstraints()
+            centerButton.snp.removeConstraints()
+            addSubview(centerButton)
+            addSubview(centerNameLabel)
+            classicScrollAction.snp.removeConstraints()
+            classicScrollAction.removeFromSuperview()
+            centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
+            centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
+            if let content = centerContent?.view, content.superview === centerButton {
+                content.snp.updateConstraints { $0.edges.equalToSuperview().inset(resolvedCenterInsideOffset) }
+            }
+        }
         if appearanceSnapshot.layout.tabSelectedMetail {
             parent.insertSubview(sharedSelectionMaskView, at: 0)
         }
@@ -1496,7 +1602,7 @@ final public class PTTabBarView: UIView {
         if let surface = dynamicSurface {
             return surface.hitTest(convert(point, to: surface), with: event)
         }
-        if layoutStyle == .centerRaised && centerButton.alpha > 0.01 && !centerButton.isHidden {
+        if !usesScrollableFallback, layoutStyle == .centerRaised && centerButton.alpha > 0.01 && !centerButton.isHidden {
             let centerPoint = convert(point, to: centerButton)
             if centerButton.bounds.contains(centerPoint) {
                 return centerButton
