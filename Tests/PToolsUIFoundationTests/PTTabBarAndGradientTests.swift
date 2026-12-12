@@ -10,6 +10,91 @@ final class PTTabBarAndGradientTests: XCTestCase {
     // English: Native TabBar integration can read local raster content without changing the custom renderer.
     // Español: La integración con el TabBar nativo puede leer contenido rasterizado local sin cambiar el renderizador personalizado.
     // 中文：系统 TabBar 可以读取本地位图内容，同时不改变自定义渲染器。
+    func testFloatingGapDoesNotCollapseRowWithoutHomeIndicator() {
+        let appearance = PTTabBarLayoutAppearance(tab26BottomSpacing: 15, tab26Mode: true)
+        let zero = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 0, appearance: appearance)
+        let phone = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 34, appearance: appearance)
+        XCTAssertEqual(zero.containerHeight, 64)
+        XCTAssertEqual(zero.surfaceHeight, 49)
+        XCTAssertEqual(zero.floatingGap, 15)
+        XCTAssertEqual(phone.containerHeight, 83)
+        XCTAssertEqual(phone.surfaceHeight, 68)
+        XCTAssertEqual(phone.floatingGap, 15)
+        XCTAssertEqual(appearance.tab26BottomSpacing, 15)
+    }
+
+    func testClassicSafeAreaIsNotPartOfItemRow() {
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 34,
+            appearance: PTTabBarLayoutAppearance())
+        XCTAssertEqual(metrics.containerHeight, 83)
+        XCTAssertEqual(metrics.classicSafeArea, 34)
+        XCTAssertEqual(metrics.floatingGap, 0)
+    }
+
+    func testInvalidGeometryUsesFiniteFallback() {
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: .nan,
+            appearance: PTTabBarLayoutAppearance(tab26BottomSpacing: .infinity, tab26Mode: true),
+            minimumRowHeight: .nan)
+        XCTAssertEqual(metrics.containerHeight, 49)
+        XCTAssertEqual(metrics.surfaceHeight, 49)
+    }
+
+    func testPreferredMediaFitsWithoutChangingAspectRatio() {
+        let preferred = CGSize(width: 40, height: 20)
+        let spacious = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 100, height: 80), titleHeight: 15, spacing: 2, offset: .zero)
+        XCTAssertEqual(spacious, preferred)
+        let compact = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 30, height: 35), titleHeight: 15, spacing: 2, offset: .zero)
+        XCTAssertEqual(compact, CGSize(width: 30, height: 15))
+    }
+
+    func testExtremeOffsetDoesNotEraseMediaAndRestoresInRoomySlot() {
+        let requested = UIOffset(horizontal: 100, vertical: -3)
+        let preferred = CGSize(width: 30, height: 30)
+        let size = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 50, height: 60), titleHeight: 13, spacing: 2, offset: requested)
+        XCTAssertGreaterThan(size.width, 0)
+        let compact = PTTabBarLayoutEngine.fittedContentOffset(requested,
+            slot: CGSize(width: 50, height: 60), group: CGSize(width: 30, height: 45))
+        XCTAssertEqual(compact.horizontal, 10)
+        XCTAssertEqual(compact.vertical, -3)
+        let restored = PTTabBarLayoutEngine.fittedContentOffset(requested,
+            slot: CGSize(width: 250, height: 80), group: CGSize(width: 30, height: 45))
+        XCTAssertEqual(restored, requested)
+    }
+
+    func testItemLayoutShrinksAndRestoresCustomInsets() {
+        let insets = UIEdgeInsets(top: -2, left: -4, bottom: -2, right: -4)
+        let appearance = PTTabBarAppearance(layout: PTTabBarLayoutAppearance(tabItemContentInsets: insets))
+        let item = PTTabBarItemView(content: PTTabBarImageContent(normal: UIImage()),
+                                    title: "Cart", appearance: appearance)
+        item.frame = CGRect(x: 0, y: 0, width: 100, height: 65)
+        item.layoutIfNeeded()
+        let original = item.resolvedContentSize
+        item.frame.size = CGSize(width: 35, height: 38)
+        item.setNeedsLayout()
+        item.layoutIfNeeded()
+        XCTAssertLessThanOrEqual(item.resolvedContentSize.width, 35)
+        XCTAssertLessThanOrEqual(item.resolvedContentSize.height, 38)
+        item.frame.size = CGSize(width: 100, height: 65)
+        item.setNeedsLayout()
+        item.layoutIfNeeded()
+        XCTAssertEqual(item.resolvedContentSize, original)
+        XCTAssertEqual(appearance.layout.tabItemContentInsets, insets)
+    }
+
+    func testSelectionAnimationConfigurationIsIndependentOfMaterial() {
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, tabSelectedMetailStyle: .classic)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 64),
+                               appearance: PTTabBarAppearance(layout: layout))
+        XCTAssertFalse(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+        bar.selectionAnimationConfiguration.style = .liquid
+        XCTAssertEqual(bar.resolvedSelectionAnimationStyle, .liquid)
+        XCTAssertEqual(bar.appearanceSnapshot.layout.tabSelectedMetailStyle, .classic)
+        XCTAssertNil(bar.sharedMaskGlassView.effect)
+    }
+
     func testTabBarImageContentExposesNativeImages() {
         guard let normal = UIImage(systemName: "house"),
               let selected = UIImage(systemName: "house.fill") else {
