@@ -29,6 +29,7 @@ final public class PTTabBarItemView: UIControl {
     private var lastResolvedContentOffset: UIOffset = .zero
     private var lastResolvedContentSize: CGSize = .zero
     private var installedGroupConstraints = false
+    private var mediaSizeConstraints: [NSLayoutConstraint] = []
     private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
@@ -232,6 +233,7 @@ final public class PTTabBarItemView: UIControl {
             titleLabel.textAlignment = .center
             titleLabel.lineBreakMode = .byTruncatingTail
             titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
             titleLabel.textColor = appearance.normalColor
             contentStackView.addArrangedSubview(titleLabel)
         }
@@ -246,7 +248,6 @@ final public class PTTabBarItemView: UIControl {
     // 🌟 新增方法：用于恢复 Icon 的初始布局
     public func restoreIconLayout() {
         if content.view.superview !== contentStackView {
-            content.view.snp.removeConstraints()
             contentStackView.insertArrangedSubview(content.view, at: 0)
         }
         applyContentLayout(force: true)
@@ -257,7 +258,14 @@ final public class PTTabBarItemView: UIControl {
     // Español: Desvincula solo la vista de contenido cuando la pestaña seleccionada entra en modo minimizado.
     // 中文：选中 Tab 进入最小化模式时，只移出内容 View。
     func detachContentForMinimize() {
+        NSLayoutConstraint.deactivate(mediaSizeConstraints)
+        mediaSizeConstraints.removeAll()
         contentStackView.removeArrangedSubview(content.view)
+    }
+
+    func releaseContentForReuse() {
+        detachContentForMinimize()
+        if content.view.superview === contentStackView { content.view.removeFromSuperview() }
     }
 
     public override func layoutSubviews() {
@@ -308,11 +316,20 @@ final public class PTTabBarItemView: UIControl {
         lastResolvedContentOffset = resolvedOffset
         lastResolvedContentSize = resolvedSize
 
-        if sizeChanged {
-            content.view.snp.remakeConstraints { make in
-                make.size.equalTo(resolvedSize)
-            }
+        if mediaSizeConstraints.isEmpty {
+            let media = content.view
+            media.translatesAutoresizingMaskIntoConstraints = false
+            mediaSizeConstraints = [media.widthAnchor.constraint(equalToConstant: resolvedSize.width),
+                                    media.heightAnchor.constraint(equalToConstant: resolvedSize.height)]
+            // Own only our two size constraints. A custom view's own required
+            // intrinsic constraints remain authoritative, without solver conflicts.
+            mediaSizeConstraints.forEach { $0.priority = .init(998) }
+            NSLayoutConstraint.activate(mediaSizeConstraints)
+        } else if sizeChanged {
+            mediaSizeConstraints[0].constant = resolvedSize.width
+            mediaSizeConstraints[1].constant = resolvedSize.height
         }
+        clipsToBounds = policy.adapts && policy.allowsIconScaling
         if !installedGroupConstraints {
             contentStackView.snp.makeConstraints { make in
                 make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
@@ -665,6 +682,9 @@ final class PTTabBarDynamicSurface: UIView {
                 child.centerYAnchor.constraint(equalTo: actionButton.centerYAnchor),
                 width, height
             ]
+            width.priority = .init(998)
+            height.priority = .init(998)
+            actionButton.clipsToBounds = true
             NSLayoutConstraint.activate(actionContentConstraints)
             if let media = content as? PTTabBarImageContent {
                 media.resumeDynamicActionPresentation()
