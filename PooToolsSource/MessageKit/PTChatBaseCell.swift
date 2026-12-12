@@ -55,7 +55,26 @@ open class PTChatBaseCell: PTBaseNormalCell {
     // Data model
     public var outputModel: PTChatListModel!
     public private(set) var resourceState: PTChatResourceState = .idle
-    open func updateResourceState(_ state: PTChatResourceState) { resourceState = state }
+    @nonobjc internal var resourceStateHandler: ((PTChatResourceState) -> Void)?
+    open func updateResourceState(_ state: PTChatResourceState) {
+        guard resourceState != state else { return }
+        resourceState = state
+        switch state {
+        case .loading: dataContent.accessibilityHint = chatConfiguration.resourceLoadingAccessibilityText
+        case .failed: dataContent.accessibilityHint = chatConfiguration.resourceFailedAccessibilityText
+        default: dataContent.accessibilityHint = nil
+        }
+        resourceStateHandler?(state)
+    }
+    /// Explicit host-driven resource retry; never changes the message send status.
+    @discardableResult open func retryResourceLoad() -> Bool { false }
+
+    private var messageGestures: [UIGestureRecognizer] = []
+    internal func replaceMessageGestures(_ gestures: [UIGestureRecognizer]) {
+        for gesture in messageGestures { dataContent.removeGestureRecognizer(gesture) }
+        messageGestures = gestures
+        dataContent.addGestureRecognizers(gestures)
+    }
     private weak var lifecycleModel: PTChatListModel?
 
     /// Hooks for custom cells. Do not load content in layout-only or receipt-only hooks.
@@ -74,7 +93,10 @@ open class PTChatBaseCell: PTBaseNormalCell {
 
     private func bindLifecycle(_ model: PTChatListModel) {
         if lifecycleModel === model { return }
-        if let previous = lifecycleModel { didUnbindMessage(previous) }
+        if let previous = lifecycleModel {
+            didUnbindMessage(previous)
+            dataContent.pt_unbindEditMenu()
+        }
         lifecycleModel = model
         didBindMessage(model)
     }
@@ -157,6 +179,9 @@ open class PTChatBaseCell: PTBaseNormalCell {
         super.prepareForReuse()
         if let model = lifecycleModel { didUnbindMessage(model) }
         lifecycleModel = nil
+        replaceMessageGestures([])
+        dataContent.pt_unbindEditMenu()
+        resourceStateHandler = nil
         updateResourceState(.idle)
         expirationTask?.cancel()
         expirationTask = nil
@@ -362,7 +387,9 @@ open class PTChatBaseCell: PTBaseNormalCell {
         refreshReadStatus(cellModel: cellModel)
         switch cellModel.messageStatus {
         case .Sending:
-            waitImageView.accessibilityLabel = "Sending"
+            waitImageView.isAccessibilityElement = true
+            waitImageView.accessibilityTraits = .staticText
+            waitImageView.accessibilityLabel = chatConfiguration.sendingAccessibilityText
             waitImageView.setImage(self.chatConfiguration.chatWaitImage, for: .normal)
             startWaitAnimation()
             if !listManagesSendTimeout { startCountDown(from: cellModel.messageTimeStamp.timeToDate()) }
@@ -370,11 +397,14 @@ open class PTChatBaseCell: PTBaseNormalCell {
             stopWaitAnimation()
             waitImageView.isHidden = true
             waitImageView.isUserInteractionEnabled = false
+            waitImageView.isAccessibilityElement = false
         case .Error:
             stopWaitAnimation()
             waitImageView.isHidden = false
             waitImageView.isUserInteractionEnabled = true
-            waitImageView.accessibilityLabel = "Send failed. Retry"
+            waitImageView.isAccessibilityElement = true
+            waitImageView.accessibilityTraits = .button
+            waitImageView.accessibilityLabel = chatConfiguration.sendFailedAccessibilityText
             waitImageView.setImage(self.chatConfiguration.chatWaitErrorImage, for: .normal)
         }
     }

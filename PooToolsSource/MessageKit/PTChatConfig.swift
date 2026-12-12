@@ -191,6 +191,11 @@ public class PTChatConfig: NSObject {
     public var managesSendTimeouts = false
     public var retryInPlace = false
     public var stopVoiceOnEndDisplay = true
+    public var sendingAccessibilityText = "Sending"
+    public var sendFailedAccessibilityText = "Send failed. Retry"
+    public var resourceLoadingAccessibilityText = "Loading attachment"
+    public var resourceFailedAccessibilityText = "Attachment unavailable"
+    public var readStatusUseSemanticColors = false
     public var skipsUnchangedMessageReconfigure = false
     /// Legacy physical-right outgoing alignment remains the default.
     public var mirrorsMessageDirectionInRTL = false
@@ -291,8 +296,10 @@ public class PTChatConfig: NSObject {
            let total = model.readReceipt.recipientCount {
             title += " \(count)/\(total)"
         }
-        let color = unknown ? (readStatusUnknownColor ?? readStatusColor)
-            : (read ? readStatusReadColor : readStatusUnreadColor) ?? readStatusColor
+        let fallbackColor: UIColor = readStatusUseSemanticColors
+            ? (read ? .label : .secondaryLabel) : readStatusColor
+        let color = unknown ? (readStatusUnknownColor ?? fallbackColor)
+            : (read ? readStatusReadColor : readStatusUnreadColor) ?? fallbackColor
         let image = unknown ? nil : (read ? readStatusReadImage : readStatusUnreadImage)
         let showImage = readStatusDisplayMode != .text
         let showText = readStatusDisplayMode != .icon || image == nil || unknown
@@ -317,12 +324,20 @@ public class PTChatConfig: NSObject {
         let language = languageCode.lowercased().replacingOccurrences(of: "_", with: "-")
         if language.hasPrefix("zh-hant") || language.hasPrefix("zh-tw") || language.hasPrefix("zh-hk") {
             readStatusName = "已讀"; unreadStatusName = "未讀"; unknownReadStatusName = "已傳送"
+            sendingAccessibilityText = "傳送中"; sendFailedAccessibilityText = "傳送失敗，重試"
+            resourceLoadingAccessibilityText = "正在載入附件"; resourceFailedAccessibilityText = "附件無法載入"
         } else if language.hasPrefix("zh") {
             readStatusName = "已读"; unreadStatusName = "未读"; unknownReadStatusName = "已发送"
+            sendingAccessibilityText = "发送中"; sendFailedAccessibilityText = "发送失败，重试"
+            resourceLoadingAccessibilityText = "正在加载附件"; resourceFailedAccessibilityText = "附件无法加载"
         } else if language.hasPrefix("es") {
             readStatusName = "Leído"; unreadStatusName = "No leído"; unknownReadStatusName = "Enviado"
+            sendingAccessibilityText = "Enviando"; sendFailedAccessibilityText = "Error de envío. Reintentar"
+            resourceLoadingAccessibilityText = "Cargando archivo adjunto"; resourceFailedAccessibilityText = "Archivo adjunto no disponible"
         } else {
             readStatusName = "Read"; unreadStatusName = "Unread"; unknownReadStatusName = "Sent"
+            sendingAccessibilityText = "Sending"; sendFailedAccessibilityText = "Send failed. Retry"
+            resourceLoadingAccessibilityText = "Loading attachment"; resourceFailedAccessibilityText = "Attachment unavailable"
         }
     }
 

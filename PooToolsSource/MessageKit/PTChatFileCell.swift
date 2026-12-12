@@ -98,6 +98,11 @@ public class PTChatFileCell: PTChatBaseCell {
         setupSubviews()
     }
 
+    deinit {
+        let token = resourceToken
+        Task { @MainActor in PTChatFileCell.broker.cancel(token) }
+    }
+
     public override func prepareForReuse() {
         super.prepareForReuse()
         fileInfoGeneration += 1
@@ -188,6 +193,13 @@ public class PTChatFileCell: PTChatBaseCell {
             self.setFileInfo(name: url.lastPathComponent, size: size)
             self.fileNameInfo.accessibilityLabel = url.lastPathComponent + ", " + size
         }
+    }
+
+    @discardableResult public override func retryResourceLoad() -> Bool {
+        guard resourceState == .failed || resourceState == .cancelled, let model = outputModel,
+              let url = extractURL(from: model.msgContent) else { return false }
+        updateFileInfo(with: url)
+        return true
     }
 
     public override func didEndMessageDisplay() {

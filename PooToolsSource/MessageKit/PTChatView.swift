@@ -222,6 +222,7 @@ public class PTChatView: UIView {
                 cell.chatConfiguration = self.configuration
                 cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
                 cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
+                self.installMessageStateHandlers(on: cell)
             }
             if itemRow.ID == PTChatSystemMessageCell.ID, let cell = baseCell as? PTChatSystemMessageCell {
                 cell.chatConfiguration = self.configuration
@@ -243,9 +244,10 @@ public class PTChatView: UIView {
                 cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
                 if cell.outputModel !== cellModel { cell.setBaseSubviews(cellModel: cellModel) }
                 cell.refreshReadStatus(cellModel: cellModel)
-                cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
+                self.installMessageStateHandlers(on: cell)
+                cell.checkCellSendStatus(cellModel: cellModel)
                 let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
-                cell.dataContent.addGestureRecognizers([longTap])
+                cell.replaceMessageGestures([longTap])
                 return cell
             }
 
@@ -255,15 +257,6 @@ public class PTChatView: UIView {
 
             cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
             cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
-            cell.sendMessageError = { [weak self] errorModel in
-                self?.resendMessage(cellModel: errorModel, indexPath: indexPath)
-            }
-            cell.sendExp = { [weak self, weak cell] expModel in
-                guard expModel.messageStatus == .Sending,
-                      self?.message(withIdentity: expModel.diffId) === expModel else { return }
-                expModel.messageStatus = .Error
-                if cell?.outputModel === expModel { cell?.checkCellSendStatus(cellModel: expModel) }
-            }
             if itemRow.ID == PTChatTextCell.ID, let textCell = cell as? PTChatTextCell {
                 textCell.cellModel = cellModel
                 textCell.chinaPhoneCallback = { [weak self] text in
@@ -317,7 +310,6 @@ public class PTChatView: UIView {
             // English: Remove interactions from the previous model before installing the current model's gestures.
             // Español: Elimina las interacciones del modelo anterior antes de instalar los gestos del modelo actual.
             // 中文：先移除上一个模型的交互，再安装当前模型的手势。
-            cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
             var gestures: [UIGestureRecognizer] = []
             let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
             if itemRow.ID != PTChatTextCell.ID {
@@ -340,7 +332,8 @@ public class PTChatView: UIView {
             } else {
                 gestures = [longTap]
             }
-            cell.dataContent.addGestureRecognizers(gestures)
+            if let tap = gestures.first as? UITapGestureRecognizer { tap.require(toFail: longTap) }
+            cell.replaceMessageGestures(gestures)
 
             cell.userIcon.removeTargerAndAction()
             cell.userIcon.addActionHandlers { [weak self] _ in
@@ -463,6 +456,10 @@ public class PTChatView: UIView {
     @objc private func chatActivityChanged(_ notification: Notification) {
         foregroundActive = notification.name == UIApplication.didBecomeActiveNotification
         if !foregroundActive { activeVoiceCell?.stopPlaying() }
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+            if foregroundActive && window != nil { cell.willDisplayMessage() }
+            else { cell.didEndMessageDisplay() }
+        }
         refreshVisibleMessages()
         requestTimeoutReschedule()
     }
@@ -470,6 +467,10 @@ public class PTChatView: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         if window == nil { activeVoiceCell?.stopPlaying() }
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+            if window != nil && foregroundActive { cell.willDisplayMessage() }
+            else { cell.didEndMessageDisplay() }
+        }
         requestTimeoutReschedule()
         refreshVisibleMessages()
     }
@@ -559,6 +560,27 @@ public class PTChatView: UIView {
         return longTap
     }
     
+    private func installMessageStateHandlers(on cell: PTChatBaseCell) {
+        cell.sendMessageError = { [weak self] model in
+            guard let self, let path = self.currentIndexPath(for: model) else { return }
+            self.resendMessage(cellModel: model, indexPath: path)
+        }
+        cell.sendExp = { [weak self, weak cell] model in
+            guard let self, self.message(withIdentity: model.diffId) === model,
+                  model.messageStatus == .Sending else { return }
+            model.messageStatus = .Error
+            if cell?.outputModel === model { cell?.checkCellSendStatus(cellModel: model) }
+        }
+        cell.resourceStateHandler = { [weak self] state in self?.diagnosticHandler?(.resourceState(state)) }
+    }
+
+    @discardableResult public func retryResource(identity: String) -> Bool {
+        guard let model = message(withIdentity: identity) else { return false }
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells
+            where cell.outputModel === model { return cell.retryResourceLoad() }
+        return false
+    }
+
     private func requestTimeoutReschedule() {
         guard timeoutRescheduleTask == nil else { return }
         timeoutRescheduleTask = Task { @MainActor [weak self] in
@@ -749,7 +771,8 @@ public class PTChatView: UIView {
     private var lastOutgoingReceiptID: String? {
         guard self.configuration.readStatusVisibility == .lastOutgoingOnly else { return nil }
         return chatDataArr.last(where: {
-            $0.supportsReadReceipt && $0.isOutgoing(ownerId: self.configuration.imOwnerId) && $0.messageStatus == .Arrived
+            $0.supportsReadReceipt && $0.isOutgoing(ownerId: self.configuration.imOwnerId) &&
+                !self.configuration.receiptPresentation(for: $0, isLastOutgoing: true).isHidden
         })?.diffId
     }
 
@@ -990,9 +1013,12 @@ public class PTChatView: UIView {
             layoutChanged = layoutChanged || before != config.readStatusHeight(for: model, isLastOutgoing: last)
         }
         diagnostics.receiptBatches += 1
-        diagnosticHandler?(.receiptBatch(changed: result.changed.count, missing: result.missing.count,
-            ambiguous: result.ambiguous.count, ignored: result.unchanged.count + result.ineligible.count))
+        let diagnostic = PTChatDiagnosticEvent.receiptBatch(changed: result.changed.count, missing: result.missing.count,
+            ambiguous: result.ambiguous.count, ignored: result.unchanged.count + result.ineligible.count)
+        defer { diagnosticHandler?(diagnostic) }
         guard !result.changed.isEmpty else { return result }
+        let newLastID = lastOutgoingReceiptID
+        layoutChanged = layoutChanged || lastID != newLastID
         let identities = Set(changedModels.map { ObjectIdentifier($0) })
         for section in listCollection.collectionSectionDatas {
             for row in section.rows ?? [] {
@@ -1000,7 +1026,10 @@ public class PTChatView: UIView {
             }
         }
         for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
-            guard let model = cell.outputModel, identities.contains(ObjectIdentifier(model)) else { continue }
+            guard let model = cell.outputModel, messageStore.uniqueStable(model.diffId) === model else { continue }
+            guard identities.contains(ObjectIdentifier(model)) ||
+                    (lastID != newLastID && (lastID == model.diffId || newLastID == model.diffId)) else { continue }
+            cell.isLastOutgoingReceipt = newLastID == model.diffId
             cell.refreshReadStatus(cellModel: model)
             diagnostics.receiptOnlyCellUpdates += 1
         }

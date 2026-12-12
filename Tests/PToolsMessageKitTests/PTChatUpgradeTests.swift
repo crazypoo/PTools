@@ -140,12 +140,51 @@ final class PTChatUpgradeTests: XCTestCase {
         cell.prepareForReuse()
         XCTAssertNil(cell.outputModel)
         XCTAssertTrue(cell.readStatusLabel.isHidden)
-        for type: PTChatMessageType in [.Text, .Media, .Voice, .Map, .File] {
+        let types: [PTChatMessageType] = [.Text, .Media, .Voice, .Map, .File]
+        for type in types {
             model.messageType = type
             let size = config.contentSize(for: model, containerWidth: 180)
             XCTAssertGreaterThan(size.height, 0)
             XCTAssertLessThanOrEqual(size.width, config.availableContentWidth(containerWidth: 180))
         }
+    }
+
+    @MainActor func testLastEligibleReceiptAndIndependentViews() {
+        let a = PTChatConfig(), b = PTChatConfig()
+        a.imOwnerId = "a"; b.imOwnerId = "b"
+        a.readStatusVisibility = .lastOutgoingOnly
+        b.readStatusVisibility = .outgoingOnly
+        a.readStatusFont = .systemFont(ofSize: 13)
+        b.readStatusFont = .systemFont(ofSize: 20)
+        let viewA = PTChatView(configuration: a), viewB = PTChatView(configuration: b)
+        let first = PTChatListModel(diffIdentifier: "first"), next = PTChatListModel(diffIdentifier: "next")
+        first.creatorId = "a"; next.creatorId = "a"
+        first.msgId = "1"; next.msgId = "2"; first.readStatus = .read
+        viewA.chatDataArr = [first, next]
+        viewB.chatDataArr = [first]
+        XCTAssertEqual(b.readStatusHeight(for: first), 0)
+        let result = viewA.applyStateTransaction([.init(identity: "next", change: .receipt(.init(status: .read)))])
+        XCTAssertTrue(result.layoutChanged)
+        XCTAssertEqual(viewA.diagnostics.layoutInvalidations, 1)
+        XCTAssertEqual(viewB.diagnostics.stateTransactions, 0)
+        XCTAssertNotEqual(a.readStatusFont.pointSize, b.readStatusFont.pointSize)
+    }
+
+    @MainActor func testDeleteWhileQueuedAndScopeReset() async {
+        let view = PTChatView()
+        let model = PTChatListModel(diffIdentifier: "local")
+        view.chatDataArr = [model]
+        var outcome: PTChatMutationOutcome?
+        view.scheduleStateTransaction([.init(identity: "local", change: .receipt(.init(status: .read)))],
+            scope: view.currentStateScope) { outcome = $0.outcomes.first }
+        view.chatDataArr.removeAll()
+        for _ in 0..<20 where outcome == nil { await Task.yield() }
+        XCTAssertEqual(outcome, .missing)
+        XCTAssertEqual(model.readStatus, .unknown)
+        view.scheduleStateTransaction([.init(identity: "local", change: .receipt(.init(status: .read)))],
+            scope: view.currentStateScope) { outcome = $0.outcomes.first }
+        view.resetMessageScope()
+        XCTAssertEqual(outcome, .staleScope)
     }
 
     @MainActor func testReceiptBatchBenchmark() {

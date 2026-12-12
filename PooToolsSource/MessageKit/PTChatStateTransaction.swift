@@ -32,6 +32,7 @@ public enum PTChatDiagnosticEvent: Sendable {
     case layoutInvalidated
     case sendTimeout(count: Int)
     case listSubmission(rows: Int)
+    case resourceState(PTChatResourceState)
 }
 
 /// Aggregate counters contain no message content, account IDs, URLs or tokens.

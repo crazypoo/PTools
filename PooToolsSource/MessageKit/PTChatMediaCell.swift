@@ -71,6 +71,11 @@ public class PTChatMediaCell: PTChatBaseCell {
         setupSubviews()
     }
     
+    deinit {
+        let token = thumbnailToken
+        Task { @MainActor in PTChatMediaCell.thumbnailBroker.cancel(token) }
+    }
+
     public override func prepareForReuse() {
         super.prepareForReuse()
         loadGeneration += 1
@@ -169,6 +174,13 @@ public class PTChatMediaCell: PTChatBaseCell {
             handleAVAsset(avAsset, generation: generation)
         } else if let asset = msgContent as? PHAsset {
             handlePHAsset(asset)
+        } else if msgContent is UIImage || msgContent is Data {
+            contentImageView.loadImage(contentData: msgContent,
+                targetSize: chatConfiguration.contentSize(for: outputModel, containerWidth: Self.adaptiveContainerWidth(for: contentView)),
+                loadFinish: { [weak self] result in
+                    guard let self, self.loadGeneration == generation else { return }
+                    self.updateResourceState(result.firstImage == nil ? .failed : .ready)
+                })
         } else {
             self.contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
             updateResourceState(.failed)
@@ -223,7 +235,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     }
 
     private func handlePHAsset(_ asset: PHAsset) {
-        self.mediaPlayImageView.isHidden = true
+        self.mediaPlayImageView.isHidden = asset.mediaType != .video
         self.mediaPlayImageView.isUserInteractionEnabled = false
         let generation = loadGeneration
         self.contentImageView.loadImage(contentData: asset,
@@ -250,6 +262,7 @@ public class PTChatMediaCell: PTChatBaseCell {
         } videoReady: { [weak self] item in
             guard let self, self.loadGeneration == generation else { return }
             self.videoCacheURL = item.localVideoURL
+            self.mediaPlayButtonImageSet()
         }
                 
         mediaPlayButtonImageSet()
@@ -300,6 +313,16 @@ public class PTChatMediaCell: PTChatBaseCell {
         })
     }
     
+    @discardableResult public override func retryResourceLoad() -> Bool {
+        guard resourceState == .failed || resourceState == .cancelled, let model = outputModel else { return false }
+        loadGeneration += 1
+        Self.thumbnailBroker.cancel(thumbnailToken)
+        thumbnailToken = nil
+        contentImageView.cancelImageLoad()
+        checkAndLoadMediaContent(cellModel: model, generation: loadGeneration)
+        return true
+    }
+
     public override func didEndMessageDisplay() {
         guard resourceState == .loading, loadingView.superview == nil else { return }
         loadGeneration += 1

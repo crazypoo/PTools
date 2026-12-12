@@ -93,6 +93,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
     }
     
     deinit {
+        let token = audioToken
+        Task { @MainActor in PTChatVoiceCell.broker.cancel(token) }
         progressTask?.cancel()
     }
 
@@ -229,6 +231,12 @@ public class PTChatVoiceCell: PTChatBaseCell {
                 }
             })
         } else { updateResourceState(.failed) }
+    }
+
+    @discardableResult public override func retryResourceLoad() -> Bool {
+        guard resourceState == .failed || resourceState == .cancelled, let model = outputModel else { return false }
+        configureContent(cellModel: model)
+        return true
     }
 
     public override func didEndMessageDisplay() {

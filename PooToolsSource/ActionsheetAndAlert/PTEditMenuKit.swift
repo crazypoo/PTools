@@ -55,6 +55,17 @@ public final class PTEditMenuKit: NSObject {
         configure()
     }
 
+    /// Remove only this kit's interaction and captured actions; leave host interactions intact.
+    public func unbind() {
+        if let interaction = editMenuInteraction {
+            interaction.dismissMenu()
+            targetView?.removeInteraction(interaction)
+        }
+        editMenuInteraction = nil
+        targetView = nil
+        actions = []
+    }
+
     public func present(from rect: CGRect) {
         guard let view = targetView, view.window != nil else { return }
         let config = UIEditMenuConfiguration(
@@ -109,6 +120,14 @@ private enum AssociatedKeys {
 }
 
 public extension UIView {
+
+    @MainActor
+    func pt_unbindEditMenu() {
+        withUnsafePointer(to: &AssociatedKeys.menuKit) { pointer in
+            (objc_getAssociatedObject(self, pointer) as? PTEditMenuKit)?.unbind()
+            objc_setAssociatedObject(self, pointer, nil, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        }
+    }
 
     @MainActor
     func pt_bindEditMenu(actions: [PTEditMenuAction]) {

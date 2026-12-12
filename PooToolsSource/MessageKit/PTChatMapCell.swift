@@ -51,6 +51,11 @@ public class PTChatMapCell: PTChatBaseCell {
         setupSubviews()
     }
 
+    deinit {
+        let token = resourceToken
+        Task { @MainActor in PTChatMapCell.broker.cancel(token) }
+    }
+
     public override func prepareForReuse() {
         super.prepareForReuse()
         mapGeneration += 1
@@ -190,6 +195,15 @@ public class PTChatMapCell: PTChatBaseCell {
             self.updateResourceState(image == nil ? .failed : .ready)
             self.appleMap.accessibilityLabel = image == nil ? "Map unavailable" : "Map"
         })
+    }
+
+    @discardableResult public override func retryResourceLoad() -> Bool {
+        guard resourceState == .failed || resourceState == .cancelled, let model = outputModel else { return false }
+        mapGeneration += 1
+        Self.broker.cancel(resourceToken)
+        resourceToken = nil
+        configureMapContent(cellModel: model, generation: mapGeneration)
+        return true
     }
 
     public override func didEndMessageDisplay() {
