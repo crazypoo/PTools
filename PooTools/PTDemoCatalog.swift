@@ -1725,7 +1725,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
     private let widthSlider = UISlider()
     private let heightSlider = UISlider()
     private let geometryLabel = UILabel()
-    private let motionControl = UISegmentedControl(items: ["Configured", "Spring", "Liquid"])
+    private let motionControl = UISegmentedControl(items: ["Default", "Spring", "Elastic", "Direct"])
     private let directionControl = UISegmentedControl(items: ["LTR", "RTL"])
     private var lastPreviewSize: CGSize = .zero
 
@@ -1823,9 +1823,10 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         var motion = bar.appearanceSnapshot.layout.selectionAnimationConfiguration
         switch motionControl.selectedSegmentIndex {
         case 1: motion.style = .spring
-        case 2:
+        case 2, 3:
             motion.style = .liquid
             motion.allowsInteractiveDragging = true
+            motion.allowsElasticDragTracking = motionControl.selectedSegmentIndex == 2
         default: break
         }
         bar.selectionAnimationConfiguration = motion
