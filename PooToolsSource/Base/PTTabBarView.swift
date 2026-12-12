@@ -911,6 +911,8 @@ final public class PTTabBarView: UIView {
         }
         item.imageContent.badgeConfig = config
         item.imageContent.showBadge(content, animation: animationType)
+        item.updateAdaptiveBadgeLayout()
+        item.setNeedsLayout()
         if dynamicConfigs.indices.contains(index) {
             _ = dynamicBadges.set(content, for: dynamicConfigs[index].dynamicIdentity,
                                   validIDs: dynamicConfigs.map(\.dynamicIdentity))
@@ -926,6 +928,7 @@ final public class PTTabBarView: UIView {
                                              validIDs: self.dynamicConfigs.map(\.dynamicIdentity))
                 self.updateDynamicBadgePresentation()
             }
+            self.items[index].accessibilityValue = nil
             self.badgeDragRemoveIndex?(index)
         }
     }
@@ -933,6 +936,7 @@ final public class PTTabBarView: UIView {
     public func removeBadge(index:Int) {
         guard items.indices.contains(index) else { return }
         items[index].imageContent.clearBadge()
+        items[index].accessibilityValue = nil
         if dynamicConfigs.indices.contains(index) {
             _ = dynamicBadges.remove(id: dynamicConfigs[index].dynamicIdentity, validIDs: dynamicConfigs.map(\.dynamicIdentity))
             updateDynamicBadgePresentation()
