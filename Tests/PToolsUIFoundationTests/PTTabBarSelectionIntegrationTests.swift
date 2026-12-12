@@ -374,4 +374,100 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertEqual(bar.items.indices.filter { bar.items[$0].isSelectedItem }, [0])
     }
 
+
+    func testRetiredItemCannotSelectReplacementAtSameIndex() {
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70))
+        func configs() -> [PTTabBarItemConfig] {
+            (0..<3).map { index in
+                PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                    content: ProbeContent(), viewController: UIViewController())
+            }
+        }
+        bar.setup(configs: configs())
+        bar.invalidateLayout()
+        let old = bar.items[2]
+        bar.setup(configs: configs())
+        bar.invalidateLayout()
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        old.sendActions(for: .touchDown)
+        old.sendActions(for: .touchUpInside)
+        XCTAssertTrue(events.isEmpty)
+        XCTAssertEqual(bar.currentIndex, 0)
+        bar.items[2].sendActions(for: .touchUpInside)
+        XCTAssertEqual(events, [2])
+        XCTAssertEqual(bar.currentIndex, 2)
+    }
+
+    func testWidthChangeInvalidatesPreviewEvenWhenInsetsAreUnchanged() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70),
+            appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<3).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        bar.selectionPreviewIndex = 2
+        bar.frame.size.width = 400
+        bar.invalidateLayout()
+        bar.finishSelectionPreview(at: 2, velocity: 500)
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertEqual(bar.currentIndex, 0)
+        bar.setup(configs: [])
+        bar.invalidateLayout()
+        XCTAssertTrue(bar.sharedSelectionMaskView.frame.isEmpty)
+    }
+
+    func testMiniBadgeUsesCurrentMediaAndClearsAccessibility() {
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70))
+        bar.setup(configs: (0..<2).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        })
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.frame.size = CGSize(width: 56, height: 56)
+        bar.invalidateLayout()
+        bar.badge(index: 0, content: .number(8))
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.minimizedCenterView.accessibilityLabel, "Tab 0")
+        XCTAssertEqual(bar.minimizedCenterView.accessibilityValue, "8")
+        bar.removeBadge(index: 0)
+        XCTAssertNil(bar.minimizedCenterView.accessibilityValue)
+        bar.synchronizeSelection(to: 1)
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.minimizedCenterView.accessibilityLabel, "Tab 1")
+        XCTAssertNil(bar.minimizedCenterView.accessibilityValue)
+    }
+
+    func testRetiredOverflowCallbacksCannotSelectOrTriggerAction() throws {
+        let host = UIView(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 720, width: 390, height: 70))
+        host.addSubview(bar)
+        bar.dynamicConfiguration.overflowPolicy = .custom(maxVisibleCount: 3)
+        bar.dynamicConfiguration.actionPlacement = .trailing
+        bar.setup(configs: (0..<6).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        }, layoutStyle: .centerRaised, centerContent: ProbeContent())
+        bar.invalidateLayout()
+        let surface = try XCTUnwrap(bar.subviews.compactMap { $0 as? PTTabBarDynamicSurface }.first)
+        let oldSelect = try XCTUnwrap(surface.menuView.onSelect)
+        let oldAction = try XCTUnwrap(surface.onAction)
+        var events: [Int] = []
+        var actions = 0
+        bar.didSelectIndex = { events.append($0) }
+        bar.didTapCenter = { actions += 1 }
+        bar.dynamicConfiguration.overflowPolicy = .disabled
+        bar.invalidateLayout()
+        oldSelect("5")
+        oldAction()
+        XCTAssertTrue(events.isEmpty)
+        XCTAssertEqual(actions, 0)
+        XCTAssertEqual(bar.currentIndex, 0)
+    }
+
 }
