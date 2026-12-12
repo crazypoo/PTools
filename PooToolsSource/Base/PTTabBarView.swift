@@ -316,6 +316,7 @@ final public class PTTabBarView: UIView {
     var selectionPressActive = false
     var selectionInteractionActive = false
     var selectionFeedbackActive = false
+    var selectionMaterialNeedsRefresh = false
     var selectionFadeAnimator: UIViewPropertyAnimator?
     var selectionReleaseVelocity: CGFloat = 0
     var selectionTargetFrame: CGRect?
@@ -617,6 +618,7 @@ final public class PTTabBarView: UIView {
         } else {
             sharedSelectionMaskView.alpha = 1
             applyAdaptiveAxisLayout()
+            settleSelectionSurface(animated: false)
         }
         setNeedsLayout()
         superview?.setNeedsLayout()
@@ -1521,8 +1523,15 @@ final public class PTTabBarView: UIView {
         let indices = projection.visibleIDs.compactMap { byID[$0] }
         let representative = projection.representativeID.flatMap { byID[$0] }
         if previous != projection || (dynamicMenuOpen && transaction.state.menu == .closed) {
-            cancelSelectionPreview()
-            interruptSelectionAnimation()
+            // A committed selection may change the projection during the
+            // release transaction. Preserve its source geometry when the
+            // renderer remains installed; unrelated projection changes cancel.
+            if selectionTransitionPending && selectionPreviewIndex == nil && dynamicSurface != nil {
+                interruptSelectionAnimation(preservingSurface: true)
+            } else {
+                cancelSelectionPreview()
+                interruptSelectionAnimation()
+            }
             if dynamicMenuOpen {
                 let request = selectionRequestGeneration
                 closeDynamicMenu(animated: false)
@@ -1898,6 +1907,7 @@ final public class PTTabBarView: UIView {
             applyAdaptiveAxisLayout()
             uninstallDynamicSurface()
             sharedSelectionMaskView.alpha = 0
+            sharedSelectionMaskView.isHidden = true
             addSubview(minimizedCenterView)
             minimizedCenterView.snp.remakeConstraints { $0.edges.equalToSuperview() }
             moveMinimizedContent(to: selectedIndex)
