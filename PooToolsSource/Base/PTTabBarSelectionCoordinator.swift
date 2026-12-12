@@ -29,6 +29,8 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var allowsGlassFusion = true
     public var glassFusionSpacing: CGFloat = 8
     public var pressedScale: CGFloat = 0.96
+    /// Small optical lift on press; does not change any item or selection layout frame.
+    public var pressElevation: CGFloat = 2
     public var velocityForMaximumStretch: CGFloat = 900
     public init() {}
 }
@@ -117,16 +119,23 @@ extension PTTabBarView {
         selectionTrailView.isHidden = false
     }
 
+    private var pressedSelectionTransform: CGAffineTransform {
+        let value = selectionAnimationConfiguration.pressedScale
+        let scale = value.isFinite ? min(1.15, max(0.85, value)) : 0.96
+        let elevation = selectionAnimationConfiguration.pressElevation
+        let lift = elevation.isFinite ? min(6, max(0, elevation)) : 2
+        return CGAffineTransform(translationX: 0, y: -lift).scaledBy(x: scale, y: scale)
+    }
+
     func beginSelectionPress(at index: Int) {
         guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
               selectionDisplayIndex(for: currentIndex) == index,
               selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
               !dynamicMenuOpen, selectionAnimator == nil else { return }
         selectionPressActive = true
-        let value = selectionAnimationConfiguration.pressedScale
-        let scale = value.isFinite ? min(1.15, max(0.85, value)) : 0.96
+        let transform = pressedSelectionTransform
         UIView.animate(withDuration: 0.12, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
-            self.sharedMaskGlassView.transform = CGAffineTransform(scaleX: scale, y: scale)
+            self.sharedMaskGlassView.transform = transform
         }
     }
 
@@ -144,18 +153,17 @@ extension PTTabBarView {
     func repeatSelectionFeedback() {
         guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
               selectionAnimator == nil, minimizedCenterView.superview == nil else { return }
-        let value = selectionAnimationConfiguration.pressedScale
-        let scale = value.isFinite ? min(1.15, max(0.85, value)) : 0.96
+        let transform = pressedSelectionTransform
         selectionPressActive = false
         UIView.animateKeyframes(withDuration: 0.24, delay: 0,
-                                options: [.beginFromCurrentState, .allowUserInteraction]) {
+                                options: [.beginFromCurrentState, .allowUserInteraction], animations: {
             UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.4) {
-                self.sharedMaskGlassView.transform = CGAffineTransform(scaleX: scale, y: scale)
+                self.sharedMaskGlassView.transform = transform
             }
             UIView.addKeyframe(withRelativeStartTime: 0.4, relativeDuration: 0.6) {
                 self.sharedMaskGlassView.transform = .identity
             }
-        }
+        }, completion: nil)
     }
 
     func cancelSelectionPreview() {
