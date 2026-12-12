@@ -28,6 +28,8 @@ public class PTChatMediaCell: PTChatBaseCell {
 
     private var loadGeneration = 0
     private var downloadGeneration = 0
+    private var downloadTask: Task<Void, Never>?
+    public private(set) var downloadState: PTChatResourceState = .idle
     private static let thumbnailBroker = PTChatResourceBroker<UIImage>(maximumActive: 2)
     private var thumbnailToken: UUID?
 
@@ -72,6 +74,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     }
     
     deinit {
+        downloadTask?.cancel()
         let token = thumbnailToken
         Task { @MainActor in PTChatMediaCell.thumbnailBroker.cancel(token) }
     }
@@ -80,6 +83,9 @@ public class PTChatMediaCell: PTChatBaseCell {
         super.prepareForReuse()
         loadGeneration += 1
         downloadGeneration += 1
+        downloadTask?.cancel()
+        downloadTask = nil
+        downloadState = .idle
         Self.thumbnailBroker.cancel(thumbnailToken)
         thumbnailToken = nil
         contentImageView.cancelImageLoad()
@@ -119,6 +125,9 @@ public class PTChatMediaCell: PTChatBaseCell {
     private func updateCellModel(cellModel: PTChatListModel) {
         loadGeneration += 1
         downloadGeneration += 1
+        downloadTask?.cancel()
+        downloadTask = nil
+        downloadState = .idle
         Self.thumbnailBroker.cancel(thumbnailToken)
         thumbnailToken = nil
         contentImageView.cancelImageLoad()
@@ -254,19 +263,31 @@ public class PTChatMediaCell: PTChatBaseCell {
         }
 
         loadMediaURL = urlSave
-        PTVideoManager.shared.getVideoItem(for: url,
-                                           autoCacheVideo: false) { [weak self] item in
+        let size = chatConfiguration.contentSize(for: outputModel,
+            containerWidth: Self.adaptiveContainerWidth(for: contentView))
+        let key = "\(urlSave.absoluteString)|\(size.width)|\(size.height)"
+        thumbnailToken = Self.thumbnailBroker.request(key: key, start: { finish in
+            let task = Task { @MainActor in
+                let image = await PTVideoCoverCache.image(for: urlSave, frameNumber: 1, maximumSize: size)
+                finish(Task.isCancelled ? nil : image)
+            }
+            return { task.cancel() }
+        }, completion: { [weak self] image in
             guard let self, self.loadGeneration == generation else { return }
-            self.contentImageView.image = item.coverImage ?? PTAppBaseConfig.share.defaultEmptyImage
-            self.updateResourceState(item.coverImage == nil ? .failed : .ready)
-        } videoReady: { [weak self] item in
+            self.thumbnailToken = nil
+            self.contentImageView.image = image ?? PTAppBaseConfig.share.defaultEmptyImage
+            self.updateResourceState(image == nil ? .failed : .ready)
+        })
+        Task { @MainActor [weak self] in
+            let cached = await Task.detached(priority: .utility) {
+                PTVideoFileCache.shared.cachedFileURL(for: urlSave)
+            }.value
             guard let self, self.loadGeneration == generation else { return }
-            self.videoCacheURL = item.localVideoURL
+            if self.downloadTask == nil, let cached { self.videoCacheURL = cached }
             self.mediaPlayButtonImageSet()
         }
-                
         mediaPlayButtonImageSet()
-        
+
         mediaPlayImageView.removeTargerAndAction()
         mediaPlayImageView.addActionHandlers { [weak self] sender in
             guard let self else { return }
@@ -284,12 +305,15 @@ public class PTChatMediaCell: PTChatBaseCell {
         downloadGeneration += 1
         let download = downloadGeneration
         loadingView.removeFromSuperview()
-        self.loadingView.hubTapCallback = {
-            Network.share.suspend(fileUrl: urlReal.absoluteString)
-        }
+        downloadState = .loading
+        loadingView.progress = 0
+        self.loadingView.hubTapCallback = nil
         self.loadingView.mainActorHubTapCallback = { [weak self] in
             guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
             self.downloadGeneration += 1
+            self.downloadTask?.cancel()
+            self.downloadTask = nil
+            self.downloadState = .cancelled
             self.loadingView.removeFromSuperview()
             self.mediaPlayImageView.setImage(self.chatConfiguration.mediaDownloadPauseImage, for: .normal)
         }
@@ -299,11 +323,13 @@ public class PTChatMediaCell: PTChatBaseCell {
                 make.edges.equalToSuperview()
             }
         }
-        PTVideoFileCache.shared.prepareVideo(url: urlReal,progress: { [weak self] _, _, progress in
+        downloadTask = PTVideoFileCache.shared.prepareVideoTask(url: urlReal,progress: { [weak self] _, _, progress in
             guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
             self.loadingView.progress = progress
         }, completion: { [weak self] localURL in
             guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
+            self.downloadTask = nil
+            self.downloadState = localURL == nil ? .failed : .ready
             self.loadingView.removeFromSuperview()
             self.videoCacheURL = localURL
             self.mediaPlayButtonImageSet()
@@ -314,6 +340,10 @@ public class PTChatMediaCell: PTChatBaseCell {
     }
     
     @discardableResult public override func retryResourceLoad() -> Bool {
+        if (downloadState == .failed || downloadState == .cancelled), let url = loadMediaURL {
+            mediaDownloadFunction(urlReal: url)
+            return true
+        }
         guard resourceState == .failed || resourceState == .cancelled, let model = outputModel else { return false }
         loadGeneration += 1
         Self.thumbnailBroker.cancel(thumbnailToken)
@@ -324,7 +354,15 @@ public class PTChatMediaCell: PTChatBaseCell {
     }
 
     public override func didEndMessageDisplay() {
-        guard resourceState == .loading, loadingView.superview == nil else { return }
+        if downloadState == .loading {
+            downloadGeneration += 1
+            downloadTask?.cancel()
+            downloadTask = nil
+            downloadState = .cancelled
+            loadingView.removeFromSuperview()
+            mediaPlayButtonImageSet()
+        }
+        guard resourceState == .loading else { return }
         loadGeneration += 1
         Self.thumbnailBroker.cancel(thumbnailToken)
         thumbnailToken = nil

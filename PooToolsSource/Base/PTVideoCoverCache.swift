@@ -213,6 +213,13 @@ public final class PTVideoFileCache: Sendable {
     public func prepareVideo(url: URL,
                              progress: FileDownloadProgress? = nil,
                              completion: @escaping @MainActor @Sendable (URL?) -> Void) {
+        _ = prepareVideoTask(url: url, progress: progress, completion: completion)
+    }
+
+    /// Cancel only this subscriber; the transfer service keeps other subscribers alive.
+    @discardableResult public func prepareVideoTask(url: URL,
+                             progress: FileDownloadProgress? = nil,
+                             completion: @escaping @MainActor @Sendable (URL?) -> Void) -> Task<Void, Never> {
         let progressHandler: PTTransferProgressHandler?
         if let progress {
             progressHandler = { snapshot in
@@ -224,7 +231,8 @@ public final class PTVideoFileCache: Sendable {
             progressHandler = nil
         }
 
-        Task { @MainActor in
+        return Task { @MainActor in
+            guard !Task.isCancelled else { completion(nil); return }
             // 本地文件直接返回
             if let cached = cachedFileURL(for: url) {
                 completion(cached)
@@ -238,7 +246,7 @@ public final class PTVideoFileCache: Sendable {
                                                                               allowsResume: true,
                                                                               progress: progressHandler)
                 await diskMaintenance.trimIfNeeded()
-                completion(localURL)
+                completion(Task.isCancelled ? nil : localURL)
             } catch {
                 completion(nil)
             }
