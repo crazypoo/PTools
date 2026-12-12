@@ -232,6 +232,8 @@ final public class PTTabBarView: UIView {
             centerTitleOverride = newValue
             centerNameLabel.text = newValue
             centerNameLabel.isHidden = newValue.isEmpty || adaptiveAxis == .verticalEdge || !hasCenterAction
+            centerButton.accessibilityLabel = newValue.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : newValue
+            lastScrollGeometry = nil
             setNeedsLayout()
         }
     }
@@ -1643,7 +1645,11 @@ final public class PTTabBarView: UIView {
             centerButton.addSubview(centerContent.view)
             updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
             centerButton.isHidden = false
-            centerContent.setSelected(true, animated: false)
+            if let media = centerContent as? PTTabBarImageContent {
+                media.resumeDynamicActionPresentation()
+            } else {
+                centerContent.setSelected(true, animated: false)
+            }
         }
         let split = layoutStyle == .centerRaised && centerContent != nil
         for (index, item) in items.enumerated() {
