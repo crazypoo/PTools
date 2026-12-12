@@ -69,7 +69,7 @@ open class PTBaseTabBarViewController: UITabBarController {
                 return
             }
             accessoryContainerView.snp.updateConstraints { make in
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
+                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
             }
         }
     }
@@ -380,8 +380,8 @@ open class PTBaseTabBarViewController: UITabBarController {
                 make.height.equalTo(ptCustomBar.horizontalMetrics.containerHeight)
             }
             accessoryContainerView.snp.remakeConstraints { make in
-                make.left.right.equalToSuperview().inset(ptCustomBar.appearanceSnapshot.layout.tabbarBar26LRSpacing)
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
+                make.left.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInset)
+                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
                 make.height.equalTo(currentAccessoryContentView == nil ? 0 : PTAppBaseConfig.share.tabBarAccessoryHeight)
             }
         }
@@ -413,8 +413,8 @@ open class PTBaseTabBarViewController: UITabBarController {
         
         // 3. 基础容器约束 (初始高度为 0)
         accessoryContainerView.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(ptCustomBar.appearanceSnapshot.layout.tabbarBar26LRSpacing)
-            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
+            make.left.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInset)
+            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
             make.height.equalTo(0)
         }
         accessoryContainerInstalled = true
