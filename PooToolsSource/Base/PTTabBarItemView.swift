@@ -19,6 +19,8 @@ final public class PTTabBarItemView: UIControl {
     
     private let titleLabel = UILabel()
     private let contentContainerView = UIView()
+    private let dragPreviewSurface = UIView()
+    private var isSelectionDragPreview = false
     private let contentStackView = UIStackView()
     private var content: PTTabBarItemContent
     private var appearance: PTTabBarAppearance
@@ -175,6 +177,33 @@ final public class PTTabBarItemView: UIControl {
         }
     }
     
+    /// Temporary visual feedback only. Never invoke the custom content's
+    /// selection callback or change accessibility selection during a drag.
+    func setSelectionDragPreview(_ preview: Bool, showFallbackSurface: Bool) {
+        isSelectionDragPreview = preview
+        titleLabel.textColor = (preview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
+        if preview && showFallbackSurface {
+            if dragPreviewSurface.superview == nil {
+                dragPreviewSurface.isUserInteractionEnabled = false
+                dragPreviewSurface.isAccessibilityElement = false
+                insertSubview(dragPreviewSurface, at: 0)
+            }
+            dragPreviewSurface.backgroundColor = appearance.selectedColor.withAlphaComponent(0.14)
+            dragPreviewSurface.isHidden = false
+            updateDragPreviewSurface()
+        } else {
+            dragPreviewSurface.isHidden = true
+        }
+    }
+
+    private func updateDragPreviewSurface() {
+        guard dragPreviewSurface.superview != nil, !dragPreviewSurface.isHidden else { return }
+        let inset = min(3, min(bounds.width, bounds.height) / 2)
+        dragPreviewSurface.frame = bounds.insetBy(dx: inset, dy: inset)
+        dragPreviewSurface.layer.cornerRadius = min(dragPreviewSurface.bounds.width, dragPreviewSurface.bounds.height) / 2
+        dragPreviewSurface.layer.cornerCurve = .continuous
+    }
+
     private var appliedSelection: Bool?
     public var isSelectedItem = false {
         didSet { applySelectionAppearance(force: false) }
@@ -184,7 +213,7 @@ final public class PTTabBarItemView: UIControl {
         guard force || appliedSelection != isSelectedItem else { return }
         appliedSelection = isSelectedItem
         content.setSelected(isSelectedItem, animated: true)
-        titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
+        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
         refreshTitleFont()
         accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
         accessibilityLabel = titleLabel.text
@@ -194,7 +223,7 @@ final public class PTTabBarItemView: UIControl {
     func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool) {
         self.appearance = appearance
         if adoptMediaAppearance { content.applyTabBarAppearance(appearance) }
-        titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
+        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
         refreshTitleFont()
         updateAdaptiveTitleAndSpacing()
         if content.view.superview === contentStackView {
@@ -303,6 +332,7 @@ final public class PTTabBarItemView: UIControl {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        updateDragPreviewSurface()
         // The minimized host owns media constraints until restoration.
         guard content.view.superview === contentStackView else { return }
         updateAdaptiveTitleAndSpacing()
