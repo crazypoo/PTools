@@ -314,6 +314,9 @@ final public class PTTabBarView: UIView {
     var selectionTransitionPending = false
     var selectionRequestGeneration: UInt = 0
     var selectionPressActive = false
+    var selectionInteractionActive = false
+    var selectionFeedbackActive = false
+    var selectionFadeAnimator: UIViewPropertyAnimator?
     var selectionReleaseVelocity: CGFloat = 0
     var selectionTargetFrame: CGRect?
     /// Runtime animation policy is independent of the appearance/material snapshot.
@@ -322,7 +325,7 @@ final public class PTTabBarView: UIView {
             guard oldValue != selectionAnimationConfiguration else { return }
             cancelSelectionPreview()
             interruptSelectionAnimation()
-            refreshSelectionMaterial()
+            setupSharedSelectionMask()
             updateSelectionMaskFrame(to: currentIndex, animated: false)
         }
     }
@@ -336,7 +339,7 @@ final public class PTTabBarView: UIView {
             }
             if let index = selectionPreviewIndex, items.indices.contains(index) {
                 items[index].setSelectionDragPreview(true,
-                    showFallbackSurface: !appearanceSnapshot.layout.tabSelectedMetail)
+                    showFallbackSurface: !hasSelectionSurface)
             }
         }
     }
@@ -587,12 +590,6 @@ final public class PTTabBarView: UIView {
             bringSubviewToFront(centerNameLabel)
         }
 
-        if appearance.layout.tabSelectedMetail {
-            setupSharedSelectionMask()
-        } else {
-            sharedSelectionMaskView.removeFromSuperview()
-            sharedSelectionMaskView.frame = .zero
-        }
         centerButton.backgroundColor = appearance.layout.tabbarCenterBGColor
         centerNameLabel.text = centerTitle
         centerNameLabel.textColor = appearance.layout.tabbarCenterNameColor
@@ -609,6 +606,7 @@ final public class PTTabBarView: UIView {
         lastMinimizedMediaSize = nil
         setupShadow()
         selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
+        setupSharedSelectionMask()
         updateVisualAppearance()
         if minimizedCenterView.superview != nil {
             if glassBackgroundView.superview != nil {
@@ -994,6 +992,7 @@ final public class PTTabBarView: UIView {
         applyAdaptiveAxisLayout()
         if items.isEmpty {
             sharedSelectionMaskView.frame = .zero
+            settleSelectionSurface(animated: false)
             tabBarState.dynamicSelection = nil
         } else {
             select(currentIndex)
@@ -1169,7 +1168,7 @@ final public class PTTabBarView: UIView {
                 centerButton.accessibilityLabel = centerTitle.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : centerTitle
                 rightStackView.isHidden = false
             }
-            if appearanceSnapshot.layout.tabSelectedMetail {
+            if hasSelectionSurface {
                 classicScrollRow.insertSubview(sharedSelectionMaskView, at: 0)
             }
             lastScrollGeometry = nil
@@ -1281,7 +1280,7 @@ final public class PTTabBarView: UIView {
             centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
             updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
         }
-        if appearanceSnapshot.layout.tabSelectedMetail {
+        if hasSelectionSurface {
             parent.insertSubview(sharedSelectionMaskView, at: 0)
         }
         classicScrollRow.snp.removeConstraints()
@@ -1336,7 +1335,7 @@ final public class PTTabBarView: UIView {
         item.addAction(UIAction { [weak self, weak item] _ in
             guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
             self.endSelectionPress()
-        }, for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit])
+        }, for: [.touchUpOutside, .touchCancel, .touchDragExit])
         item.addAction(UIAction { [weak self, weak item] _ in
             guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
             if self.dynamicRepresentativeIndex == index, self.dynamicSurface != nil {
@@ -1344,6 +1343,7 @@ final public class PTTabBarView: UIView {
             } else {
                 self.select(index, userInitiated: true)
             }
+            self.endSelectionPress()
         }, for: .touchUpInside)
 
         // 🌟 新增：2. 实例化并配置双击手势
@@ -1568,7 +1568,7 @@ final public class PTTabBarView: UIView {
             dynamicStack.alignment = .fill
             dynamicStack.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             surface.rowHost.addSubview(dynamicStack)
-            if appearanceSnapshot.layout.tabSelectedMetail {
+            if hasSelectionSurface {
                 surface.rowHost.insertSubview(sharedSelectionMaskView, at: 0)
             }
             addSubview(surface)
@@ -1773,7 +1773,7 @@ final public class PTTabBarView: UIView {
             item.accessibilityHint = nil
         }
         dynamicConfigs.forEach { ($0.content as? PTTabBarImageContent)?.setDynamicRenderingSuspended(false) }
-        if appearanceSnapshot.layout.tabSelectedMetail {
+        if hasSelectionSurface {
             let target = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
             target.insertSubview(sharedSelectionMaskView, at: 0)
         }
@@ -1920,6 +1920,7 @@ final public class PTTabBarView: UIView {
             centerButton.alpha = 1
             centerNameLabel.alpha = 1
             sharedSelectionMaskView.alpha = 1
+            settleSelectionSurface(animated: false)
             lastHorizontalMetrics = nil
             lastRailBounds = nil
             applyAdaptiveAxisLayout()
@@ -1946,9 +1947,18 @@ final public class PTTabBarView: UIView {
     }
 
     private func setupSharedSelectionMask() {
-        guard appearanceSnapshot.layout.tabSelectedMetail else { return }
-        
-        sharedSelectionMaskView.backgroundColor = appearanceSnapshot.layout.tabSelectedMetailColor
+        selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
+        guard hasSelectionSurface else {
+            sharedSelectionMaskView.removeFromSuperview()
+            sharedSelectionMaskView.frame = .zero
+            sharedSelectionMaskView.isHidden = true
+            sharedMaskGlassView.effect = nil
+            selectionFusionView.effect = nil
+            selectionTrailView.effect = nil
+            return
+        }
+
+        sharedSelectionMaskView.backgroundColor = .clear
         sharedSelectionMaskView.clipsToBounds = true
         
         sharedSelectionMaskView.isUserInteractionEnabled = false
@@ -1965,8 +1975,18 @@ final public class PTTabBarView: UIView {
         refreshSelectionMaterial()
         
         // 决定父图层：如果主容器有毛玻璃，插在毛玻璃的 contentView 最底层；否则插在 self 最底层
-        let targetContainer = (glassBackgroundView.superview != nil) ? glassBackgroundView.contentView : self
-        targetContainer.insertSubview(sharedSelectionMaskView, at: 0)
+        let targetContainer: UIView
+        if let dynamicSurface {
+            targetContainer = dynamicSurface.rowHost
+        } else if usesScrollableFallback {
+            targetContainer = classicScrollRow
+        } else {
+            targetContainer = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
+        }
+        if sharedSelectionMaskView.superview !== targetContainer {
+            targetContainer.insertSubview(sharedSelectionMaskView, at: 0)
+        }
+        settleSelectionSurface(animated: false)
     }
 
     // English: Re-applies the TabBar material and selection surface after accessibility changes.
