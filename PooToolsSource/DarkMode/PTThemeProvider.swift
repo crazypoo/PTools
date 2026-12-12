@@ -83,6 +83,8 @@ public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable {
     /// Opt-in: display a red dot if the original numeric/text badge cannot fit the item.
     /// The complete badge value remains available for accessibility and restores on expansion.
     public var allowsBadgeCompression = false
+    /// Keep every normal horizontal tab reachable when minimum touch widths cannot fit.
+    public var allowsScrollableFallback = true
     public init() {}
 
     var adapts: Bool { policy != .disabled }
