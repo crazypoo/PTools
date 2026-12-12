@@ -28,6 +28,8 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     private var mediaGeneration = 0
     private var dynamicRenderingSuspended = false
     private var latestSelected = false
+    private var renderedSelection: Bool?
+    private var rasterAppearanceDirty = false
 
     public init(normal: Any,
                 selected: Any? = nil,
@@ -72,6 +74,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     @MainActor public func setSelected(_ selected: Bool, animated: Bool) {
         latestSelected = selected
         guard !dynamicRenderingSuspended else { return }
+        renderedSelection = selected
         imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
     }
 
@@ -79,6 +82,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         self.appearance = appearance
         // Pending asynchronous loads use the new snapshot at completion.
         // Active Lottie progress is not reset by a theme change.
+        rasterAppearanceDirty = true
         guard !dynamicRenderingSuspended, lottieLoadTask == nil, !imageView.isHidden else { return }
         displayRasterImage(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
     }
@@ -107,10 +111,19 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         dynamicRenderingSuspended = value
         if value {
             mediaGeneration &+= 1
-            lottieLoadTask?.cancel()
-            lottieLoadTask = nil
-            lottieView.stop()
+            if lottieLoadTask != nil {
+                lottieLoadTask?.cancel()
+                lottieLoadTask = nil
+                renderedSelection = nil
+            }
+            // Pause rather than stop: a previously loaded animation retains progress.
+            lottieView.pause()
+        } else if renderedSelection == latestSelected, !lottieView.isHidden, lottieView.animation != nil {
+            updateLottieMotionState()
+        } else if renderedSelection == latestSelected, !imageView.isHidden, !rasterAppearanceDirty {
+            return
         } else {
+            renderedSelection = latestSelected
             imageSet(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
         }
     }
@@ -190,8 +203,10 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     // Español: Renderiza medios que no son Lottie mediante el pipeline de imágenes existente.
     // 中文：非 Lottie 媒体继续复用现有图片加载管线。
     private func displayRasterImage(media: Any) {
+        rasterAppearanceDirty = false
         imageView.isHidden = false
         lottieView.isHidden = true
+        lottieView.pause()
         imageView.loadImage(contentData: media,
                             radius: appearance.layout.tabbarRadius,
                             topLeft: appearance.layout.tabbarTopLeft,
@@ -221,7 +236,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     private func updateLottieMotionState() {
         guard lottieView.animation != nil else { return }
         if dynamicRenderingSuspended || UIAccessibility.isReduceMotionEnabled || lottieView.isHidden {
-            lottieView.stop()
+            lottieView.pause()
         } else {
             lottieView.play()
         }
