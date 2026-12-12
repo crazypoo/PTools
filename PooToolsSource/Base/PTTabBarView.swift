@@ -220,6 +220,8 @@ final public class PTTabBarView: UIView {
     private var centerTitleOverride: String?
     private var minimizedItemIndex: Int?
     private var lastMinimizedMediaSize: CGSize?
+    private var centerMediaConstraints: [NSLayoutConstraint] = []
+    private var miniMediaConstraints: [NSLayoutConstraint] = []
     private let highlightLayer = CAGradientLayer()
     
     public var centerTitle:String {
@@ -683,6 +685,37 @@ final public class PTTabBarView: UIView {
         }
     }
 
+    private func clearCenterMediaConstraints() {
+        NSLayoutConstraint.deactivate(centerMediaConstraints)
+        centerMediaConstraints.removeAll()
+    }
+
+    private func updateCenterMediaConstraints(offset: CGFloat) {
+        guard let media = centerContent?.view, media.superview === centerButton else { return }
+        if centerMediaConstraints.isEmpty {
+            media.translatesAutoresizingMaskIntoConstraints = false
+            centerMediaConstraints = [
+                media.leftAnchor.constraint(equalTo: centerButton.leftAnchor, constant: offset),
+                media.rightAnchor.constraint(equalTo: centerButton.rightAnchor, constant: -offset),
+                media.topAnchor.constraint(equalTo: centerButton.topAnchor, constant: offset),
+                media.bottomAnchor.constraint(equalTo: centerButton.bottomAnchor, constant: -offset)
+            ]
+            centerMediaConstraints.forEach { $0.priority = .init(998) }
+            NSLayoutConstraint.activate(centerMediaConstraints)
+        } else {
+            centerMediaConstraints[0].constant = offset
+            centerMediaConstraints[1].constant = -offset
+            centerMediaConstraints[2].constant = offset
+            centerMediaConstraints[3].constant = -offset
+        }
+    }
+
+    private func clearMiniMediaConstraints() {
+        NSLayoutConstraint.deactivate(miniMediaConstraints)
+        miniMediaConstraints.removeAll()
+        lastMinimizedMediaSize = nil
+    }
+
     private var resolvedCenterInsideOffset: CGFloat {
         let value = appearanceSnapshot.layout.tabbarCenterInsideOffset
         let limit = max(0, resolvedCenterButtonSize / 2)
@@ -723,9 +756,7 @@ final public class PTTabBarView: UIView {
             if layoutStyle == .centerRaised {
                 centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
                 centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
-                if let content = centerContent?.view, content.superview === centerButton {
-                    content.snp.updateConstraints { $0.edges.equalToSuperview().inset(resolvedCenterInsideOffset) }
-                }
+                updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
             }
             cancelSelectionPreview()
             applyAdaptiveAxisLayout()
@@ -811,7 +842,11 @@ final public class PTTabBarView: UIView {
                                 centerContent:PTTabBarItemContent? = nil) {
 
         // 清空
-        items.forEach { $0.removeFromSuperview() }
+        items.forEach {
+            $0.releaseContentForReuse()
+            $0.removeFromSuperview()
+        }
+        clearCenterMediaConstraints()
         leftStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
         rightStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
         centerButton.subviews.forEach { $0.removeFromSuperview() }
@@ -825,9 +860,7 @@ final public class PTTabBarView: UIView {
                 centetButtonEffect()
                 centerButton.isHidden = false
                 centerButton.addSubviews([findBig])
-                findBig.snp.remakeConstraints { make in
-                    make.edges.equalToSuperview().inset(resolvedCenterInsideOffset)
-                }
+                updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
 
                 let midIndex = configs.count / 2
 
@@ -1145,10 +1178,7 @@ final public class PTTabBarView: UIView {
             }
             centerButton.layer.cornerRadius = diameter / 2
             centerEffectView.layer.cornerRadius = diameter / 2
-            if let content = centerContent?.view, content.superview === centerButton {
-                let offset = min(resolvedCenterInsideOffset, diameter / 2)
-                content.snp.updateConstraints { $0.edges.equalToSuperview().inset(offset) }
-            }
+            updateCenterMediaConstraints(offset: min(resolvedCenterInsideOffset, diameter / 2))
         }
     }
 
@@ -1171,9 +1201,7 @@ final public class PTTabBarView: UIView {
             classicScrollAction.removeFromSuperview()
             centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
             centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
-            if let content = centerContent?.view, content.superview === centerButton {
-                content.snp.updateConstraints { $0.edges.equalToSuperview().inset(resolvedCenterInsideOffset) }
-            }
+            updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
         }
         if appearanceSnapshot.layout.tabSelectedMetail {
             parent.insertSubview(sharedSelectionMaskView, at: 0)
@@ -1421,7 +1449,7 @@ final public class PTTabBarView: UIView {
                 self.select(index, userInitiated: true)
             }
             if hasAction, let centerContent {
-                centerContent.view.snp.removeConstraints()
+                clearCenterMediaConstraints()
                 centerContent.view.removeFromSuperview()
                 _ = surface.configureAction(content: centerContent, placement: .trailing,
                                             title: centerTitle.isEmpty ? "Action" : centerTitle)
@@ -1613,9 +1641,7 @@ final public class PTTabBarView: UIView {
         _ = surface.configureAction(content: nil, placement: .trailing, title: "")
         if let centerContent, layoutStyle == .centerRaised {
             centerButton.addSubview(centerContent.view)
-            centerContent.view.snp.remakeConstraints { make in
-                make.edges.equalToSuperview().inset(resolvedCenterInsideOffset)
-            }
+            updateCenterMediaConstraints(offset: resolvedCenterInsideOffset)
             centerButton.isHidden = false
             centerContent.setSelected(true, animated: false)
         }
@@ -1694,17 +1720,26 @@ final public class PTTabBarView: UIView {
     func moveMinimizedContent(to index: Int) {
         guard items.indices.contains(index), minimizedCenterView.superview != nil else { return }
         if let previous = minimizedItemIndex, previous != index, items.indices.contains(previous) {
+            clearMiniMediaConstraints()
             items[previous].restoreIconLayout()
-            lastMinimizedMediaSize = nil
         }
         let item = items[index]
         let icon = item.imageContent
         let preferred = item.preferredContentSize
         if icon.superview !== minimizedCenterView {
-            icon.snp.removeConstraints()
+            clearMiniMediaConstraints()
             item.detachContentForMinimize()
             minimizedCenterView.addSubview(icon)
-            lastMinimizedMediaSize = nil
+            icon.translatesAutoresizingMaskIntoConstraints = false
+            miniMediaConstraints = [
+                icon.centerXAnchor.constraint(equalTo: minimizedCenterView.centerXAnchor),
+                icon.centerYAnchor.constraint(equalTo: minimizedCenterView.centerYAnchor),
+                icon.widthAnchor.constraint(equalToConstant: 0),
+                icon.heightAnchor.constraint(equalToConstant: 0)
+            ]
+            miniMediaConstraints[2].priority = .init(998)
+            miniMediaConstraints[3].priority = .init(998)
+            NSLayoutConstraint.activate(miniMediaConstraints)
         }
         minimizedItemIndex = index
         let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarMiniSize)
@@ -1714,9 +1749,9 @@ final public class PTTabBarView: UIView {
         let fitted = PTTabBarLayoutEngine.fittedSize(contentSize: preferred, inside: CGSize(width: width, height: height))
         if lastMinimizedMediaSize != fitted {
             lastMinimizedMediaSize = fitted
-            icon.snp.remakeConstraints { make in
-                make.center.equalToSuperview()
-                make.size.equalTo(fitted)
+            if miniMediaConstraints.count == 4 {
+                miniMediaConstraints[2].constant = fitted.width
+                miniMediaConstraints[3].constant = fitted.height
             }
         }
         if icon.badge != nil, measured.width > 4, measured.height > 4 {
@@ -1752,11 +1787,11 @@ final public class PTTabBarView: UIView {
                 glassBackgroundView.snp.remakeConstraints { $0.edges.equalToSuperview() }
             }
         } else {
+            clearMiniMediaConstraints()
             if let previous = minimizedItemIndex, items.indices.contains(previous) {
                 items[previous].restoreIconLayout()
             }
             minimizedItemIndex = nil
-            lastMinimizedMediaSize = nil
             minimizedCenterView.removeFromSuperview()
             leftStackView.alpha = 1
             rightStackView.alpha = 1
