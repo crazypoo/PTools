@@ -77,8 +77,9 @@ extension PTTabBarView {
         #endif
         selectionFusionView.effect = nil
         selectionTrailView.effect = nil
-        sharedSelectionMaskView.backgroundColor = color
-        sharedSelectionMaskView.clipsToBounds = true
+        let morphSolid = selectedSurfaceVisualStyle == .classic && resolvedSelectionAnimationStyle == .liquid
+        sharedSelectionMaskView.backgroundColor = morphSolid ? .clear : color
+        sharedSelectionMaskView.clipsToBounds = !morphSolid
     }
 
     private var permitsLiquidMotion: Bool {
@@ -100,7 +101,7 @@ extension PTTabBarView {
         sharedMaskGlassView.transform = CGAffineTransform(scaleX: vertical ? 1 / scale : scale,
                                                             y: vertical ? scale : 1 / scale)
         guard selectionTrailView.effect != nil, scale > 1.01 else {
-            selectionTrailView.alpha = 0
+            selectionTrailView.isHidden = true
             return
         }
         let rect = sharedSelectionMaskView.bounds
@@ -113,7 +114,7 @@ extension PTTabBarView {
                                             y: rect.midY + (vertical ? displacement * direction : 0))
         selectionTrailView.layer.cornerRadius = diameter / 2
         selectionTrailView.layer.cornerCurve = .continuous
-        selectionTrailView.alpha = 1
+        selectionTrailView.isHidden = false
     }
 
     func beginSelectionPress(at index: Int) {
@@ -235,7 +236,7 @@ extension PTTabBarView {
         selectionPressActive = false
         sharedMaskGlassView.layer.removeAllAnimations()
         sharedMaskGlassView.transform = .identity
-        selectionTrailView.alpha = 0
+        selectionTrailView.isHidden = true
     }
 
     // G1 staging boundary: create/reconcile the transaction using stable real identities.
@@ -264,6 +265,7 @@ extension PTTabBarView {
 
         if wasMinimized { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
+        revealSelectedScrollableTab(animated: false)
         updateSelectionMaskFrame(to: index, animated: false)
     }
     
@@ -310,6 +312,7 @@ extension PTTabBarView {
         currentIndex = index
         if minimizedCenterView.superview != nil { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
+        revealSelectedScrollableTab(animated: true)
         // 🌟 触发底色游标的丝滑平移过渡
         updateSelectionMaskFrame(to: index, animated: true)
         // 4️⃣ 已选中
@@ -370,7 +373,7 @@ extension PTTabBarView {
             || sharedMaskGlassView.layer.cornerRadius != cornerRadius
         if !animated, selectionAnimator != nil, selectionTargetFrame == finalFrame { return }
         if !animated, selectionPressActive, !frameChanged && !cornerRadiusChanged { return }
-        let deformed = sharedMaskGlassView.transform != .identity || selectionTrailView.alpha > 0
+        let deformed = sharedMaskGlassView.transform != .identity || !selectionTrailView.isHidden
         guard frameChanged || cornerRadiusChanged || deformed else { return }
         
         let layoutUpdates = {
@@ -388,7 +391,7 @@ extension PTTabBarView {
             interruptSelectionAnimation()
             layoutUpdates()
             sharedMaskGlassView.transform = .identity
-            selectionTrailView.alpha = 0
+            selectionTrailView.isHidden = true
             return
         }
         interruptSelectionAnimation()
@@ -406,7 +409,7 @@ extension PTTabBarView {
             applyLiquidDeformation(velocity: velocity)
             animator.addAnimations {
                 self.sharedMaskGlassView.transform = .identity
-                self.selectionTrailView.alpha = 0
+                self.selectionTrailView.bounds.size = .zero
                 self.selectionTrailView.center = CGPoint(x: self.sharedSelectionMaskView.bounds.midX,
                                                          y: self.sharedSelectionMaskView.bounds.midY)
             }
@@ -420,7 +423,7 @@ extension PTTabBarView {
             self.selectionAnimator = nil
             self.selectionTargetFrame = nil
             self.sharedMaskGlassView.transform = .identity
-            self.selectionTrailView.alpha = 0
+            self.selectionTrailView.isHidden = true
         }
         animator.startAnimation()
     }
