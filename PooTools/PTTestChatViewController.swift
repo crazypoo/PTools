@@ -34,13 +34,25 @@ private final class PTChatDemoCardCell: PTChatBaseCell {
             make.height.equalTo(82)
             make.width.equalTo(min(210, chatConfiguration.availableContentWidth(
                 containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))))
-            if model.isOutgoing(ownerId: chatConfiguration.imOwnerId) {
+            if isMessageOnRight(model) {
                 make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
         }
         resetSubviewsFrame(cellModel: model)
+    }
+
+    override func didChangeMessageLayout(_ context: PTChatLayoutContext) {
+        if let model = outputModel {
+            dataContent.snp.remakeConstraints { make in
+                make.top.equalTo(senderNameLabel.snp.bottom)
+                make.height.equalTo(82)
+                make.width.equalTo(min(210, chatConfiguration.availableContentWidth(containerWidth: context.containerWidth)))
+                if isMessageOnRight(model) { make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset) }
+                else { make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset) }
+            }
+        }
     }
 }
 
@@ -52,6 +64,8 @@ class PTTestChatViewController: PTBaseViewController {
     
     fileprivate var pageNumber:Int = 0
     fileprivate var olderChatTimeSteam:String = ""
+    private let labToolbar = UIStackView()
+    private var demoGeneration = UUID()
 
     lazy var chatContent:PTChatView = {
         let config = PTChatConfig()
@@ -69,11 +83,14 @@ class PTTestChatViewController: PTBaseViewController {
             return card
         }
         view.listBottomOffset = CGFloat.kTabbarSaveAreaHeight
+        view.paginationEnabled = true
+        view.scrollPolicy = .bottomIfNear
         view.headerLoadReadyHandler = { [weak self] in
             Task { @MainActor [weak self] in
                 guard let self else { return }
+                let generation = self.chatContent.currentPaginationGeneration
                 self.chatContent.prependMessages(self.testModel()) { _ in
-                    self.chatContent.listCollection.endRefresh()
+                    self.chatContent.finishPagination(generation: generation, hasMore: true, succeeded: true)
                 }
             }
         }
@@ -273,7 +290,11 @@ class PTTestChatViewController: PTBaseViewController {
         card.customerCellId = PTChatDemoCardCell.demoReuseID
         card.msgContent = "Sample product / order card\nCustom content"
         card.readStatus = .read
-        let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,card,typingModel]
+        let pending = PTChatListModel(diffIdentifier: UUID().uuidString)
+        pending.creatorId = "46709394"
+        pending.msgContent = "Sending sample"
+        pending.beginSendAttempt()
+        let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,card,pending,typingModel]
         samples.forEach { $0.msgId = UUID().uuidString }
         return samples
     }
@@ -288,6 +309,169 @@ class PTTestChatViewController: PTBaseViewController {
         @unknown default: config.readStatusDisplayMode = .text
         }
         chatContent.refreshReadStatusConfiguration()
+    }
+
+    private func menuAction(_ title: String, action: @escaping @MainActor (PTTestChatViewController) -> Void) -> UIAction {
+        UIAction(title: title) { [weak self] _ in
+            guard let self else { return }; action(self)
+        }
+    }
+
+    private func buildLabToolbar() {
+        labToolbar.axis = .horizontal
+        labToolbar.spacing = 12
+        labToolbar.distribution = .fillEqually
+        let style = UIButton(type: .system)
+        style.setTitle("Style", for: .normal)
+        style.showsMenuAsPrimaryAction = true
+        style.menu = UIMenu(children: [
+            menuAction("Cycle text / icon / mixed / hidden") { $0.cycleReceiptMode() },
+            menuAction("Legacy / outgoing / last outgoing") { controller in
+                let config = controller.chatContent.configuration
+                switch config.readStatusVisibility {
+                case .legacyAll: config.readStatusVisibility = .outgoingOnly
+                case .outgoingOnly: config.readStatusVisibility = .lastOutgoingOnly
+                case .lastOutgoingOnly: config.readStatusVisibility = .legacyAll
+                @unknown default: config.readStatusVisibility = .outgoingOnly
+                }
+                controller.chatContent.refreshReadStatusConfiguration()
+            },
+            menuAction("Toggle status row") { controller in
+                let config = controller.chatContent.configuration
+                config.showReadStatus.toggle(); controller.chatContent.refreshReadStatusConfiguration()
+            },
+            menuAction("Toggle unknown status") { controller in
+                controller.chatContent.configuration.showUnknownReadStatus.toggle()
+                controller.chatContent.refreshReadStatusConfiguration()
+            },
+            menuAction("Toggle colors") { controller in
+                let config = controller.chatContent.configuration
+                config.readStatusReadColor = config.readStatusReadColor == nil ? .systemGreen : nil
+                config.readStatusUnreadColor = config.readStatusUnreadColor == nil ? .systemOrange : nil
+                controller.chatContent.refreshReadStatusConfiguration()
+            },
+            menuAction("Toggle font size / Dynamic Type") { controller in
+                let config = controller.chatContent.configuration
+                config.readStatusScalesWithDynamicType.toggle()
+                config.readStatusFont = .systemFont(ofSize: config.readStatusScalesWithDynamicType ? 20 : 13)
+                controller.chatContent.refreshReadStatusConfiguration()
+            },
+            menuAction("RTL / LTR") { controller in
+                let chat = controller.chatContent
+                chat.configuration.mirrorsMessageDirectionInRTL = true
+                chat.semanticContentAttribute = chat.semanticContentAttribute == .forceRightToLeft ? .forceLeftToRight : .forceRightToLeft
+                chat.applyConfiguration(chat.configuration)
+            },
+            menuAction("Compare independent views") { $0.showIndependentChatViews() }
+        ])
+        let simulate = UIButton(type: .system)
+        simulate.setTitle("Simulate", for: .normal)
+        simulate.showsMenuAsPrimaryAction = true
+        simulate.menu = UIMenu(children: [
+            menuAction("Batch read") { controller in
+                let chat = controller.chatContent
+                let changes = chat.chatDataArr.filter { $0.supportsReadReceipt && $0.isOutgoing(ownerId: chat.configuration.imOwnerId) }
+                    .map { PTChatStateMutation(identity: $0.diffId, change: .receipt(.init(status: .read, readAt: Date().timeIntervalSince1970))) }
+                chat.applyStateTransaction(changes)
+            },
+            menuAction("Receipt before ACK / stale events") { $0.simulateReceiptBeforeAck() },
+            menuAction("Prepend history") { $0.chatContent.prependMessages($0.testModel()) },
+            menuAction("Clear list") { controller in
+                controller.demoGeneration = UUID(); controller.chatContent.resetMessageScope()
+                controller.chatContent.replaceMessages([])
+            },
+            menuAction("Reset samples") { controller in
+                controller.demoGeneration = UUID(); controller.chatContent.resetMessageScope()
+                controller.chatContent.replaceMessages(controller.testModel())
+            },
+            menuAction("100 messages") { $0.loadStressFixture(count: 100) },
+            menuAction("1,000 messages") { $0.loadStressFixture(count: 1000) },
+            menuAction("5,000 messages") { $0.loadStressFixture(count: 5000) },
+            menuAction("Print aggregate diagnostics") { controller in
+                let counters = controller.chatContent.diagnostics
+                PTNSLogConsole("MessageKit list=\(counters.listSubmissions) bindings=\(counters.messageBindings) stateUpdates=\(counters.receiptOnlyCellUpdates) layout=\(counters.layoutInvalidations)")
+            }
+        ])
+        labToolbar.addArrangedSubview(style); labToolbar.addArrangedSubview(simulate)
+        view.addSubview(labToolbar)
+        labToolbar.snp.makeConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
+            make.left.right.equalToSuperview().inset(12)
+            make.height.equalTo(44)
+        }
+    }
+
+    private func simulateReceiptBeforeAck() {
+        let chat = chatContent
+        let scope = chat.currentStateScope
+        let model = PTChatListModel(diffIdentifier: UUID().uuidString)
+        model.creatorId = chat.configuration.imOwnerId
+        model.msgContent = "Receipt before ACK — synthetic message"
+        model.readStatus = .unknown
+        let attempt = model.beginSendAttempt()
+        chat.appendMessages([model])
+        chat.scheduleStateTransaction([.init(identity: model.diffId, change: .receipt(.init(status: .read, version: 2)))], scope: scope)
+        chat.scheduleStateTransaction([.init(identity: model.diffId, change: .receipt(.init(status: .unread, version: 1)))], scope: scope)
+        PTGCDManager.shared.delayOnMain(time: 1) { [weak chat] in
+            guard let chat, chat.currentStateScope == scope else { return }
+            chat.bindMessageID(identity: model.diffId, messageID: UUID().uuidString)
+            chat.applyStateTransaction([
+                .init(identity: model.diffId, change: .send(.Arrived, attempt: attempt)),
+                .init(identity: model.diffId, change: .receipt(.init(status: .read, version: 2)))
+            ], scope: scope)
+        }
+    }
+
+    private func loadStressFixture(count: Int) {
+        demoGeneration = UUID()
+        chatContent.resetMessageScope()
+        chatContent.resetDiagnostics()
+        let config = chatContent.configuration
+        let models = (0..<count).map { index -> PTChatListModel in
+            let model = PTChatListModel(diffIdentifier: "stress-\(index)")
+            model.msgId = "fixture-\(index)"
+            model.creatorId = index.isMultiple(of: 2) ? config.imOwnerId : "other"
+            model.messageTimeStamp = Date().timeIntervalSince1970 + Double(index)
+            model.msgContent = "Synthetic row \(index) — text wrap and receipt changes."
+            if index.isMultiple(of: 19) {
+                model.messageType = .CustomerMessage
+                model.customerCellId = PTChatDemoCardCell.demoReuseID
+            }
+            model.readStatus = index.isMultiple(of: 3) ? .read : .unread
+            return model
+        }
+        chatContent.replaceMessages(models)
+    }
+
+    private func showIndependentChatViews() {
+        let controller = UIViewController()
+        controller.view.backgroundColor = .systemBackground
+        let stack = UIStackView()
+        stack.axis = .vertical; stack.distribution = .fillEqually; stack.spacing = 8
+        for index in 0..<2 {
+            let config = PTChatConfig()
+            config.imOwnerId = index == 0 ? "a" : "b"
+            config.readStatusVisibility = .outgoingOnly
+            config.readStatusDisplayMode = index == 0 ? .iconAndText : .text
+            config.readStatusFont = .systemFont(ofSize: index == 0 ? 13 : 21)
+            config.readStatusReadColor = index == 0 ? .systemGreen : .systemPurple
+            let chat = PTChatView(configuration: config)
+            stack.addArrangedSubview(chat)
+            let models = ["a", "b"].map { owner -> PTChatListModel in
+                let model = PTChatListModel()
+                model.creatorId = owner; model.msgContent = "Independent owner \(owner)"
+                model.messageTimeStamp = Date().timeIntervalSince1970
+                model.readStatus = .read; return model
+            }
+            chat.replaceMessages(models)
+        }
+        let close = UIButton(type: .system)
+        close.setTitle("Close comparison", for: .normal)
+        close.addAction(UIAction { [weak controller] _ in controller?.dismiss(animated: true) }, for: .touchUpInside)
+        controller.view.addSubviews([close, stack])
+        close.snp.makeConstraints { make in make.top.equalTo(controller.view.safeAreaLayoutGuide.snp.top); make.centerX.equalToSuperview(); make.height.equalTo(44) }
+        stack.snp.makeConstraints { make in make.top.equalTo(close.snp.bottom); make.left.right.bottom.equalTo(controller.view.safeAreaLayoutGuide) }
+        present(controller, animated: true)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -315,13 +499,14 @@ class PTTestChatViewController: PTBaseViewController {
             PTNSLogConsole("Visible receipt candidates: \(messages.count)")
         }
 
+        buildLabToolbar()
         view.addSubviews([chatContent])
         chatContent.snp.makeConstraints { make in
             make.left.right.bottom.equalToSuperview()
             // English: Let UIKit own the top safe area so large and compact titles share the same scroll origin.
             // Español: Deja que UIKit controle el área segura superior para compartir el mismo origen con títulos grandes y compactos.
             // 中文：让 UIKit 管理顶部安全区，使大标题和收起后的普通标题使用同一个滚动起点。
-            make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
+            make.top.equalTo(labToolbar.snp.bottom)
         }
         
         chatContent.chatDataArr = testModel()
@@ -339,7 +524,9 @@ class PTTestChatViewController: PTBaseViewController {
         }
         
         
-        PTGCDManager.shared.delayOnMain(time: 5) {
+        let generation = demoGeneration
+        PTGCDManager.shared.delayOnMain(time: 5) { [weak self] in
+            guard let self, self.demoGeneration == generation else { return }
             self.chatContent.chatDataArr.removeAll(where: { $0.messageType == .Typing })
             self.chatContent.viewReloadData()
         }
