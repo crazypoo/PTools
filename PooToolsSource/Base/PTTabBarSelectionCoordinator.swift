@@ -280,6 +280,7 @@ extension PTTabBarView {
     func synchronizeSelection(to index: Int) {
         guard index >= 0, index < items.count else { return }
 
+        selectionRequestGeneration &+= 1
         cancelSelectionPreview()
         let wasMinimized = minimizedCenterView.superview != nil
 
@@ -305,6 +306,12 @@ extension PTTabBarView {
         // Explicit selection supersedes an in-flight drag. Its eventual release
         // must not switch back to the stale preview index.
         if selectionPreviewIndex != nil { cancelSelectionPreview() }
+        selectionRequestGeneration &+= 1
+        let request = selectionRequestGeneration
+        let targetItem = items[index]
+        func isCurrentRequest() -> Bool {
+            selectionRequestGeneration == request && items.indices.contains(index) && items[index] === targetItem
+        }
 
         // 如果是重复点击
         if index == currentIndex {
@@ -314,6 +321,7 @@ extension PTTabBarView {
                 items[i].isSelectedItem = i == index
             }
             didSelectIndex?(index)
+            guard isCurrentRequest() else { return }
             didSelectInsideIndex?(index)
             if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
             return
@@ -323,6 +331,7 @@ extension PTTabBarView {
         if let should = shouldSelectIndex, should(index) == false {
             return
         }
+        guard isCurrentRequest() else { return }
 
         // Resolve any pending old geometry before committing the new selection.
         layoutIfNeeded()
@@ -331,6 +340,7 @@ extension PTTabBarView {
 
         // 2️⃣ 即将选中
         willSelectIndex?(index)
+        guard isCurrentRequest() else { return }
 
         // 3️⃣ 更新UI
         for (i, item) in items.enumerated() {
@@ -346,6 +356,7 @@ extension PTTabBarView {
         updateSelectionMaskFrame(to: index, animated: true)
         // 4️⃣ 已选中
         didSelectIndex?(index)
+        guard isCurrentRequest() else { return }
         didSelectInsideIndex?(index)
         if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
     }
