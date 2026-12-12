@@ -758,4 +758,47 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertFalse(bar.selectionInteractionActive)
     }
 
+
+    func testElasticTrackerIsReleasedWhenDragCancelsOrPolicyChanges() throws {
+        let bar = makeTransientInteractionBar()
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+        window.addSubview(bar)
+        defer { bar.removeFromSuperview() }
+        bar.invalidateLayout()
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        let item = bar.items[2]
+        let point = item.convert(CGPoint(x: item.bounds.midX, y: item.bounds.midY), to: bar)
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 600))
+        XCTAssertNotNil(bar.selectionDragMotion)
+        XCTAssertNotNil(bar.selectionDragDisplayLink)
+        XCTAssertEqual(bar.currentIndex, 0)
+        bar.cancelSelectionPreview()
+        XCTAssertNil(bar.selectionDragDisplayLink)
+        XCTAssertNil(bar.selectionDragMotion)
+        XCTAssertTrue(bar.sharedSelectionMaskView.isHidden)
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 600))
+        bar.selectionAnimationConfiguration.allowsElasticDragTracking = false
+        XCTAssertNil(bar.selectionDragDisplayLink)
+        XCTAssertNil(bar.selectionDragMotion)
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 600))
+        XCTAssertNil(bar.selectionDragDisplayLink)
+        bar.cancelSelectionPreview()
+        XCTAssertEqual(bar.currentIndex, 0)
+    }
+
+    func testElasticTrackingStopsOnWindowDetach() {
+        let bar = makeTransientInteractionBar()
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+        window.addSubview(bar)
+        bar.invalidateLayout()
+        let item = bar.items[1]
+        let point = item.convert(CGPoint(x: item.bounds.midX, y: item.bounds.midY), to: bar)
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 300))
+        bar.removeFromSuperview()
+        XCTAssertNil(bar.selectionDragDisplayLink)
+        XCTAssertNil(bar.selectionDragMotion)
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertTrue(bar.sharedSelectionMaskView.isHidden)
+    }
+
 }
