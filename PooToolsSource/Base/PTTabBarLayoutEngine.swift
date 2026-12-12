@@ -77,6 +77,64 @@ enum PTTabBarLayoutEngine {
                      bottom: safe + bottom * scale + (hasGlassContainer ? 0 : floating))
     }
 
+    /// One coordinate-space result for the outer surface and its usable item row.
+    /// Insets in RowInsets are relative to the selected parent (glass or root).
+    struct RendererGeometry: Equatable {
+        let surface: CGRect
+        let row: CGRect
+        let dynamicSurface: CGRect
+        let dynamicRowHeight: CGFloat
+    }
+
+    static func rendererGeometry(size: CGSize, sides: SideInsets, dynamicSides: SideInsets,
+                                 rowInsets: RowInsets, hasGlassContainer: Bool,
+                                 vertical: Bool, classicSafeArea: CGFloat,
+                                 touchTarget: CGFloat, menuTop: CGFloat) -> RendererGeometry {
+        let width = validSpacing(size.width)
+        let height = validSpacing(size.height)
+        if vertical {
+            let rect = CGRect(x: 0, y: 0, width: width, height: height)
+            return .init(surface: rect, row: rect, dynamicSurface: .zero, dynamicRowHeight: 0)
+        }
+        let surfaceHeight = max(0, height - rowInsets.floatingGap)
+        let surface = CGRect(x: sides.left, y: 0, width: max(0, width - sides.total), height: surfaceHeight)
+        let rowBottom = max(0, (hasGlassContainer ? surfaceHeight : height) - rowInsets.bottom)
+        let top = min(rowBottom, rowInsets.top)
+        let row = CGRect(x: surface.minX, y: top, width: surface.width, height: max(0, rowBottom - top))
+        let safe = min(validSpacing(classicSafeArea), max(0, surfaceHeight - validSpacing(touchTarget)))
+        let dynamicBottom = max(0, surfaceHeight - safe)
+        let dynamicTop = menuTop.isFinite ? min(0, menuTop) : 0
+        let dynamic = CGRect(x: dynamicSides.left, y: dynamicTop,
+                             width: max(0, width - dynamicSides.total), height: dynamicBottom - dynamicTop)
+        return .init(surface: surface, row: row, dynamicSurface: dynamic, dynamicRowHeight: dynamicBottom)
+    }
+
+    struct DynamicFrames: Equatable {
+        let bar: CGRect
+        let action: CGRect
+        let row: CGRect
+        let menu: CGRect
+    }
+
+    static func dynamicFrames(size: CGSize, rowHeight: CGFloat, menuHeight: CGFloat,
+                              hasAction: Bool, trailing: Bool, rtl: Bool) -> DynamicFrames {
+        let width = validSpacing(size.width)
+        let fullHeight = validSpacing(size.height)
+        let height = min(fullHeight, validSpacing(rowHeight))
+        let actionSize = min(height, width)
+        let separated = hasAction && trailing
+        let barWidth = max(0, width - (separated ? actionSize + 8 : 0))
+        let totalHeight = min(fullHeight, height + validSpacing(menuHeight))
+        let bar = CGRect(x: separated && rtl ? width - barWidth : 0, y: fullHeight - totalHeight,
+                         width: barWidth, height: totalHeight)
+        let action = hasAction ? CGRect(x: separated ? (rtl ? 0 : width - actionSize) : (width - actionSize) / 2,
+            y: separated ? fullHeight - height : max(0, fullHeight - height - actionSize / 2),
+            width: actionSize, height: actionSize) : .zero
+        return .init(bar: bar, action: action,
+                     row: CGRect(x: 0, y: totalHeight - height, width: barWidth, height: height),
+                     menu: CGRect(x: 0, y: 0, width: barWidth, height: totalHeight - height))
+    }
+
     /// Shared axis capacity: all real items remain reachable. A centered action
     /// reserves equal space on both sides in the standard renderer; scrolling
     /// needs only the sum of the actual group lengths.
