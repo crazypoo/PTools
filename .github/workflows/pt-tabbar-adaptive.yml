@@ -11,6 +11,7 @@ on:
       - 'Tests/PToolsUIFoundationTests/**'
       - 'PooTools/PTDemoCatalog.swift'
       - 'Scripts/CI/test_tabbar_dynamic.sh'
+      - 'Scripts/CI/prepare_quality_environment.sh'
       - 'Package.swift'
       - 'PooTools.podspec'
       - '.github/workflows/pt-tabbar-adaptive.yml'
@@ -52,6 +53,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare quality gate tools
+        run: bash Scripts/CI/prepare_quality_environment.sh
       - name: Check distribution contracts
         run: |
           set -euo pipefail
