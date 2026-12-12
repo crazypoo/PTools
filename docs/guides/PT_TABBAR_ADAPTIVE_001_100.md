@@ -7,7 +7,7 @@ Status: development, **not ready for merge/release**. This ledger records code c
 - I: implementation landed in branch, not yet runtime-verified.
 - P: partially implemented; remaining work stated.
 - O: open.
-- Implementation landed: 88/100; partial: 8/100; open: 4/100; runtime-verified closure: 0/100.
+- Implementation landed: 89/100; partial: 7/100; open: 4/100; runtime-verified closure: 0/100.
 
 ## Usage (new source-compatible options)
 
@@ -83,7 +83,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 027 | I | 紧凑间距和可选仅图标布局 | updateAdaptiveTitleAndSpacing |
 | 028 | I | 长标题单行截断并保留无障碍名称 | PTTabBarItemView |
 | 029 | I | 自定义 UIView/Lottie 全场景保持状态 | 普通/Mini/Center/Dynamic 独立拥有媒体约束；已加载 Lottie suspend/resume 保留播放进度；远程加载仍有 generation 防止旧结果回写；运行时矩阵待验 |
-| 030 | P | 标题、媒体、Badge 完整布局冲突解算 | 增加 title 宽度上限、紧凑高度时 spacing 压缩、Badge 优先标题上方；压缩关闭/显式 frame/自定义 required 尺寸存在不可同时满足的极端组合，运行矩阵待验 |
+| 030 | I | 标题、媒体、Badge 完整布局冲突解算 | 标题宽高约束和软性 group 对齐优先级；保留 required 自定义媒体约束，无法同时容纳时优先保留标题并裁切媒体；显式 Badge frame/禁用降级维持调用方规则；运行验证仍待完成 |
 
 ### Visual and Badge
 
@@ -125,10 +125,10 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 054 | I | 多语言刷新及标题重新测量 | 本地化标题、centerTitle 真正读写覆盖与局部字体行高刷新，旧 API 和媒体身份保留 |
 | 055 | I | RTL 及物理 Offset 方向 | 局部布局方向观察、物理 Offset/RTL Badge 语义保留，Demo 可切换 LTR/RTL |
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
-| 057 | P | Swift 6 类型检查及并发审计 | 最新 UIKit CI 48963006925 queued，未获得 Apple SDK 类型检查结论；上一轮 48962167672 已取消 |
+| 057 | P | Swift 6 类型检查及并发审计 | 修复 endSelectionPress 中未定义 animated 引用；最新专项 CI 48963767584 queued，尚无 Apple SDK 类型检查结论 |
 | 058 | P | CocoaPods/SPM 源文件归属兼容 | 继续复用现有文件；最新 SwiftPM matrix 48963006903 queued，CocoaPods lint 未运行 |
 | 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
-| 060 | P | 完整迁移文档及发布验证 | 补充 renderer、永久圆角、标题与 Badge 边界，以及明确的真机/分发验收矩阵；尚缺发布验证 |
+| 060 | P | 完整迁移文档及发布验证 | 补充极端约束优先级、选中回调重入及取消手势语义；尚缺实际发布验证 |
 
 ### Native Glass
 
@@ -184,10 +184,10 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 6 个 XCTest：renderer geometry、RTL action、Badge 避让及可访问值、raster 延迟加载、永久圆角、selection pending/Mini guard |
-| 097 | P | 全交互状态与回调测试 | 恢复 selectionTransitionPending/Mini guard，新增交互回归；未取得实际手势注入、UIKit 执行或全模式组合通过证据 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 上一轮 48962167672 cancelled；最新代码 941f83b36daa34fbd4350380f0a16039fffd4c28 对应 48963006925 queued，尚无编译或 XCTest 通过证据 |
-| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 最新 SwiftPM full module matrix 48963006903 queued；CocoaPods lint 未执行 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 3 个回归用例：required 超大媒体保留标题、取消拖动/拦截/正常提交、回调重入保护 |
+| 097 | P | 全交互状态与回调测试 | 修复被取消的拖动不能再次提交、回调重入代际检查、Badge 旧身份校验及无可用高度时禁止展开菜单；新增状态回归，尚未取得真实触摸注入和全模式执行证据 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 最新代码 567d0e5c606d658ec981e70eb0bc30a256c3838d 对应专项 CI 48963767584 queued；未获得 XCTest 或编译通过证据 |
+| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 此前 SwiftPM full module matrix 48963006903 在本轮开始时仍 queued；CocoaPods lint 未执行 |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
 ## Compatibility and migration (round 2)
@@ -256,6 +256,15 @@ let layout = PTTabBarLayoutAppearance(
 | 60/120Hz performance | Instruments Core Animation, Time Profiler, Allocations; record device, OS, build SHA, duration, frame hitches and CPU/memory baseline |
 | Distribution | Run package ownership/parity scripts, SwiftPM build/tests and CocoaPods lint; retain logs and exact SHA |
 
+## Round 5: constrained content and interaction transaction
+
+- For adaptive content, the actual title line receives a bounded width/height. Required caller-owned media constraints stay active. Soft group centering/top alignment may yield to keep the title in the viewport; the oversized media may be clipped. This is a deliberate precedence rule, not a guarantee that mutually incompatible fixed dimensions can all be displayed. Existing explicit badge frames and compression opt-outs still take precedence.
+- Cancelled selection previews are invalidated. Subsequent changed/ended events for the old touch cannot restart or commit the preview. External selection cancels pending preview, and release validates the current visible candidate set.
+- A selection generation and item identity check stop callbacks from committing stale selections after a nested selection or item replacement. Public callback order remains unchanged for ordinary non-reentrant selection.
+- The overflow menu refuses to mark itself open without a usable viewport; opening cancels a selection preview. Localized center title updates the real owned label and the independent dynamic action accessibility label.
+- Fixed an out-of-scope `animated` reference in `endSelectionPress()`. No Apple SDK compilation result is available yet.
+- Three additional XCTest cases cover oversized required custom content, cancelled/blocked/accepted drag releases and nested selection callbacks. They are source changes only until the runner executes them.
+
 ## Verification
 
 Run on macOS/Xcode with iOS Simulator installed:
@@ -266,10 +275,10 @@ git switch feature/pt-tabbar-adaptive-001-100
 bash Scripts/CI/test_tabbar_dynamic.sh
 ```
 
-The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit test has been executed in the current Linux environment. The previous scoped run [48962167672](https://github.com/crazypoo/PTools/actions/runs/48962167672) was cancelled. Latest code under test: `941f83b36daa34fbd4350380f0a16039fffd4c28`; [PTTabBar Adaptive 48963006925](https://github.com/crazypoo/PTools/actions/runs/48963006925) and [SwiftPM full module matrix 48963006903](https://github.com/crazypoo/PTools/actions/runs/48963006903) were queued when inspected. This documentation-only update does not change test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
+The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit test has been executed in the current environment. Latest code under test: `567d0e5c606d658ec981e70eb0bc30a256c3838d`; [PTTabBar Adaptive 48963767584](https://github.com/crazypoo/PTools/actions/runs/48963767584) was queued at inspection. The earlier [SwiftPM full module matrix 48963006903](https://github.com/crazypoo/PTools/actions/runs/48963006903) was queued at the beginning of round 5. This documentation-only change does not alter source test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
 
 ## Remaining priority
 
-1. Obtain Apple SDK compilation and XCTest results; fix discovered issues.
-2. Exercise extreme locked custom UIView/Badge combinations and capture actual screenshots and touch interaction evidence.
-3. Execute Mac/iPad window matrix, native optical comparison, performance and distribution checks. Keep master unchanged until the gates pass.
+1. Obtain Apple SDK compilation and XCTest results, including the new oversized-media and interaction regressions; resolve failures before further feature expansion.
+2. Capture real screenshots, actual touch/drag tests, Mac/iPad window matrix and native glass comparison.
+3. Run 60/120Hz performance and CocoaPods/SPM distribution checks, record build SHA and actual evidence; do not merge or release until the gates pass.
