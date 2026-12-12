@@ -329,6 +329,13 @@ final public class PTTabBarView: UIView {
     }
 
     private var lastHorizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics?
+    var hostMinimumTouchTarget: CGFloat = 44 {
+        didSet { if oldValue != hostMinimumTouchTarget { setNeedsLayout() } }
+    }
+    var effectiveTouchTarget: CGFloat {
+        max(appearanceSnapshot.layout.adaptiveConfiguration.touchTarget,
+            PTTabBarLayoutEngine.validSpacing(hostMinimumTouchTarget))
+    }
     var horizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics {
         let layout = appearanceSnapshot.layout
         let titleHeight = ceil(max(PTUIAccessibility.scaledFont(appearanceSnapshot.normalFont).lineHeight,
@@ -339,39 +346,68 @@ final public class PTTabBarView: UIView {
         let minimum = policy.minimumSurfaceHeight.isFinite ? max(44, policy.minimumSurfaceHeight) : 49
         return PTTabBarLayoutEngine.horizontalMetrics(
             safeBottom: superview?.safeAreaInsets.bottom ?? safeAreaInsets.bottom,
-            appearance: layout, minimumRowHeight: max(minimum, policy.touchTarget, titleHeight + padding + 18))
+            appearance: layout, minimumRowHeight: max(minimum, effectiveTouchTarget +
+                PTTabBarLayoutEngine.validSpacing(layout.tabTopSpacing) +
+                PTTabBarLayoutEngine.validSpacing(layout.tabBottomSpacing), titleHeight + padding + 18))
+    }
+
+    private var actualRowInsets: PTTabBarLayoutEngine.RowInsets {
+        let height = bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight
+        return PTTabBarLayoutEngine.rowInsets(height: height, metrics: horizontalMetrics,
+            appearance: appearanceSnapshot.layout, hasGlassContainer: usesGlassSurfaceContainer,
+            touchTarget: effectiveTouchTarget)
     }
 
     private var glassSurfaceHeight: CGFloat {
         let available = bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight
-        return max(0, available - horizontalMetrics.floatingGap)
+        return max(0, available - actualRowInsets.floatingGap)
+    }
+
+    private var hostSideInsets: UIEdgeInsets {
+        // Local safe area already intersects the host with this bar's actual frame.
+        // Avoid importing a whole window's left/right insets into an inset standalone preview.
+        guard superview != nil else { return safeAreaInsets }
+        return safeAreaInsets
+    }
+
+    private func resolveSideInsets(preferred: CGFloat) -> PTTabBarLayoutEngine.SideInsets {
+        let policy = appearanceSnapshot.layout.adaptiveConfiguration
+        let center = layoutStyle == .centerRaised && centerContent != nil ? resolvedCenterButtonSize : 0
+        return PTTabBarLayoutEngine.sideInsets(width: bounds.width,
+            safeLeft: hostSideInsets.left, safeRight: hostSideInsets.right,
+            preferred: preferred, required: CGFloat(items.count) * effectiveTouchTarget + center,
+            allowsCompression: policy.adapts && policy.allowsHorizontalInsetCompression)
+    }
+
+    var resolvedHorizontalInsets: PTTabBarLayoutEngine.SideInsets {
+        resolveSideInsets(preferred: appearanceSnapshot.layout.tabbarBar26LRSpacing)
     }
 
     var resolvedHorizontalInset: CGFloat {
-        let requested = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarBar26LRSpacing)
-        let policy = appearanceSnapshot.layout.adaptiveConfiguration
-        guard bounds.width > 0 else { return requested }
-        guard policy.adapts && policy.allowsHorizontalInsetCompression else { return min(requested, bounds.width / 2) }
-        let center = layoutStyle == .centerRaised && centerContent != nil
-            ? resolvedCenterButtonSize : 0
-        let required = CGFloat(items.count) * policy.touchTarget + center
-        return min(requested, max(0, (bounds.width - required) / 2))
+        min(resolvedHorizontalInsets.left, resolvedHorizontalInsets.right)
+    }
+
+    private var surfaceSideInsets: PTTabBarLayoutEngine.SideInsets {
+        resolveSideInsets(preferred: appearanceSnapshot.layout.tab26Mode ? appearanceSnapshot.layout.tabbarBar26LRSpacing : 0)
     }
 
     var resolvedCenterButtonSize: CGFloat {
         let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterButtonSize)
         let policy = appearanceSnapshot.layout.adaptiveConfiguration
+        if adaptiveAxis == .verticalEdge, bounds.width > 0, bounds.height > 0 {
+            return min(configured, bounds.width, bounds.height)
+        }
         guard bounds.width > 0, policy.adapts, policy.allowsCenterButtonScaling else { return configured }
-        return min(configured, max(policy.touchTarget, bounds.width - CGFloat(items.count) * policy.touchTarget))
+        let available = max(0, bounds.width - hostSideInsets.left - hostSideInsets.right)
+        return min(configured, max(effectiveTouchTarget, available - CGFloat(items.count) * effectiveTouchTarget))
     }
 
-    private var lastHorizontalInset: CGFloat?
+    private var lastHorizontalInsets: PTTabBarLayoutEngine.SideInsets?
+    private var lastRowInsets: PTTabBarLayoutEngine.RowInsets?
     private var lastCenterButtonSize: CGFloat?
-    private var classicRowBottomInset: CGFloat {
-        let safe = usesGlassSurfaceContainer ? horizontalMetrics.classicSafeArea :
-            horizontalMetrics.classicSafeArea + horizontalMetrics.floatingGap
-        return safe + PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabBottomSpacing)
-    }
+    private var lastRailBounds: CGSize?
+    private var classicRowBottomInset: CGFloat { actualRowInsets.bottom }
+    private var classicRowTopInset: CGFloat { actualRowInsets.top }
 
     // MARK: - Init
     public override init(frame: CGRect) {
@@ -452,12 +488,9 @@ final public class PTTabBarView: UIView {
             
             glassBackgroundView.snp.makeConstraints {
                 $0.top.equalToSuperview()
-                if appearanceSnapshot.layout.tab26Mode {
-                    $0.left.right.equalToSuperview().inset(resolvedHorizontalInset)
-                } else {
-                    $0.left.right.equalToSuperview()
-                }
-                $0.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
+                $0.left.equalToSuperview().offset(surfaceSideInsets.left)
+                $0.right.equalToSuperview().inset(surfaceSideInsets.right)
+                $0.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
             }
 
             if appearanceSnapshot.layout.tab26Mode {
@@ -550,14 +583,23 @@ final public class PTTabBarView: UIView {
 
     // MARK: - Layout
 
+    public override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        setNeedsLayout()
+    }
+
     public override func layoutSubviews() {
         super.layoutSubviews()
-        if adaptiveAxis == .horizontalClassic, minimizedCenterView.superview == nil,
-           lastHorizontalMetrics != horizontalMetrics || lastHorizontalInset != resolvedHorizontalInset ||
-            lastCenterButtonSize != resolvedCenterButtonSize {
+        let geometryChanged = adaptiveAxis == .horizontalClassic
+            ? (lastHorizontalMetrics != horizontalMetrics || lastHorizontalInsets != surfaceSideInsets ||
+               lastRowInsets != actualRowInsets || lastCenterButtonSize != resolvedCenterButtonSize)
+            : (lastRailBounds != bounds.size)
+        if minimizedCenterView.superview == nil, geometryChanged {
             lastHorizontalMetrics = horizontalMetrics
-            lastHorizontalInset = resolvedHorizontalInset
+            lastHorizontalInsets = surfaceSideInsets
+            lastRowInsets = actualRowInsets
             lastCenterButtonSize = resolvedCenterButtonSize
+            lastRailBounds = bounds.size
             if layoutStyle == .centerRaised {
                 centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
             }
@@ -598,10 +640,9 @@ final public class PTTabBarView: UIView {
     // Español: Reorganiza los stacks existentes para una rail vertical sin reconstruir badges, Lottie ni callbacks.
     // 中文：将现有 Stack 切换为垂直 Rail，保留角标、Lottie 和回调。
     public func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {
-        guard adaptiveAxis != axis else {
-            applyAdaptiveAxisLayout()
-            return
-        }
+        guard adaptiveAxis != axis else { return }
+        lastHorizontalMetrics = nil
+        lastRailBounds = nil
         cancelSelectionPreview()
         adaptiveAxis = axis
         items.forEach { $0.setAdaptiveAxis(axis) }
@@ -659,8 +700,8 @@ final public class PTTabBarView: UIView {
                 }
 
                 leftStackView.snp.remakeConstraints {
-                    $0.left.equalToSuperview()
-                    $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
+                    $0.left.equalToSuperview().offset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left)
+                    $0.top.equalToSuperview().inset(classicRowTopInset)
                     $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
                 }
@@ -683,7 +724,7 @@ final public class PTTabBarView: UIView {
                 }
                 
                 rightStackView.snp.remakeConstraints {
-                    $0.right.equalToSuperview()
+                    $0.right.equalToSuperview().inset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
                     $0.top.equalTo(self.leftStackView)
                     $0.height.equalTo(self.leftStackView)
                     $0.left.equalTo(self.centerButton.snp.right)
@@ -713,12 +754,9 @@ final public class PTTabBarView: UIView {
                     make.edges.equalToSuperview()
                 } else {
                     make.top.equalToSuperview()
-                    if appearanceSnapshot.layout.tab26Mode {
-                        make.left.right.equalToSuperview().inset(resolvedHorizontalInset)
-                    } else {
-                        make.left.right.equalToSuperview()
-                    }
-                    make.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
+                    make.left.equalToSuperview().offset(surfaceSideInsets.left)
+                    make.right.equalToSuperview().inset(surfaceSideInsets.right)
+                    make.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
                 }
             }
         }
@@ -734,9 +772,11 @@ final public class PTTabBarView: UIView {
             if layoutStyle == .centerRaised && !centerButton.isHidden {
                 rightStackView.isHidden = false
                 centerNameLabel.isHidden = true
-                let touchTarget = appearanceSnapshot.layout.adaptiveConfiguration.touchTarget
-                let leftHeight = CGFloat(max(1, leftStackView.arrangedSubviews.count)) * touchTarget
-                let rightHeight = CGFloat(max(1, rightStackView.arrangedSubviews.count)) * touchTarget
+                let available = bounds.height > 0 ? bounds.height : CGFloat(items.count) * effectiveTouchTarget + resolvedCenterButtonSize
+                let leftHeight = PTTabBarLayoutEngine.railGroupLength(total: available,
+                    actionSize: resolvedCenterButtonSize, count: leftStackView.arrangedSubviews.count, touchTarget: effectiveTouchTarget)
+                let rightHeight = PTTabBarLayoutEngine.railGroupLength(total: available,
+                    actionSize: resolvedCenterButtonSize, count: rightStackView.arrangedSubviews.count, touchTarget: effectiveTouchTarget)
                 leftStackView.snp.remakeConstraints { make in
                     make.left.right.equalToSuperview()
                     make.top.equalToSuperview()
@@ -768,15 +808,16 @@ final public class PTTabBarView: UIView {
             rightStackView.isHidden = true
             centerButton.isHidden = true
             leftStackView.snp.remakeConstraints { make in
-                make.left.right.equalToSuperview()
-                make.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
+                make.left.equalToSuperview().offset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left)
+                make.right.equalToSuperview().inset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
+                make.top.equalToSuperview().inset(classicRowTopInset)
                 make.bottom.equalToSuperview().inset(classicRowBottomInset)
             }
         } else {
             rightStackView.isHidden = false
             leftStackView.snp.remakeConstraints {
-                $0.left.equalToSuperview()
-                $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
+                $0.left.equalToSuperview().offset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left)
+                $0.top.equalToSuperview().inset(classicRowTopInset)
                 $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
             }
@@ -790,7 +831,7 @@ final public class PTTabBarView: UIView {
                 $0.size.equalTo(resolvedCenterButtonSize)
             }
             rightStackView.snp.remakeConstraints {
-                $0.right.equalToSuperview()
+                $0.right.equalToSuperview().inset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
                 $0.top.equalTo(self.leftStackView)
                 $0.height.equalTo(self.leftStackView)
                 $0.left.equalTo(self.centerButton.snp.right)
@@ -810,8 +851,9 @@ final public class PTTabBarView: UIView {
         }
 
         leftStackView.snp.remakeConstraints {
-            $0.left.right.equalToSuperview()
-            $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
+            $0.left.equalToSuperview().offset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left)
+            $0.right.equalToSuperview().inset(usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
+            $0.top.equalToSuperview().inset(classicRowTopInset)
             $0.bottom.equalToSuperview().inset(classicRowBottomInset)
         }
     }
@@ -963,10 +1005,10 @@ final public class PTTabBarView: UIView {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
-        let inset = min(max(0, (bounds.width - 44) / 2), max(12, resolvedHorizontalInset))
-        let width = max(0, bounds.width - inset * 2)
+        let insets = resolveSideInsets(preferred: max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing))
+        let width = max(0, bounds.width - insets.total)
         let rowHeight = max(0, min(80, glassSurfaceHeight))
-        guard rowHeight >= appearanceSnapshot.layout.adaptiveConfiguration.touchTarget else {
+        guard rowHeight >= effectiveTouchTarget else {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
@@ -976,7 +1018,7 @@ final public class PTTabBarView: UIView {
         input.availableWidth = Double(width)
         input.actionWidth = Double(rowHeight)
         input.actionGap = 8
-        input.minimumTouchTarget = Double(appearanceSnapshot.layout.adaptiveConfiguration.touchTarget)
+        input.minimumTouchTarget = Double(effectiveTouchTarget)
         let previous = tabBarState.dynamicSelection?.state.projection
         do {
             let ids = dynamicConfigs.map(\.dynamicIdentity)
@@ -1047,7 +1089,7 @@ final public class PTTabBarView: UIView {
         let bottom = min(bounds.height, glassSurfaceHeight)
         let safeTop = convert(CGPoint(x: 0, y: host.safeAreaLayoutGuide.layoutFrame.minY), from: host).y
         let top = min(0, safeTop)
-        let nextFrame = CGRect(x: inset, y: top, width: width, height: max(0, bottom - top))
+        let nextFrame = CGRect(x: insets.left, y: top, width: width, height: max(0, bottom - top))
         if surface.frame != nextFrame {
             if dynamicMenuOpen { closeDynamicMenu(animated: false) }
             surface.frame = nextFrame
@@ -1352,12 +1394,9 @@ final public class PTTabBarView: UIView {
                 let tabContainerHeight = horizontalMetrics.surfaceHeight
                 glassBackgroundView.snp.remakeConstraints { make in
                     make.top.equalToSuperview()
-                    if appearanceSnapshot.layout.tab26Mode {
-                        make.left.right.equalToSuperview().inset(resolvedHorizontalInset)
-                    } else {
-                        make.left.right.equalToSuperview()
-                    }
-                    make.bottom.equalToSuperview().inset(horizontalMetrics.floatingGap)
+                    make.left.equalToSuperview().offset(surfaceSideInsets.left)
+                    make.right.equalToSuperview().inset(surfaceSideInsets.right)
+                    make.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
                 }
                 let normalRadius = appearanceSnapshot.layout.tab26Mode ? tabContainerHeight / 2 : 0
                 glassBackgroundView.layer.cornerRadius = normalRadius
