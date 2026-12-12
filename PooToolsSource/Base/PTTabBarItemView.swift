@@ -46,14 +46,22 @@ final public class PTTabBarItemView: UIControl {
     // 中文：新实例使用捕获的外观快照计算图标尺寸。
     func itemImageSize() -> CGFloat {
         let layout = appearance.layout
-        let titleHeight = measuredTitleHeight
-        let spacing = titleHeight > 0 ? max(0, layout.tabContentSpacing) : 0
-        if bounds.width > 0, bounds.height > 0 {
-            return max(0, min(bounds.width, bounds.height - titleHeight - spacing))
+        // Keep the configured preferred size in roomy slots; only fit it downward
+        // after signed insets have been applied. This also preserves standalone item callers.
+        var host = superview
+        var surfaceHeight: CGFloat = 49
+        while let view = host {
+            if let bar = view as? PTTabBarView {
+                if layout.tab26Mode, bar.adaptiveAxis == .horizontalClassic {
+                    surfaceHeight = bar.horizontalMetrics.surfaceHeight
+                }
+                break
+            }
+            host = view.superview
         }
-        return PTTabBarLayoutEngine.itemImageSize(barHeight: 49,
+        return PTTabBarLayoutEngine.itemImageSize(barHeight: surfaceHeight,
                                                   safeAreaHeight: 0,
-                                                  titleHeight: titleHeight,
+                                                  titleHeight: appearance.selectedFont.pointSize + 2,
                                                   appearance: layout)
     }
 
@@ -70,7 +78,7 @@ final public class PTTabBarItemView: UIControl {
     func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {
         let isVertical = axis == .verticalEdge
         titleLabel.isHidden = isVertical
-        contentStackView.spacing = isVertical ? 0 : appearance.layout.tabContentSpacing
+        contentStackView.spacing = isVertical ? 0 : PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
         accessibilityLabel = titleLabel.text
         setNeedsLayout()
     }
@@ -161,7 +169,7 @@ final public class PTTabBarItemView: UIControl {
         contentStackView.axis = .vertical
         contentStackView.alignment = .center
         contentStackView.distribution = .fill
-        contentStackView.spacing = appearance.layout.tabContentSpacing
+        contentStackView.spacing = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
         contentContainerView.addSubview(contentStackView)
         addSubview(contentContainerView)
 
@@ -221,8 +229,13 @@ final public class PTTabBarItemView: UIControl {
     // 中文：让初始化和恢复布局共用同一个内容布局解析器。
     private func applyContentLayout(force: Bool = false) {
         let resolvedInsets = resolvedContentInsets
-        let resolvedOffset = resolvedContentOffset
+        let requestedOffset = resolvedContentOffset
         let resolvedSize = resolvedContentSize
+        let titleHeight = measuredTitleHeight
+        let resolvedOffset = PTTabBarLayoutEngine.fittedContentOffset(
+            requestedOffset, slot: bounds.size,
+            group: CGSize(width: max(resolvedSize.width, min(bounds.width, titleLabel.intrinsicContentSize.width)),
+                          height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
         guard force || lastContentLayoutBounds != bounds.size
                 || lastResolvedContentInsets != resolvedInsets
                 || lastResolvedContentOffset != resolvedOffset
@@ -242,10 +255,10 @@ final public class PTTabBarItemView: UIControl {
         contentStackView.snp.remakeConstraints { make in
             make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
             make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
-            make.leading.greaterThanOrEqualToSuperview()
-            make.trailing.lessThanOrEqualToSuperview()
-            make.top.greaterThanOrEqualToSuperview()
-            make.bottom.lessThanOrEqualToSuperview()
+            make.leading.greaterThanOrEqualToSuperview().priority(999)
+            make.trailing.lessThanOrEqualToSuperview().priority(999)
+            make.top.greaterThanOrEqualToSuperview().priority(999)
+            make.bottom.lessThanOrEqualToSuperview().priority(999)
         }
     }
     
