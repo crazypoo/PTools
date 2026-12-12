@@ -202,6 +202,11 @@ extension UIView: @MainActor PTBadgeProtocol {
         renderBadge()
     }
 
+    var tabBarOriginalBadgeSize: CGSize {
+        let state = ptBadgeState
+        return PTBadgeMetrics.size(for: state.content, configuration: state.configuration)
+    }
+
     /// TabBar-only presentation. A resize does not restart badge animation or recreate its long press.
     /// The supplied region is in this media view's coordinate system.
     func layoutTabBarBadge(in region: CGRect?, allowsCompression: Bool,
@@ -220,7 +225,7 @@ extension UIView: @MainActor PTBadgeProtocol {
     private func applyBadgeGeometry(_ label: UILabel, state: PTBadgeState) {
         let configuration = state.configuration
         let originalSize = PTBadgeMetrics.size(for: state.content, configuration: configuration)
-        let originalText = PTBadgeMetrics.displayText(for: state.content, configuration: configuration)
+        let originalText = PTBadgeMetrics.accessibilityText(for: state.content, configuration: configuration)
         var displayedContent = state.content
         if let region = state.tabBarBadgeRegion,
            !hasValidBadgeFrame(configuration.frame),
