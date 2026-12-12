@@ -44,4 +44,8 @@ public struct PTChatDiagnosticsSnapshot: Sendable {
     public internal(set) var listSubmissions = 0
     public internal(set) var messageBindings = 0
     public internal(set) var duplicateIdentities = 0
+    public internal(set) var resourceStarts = 0
+    public internal(set) var resourceReady = 0
+    public internal(set) var resourceFailures = 0
+    public internal(set) var resourceCancellations = 0
 }

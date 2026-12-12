@@ -45,3 +45,15 @@ internal struct PTChatDwellTracker {
         reported.removeAll()
     }
 }
+
+/// Shared finite, clamped anchor calculation, independently testable without UIKit.
+internal enum PTChatScrollGeometry {
+    static func restoredOffset(frameMinY: CGFloat, delta: CGFloat, contentHeight: CGFloat,
+                               viewportHeight: CGFloat, topInset: CGFloat, bottomInset: CGFloat) -> CGFloat? {
+        guard [frameMinY, delta, contentHeight, viewportHeight, topInset, bottomInset].allSatisfy(\.isFinite),
+              contentHeight >= 0, viewportHeight >= 0 else { return nil }
+        let lower = -topInset
+        let upper = max(lower, contentHeight - viewportHeight + bottomInset)
+        return min(upper, max(lower, frameMinY - delta - topInset))
+    }
+}

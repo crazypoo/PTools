@@ -80,6 +80,7 @@ public class PTChatView: UIView {
     public var paginationEnabled = false
     public private(set) var paginationState: PTChatPaginationState = .idle
     private var paginationGeneration: UInt64 = 0
+    private var paginationCommitGeneration: UInt64?
     public var visibilityEnabled = false { didSet { refreshVisibleMessages() } }
     public var visibilityActive = true { didSet { refreshVisibleMessages() } }
     public var minimumVisibleFraction: CGFloat = 0.5
@@ -403,23 +404,53 @@ public class PTChatView: UIView {
     public func beginPagination() -> NSNumber? {
         guard paginationState != .loading, paginationState != .exhausted else { return nil }
         paginationGeneration &+= 1
+        paginationCommitGeneration = nil
         paginationState = .loading
         return NSNumber(value: paginationGeneration)
     }
 
     public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool) {
         guard paginationState == .loading, generation.uint64Value == paginationGeneration else { return }
+        paginationCommitGeneration = nil
         paginationState = succeeded ? (hasMore ? .idle : .exhausted) : .failed
         listCollection.endRefresh()
     }
 
     public func cancelPagination() {
         paginationGeneration &+= 1
+        paginationCommitGeneration = nil
         paginationState = .idle
         listCollection.endRefresh()
     }
 
     public var currentPaginationGeneration: NSNumber { NSNumber(value: paginationGeneration) }
+
+    /// Modern pagination path: reject a stale/duplicate response before it inserts any messages.
+    @nonobjc @discardableResult public func commitHistoryPage(_ messages: [PTChatListModel],
+        generation: NSNumber, scope: UUID, hasMore: Bool, completion: PTCollectionCallback? = nil) -> Bool {
+        guard scope == stateScope, paginationState == .loading,
+              generation.uint64Value == paginationGeneration,
+              paginationCommitGeneration == nil else { return false }
+        paginationCommitGeneration = generation.uint64Value
+        // A history page may overlap the current first page. Never insert known rows twice.
+        ensureMessageIndex()
+        var identities = Set(chatDataArr.map(\.diffId))
+        var external = Set(chatDataArr.map(\.msgId).filter { PTChatMessageStore.validExternal($0) })
+        let unique = messages.filter { model in
+            guard !identities.contains(model.diffId) else { return false }
+            let id = model.msgId
+            if PTChatMessageStore.validExternal(id), external.contains(id) { return false }
+            identities.insert(model.diffId)
+            if PTChatMessageStore.validExternal(id) { external.insert(id) }
+            return true
+        }
+        prependMessages(unique) { [weak self] view in
+            guard let self, self.stateScope == scope, self.paginationGeneration == generation.uint64Value else { return }
+            self.finishPagination(generation: generation, hasMore: hasMore, succeeded: true)
+            completion?(view)
+        }
+        return true
+    }
 
     private func installActivityObservers() {
         NotificationCenter.default.addObserver(self, selector: #selector(chatActivityChanged(_:)),
@@ -503,6 +534,7 @@ public class PTChatView: UIView {
         if let anchor {
             Task { @MainActor [weak self] in
                 guard let self, self.lastAdaptiveLayoutSignature == signature,
+                      abs(self.listCollection.contentCollectionView.contentOffset.y - anchor.offsetAtCapture) < 1,
                       !self.listCollection.contentCollectionView.isDragging else { return }
                 self.restoreScrollAnchor(anchor)
             }
@@ -572,7 +604,17 @@ public class PTChatView: UIView {
             model.messageStatus = .Error
             if cell?.outputModel === model { cell?.checkCellSendStatus(cellModel: model) }
         }
-        cell.resourceStateHandler = { [weak self] state in self?.diagnosticHandler?(.resourceState(state)) }
+        cell.resourceStateHandler = { [weak self] state in
+            guard let self else { return }
+            switch state {
+            case .loading: self.diagnostics.resourceStarts += 1
+            case .ready: self.diagnostics.resourceReady += 1
+            case .failed: self.diagnostics.resourceFailures += 1
+            case .cancelled: self.diagnostics.resourceCancellations += 1
+            case .idle: break
+            }
+            self.diagnosticHandler?(.resourceState(state))
+        }
     }
 
     @discardableResult public func retryResource(identity: String) -> Bool {
@@ -699,7 +741,9 @@ public class PTChatView: UIView {
     public func refreshVisibleMessages() {
         visibilityTask?.cancel()
         visibilityTask = nil
+        let scope = stateScope
         let candidates = currentVisibleMessages()
+        guard stateScope == scope else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let result = dwellTracker.update(Set(candidates.map(\.identity)), now: now,
                                          duration: minimumVisibleDuration)
@@ -709,6 +753,7 @@ public class PTChatView: UIView {
             }
         }
         if result.changed { visibleMessageSetChanged?(result.current) }
+        guard stateScope == scope, visibilityActive, visibilityEnabled else { return }
         let qualified = candidates.filter { result.newlyQualified.contains($0.identity) }
         if !qualified.isEmpty { visibleMessagesHandler?(qualified) }
     }
@@ -716,6 +761,8 @@ public class PTChatView: UIView {
     private struct ScrollAnchor {
         let identity: String
         let delta: CGFloat
+        let scope: UUID
+        let offsetAtCapture: CGFloat
     }
 
     private func captureScrollAnchor() -> ScrollAnchor? {
@@ -725,24 +772,24 @@ public class PTChatView: UIView {
             guard let row = listCollection.getRow(at: path),
                   let frame = collection.layoutAttributesForItem(at: path)?.frame,
                   frame.maxY > top else { continue }
-            return ScrollAnchor(identity: row.diffId, delta: frame.minY - top)
+            return ScrollAnchor(identity: row.diffId, delta: frame.minY - top, scope: stateScope,
+                                offsetAtCapture: collection.contentOffset.y)
         }
         return nil
     }
 
     private func restoreScrollAnchor(_ anchor: ScrollAnchor?) {
-        guard let anchor, let row = listCollection.getRow(by: anchor.identity),
+        guard let anchor, anchor.scope == stateScope, let row = listCollection.getRow(by: anchor.identity),
               let model = row.dataModel as? PTChatListModel,
               let path = currentIndexPath(for: model) else { return }
         let collection = listCollection.contentCollectionView
+        guard !collection.isDragging, !collection.isTracking, !collection.isDecelerating else { return }
         collection.layoutIfNeeded()
-        guard let frame = collection.layoutAttributesForItem(at: path)?.frame else { return }
-        let minY = -collection.adjustedContentInset.top
-        let maxY = max(minY, collection.contentSize.height - collection.bounds.height
-                       + collection.adjustedContentInset.bottom)
-        let y = frame.minY - anchor.delta - collection.adjustedContentInset.top
-        collection.setContentOffset(CGPoint(x: collection.contentOffset.x, y: min(maxY, max(minY, y))),
-                                    animated: false)
+        guard let frame = collection.layoutAttributesForItem(at: path)?.frame,
+              let y = PTChatScrollGeometry.restoredOffset(frameMinY: frame.minY, delta: anchor.delta,
+                contentHeight: collection.contentSize.height, viewportHeight: collection.bounds.height,
+                topInset: collection.adjustedContentInset.top, bottomInset: collection.adjustedContentInset.bottom) else { return }
+        collection.setContentOffset(CGPoint(x: collection.contentOffset.x, y: y), animated: false)
     }
 
     @nonobjc public func appendMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) {
@@ -753,7 +800,7 @@ public class PTChatView: UIView {
     @nonobjc public func prependMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) {
         let anchor = captureScrollAnchor()
         chatDataArr.insert(contentsOf: messages, at: 0)
-        viewReloadData { [weak self] view in
+        submitMessageSnapshot(preservingHistoryAnchor: true) { [weak self] view in
             self?.restoreScrollAnchor(anchor)
             completion?(view)
         }
@@ -839,6 +886,13 @@ public class PTChatView: UIView {
     /// The host should also replace its message data when changing scope.
     @nonobjc @discardableResult public func resetMessageScope() -> UUID {
         stateScope = UUID()
+        cancelPagination()
+        activeVoiceCell?.stopPlaying()
+        activeVoiceCell = nil
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+            cell.didEndMessageDisplay()
+        }
+        publishedPositions.removeAll()
         pendingStateTask?.cancel()
         pendingStateTask = nil
         let callbacks = pendingStateCallbacks
@@ -1060,15 +1114,20 @@ public class PTChatView: UIView {
 
     ///刷新数据
     public func viewReloadData(loadFinish:PTCollectionCallback? = nil) {
+        submitMessageSnapshot(preservingHistoryAnchor: false, loadFinish: loadFinish)
+    }
+
+    private func submitMessageSnapshot(preservingHistoryAnchor: Bool, loadFinish: PTCollectionCallback? = nil) {
         ensureMessageIndex()
+        let submissionScope = stateScope
         requestTimeoutReschedule()
         let collection = listCollection.contentCollectionView
         let anchor = scrollPolicy == .preservePosition || scrollPolicy == .bottomIfNear ? captureScrollAnchor() : nil
         let distance = collection.contentSize.height - collection.bounds.height
             + collection.adjustedContentInset.bottom - collection.contentOffset.y
-        let shouldScroll = scrollPolicy == .alwaysBottom || (scrollPolicy == .bottomIfNear && distance <= 80)
+        let shouldScroll = !preservingHistoryAnchor && (scrollPolicy == .alwaysBottom || (scrollPolicy == .bottomIfNear && distance <= 80))
         let finish: PTCollectionCallback = { [weak self] view in
-            if let self {
+            if let self, self.stateScope == submissionScope {
                 self.publishedPositions.removeAll(keepingCapacity: true)
                 for (sectionIndex, section) in self.listCollection.collectionSectionDatas.enumerated() {
                     for (rowIndex, row) in (section.rows ?? []).enumerated() {
@@ -1078,7 +1137,7 @@ public class PTChatView: UIView {
                 if self.configuration.readStatusVisibility == .lastOutgoingOnly {
                     self.refreshReadStatusConfiguration()
                 }
-                if shouldScroll { view.scrollToBottom(animated: false) }
+                if shouldScroll && !collection.isDragging && !collection.isDecelerating { view.scrollToBottom(animated: false) }
                 else { self.restoreScrollAnchor(anchor) }
                 self.refreshVisibleMessages()
             }

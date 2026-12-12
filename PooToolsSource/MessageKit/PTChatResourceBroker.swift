@@ -29,6 +29,12 @@ internal final class PTChatResourceBroker<Value> {
     private var keys: [String: UUID] = [:]
     private var tokens: [UUID: UUID] = [:]
     private var pending: [UUID] = []
+    private var isPumping = false
+    private(set) var peakActiveCount = 0
+    private(set) var startedCount = 0
+    private(set) var coalescedCount = 0
+    private(set) var cancelledSubscriberCount = 0
+    private(set) var rejectedCount = 0
     private(set) var activeCount = 0
     var pendingCount: Int { pending.count }
 
@@ -41,12 +47,13 @@ internal final class PTChatResourceBroker<Value> {
     func request(key: String, start: @escaping Start, completion: @escaping Completion) -> UUID? {
         let token = UUID()
         if let id = keys[key], let job = jobs[id] {
-            guard job.waiters.count < maximumPending else { completion(nil); return nil }
+            guard job.waiters.count < maximumPending else { rejectedCount += 1; completion(nil); return nil }
+            coalescedCount += 1
             job.waiters[token] = completion
             tokens[token] = id
             return token
         }
-        guard pending.count < maximumPending else { completion(nil); return nil }
+        guard pending.count < maximumPending else { rejectedCount += 1; completion(nil); return nil }
         let job = Job(key: key, start: start)
         job.waiters[token] = completion
         jobs[job.id] = job
@@ -59,6 +66,7 @@ internal final class PTChatResourceBroker<Value> {
 
     func cancel(_ token: UUID?) {
         guard let token, let id = tokens.removeValue(forKey: token), let job = jobs[id] else { return }
+        cancelledSubscriberCount += 1
         job.waiters.removeValue(forKey: token)
         guard job.waiters.isEmpty else { return }
         if keys[job.key] == id { keys.removeValue(forKey: job.key) }
@@ -71,11 +79,16 @@ internal final class PTChatResourceBroker<Value> {
     }
 
     private func pump() {
+        guard !isPumping else { return }
+        isPumping = true
+        defer { isPumping = false }
         while activeCount < maximumActive, !pending.isEmpty {
             let id = pending.removeFirst()
             guard let job = jobs[id], !job.waiters.isEmpty else { continue }
             job.running = true
             activeCount += 1
+            startedCount += 1
+            peakActiveCount = max(peakActiveCount, activeCount)
             let cancellation = job.start { [weak self] value in self?.finish(id, value: value) }
             if jobs[id] != nil {
                 job.cancel = cancellation
