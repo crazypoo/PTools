@@ -51,6 +51,7 @@ public class PTChatView: UIView {
     private let messageStore = PTChatMessageStore()
     private var messageIndexDirty = false
     private var stateScope = UUID()
+    private var scopeAwaitingData = false
     private var pendingStateTask: Task<Void, Never>?
     private var pendingStateMutations: [PTChatStateMutation] = []
     private var pendingStateCallbacks: [(count: Int, callback: ((PTChatStateTransactionResult) -> Void)?)] = []
@@ -69,7 +70,7 @@ public class PTChatView: UIView {
 
     ///消息数组
     public var chatDataArr:[PTChatListModel] = [PTChatListModel]() {
-        didSet { messageIndexDirty = true; requestTimeoutReschedule() }
+        didSet { scopeAwaitingData = false; messageIndexDirty = true; requestTimeoutReschedule() }
     }
     private var sendTimeoutTask: Task<Void, Never>?
     private var timeoutRescheduleTask: Task<Void, Never>?
@@ -637,7 +638,7 @@ public class PTChatView: UIView {
     public func rescheduleSendTimeouts() {
         sendTimeoutTask?.cancel()
         sendTimeoutTask = nil
-        guard self.configuration.managesSendTimeouts, foregroundActive else { return }
+        guard self.configuration.managesSendTimeouts, foregroundActive, !scopeAwaitingData else { return }
         let now = Date().timeIntervalSince1970
         let timeout = TimeInterval(self.configuration.messageExpTime)
         var next: TimeInterval?
@@ -697,7 +698,7 @@ public class PTChatView: UIView {
 
     /// Read-only visibility snapshots. No transport event or receipt mutation is implied.
     @nonobjc public func currentVisibleMessages() -> [PTChatVisibleMessage] {
-        guard visibilityEnabled, visibilityActive, foregroundActive, let window,
+        guard visibilityEnabled, visibilityActive, foregroundActive, !scopeAwaitingData, let window,
               UIApplication.shared.applicationState == .active,
               window.windowScene?.activationState == .foregroundActive || window.windowScene == nil else { return [] }
         ensureMessageIndex()
@@ -886,6 +887,11 @@ public class PTChatView: UIView {
     /// The host should also replace its message data when changing scope.
     @nonobjc @discardableResult public func resetMessageScope() -> UUID {
         stateScope = UUID()
+        scopeAwaitingData = true
+        sendTimeoutTask?.cancel()
+        sendTimeoutTask = nil
+        timeoutRescheduleTask?.cancel()
+        timeoutRescheduleTask = nil
         cancelPagination()
         activeVoiceCell?.stopPlaying()
         activeVoiceCell = nil
@@ -1206,8 +1212,9 @@ public class PTChatView: UIView {
             chatDataArr.remove(at: currentIndex)
             chatDataArr.append(currentModel)
         }
+        let scope = stateScope
         self.viewReloadData { [weak self] _ in
-            guard let self, let path = self.currentIndexPath(for: currentModel) else { return }
+            guard let self, self.stateScope == scope, let path = self.currentIndexPath(for: currentModel) else { return }
             if !inPlace { self.listCollection.contentCollectionView.scrollToBottom() }
             self.resendMessageHandler?(currentModel, path)
         }

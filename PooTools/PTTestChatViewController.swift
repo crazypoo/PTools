@@ -89,9 +89,8 @@ class PTTestChatViewController: PTBaseViewController {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 let generation = self.chatContent.currentPaginationGeneration
-                self.chatContent.prependMessages(self.testModel()) { _ in
-                    self.chatContent.finishPagination(generation: generation, hasMore: true, succeeded: true)
-                }
+                self.chatContent.commitHistoryPage(self.testModel(), generation: generation,
+                    scope: self.chatContent.currentStateScope, hasMore: true)
             }
         }
         view.resendMessageHandler = { cellModel,indexPath in
@@ -389,7 +388,7 @@ class PTTestChatViewController: PTBaseViewController {
             menuAction("5,000 messages") { $0.loadStressFixture(count: 5000) },
             menuAction("Print aggregate diagnostics") { controller in
                 let counters = controller.chatContent.diagnostics
-                PTNSLogConsole("MessageKit list=\(counters.listSubmissions) bindings=\(counters.messageBindings) stateUpdates=\(counters.receiptOnlyCellUpdates) layout=\(counters.layoutInvalidations)")
+                PTNSLogConsole("MessageKit list=\(counters.listSubmissions) bindings=\(counters.messageBindings) stateUpdates=\(counters.receiptOnlyCellUpdates) layout=\(counters.layoutInvalidations) resources=\(counters.resourceStarts) ready=\(counters.resourceReady) failed=\(counters.resourceFailures) cancelled=\(counters.resourceCancellations)")
             }
         ])
         labToolbar.addArrangedSubview(style); labToolbar.addArrangedSubview(simulate)
