@@ -94,8 +94,9 @@ final public class PTTabBarItemView: UIControl {
         if contentStackView.spacing != gap { contentStackView.spacing = gap }
         let canScale = policy.adapts && policy.allowsFontScaling &&
             !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
-        titleLabel.adjustsFontSizeToFitWidth = canScale
-        titleLabel.minimumScaleFactor = canScale ? min(1, 10 / max(1, titleLabel.font.pointSize)) : 1
+        if titleLabel.adjustsFontSizeToFitWidth != canScale { titleLabel.adjustsFontSizeToFitWidth = canScale }
+        let scale = canScale ? min(1, 10 / max(1, titleLabel.font.pointSize)) : 1
+        if titleLabel.minimumScaleFactor != scale { titleLabel.minimumScaleFactor = scale }
     }
 
     // English: Resolve only the media/custom-content size insets; the title remains independently sized.
