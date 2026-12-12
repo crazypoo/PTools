@@ -169,6 +169,20 @@ public class PTChatConfig: NSObject {
     public var hideReadStatusWhenSending = true
     public var hideReadStatusWhenFailed = true
     public var readStatusScalesWithDynamicType = false
+    /// Opt in to list-owned expiration. Legacy direct-cell consumers keep their timer.
+    public var managesSendTimeouts = false
+    public var retryInPlace = false
+
+    /// A complete content height with the same common chrome used by standard messages.
+    @nonobjc public func messageHeight(for model: PTChatListModel, contentHeight: CGFloat,
+                                       isLastOutgoing: Bool = true) -> CGFloat {
+        let time = showTimeLabel ? chatTimeFont.pointSize + 15 : 0
+        let name = showSenderName ? senderNameFont.pointSize + 10 : 0
+        let receipt = readStatusHeight(for: model, isLastOutgoing: isLastOutgoing)
+        let safeContent = contentHeight.isFinite ? max(0, contentHeight) : contentBaseHeight
+        return time + max(messageUserIconSize, name + safeContent + receipt)
+            + timeTopSpace * 2 + userIconTopSpacing
+    }
 
     /// Pass false for messages outside the last-outgoing selection.
     @nonobjc public func receiptPresentation(for model: PTChatListModel,

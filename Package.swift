@@ -1397,6 +1397,11 @@ let package = Package(
             sources: ["PTNetworkQualityTests.swift"]
         ),
         .testTarget(
+            name: "PToolsMessageKitTests",
+            dependencies: ["PooToolsMessageKit"],
+            path: "Tests/PToolsMessageKitTests"
+        ),
+        .testTarget(
             name: "PToolsListTests",
             dependencies: ["ptools"],
             path: "Tests/PToolsListTests"

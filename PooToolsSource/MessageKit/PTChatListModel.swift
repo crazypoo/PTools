@@ -71,6 +71,7 @@ open class PTChatListModel {
     public private(set) var contentRevision: UInt64 = 0
     public private(set) var stateRevision: UInt64 = 0
     public private(set) var layoutRevision: UInt64 = 0
+    public private(set) var sendAttempt: UInt64 = 0
 
     private func contentChanged() {
         contentRevision &+= 1
@@ -143,7 +144,32 @@ open class PTChatListModel {
     ///消息人头像
     public var senderCover:String = "" { didSet { if oldValue != senderCover { contentChanged() } } }
     ///消息状态
-    public var messageStatus:PTChatMessageStatus = .Arrived { didSet { if oldValue != messageStatus { stateRevision &+= 1; layoutRevision &+= 1 } } }
+    public var messageStatus:PTChatMessageStatus = .Arrived {
+        didSet {
+            if oldValue != messageStatus {
+                if messageStatus == .Sending { sendAttempt &+= 1 }
+                stateRevision &+= 1
+                layoutRevision &+= 1
+            }
+        }
+    }
+
+    @discardableResult
+    public func beginSendAttempt(at timestamp: TimeInterval = Date().timeIntervalSince1970) -> UInt64 {
+        if messageStatus == .Sending { sendAttempt &+= 1; stateRevision &+= 1 }
+        else { messageStatus = .Sending }
+        messageTimeStamp = timestamp
+        return sendAttempt
+    }
+
+    /// Late ACKs may recover a timed-out attempt, but stale attempts cannot overwrite a retry.
+    @discardableResult
+    public func applySendStatus(_ status: PTChatMessageStatus, attempt: UInt64) -> Bool {
+        guard attempt == sendAttempt, status != messageStatus, status != .Sending,
+              messageStatus != .Arrived else { return false }
+        messageStatus = status
+        return true
+    }
     ///发送者名字
     public var senderName:String = "" { didSet { if oldValue != senderName { contentChanged() } } }
     ///是否属于我

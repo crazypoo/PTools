@@ -39,6 +39,14 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private var expirationTask: Task<Void, Never>?
     private var lastAdaptiveLayoutSignature: String?
     internal var isLastOutgoingReceipt = true
+    internal var listManagesSendTimeout = false {
+        didSet {
+            if listManagesSendTimeout {
+                expirationTask?.cancel()
+                expirationTask = nil
+            }
+        }
+    }
     
     // Data model
     public var outputModel: PTChatListModel!
@@ -129,6 +137,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.setImage(nil, for: .selected)
         readStatusLabel.accessibilityLabel = nil
         isLastOutgoingReceipt = true
+        listManagesSendTimeout = false
+        dataContentStatusView.isHighlighted = false
         sendExp = nil
         sendMessageError = nil
     }
@@ -251,7 +261,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.titleLabel?.textAlignment = cellModel.belongToMe ? .right : .left
         readStatusLabel.snp.remakeConstraints { make in
             make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
-            make.width.lessThanOrEqualTo(max(1, visibleRect.width - leadingInset - trailingInset))
+            make.width.lessThanOrEqualTo(max(1, visibleRect.width - PTChatBaseCell.dataContentUserIconInset * 2))
             if cellModel.belongToMe {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
@@ -287,7 +297,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         case .Sending:
             waitImageView.setImage(PTChatConfig.share.chatWaitImage, for: .normal)
             startWaitAnimation()
-            startCountDown(from: cellModel.messageTimeStamp.timeToDate())
+            if !listManagesSendTimeout { startCountDown(from: cellModel.messageTimeStamp.timeToDate()) }
         case .Arrived:
             stopWaitAnimation()
             waitImageView.isHidden = true

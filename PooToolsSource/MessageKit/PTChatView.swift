@@ -20,6 +20,17 @@ public typealias PTAttCellCallBack = (String,IndexPath,PTChatListModel) -> Void
 public typealias PTCellMenuItemsHandler = (_ cellId:String) -> [String]?
 public typealias PTCellMenuItemsTapCallBack = (_ indexPath:IndexPath,_ cellModel:PTChatListModel,_ itemName:String,_ itemIndex:Int) -> Void
 
+@objc public enum PTChatScrollPolicy: Int {
+    case callerControlled, preservePosition, bottomIfNear, alwaysBottom
+}
+
+@MainActor
+public struct PTChatVisibleMessage {
+    public let identity: String
+    public let messageId: String
+    public let visibleFraction: CGFloat
+}
+
 @objcMembers
 @MainActor
 public class PTChatView: UIView {
@@ -28,7 +39,30 @@ public class PTChatView: UIView {
     private var lastAdaptiveLayoutSignature: String?
 
     ///消息数组
-    public var chatDataArr:[PTChatListModel] = [PTChatListModel]()
+    public var chatDataArr:[PTChatListModel] = [PTChatListModel]() {
+        didSet { requestTimeoutReschedule() }
+    }
+    private var sendTimeoutTask: Task<Void, Never>?
+    private var timeoutRescheduleTask: Task<Void, Never>?
+    private var visibilityTask: Task<Void, Never>?
+    private var visibleSince: [String: TimeInterval] = [:]
+    private var reportedVisible = Set<String>()
+    public var scrollPolicy: PTChatScrollPolicy = .callerControlled
+    public var visibilityEnabled = false { didSet { refreshVisibleMessages() } }
+    public var visibilityActive = true { didSet { refreshVisibleMessages() } }
+    public var minimumVisibleFraction: CGFloat = 0.5
+    public var minimumVisibleDuration: TimeInterval = 0.3
+    @nonobjc public var visibilityFilter: ((PTChatListModel) -> Bool)?
+    @nonobjc public var visibleMessagesHandler: (([PTChatVisibleMessage]) -> Void)?
+    @nonobjc public var visibleMessageSetChanged: ((Set<String>) -> Void)?
+    @nonobjc public var sendTimeoutHandler: ((PTChatListModel) -> Void)?
+    @nonobjc public var duplicateIdentityHandler: ((String) -> Void)?
+
+    deinit {
+        sendTimeoutTask?.cancel()
+        timeoutRescheduleTask?.cancel()
+        visibilityTask?.cancel()
+    }
     ///重新发送消息回调
     public var resendMessageHandler:PTChatHandler? = nil
     ///头部刷新回调
@@ -44,6 +78,8 @@ public class PTChatView: UIView {
     public var customerCellHandler:PTChatCellHandler? = nil
     ///自定义Cell高度设置
     public var customerCellHeightHandler:PTChatCustomerCellHeightHandler? = nil
+    /// Optional content-only height; legacy full-height handler takes precedence.
+    public var customerCellContentHeightHandler: PTChatCustomerCellHeightHandler? = nil
     ///富文本Cell的内容点击
     public var attCellUrlTapCallBack:PTAttCellCallBack? = nil
     public var attCellChinaPhoneTapCallBack:PTAttCellCallBack? = nil
@@ -82,6 +118,7 @@ public class PTChatView: UIView {
         // 中文：从 Collection 布局环境解析自定义消息分组，让 Duo pane 使用真实可用宽度。
         view.customerLayoutWithEnvironment = { [weak self] sectionIndex, sectionModel, environment in
             let customerCellHeightHandler = self?.customerCellHeightHandler
+            let customerCellContentHeightHandler = self?.customerCellContentHeightHandler
             let environmentWidth = environment.container.contentSize.width
             let containerWidth: CGFloat
             if environmentWidth.isFinite, environmentWidth > 0 {
@@ -201,7 +238,11 @@ public class PTChatView: UIView {
                 case .Typing:
                     cellHeight = 44
                 case .CustomerMessage:
-                    cellHeight = customerCellHeightHandler?(cellModel,index) ?? 44
+                    if let fullHeight = customerCellHeightHandler?(cellModel,index) { cellHeight = fullHeight }
+                    else if let height = customerCellContentHeightHandler?(cellModel,index) {
+                        cellHeight = PTChatConfig.share.messageHeight(for: cellModel, contentHeight: height,
+                            isLastOutgoing: self?.lastOutgoingReceiptID == cellModel.diffId)
+                    } else { cellHeight = 44 }
                 }
                 return cellHeight
             }
@@ -231,6 +272,7 @@ public class PTChatView: UIView {
                 guard let cell = self.customerCellHandler?(collectionView, sectionModel, indexPath, baseCell) else {
                     return nil
                 }
+                cell.listManagesSendTimeout = PTChatConfig.share.managesSendTimeouts
                 cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
                 cell.refreshReadStatus(cellModel: cellModel)
                 cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
@@ -243,6 +285,7 @@ public class PTChatView: UIView {
                 return nil
             }
 
+            cell.listManagesSendTimeout = PTChatConfig.share.managesSendTimeouts
             cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
             if itemRow.ID == PTChatTextCell.ID, let textCell = cell as? PTChatTextCell {
                 textCell.cellModel = cellModel
@@ -333,6 +376,9 @@ public class PTChatView: UIView {
             }
             return cell
         }
+        view.collectionViewDidScroll = { [weak self] _ in self?.refreshVisibleMessages() }
+        view.collectionWillDisplay = { [weak self] _, _, _, _ in self?.requestVisibilityRefresh() }
+        view.collectionDidEndDisplay = { [weak self] _, _, _, _ in self?.requestVisibilityRefresh() }
         view.headerRefreshTask = { [weak self] in
             PTMainActorBridge.perform { [weak self] in
                 self?.headerLoadReadyHandler?()
@@ -351,8 +397,15 @@ public class PTChatView: UIView {
         }
     }
 
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        requestTimeoutReschedule()
+        refreshVisibleMessages()
+    }
+
     public override func layoutSubviews() {
         super.layoutSubviews()
+        requestVisibilityRefresh()
         guard !bounds.isEmpty else { return }
         let region = PTAdaptiveVisibleRegionResolver.region(for: self)
         let horizontalVisibleRect = CGRect(x: region.visibleRect.minX,
@@ -393,7 +446,8 @@ public class PTChatView: UIView {
         let longTap = UILongPressGestureRecognizer { [weak self, weak cell] sender in
             if let longGes = sender as? UILongPressGestureRecognizer,
                let self,
-               let cell {
+               let cell, cell.outputModel === cellModel,
+               self.currentIndexPath(for: cellModel) != nil {
                 switch longGes.state {
                 case .possible:break
                 case .began:
@@ -415,8 +469,8 @@ public class PTChatView: UIView {
 
                         cell.dataContent.pt_bindEditMenu(actions: items)
                     }
-                case .cancelled:break
-                case .failed:break
+                case .cancelled, .failed:
+                    cell.dataContentStatusView.isHighlighted = false
                 case .recognized:break
                 @unknown default:break
                 }
@@ -426,6 +480,173 @@ public class PTChatView: UIView {
         return longTap
     }
     
+    private func requestTimeoutReschedule() {
+        guard timeoutRescheduleTask == nil else { return }
+        timeoutRescheduleTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.timeoutRescheduleTask = nil
+            self.rescheduleSendTimeouts()
+        }
+    }
+
+    /// Re-evaluate deadlines after foreground activation or direct legacy model mutation.
+    public func rescheduleSendTimeouts() {
+        sendTimeoutTask?.cancel()
+        sendTimeoutTask = nil
+        guard PTChatConfig.share.managesSendTimeouts else { return }
+        let now = Date().timeIntervalSince1970
+        let timeout = TimeInterval(PTChatConfig.share.messageExpTime)
+        var next: TimeInterval?
+        var expired: [PTChatListModel] = []
+        for model in chatDataArr where model.messageStatus == .Sending && model.supportsReadReceipt {
+            let start = model.messageTimeStamp
+            guard start.isFinite, start > 0 else { continue }
+            let deadline = start + timeout
+            if deadline <= now {
+                if model.applySendStatus(.Error, attempt: model.sendAttempt) { expired.append(model) }
+            } else {
+                next = min(next ?? deadline, deadline)
+            }
+        }
+        if !expired.isEmpty {
+            let ids = Set(expired.map(\.diffId))
+            for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+                if let model = cell.outputModel, ids.contains(model.diffId) {
+                    cell.checkCellSendStatus(cellModel: model)
+                }
+            }
+            for model in expired { sendTimeoutHandler?(model) }
+            refreshReadStatusConfiguration()
+        }
+        if let next {
+            sendTimeoutTask = PTMainActorBridge.after(max(0, next - now)) { [weak self] in
+                self?.rescheduleSendTimeouts()
+            }
+        }
+    }
+
+    @discardableResult
+    @nonobjc public func updateSendStatus(messageId: String, status: PTChatMessageStatus,
+                                          attempt: UInt64) -> Bool {
+        guard let model = message(withID: messageId),
+              model.applySendStatus(status, attempt: attempt) else { return false }
+        listCollection.getRow(by: model.diffId)?.diffHash = model.diffHash
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells
+            where cell.outputModel === model {
+            cell.checkCellSendStatus(cellModel: model)
+        }
+        refreshReadStatusConfiguration()
+        requestTimeoutReschedule()
+        return true
+    }
+
+    private func requestVisibilityRefresh() {
+        guard visibilityEnabled else { return }
+        // A pending dwell task should not prevent recomputing on new display events.
+        refreshVisibleMessages()
+    }
+
+    /// Read-only visibility snapshots. No transport event or receipt mutation is implied.
+    @nonobjc public func currentVisibleMessages() -> [PTChatVisibleMessage] {
+        guard visibilityEnabled, visibilityActive, window != nil,
+              !isHidden, alpha > 0.01, UIApplication.shared.applicationState == .active else { return [] }
+        let collection = listCollection.contentCollectionView
+        let viewport = collection.bounds.inset(by: collection.adjustedContentInset)
+        let threshold = minimumVisibleFraction.isFinite ? min(1, max(0, minimumVisibleFraction)) : 0.5
+        var result: [PTChatVisibleMessage] = []
+        for path in collection.indexPathsForVisibleItems.sorted() {
+            guard let cell = collection.cellForItem(at: path),
+                  let model = listCollection.getRow(at: path)?.dataModel as? PTChatListModel,
+                  model.supportsReadReceipt,
+                  visibilityFilter?(model) ?? !model.belongToMe else { continue }
+            let rect = cell.frame
+            let intersection = viewport.intersection(rect)
+            let area = rect.width * rect.height
+            guard area > 0, !intersection.isNull, !intersection.isEmpty else { continue }
+            let fraction = min(1, intersection.width * intersection.height / area)
+            guard fraction >= threshold else { continue }
+            result.append(PTChatVisibleMessage(identity: model.diffId, messageId: model.msgId,
+                                               visibleFraction: fraction))
+        }
+        return result
+    }
+
+    public func refreshVisibleMessages() {
+        visibilityTask?.cancel()
+        visibilityTask = nil
+        let candidates = currentVisibleMessages()
+        let identities = Set(candidates.map(\.identity))
+        let previous = Set(visibleSince.keys)
+        visibleSince = visibleSince.filter { identities.contains($0.key) }
+        reportedVisible.formIntersection(identities)
+        let now = ProcessInfo.processInfo.systemUptime
+        for item in candidates where visibleSince[item.identity] == nil { visibleSince[item.identity] = now }
+        if previous != identities { visibleMessageSetChanged?(identities) }
+        let dwell = minimumVisibleDuration.isFinite ? max(0, minimumVisibleDuration) : 0.3
+        let qualified = candidates.filter {
+            !reportedVisible.contains($0.identity) && now - (visibleSince[$0.identity] ?? now) >= dwell
+        }
+        reportedVisible.formUnion(qualified.map(\.identity))
+        if !qualified.isEmpty { visibleMessagesHandler?(qualified) }
+        if let deadline = candidates.filter({ !reportedVisible.contains($0.identity) })
+            .compactMap({ visibleSince[$0.identity] }).min() {
+            visibilityTask = PTMainActorBridge.after(max(0.01, deadline + dwell - now)) { [weak self] in
+                self?.refreshVisibleMessages()
+            }
+        }
+    }
+
+    private struct ScrollAnchor {
+        let identity: String
+        let delta: CGFloat
+    }
+
+    private func captureScrollAnchor() -> ScrollAnchor? {
+        let collection = listCollection.contentCollectionView
+        let top = collection.contentOffset.y + collection.adjustedContentInset.top
+        for path in collection.indexPathsForVisibleItems.sorted() {
+            guard let row = listCollection.getRow(at: path),
+                  let frame = collection.layoutAttributesForItem(at: path)?.frame,
+                  frame.maxY > top else { continue }
+            return ScrollAnchor(identity: row.diffId, delta: frame.minY - top)
+        }
+        return nil
+    }
+
+    private func restoreScrollAnchor(_ anchor: ScrollAnchor?) {
+        guard let anchor, let row = listCollection.getRow(by: anchor.identity),
+              let model = row.dataModel as? PTChatListModel,
+              let path = currentIndexPath(for: model) else { return }
+        let collection = listCollection.contentCollectionView
+        collection.layoutIfNeeded()
+        guard let frame = collection.layoutAttributesForItem(at: path)?.frame else { return }
+        let minY = -collection.adjustedContentInset.top
+        let maxY = max(minY, collection.contentSize.height - collection.bounds.height
+                       + collection.adjustedContentInset.bottom)
+        let y = frame.minY - anchor.delta - collection.adjustedContentInset.top
+        collection.setContentOffset(CGPoint(x: collection.contentOffset.x, y: min(maxY, max(minY, y))),
+                                    animated: false)
+    }
+
+    @nonobjc public func appendMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) {
+        chatDataArr.append(contentsOf: messages)
+        viewReloadData(loadFinish: completion)
+    }
+
+    @nonobjc public func prependMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) {
+        let anchor = captureScrollAnchor()
+        chatDataArr.insert(contentsOf: messages, at: 0)
+        viewReloadData { [weak self] view in
+            self?.restoreScrollAnchor(anchor)
+            completion?(view)
+        }
+    }
+
+    @nonobjc public func removeMessage(identity: String, completion: PTCollectionCallback? = nil) {
+        chatDataArr.removeAll { $0.diffId == identity }
+        viewReloadData(loadFinish: completion)
+    }
+
     private var lastOutgoingReceiptID: String? {
         guard PTChatConfig.share.readStatusVisibility == .lastOutgoingOnly else { return nil }
         return chatDataArr.last(where: {
@@ -502,13 +723,16 @@ public class PTChatView: UIView {
             cell.refreshReadStatus(cellModel: model)
         }
         if layoutChanged {
+            let anchor = captureScrollAnchor()
             listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+            restoreScrollAnchor(anchor)
         }
         return changed
     }
 
     /// Reapply explicit legacy/global configuration changes to visible status chrome and layout.
     public func refreshReadStatusConfiguration() {
+        let anchor = captureScrollAnchor()
         let lastID = lastOutgoingReceiptID
         for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
             guard let model = cell.outputModel else { continue }
@@ -516,16 +740,38 @@ public class PTChatView: UIView {
             cell.refreshReadStatus(cellModel: model)
         }
         listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+        restoreScrollAnchor(anchor)
+        requestTimeoutReschedule()
     }
 
     ///刷新数据
     public func viewReloadData(loadFinish:PTCollectionCallback? = nil) {
+        requestTimeoutReschedule()
+        let collection = listCollection.contentCollectionView
+        let anchor = scrollPolicy == .preservePosition || scrollPolicy == .bottomIfNear ? captureScrollAnchor() : nil
+        let distance = collection.contentSize.height - collection.bounds.height
+            + collection.adjustedContentInset.bottom - collection.contentOffset.y
+        let shouldScroll = scrollPolicy == .alwaysBottom || (scrollPolicy == .bottomIfNear && distance <= 80)
+        let finish: PTCollectionCallback = { [weak self] view in
+            if let self {
+                if PTChatConfig.share.readStatusVisibility == .lastOutgoingOnly {
+                    self.refreshReadStatusConfiguration()
+                }
+                if shouldScroll { view.scrollToBottom(animated: false) }
+                else { self.restoreScrollAnchor(anchor) }
+                self.refreshVisibleMessages()
+            }
+            loadFinish?(view)
+        }
         if !chatDataArr.isEmpty {
             var sections = [PTSection]()
             var seen = Set<String>()
             let rows:[PTRows] = chatDataArr.compactMap { value in
                 let diffIdentifier = value.diffId
-                guard seen.insert(diffIdentifier).inserted else { return nil }
+                guard seen.insert(diffIdentifier).inserted else {
+                    duplicateIdentityHandler?(diffIdentifier)
+                    return nil
+                }
                 switch value.messageType {
                 case .SystemMessage:
                     return PTRows(ID: PTChatSystemMessageCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
@@ -548,9 +794,9 @@ public class PTChatView: UIView {
             }
             let section = PTSection(identifier: chatSectionIdentifier, rows: rows)
             sections.append(section)
-            listCollection.showCollectionDetail(collectionData: sections,finishTask: loadFinish)
+            listCollection.showCollectionDetail(collectionData: sections,finishTask: finish)
         } else {
-            listCollection.clearAllData(finishTask: loadFinish)
+            listCollection.clearAllData(finishTask: finish)
         }
     }
     
@@ -559,15 +805,18 @@ public class PTChatView: UIView {
             return
         }
 
-        let timeStamp = Date().timeIntervalSince1970
-        let currentModel = chatDataArr.remove(at: currentIndex)
-        currentModel.messageStatus = .Sending
-        currentModel.messageTimeStamp = timeStamp
-        self.chatDataArr.append(currentModel)
-        let newIndexPath = IndexPath(item: chatDataArr.count - 1, section: 0)
-        self.viewReloadData { cView in
-            self.listCollection.contentCollectionView.scrollToBottom()
-            self.resendMessageHandler?(currentModel, newIndexPath)
+        let currentModel = chatDataArr[currentIndex]
+        guard currentModel === cellModel, currentModel.messageStatus == .Error else { return }
+        currentModel.beginSendAttempt()
+        let inPlace = PTChatConfig.share.retryInPlace
+        if !inPlace {
+            chatDataArr.remove(at: currentIndex)
+            chatDataArr.append(currentModel)
+        }
+        self.viewReloadData { [weak self] _ in
+            guard let self, let path = self.currentIndexPath(for: currentModel) else { return }
+            if !inPlace { self.listCollection.contentCollectionView.scrollToBottom() }
+            self.resendMessageHandler?(currentModel, path)
         }
     }
     

@@ -1,0 +1,76 @@
+#if canImport(UIKit)
+import UIKit
+import XCTest
+@testable import PooToolsMessageKit
+
+final class PTChatReceiptTests: XCTestCase {
+    @MainActor func testLegacyAndModernReceipt() {
+        let model = PTChatListModel()
+        model.creatorId = "me"
+        let config = PTChatConfig()
+        config.imOwnerId = "me"
+        XCTAssertEqual(model.readStatus, .unknown)
+        XCTAssertFalse(model.isRead)
+        XCTAssertEqual(config.receiptPresentation(for: model).text, config.unreadStatusName)
+        config.readStatusVisibility = .outgoingOnly
+        XCTAssertEqual(config.readStatusHeight(for: model), 0)
+        model.isRead = false
+        XCTAssertEqual(model.readStatus, .unread)
+        XCTAssertGreaterThan(config.readStatusHeight(for: model), 0)
+        model.isRead = true
+        XCTAssertEqual(config.receiptPresentation(for: model).text, config.readStatusName)
+        model.messageStatus = .Sending
+        XCTAssertEqual(config.readStatusHeight(for: model), 0)
+        model.messageStatus = .Error
+        XCTAssertEqual(config.readStatusHeight(for: model), 0)
+        model.messageStatus = .Arrived
+        model.creatorId = "other"
+        XCTAssertEqual(config.readStatusHeight(for: model), 0)
+    }
+
+    @MainActor func testStableIdentityAndRevision() {
+        let model = PTChatListModel(diffIdentifier: "local")
+        let id = model.diffId
+        let initial = model.diffHash
+        model.msgId = "server"
+        XCTAssertEqual(id, model.diffId)
+        model.readStatus = .read
+        XCTAssertNotEqual(initial, model.diffHash)
+        XCTAssertFalse(model.applyReadReceipt(.init(status: .unread)))
+        XCTAssertTrue(model.applyReadReceipt(.init(status: .unread), authoritative: true))
+    }
+
+    @MainActor func testDuplicateAndOutOfOrderReceipts() {
+        let model = PTChatListModel()
+        let receipt = PTChatReadReceipt(status: .read, readAt: 123, version: 2)
+        XCTAssertTrue(model.applyReadReceipt(receipt))
+        XCTAssertFalse(model.applyReadReceipt(receipt))
+        XCTAssertFalse(model.applyReadReceipt(.init(status: .unread, version: 1), authoritative: true))
+        XCTAssertEqual(model.readReceipt, receipt)
+        XCTAssertNil(PTChatReadReceipt(status: .read, readCount: 5, recipientCount: 2).recipientCount)
+    }
+
+    @MainActor func testLateAckAndStaleAttempt() {
+        let model = PTChatListModel()
+        let first = model.beginSendAttempt(at: 100)
+        XCTAssertTrue(model.applySendStatus(.Error, attempt: first))
+        let second = model.beginSendAttempt(at: 101)
+        XCTAssertNotEqual(first, second)
+        XCTAssertFalse(model.applySendStatus(.Arrived, attempt: first))
+        XCTAssertTrue(model.applySendStatus(.Error, attempt: second))
+        XCTAssertTrue(model.applySendStatus(.Arrived, attempt: second))
+        XCTAssertFalse(model.applySendStatus(.Error, attempt: second))
+    }
+
+    @MainActor func testLastOutgoingAndSystemVisibility() {
+        let model = PTChatListModel()
+        let config = PTChatConfig()
+        config.readStatusVisibility = .lastOutgoingOnly
+        model.readStatus = .read
+        XCTAssertEqual(config.readStatusHeight(for: model, isLastOutgoing: false), 0)
+        XCTAssertGreaterThan(config.readStatusHeight(for: model, isLastOutgoing: true), 0)
+        model.messageType = .Typing
+        XCTAssertEqual(config.readStatusHeight(for: model), 0)
+    }
+}
+#endif

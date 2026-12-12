@@ -210,7 +210,13 @@ class PTTestChatViewController: PTBaseViewController {
 
         let typingModel = PTChatListModel()
         typingModel.messageType = .Typing
-        return [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,typingModel]
+        meSendVideoModel.readStatus = .unread
+        meSendFileModel.readReceipt = PTChatReadReceipt(status: .read, readAt: Date().timeIntervalSince1970)
+        meSendAttModel.readReceipt = PTChatReadReceipt(status: .read, readCount: 3, recipientCount: 5)
+        customAttTag.readStatus = .unknown
+        let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,typingModel]
+        samples.forEach { $0.msgId = UUID().uuidString }
+        return samples
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -227,6 +233,14 @@ class PTTestChatViewController: PTBaseViewController {
         PTChatConfig.share.customerTagModels = [customerTag]
         PTChatConfig.share.imOwnerId = "46709394"
         PTChatConfig.share.span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        PTChatConfig.share.readStatusVisibility = .outgoingOnly
+        PTChatConfig.share.readStatusDisplayMode = .iconAndText
+        PTChatConfig.share.showReadTime = true
+        PTChatConfig.share.showReadCount = true
+        chatContent.visibilityEnabled = true
+        chatContent.visibleMessagesHandler = { messages in
+            PTNSLogConsole("Visible receipt candidates: \(messages.count)")
+        }
 
         view.addSubviews([chatContent])
         chatContent.snp.makeConstraints { make in
@@ -245,6 +259,11 @@ class PTTestChatViewController: PTBaseViewController {
         }
         
         bindScrollView(chatContent.listCollection.contentCollectionView)
+        PTGCDManager.shared.delayOnMain(time: 3) { [weak self] in
+            guard let self else { return }
+            let ids = self.chatContent.chatDataArr.filter { $0.belongToMe && $0.readStatus == .unread }.map(\.msgId)
+            self.chatContent.updateReadStatus(messageIds: ids, status: .read)
+        }
         
         
         PTGCDManager.shared.delayOnMain(time: 5) {
