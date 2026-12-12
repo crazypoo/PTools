@@ -28,6 +28,7 @@ final public class PTTabBarItemView: UIControl {
     private var lastResolvedContentInsets: UIEdgeInsets = .zero
     private var lastResolvedContentOffset: UIOffset = .zero
     private var lastResolvedContentSize: CGSize = .zero
+    private var installedGroupConstraints = false
     private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
@@ -123,8 +124,8 @@ final public class PTTabBarItemView: UIControl {
     private var measuredTitleHeight: CGFloat {
         guard titleLabel.superview === contentStackView, !titleLabel.isHidden else { return 0 }
         return ceil(max(titleLabel.font.lineHeight,
-                        PTUIAccessibility.scaledFont(appearance.normalFont).lineHeight,
-                        PTUIAccessibility.scaledFont(appearance.selectedFont).lineHeight))
+                        UIFontMetrics.default.scaledFont(for: appearance.normalFont, compatibleWith: traitCollection).lineHeight,
+                        UIFontMetrics.default.scaledFont(for: appearance.selectedFont, compatibleWith: traitCollection).lineHeight))
     }
 
     var preferredContentSize: CGSize {
@@ -157,13 +158,18 @@ final public class PTTabBarItemView: UIControl {
         appliedSelection = isSelectedItem
         content.setSelected(isSelectedItem, animated: true)
         titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
-        PTUIAccessibility.applyDynamicType(to: titleLabel,
-                                           font: isSelectedItem ? appearance.selectedFont : appearance.normalFont)
+        refreshTitleFont()
         accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
         accessibilityLabel = titleLabel.text
         setNeedsLayout()
     }
     
+    private func refreshTitleFont() {
+        let font = isSelectedItem ? appearance.selectedFont : appearance.normalFont
+        titleLabel.font = UIFontMetrics.default.scaledFont(for: font, compatibleWith: traitCollection)
+        titleLabel.adjustsFontForContentSizeCategory = true
+    }
+
     public init(content: PTTabBarItemContent, title: String) {
         self.appearance = .legacyDefault
         self.content = content
@@ -199,12 +205,17 @@ final public class PTTabBarItemView: UIControl {
         contentStackView.spacing = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
         contentContainerView.addSubview(contentStackView)
         addSubview(contentContainerView)
+        contentContainerView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitLayoutDirection.self]) {
+            (item: PTTabBarItemView, _: UITraitCollection) in
+            item.refreshTitleFont()
+            item.setNeedsLayout()
+        }
 
         if !title.stringIsEmpty() {
             titleLabel.numberOfLines = 1
             titleLabel.text = title
-            PTUIAccessibility.applyDynamicType(to: titleLabel,
-                                               font: appearance.normalFont)
+            refreshTitleFont()
             titleLabel.textAlignment = .center
             titleLabel.lineBreakMode = .byTruncatingTail
             titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
@@ -277,25 +288,35 @@ final public class PTTabBarItemView: UIControl {
                 || lastResolvedContentOffset != resolvedOffset
                 || lastResolvedContentSize != resolvedSize else { return }
 
+        let sizeChanged = force || lastResolvedContentSize != resolvedSize
+        let offsetChanged = force || lastResolvedContentOffset != resolvedOffset
         lastContentLayoutBounds = bounds.size
         lastResolvedContentInsets = resolvedInsets
         lastResolvedContentOffset = resolvedOffset
         lastResolvedContentSize = resolvedSize
 
-        contentContainerView.snp.remakeConstraints { make in
-            make.edges.equalToSuperview()
+        if sizeChanged {
+            content.view.snp.remakeConstraints { make in
+                make.size.equalTo(resolvedSize)
+            }
         }
-        content.view.snp.remakeConstraints { make in
-            make.size.equalTo(resolvedSize)
+        if !installedGroupConstraints {
+            contentStackView.snp.makeConstraints { make in
+                make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
+                make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
+                make.leading.greaterThanOrEqualToSuperview().priority(999)
+                make.trailing.lessThanOrEqualToSuperview().priority(999)
+                make.top.greaterThanOrEqualToSuperview().priority(999)
+                make.bottom.lessThanOrEqualToSuperview().priority(999)
+            }
+            installedGroupConstraints = true
+        } else if offsetChanged {
+            contentStackView.snp.updateConstraints { make in
+                make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
+                make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
+            }
         }
-        contentStackView.snp.remakeConstraints { make in
-            make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
-            make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
-            make.leading.greaterThanOrEqualToSuperview().priority(999)
-            make.trailing.lessThanOrEqualToSuperview().priority(999)
-            make.top.greaterThanOrEqualToSuperview().priority(999)
-            make.bottom.lessThanOrEqualToSuperview().priority(999)
-        }
+        if sizeChanged || offsetChanged { contentContainerView.layoutIfNeeded() }
     }
     
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
