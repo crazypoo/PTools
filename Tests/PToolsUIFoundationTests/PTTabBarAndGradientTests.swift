@@ -341,7 +341,8 @@ final class PTTabBarAndGradientTests: XCTestCase {
         }
         bar.applyAppearance(original, adoptMediaAppearance: true)
         bar.invalidateLayout()
-        XCTAssertNil(bar.sharedSelectionMaskView.superview)
+        XCTAssertTrue(bar.sharedSelectionMaskView.isDescendant(of: bar))
+        XCTAssertTrue(bar.sharedSelectionMaskView.isHidden)
         XCTAssertEqual(contents.map { $0.themeUpdates }, [1, 1, 1])
         XCTAssertEqual(bar.currentIndex, 1)
     }
