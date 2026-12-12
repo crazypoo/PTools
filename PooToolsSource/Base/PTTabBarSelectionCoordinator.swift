@@ -301,3 +301,34 @@ extension PTTabBarView {
     }
 
 }
+
+@MainActor
+extension PTTabBarView: UIGestureRecognizerDelegate {
+    public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard gestureRecognizer === selectionPanGesture else { return true }
+        guard selectionAnimationConfiguration.allowsInteractiveDragging,
+              appearanceSnapshot.layout.tabSelectedMetail, adaptiveAxis == .horizontalClassic,
+              minimizedCenterView.superview == nil, dynamicVisibleRealIndices.isEmpty,
+              !dynamicMenuOpen, !isHidden,
+              let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+        let velocity = pan.velocity(in: self)
+        guard abs(velocity.x) > abs(velocity.y) else { return false }
+        let point = pan.location(in: self)
+        let start = CGPoint(x: point.x - pan.translation(in: self).x,
+                            y: point.y - pan.translation(in: self).y)
+        return items.contains { item in
+            !item.isHidden && item.alpha > 0.01 &&
+            item.bounds.contains(convert(start, to: item))
+        }
+    }
+
+    public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard gestureRecognizer === selectionPanGesture else { return true }
+        guard let touched = touch.view else { return false }
+        return !items.contains { item in
+            guard let badge = item.imageContent.badge,
+                  item.imageContent.badgeConfig.canDragToDelete else { return false }
+            return touched === badge || touched.isDescendant(of: badge)
+        }
+    }
+}
