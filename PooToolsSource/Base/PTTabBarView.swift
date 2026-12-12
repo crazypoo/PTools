@@ -384,10 +384,20 @@ final public class PTTabBarView: UIView {
             touchTarget: effectiveTouchTarget)
     }
 
-    private var glassSurfaceHeight: CGFloat {
-        let available = bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight
-        return max(0, available - actualRowInsets.floatingGap)
+    private var rendererGeometry: PTTabBarLayoutEngine.RendererGeometry {
+        let height = bounds.height > 0 ? bounds.height : horizontalMetrics.containerHeight
+        let menuTop = superview.map {
+            convert(CGPoint(x: 0, y: $0.safeAreaLayoutGuide.layoutFrame.minY), from: $0).y
+        } ?? 0
+        return PTTabBarLayoutEngine.rendererGeometry(size: CGSize(width: bounds.width, height: height),
+            sides: surfaceSideInsets,
+            dynamicSides: resolveSideInsets(preferred: max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing)),
+            rowInsets: actualRowInsets, hasGlassContainer: usesGlassSurfaceContainer,
+            vertical: adaptiveAxis == .verticalEdge, classicSafeArea: horizontalMetrics.classicSafeArea,
+            touchTarget: effectiveTouchTarget, menuTop: menuTop)
     }
+
+    private var glassSurfaceHeight: CGFloat { rendererGeometry.surface.height }
 
     private var hostSideInsets: UIEdgeInsets {
         // Local safe area already intersects the host with this bar's actual frame.
@@ -1048,7 +1058,7 @@ final public class PTTabBarView: UIView {
 
     private var scrollCapacity: PTTabBarLayoutEngine.AxisCapacity {
         let vertical = adaptiveAxis == .verticalEdge
-        let viewport = vertical ? bounds.height : max(0, bounds.width - surfaceSideInsets.total)
+        let viewport = vertical ? rendererGeometry.row.height : rendererGeometry.row.width
         let split = hasScrollableCenterAction
         return PTTabBarLayoutEngine.axisCapacity(viewport: viewport, touchTarget: effectiveTouchTarget,
             center: split ? max(effectiveTouchTarget, resolvedCenterButtonSize) : 0,
@@ -1117,7 +1127,7 @@ final public class PTTabBarView: UIView {
         let insets = vertical ? UIEdgeInsets.zero : UIEdgeInsets(top: classicRowTopInset,
             left: usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left, bottom: classicRowBottomInset,
             right: usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right)
-        let crossLength = vertical ? bounds.width : max(0, glassSurfaceHeight - classicRowTopInset - classicRowBottomInset + (usesGlassSurfaceContainer ? 0 : actualRowInsets.floatingGap))
+        let crossLength = vertical ? rendererGeometry.row.width : rendererGeometry.row.height
         let capacity = scrollCapacity
         let signature = ScrollGeometry(viewportInsets: insets, capacity: capacity, vertical: vertical, crossLength: crossLength)
         guard lastScrollGeometry != signature else { return }
@@ -1383,7 +1393,7 @@ final public class PTTabBarView: UIView {
               adaptiveAxis == .horizontalClassic,
               minimizedCenterView.superview == nil, !isHidden,
               !dynamicConfigs.isEmpty, items.count == dynamicConfigs.count,
-              let host = superview, bounds.width > 0 else {
+              superview != nil, bounds.width > 0 else {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
@@ -1395,11 +1405,9 @@ final public class PTTabBarView: UIView {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
-        let insets = resolveSideInsets(preferred: max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing))
-        let width = max(0, bounds.width - insets.total)
-        let actualBottomSafeArea = min(horizontalMetrics.classicSafeArea,
-                                       max(0, glassSurfaceHeight - effectiveTouchTarget))
-        let rowHeight = max(0, glassSurfaceHeight - actualBottomSafeArea)
+        let geometry = rendererGeometry
+        let width = geometry.dynamicSurface.width
+        let rowHeight = geometry.dynamicRowHeight
         guard rowHeight >= effectiveTouchTarget else {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
@@ -1408,7 +1416,7 @@ final public class PTTabBarView: UIView {
         input.configuration = dynamicConfiguration
         input.hasConfiguredAction = hasAction
         input.availableWidth = Double(width)
-        input.actionWidth = Double(rowHeight)
+        input.actionWidth = Double(min(rowHeight, width))
         input.actionGap = 8
         input.minimumTouchTarget = Double(effectiveTouchTarget)
         let previous = tabBarState.dynamicSelection?.state.projection
@@ -1479,10 +1487,7 @@ final public class PTTabBarView: UIView {
             centerNameLabel.isHidden = true
         }
         guard let surface = dynamicSurface else { return }
-        let bottom = min(bounds.height, glassSurfaceHeight - actualBottomSafeArea)
-        let safeTop = convert(CGPoint(x: 0, y: host.safeAreaLayoutGuide.layoutFrame.minY), from: host).y
-        let top = min(0, safeTop)
-        let nextFrame = CGRect(x: insets.left, y: top, width: width, height: max(0, bottom - top))
+        let nextFrame = geometry.dynamicSurface
         if surface.frame != nextFrame {
             if dynamicMenuOpen { closeDynamicMenu(animated: false) }
             surface.frame = nextFrame
