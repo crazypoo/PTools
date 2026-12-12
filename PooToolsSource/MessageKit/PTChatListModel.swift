@@ -10,7 +10,7 @@ import UIKit
 import ptools
 #endif
 
-public enum PTChatMessageType: Int {
+public enum PTChatMessageType: Int, Sendable {
     case Text
     case Map
     case Media
@@ -21,7 +21,7 @@ public enum PTChatMessageType: Int {
     case Typing
 }
 
-public enum PTChatMessageStatus: Int {
+public enum PTChatMessageStatus: Int, Sendable {
     case Sending
     case Arrived
     case Error
@@ -67,6 +67,32 @@ public struct PTChatReadReceipt: Equatable, Sendable {
 open class PTChatListModel {
     private let storedDiffIdentifier: String
     private var resolvedDiffIdentifier: String? = nil
+    private var identityObservers: [ObjectIdentifier: PTChatWeakStore] = [:]
+
+    /// Immutable local identity independent of external message ID. Legacy diffId remains stable after resolution.
+    public var localIdentity: String { storedDiffIdentifier }
+
+    internal func observeIdentity(in store: PTChatMessageStore) {
+        identityObservers = identityObservers.filter { $0.value.store != nil }
+        identityObservers[ObjectIdentifier(store)] = PTChatWeakStore(store)
+    }
+
+    internal func stopObservingIdentity(in store: PTChatMessageStore) {
+        identityObservers.removeValue(forKey: ObjectIdentifier(store))
+    }
+
+    private func externalIdentityChanged(from old: String) {
+        let observers = identityObservers.values.compactMap(\.store)
+        for observer in observers { observer.externalIDChanged(self, old: old) }
+    }
+
+    /// Value snapshot deliberately excludes the legacy Any payload.
+    public var stateSnapshot: PTChatMessageStateSnapshot {
+        PTChatMessageStateSnapshot(identity: diffId, localIdentity: localIdentity, messageID: msgId,
+            messageType: messageType, sendStatus: messageStatus, deliveryStatus: deliveryStatus,
+            receipt: readReceipt, attempt: sendAttempt, contentRevision: contentRevision,
+            stateRevision: stateRevision, layoutRevision: layoutRevision, timestamp: messageTimeStamp)
+    }
 
     public private(set) var contentRevision: UInt64 = 0
     public private(set) var stateRevision: UInt64 = 0
@@ -137,7 +163,7 @@ open class PTChatListModel {
     ///消息时间戳
     public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } }
     ///消息ID
-    public var msgId:String = "" { didSet { if oldValue != msgId { contentChanged() } } }
+    public var msgId:String = "" { didSet { if oldValue != msgId { contentChanged(); externalIdentityChanged(from: oldValue) } } }
     public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } }
     ///创建者ID
     public var creatorId:String = "" { didSet { if oldValue != creatorId { contentChanged() } } }
@@ -160,7 +186,7 @@ open class PTChatListModel {
     public func beginSendAttempt(at timestamp: TimeInterval = Date().timeIntervalSince1970) -> UInt64 {
         if messageStatus == .Sending { sendAttempt &+= 1; stateRevision &+= 1 }
         else { messageStatus = .Sending }
-        messageTimeStamp = timestamp
+        messageTimeStamp = timestamp.isFinite && timestamp > 0 ? timestamp : Date().timeIntervalSince1970
         return sendAttempt
     }
 

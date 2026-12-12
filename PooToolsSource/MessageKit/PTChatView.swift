@@ -48,6 +48,10 @@ public struct PTChatVisibleMessage {
 public class PTChatView: UIView {
 
     private let chatSectionIdentifier = "PTChatView.messages"
+    private let messageStore = PTChatMessageStore()
+    private var coalescedReloadTask: Task<Void, Never>?
+    private var queuedReloadCompletions: [PTCollectionCallback] = []
+    private var publishedPositions: [String: IndexPath] = [:]
     public private(set) var configuration: PTChatConfig = .share
     private weak var activeVoiceCell: PTChatVoiceCell?
     private var visibilityRefreshTask: Task<Void, Never>?
@@ -56,7 +60,7 @@ public class PTChatView: UIView {
 
     ///消息数组
     public var chatDataArr:[PTChatListModel] = [PTChatListModel]() {
-        didSet { requestTimeoutReschedule() }
+        didSet { messageStore.replace(chatDataArr); requestTimeoutReschedule() }
     }
     private var sendTimeoutTask: Task<Void, Never>?
     private var timeoutRescheduleTask: Task<Void, Never>?
@@ -82,6 +86,7 @@ public class PTChatView: UIView {
         timeoutRescheduleTask?.cancel()
         visibilityTask?.cancel()
         visibilityRefreshTask?.cancel()
+        coalescedReloadTask?.cancel()
         NotificationCenter.default.removeObserver(self)
     }
     ///重新发送消息回调
@@ -769,10 +774,17 @@ public class PTChatView: UIView {
 
     /// Resolve the current collection location, not the path captured at cell creation.
     private func currentIndexPath(for model: PTChatListModel) -> IndexPath? {
+        guard messageStore.uniqueStable(model.diffId) === model else { return nil }
+        if let path = publishedPositions[model.diffId],
+           listCollection.getRow(at: path)?.dataModel === model { return path }
+        // Legacy callers may update the collection directly; verify the actual snapshot.
         for (sectionIndex, section) in listCollection.collectionSectionDatas.enumerated() {
             if let row = section.rows?.firstIndex(where: { $0.dataModel === model }) {
                 let path = IndexPath(item: row, section: sectionIndex)
-                if listCollection.getRow(at: path)?.dataModel === model { return path }
+                if listCollection.getRow(at: path)?.dataModel === model {
+                    publishedPositions[model.diffId] = path
+                    return path
+                }
             }
         }
         return nil
@@ -780,15 +792,44 @@ public class PTChatView: UIView {
 
     /// Returns nil for missing or ambiguous external IDs.
     public func message(withID id: String) -> PTChatListModel? {
-        guard !id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        let matches = chatDataArr.filter { $0.msgId == id }
-        return matches.count == 1 ? matches.first : nil
+        messageStore.uniqueExternal(id)
     }
 
     /// Returns the unique stable identity, even if the external ID was rebound.
     public func message(withIdentity identity: String) -> PTChatListModel? {
-        let matches = chatDataArr.filter { $0.diffId == identity }
-        return matches.count == 1 ? matches.first : nil
+        messageStore.uniqueStable(identity)
+    }
+
+    /// Local identity lookup is independent of the compatibility diffId.
+    public func message(withLocalIdentity identity: String) -> PTChatListModel? {
+        let matches = messageStore.localMatches(identity)
+        guard matches.count == 1, let model = matches.first,
+              messageStore.uniqueStable(model.diffId) === model else { return nil }
+        return model
+    }
+
+    /// Bind a server ID to an existing stable identity without replacing the row.
+    @discardableResult
+    public func bindMessageID(identity: String, messageID: String) -> PTChatIdentityBindingResult {
+        messageStore.bind(identity: identity, externalID: messageID)
+    }
+
+    @nonobjc public func messageStateSnapshots() -> [PTChatMessageStateSnapshot] {
+        messageStore.snapshots
+    }
+
+    /// Coalesce explicit modern update requests within one MainActor scheduling turn.
+    /// Legacy viewReloadData remains immediate. Every queued completion runs once.
+    public func scheduleMessageReload(completion: PTCollectionCallback? = nil) {
+        if let completion { queuedReloadCompletions.append(completion) }
+        guard coalescedReloadTask == nil else { return }
+        coalescedReloadTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.coalescedReloadTask = nil
+            let completions = self.queuedReloadCompletions
+            self.queuedReloadCompletions.removeAll(keepingCapacity: true)
+            self.viewReloadData { view in completions.forEach { $0(view) } }
+        }
     }
 
     /// Apply a remote receipt without restarting content resources.
@@ -816,16 +857,14 @@ public class PTChatView: UIView {
     @discardableResult
     @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                           authoritative: Bool = false) -> PTChatReceiptBatchResult {
-        let groups = Dictionary(grouping: chatDataArr.filter { !$0.msgId.isEmpty }, by: \.msgId)
-        let stableCounts = Dictionary(grouping: chatDataArr, by: \.diffId).mapValues(\.count)
         let config = configuration
         let lastID = lastOutgoingReceiptID
         var result = PTChatReceiptBatchResult()
         var changedModels: [PTChatListModel] = []
         var layoutChanged = false
         for (id, receipt) in receipts {
-            guard let group = groups[id] else { result.missing.insert(id); continue }
-            guard group.count == 1, let model = group.first, stableCounts[model.diffId] == 1 else {
+            guard !messageStore.externalMatches(id).isEmpty else { result.missing.insert(id); continue }
+            guard let model = messageStore.uniqueExternal(id) else {
                 result.ambiguous.insert(id); continue
             }
             guard model.supportsReadReceipt else { result.ineligible.insert(id); continue }
@@ -881,6 +920,12 @@ public class PTChatView: UIView {
         let shouldScroll = scrollPolicy == .alwaysBottom || (scrollPolicy == .bottomIfNear && distance <= 80)
         let finish: PTCollectionCallback = { [weak self] view in
             if let self {
+                self.publishedPositions.removeAll(keepingCapacity: true)
+                for (sectionIndex, section) in self.listCollection.collectionSectionDatas.enumerated() {
+                    for (rowIndex, row) in (section.rows ?? []).enumerated() {
+                        self.publishedPositions[row.diffId] = IndexPath(item: rowIndex, section: sectionIndex)
+                    }
+                }
                 if self.configuration.readStatusVisibility == .lastOutgoingOnly {
                     self.refreshReadStatusConfiguration()
                 }
@@ -893,7 +938,8 @@ public class PTChatView: UIView {
         if !chatDataArr.isEmpty {
             var sections = [PTSection]()
             var seen = Set<String>()
-            let rows:[PTRows] = chatDataArr.compactMap { value in
+            let models = chatDataArr
+            let rows:[PTRows] = models.compactMap { value in
                 let diffIdentifier = value.diffId
                 guard seen.insert(diffIdentifier).inserted else {
                     #if DEBUG
@@ -932,7 +978,8 @@ public class PTChatView: UIView {
     }
     
     fileprivate func resendMessage(cellModel:PTChatListModel,indexPath:IndexPath) {
-        guard let currentIndex = chatDataArr.firstIndex(where: { $0 === cellModel || $0.diffId == cellModel.diffId }) else {
+        guard messageStore.uniqueStable(cellModel.diffId) === cellModel,
+              let currentIndex = chatDataArr.firstIndex(where: { $0 === cellModel }) else {
             return
         }
 
