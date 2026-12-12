@@ -25,6 +25,11 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var maximumStretchScale: CGFloat = 1.12
     public var allowsHapticFeedback = true
     public var allowsBounce = true
+    public var allowsPressFeedback = true
+    public var allowsGlassFusion = true
+    public var glassFusionSpacing: CGFloat = 8
+    public var pressedScale: CGFloat = 0.96
+    public var velocityForMaximumStretch: CGFloat = 900
     public init() {}
 }
 
@@ -55,58 +60,153 @@ extension PTTabBarView {
             sharedMaskGlassView.effect = effect
             sharedSelectionMaskView.backgroundColor = .clear
             sharedSelectionMaskView.clipsToBounds = false
+            if resolvedSelectionAnimationStyle == .liquid && selectionAnimationConfiguration.allowsGlassFusion {
+                let fusion = UIGlassContainerEffect()
+                let spacing = selectionAnimationConfiguration.glassFusionSpacing
+                fusion.spacing = spacing.isFinite ? min(32, max(0, spacing)) : 8
+                selectionFusionView.effect = fusion
+                let trail = UIGlassEffect(style: .regular)
+                trail.tintColor = color
+                selectionTrailView.effect = trail
+            } else {
+                selectionFusionView.effect = nil
+                selectionTrailView.effect = nil
+            }
             return
         }
         #endif
+        selectionFusionView.effect = nil
+        selectionTrailView.effect = nil
         sharedSelectionMaskView.backgroundColor = color
         sharedSelectionMaskView.clipsToBounds = true
     }
 
+    private var permitsLiquidMotion: Bool {
+        resolvedSelectionAnimationStyle == .liquid && !UIAccessibility.isReduceMotionEnabled &&
+            appearanceSnapshot.layout.tabSelectedMetail
+    }
+
+    static func selectionStretch(velocity: CGFloat, configuration: PTTabBarSelectionAnimationConfiguration) -> CGFloat {
+        let maximum = configuration.maximumStretchScale.isFinite ? min(1.25, max(1, configuration.maximumStretchScale)) : 1.12
+        let reference = configuration.velocityForMaximumStretch.isFinite ? max(1, configuration.velocityForMaximumStretch) : 900
+        let speed = velocity.isFinite ? abs(velocity) : 0
+        return 1 + (maximum - 1) * min(1, speed / reference)
+    }
+
+    private func applyLiquidDeformation(velocity: CGFloat) {
+        guard permitsLiquidMotion, selectionAnimationConfiguration.allowsMorphing else { return }
+        let scale = Self.selectionStretch(velocity: velocity, configuration: selectionAnimationConfiguration)
+        let vertical = selectionUsesVerticalAxis
+        sharedMaskGlassView.transform = CGAffineTransform(scaleX: vertical ? 1 / scale : scale,
+                                                            y: vertical ? scale : 1 / scale)
+        guard selectionTrailView.effect != nil, scale > 1.01 else {
+            selectionTrailView.alpha = 0
+            return
+        }
+        let rect = sharedSelectionMaskView.bounds
+        let diameter = min(rect.width, rect.height) * 0.65
+        guard diameter > 0 else { return }
+        let direction: CGFloat = velocity >= 0 ? -1 : 1
+        let displacement = (vertical ? rect.height : rect.width) * (0.35 + (scale - 1))
+        selectionTrailView.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
+        selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? 0 : displacement * direction),
+                                            y: rect.midY + (vertical ? displacement * direction : 0))
+        selectionTrailView.layer.cornerRadius = diameter / 2
+        selectionTrailView.layer.cornerCurve = .continuous
+        selectionTrailView.alpha = 1
+    }
+
+    func beginSelectionPress(at index: Int) {
+        guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
+              selectionDisplayIndex(for: currentIndex) == index,
+              selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
+              !dynamicMenuOpen, selectionAnimator == nil else { return }
+        selectionPressActive = true
+        let value = selectionAnimationConfiguration.pressedScale
+        let scale = value.isFinite ? min(1.15, max(0.85, value)) : 0.96
+        UIView.animate(withDuration: 0.12, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+            self.sharedMaskGlassView.transform = CGAffineTransform(scaleX: scale, y: scale)
+        }
+    }
+
+    func endSelectionPress() {
+        guard selectionPressActive else { return }
+        selectionPressActive = false
+        guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil else { return }
+        if selectionTransitionPending && !animated { return }
+        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.16,
+                       delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+            self.sharedMaskGlassView.transform = .identity
+        }
+    }
+
+    func repeatSelectionFeedback() {
+        guard permitsLiquidMotion, selectionAnimationConfiguration.allowsPressFeedback,
+              selectionAnimator == nil, minimizedCenterView.superview == nil else { return }
+        beginSelectionPress(at: currentIndex)
+        endSelectionPress()
+    }
+
     func cancelSelectionPreview() {
-        guard selectionPreviewIndex != nil else { return }
+        let hadPreview = selectionPreviewIndex != nil
         selectionPreviewIndex = nil
-        updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+        selectionReleaseVelocity = 0
+        endSelectionPress()
+        if hadPreview {
+            interruptSelectionAnimation()
+            updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+        }
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
-        guard appearanceSnapshot.layout.tabSelectedMetail, adaptiveAxis == .horizontalClassic,
-              minimizedCenterView.superview == nil, !dynamicMenuOpen,
-              dynamicVisibleRealIndices.isEmpty, !isHidden else {
+        guard appearanceSnapshot.layout.tabSelectedMetail, minimizedCenterView.superview == nil,
+              !dynamicMenuOpen, !isHidden, let host = sharedSelectionMaskView.superview else {
             cancelSelectionPreview()
             return
         }
-        guard let host = sharedSelectionMaskView.superview else { return }
         let point = gesture.location(in: host)
-        let candidates = items.enumerated().compactMap { index, item -> (Int, CGRect)? in
-            guard !item.isHidden, let parent = item.superview else { return nil }
+        let vertical = selectionUsesVerticalAxis
+        let velocity = gesture.velocity(in: host)
+        let speed = vertical ? velocity.y : velocity.x
+        let candidates = selectionDragIndices.compactMap { index -> (Int, CGRect)? in
+            let item = items[index]
+            guard !item.isHidden, item.isDescendant(of: self), let parent = item.superview else { return nil }
             let rect = parent.convert(item.frame, to: host)
             return rect.isEmpty ? nil : (index, rect)
         }
-        guard let nearest = candidates.min(by: { abs($0.1.midX - point.x) < abs($1.1.midX - point.x) }) else { return }
+        guard let nearest = candidates.min(by: {
+            abs((vertical ? $0.1.midY : $0.1.midX) - (vertical ? point.y : point.x)) <
+            abs((vertical ? $1.1.midY : $1.1.midX) - (vertical ? point.y : point.x))
+        }) else { cancelSelectionPreview(); return }
         switch gesture.state {
         case .began, .changed:
             if selectionPreviewIndex == nil {
-                guard candidates.contains(where: { $0.1.insetBy(dx: 0, dy: -4).contains(point) }) else { return }
+                endSelectionPress()
                 interruptSelectionAnimation()
             }
             selectionPreviewIndex = nearest.0
             let frame = PTTabBarLayoutEngine.selectionFrame(frame: nearest.1,
                 insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
-            let minX = candidates.map { $0.1.minX }.min() ?? frame.minX
-            let maxX = candidates.map { $0.1.maxX }.max() ?? frame.maxX
-            let x = min(max(point.x - frame.width / 2, minX), max(minX, maxX - frame.width))
-            let target = CGRect(x: x, y: frame.minY, width: frame.width, height: frame.height)
+            let lower = candidates.map { vertical ? $0.1.minY : $0.1.minX }.min() ?? 0
+            let upper = candidates.map { vertical ? $0.1.maxY : $0.1.maxX }.max() ?? 0
+            let length = vertical ? frame.height : frame.width
+            let position = min(max((vertical ? point.y : point.x) - length / 2, lower), max(lower, upper - length))
+            let target = CGRect(x: vertical ? frame.minX : position, y: vertical ? position : frame.minY,
+                                width: frame.width, height: frame.height)
             UIView.performWithoutAnimation {
                 self.sharedSelectionMaskView.frame = target
                 let radius = min(target.width, target.height) / 2
                 self.sharedSelectionMaskView.layer.cornerRadius = radius
                 self.sharedMaskGlassView.layer.cornerRadius = radius
+                self.applyLiquidDeformation(velocity: speed)
             }
         case .ended:
-            guard let target = selectionPreviewIndex else { return }
+            guard selectionPreviewIndex != nil else { return }
             selectionPreviewIndex = nil
-            if target != currentIndex { select(target, userInitiated: true) }
-            updateSelectionMaskFrame(to: currentIndex, animated: true)
+            selectionReleaseVelocity = speed
+            if nearest.0 != currentIndex { select(nearest.0, userInitiated: true) }
+            if selectionAnimator == nil { updateSelectionMaskFrame(to: currentIndex, animated: true) }
+            selectionReleaseVelocity = 0
         case .cancelled, .failed:
             cancelSelectionPreview()
         default: break
@@ -114,13 +214,18 @@ extension PTTabBarView {
     }
 
     func interruptSelectionAnimation() {
-        guard let animator = selectionAnimator else { return }
-        let presentationFrame = sharedSelectionMaskView.layer.presentation()?.frame
         selectionAnimationGeneration &+= 1
-        animator.stopAnimation(true)
-        selectionAnimator = nil
-        if let presentationFrame { sharedSelectionMaskView.frame = presentationFrame }
+        if let animator = selectionAnimator {
+            let presentationFrame = sharedSelectionMaskView.layer.presentation()?.frame
+            animator.stopAnimation(true)
+            selectionAnimator = nil
+            if let presentationFrame { sharedSelectionMaskView.frame = presentationFrame }
+        }
+        selectionTargetFrame = nil
+        selectionPressActive = false
+        sharedMaskGlassView.layer.removeAllAnimations()
         sharedMaskGlassView.transform = .identity
+        selectionTrailView.alpha = 0
     }
 
     // G1 staging boundary: create/reconcile the transaction using stable real identities.
@@ -176,6 +281,7 @@ extension PTTabBarView {
         // 如果是重复点击
         if index == currentIndex {
             closeDynamicMenu(animated: true)
+            if userInitiated { repeatSelectionFeedback() }
             for i in items.indices {
                 items[i].isSelectedItem = i == index
             }
@@ -189,6 +295,11 @@ extension PTTabBarView {
         if let should = shouldSelectIndex, should(index) == false {
             return
         }
+
+        // Resolve any pending old geometry before committing the new selection.
+        layoutIfNeeded()
+        selectionTransitionPending = true
+        defer { selectionTransitionPending = false }
 
         // 2️⃣ 即将选中
         willSelectIndex?(index)
@@ -236,8 +347,9 @@ extension PTTabBarView {
             self.layoutIfNeeded()
         }
         
-        let targetItem = items[index]
-        guard let stackView = targetItem.superview else { return }
+        guard let displayIndex = selectionDisplayIndex(for: index) else { return }
+        let targetItem = items[displayIndex]
+        guard targetItem.isDescendant(of: self), let stackView = targetItem.superview else { return }
         
         // 决定计算坐标系的参考层
         let targetContainer = sharedSelectionMaskView.superview ?? self
@@ -258,7 +370,9 @@ extension PTTabBarView {
         let frameChanged = sharedSelectionMaskView.frame != finalFrame
         let cornerRadiusChanged = sharedSelectionMaskView.layer.cornerRadius != cornerRadius
             || sharedMaskGlassView.layer.cornerRadius != cornerRadius
-        guard frameChanged || cornerRadiusChanged else { return }
+        if !animated, selectionAnimator != nil, selectionTargetFrame == finalFrame { return }
+        let deformed = sharedMaskGlassView.transform != .identity || selectionTrailView.alpha > 0
+        guard frameChanged || cornerRadiusChanged || deformed else { return }
         
         let layoutUpdates = {
             self.sharedSelectionMaskView.frame = finalFrame
@@ -274,6 +388,8 @@ extension PTTabBarView {
             sharedSelectionMaskView.frame.isEmpty || duration == 0 {
             interruptSelectionAnimation()
             layoutUpdates()
+            sharedMaskGlassView.transform = .identity
+            selectionTrailView.alpha = 0
             return
         }
         interruptSelectionAnimation()
@@ -285,19 +401,27 @@ extension PTTabBarView {
             animator = UIViewPropertyAnimator(duration: duration, dampingRatio: damping, animations: layoutUpdates)
         }
         if style == .liquid, config.allowsMorphing {
-            let scale = config.maximumStretchScale.isFinite ? max(1, min(1.25, config.maximumStretchScale)) : 1.12
-            let axis = adaptiveAxis == .verticalEdge
-            sharedMaskGlassView.transform = CGAffineTransform(scaleX: axis ? 1 / scale : scale,
-                                                              y: axis ? scale : 1 / scale)
-            animator.addAnimations { self.sharedMaskGlassView.transform = .identity }
+            let delta = selectionUsesVerticalAxis ? finalFrame.midY - sharedSelectionMaskView.frame.midY :
+                finalFrame.midX - sharedSelectionMaskView.frame.midX
+            let velocity = selectionReleaseVelocity != 0 ? selectionReleaseVelocity : delta / max(0.01, duration)
+            applyLiquidDeformation(velocity: velocity)
+            animator.addAnimations {
+                self.sharedMaskGlassView.transform = .identity
+                self.selectionTrailView.alpha = 0
+                self.selectionTrailView.center = CGPoint(x: self.sharedSelectionMaskView.bounds.midX,
+                                                         y: self.sharedSelectionMaskView.bounds.midY)
+            }
         }
+        selectionTargetFrame = finalFrame
         selectionAnimationGeneration &+= 1
         let generation = selectionAnimationGeneration
         selectionAnimator = animator
         animator.addCompletion { [weak self] _ in
             guard let self, self.selectionAnimationGeneration == generation else { return }
             self.selectionAnimator = nil
+            self.selectionTargetFrame = nil
             self.sharedMaskGlassView.transform = .identity
+            self.selectionTrailView.alpha = 0
         }
         animator.startAnimation()
     }
