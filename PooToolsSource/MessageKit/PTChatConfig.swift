@@ -74,8 +74,12 @@ public class PTChatConfig: NSObject {
     // Español: Calcula el ancho de la burbuja usando el contenedor real de la colección, no la pantalla principal.
     // 中文：根据 CollectionView 的真实容器宽度计算气泡最大宽度，不再读取主屏幕尺寸。
     public static func contentMaxWidth(containerWidth: CGFloat) -> CGFloat {
+        share.availableContentWidth(containerWidth: containerWidth)
+    }
+
+    public func availableContentWidth(containerWidth: CGFloat) -> CGFloat {
         let width = containerWidth.isFinite && containerWidth > 0 ? containerWidth : 320
-        return max(1, width - PTChatConfig.share.messageUserIconSize - PTChatConfig.share.userIconFixelSpace - PTChatBaseCell.dataContentWaitImageInset - PTChatBaseCell.waitImageRightInset - PTChatBaseCell.waitImageSize - PTChatBaseCell.dataContentUserIconInset)
+        return max(1, width - messageUserIconSize - userIconFixelSpace - PTChatBaseCell.dataContentWaitImageInset - PTChatBaseCell.waitImageRightInset - PTChatBaseCell.waitImageSize - PTChatBaseCell.dataContentUserIconInset)
     }
     ///設置持有人ID
     public var imOwnerId:String = ""
@@ -172,6 +176,9 @@ public class PTChatConfig: NSObject {
     /// Opt in to list-owned expiration. Legacy direct-cell consumers keep their timer.
     public var managesSendTimeouts = false
     public var retryInPlace = false
+    public var stopVoiceOnEndDisplay = true
+    @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)?
+    @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)?
 
     /// A complete content height with the same common chrome used by standard messages.
     @nonobjc public func messageHeight(for model: PTChatListModel, contentHeight: CGFloat,
@@ -192,7 +199,8 @@ public class PTChatConfig: NSObject {
             ? UIFontMetrics(forTextStyle: .caption1).scaledFont(for: readStatusFont) : readStatusFont
         let hidden = PTChatReceiptPresentation(text: nil, image: nil, color: readStatusColor,
                                                font: font, height: 0, spacing: 0, accessibilityText: nil)
-        guard showReadStatus, readStatusDisplayMode != .hidden, model.supportsReadReceipt else { return hidden }
+        guard showReadStatus, readStatusDisplayMode != .hidden, model.supportsReadReceipt,
+              readStatusEligibility?(model) ?? true else { return hidden }
         if !legacy {
             guard model.isOutgoing(ownerId: imOwnerId),
                   readStatusVisibility != .lastOutgoingOnly || isLastOutgoing else { return hidden }
@@ -202,7 +210,8 @@ public class PTChatConfig: NSObject {
         }
         let read = model.readStatus == .read
         let unknown = !legacy && model.readStatus == .unknown
-        var title = unknown ? unknownReadStatusName : (read ? readStatusName : unreadStatusName)
+        let displayStatus: PTChatReadStatus = legacy && model.readStatus == .unknown ? .unread : model.readStatus
+        var title = readStatusTextProvider?(displayStatus) ?? (unknown ? unknownReadStatusName : (read ? readStatusName : unreadStatusName))
         if read && showReadTime, let time = model.readReceipt.readAt {
             title += " " + DateFormatter.localizedString(from: Date(timeIntervalSince1970: time),
                                                          dateStyle: .none, timeStyle: .short)
@@ -232,6 +241,20 @@ public class PTChatConfig: NSObject {
         let presentation = receiptPresentation(for: model, isLastOutgoing: isLastOutgoing)
         return presentation.height + presentation.spacing
     }
+    /// Opt-in built-in receipt translations. Business clients may supply their own provider.
+    public func useReadStatusLanguage(_ languageCode: String) {
+        let language = languageCode.lowercased().replacingOccurrences(of: "_", with: "-")
+        if language.hasPrefix("zh-hant") || language.hasPrefix("zh-tw") || language.hasPrefix("zh-hk") {
+            readStatusName = "已讀"; unreadStatusName = "未讀"; unknownReadStatusName = "已傳送"
+        } else if language.hasPrefix("zh") {
+            readStatusName = "已读"; unreadStatusName = "未读"; unknownReadStatusName = "已发送"
+        } else if language.hasPrefix("es") {
+            readStatusName = "Leído"; unreadStatusName = "No leído"; unknownReadStatusName = "Enviado"
+        } else {
+            readStatusName = "Read"; unreadStatusName = "Unread"; unknownReadStatusName = "Sent"
+        }
+    }
+
     ///时间到顶的距离,默认5最大100
     @PTClampedPropertyWrapper(range:5...100) open var timeTopSpace: CGFloat = 5
 

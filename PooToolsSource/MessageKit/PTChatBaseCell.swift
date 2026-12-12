@@ -18,7 +18,7 @@ public typealias PTChatBaseCellHandler = (_ dataModel: PTChatListModel) -> Void
 open class PTChatBaseCell: PTBaseNormalCell {
     
     // Constants
-    public static let timeTopSpace: CGFloat = PTChatConfig.share.timeTopSpace
+    public static var timeTopSpace: CGFloat { PTChatConfig.share.timeTopSpace }
     public static let waitImageSize: CGFloat = 20
     public static let waitImageRightInset: CGFloat = 10
     public static let dataContentWaitImageInset: CGFloat = 5
@@ -48,38 +48,41 @@ open class PTChatBaseCell: PTBaseNormalCell {
         }
     }
     
+    /// Injected by PTChatView before binding; standalone cells keep the legacy singleton.
+    public var chatConfiguration: PTChatConfig = .share
+    private var boundAvatar: String?
     // Data model
     public var outputModel: PTChatListModel!
     
     // UI Components
     open lazy var userIcon: UIButton = {
-        createButton(cornerRadius: PTChatConfig.share.messageUserIconSize / 2, clipsToBounds: true)
+        createButton(cornerRadius: self.chatConfiguration.messageUserIconSize / 2, clipsToBounds: true)
     }()
     
     open lazy var messageTimeLabel: UILabel = {
-        createLabel(font: PTChatConfig.share.chatTimeFont,
-                    textColor: PTChatConfig.share.chatTimeColor,
-                    backgroundColor: PTChatConfig.share.chatTimeBackgroundColor,
-                    isHidden: !PTChatConfig.share.showTimeLabel)
+        createLabel(font: self.chatConfiguration.chatTimeFont,
+                    textColor: self.chatConfiguration.chatTimeColor,
+                    backgroundColor: self.chatConfiguration.chatTimeBackgroundColor,
+                    isHidden: !self.chatConfiguration.showTimeLabel)
     }()
     
     open lazy var senderNameLabel: UILabel = {
-        createLabel(font: PTChatConfig.share.senderNameFont,
-                    textColor: PTChatConfig.share.senderNameColor,
-                    isHidden: !PTChatConfig.share.showSenderName)
+        createLabel(font: self.chatConfiguration.senderNameFont,
+                    textColor: self.chatConfiguration.senderNameColor,
+                    isHidden: !self.chatConfiguration.showSenderName)
     }()
     
     open lazy var waitImageView: UIButton = {
-        createButton(image: PTChatConfig.share.chatWaitImage, userInteractionEnabled: false, isHidden: true)
+        createButton(image: self.chatConfiguration.chatWaitImage, userInteractionEnabled: false, isHidden: true)
     }()
 
     open lazy var readStatusLabel: UIButton = {
-        let button = createButton(titleFont: PTChatConfig.share.readStatusFont,
-                                  normalTitleColor: PTChatConfig.share.readStatusColor,
-                                  selectedTitleColor: PTChatConfig.share.readStatusColor,
-                                  normalTitle: PTChatConfig.share.unreadStatusName,
-                                  selectedTitle: PTChatConfig.share.readStatusName)
-        button.isHidden = !PTChatConfig.share.showReadStatus
+        let button = createButton(titleFont: self.chatConfiguration.readStatusFont,
+                                  normalTitleColor: self.chatConfiguration.readStatusColor,
+                                  selectedTitleColor: self.chatConfiguration.readStatusColor,
+                                  normalTitle: self.chatConfiguration.unreadStatusName,
+                                  selectedTitle: self.chatConfiguration.readStatusName)
+        button.isHidden = !self.chatConfiguration.showReadStatus
         return button
     }()
     
@@ -129,6 +132,9 @@ open class PTChatBaseCell: PTBaseNormalCell {
         waitImageView.isHidden = true
         waitImageView.isUserInteractionEnabled = false
         outputModel = nil
+        userIcon.cancelImageLoad()
+        userIcon.setImage(nil, for: .normal)
+        boundAvatar = nil
         readStatusLabel.isHidden = true
         readStatusLabel.isSelected = false
         readStatusLabel.setTitle(nil, for: .normal)
@@ -177,12 +183,19 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func setupUIWithModel(cellModel: PTChatListModel) {
         // Configure UI elements based on the data model
         lastAdaptiveLayoutSignature = nil
-        messageTimeLabel.isHidden = !PTChatConfig.share.showTimeLabel
-        messageTimeLabel.font = PTChatConfig.share.chatTimeFont
-        senderNameLabel.isHidden = !PTChatConfig.share.showSenderName
-        senderNameLabel.font = PTChatConfig.share.senderNameFont
-        userIcon.loadImage(contentData: cellModel.senderCover)
-        messageTimeLabel.text = cellModel.messageTimeStamp.conversationTimeSet(yesterdayString: PTChatConfig.share.yesterDayName)
+        messageTimeLabel.isHidden = !self.chatConfiguration.showTimeLabel
+        messageTimeLabel.font = self.chatConfiguration.chatTimeFont
+        senderNameLabel.isHidden = !self.chatConfiguration.showSenderName
+        senderNameLabel.font = self.chatConfiguration.senderNameFont
+        userIcon.layer.cornerRadius = chatConfiguration.messageUserIconSize / 2
+        messageTimeLabel.textColor = chatConfiguration.chatTimeColor
+        messageTimeLabel.backgroundColor = chatConfiguration.chatTimeBackgroundColor
+        if boundAvatar != cellModel.senderCover {
+            userIcon.cancelImageLoad()
+            boundAvatar = cellModel.senderCover
+            userIcon.loadImage(contentData: cellModel.senderCover)
+        }
+        messageTimeLabel.text = cellModel.messageTimeStamp.conversationTimeSet(yesterdayString: self.chatConfiguration.yesterDayName)
         
         setupTimeLabelConstraints()
         setupUserIconConstraints(cellModel: cellModel)
@@ -194,11 +207,11 @@ open class PTChatBaseCell: PTBaseNormalCell {
     // MARK: - Layout Setup Methods
 
     private func setupTimeLabelConstraints() {
-        let timeLabelHeight = PTChatConfig.share.showTimeLabel ? (PTChatConfig.share.chatTimeFont.pointSize + 15) : 0
+        let timeLabelHeight = self.chatConfiguration.showTimeLabel ? (self.chatConfiguration.chatTimeFont.pointSize + 15) : 0
         messageTimeLabel.snp.remakeConstraints { make in
             make.centerX.equalToSuperview()
-            make.width.equalTo(self.messageTimeLabel.sizeFor(height: timeLabelHeight).width + PTChatConfig.share.chatTimeContentFixel * 2)
-            make.top.equalToSuperview().inset(PTChatBaseCell.timeTopSpace)
+            make.width.equalTo(self.messageTimeLabel.sizeFor(height: timeLabelHeight).width + self.chatConfiguration.chatTimeContentFixel * 2)
+            make.top.equalToSuperview().inset(self.chatConfiguration.timeTopSpace)
             make.height.equalTo(timeLabelHeight)
         }
         messageTimeLabel.viewCorner(radius: timeLabelHeight / 2)
@@ -206,12 +219,12 @@ open class PTChatBaseCell: PTBaseNormalCell {
     
     private func setupUserIconConstraints(cellModel: PTChatListModel) {
         let visibleRect = adaptiveVisibleRect()
-        let leadingInset = visibleRect.minX + PTChatConfig.share.userIconFixelSpace
-        let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + PTChatConfig.share.userIconFixelSpace
+        let leadingInset = visibleRect.minX + self.chatConfiguration.userIconFixelSpace
+        let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + self.chatConfiguration.userIconFixelSpace
         userIcon.snp.remakeConstraints { make in
-            make.size.equalTo(PTChatConfig.share.messageUserIconSize)
-            make.top.equalTo(messageTimeLabel.snp.bottom).offset(PTChatConfig.share.userIconTopSpacing)
-            if cellModel.belongToMe {
+            make.size.equalTo(self.chatConfiguration.messageUserIconSize)
+            make.top.equalTo(messageTimeLabel.snp.bottom).offset(self.chatConfiguration.userIconTopSpacing)
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
                 make.left.equalToSuperview().offset(leadingInset)
@@ -220,14 +233,14 @@ open class PTChatBaseCell: PTBaseNormalCell {
     }
     
     private func setupSenderNameConstraints(cellModel: PTChatListModel) {
-        senderNameLabel.textAlignment = cellModel.belongToMe ? .right : .left
+        senderNameLabel.textAlignment = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? .right : .left
         senderNameLabel.text = cellModel.senderName
-        senderNameLabel.textColor = cellModel.belongToMe ? PTChatConfig.share.senderNameColor : PTChatConfig.share.receiverNameColor
-        senderNameLabel.backgroundColor = cellModel.belongToMe ? PTChatConfig.share.senderNameBackgroundColor : PTChatConfig.share.receiverNameBackgroundColor
+        senderNameLabel.textColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameColor : self.chatConfiguration.receiverNameColor
+        senderNameLabel.backgroundColor = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.senderNameBackgroundColor : self.chatConfiguration.receiverNameBackgroundColor
         senderNameLabel.snp.remakeConstraints { make in
             make.top.equalTo(userIcon)
-            make.rightOrLeftEqualToSuperView(belongToMe: cellModel.belongToMe,equalView: userIcon, inset: PTChatBaseCell.dataContentUserIconInset)
-            make.height.equalTo(PTChatConfig.share.showSenderName ? (PTChatConfig.share.senderNameFont.pointSize + 10) : 0)
+            make.rightOrLeftEqualToSuperView(belongToMe: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId),equalView: userIcon, inset: PTChatBaseCell.dataContentUserIconInset)
+            make.height.equalTo(self.chatConfiguration.showSenderName ? (self.chatConfiguration.senderNameFont.pointSize + 10) : 0)
         }
     }
     
@@ -238,7 +251,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     }
 
     private func setupReadStatusLabelConstraints(cellModel: PTChatListModel) {
-        let presentation = PTChatConfig.share.receiptPresentation(for: cellModel,
+        let presentation = self.chatConfiguration.receiptPresentation(for: cellModel,
                                                                    isLastOutgoing: isLastOutgoingReceipt)
         readStatusLabel.isHidden = presentation.isHidden
         readStatusLabel.isUserInteractionEnabled = false
@@ -258,11 +271,11 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let leadingInset = visibleRect.minX + PTChatBaseCell.dataContentUserIconInset
         let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + PTChatBaseCell.dataContentUserIconInset
         readStatusLabel.isSelected = cellModel.isRead
-        readStatusLabel.titleLabel?.textAlignment = cellModel.belongToMe ? .right : .left
+        readStatusLabel.titleLabel?.textAlignment = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? .right : .left
         readStatusLabel.snp.remakeConstraints { make in
             make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
             make.width.lessThanOrEqualTo(max(1, visibleRect.width - PTChatBaseCell.dataContentUserIconInset * 2))
-            if cellModel.belongToMe {
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
                 make.left.equalToSuperview().offset(leadingInset)
@@ -284,7 +297,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func setupWaitImageViewConstraints(cellModel: PTChatListModel) {
         waitImageView.snp.remakeConstraints { make in
             make.size.equalTo(PTChatBaseCell.waitImageSize)
-            make.rightOrLeftEqualToDataContent(belongToMe: cellModel.belongToMe,equalView: dataContent, inset: PTChatBaseCell.dataContentWaitImageInset)
+            make.rightOrLeftEqualToDataContent(belongToMe: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId),equalView: dataContent, inset: PTChatBaseCell.dataContentWaitImageInset)
             make.bottom.equalTo(dataContent)
         }
     }
@@ -295,7 +308,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
         refreshReadStatus(cellModel: cellModel)
         switch cellModel.messageStatus {
         case .Sending:
-            waitImageView.setImage(PTChatConfig.share.chatWaitImage, for: .normal)
+            waitImageView.accessibilityLabel = "Sending"
+            waitImageView.setImage(self.chatConfiguration.chatWaitImage, for: .normal)
             startWaitAnimation()
             if !listManagesSendTimeout { startCountDown(from: cellModel.messageTimeStamp.timeToDate()) }
         case .Arrived:
@@ -306,7 +320,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
             stopWaitAnimation()
             waitImageView.isHidden = false
             waitImageView.isUserInteractionEnabled = true
-            waitImageView.setImage(PTChatConfig.share.chatWaitErrorImage, for: .normal)
+            waitImageView.accessibilityLabel = "Send failed. Retry"
+            waitImageView.setImage(self.chatConfiguration.chatWaitErrorImage, for: .normal)
         }
     }
     
@@ -343,16 +358,16 @@ open class PTChatBaseCell: PTBaseNormalCell {
         expirationTask?.cancel()
         expirationTask = nil
         updateCountDown(to: date)
-        guard !PTChatConfig.timeExp(expTime: date) else { return }
+        guard date.addingTimeInterval(TimeInterval(chatConfiguration.messageExpTime)) > Date() else { return }
 
-        let expirationDate = date.addingTimeInterval(TimeInterval(PTChatConfig.share.messageExpTime))
+        let expirationDate = date.addingTimeInterval(TimeInterval(self.chatConfiguration.messageExpTime))
         expirationTask = PTMainActorBridge.after(max(0, expirationDate.timeIntervalSinceNow)) { [weak self] in
             self?.updateCountDown(to: date)
         }
     }
 
     private func updateCountDown(to date: Date) {
-        if PTChatConfig.timeExp(expTime: date) {
+        if date.addingTimeInterval(TimeInterval(chatConfiguration.messageExpTime)) <= Date() {
             expirationTask = nil
             if let outputModel, outputModel.messageStatus == .Sending,
                outputModel.messageTimeStamp.timeToDate() == date {

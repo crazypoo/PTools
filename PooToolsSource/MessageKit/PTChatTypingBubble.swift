@@ -112,7 +112,7 @@ public class PTChatTypingBubble: UIView {
         defer { isAnimating = true }
         guard !isAnimating else { return }
         typingIndicator.startAnimating()
-        if isPulseEnabled {
+        if isPulseEnabled && !UIAccessibility.isReduceMotionEnabled {
             contentBubble.layer.add(contentPulseAnimationLayer, forKey: AnimationKeys.pulse)
             [cornerBubble, tinyBubble].forEach { $0.layer.add(circlePulseAnimationLayer, forKey: AnimationKeys.pulse) }
         }

@@ -72,35 +72,36 @@ public class PTChatMapCell: PTChatBaseCell {
     }
 
     private func updateConstraintsForCellModel(_ cellModel: PTChatListModel) {
-        dataContent.viewCorner(radius: PTChatConfig.share.mapMessageImageCorner)
+        dataContent.viewCorner(radius: self.chatConfiguration.mapMessageImageCorner)
         dataContent.snp.remakeConstraints { make in
-            if cellModel.belongToMe {
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalTo(self.userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(self.userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(self.senderNameLabel.snp.bottom)
-            make.height.equalTo(PTChatConfig.share.mapMessageImageHeight)
-            make.width.equalTo(PTChatConfig.share.mapMessageImageWidth)
+            make.height.equalTo(self.chatConfiguration.mapMessageImageHeight)
+            make.width.equalTo(self.chatConfiguration.mapMessageImageWidth)
         }
     }
     
     private func configureMapContent(cellModel: PTChatListModel, generation: Int) {
-        let location: CLLocationCoordinate2D
+        let location: CLLocationCoordinate2D?
         switch cellModel.msgContent {
         case let dictionary as NSDictionary:
-            location = coordinate(from: dictionary) ?? .init(latitude: 0, longitude: 0)
+            location = coordinate(from: dictionary)
         case let string as String:
             if let coordinates = string.asCoordinates {
                 location = coordinates
             } else if let dictionary = string.jsonStringToDic() {
-                location = coordinate(from: dictionary) ?? .init(latitude: 0, longitude: 0)
+                location = coordinate(from: dictionary)
             } else {
-                location = .init(latitude: 0, longitude: 0)
+                location = nil
             }
         default:
-            location = .init(latitude: 0, longitude: 0)
+            location = nil
         }
+        guard let location, CLLocationCoordinate2DIsValid(location) else { return }
         setBaseMapView(location2D: location, generation: generation)
     }
 
@@ -126,17 +127,21 @@ public class PTChatMapCell: PTChatBaseCell {
     }
 
     private func setBaseMapView(location2D:CLLocationCoordinate2D, generation: Int) {
-        let pinImage = PTChatConfig.share.mapCellPinImage
+        let pinImage = self.chatConfiguration.mapCellPinImage
         let annotationView = MKAnnotationView(annotation: nil, reuseIdentifier: nil)
         annotationView.image = pinImage
         annotationView.centerOffset = CGPoint(x: 0,y: -pinImage.size.height / 2)
         
         let snapshotOptions = MKMapSnapshotter.Options()
-        snapshotOptions.region = MKCoordinateRegion(center: location2D, span: PTChatConfig.share.span)
-        snapshotOptions.showsBuildings = PTChatConfig.share.showBuilding
-        snapshotOptions.pointOfInterestFilter = PTChatConfig.share.showsPointsOfInterest ? .includingAll : .excludingAll
-        snapshotOptions.size = CGSize(width: PTChatConfig.share.mapMessageImageWidth,
-                                      height: PTChatConfig.share.mapMessageImageHeight)
+        let configuredSpan = chatConfiguration.span
+        let span = configuredSpan.latitudeDelta.isFinite && configuredSpan.longitudeDelta.isFinite
+            && configuredSpan.latitudeDelta > 0 && configuredSpan.longitudeDelta > 0
+            ? configuredSpan : MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+        snapshotOptions.region = MKCoordinateRegion(center: location2D, span: span)
+        snapshotOptions.showsBuildings = self.chatConfiguration.showBuilding
+        snapshotOptions.pointOfInterestFilter = self.chatConfiguration.showsPointsOfInterest ? .includingAll : .excludingAll
+        snapshotOptions.size = CGSize(width: self.chatConfiguration.mapMessageImageWidth,
+                                      height: self.chatConfiguration.mapMessageImageHeight)
         let snapShotter = MKMapSnapshotter(options: snapshotOptions)
         snapshotter = snapShotter
         snapShotter.start { [weak self] snapshot, error in

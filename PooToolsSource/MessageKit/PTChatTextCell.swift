@@ -56,11 +56,11 @@ public class PTChatTextCell: PTChatBaseCell {
     }
     
     private func setupConstraints(for cellModel: PTChatListModel, contentHeight: CGFloat, contentWidth: CGFloat, contentNumberOfLines: Int) {
-        let maxContentWidth = PTChatConfig.contentMaxWidth(containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))
+        let maxContentWidth = chatConfiguration.availableContentWidth(containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))
         dataContent.snp.remakeConstraints { make in
             make.top.equalTo(senderNameLabel.snp.bottom)
             make.height.equalTo(contentHeight)
-            if cellModel.belongToMe {
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
@@ -75,9 +75,9 @@ public class PTChatTextCell: PTChatBaseCell {
         activeLabel.snp.remakeConstraints { make in
             make.edges.equalTo(dataContent).inset(UIEdgeInsets(
                 top: 0,
-                left: cellModel.belongToMe ? PTChatConfig.share.textOwnerContentEdges.left : PTChatConfig.share.textOtherContentEdges.left,
+                left: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.textOwnerContentEdges.left : self.chatConfiguration.textOtherContentEdges.left,
                 bottom: 0,
-                right: cellModel.belongToMe ? PTChatConfig.share.textOwnerContentEdges.right : PTChatConfig.share.textOtherContentEdges.right
+                right: cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? self.chatConfiguration.textOwnerContentEdges.right : self.chatConfiguration.textOtherContentEdges.right
             ))
         }
     }
@@ -87,17 +87,17 @@ public class PTChatTextCell: PTChatBaseCell {
             label.textAlignment = .left
             label.text = msgContent
             label.numberOfLines = 0
-            label.lineSpacing = PTChatConfig.share.textLineSpace
+            label.lineSpacing = self.chatConfiguration.textLineSpace
             label.font = font
             label.textColor = titleColor
-            label.hashtagColor = PTChatConfig.share.hashtagColor
-            label.hashtagSelectedColor = PTChatConfig.share.hashtagSelectedColor
-            label.mentionColor = PTChatConfig.share.mentionColor
-            label.mentionSelectedColor = PTChatConfig.share.mentionSelectedColor
-            label.URLColor = PTChatConfig.share.urlColor
-            label.URLSelectedColor = PTChatConfig.share.urlSelectedColor
-            label.chinaCellPhoneColor = PTChatConfig.share.chinaCellPhoneColor
-            label.chinaCellPhoneSelectedColor = PTChatConfig.share.chinaCellPhoneSelectedColor
+            label.hashtagColor = self.chatConfiguration.hashtagColor
+            label.hashtagSelectedColor = self.chatConfiguration.hashtagSelectedColor
+            label.mentionColor = self.chatConfiguration.mentionColor
+            label.mentionSelectedColor = self.chatConfiguration.mentionSelectedColor
+            label.URLColor = self.chatConfiguration.urlColor
+            label.URLSelectedColor = self.chatConfiguration.urlSelectedColor
+            label.chinaCellPhoneColor = self.chatConfiguration.chinaCellPhoneColor
+            label.chinaCellPhoneSelectedColor = self.chatConfiguration.chinaCellPhoneSelectedColor
 
             label.handleMentionTap { [weak self] text in
                 self?.mentionCallback?(text)
@@ -115,7 +115,7 @@ public class PTChatTextCell: PTChatBaseCell {
     }
 
     private func handleCustomTags(for label: PTActiveLabel, with cellModel: PTChatListModel) {
-        let customEntries = PTChatConfig.share.customerTagModels.compactMap { tagModel -> (PTMessageTextCustomAttTagModel, PTActiveType)? in
+        let customEntries = self.chatConfiguration.customerTagModels.compactMap { tagModel -> (PTMessageTextCustomAttTagModel, PTActiveType)? in
             guard !tagModel.tag.isEmpty else { return nil }
             return (tagModel, .custom(pattern: tagModel.tag))
         }
@@ -134,23 +134,23 @@ public class PTChatTextCell: PTChatBaseCell {
     func dataContentSets(cellModel: PTChatListModel) {
         guard let msgContent = cellModel.msgContent as? String else { return }
         
-        let isOwner = cellModel.belongToMe
-        let dataContentFont = isOwner ? PTChatConfig.share.textMeMessageFont : PTChatConfig.share.textOtherMessageFont
-        let textEdges = isOwner ? PTChatConfig.share.textOwnerContentEdges.left + PTChatConfig.share.textOwnerContentEdges.right : PTChatConfig.share.textOtherContentEdges.left + PTChatConfig.share.textOtherContentEdges.right
-        let maxContentWidth = PTChatConfig.contentMaxWidth(containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))
+        let isOwner = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId)
+        let dataContentFont = isOwner ? self.chatConfiguration.textMeMessageFont : self.chatConfiguration.textOtherMessageFont
+        let textEdges = isOwner ? self.chatConfiguration.textOwnerContentEdges.left + self.chatConfiguration.textOwnerContentEdges.right : self.chatConfiguration.textOtherContentEdges.left + self.chatConfiguration.textOtherContentEdges.right
+        let maxContentWidth = chatConfiguration.availableContentWidth(containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))
         
-        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: maxContentWidth, lineSpacing: PTChatConfig.share.textLineSpace)
-        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: PTChatConfig.share.textLineSpace, width: maxContentWidth).height + 40
+        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: maxContentWidth, lineSpacing: self.chatConfiguration.textLineSpace)
+        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: self.chatConfiguration.textLineSpace, width: maxContentWidth).height + 40
         if contentNumberOfLines <= 1 {
-            contentHeight = PTChatConfig.share.contentBaseHeight
+            contentHeight = self.chatConfiguration.contentBaseHeight
         }
         
-        let contentWidth = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: PTChatConfig.share.textLineSpace, height: PTChatConfig.share.contentBaseHeight).width + textEdges + 5
+        let contentWidth = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: self.chatConfiguration.textLineSpace, height: self.chatConfiguration.contentBaseHeight).width + textEdges + 5
         
-        let titleColor = isOwner ? PTChatConfig.share.textMeMessageColor : PTChatConfig.share.textOtherMessageColor
-        dataContentStatusView.setBackgroundImage(isOwner ? PTChatConfig.share.chatMeBubbleImage.resizeImage() : PTChatConfig.share.chatOtherBubbleImage.resizeImage(), for: .normal)
-        dataContentStatusView.setBackgroundImage(isOwner ? PTChatConfig.share.chatMeHighlightedBubbleImage.resizeImage() : PTChatConfig.share.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
-//        dataContentStatusView.contentEdgeInsets = isOwner ? PTChatConfig.share.textOwnerContentEdges : PTChatConfig.share.textOtherContentEdges
+        let titleColor = isOwner ? self.chatConfiguration.textMeMessageColor : self.chatConfiguration.textOtherMessageColor
+        dataContentStatusView.setBackgroundImage(isOwner ? self.chatConfiguration.chatMeBubbleImage.resizeImage() : self.chatConfiguration.chatOtherBubbleImage.resizeImage(), for: .normal)
+        dataContentStatusView.setBackgroundImage(isOwner ? self.chatConfiguration.chatMeHighlightedBubbleImage.resizeImage() : self.chatConfiguration.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
+//        dataContentStatusView.contentEdgeInsets = isOwner ? self.chatConfiguration.textOwnerContentEdges : self.chatConfiguration.textOtherContentEdges
 
         setupConstraints(for: cellModel, contentHeight: contentHeight, contentWidth: contentWidth, contentNumberOfLines: contentNumberOfLines)
 

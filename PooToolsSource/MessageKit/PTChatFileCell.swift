@@ -35,7 +35,7 @@ public class PTChatFileCell: PTChatBaseCell {
     
     fileprivate lazy var fileImageView: UIImageView = {
         let view = UIImageView()
-        view.image = PTChatConfig.share.fileImage
+        view.image = self.chatConfiguration.fileImage
         return view
     }()
     
@@ -81,8 +81,10 @@ public class PTChatFileCell: PTChatBaseCell {
 
     fileprivate func dataContentSets(cellModel: PTChatListModel) {
         // 选择不同的气泡背景
-        let config = PTChatConfig.share
-        if cellModel.belongToMe {
+        let config = self.chatConfiguration
+        fileImageView.image = config.fileImage
+        fileNameInfo.attributedText = nil
+        if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
             dataContentStatusView.setBackgroundImage(config.chatMeBubbleImage.resizeImage(), for: .normal)
             dataContentStatusView.setBackgroundImage(config.chatMeHighlightedBubbleImage.resizeImage(), for: .highlighted)
         } else {
@@ -94,7 +96,7 @@ public class PTChatFileCell: PTChatBaseCell {
         guard let url = extractURL(from: cellModel.msgContent) else {
             fileNameInfo.attributedText = nil
             dataContent.snp.remakeConstraints { make in
-                if cellModel.belongToMe {
+                if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                     make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
                 } else {
                     make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
@@ -119,7 +121,7 @@ public class PTChatFileCell: PTChatBaseCell {
         cellHeight = max(cellHeight, nameHeight + fileSizeHeight)
 
         dataContent.snp.remakeConstraints { make in
-            if cellModel.belongToMe {
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
@@ -169,7 +171,7 @@ public class PTChatFileCell: PTChatBaseCell {
 
     // 设置文件信息的富文本
     private func setFileInfo(name: String, size: String) {
-        let config = PTChatConfig.share
+        let config = self.chatConfiguration
         let infoAtt: PTRichText = """
         \(wrap: .embedding("""
         \(name, .foreground(config.fileNameColor), .font(config.fileNameFont), .paragraph(.alignment(.left), .lineSpacing(config.fileContentSpace)))

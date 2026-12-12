@@ -75,6 +75,7 @@ public class PTChatTypingIndicator: UIView {
         animationTasks.forEach { $0.cancel() }
         animationTasks.removeAll()
         isAnimating = true
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
         var delay: TimeInterval = 0
         for dot in dots {
             let currentDelay = delay // 捕获当前的 delay 值

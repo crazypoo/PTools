@@ -20,6 +20,9 @@ public class PTChatVoiceCell: PTChatBaseCell {
     var audioCachePath:URL?
     var audioDuration:Float = 0
     private var audioGeneration = 0
+    internal var requestPlayback: (() -> Void)?
+    private var playAfterLoad = false
+    private var durationLoading = false
 
     public var cellModel:PTChatListModel! {
         didSet {
@@ -36,21 +39,24 @@ public class PTChatVoiceCell: PTChatBaseCell {
 
     lazy var playButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(PTChatConfig.share.playButtonImage, for: .normal)
-        view.setImage(PTChatConfig.share.pauseButtonImage, for: .selected)
+        view.setImage(self.chatConfiguration.playButtonImage, for: .normal)
+        view.setImage(self.chatConfiguration.pauseButtonImage, for: .selected)
         view.isSelected = false
         // 播放按钮点击事件
         view.addActionHandlers { [weak self] sender in
-            guard let self else { return }
+            guard let self, self.cellModel != nil else { return }
             sender.isSelected.toggle()
             if sender.isSelected {
+                self.requestPlayback?()
                 if let cachePath = self.audioCachePath {
                     let localURL = cachePath.isFileURL ? cachePath : URL(fileURLWithPath: cachePath.path)
                     self.startAudioPlayback(from: localURL)
                 } else {
-                    self.configureContent(cellModel: self.cellModel)
+                    self.playAfterLoad = true
+                    if !self.durationLoading { self.configureContent(cellModel: self.cellModel) }
                 }
             } else {
+                self.playAfterLoad = false
                 self.pauseAudioPlayback()
             }
         }
@@ -60,8 +66,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
     lazy var durationLabel: UILabel = {
         let durationLabel = UILabel()
         durationLabel.textAlignment = .right
-        durationLabel.font = PTChatConfig.share.durationFont
-        durationLabel.textColor = PTChatConfig.share.durationColor
+        durationLabel.font = self.chatConfiguration.durationFont
+        durationLabel.textColor = self.chatConfiguration.durationColor
         durationLabel.text = "0:00"
         return durationLabel
     }()
@@ -69,7 +75,7 @@ public class PTChatVoiceCell: PTChatBaseCell {
     public lazy var progressView: UIProgressView = {
         let progressView = UIProgressView(progressViewStyle: .default)
         progressView.progress = 0.0
-        progressView.tintColor = PTChatConfig.share.progressColor
+        progressView.tintColor = self.chatConfiguration.progressColor
         return progressView
     }()
     
@@ -90,6 +96,9 @@ public class PTChatVoiceCell: PTChatBaseCell {
     public override func prepareForReuse() {
         super.prepareForReuse()
         audioGeneration += 1
+        requestPlayback = nil
+        durationLoading = false
+        playAfterLoad = false
         progressTask?.cancel()
         progressTask = nil
         audioPlayer?.stop()
@@ -100,26 +109,35 @@ public class PTChatVoiceCell: PTChatBaseCell {
         playButton.isSelected = false
         progressView.progress = 0
         durationLabel.text = "0:00"
+        durationLabel.accessibilityLabel = nil
+        cellModel = nil
     }
     
     func dataContentSets(cellModel:PTChatListModel) {
-        if cellModel.belongToMe {
-            dataContentStatusView.setBackgroundImage(PTChatConfig.share.chatMeBubbleImage.resizeImage(), for: .normal)
-            dataContentStatusView.setBackgroundImage(PTChatConfig.share.chatMeHighlightedBubbleImage.resizeImage(), for: .highlighted)
+        playAfterLoad = false
+        playButton.isSelected = false
+        playButton.setImage(chatConfiguration.playButtonImage, for: .normal)
+        playButton.setImage(chatConfiguration.pauseButtonImage, for: .selected)
+        durationLabel.font = chatConfiguration.durationFont
+        durationLabel.textColor = chatConfiguration.durationColor
+        progressView.tintColor = chatConfiguration.progressColor
+        if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
+            dataContentStatusView.setBackgroundImage(self.chatConfiguration.chatMeBubbleImage.resizeImage(), for: .normal)
+            dataContentStatusView.setBackgroundImage(self.chatConfiguration.chatMeHighlightedBubbleImage.resizeImage(), for: .highlighted)
         } else {
-            dataContentStatusView.setBackgroundImage(PTChatConfig.share.chatOtherBubbleImage.resizeImage(), for: .normal)
-            dataContentStatusView.setBackgroundImage(PTChatConfig.share.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
+            dataContentStatusView.setBackgroundImage(self.chatConfiguration.chatOtherBubbleImage.resizeImage(), for: .normal)
+            dataContentStatusView.setBackgroundImage(self.chatConfiguration.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
         }
         
         dataContent.snp.remakeConstraints { make in
-            if cellModel.belongToMe {
+            if cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) {
                 make.right.equalTo(self.userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
             } else {
                 make.left.equalTo(self.userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
             }
             make.top.equalTo(self.senderNameLabel.snp.bottom)
             make.height.equalTo(38)
-            make.width.equalTo(PTChatConfig.share.audioMessageImageWidth)
+            make.width.equalTo(self.chatConfiguration.audioMessageImageWidth)
         }
 
         resetSubviewsFrame(cellModel: cellModel)
@@ -153,6 +171,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
         progressTask = nil
         audioPlayer?.stop()
         audioPlayer = nil
+        isPaused = false
+        durationLoading = false
         audioCachePath = nil
         audioDuration = 0
         progressView.progress = 0
@@ -165,15 +185,25 @@ public class PTChatVoiceCell: PTChatBaseCell {
         }
         
         if let url = audioURL {
+            durationLoading = true
             durationLabel.text = "…"
             durationLabel.accessibilityLabel = nil
             PTAudioService.shared.fetchDuration(for: url, completion: { [weak self] duration, url in
                 PTMainActorBridge.perform { [weak self] in
                     guard let self, self.audioGeneration == generation else { return }
+                    self.durationLoading = false
                     self.audioDuration = duration
                     self.audioCachePath = url
                     self.durationLabel.text = duration.floatToPlayTimeString()
                     self.durationLabel.accessibilityLabel = self.durationLabel.text
+                    if self.playAfterLoad, let url {
+                        self.playAfterLoad = false
+                        self.startAudioPlayback(from: url)
+                    } else if url == nil {
+                        self.playAfterLoad = false
+                        self.playButton.isSelected = false
+                        self.durationLabel.text = "—"
+                    }
                 }
             })
         }
@@ -199,8 +229,10 @@ public class PTChatVoiceCell: PTChatBaseCell {
 
     // 暂停音频
     func pauseAudioPlayback() {
+        progressTask?.cancel()
+        progressTask = nil
         audioPlayer?.pause()
-        isPaused = true
+        isPaused = audioPlayer != nil
     }
 
     // 播放音频文件
@@ -242,6 +274,7 @@ public class PTChatVoiceCell: PTChatBaseCell {
     }
 
     func stopPlaying() {
+        playAfterLoad = false
         progressTask?.cancel()
         progressTask = nil
         audioPlayer?.stop()
@@ -255,10 +288,10 @@ public class PTChatVoiceCell: PTChatBaseCell {
 
 extension PTChatVoiceCell: @MainActor AVAudioPlayerDelegate {
     public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        stopPlaying()
+        if audioPlayer === player { stopPlaying() }
     }
     
     public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?) {
-        stopPlaying()
+        if audioPlayer === player { stopPlaying() }
     }
 }

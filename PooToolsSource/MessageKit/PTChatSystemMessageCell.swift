@@ -17,6 +17,7 @@ import ptools
 @MainActor
 public class PTChatSystemMessageCell: PTBaseNormalCell {
     public static let ID = "PTChatSystemMessageCell"
+    public var chatConfiguration: PTChatConfig = .share
     
     public var cellModel:PTChatListModel! {
         didSet {
@@ -27,13 +28,13 @@ public class PTChatSystemMessageCell: PTBaseNormalCell {
             let timeText = cellModel.messageTimeStamp.conversationTimeSet() ?? ""
             var timeAtt:PTRichText = """
                     \(wrap: .embedding("""
-                    \(timeText,.foreground(PTChatConfig.share.chatTimeColor),.font(PTChatConfig.share.chatTimeFont),.paragraph(.alignment(.center),.lineSpacing(CGFloat(truncating: PTChatConfig.share.chatSystemTimeLineSpace))))
+                    \(timeText,.foreground(chatConfiguration.chatTimeColor),.font(chatConfiguration.chatTimeFont),.paragraph(.alignment(.center),.lineSpacing(CGFloat(truncating: chatConfiguration.chatSystemTimeLineSpace))))
                     """))
                     """
             if let msgContent = cellModel.msgContent as? String,!msgContent.stringIsEmpty() {
                 let contentAtt:PTRichText = """
                         \(wrap: .embedding("""
-                        \("\n\(msgContent)",.foreground(PTChatConfig.share.chatSystemMessageColor),.font(PTChatConfig.share.chatSystemMessageFont),.paragraph(.alignment(.center),.lineSpacing(CGFloat(truncating: PTChatConfig.share.chatSystemContentLineSpace))))
+                        \("\n\(msgContent)",.foreground(chatConfiguration.chatSystemMessageColor),.font(chatConfiguration.chatSystemMessageFont),.paragraph(.alignment(.center),.lineSpacing(CGFloat(truncating: chatConfiguration.chatSystemContentLineSpace))))
                         """))
                         """
                 timeAtt += contentAtt

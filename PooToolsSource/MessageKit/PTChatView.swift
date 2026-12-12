@@ -36,6 +36,10 @@ public struct PTChatVisibleMessage {
 public class PTChatView: UIView {
 
     private let chatSectionIdentifier = "PTChatView.messages"
+    public private(set) var configuration: PTChatConfig = .share
+    private weak var activeVoiceCell: PTChatVoiceCell?
+    private var visibilityRefreshTask: Task<Void, Never>?
+    private var foregroundActive = true
     private var lastAdaptiveLayoutSignature: String?
 
     ///消息数组
@@ -62,6 +66,8 @@ public class PTChatView: UIView {
         sendTimeoutTask?.cancel()
         timeoutRescheduleTask?.cancel()
         visibilityTask?.cancel()
+        visibilityRefreshTask?.cancel()
+        NotificationCenter.default.removeObserver(self)
     }
     ///重新发送消息回调
     public var resendMessageHandler:PTChatHandler? = nil
@@ -117,6 +123,8 @@ public class PTChatView: UIView {
         // Español: Resuelve los grupos personalizados desde el entorno de layout para que los paneles Duo usen su ancho real.
         // 中文：从 Collection 布局环境解析自定义消息分组，让 Duo pane 使用真实可用宽度。
         view.customerLayoutWithEnvironment = { [weak self] sectionIndex, sectionModel, environment in
+            let config = self?.configuration ?? PTChatConfig.share
+            let lastReceiptID = self?.lastOutgoingReceiptID
             let customerCellHeightHandler = self?.customerCellHeightHandler
             let customerCellContentHeightHandler = self?.customerCellContentHeightHandler
             let environmentWidth = environment.container.contentSize.width
@@ -128,13 +136,13 @@ public class PTChatView: UIView {
             } else {
                 containerWidth = 320
             }
-            let contentMaxWidth = PTChatConfig.contentMaxWidth(containerWidth: containerWidth)
+            let contentMaxWidth = config.availableContentWidth(containerWidth: containerWidth)
             return UICollectionView.waterFallLayout(data: sectionModel.rows,
                                                     screenWidth: containerWidth,
                                                     rowCount: 1,
                                                     itemOriginalX: 0,
-                                                    topContentSpace: PTChatConfig.share.chatTopFixel,
-                                                    bottomContentSpace: PTChatConfig.share.chatBottomFixel,
+                                                    topContentSpace: config.chatTopFixel,
+                                                    bottomContentSpace: config.chatBottomFixel,
                                                     itemSpace: 0) { index, model in
                 guard let rowModel = model as? PTRows,
                       let cellModel = rowModel.dataModel as? PTChatListModel else {
@@ -142,74 +150,74 @@ public class PTChatView: UIView {
                 }
                 var cellHeight:CGFloat = 0
                 
-                let timeHeight = (PTChatConfig.share.showTimeLabel ? (PTChatConfig.share.chatTimeFont.pointSize + 15) : 0)
-                let nameHeight = (PTChatConfig.share.showSenderName ? (PTChatConfig.share.senderNameFont.pointSize + 10) : 0)
-                let readStatusHeight = PTChatConfig.share.readStatusHeight(for: cellModel,
-                    isLastOutgoing: self?.lastOutgoingReceiptID == cellModel.diffId)
-                let spaceHeight = PTChatBaseCell.timeTopSpace * 2
+                let timeHeight = (config.showTimeLabel ? (config.chatTimeFont.pointSize + 15) : 0)
+                let nameHeight = (config.showSenderName ? (config.senderNameFont.pointSize + 10) : 0)
+                let readStatusHeight = config.readStatusHeight(for: cellModel,
+                    isLastOutgoing: lastReceiptID == cellModel.diffId)
+                let spaceHeight = config.timeTopSpace * 2
                 
                 switch cellModel.messageType {
                 case .Text:
                     if let msgContent = cellModel.msgContent as? String {
                         
                         var dataContentFont:UIFont!
-                        if cellModel.belongToMe {
-                            dataContentFont = PTChatConfig.share.textMeMessageFont
+                        if cellModel.isOutgoing(ownerId: config.imOwnerId) {
+                            dataContentFont = config.textMeMessageFont
                         } else {
-                            dataContentFont = PTChatConfig.share.textOtherMessageFont
+                            dataContentFont = config.textOtherMessageFont
                         }
                         
-                        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont,lineSpacing: PTChatConfig.share.textLineSpace,width: contentMaxWidth).height + 40
+                        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont,lineSpacing: config.textLineSpace,width: contentMaxWidth).height + 40
                         
-                        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: contentMaxWidth,lineSpacing: PTChatConfig.share.textLineSpace)
+                        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: contentMaxWidth,lineSpacing: config.textLineSpace)
                         if contentNumberOfLines <= 1 {
-                            contentHeight = PTChatConfig.share.contentBaseHeight
+                            contentHeight = config.contentBaseHeight
                         }
                     
                         var nameContentTotal = nameHeight + contentHeight + readStatusHeight
-                        if nameContentTotal < PTChatConfig.share.messageUserIconSize {
-                            nameContentTotal = PTChatConfig.share.messageUserIconSize
+                        if nameContentTotal < config.messageUserIconSize {
+                            nameContentTotal = config.messageUserIconSize
                         }
                         
-                        cellHeight = nameContentTotal + timeHeight + spaceHeight + PTChatConfig.share.userIconTopSpacing
+                        cellHeight = nameContentTotal + timeHeight + spaceHeight + config.userIconTopSpacing
                     }
                 case .Map:
-                    let mapHeight = PTChatConfig.share.mapMessageImageHeight
-                    cellHeight = timeHeight + nameHeight + mapHeight + spaceHeight + readStatusHeight + PTChatConfig.share.userIconTopSpacing
+                    let mapHeight = config.mapMessageImageHeight
+                    cellHeight = timeHeight + nameHeight + mapHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
                 case .Media:
-                    var imageHeight = PTChatConfig.share.imageMessageImageHeight
+                    var imageHeight = config.imageMessageImageHeight
                     if let mediaString = cellModel.msgContent as? String {
                         switch mediaString.nsString.contentTypeForUrl() {
                         case .MOV, .MP4, .ThreeGP:
-                            imageHeight = PTChatConfig.share.mediaMessageVideoHeight
+                            imageHeight = config.mediaMessageVideoHeight
                         default:
-                            imageHeight = PTChatConfig.share.imageMessageImageHeight
+                            imageHeight = config.imageMessageImageHeight
                         }
                     } else if let mediaURL = cellModel.msgContent as? URL {
                         switch mediaURL.absoluteString.nsString.contentTypeForUrl() {
                         case .MOV, .MP4, .ThreeGP:
-                            imageHeight = PTChatConfig.share.mediaMessageVideoHeight
+                            imageHeight = config.mediaMessageVideoHeight
                         default:
-                            imageHeight = PTChatConfig.share.imageMessageImageHeight
+                            imageHeight = config.imageMessageImageHeight
                         }
                     } else if let avItem = cellModel.msgContent as? AVPlayerItem {
-                        imageHeight = PTChatConfig.share.mediaMessageVideoHeight
+                        imageHeight = config.mediaMessageVideoHeight
                     } else if let avAsset = cellModel.msgContent as? AVAsset {
-                        imageHeight = PTChatConfig.share.mediaMessageVideoHeight
+                        imageHeight = config.mediaMessageVideoHeight
                     } else if let asset = cellModel.msgContent as? PHAsset {
                         switch asset.mediaType {
                         case .image:
-                            imageHeight = PTChatConfig.share.imageMessageImageHeight
+                            imageHeight = config.imageMessageImageHeight
                         case .video:
-                            imageHeight = PTChatConfig.share.mediaMessageVideoHeight
+                            imageHeight = config.mediaMessageVideoHeight
                         default:
-                            imageHeight = PTChatConfig.share.imageMessageImageHeight
+                            imageHeight = config.imageMessageImageHeight
                         }
                     }
-                    cellHeight = timeHeight + nameHeight + imageHeight + spaceHeight + readStatusHeight + PTChatConfig.share.userIconTopSpacing
+                    cellHeight = timeHeight + nameHeight + imageHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
                 case .Voice:
                     let voiceHeight:CGFloat = 38
-                    cellHeight = timeHeight + nameHeight + voiceHeight + spaceHeight + readStatusHeight + PTChatConfig.share.userIconTopSpacing
+                    cellHeight = timeHeight + nameHeight + voiceHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
                 case .File:
                     var url:URL?
                     if let contentString = cellModel.msgContent as? String {
@@ -220,19 +228,19 @@ public class PTChatView: UIView {
                     
                     var contentHeight:CGFloat = PTChatFileCell.FileCellHeight
                     if let findURL = url {
-                        let nameHeight = UIView.sizeFor(string: findURL.lastPathComponent, font: PTChatConfig.share.fileNameFont,lineSpacing: PTChatConfig.share.fileContentSpace,width: PTChatFileCell.FileConentWidth - PTChatFileCell.FileCellImageHeight - PTChatFileCell.FileCellConentFixbel * 3).height
-                        let fileSizeHeight = PTChatConfig.share.fileSizeFont.pointSize + 2 + PTChatFileCell.FileCellConentFixbel * 2
+                        let nameHeight = UIView.sizeFor(string: findURL.lastPathComponent, font: config.fileNameFont,lineSpacing: config.fileContentSpace,width: PTChatFileCell.FileConentWidth - PTChatFileCell.FileCellImageHeight - PTChatFileCell.FileCellConentFixbel * 3).height
+                        let fileSizeHeight = config.fileSizeFont.pointSize + 2 + PTChatFileCell.FileCellConentFixbel * 2
                         let total = nameHeight + fileSizeHeight
                         if total >= contentHeight {
                             contentHeight = total
                         }
                     }
-                    cellHeight = timeHeight + contentHeight + nameHeight + PTChatBaseCell.timeTopSpace * 3 + readStatusHeight + PTChatConfig.share.userIconTopSpacing
+                    cellHeight = timeHeight + contentHeight + nameHeight + config.timeTopSpace * 3 + readStatusHeight + config.userIconTopSpacing
                 case .SystemMessage:
-                    let timeHeight = UIView.sizeFor(string: cellModel.messageTimeStamp.timeToDate().dateFormat(formatString: "yyyy-MM-dd HH:mm:ss"), font: PTChatConfig.share.chatTimeFont,lineSpacing: 2,width: contentMaxWidth).height
+                    let timeHeight = UIView.sizeFor(string: cellModel.messageTimeStamp.timeToDate().dateFormat(formatString: "yyyy-MM-dd HH:mm:ss"), font: config.chatTimeFont,lineSpacing: 2,width: contentMaxWidth).height
                     var contentHeight:CGFloat = 0
                     if let contentString = cellModel.msgContent as? String {
-                        contentHeight = UIView.sizeFor(string: contentString, font: PTChatConfig.share.chatSystemMessageFont,lineSpacing: 2,width: contentMaxWidth).height
+                        contentHeight = UIView.sizeFor(string: contentString, font: config.chatSystemMessageFont,lineSpacing: 2,width: contentMaxWidth).height
                     }
                     cellHeight = timeHeight + contentHeight + 20
                 case .Typing:
@@ -240,8 +248,8 @@ public class PTChatView: UIView {
                 case .CustomerMessage:
                     if let fullHeight = customerCellHeightHandler?(cellModel,index) { cellHeight = fullHeight }
                     else if let height = customerCellContentHeightHandler?(cellModel,index) {
-                        cellHeight = PTChatConfig.share.messageHeight(for: cellModel, contentHeight: height,
-                            isLastOutgoing: self?.lastOutgoingReceiptID == cellModel.diffId)
+                        cellHeight = config.messageHeight(for: cellModel, contentHeight: height,
+                            isLastOutgoing: lastReceiptID == cellModel.diffId)
                     } else { cellHeight = 44 }
                 }
                 return cellHeight
@@ -260,11 +268,19 @@ public class PTChatView: UIView {
             }
 
             let baseCell = collectionView.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath)
+            if let cell = baseCell as? PTChatBaseCell {
+                cell.chatConfiguration = self.configuration
+                cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
+                cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
+            }
             if itemRow.ID == PTChatSystemMessageCell.ID, let cell = baseCell as? PTChatSystemMessageCell {
+                cell.chatConfiguration = self.configuration
                 cell.cellModel = cellModel
                 return cell
             }
             if itemRow.ID == PTChatTypingIndicatorCell.ID, let cell = baseCell as? PTChatTypingIndicatorCell {
+                cell.typingBubble.typingIndicator.dotColor = self.configuration.dotColor
+                cell.typingBubble.startAnimating()
                 return cell
             }
 
@@ -272,7 +288,7 @@ public class PTChatView: UIView {
                 guard let cell = self.customerCellHandler?(collectionView, sectionModel, indexPath, baseCell) else {
                     return nil
                 }
-                cell.listManagesSendTimeout = PTChatConfig.share.managesSendTimeouts
+                cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
                 cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
                 cell.refreshReadStatus(cellModel: cellModel)
                 cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
@@ -285,7 +301,7 @@ public class PTChatView: UIView {
                 return nil
             }
 
-            cell.listManagesSendTimeout = PTChatConfig.share.managesSendTimeouts
+            cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
             cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
             if itemRow.ID == PTChatTextCell.ID, let textCell = cell as? PTChatTextCell {
                 textCell.cellModel = cellModel
@@ -326,6 +342,11 @@ public class PTChatView: UIView {
             } else if itemRow.ID == PTChatMapCell.ID, let mapCell = cell as? PTChatMapCell {
                 mapCell.cellModel = cellModel
             } else if itemRow.ID == PTChatVoiceCell.ID, let voiceCell = cell as? PTChatVoiceCell {
+                voiceCell.requestPlayback = { [weak self, weak voiceCell] in
+                    guard let self, let voiceCell else { return }
+                    if self.activeVoiceCell !== voiceCell { self.activeVoiceCell?.stopPlaying() }
+                    self.activeVoiceCell = voiceCell
+                }
                 voiceCell.cellModel = cellModel
             } else if itemRow.ID == PTChatFileCell.ID, let fileCell = cell as? PTChatFileCell {
                 fileCell.cellModel = cellModel
@@ -378,7 +399,14 @@ public class PTChatView: UIView {
         }
         view.collectionViewDidScroll = { [weak self] _ in self?.refreshVisibleMessages() }
         view.collectionWillDisplay = { [weak self] _, _, _, _ in self?.requestVisibilityRefresh() }
-        view.collectionDidEndDisplay = { [weak self] _, _, _, _ in self?.requestVisibilityRefresh() }
+        view.collectionDidEndDisplay = { [weak self] _, cell, _, _ in
+            guard let self else { return }
+            if let voice = cell as? PTChatVoiceCell, self.configuration.stopVoiceOnEndDisplay {
+                voice.stopPlaying()
+                if self.activeVoiceCell === voice { self.activeVoiceCell = nil }
+            }
+            self.requestVisibilityRefresh()
+        }
         view.headerRefreshTask = { [weak self] in
             PTMainActorBridge.perform { [weak self] in
                 self?.headerLoadReadyHandler?()
@@ -389,7 +417,7 @@ public class PTChatView: UIView {
 
     public override init(frame: CGRect) {
         super.init(frame: frame)
-        
+        installActivityObservers()
         listContentInset()
         addSubviews([listCollection])
         listCollection.snp.makeConstraints { make in
@@ -397,8 +425,41 @@ public class PTChatView: UIView {
         }
     }
 
+    public convenience init(configuration: PTChatConfig) {
+        self.init(frame: .zero)
+        self.configuration = configuration
+        listCollection.invalidateRuntimeLayout()
+    }
+
+    /// Reapply a distinct configuration (or mutated instance) to layout and visible cells.
+    public func applyConfiguration(_ configuration: PTChatConfig) {
+        let anchor = captureScrollAnchor()
+        self.configuration = configuration
+        listCollection.invalidateRuntimeLayout()
+        listCollection.reloadVisibleContent { [weak self] in
+            self?.restoreScrollAnchor(anchor)
+            self?.refreshVisibleMessages()
+        }
+        requestTimeoutReschedule()
+    }
+
+    private func installActivityObservers() {
+        NotificationCenter.default.addObserver(self, selector: #selector(chatActivityChanged(_:)),
+                                               name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(chatActivityChanged(_:)),
+                                               name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    @objc private func chatActivityChanged(_ notification: Notification) {
+        foregroundActive = notification.name == UIApplication.didBecomeActiveNotification
+        if !foregroundActive { activeVoiceCell?.stopPlaying() }
+        refreshVisibleMessages()
+        requestTimeoutReschedule()
+    }
+
     public override func didMoveToWindow() {
         super.didMoveToWindow()
+        if window == nil { activeVoiceCell?.stopPlaying() }
         requestTimeoutReschedule()
         refreshVisibleMessages()
     }
@@ -425,12 +486,12 @@ public class PTChatView: UIView {
             make.right.equalToSuperview().inset(max(0, bounds.width - visibleRect.maxX))
             make.top.bottom.equalToSuperview()
         }
-        listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+        listCollection.invalidateRuntimeLayout()
     }
     
     public required init?(coder: NSCoder) {
         super.init(coder: coder)
-
+        installActivityObservers()
         listContentInset()
         addSubviews([listCollection])
         listCollection.snp.makeConstraints { make in
@@ -493,9 +554,9 @@ public class PTChatView: UIView {
     public func rescheduleSendTimeouts() {
         sendTimeoutTask?.cancel()
         sendTimeoutTask = nil
-        guard PTChatConfig.share.managesSendTimeouts else { return }
+        guard self.configuration.managesSendTimeouts else { return }
         let now = Date().timeIntervalSince1970
-        let timeout = TimeInterval(PTChatConfig.share.messageExpTime)
+        let timeout = TimeInterval(self.configuration.messageExpTime)
         var next: TimeInterval?
         var expired: [PTChatListModel] = []
         for model in chatDataArr where model.messageStatus == .Sending && model.supportsReadReceipt {
@@ -541,14 +602,17 @@ public class PTChatView: UIView {
     }
 
     private func requestVisibilityRefresh() {
-        guard visibilityEnabled else { return }
-        // A pending dwell task should not prevent recomputing on new display events.
-        refreshVisibleMessages()
+        guard visibilityEnabled, visibilityRefreshTask == nil else { return }
+        visibilityRefreshTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.visibilityRefreshTask = nil
+            self.refreshVisibleMessages()
+        }
     }
 
     /// Read-only visibility snapshots. No transport event or receipt mutation is implied.
     @nonobjc public func currentVisibleMessages() -> [PTChatVisibleMessage] {
-        guard visibilityEnabled, visibilityActive, window != nil,
+        guard visibilityEnabled, visibilityActive, foregroundActive, window != nil,
               !isHidden, alpha > 0.01, UIApplication.shared.applicationState == .active else { return [] }
         let collection = listCollection.contentCollectionView
         let viewport = collection.bounds.inset(by: collection.adjustedContentInset)
@@ -558,7 +622,7 @@ public class PTChatView: UIView {
             guard let cell = collection.cellForItem(at: path),
                   let model = listCollection.getRow(at: path)?.dataModel as? PTChatListModel,
                   model.supportsReadReceipt,
-                  visibilityFilter?(model) ?? !model.belongToMe else { continue }
+                  visibilityFilter?(model) ?? !model.isOutgoing(ownerId: self.configuration.imOwnerId) else { continue }
             let rect = cell.frame
             let intersection = viewport.intersection(rect)
             let area = rect.width * rect.height
@@ -648,9 +712,9 @@ public class PTChatView: UIView {
     }
 
     private var lastOutgoingReceiptID: String? {
-        guard PTChatConfig.share.readStatusVisibility == .lastOutgoingOnly else { return nil }
+        guard self.configuration.readStatusVisibility == .lastOutgoingOnly else { return nil }
         return chatDataArr.last(where: {
-            $0.supportsReadReceipt && $0.belongToMe && $0.messageStatus == .Arrived
+            $0.supportsReadReceipt && $0.isOutgoing(ownerId: self.configuration.imOwnerId) && $0.messageStatus == .Arrived
         })?.diffId
     }
 
@@ -696,7 +760,7 @@ public class PTChatView: UIView {
     @nonobjc public func updateReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                            authoritative: Bool = false) -> Set<String> {
         let groups = Dictionary(grouping: chatDataArr.filter { !$0.msgId.isEmpty }, by: \.msgId)
-        let config = PTChatConfig.share
+        let config = configuration
         let lastID = lastOutgoingReceiptID
         var changed = Set<String>()
         var changedModels: [PTChatListModel] = []
@@ -724,7 +788,7 @@ public class PTChatView: UIView {
         }
         if layoutChanged {
             let anchor = captureScrollAnchor()
-            listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+            listCollection.invalidateRuntimeLayout()
             restoreScrollAnchor(anchor)
         }
         return changed
@@ -739,7 +803,7 @@ public class PTChatView: UIView {
             cell.isLastOutgoingReceipt = lastID == model.diffId
             cell.refreshReadStatus(cellModel: model)
         }
-        listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+        listCollection.invalidateRuntimeLayout()
         restoreScrollAnchor(anchor)
         requestTimeoutReschedule()
     }
@@ -754,7 +818,7 @@ public class PTChatView: UIView {
         let shouldScroll = scrollPolicy == .alwaysBottom || (scrollPolicy == .bottomIfNear && distance <= 80)
         let finish: PTCollectionCallback = { [weak self] view in
             if let self {
-                if PTChatConfig.share.readStatusVisibility == .lastOutgoingOnly {
+                if self.configuration.readStatusVisibility == .lastOutgoingOnly {
                     self.refreshReadStatusConfiguration()
                 }
                 if shouldScroll { view.scrollToBottom(animated: false) }
@@ -808,7 +872,7 @@ public class PTChatView: UIView {
         let currentModel = chatDataArr[currentIndex]
         guard currentModel === cellModel, currentModel.messageStatus == .Error else { return }
         currentModel.beginSendAttempt()
-        let inPlace = PTChatConfig.share.retryInPlace
+        let inPlace = self.configuration.retryInPlace
         if !inPlace {
             chatDataArr.remove(at: currentIndex)
             chatDataArr.append(currentModel)

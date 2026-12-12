@@ -211,6 +211,7 @@ extension PTChatListModel: @MainActor PTDiffableModel {
 
     public var diffHash: Int {
         var hasher = Hasher()
+        hasher.combine(ObjectIdentifier(self))
         hasher.combine(contentRevision)
         hasher.combine(stateRevision)
         hasher.combine(layoutRevision)
