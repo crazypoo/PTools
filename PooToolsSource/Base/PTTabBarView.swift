@@ -187,6 +187,7 @@ final public class PTTabBarView: UIView {
         didSet {
             if isHidden {
                 cancelSelectionPreview()
+                interruptSelectionAnimation()
                 closeDynamicMenu(animated: false)
             }
             else { setNeedsLayout() }
@@ -281,12 +282,20 @@ final public class PTTabBarView: UIView {
     // 🌟 新增：全局共享的选中底色遮罩容器
     let sharedSelectionMaskView = UIView()
     let sharedMaskGlassView = UIVisualEffectView()
+    let selectionFusionView = UIVisualEffectView()
+    let selectionTrailView = UIVisualEffectView()
+    var selectionTransitionPending = false
+    var selectionPressActive = false
+    var selectionReleaseVelocity: CGFloat = 0
+    var selectionTargetFrame: CGRect?
     /// Runtime animation policy is independent of the appearance/material snapshot.
     public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() {
         didSet {
             guard oldValue != selectionAnimationConfiguration else { return }
             cancelSelectionPreview()
+            interruptSelectionAnimation()
             refreshSelectionMaterial()
+            updateSelectionMaskFrame(to: currentIndex, animated: false)
         }
     }
     var selectionAnimator: UIViewPropertyAnimator?
@@ -819,6 +828,12 @@ final public class PTTabBarView: UIView {
         )
 
         item.addAction(UIAction { [weak self] _ in
+            self?.beginSelectionPress(at: index)
+        }, for: .touchDown)
+        item.addAction(UIAction { [weak self] _ in
+            self?.endSelectionPress()
+        }, for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit])
+        item.addAction(UIAction { [weak self] _ in
             guard let self else { return }
             if self.dynamicRepresentativeIndex == index, self.dynamicSurface != nil {
                 self.toggleDynamicMenu()
@@ -981,7 +996,11 @@ final public class PTTabBarView: UIView {
         let byID = Dictionary(uniqueKeysWithValues: dynamicConfigs.enumerated().map { ($0.element.dynamicIdentity, $0.offset) })
         let indices = projection.visibleIDs.compactMap { byID[$0] }
         let representative = projection.representativeID.flatMap { byID[$0] }
-        if previous != projection, dynamicMenuOpen { closeDynamicMenu(animated: false) }
+        if previous != projection {
+            cancelSelectionPreview()
+            interruptSelectionAnimation()
+            if dynamicMenuOpen { closeDynamicMenu(animated: false) }
+        }
         if dynamicSurface == nil {
             let surface = PTTabBarDynamicSurface(frame: .zero)
             surface.applyMaterial(style: appearanceSnapshot.visualStyle.coreStyle)
@@ -1175,6 +1194,8 @@ final public class PTTabBarView: UIView {
 
     private func uninstallDynamicSurface() {
         guard let surface = dynamicSurface else { return }
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
         closeDynamicMenu(animated: false)
         if let index = dynamicRepresentativeIndex, items.indices.contains(index),
            dynamicConfigs.indices.contains(index), dynamicBadges.values[dynamicConfigs[index].dynamicIdentity] != nil {
@@ -1216,21 +1237,36 @@ final public class PTTabBarView: UIView {
         applyAdaptiveAxisLayout()
     }
 
+    var selectionDragIndices: [Int] {
+        if dynamicSurface != nil {
+            return dynamicVisibleIndices.filter { $0 != dynamicRepresentativeIndex }
+        }
+        return Array(items.indices)
+    }
+
+    var selectionUsesVerticalAxis: Bool { adaptiveAxis == .verticalEdge }
+
+    func selectionDisplayIndex(for index: Int) -> Int? {
+        guard items.indices.contains(index) else { return nil }
+        guard dynamicSurface != nil else { return index }
+        return dynamicVisibleIndices.contains(index) ? index : dynamicRepresentativeIndex
+    }
+
     public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard gestureRecognizer === selectionPanGesture else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
         guard selectionAnimationConfiguration.allowsInteractiveDragging,
-              appearanceSnapshot.layout.tabSelectedMetail, adaptiveAxis == .horizontalClassic,
-              minimizedCenterView.superview == nil, dynamicVisibleRealIndices.isEmpty,
-              !dynamicMenuOpen, !isHidden,
+              appearanceSnapshot.layout.tabSelectedMetail,
+              minimizedCenterView.superview == nil, !dynamicMenuOpen, !isHidden,
               let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
         let velocity = pan.velocity(in: self)
-        guard abs(velocity.x) > abs(velocity.y) else { return false }
+        guard selectionUsesVerticalAxis ? abs(velocity.y) > abs(velocity.x) : abs(velocity.x) > abs(velocity.y) else { return false }
         let point = pan.location(in: self)
-        let start = CGPoint(x: point.x - pan.translation(in: self).x,
-                            y: point.y - pan.translation(in: self).y)
-        return items.contains { item in
-            !item.isHidden && item.alpha > 0.01 &&
-            item.bounds.contains(convert(start, to: item))
+        let translation = pan.translation(in: self)
+        let start = CGPoint(x: point.x - translation.x, y: point.y - translation.y)
+        return selectionDragIndices.contains { index in
+            let item = items[index]
+            return item.isDescendant(of: self) && !item.isHidden && item.alpha > 0.01 &&
+                item.bounds.contains(convert(start, to: item))
         }
     }
 
@@ -1254,6 +1290,7 @@ final public class PTTabBarView: UIView {
     public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {
         guard selectedIndex >= 0 && selectedIndex < items.count else { return }
         cancelSelectionPreview()
+        interruptSelectionAnimation()
         if isMinimized { uninstallDynamicSurface() }
         let selectedItem = items[selectedIndex]
         let circleRadius: CGFloat = appearanceSnapshot.layout.tabbarMiniSize / 2
@@ -1355,11 +1392,16 @@ final public class PTTabBarView: UIView {
         sharedSelectionMaskView.backgroundColor = appearanceSnapshot.layout.tabSelectedMetailColor
         sharedSelectionMaskView.clipsToBounds = true
         
+        sharedSelectionMaskView.isUserInteractionEnabled = false
+        selectionFusionView.isUserInteractionEnabled = false
+        selectionTrailView.isUserInteractionEnabled = false
+        selectionTrailView.alpha = 0
+        sharedSelectionMaskView.addSubview(selectionFusionView)
+        selectionFusionView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        selectionFusionView.contentView.addSubview(selectionTrailView)
+        selectionFusionView.contentView.addSubview(sharedMaskGlassView)
+        sharedMaskGlassView.snp.makeConstraints { $0.edges.equalToSuperview() }
         refreshSelectionMaterial()
-        sharedSelectionMaskView.addSubview(sharedMaskGlassView)
-        sharedMaskGlassView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-        }
         
         // 决定父图层：如果主容器有毛玻璃，插在毛玻璃的 contentView 最底层；否则插在 self 最底层
         let targetContainer = (glassBackgroundView.superview != nil) ? glassBackgroundView.contentView : self
