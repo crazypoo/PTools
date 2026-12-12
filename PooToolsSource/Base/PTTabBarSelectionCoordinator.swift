@@ -96,6 +96,7 @@ extension PTTabBarView {
     func refreshSelectionMaterial() {
         selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
         guard hasSelectionSurface, selectionFusionView.superview === sharedSelectionMaskView else { return }
+        selectionMaterialNeedsRefresh = false
         let visualStyle = renderedSelectionVisualStyle
         let color = appearanceSnapshot.layout.tabSelectedMetailColor
         PTVisualStyleResolver.apply(to: sharedMaskGlassView, style: visualStyle,
@@ -124,11 +125,11 @@ extension PTTabBarView {
         #endif
         selectionFusionView.effect = nil
         selectionTrailView.effect = nil
-        let morphSolid = resolvedSelectionAnimationStyle == .liquid
-        // The effect view already owns its solid fallback color; avoid
-        // compositing the same translucent tint twice.
-        sharedSelectionMaskView.backgroundColor = .clear
-        sharedSelectionMaskView.clipsToBounds = !morphSolid
+        let morphSolid = visualStyle == .classic && resolvedSelectionAnimationStyle == .liquid
+        // Preserve the historical persistent fallback composition; transient
+        // feedback uses one tint layer and does not alter the stored appearance.
+        sharedSelectionMaskView.backgroundColor = hasPersistentSelectionSurface && !morphSolid ? color : .clear
+        sharedSelectionMaskView.clipsToBounds = !(morphSolid || (!hasPersistentSelectionSurface && resolvedSelectionAnimationStyle == .liquid))
     }
 
     private var permitsLiquidMotion: Bool {
@@ -151,7 +152,7 @@ extension PTTabBarView {
         sharedSelectionMaskView.layer.removeAllAnimations()
         let previousStyle = renderedSelectionVisualStyle
         selectionInteractionActive = true
-        if previousStyle != renderedSelectionVisualStyle { refreshSelectionMaterial() }
+        if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh { refreshSelectionMaterial() }
         sharedSelectionMaskView.alpha = 1
         sharedSelectionMaskView.isHidden = false
     }
@@ -162,22 +163,34 @@ extension PTTabBarView {
         let previousStyle = renderedSelectionVisualStyle
         selectionInteractionActive = false
         if previousStyle != renderedSelectionVisualStyle { refreshSelectionMaterial() }
-        if hasPersistentSelectionSurface && canPresentSelectionSurface {
+        if hasPersistentSelectionSurface && sharedSelectionMaskView.superview != nil &&
+            minimizedCenterView.superview == nil && !items.isEmpty {
             sharedSelectionMaskView.alpha = 1
             sharedSelectionMaskView.isHidden = false
             return
         }
         let value = selectionAnimationConfiguration.interactionSurfaceFadeDuration
         let duration = value.isFinite ? min(1, max(0, value)) : 0.2
-        guard animated, duration > 0, !UIAccessibility.isReduceMotionEnabled,
+        guard animated, duration > 0, resolvedSelectionAnimationStyle != .none,
+              !UIAccessibility.isReduceMotionEnabled,
               canPresentSelectionSurface, !sharedSelectionMaskView.isHidden else {
             sharedSelectionMaskView.isHidden = true
             sharedSelectionMaskView.alpha = minimizedCenterView.superview == nil ? 1 : 0
             return
         }
         let generation = selectionAnimationGeneration
+        // UIKit visual effects should not have their parent alpha animated below
+        // one. Remove the effect through UIKit's effect transition instead;
+        // restore the configured effect on the next interaction.
+        let hasEffect = sharedMaskGlassView.effect != nil
+        if hasEffect { selectionMaterialNeedsRefresh = true }
         let animator = UIViewPropertyAnimator(duration: duration, curve: .easeOut) {
-            self.sharedSelectionMaskView.alpha = 0
+            if hasEffect {
+                self.sharedMaskGlassView.effect = nil
+                self.sharedMaskGlassView.backgroundColor = .clear
+            } else {
+                self.sharedSelectionMaskView.alpha = 0
+            }
         }
         selectionFadeAnimator = animator
         animator.addCompletion { [weak self, weak animator] _ in
@@ -232,7 +245,7 @@ extension PTTabBarView {
         guard permitsLiquidMotion, canPresentSelectionSurface,
               selectionAnimationConfiguration.allowsPressFeedback,
               selectionDisplayIndex(for: currentIndex) == index,
-              selectionDragIndices.contains(index),
+              (usesScrollableFallback || selectionDragIndices.contains(index)),
               selectionPreviewIndex == nil, selectionAnimator == nil else { return }
         interruptSelectionAnimation()
         updateSelectionMaskFrame(to: currentIndex, animated: false)
@@ -615,7 +628,7 @@ extension PTTabBarView {
         let style = resolvedSelectionAnimationStyle
         let config = selectionAnimationConfiguration
         let duration = config.duration.isFinite ? max(0, min(2, config.duration)) : 0.35
-        if !animated || style == .none || UIAccessibility.isReduceMotionEnabled ||
+        if !animated || !canPresentSelectionSurface || style == .none || UIAccessibility.isReduceMotionEnabled ||
             sharedSelectionMaskView.frame.isEmpty || duration == 0 {
             interruptSelectionAnimation()
             layoutUpdates()
