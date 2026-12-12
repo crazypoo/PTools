@@ -429,7 +429,7 @@ public class PTChatView: UIView {
     /// Modern pagination path: reject a stale/duplicate response before it inserts any messages.
     @nonobjc @discardableResult public func commitHistoryPage(_ messages: [PTChatListModel],
         generation: NSNumber, scope: UUID, hasMore: Bool, completion: PTCollectionCallback? = nil) -> Bool {
-        guard scope == stateScope, paginationState == .loading,
+        guard scope == stateScope, !scopeAwaitingData, paginationState == .loading,
               generation.uint64Value == paginationGeneration,
               paginationCommitGeneration == nil else { return false }
         paginationCommitGeneration = generation.uint64Value
@@ -834,7 +834,7 @@ public class PTChatView: UIView {
 
     private func currentIndexPath(for model: PTChatListModel) -> IndexPath? {
         ensureMessageIndex()
-        guard messageStore.uniqueStable(model.diffId) === model else { return nil }
+        guard !scopeAwaitingData, messageStore.uniqueStable(model.diffId) === model else { return nil }
         if let path = publishedPositions[model.diffId],
            listCollection.getRow(at: path)?.dataModel === model { return path }
         // Legacy callers may update the collection directly; verify the actual snapshot.
@@ -916,7 +916,7 @@ public class PTChatView: UIView {
     @discardableResult
     @nonobjc public func applyStateTransaction(_ mutations: [PTChatStateMutation],
                                                scope: UUID? = nil) -> PTChatStateTransactionResult {
-        guard scope == nil || scope == stateScope else {
+        guard scope == nil || (scope == stateScope && !scopeAwaitingData) else {
             return PTChatStateTransactionResult(outcomes: Array(repeating: .staleScope, count: mutations.count),
                                                 changedIdentities: [], layoutChanged: false)
         }
@@ -975,7 +975,7 @@ public class PTChatView: UIView {
     /// Queue immutable updates in event order, preserving each caller's completion range.
     @nonobjc public func scheduleStateTransaction(_ mutations: [PTChatStateMutation], scope: UUID,
         completion: ((PTChatStateTransactionResult) -> Void)? = nil) {
-        guard scope == stateScope else {
+        guard scope == stateScope, !scopeAwaitingData else {
             completion?(PTChatStateTransactionResult(outcomes: Array(repeating: .staleScope, count: mutations.count),
                                                      changedIdentities: [], layoutChanged: false))
             return

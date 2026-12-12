@@ -41,3 +41,10 @@ let result = chat.applyReadReceipts([
 | YDChatViewController | Opt into outgoingOnly, use content-only sizing or readStatusHeight for custom cards |
 
 Unmatched or ambiguous IDs are returned to the host for reconciliation. Do not persist or transmit a receipt simply because the message becomes visible. Server protocol, reader identity, group policy, and history compensation must be decided separately. The framework never accesses YD1688's database or socket.
+
+
+## Width-aware status and scoped history (additive update)
+
+Set `readStatusWrapsText = true` for long localized receipt labels. Dynamic Type opt-in also wraps text. Custom content-only sizing may pass the actual container width and traits to `messageHeight(for:contentHeight:isLastOutgoing:containerWidth:traits:)` and `readStatusHeight(for:isLastOutgoing:containerWidth:traits:)`. Legacy callers can omit them; when wrapping is enabled, custom full-height callbacks must supply an appropriate height themselves.
+
+For modern pagination, capture both `currentStateScope` and the generation from `beginPagination()` when issuing a host request. After success, call `commitHistoryPage(_:generation:scope:hasMore:completion:)` instead of inserting separately. Stale and duplicate commits return false; the accepted path filters overlapping stable and external IDs and finishes the pagination lifecycle after the list submission. Failure remains `finishPagination(generation:hasMore:succeeded:)`. On account/conversation change call `resetMessageScope()` then replace the message array before accepting new scoped transactions or visibility events. Old data is not implicitly cleared. No server request or receipt transmission is performed by MessageKit.

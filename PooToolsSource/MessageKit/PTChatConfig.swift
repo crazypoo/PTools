@@ -315,10 +315,12 @@ public class PTChatConfig: NSObject {
         if showText, readStatusWrapsText || readStatusScalesWithDynamicType, let containerWidth {
             let iconWidth = visibleImage?.size.width ?? 0
             let width = max(1, receiptMaximumWidth(containerWidth: containerWidth) - iconWidth - (visibleImage == nil ? 0 : 4))
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.lineBreakMode = .byCharWrapping
             textHeight = max(textHeight, ceil((title as NSString).boundingRect(
                 with: CGSize(width: width, height: .greatestFiniteMagnitude),
                 options: [.usesLineFragmentOrigin, .usesFontLeading],
-                attributes: [.font: font], context: nil).height))
+                attributes: [.font: font, .paragraphStyle: paragraph], context: nil).height))
         }
         let rowHeight = max(textHeight, iconHeight, showImage && image != nil ? font.pointSize + 4 : 0) + padding
         // Preserve the original pointSize + 10 height for legacy text clients.

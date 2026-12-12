@@ -1,15 +1,25 @@
-# MessageKit remaining acceptance checklist
+# MessageKit acceptance checklist
 
-Use the same iOS version, device, build configuration and data set for old and new builds. Keep verification results separate from source implementation.
+Source implementation: 95/100; three partially verified tasks (060, 070, 087), two pending measurements (082, 090). Source-completed tasks 030 and 037 still need UIKit visual acceptance.
 
-| ID | Required validation | Evidence |
+## Executed in this session
+
+`bash Scripts/check_messagekit_core.sh` compiles the two production Foundation-only files and the harness with Swift 6 strict concurrency. The equivalent direct compile/run on hash-matched files passed on Linux Swift 6.2.1. See [implementation audit](messagekit_upgrade.md) for exact output. It is not a UIKit build.
+
+## Remaining runtime acceptance
+
+| ID | Required verification | Evidence |
 | --- | --- | --- |
-| 030 | Large accessibility text sizes; long English/Chinese/RTL strings; icon-only status with VoiceOver label; pending, failed, delivered and read snapshots | Screenshot matrix and VoiceOver output |
-| 037 | Incoming/outgoing layout, RTL, iPad split view, orientation and supported foldable/container widths; inspect overflow and reuse | Screenshots and reproduction notes |
-| 060 | Fast scrolling, keyboard show/hide, history prepend, rotation, conversation switch and receipt batch while anchored | Anchor message identity and visible event records |
-| 070 | Rapid cell reuse; video cover generation; voice switch; map cancellation; file size lookup and receipt burst in parallel | Cancellation/request counters, stale callback checks |
-| 082 | Baseline on prior revision using same 100/1000/5000 datasets | Main-thread time, frame time, memory peak, layout and cell reconfiguration counts |
-| 087 | Compile MessageKit and host Demo with intended Apple SDK and strict concurrency; inspect actor-isolation diagnostics | Build log and any fixes |
-| 090 | Repeat 082 on upgraded revision and compare; fix regressions or record blockers | Comparable measurements, not estimated FPS |
+| 030 | Long English/Chinese/RTL receipt strings; Dynamic Type incl accessibility sizes; icon-only VoiceOver labels; status variants | Actual screenshots and accessibility output; source assertions exist |
+| 037 | Incoming/outgoing RTL, iPad split view, rotation, supported container widths | Real bounds and screenshot matrix; source assertions exist |
+| 060 | Fast scroll, keyboard show/hide, overlapping/stale history, orientation, conversation switch, receipt batch while anchored | Visible event logs and anchor identity/offset; core geometry/dwell checks pass |
+| 070 | Rapid reuse; video thumbnail/download cancellation; voice switching; map cancellation; file metadata and receipt burst simultaneously | Resource transition counters and stale callback checks; simulated broker checks pass |
+| 087 | Compile MessageKit and host Demo with intended Apple SDK, Swift 6 strict concurrency | Actual Xcode build diagnostics; two Foundation files typechecked |
+| 082 | Baseline on pre-upgrade revision, same 100/1000/5000 fixture | Main-thread time, frame time, peak memory, layout and Cell updates, resource requests |
+| 090 | Repeat 082 on current revision and compare | Comparable real device results; fix or document any regression |
 
-Run existing PToolsMessageKitTests through the Xcode package test scheme on an iOS simulator where available. Exercise Demo legacy and modern modes and custom cells, then repeat the resource and scroll scenarios on real hardware. Record commit SHA, device, OS, build configuration and measurement method. This checklist is not evidence that these tests passed.
+Use same device, OS, app/build configuration, dataset, network/cache conditions and measurement duration. For repeatability, use the Demo stress menus (100/1000/5000), receipt batch, history prepend, and aggregate diagnostics. Capture frame/main-thread time with Instruments (Animation Hitches/Time Profiler), peak memory with Allocations or Xcode Memory report. Record a cold and warm run separately. The previous revision may lack new diagnostic counters; use Instruments or equivalent legacy instrumentation rather than comparing unlike quantities.
+
+`resourceStarts` counts UI resource loading transitions, not underlying unique network requests. The broker counts provider starts/coalesced subscribers separately; use actual network/transfer traces for physical requests. Do not infer device frame rate or memory from the deterministic core harness.
+
+Run PToolsMessageKitTests on an iOS simulator using the intended package/Demo test scheme. New PTChatClosureTests cases are source fixtures, not run in this session. Repeat the interactive scenarios on real hardware. Record revision, device, OS, build settings, measurement method and failures before release.
