@@ -31,9 +31,12 @@ final public class PTTabBarItemView: UIControl {
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
-        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 0, appearance: appearance.layout)
-        return PTTabBarLayoutEngine.itemImageSize(barHeight: metrics.surfaceHeight,
-                                                  safeAreaHeight: 0,
+        // Preserve the legacy public estimate; live instances use their measured slot.
+        let gap = appearance.layout.tab26Mode && deviceInfo.isFaceIDCapable
+            ? appearance.layout.tab26BottomSpacing : 0
+        let barHeight = appearance.layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
+        return PTTabBarLayoutEngine.itemImageSize(barHeight: barHeight,
+                                                  safeAreaHeight: gap,
                                                   titleHeight: appearance.selectedFont.pointSize + 2,
                                                   appearance: appearance.layout)
     }
