@@ -325,9 +325,11 @@ final public class PTTabBarView: UIView {
                                    PTUIAccessibility.scaledFont(appearanceSnapshot.selectedFont).lineHeight))
         let padding = [layout.tabTopSpacing, layout.tabBottomSpacing, layout.tabContentSpacing]
             .reduce(CGFloat.zero) { $0 + ($1.isFinite ? max(0, $1) : 0) }
+        let policy = layout.adaptiveConfiguration
+        let minimum = policy.minimumSurfaceHeight.isFinite ? max(44, policy.minimumSurfaceHeight) : 49
         return PTTabBarLayoutEngine.horizontalMetrics(
             safeBottom: superview?.safeAreaInsets.bottom ?? safeAreaInsets.bottom,
-            appearance: layout, minimumRowHeight: max(49, titleHeight + padding + 18))
+            appearance: layout, minimumRowHeight: max(minimum, policy.touchTarget, titleHeight + padding + 18))
     }
 
     private var glassSurfaceHeight: CGFloat {
@@ -337,23 +339,35 @@ final public class PTTabBarView: UIView {
 
     private var resolvedHorizontalInset: CGFloat {
         let requested = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarBar26LRSpacing)
+        let policy = appearanceSnapshot.layout.adaptiveConfiguration
         guard bounds.width > 0 else { return requested }
+        guard policy.adapts && policy.allowsHorizontalInsetCompression else { return min(requested, bounds.width / 2) }
         let center = layoutStyle == .centerRaised && centerContent != nil
-            ? PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterButtonSize) : 0
-        let required = CGFloat(items.count) * 44 + center
+            ? resolvedCenterButtonSize : 0
+        let required = CGFloat(items.count) * policy.touchTarget + center
         return min(requested, max(0, (bounds.width - required) / 2))
     }
 
+    private var resolvedCenterButtonSize: CGFloat {
+        let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterButtonSize)
+        let policy = appearanceSnapshot.layout.adaptiveConfiguration
+        guard bounds.width > 0, policy.adapts, policy.allowsCenterButtonScaling else { return configured }
+        return min(configured, max(policy.touchTarget, bounds.width - CGFloat(items.count) * policy.touchTarget))
+    }
+
     private var lastHorizontalInset: CGFloat?
+    private var lastCenterButtonSize: CGFloat?
     private var classicRowBottomInset: CGFloat {
         let safe = usesGlassSurfaceContainer ? horizontalMetrics.classicSafeArea :
             horizontalMetrics.classicSafeArea + horizontalMetrics.floatingGap
-        return safe + max(0, appearanceSnapshot.layout.tabBottomSpacing)
+        return safe + PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabBottomSpacing)
     }
 
     // MARK: - Init
     public override init(frame: CGRect) {
-        self.appearanceSnapshot = .legacyDefault
+        let appearance = PTTabBarAppearance.legacyDefault
+        self.appearanceSnapshot = appearance
+        self.selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
         super.init(frame: frame)
         setupUI()
         installAccessibilityObservers()
@@ -364,13 +378,16 @@ final public class PTTabBarView: UIView {
     // 中文：允许新调用方注入稳定外观，同时保持旧初始化方法不变。
     public init(frame: CGRect, appearance: PTTabBarAppearance) {
         self.appearanceSnapshot = appearance
+        self.selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
         super.init(frame: frame)
         setupUI()
         installAccessibilityObservers()
     }
 
     required init?(coder: NSCoder) {
-        self.appearanceSnapshot = .legacyDefault
+        let appearance = PTTabBarAppearance.legacyDefault
+        self.appearanceSnapshot = appearance
+        self.selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
         super.init(coder: coder)
         setupUI()
         installAccessibilityObservers()
@@ -526,9 +543,11 @@ final public class PTTabBarView: UIView {
     public override func layoutSubviews() {
         super.layoutSubviews()
         if adaptiveAxis == .horizontalClassic, minimizedCenterView.superview == nil,
-           lastHorizontalMetrics != horizontalMetrics || lastHorizontalInset != resolvedHorizontalInset {
+           lastHorizontalMetrics != horizontalMetrics || lastHorizontalInset != resolvedHorizontalInset ||
+            lastCenterButtonSize != resolvedCenterButtonSize {
             lastHorizontalMetrics = horizontalMetrics
             lastHorizontalInset = resolvedHorizontalInset
+            lastCenterButtonSize = resolvedCenterButtonSize
             cancelSelectionPreview()
             applyAdaptiveAxisLayout()
         }
@@ -640,7 +659,7 @@ final public class PTTabBarView: UIView {
                     } else {
                         $0.centerY.equalTo(self.snp.top)
                     }
-                    $0.size.equalTo(appearanceSnapshot.layout.tabbarCenterButtonSize)
+                    $0.size.equalTo(resolvedCenterButtonSize)
                 }
                 centerButton.viewCorner(radius: appearanceSnapshot.layout.tabbarCenterButtonSize / 2)
 
@@ -712,7 +731,7 @@ final public class PTTabBarView: UIView {
                 centerButton.snp.remakeConstraints { make in
                     make.centerX.equalToSuperview()
                     make.centerY.equalToSuperview()
-                    make.size.equalTo(appearanceSnapshot.layout.tabbarCenterButtonSize)
+                    make.size.equalTo(resolvedCenterButtonSize)
                 }
                 rightStackView.snp.remakeConstraints { make in
                     make.left.right.equalToSuperview()
@@ -754,7 +773,7 @@ final public class PTTabBarView: UIView {
                 } else {
                     $0.centerY.equalTo(self.snp.top)
                 }
-                $0.size.equalTo(appearanceSnapshot.layout.tabbarCenterButtonSize)
+                $0.size.equalTo(resolvedCenterButtonSize)
             }
             rightStackView.snp.remakeConstraints {
                 $0.right.equalToSuperview()
@@ -860,9 +879,16 @@ final public class PTTabBarView: UIView {
         var config = PTBadgeConfiguration()
         config.canDragToDelete = badgeCanDrag
 
-        config.anchor = .topTrailing
-        // Resolve against the current media host's visible region after every layout,
-        // rather than baking the initial media width into an absolute offset.
+        let badgeWidth = PTBadgeMetrics.size(for: content, configuration: config).width
+        let contentWidth = item.resolvedContentSize.width
+        switch content {
+        case .text: config.centerOffset = CGPoint(x: contentWidth - badgeWidth / 4, y: 7)
+        case .redDot, .number: config.centerOffset = CGPoint(x: contentWidth + badgeWidth / 2, y: 7)
+        }
+        let policy = appearanceSnapshot.layout.adaptiveConfiguration
+        if policy.adapts && policy.allowsBadgeRepositioning {
+            config.anchor = .topTrailing
+        }
         item.imageContent.badgeConfig = config
         item.imageContent.showBadge(content, animation: animationType)
         if dynamicConfigs.indices.contains(index) {
@@ -1182,6 +1208,24 @@ final public class PTTabBarView: UIView {
         rightStackView.isHidden = !split
         centerNameLabel.isHidden = centerTitle.isEmpty
         applyAdaptiveAxisLayout()
+    }
+
+    public override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard gestureRecognizer === selectionPanGesture else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
+        guard selectionAnimationConfiguration.allowsInteractiveDragging,
+              appearanceSnapshot.layout.tabSelectedMetail, adaptiveAxis == .horizontalClassic,
+              minimizedCenterView.superview == nil, dynamicVisibleRealIndices.isEmpty,
+              !dynamicMenuOpen, !isHidden,
+              let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+        let velocity = pan.velocity(in: self)
+        guard abs(velocity.x) > abs(velocity.y) else { return false }
+        let point = pan.location(in: self)
+        let start = CGPoint(x: point.x - pan.translation(in: self).x,
+                            y: point.y - pan.translation(in: self).y)
+        return items.contains { item in
+            !item.isHidden && item.alpha > 0.01 &&
+            item.bounds.contains(convert(start, to: item))
+        }
     }
 
     // MARK: - HitTest (支持凸起点击)
