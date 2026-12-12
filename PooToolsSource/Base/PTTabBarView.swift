@@ -310,6 +310,7 @@ final public class PTTabBarView: UIView {
     let selectionFusionView = UIVisualEffectView()
     let selectionTrailView = UIVisualEffectView()
     var selectionTransitionPending = false
+    var selectionRequestGeneration: UInt = 0
     var selectionPressActive = false
     var selectionReleaseVelocity: CGFloat = 0
     var selectionTargetFrame: CGRect?
@@ -1370,8 +1371,9 @@ final public class PTTabBarView: UIView {
         if !badgeCanDrag {
             item.imageContent.isUserInteractionEnabled = true
         }
-        item.imageContent.badgeRemoveCallback = { [weak self] in
-            guard let self, self.items.indices.contains(index) else { return }
+        item.imageContent.badgeRemoveCallback = { [weak self, weak item] in
+            guard let self, let item, self.items.indices.contains(index),
+                  self.items[index] === item else { return }
             if self.dynamicConfigs.indices.contains(index) {
                 _ = self.dynamicBadges.remove(id: self.dynamicConfigs[index].dynamicIdentity,
                                              validIDs: self.dynamicConfigs.map(\.dynamicIdentity))
