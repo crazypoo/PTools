@@ -183,10 +183,14 @@ open class PTRefreshComponent: UIView {
     // 外部塞入的完全自定义视图
     public var customView: UIView?
 
+    // A transition ticket prevents an interrupted animation from resurrecting a finished refresh.
+    fileprivate var transitionGeneration: UInt64 = 0
+
     // 状态机
     public var state: PTRefreshState = .idle {
         didSet {
             guard oldValue != state else { return }
+            transitionGeneration &+= 1
             if state == .pulling && isHapticEnabled {
                 PTFeedbackCenter.shared.emit(.selectionChanged)
             }
@@ -488,9 +492,11 @@ open class PTRefreshComponent: UIView {
     }
     
     public func endRefreshing() {
-        guard state == .refreshing else { return }
+        guard state == .refreshing || state == .willRefresh else { return }
+        let didStart = state == .refreshing
         state = .idle
-        saveCurrentTime()
+        pullingPercent = 0
+        if didStart { saveCurrentTime() }
     }
     
     // 新增：没有更多数据
@@ -506,7 +512,10 @@ open class PTRefreshComponent: UIView {
     
     public func executeAction() {
         currentTask?.cancel()
-        currentTask = Task { @MainActor in
+        let generation = transitionGeneration
+        currentTask = Task { @MainActor [weak self] in
+            guard let self, !Task.isCancelled,
+                  self.state == .refreshing, self.transitionGeneration == generation else { return }
             await self.action()
         }
     }
@@ -544,6 +553,16 @@ open class PTRefreshHeader: PTRefreshComponent {
     }
     
     private var originalContentInsetTop: CGFloat = 0
+
+    /// Apply the host's layout inset without removing the active refresh contribution.
+    public func updateBaseContentInsetTop(_ inset: CGFloat) {
+        guard let scrollView, inset.isFinite else { return }
+        originalContentInsetTop = inset
+        let isActive = state == .refreshing || state == .willRefresh
+        let target = inset + (isActive ? componentHeight : 0)
+        if scrollView.contentInset.top != target { scrollView.contentInset.top = target }
+    }
+
     private var componentHeight: CGFloat { customDimension ?? PTRefreshConfig.shared.header.dimension }
     
     public override func setupUI() {
@@ -587,6 +606,7 @@ open class PTRefreshHeader: PTRefreshComponent {
             // 🌟 极简原生模式排版：菊花独占中心
             activityIndicator.center = CGPoint(x: bounds.midX, y: bounds.midY)
             activityIndicator.hidesWhenStopped = false // 依靠 pullingPercent 处理渐变
+            if state == .idle && scrollView?.isDragging != true { activityIndicator.alpha = 0 }
         }
     }
     
@@ -613,7 +633,16 @@ open class PTRefreshHeader: PTRefreshComponent {
         
         let offsetY = scrollView.contentOffset.y
         let happenOffsetY = -originalContentInsetTop + ignoredContentInsetTop
+        // A programmatic scroll or diffable snapshot must not expose the idle spinner.
+        if !scrollView.isDragging && state != .pulling {
+            self.pullingPercent = 0
+            if !(customShowText ?? PTRefreshConfig.shared.header.showText) {
+                activityIndicator.alpha = 0
+            }
+            return
+        }
         if offsetY >= happenOffsetY {
+            if state == .pulling { state = .idle }
             self.pullingPercent = 0.0
             return
         }
@@ -639,9 +668,9 @@ open class PTRefreshHeader: PTRefreshComponent {
         super.pullingPercentDidChange(percent: percent)
         
         let showText = customShowText ?? PTRefreshConfig.shared.header.showText
-        if !showText && state != .refreshing {
-            // 在极简模式下，菊花随着手指下拉慢慢浮现、放大
-            activityIndicator.alpha = percent
+        if !showText && (state == .idle || state == .pulling) {
+            // Only a real drag may expose the stopped indicator.
+            activityIndicator.alpha = scrollView?.isDragging == true ? max(0, min(1, percent)) : 0
             let scale = max(0.5, min(1.0, percent)) // 从 0.5 放大到 1.0
             activityIndicator.transform = CGAffineTransform(scaleX: scale, y: scale)
         }
@@ -659,19 +688,25 @@ open class PTRefreshHeader: PTRefreshComponent {
         switch newState {
         case .idle, .noMoreData:
             activityIndicator.stopAnimating()
+            if !showText { activityIndicator.alpha = 0 }
+            pullingPercent = 0
             if oldState == .refreshing || oldState == .willRefresh {
                 UIView.animate(
-                    withDuration: duration, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 0.5, options: [.allowUserInteraction, .curveEaseInOut]
+                    withDuration: duration, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 0.5, options: [.allowUserInteraction, .curveEaseInOut, .beginFromCurrentState]
                 ) {
                     scrollView.contentInset.top = self.originalContentInsetTop
-                    // 如果是极简模式，缩回时菊花淡出
-                    if !showText { self.activityIndicator.alpha = 0.0 }
+                    let top = -scrollView.adjustedContentInset.top
+                    if !scrollView.isDragging && scrollView.contentOffset.y < top {
+                        scrollView.contentOffset.y = top
+                    }
+                    if !showText { self.activityIndicator.alpha = 0 }
                 }
             }
             
         case .pulling:
             break
         case .willRefresh:
+            let generation = transitionGeneration
             UIView.animate(
                 withDuration: duration - 0.1, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 1.0, options: [.allowUserInteraction, .curveEaseInOut]
             ) {
@@ -679,6 +714,8 @@ open class PTRefreshHeader: PTRefreshComponent {
                 scrollView.contentInset.top = top
                 scrollView.contentOffset.y = -top
             } completion: { _ in
+                guard self.state == .willRefresh, self.transitionGeneration == generation,
+                      self.scrollView === scrollView else { return }
                 self.state = .refreshing
             }
             
@@ -811,9 +848,12 @@ public final class PTRefreshFooter: PTRefreshComponent {
             break
             
         case .willRefresh:
+            let generation = transitionGeneration
             UIView.animate(withDuration: duration - 0.1, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 1.0, options: [.allowUserInteraction, .curveEaseInOut], animations: {
                 scrollView.contentInset.bottom = self.originalContentInsetBottom + self.componentHeight
             }) { _ in
+                guard self.state == .willRefresh, self.transitionGeneration == generation,
+                      self.scrollView === scrollView else { return }
                 self.state = .refreshing
             }
             
@@ -969,9 +1009,12 @@ public final class PTRefreshTrailer: PTRefreshComponent {
             break
             
         case .willRefresh:
+            let generation = transitionGeneration
             UIView.animate(withDuration: duration - 0.1, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 1.0, options: [.allowUserInteraction, .curveEaseInOut], animations: {
                 scrollView.contentInset.right = self.originalContentInsetRight + self.componentWidth
             }) { _ in
+                guard self.state == .willRefresh, self.transitionGeneration == generation,
+                      self.scrollView === scrollView else { return }
                 self.state = .refreshing
             }
             
@@ -1085,11 +1128,14 @@ public final class PTRefreshLeftHeader: PTRefreshComponent {
             break
             
         case .willRefresh:
+            let generation = transitionGeneration
             UIView.animate(withDuration: duration - 0.1, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 1.0, options: [.allowUserInteraction, .curveEaseInOut], animations: {
                 let left = self.originalContentInsetLeft + self.componentWidth
                 scrollView.contentInset.left = left
                 scrollView.contentOffset.x = -left
             }) { _ in
+                guard self.state == .willRefresh, self.transitionGeneration == generation,
+                      self.scrollView === scrollView else { return }
                 self.state = .refreshing
             }
             
@@ -1394,11 +1440,14 @@ public final class PTRefreshAutoFooter: PTRefreshComponent {
             
         case .refreshing:
             // 自动加载时，固定底部留白并启动请求
+            let generation = transitionGeneration
             activityIndicator.startAnimating()
             UIView.animate(withDuration: duration, delay: 0, usingSpringWithDamping: damping, initialSpringVelocity: 1.0, options: [.allowUserInteraction, .curveEaseInOut], animations: {
                 scrollView.contentInset.bottom = self.originalContentInsetBottom + self.componentHeight
             }) { _ in
                 // 确保动画定型后再执行回调
+                guard self.state == .refreshing, self.transitionGeneration == generation,
+                      self.scrollView === scrollView else { return }
                 self.executeAction()
             }
             
@@ -1420,33 +1469,23 @@ public extension UIScrollView {
    @objc func pt_endMJRefresh() {
         
        if let header = self.pt.header {
-           if header.state == .refreshing {
-               header.endRefreshing()
-           }
+           header.endRefreshing()
        }
        
        if let footer = self.pt.footer {
-           if footer.state == .refreshing {
-               footer.endRefreshing()
-           }
+           footer.endRefreshing()
        }
        
        if let trailer = self.pt.trailer {
-           if trailer.state == .refreshing {
-               trailer.endRefreshing()
-           }
+           trailer.endRefreshing()
        }
        
        if let leftHeader = self.pt.leftHeader {
-           if leftHeader.state == .refreshing {
-               leftHeader.endRefreshing()
-           }
+           leftHeader.endRefreshing()
        }
        
        if let autoFooter = self.pt.autoFooter {
-           if autoFooter.state == .refreshing {
-               autoFooter.endRefreshing()
-           }
+           autoFooter.endRefreshing()
        }
     }
 }
