@@ -24,6 +24,18 @@ public typealias PTCellMenuItemsTapCallBack = (_ indexPath:IndexPath,_ cellModel
     case callerControlled, preservePosition, bottomIfNear, alwaysBottom
 }
 
+public struct PTChatReceiptBatchResult: Sendable {
+    public internal(set) var changed = Set<String>()
+    public internal(set) var unchanged = Set<String>()
+    public internal(set) var missing = Set<String>()
+    public internal(set) var ambiguous = Set<String>()
+    public internal(set) var ineligible = Set<String>()
+}
+
+@objc public enum PTChatPaginationState: Int {
+    case idle, loading, exhausted, failed
+}
+
 @MainActor
 public struct PTChatVisibleMessage {
     public let identity: String
@@ -52,6 +64,9 @@ public class PTChatView: UIView {
     private var visibleSince: [String: TimeInterval] = [:]
     private var reportedVisible = Set<String>()
     public var scrollPolicy: PTChatScrollPolicy = .callerControlled
+    public var paginationEnabled = false
+    public private(set) var paginationState: PTChatPaginationState = .idle
+    private var paginationGeneration: UInt64 = 0
     public var visibilityEnabled = false { didSet { refreshVisibleMessages() } }
     public var visibilityActive = true { didSet { refreshVisibleMessages() } }
     public var minimumVisibleFraction: CGFloat = 0.5
@@ -158,29 +173,10 @@ public class PTChatView: UIView {
                 
                 switch cellModel.messageType {
                 case .Text:
-                    if let msgContent = cellModel.msgContent as? String {
-                        
-                        var dataContentFont:UIFont!
-                        if cellModel.isOutgoing(ownerId: config.imOwnerId) {
-                            dataContentFont = config.textMeMessageFont
-                        } else {
-                            dataContentFont = config.textOtherMessageFont
-                        }
-                        
-                        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont,lineSpacing: config.textLineSpace,width: contentMaxWidth).height + 40
-                        
-                        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: contentMaxWidth,lineSpacing: config.textLineSpace)
-                        if contentNumberOfLines <= 1 {
-                            contentHeight = config.contentBaseHeight
-                        }
-                    
-                        var nameContentTotal = nameHeight + contentHeight + readStatusHeight
-                        if nameContentTotal < config.messageUserIconSize {
-                            nameContentTotal = config.messageUserIconSize
-                        }
-                        
-                        cellHeight = nameContentTotal + timeHeight + spaceHeight + config.userIconTopSpacing
-                    }
+                    let metrics = config.textMetrics(for: cellModel.msgContent as? String ?? "",
+                        outgoing: cellModel.isOutgoing(ownerId: config.imOwnerId), containerWidth: containerWidth)
+                    cellHeight = config.messageHeight(for: cellModel, contentHeight: metrics.height,
+                                                       isLastOutgoing: lastReceiptID == cellModel.diffId)
                 case .Map:
                     let mapHeight = config.mapMessageImageHeight
                     cellHeight = timeHeight + nameHeight + mapHeight + spaceHeight + readStatusHeight + config.userIconTopSpacing
@@ -303,6 +299,15 @@ public class PTChatView: UIView {
 
             cell.listManagesSendTimeout = self.configuration.managesSendTimeouts
             cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
+            cell.sendMessageError = { [weak self] errorModel in
+                self?.resendMessage(cellModel: errorModel, indexPath: indexPath)
+            }
+            cell.sendExp = { [weak self, weak cell] expModel in
+                guard expModel.messageStatus == .Sending,
+                      self?.message(withIdentity: expModel.diffId) === expModel else { return }
+                expModel.messageStatus = .Error
+                if cell?.outputModel === expModel { cell?.checkCellSendStatus(cellModel: expModel) }
+            }
             if itemRow.ID == PTChatTextCell.ID, let textCell = cell as? PTChatTextCell {
                 textCell.cellModel = cellModel
                 textCell.chinaPhoneCallback = { [weak self] text in
@@ -352,15 +357,6 @@ public class PTChatView: UIView {
                 fileCell.cellModel = cellModel
             }
 
-            cell.sendMessageError = { [weak self] errorModel in
-                self?.resendMessage(cellModel: errorModel, indexPath: indexPath)
-            }
-            cell.sendExp = { [weak self, weak cell] expModel in
-                guard expModel.messageStatus == .Sending,
-                      self?.currentIndexPath(for: expModel) != nil else { return }
-                expModel.messageStatus = .Error
-                if cell?.outputModel === expModel { cell?.checkCellSendStatus(cellModel: expModel) }
-            }
 
             // English: Remove interactions from the previous model before installing the current model's gestures.
             // Español: Elimina las interacciones del modelo anterior antes de instalar los gestos del modelo actual.
@@ -409,7 +405,12 @@ public class PTChatView: UIView {
         }
         view.headerRefreshTask = { [weak self] in
             PTMainActorBridge.perform { [weak self] in
-                self?.headerLoadReadyHandler?()
+                guard let self else { return }
+                if self.paginationEnabled && self.beginPagination() == nil {
+                    self.listCollection.endRefresh()
+                    return
+                }
+                self.headerLoadReadyHandler?()
             }
         }
         return view
@@ -435,6 +436,7 @@ public class PTChatView: UIView {
     public func applyConfiguration(_ configuration: PTChatConfig) {
         let anchor = captureScrollAnchor()
         self.configuration = configuration
+        configuration.clearMessageLayoutCache()
         listCollection.invalidateRuntimeLayout()
         listCollection.reloadVisibleContent { [weak self] in
             self?.restoreScrollAnchor(anchor)
@@ -443,11 +445,40 @@ public class PTChatView: UIView {
         requestTimeoutReschedule()
     }
 
+    @discardableResult
+    public func beginPagination() -> NSNumber? {
+        guard paginationState != .loading, paginationState != .exhausted else { return nil }
+        paginationGeneration &+= 1
+        paginationState = .loading
+        return NSNumber(value: paginationGeneration)
+    }
+
+    public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool) {
+        guard paginationState == .loading, generation.uint64Value == paginationGeneration else { return }
+        paginationState = succeeded ? (hasMore ? .idle : .exhausted) : .failed
+        listCollection.endRefresh()
+    }
+
+    public func cancelPagination() {
+        paginationGeneration &+= 1
+        paginationState = .idle
+        listCollection.endRefresh()
+    }
+
+    public var currentPaginationGeneration: NSNumber { NSNumber(value: paginationGeneration) }
+
     private func installActivityObservers() {
         NotificationCenter.default.addObserver(self, selector: #selector(chatActivityChanged(_:)),
                                                name: UIApplication.willResignActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(chatActivityChanged(_:)),
                                                name: UIApplication.didBecomeActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(chatMemoryWarning(_:)),
+                                               name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+    }
+
+    @objc private func chatMemoryWarning(_ notification: Notification) {
+        configuration.clearMessageLayoutCache()
+        listCollection.clearLayoutCaches()
     }
 
     @objc private func chatActivityChanged(_ notification: Notification) {
@@ -706,6 +737,11 @@ public class PTChatView: UIView {
         }
     }
 
+    @nonobjc public func replaceMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) {
+        chatDataArr = messages
+        viewReloadData(loadFinish: completion)
+    }
+
     @nonobjc public func removeMessage(identity: String, completion: PTCollectionCallback? = nil) {
         chatDataArr.removeAll { $0.diffId == identity }
         viewReloadData(loadFinish: completion)
@@ -759,23 +795,33 @@ public class PTChatView: UIView {
     @discardableResult
     @nonobjc public func updateReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                            authoritative: Bool = false) -> Set<String> {
+        applyReadReceipts(receipts, authoritative: authoritative).changed
+    }
+
+    /// Detailed batch outcome distinguishes absent, ambiguous and unchanged targets.
+    @discardableResult
+    @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt],
+                                          authoritative: Bool = false) -> PTChatReceiptBatchResult {
         let groups = Dictionary(grouping: chatDataArr.filter { !$0.msgId.isEmpty }, by: \.msgId)
         let config = configuration
         let lastID = lastOutgoingReceiptID
-        var changed = Set<String>()
+        var result = PTChatReceiptBatchResult()
         var changedModels: [PTChatListModel] = []
         var layoutChanged = false
         for (id, receipt) in receipts {
-            guard let group = groups[id], group.count == 1, let model = group.first,
-                  model.supportsReadReceipt else { continue }
+            guard let group = groups[id] else { result.missing.insert(id); continue }
+            guard group.count == 1, let model = group.first else { result.ambiguous.insert(id); continue }
+            guard model.supportsReadReceipt else { result.ineligible.insert(id); continue }
             let last = lastID == model.diffId
             let before = config.readStatusHeight(for: model, isLastOutgoing: last)
-            guard model.applyReadReceipt(receipt, authoritative: authoritative) else { continue }
-            changed.insert(id)
+            guard model.applyReadReceipt(receipt, authoritative: authoritative) else {
+                result.unchanged.insert(id); continue
+            }
+            result.changed.insert(id)
             changedModels.append(model)
             layoutChanged = layoutChanged || before != config.readStatusHeight(for: model, isLastOutgoing: last)
         }
-        guard !changed.isEmpty else { return changed }
+        guard !result.changed.isEmpty else { return result }
         let identities = Set(changedModels.map(\.diffId))
         for section in listCollection.collectionSectionDatas {
             for row in section.rows ?? [] where identities.contains(row.diffId) {
@@ -791,7 +837,7 @@ public class PTChatView: UIView {
             listCollection.invalidateRuntimeLayout()
             restoreScrollAnchor(anchor)
         }
-        return changed
+        return result
     }
 
     /// Reapply explicit legacy/global configuration changes to visible status chrome and layout.
@@ -833,6 +879,9 @@ public class PTChatView: UIView {
             let rows:[PTRows] = chatDataArr.compactMap { value in
                 let diffIdentifier = value.diffId
                 guard seen.insert(diffIdentifier).inserted else {
+                    #if DEBUG
+                    PTNSLogConsole("MessageKit rejected duplicate stable identity (redacted)")
+                    #endif
                     duplicateIdentityHandler?(diffIdentifier)
                     return nil
                 }
@@ -858,7 +907,8 @@ public class PTChatView: UIView {
             }
             let section = PTSection(identifier: chatSectionIdentifier, rows: rows)
             sections.append(section)
-            listCollection.showCollectionDetail(collectionData: sections,finishTask: finish)
+            listCollection.showCollectionDetail(collectionData: sections,
+                reconfigureUnchanged: !configuration.skipsUnchangedMessageReconfigure, finishTask: finish)
         } else {
             listCollection.clearAllData(finishTask: finish)
         }

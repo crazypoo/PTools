@@ -20,15 +20,18 @@ class PTTestChatViewController: PTBaseViewController {
     fileprivate var olderChatTimeSteam:String = ""
 
     lazy var chatContent:PTChatView = {
-        let view = PTChatView()
+        let config = PTChatConfig()
+        config.imOwnerId = "46709394"
+        config.span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        config.managesSendTimeouts = true
+        config.skipsUnchangedMessageReconfigure = true
+        let view = PTChatView(configuration: config)
         view.listBottomOffset = CGFloat.kTabbarSaveAreaHeight
         view.headerLoadReadyHandler = {
             Task { @MainActor in
-                self.testModel().enumerated().forEach { index,value in
-                    self.chatContent.chatDataArr.insert(value, at: 0)
+                self.chatContent.prependMessages(self.testModel()) { _ in
+                    self.chatContent.listCollection.endRefresh()
                 }
-                self.chatContent.listCollection.endRefresh()
-                self.chatContent.viewReloadData()
             }
         }
         view.resendMessageHandler = { cellModel,indexPath in
@@ -219,6 +222,17 @@ class PTTestChatViewController: PTBaseViewController {
         return samples
     }
     
+    @objc private func cycleReceiptMode() {
+        let config = chatContent.configuration
+        switch config.readStatusDisplayMode {
+        case .text: config.readStatusDisplayMode = .icon
+        case .icon: config.readStatusDisplayMode = .iconAndText
+        case .iconAndText: config.readStatusDisplayMode = .hidden
+        case .hidden: config.readStatusDisplayMode = .text
+        }
+        chatContent.refreshReadStatusConfiguration()
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
     }
@@ -226,17 +240,19 @@ class PTTestChatViewController: PTBaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        pt_Title = "123123123123123123"
+        pt_Title = "MessageKit Lab"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Receipt", style: .plain,
+            target: self, action: #selector(cycleReceiptMode))
         let customerTag = PTMessageTextCustomAttTagModel()
         customerTag.tag = "\\标签\\b"
         
-        PTChatConfig.share.customerTagModels = [customerTag]
-        PTChatConfig.share.imOwnerId = "46709394"
-        PTChatConfig.share.span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
-        PTChatConfig.share.readStatusVisibility = .outgoingOnly
-        PTChatConfig.share.readStatusDisplayMode = .iconAndText
-        PTChatConfig.share.showReadTime = true
-        PTChatConfig.share.showReadCount = true
+        chatContent.configuration.customerTagModels = [customerTag]
+        chatContent.configuration.imOwnerId = "46709394"
+        chatContent.configuration.span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        chatContent.configuration.readStatusVisibility = .outgoingOnly
+        chatContent.configuration.readStatusDisplayMode = .iconAndText
+        chatContent.configuration.showReadTime = true
+        chatContent.configuration.showReadCount = true
         chatContent.visibilityEnabled = true
         chatContent.visibleMessagesHandler = { messages in
             PTNSLogConsole("Visible receipt candidates: \(messages.count)")
@@ -261,7 +277,7 @@ class PTTestChatViewController: PTBaseViewController {
         bindScrollView(chatContent.listCollection.contentCollectionView)
         PTGCDManager.shared.delayOnMain(time: 3) { [weak self] in
             guard let self else { return }
-            let ids = self.chatContent.chatDataArr.filter { $0.belongToMe && $0.readStatus == .unread }.map(\.msgId)
+            let ids = self.chatContent.chatDataArr.filter { $0.isOutgoing(ownerId: self.chatContent.configuration.imOwnerId) && $0.readStatus == .unread }.map(\.msgId)
             self.chatContent.updateReadStatus(messageIds: ids, status: .read)
         }
         

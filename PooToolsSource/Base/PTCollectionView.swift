@@ -864,6 +864,16 @@ extension PTCollectionView {
                                                 animated: Bool = true,
                                                 animation: PTDiffAnimation = .default,
                                                 finishTask:PTCollectionCallback? = nil) {
+        showCollectionDetail(collectionData: collectionData, animated: animated, animation: animation,
+                             reconfigureUnchanged: true, finishTask: finishTask)
+    }
+
+    /// Opt-in revision-based reconfiguration for clients with immutable row revisions.
+    @MainActor public func showCollectionDetail(collectionData: [PTSection],
+                                               animated: Bool = true,
+                                               animation: PTDiffAnimation = .default,
+                                               reconfigureUnchanged: Bool,
+                                               finishTask: PTCollectionCallback? = nil) {
         guard validateSections(collectionData) else {
             finishTask?(collectionView)
             return
@@ -879,6 +889,13 @@ extension PTCollectionView {
             let previousSnapshot = self.diffableDataSource.snapshot()
             let previousSectionIdentifiers = Set(previousSnapshot.sectionIdentifiers.map(\.identifier))
             let previousRowIdentifiers = Set(previousSnapshot.itemIdentifiers.map(\.diffId))
+            var previousVersions: [String: (Int, String)] = [:]
+            if !reconfigureUnchanged {
+                for identifier in previousSnapshot.itemIdentifiers {
+                    let row = self.resolvedRow(identifier)
+                    previousVersions[identifier.diffId] = (row.diffHash, row.reuseID)
+                }
+            }
             #if DEBUG
             let nextSectionIdentifiers = Set(collectionData.map(\.identifier))
             let nextRowIdentifiers = Set(collectionData.flatMap { $0.rows ?? [] }.map(\.diffId))
@@ -906,7 +923,11 @@ extension PTCollectionView {
             for section in collectionData {
                 if let rows = section.rows, !rows.isEmpty {
                     snapshot.appendItems(rows, toSection: section)
-                    rowsToReconfigure.append(contentsOf: rows.filter { previousRowIdentifiers.contains($0.diffId) })
+                    rowsToReconfigure.append(contentsOf: rows.filter { row in
+                        guard previousRowIdentifiers.contains(row.diffId) else { return false }
+                        guard !reconfigureUnchanged, let previous = previousVersions[row.diffId] else { return true }
+                        return previous.0 != row.diffHash || previous.1 != row.reuseID
+                    })
                 }
             }
 

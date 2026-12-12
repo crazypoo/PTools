@@ -51,6 +51,34 @@ public class PTChatTextCell: PTChatBaseCell {
         setupView()
     }
 
+    private var lastContentContainerWidth: CGFloat = 0
+
+    public override func prepareForReuse() {
+        super.prepareForReuse()
+        activeLabel.text = nil
+        cellModel = nil
+        lastContentContainerWidth = 0
+        hashtagCallback = nil; mentionCallback = nil; chinaPhoneCallback = nil
+        urlCallback = nil; customCallback = nil
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let model = cellModel, contentView.bounds.width > 0 else { return }
+        let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
+        guard abs(width - lastContentContainerWidth) > 0.5 else { return }
+        updateTextLayout(for: model)
+    }
+
+    private func updateTextLayout(for model: PTChatListModel) {
+        let width = PTChatBaseCell.adaptiveContainerWidth(for: contentView)
+        lastContentContainerWidth = width
+        let metrics = chatConfiguration.textMetrics(for: model.msgContent as? String ?? "",
+            outgoing: model.isOutgoing(ownerId: chatConfiguration.imOwnerId), containerWidth: width)
+        setupConstraints(for: model, contentHeight: metrics.height, contentWidth: metrics.width,
+                         contentNumberOfLines: metrics.lineCount)
+    }
+
     private func setupView() {
         dataContent.addSubview(activeLabel)
     }
@@ -132,27 +160,16 @@ public class PTChatTextCell: PTChatBaseCell {
     }
 
     func dataContentSets(cellModel: PTChatListModel) {
-        guard let msgContent = cellModel.msgContent as? String else { return }
+        let msgContent = cellModel.msgContent as? String ?? ""
         
         let isOwner = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId)
         let dataContentFont = isOwner ? self.chatConfiguration.textMeMessageFont : self.chatConfiguration.textOtherMessageFont
-        let textEdges = isOwner ? self.chatConfiguration.textOwnerContentEdges.left + self.chatConfiguration.textOwnerContentEdges.right : self.chatConfiguration.textOtherContentEdges.left + self.chatConfiguration.textOtherContentEdges.right
-        let maxContentWidth = chatConfiguration.availableContentWidth(containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))
-        
-        let contentNumberOfLines = msgContent.numberOfLines(font: dataContentFont, labelShowWidth: maxContentWidth, lineSpacing: self.chatConfiguration.textLineSpace)
-        var contentHeight = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: self.chatConfiguration.textLineSpace, width: maxContentWidth).height + 40
-        if contentNumberOfLines <= 1 {
-            contentHeight = self.chatConfiguration.contentBaseHeight
-        }
-        
-        let contentWidth = UIView.sizeFor(string: msgContent, font: dataContentFont, lineSpacing: self.chatConfiguration.textLineSpace, height: self.chatConfiguration.contentBaseHeight).width + textEdges + 5
-        
         let titleColor = isOwner ? self.chatConfiguration.textMeMessageColor : self.chatConfiguration.textOtherMessageColor
         dataContentStatusView.setBackgroundImage(isOwner ? self.chatConfiguration.chatMeBubbleImage.resizeImage() : self.chatConfiguration.chatOtherBubbleImage.resizeImage(), for: .normal)
         dataContentStatusView.setBackgroundImage(isOwner ? self.chatConfiguration.chatMeHighlightedBubbleImage.resizeImage() : self.chatConfiguration.chatOtherHighlightedBubbleImage.resizeImage(), for: .highlighted)
 //        dataContentStatusView.contentEdgeInsets = isOwner ? self.chatConfiguration.textOwnerContentEdges : self.chatConfiguration.textOtherContentEdges
 
-        setupConstraints(for: cellModel, contentHeight: contentHeight, contentWidth: contentWidth, contentNumberOfLines: contentNumberOfLines)
+        updateTextLayout(for: cellModel)
 
         configureActiveLabel(activeLabel, with: cellModel, msgContent: msgContent, font: dataContentFont, titleColor: titleColor)
         handleCustomTags(for: activeLabel, with: cellModel)

@@ -45,6 +45,12 @@ public final class PTMessageTextCustomAttTagModel {
     case text, icon, iconAndText, hidden
 }
 
+public struct PTChatTextMetrics {
+    public let width: CGFloat
+    public let height: CGFloat
+    public let lineCount: Int
+}
+
 @MainActor
 public struct PTChatReceiptPresentation {
     public let text: String?
@@ -177,8 +183,53 @@ public class PTChatConfig: NSObject {
     public var managesSendTimeouts = false
     public var retryInPlace = false
     public var stopVoiceOnEndDisplay = true
+    public var skipsUnchangedMessageReconfigure = false
     @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)?
     @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)?
+
+    private struct TextMeasureKey: Hashable {
+        let text: String
+        let font: String
+        let pointSize: CGFloat
+        let width: CGFloat
+        let spacing: CGFloat
+        let left: CGFloat
+        let right: CGFloat
+        let top: CGFloat
+        let bottom: CGFloat
+        let minimum: CGFloat
+    }
+    private var textMetricsCache: [TextMeasureKey: PTChatTextMetrics] = [:]
+
+    public func clearMessageLayoutCache() { textMetricsCache.removeAll(keepingCapacity: false) }
+
+    /// Shared bounded measurement used by both the built-in cell and list layout.
+    @nonobjc public func textMetrics(for text: String, outgoing: Bool,
+                                      containerWidth: CGFloat) -> PTChatTextMetrics {
+        let font = outgoing ? textMeMessageFont : textOtherMessageFont
+        let edges = outgoing ? textOwnerContentEdges : textOtherContentEdges
+        let available = availableContentWidth(containerWidth: containerWidth)
+        let key = TextMeasureKey(text: text, font: font.fontName, pointSize: font.pointSize,
+                                 width: available, spacing: textLineSpace, left: edges.left,
+                                 right: edges.right, top: edges.top, bottom: edges.bottom,
+                                 minimum: contentBaseHeight)
+        if let value = textMetricsCache[key] { return value }
+        let horizontal = max(0, edges.left + edges.right)
+        let measureWidth = max(1, available - horizontal)
+        let lines = max(1, text.numberOfLines(font: font, labelShowWidth: measureWidth, lineSpacing: textLineSpace))
+        let height = lines <= 1 ? max(contentBaseHeight, ceil(font.lineHeight))
+            : max(contentBaseHeight, UIView.sizeFor(string: text, font: font,
+                    lineSpacing: textLineSpace, width: measureWidth).height + max(0, edges.top + edges.bottom))
+        let measured = UIView.sizeFor(string: text, font: font, lineSpacing: textLineSpace,
+                                      height: contentBaseHeight).width + horizontal + 5
+        let width = lines <= 1 ? min(available, max(1, measured)) : available
+        let value = PTChatTextMetrics(width: width, height: height, lineCount: lines)
+        if text.utf8.count <= 4096 {
+            if textMetricsCache.count >= 256 { textMetricsCache.removeAll(keepingCapacity: true) }
+            textMetricsCache[key] = value
+        }
+        return value
+    }
 
     /// A complete content height with the same common chrome used by standard messages.
     @nonobjc public func messageHeight(for model: PTChatListModel, contentHeight: CGFloat,
@@ -202,7 +253,7 @@ public class PTChatConfig: NSObject {
         guard showReadStatus, readStatusDisplayMode != .hidden, model.supportsReadReceipt,
               readStatusEligibility?(model) ?? true else { return hidden }
         if !legacy {
-            guard model.isOutgoing(ownerId: imOwnerId),
+            guard !imOwnerId.isEmpty, model.isOutgoing(ownerId: imOwnerId),
                   readStatusVisibility != .lastOutgoingOnly || isLastOutgoing else { return hidden }
             if model.messageStatus == .Sending && hideReadStatusWhenSending { return hidden }
             if model.messageStatus == .Error && hideReadStatusWhenFailed { return hidden }

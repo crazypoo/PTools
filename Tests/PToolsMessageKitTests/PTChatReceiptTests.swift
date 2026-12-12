@@ -62,10 +62,38 @@ final class PTChatReceiptTests: XCTestCase {
         XCTAssertFalse(model.applySendStatus(.Error, attempt: second))
     }
 
+    @MainActor func testConfigurationIsolationAndBatchResults() {
+        let a = PTChatConfig(), b = PTChatConfig()
+        a.imOwnerId = "a"; b.imOwnerId = "b"
+        a.readStatusVisibility = .outgoingOnly; b.readStatusVisibility = .outgoingOnly
+        let model = PTChatListModel(diffIdentifier: "local")
+        model.msgId = "server"; model.creatorId = "a"
+        let view = PTChatView(configuration: a)
+        view.chatDataArr = [model]
+        let result = view.applyReadReceipts(["server": .init(status: .read), "missing": .init(status: .read)])
+        XCTAssertEqual(result.changed, ["server"])
+        XCTAssertEqual(result.missing, ["missing"])
+        XCTAssertGreaterThan(a.readStatusHeight(for: model), 0)
+        XCTAssertEqual(b.readStatusHeight(for: model), 0)
+        XCTAssertTrue(view.configuration === a)
+    }
+
+    @MainActor func testTextMetricsBoundedWidth() {
+        let config = PTChatConfig()
+        let width: CGFloat = 320
+        let a = config.textMetrics(for: "Hello", outgoing: true, containerWidth: width)
+        let b = config.textMetrics(for: "Hello", outgoing: true, containerWidth: width)
+        XCTAssertEqual(a.height, b.height)
+        XCTAssertLessThanOrEqual(a.width, config.availableContentWidth(containerWidth: width))
+        config.clearMessageLayoutCache()
+    }
+
     @MainActor func testLastOutgoingAndSystemVisibility() {
         let model = PTChatListModel()
         let config = PTChatConfig()
         config.readStatusVisibility = .lastOutgoingOnly
+        config.imOwnerId = "me"
+        model.creatorId = "me"
         model.readStatus = .read
         XCTAssertEqual(config.readStatusHeight(for: model, isLastOutgoing: false), 0)
         XCTAssertGreaterThan(config.readStatusHeight(for: model, isLastOutgoing: true), 0)
