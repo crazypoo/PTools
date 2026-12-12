@@ -27,6 +27,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     public var mediaDownloadFinishCallback:PTActionTask?
 
     private var loadGeneration = 0
+    private var downloadGeneration = 0
     private var thumbnailTask: Task<Void, Never>?
 
     public var cellModel: PTChatListModel! {
@@ -72,6 +73,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     public override func prepareForReuse() {
         super.prepareForReuse()
         loadGeneration += 1
+        downloadGeneration += 1
         thumbnailTask?.cancel()
         thumbnailTask = nil
         contentImageView.cancelImageLoad()
@@ -139,6 +141,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     
     private func updateCellModel(cellModel: PTChatListModel) {
         loadGeneration += 1
+        downloadGeneration += 1
         thumbnailTask?.cancel()
         thumbnailTask = nil
         contentImageView.cancelImageLoad()
@@ -234,6 +237,8 @@ public class PTChatMediaCell: PTChatBaseCell {
             self.mediaPlayImageView.isHidden = true
             self.mediaPlayImageView.isUserInteractionEnabled = false
             self.contentImageView.loadImage(contentData: contentURL,
+                                             targetSize: CGSize(width: chatConfiguration.imageMessageImageWidth,
+                                                                height: chatConfiguration.imageMessageImageHeight),
                                              loadFinish: { [weak self] _ in
                                                  guard let self, self.loadGeneration == generation else { return }
                                              })
@@ -279,7 +284,9 @@ public class PTChatMediaCell: PTChatBaseCell {
     private func handlePHAsset(_ asset: PHAsset) {
         self.mediaPlayImageView.isHidden = true
         self.mediaPlayImageView.isUserInteractionEnabled = false
-        self.contentImageView.loadImage(contentData: asset)
+        self.contentImageView.loadImage(contentData: asset,
+            targetSize: CGSize(width: chatConfiguration.imageMessageImageWidth,
+                               height: chatConfiguration.imageMessageImageHeight))
     }
 
     private func videoUrlLoad(url: String, generation: Int) {
@@ -314,12 +321,15 @@ public class PTChatMediaCell: PTChatBaseCell {
     public func mediaDownloadFunction(urlReal:URL) {
         let generation = loadGeneration
         guard loadingView.superview == nil else { return }
+        downloadGeneration += 1
+        let download = downloadGeneration
         loadingView.removeFromSuperview()
         self.loadingView.hubTapCallback = {
             Network.share.suspend(fileUrl: urlReal.absoluteString)
         }
         self.loadingView.mainActorHubTapCallback = { [weak self] in
-            guard let self, self.loadGeneration == generation else { return }
+            guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
+            self.downloadGeneration += 1
             self.loadingView.removeFromSuperview()
             self.mediaPlayImageView.setImage(self.chatConfiguration.mediaDownloadPauseImage, for: .normal)
         }
@@ -330,10 +340,10 @@ public class PTChatMediaCell: PTChatBaseCell {
             }
         }
         PTVideoFileCache.shared.prepareVideo(url: urlReal,progress: { [weak self] _, _, progress in
-            guard let self, self.loadGeneration == generation else { return }
+            guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
             self.loadingView.progress = progress
         }, completion: { [weak self] localURL in
-            guard let self, self.loadGeneration == generation else { return }
+            guard let self, self.loadGeneration == generation, self.downloadGeneration == download else { return }
             self.loadingView.removeFromSuperview()
             self.videoCacheURL = localURL
             self.mediaPlayButtonImageSet()

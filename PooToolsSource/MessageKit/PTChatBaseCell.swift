@@ -51,6 +51,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     /// Injected by PTChatView before binding; standalone cells keep the legacy singleton.
     public var chatConfiguration: PTChatConfig = .share
     private var boundAvatar: String?
+    private var receiptLayoutSignature: String?
     // Data model
     public var outputModel: PTChatListModel!
     
@@ -135,6 +136,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         userIcon.cancelImageLoad()
         userIcon.setImage(nil, for: .normal)
         boundAvatar = nil
+        receiptLayoutSignature = nil
         readStatusLabel.isHidden = true
         readStatusLabel.isSelected = false
         readStatusLabel.setTitle(nil, for: .normal)
@@ -271,7 +273,11 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let leadingInset = visibleRect.minX + PTChatBaseCell.dataContentUserIconInset
         let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + PTChatBaseCell.dataContentUserIconInset
         readStatusLabel.isSelected = cellModel.isRead
-        readStatusLabel.titleLabel?.textAlignment = cellModel.isOutgoing(ownerId: self.chatConfiguration.imOwnerId) ? .right : .left
+        let outgoing = cellModel.isOutgoing(ownerId: chatConfiguration.imOwnerId)
+        readStatusLabel.titleLabel?.textAlignment = outgoing ? .right : .left
+        let signature = "\(visibleRect.integral)|\(outgoing)|\(presentation.height)|\(presentation.spacing)"
+        guard receiptLayoutSignature != signature else { return }
+        receiptLayoutSignature = signature
         readStatusLabel.snp.remakeConstraints { make in
             make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
             make.width.lessThanOrEqualTo(max(1, visibleRect.width - PTChatBaseCell.dataContentUserIconInset * 2))
@@ -361,8 +367,10 @@ open class PTChatBaseCell: PTBaseNormalCell {
         guard date.addingTimeInterval(TimeInterval(chatConfiguration.messageExpTime)) > Date() else { return }
 
         let expirationDate = date.addingTimeInterval(TimeInterval(self.chatConfiguration.messageExpTime))
+        let attempt = outputModel?.sendAttempt
         expirationTask = PTMainActorBridge.after(max(0, expirationDate.timeIntervalSinceNow)) { [weak self] in
-            self?.updateCountDown(to: date)
+            guard let self, self.outputModel?.sendAttempt == attempt else { return }
+            self.updateCountDown(to: date)
         }
     }
 

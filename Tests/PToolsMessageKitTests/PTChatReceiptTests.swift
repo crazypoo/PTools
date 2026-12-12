@@ -78,6 +78,33 @@ final class PTChatReceiptTests: XCTestCase {
         XCTAssertTrue(view.configuration === a)
     }
 
+    @MainActor func testDuplicateIDsAndOffscreenExpiration() {
+        let config = PTChatConfig()
+        config.managesSendTimeouts = true
+        let view = PTChatView(configuration: config)
+        let a = PTChatListModel(diffIdentifier: "a"), b = PTChatListModel(diffIdentifier: "b")
+        a.msgId = "same"; b.msgId = "same"
+        a.beginSendAttempt(at: Date().timeIntervalSince1970 - 1000)
+        view.chatDataArr = [a, b]
+        XCTAssertEqual(view.applyReadReceipts(["same": .init(status: .read)]).ambiguous, ["same"])
+        XCTAssertNil(view.message(withID: "same"))
+        view.rescheduleSendTimeouts()
+        XCTAssertEqual(a.messageStatus, .Error)
+        XCTAssertEqual(b.messageStatus, .Arrived)
+    }
+
+    @MainActor func testPaginationGeneration() {
+        let view = PTChatView()
+        let first = view.beginPagination()!
+        XCTAssertNil(view.beginPagination())
+        view.cancelPagination()
+        let second = view.beginPagination()!
+        view.finishPagination(generation: first, hasMore: false, succeeded: true)
+        XCTAssertEqual(view.paginationState, .loading)
+        view.finishPagination(generation: second, hasMore: false, succeeded: true)
+        XCTAssertEqual(view.paginationState, .exhausted)
+    }
+
     @MainActor func testTextMetricsBoundedWidth() {
         let config = PTChatConfig()
         let width: CGFloat = 320

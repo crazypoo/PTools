@@ -61,6 +61,14 @@ public struct PTChatReceiptPresentation {
     public let spacing: CGFloat
     public let accessibilityText: String?
     public var isHidden: Bool { height == 0 }
+
+    public init(text: String?, image: UIImage?, color: UIColor, font: UIFont,
+                height: CGFloat, spacing: CGFloat = 0, accessibilityText: String? = nil) {
+        self.text = text; self.image = image; self.color = color; self.font = font
+        self.height = height.isFinite ? max(0, height) : 0
+        self.spacing = self.height > 0 && spacing.isFinite ? max(0, spacing) : 0
+        self.accessibilityText = accessibilityText ?? text
+    }
 }
 
 @MainActor
@@ -186,6 +194,7 @@ public class PTChatConfig: NSObject {
     public var skipsUnchangedMessageReconfigure = false
     @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)?
     @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)?
+    @nonobjc public var readStatusPresentationProvider: ((PTChatListModel) -> PTChatReceiptPresentation?)?
 
     private struct TextMeasureKey: Hashable {
         let text: String
@@ -259,6 +268,7 @@ public class PTChatConfig: NSObject {
             if model.messageStatus == .Error && hideReadStatusWhenFailed { return hidden }
             if model.readStatus == .unknown && !showUnknownReadStatus { return hidden }
         }
+        if let custom = readStatusPresentationProvider?(model) { return custom }
         let read = model.readStatus == .read
         let unknown = !legacy && model.readStatus == .unknown
         let displayStatus: PTChatReadStatus = legacy && model.readStatus == .unknown ? .unread : model.readStatus

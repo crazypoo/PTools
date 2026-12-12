@@ -15,6 +15,13 @@ import SnapKit
 @MainActor
 public class PTChatMapCell: PTChatBaseCell {
     public static let ID = "PTChatMapCell"
+    private static let snapshotCache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 48
+        cache.totalCostLimit = 16 * 1024 * 1024
+        return cache
+    }()
+    internal static func clearSnapshotCache() { snapshotCache.removeAllObjects() }
 
     private var mapGeneration = 0
     private var snapshotter: MKMapSnapshotter?
@@ -142,6 +149,12 @@ public class PTChatMapCell: PTChatBaseCell {
         snapshotOptions.pointOfInterestFilter = self.chatConfiguration.showsPointsOfInterest ? .includingAll : .excludingAll
         snapshotOptions.size = CGSize(width: self.chatConfiguration.mapMessageImageWidth,
                                       height: self.chatConfiguration.mapMessageImageHeight)
+        snapshotOptions.traitCollection = traitCollection
+        let key = "\(location2D.latitude)|\(location2D.longitude)|\(span.latitudeDelta)|\(span.longitudeDelta)|\(snapshotOptions.size)|\(chatConfiguration.showBuilding)|\(chatConfiguration.showsPointsOfInterest)|\(traitCollection.userInterfaceStyle.rawValue)|\(traitCollection.displayScale)|\(ObjectIdentifier(pinImage))" as NSString
+        if let cached = Self.snapshotCache.object(forKey: key) {
+            appleMap.image = cached
+            return
+        }
         let snapShotter = MKMapSnapshotter(options: snapshotOptions)
         snapshotter = snapShotter
         snapShotter.start { [weak self] snapshot, error in
@@ -159,10 +172,13 @@ public class PTChatMapCell: PTChatBaseCell {
             point.y += annotationView.centerOffset.y
 
             let renderer = UIGraphicsImageRenderer(size: snapshotOptions.size)
-            self.appleMap.image = renderer.image { _ in
+            let image = renderer.image { _ in
                 snapshot.image.draw(at: .zero)
                 annotationView.image?.draw(at: point)
             }
+            self.appleMap.image = image
+            let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 1
+            Self.snapshotCache.setObject(image, forKey: key, cost: cost)
             if self.snapshotter === snapShotter {
                 self.snapshotter = nil
             }

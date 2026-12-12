@@ -478,6 +478,8 @@ public class PTChatView: UIView {
 
     @objc private func chatMemoryWarning(_ notification: Notification) {
         configuration.clearMessageLayoutCache()
+        PTChatMapCell.clearSnapshotCache()
+        PTChatFileCell.clearFileInfoCache()
         listCollection.clearLayoutCaches()
     }
 
@@ -585,7 +587,7 @@ public class PTChatView: UIView {
     public func rescheduleSendTimeouts() {
         sendTimeoutTask?.cancel()
         sendTimeoutTask = nil
-        guard self.configuration.managesSendTimeouts else { return }
+        guard self.configuration.managesSendTimeouts, foregroundActive else { return }
         let now = Date().timeIntervalSince1970
         let timeout = TimeInterval(self.configuration.messageExpTime)
         var next: TimeInterval?
@@ -664,6 +666,16 @@ public class PTChatView: UIView {
                                                visibleFraction: fraction))
         }
         return result
+    }
+
+    /// Call when the host changes conversation or account scope on a reused view.
+    public func resetVisibilityTracking() {
+        visibilityTask?.cancel()
+        visibilityTask = nil
+        visibleSince.removeAll()
+        reportedVisible.removeAll()
+        visibleMessageSetChanged?([])
+        requestVisibilityRefresh()
     }
 
     public func refreshVisibleMessages() {
@@ -758,7 +770,8 @@ public class PTChatView: UIView {
     private func currentIndexPath(for model: PTChatListModel) -> IndexPath? {
         for (sectionIndex, section) in listCollection.collectionSectionDatas.enumerated() {
             if let row = section.rows?.firstIndex(where: { $0.dataModel === model }) {
-                return IndexPath(item: row, section: sectionIndex)
+                let path = IndexPath(item: row, section: sectionIndex)
+                if listCollection.getRow(at: path)?.dataModel === model { return path }
             }
         }
         return nil

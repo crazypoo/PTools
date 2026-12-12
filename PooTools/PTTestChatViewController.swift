@@ -10,6 +10,40 @@ import UIKit
 import MapKit
 import PooTools
 
+@MainActor
+private final class PTChatDemoCardCell: PTChatBaseCell {
+    static let reuseID = "PTChatDemoCardCell"
+    private let titleLabel = UILabel()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        titleLabel.numberOfLines = 2
+        titleLabel.font = .systemFont(ofSize: 15, weight: .medium)
+        dataContent.addSubview(titleLabel)
+        titleLabel.snp.makeConstraints { make in make.edges.equalToSuperview().inset(12) }
+    }
+    required init?(coder: NSCoder) { fatalError("Programmatic demo cell") }
+
+    func bind(_ model: PTChatListModel) {
+        setBaseSubviews(cellModel: model)
+        titleLabel.text = model.msgContent as? String
+        titleLabel.textColor = .label
+        dataContentStatusView.backgroundColor = .secondarySystemBackground
+        dataContentStatusView.layer.cornerRadius = 12
+        dataContent.snp.remakeConstraints { make in
+            make.top.equalTo(senderNameLabel.snp.bottom)
+            make.height.equalTo(82)
+            make.width.equalTo(min(210, chatConfiguration.availableContentWidth(
+                containerWidth: PTChatBaseCell.adaptiveContainerWidth(for: contentView))))
+            if model.isOutgoing(ownerId: chatConfiguration.imOwnerId) {
+                make.right.equalTo(userIcon.snp.left).offset(-PTChatBaseCell.dataContentUserIconInset)
+            } else {
+                make.left.equalTo(userIcon.snp.right).offset(PTChatBaseCell.dataContentUserIconInset)
+            }
+        }
+        resetSubviewsFrame(cellModel: model)
+    }
+}
+
 class PTTestChatViewController: PTBaseViewController {
         
     override func prefersLargeTitle() -> Bool {
@@ -26,6 +60,14 @@ class PTTestChatViewController: PTBaseViewController {
         config.managesSendTimeouts = true
         config.skipsUnchangedMessageReconfigure = true
         let view = PTChatView(configuration: config)
+        view.chatRegisterClass(classs: [PTChatDemoCardCell.reuseID: PTChatDemoCardCell.self])
+        view.customerCellContentHeightHandler = { _, _ in 82 }
+        view.customerCellHandler = { _, section, path, base in
+            guard let card = base as? PTChatDemoCardCell,
+                  let model = section.rows?[path.item].dataModel as? PTChatListModel else { return nil }
+            card.bind(model)
+            return card
+        }
         view.listBottomOffset = CGFloat.kTabbarSaveAreaHeight
         view.headerLoadReadyHandler = {
             Task { @MainActor in
@@ -41,10 +83,15 @@ class PTTestChatViewController: PTBaseViewController {
 //            PTNSLogConsole("123123123123")
 //        }
         view.cellMenuItemsHandler = { id in
-            return ["1111","222222","3333333"]
+            return ["Mark read", "Duplicate receipt", "Stale unread", "Cycle style"]
         }
-        view.cellMenuItemsTapCallBack = { indexPath,cellModel,itemName,itemIndex in
-            PTNSLogConsole("\(indexPath),\(cellModel),\(itemName),\(itemIndex)")
+        view.cellMenuItemsTapCallBack = { [weak self] _, model, _, index in
+            guard let self else { return }
+            switch index {
+            case 0, 1: self.chatContent.updateReadStatus(messageId: model.msgId, status: .read)
+            case 2: self.chatContent.updateReadStatus(messageId: model.msgId, status: .unread)
+            default: self.cycleReceiptMode()
+            }
         }
         view.attCellUrlTapCallBack = { text,indexPath,cellModel in
             PTNSLogConsole("\(text)")
@@ -217,7 +264,14 @@ class PTTestChatViewController: PTBaseViewController {
         meSendFileModel.readReceipt = PTChatReadReceipt(status: .read, readAt: Date().timeIntervalSince1970)
         meSendAttModel.readReceipt = PTChatReadReceipt(status: .read, readCount: 3, recipientCount: 5)
         customAttTag.readStatus = .unknown
-        let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,typingModel]
+        let card = PTChatListModel()
+        card.creatorId = "46709394"
+        card.messageTimeStamp = Date().timeIntervalSince1970
+        card.messageType = .CustomerMessage
+        card.customerCellId = PTChatDemoCardCell.reuseID
+        card.msgContent = "Sample product / order card\nCustom content"
+        card.readStatus = .read
+        let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,card,typingModel]
         samples.forEach { $0.msgId = UUID().uuidString }
         return samples
     }
@@ -229,6 +283,7 @@ class PTTestChatViewController: PTBaseViewController {
         case .icon: config.readStatusDisplayMode = .iconAndText
         case .iconAndText: config.readStatusDisplayMode = .hidden
         case .hidden: config.readStatusDisplayMode = .text
+        @unknown default: config.readStatusDisplayMode = .text
         }
         chatContent.refreshReadStatusConfiguration()
     }

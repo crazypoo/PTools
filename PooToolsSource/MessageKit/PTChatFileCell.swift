@@ -23,6 +23,26 @@ public class PTChatFileCell: PTChatBaseCell {
     public static let FileConentWidth: CGFloat = 250
 
     private var fileInfoGeneration = 0
+    private static var fileInfoCache: [URL: (size: UInt64, expiry: TimeInterval)] = [:]
+    private static var fileInfoWaiters: [URL: [(UInt64) -> Void]] = [:]
+    internal static func clearFileInfoCache() { fileInfoCache.removeAll() }
+
+    private static func queryFileSize(_ url: URL, completion: @escaping (UInt64) -> Void) {
+        let now = ProcessInfo.processInfo.systemUptime
+        if let entry = fileInfoCache[url], entry.expiry > now { completion(entry.size); return }
+        if fileInfoWaiters[url] != nil { fileInfoWaiters[url]?.append(completion); return }
+        fileInfoWaiters[url] = [completion]
+        url.getFileSizeOnline { size in
+            Task { @MainActor in
+                let callbacks = PTChatFileCell.fileInfoWaiters.removeValue(forKey: url) ?? []
+                if size > 0 {
+                    if PTChatFileCell.fileInfoCache.count >= 128 { PTChatFileCell.fileInfoCache.removeAll() }
+                    PTChatFileCell.fileInfoCache[url] = (size, ProcessInfo.processInfo.systemUptime + 60)
+                }
+                callbacks.forEach { $0(size) }
+            }
+        }
+    }
 
     public var cellModel: PTChatListModel! {
         didSet {
@@ -159,12 +179,10 @@ public class PTChatFileCell: PTChatBaseCell {
             setFileInfo(name: url.lastPathComponent, size: fileSizeString)
         } else {
             // 在线文件大小
-            url.getFileSizeOnline { [weak self] fileSize in
-                Task { @MainActor [weak self] in
-                    guard let self, self.fileInfoGeneration == generation else { return }
-                    let fileSizeString = FileManager.pt.covertUInt64ToString(with: fileSize)
-                    self.setFileInfo(name: url.lastPathComponent, size: fileSizeString)
-                }
+            Self.queryFileSize(url) { [weak self] fileSize in
+                guard let self, self.fileInfoGeneration == generation else { return }
+                let fileSizeString = FileManager.pt.covertUInt64ToString(with: fileSize)
+                self.setFileInfo(name: url.lastPathComponent, size: fileSizeString)
             }
         }
     }
