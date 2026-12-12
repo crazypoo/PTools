@@ -22,23 +22,50 @@ assert "PToolsUIFoundationTests" in targets
 assert any(x["platformName"] == "ios" and x["version"] == "17.0" for x in p["platforms"])
 print("PASS: package ownership and iOS 17 baseline")
 PY
+# The repository also contains an example Xcode project/workspace. Running
+# xcodebuild in that directory discovers the example schemes instead of the
+# Swift package's XCTest scheme. Use an isolated, exact-commit checkout.
+repo_root="$PWD"
+package_root="$(mktemp -d "${TMPDIR:-/tmp}/pttools-tabbar-package.XXXXXX")"
+package_worktree="$package_root/ptools"
+cleanup_package() {
+  cd "$repo_root"
+  git worktree remove --force "$package_worktree" || true
+  # The directory was created exclusively by mktemp for this run.
+  rm -rf -- "$package_root"
+}
+trap cleanup_package EXIT
+if ! git diff --quiet HEAD --; then
+  echo "BLOCKED: commit tracked changes before testing the exact source revision" >&2
+  exit 1
+fi
+git worktree add --detach "$package_worktree" "$(git rev-parse HEAD)"
+cd "$package_worktree"
+# Only move root-level project/workspace entries in this disposable checkout.
+# Package manifests, resources and test targets remain unchanged.
+for entry in ./*.xcodeproj ./*.xcworkspace; do
+  [[ -e "$entry" ]] || continue
+  mv "$entry" "$package_root/"
+done
 xcodebuild -list -json > "$report/tabbar-schemes.json"
+cat "$report/tabbar-schemes.json"
 xcrun simctl list devices available -j > "$report/tabbar-simulators.json"
 scheme="${PTTABBAR_TEST_SCHEME:-}"
 if [[ -z "$scheme" ]]; then
-  scheme="$(python3 - "$report/tabbar-schemes.json" <<'PY'
+  scheme="$(python3 - "$report/tabbar-schemes.json" "$report/tabbar-package.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1]))
+manifest = json.load(open(sys.argv[2]))
 schemes = sorted({s for v in p.values() if isinstance(v, dict) for s in v.get("schemes", [])})
-for name in schemes:
-    if name.lower() in ("ptools-package", "pootools-package"):
-        print(name)
+package = manifest["name"].casefold()
+priorities = [package + "-package", "pootools-package", package, "ptoolsuifoundationtests"]
+for candidate in priorities:
+    match = next((s for s in schemes if s.casefold() == candidate), None)
+    if match:
+        print(match)
         break
 else:
-    if "ptools" in schemes:
-        print("ptools")
-    else:
-        sys.exit("BLOCKED: set PTTABBAR_TEST_SCHEME to the discovered package test scheme")
+    sys.exit("BLOCKED: no package test scheme; discovered: " + repr(schemes))
 PY
 )"
 fi
@@ -60,6 +87,7 @@ PY
 fi
 printf 'scheme=%s\nsimulator=%s\n' "$scheme" "$udid" > "$report/tabbar-destination.txt"
 bundle="$report/TabBar-$(date +%Y%m%d-%H%M%S)-$$.xcresult"
+printf 'Using package test scheme %s on %s\n' "$scheme" "$udid"
 xcodebuild -scheme "$scheme" -destination "platform=iOS Simulator,id=$udid" \
   -configuration Debug -parallel-testing-enabled NO \
   -only-testing:PToolsUIFoundationTests/PTTabBarAndGradientTests \
