@@ -107,7 +107,8 @@ public class PTChatView: UIView {
                 
                 let timeHeight = (PTChatConfig.share.showTimeLabel ? (PTChatConfig.share.chatTimeFont.pointSize + 15) : 0)
                 let nameHeight = (PTChatConfig.share.showSenderName ? (PTChatConfig.share.senderNameFont.pointSize + 10) : 0)
-                let readStatusHeight = PTChatConfig.share.showReadStatus ? (PTChatConfig.share.readStatusFont.pointSize + 10) : 0
+                let readStatusHeight = PTChatConfig.share.readStatusHeight(for: cellModel,
+                    isLastOutgoing: self?.lastOutgoingReceiptID == cellModel.diffId)
                 let spaceHeight = PTChatBaseCell.timeTopSpace * 2
                 
                 switch cellModel.messageType {
@@ -230,6 +231,8 @@ public class PTChatView: UIView {
                 guard let cell = self.customerCellHandler?(collectionView, sectionModel, indexPath, baseCell) else {
                     return nil
                 }
+                cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
+                cell.refreshReadStatus(cellModel: cellModel)
                 cell.dataContent.gestureRecognizers?.forEach { cell.dataContent.removeGestureRecognizer($0) }
                 let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
                 cell.dataContent.addGestureRecognizers([longTap])
@@ -240,33 +243,41 @@ public class PTChatView: UIView {
                 return nil
             }
 
+            cell.isLastOutgoingReceipt = self.lastOutgoingReceiptID == cellModel.diffId
             if itemRow.ID == PTChatTextCell.ID, let textCell = cell as? PTChatTextCell {
                 textCell.cellModel = cellModel
                 textCell.chinaPhoneCallback = { [weak self] text in
-                    self?.attCellChinaPhoneTapCallBack?(text, indexPath, cellModel)
+                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                    self.attCellChinaPhoneTapCallBack?(text, current, cellModel)
                 }
                 textCell.mentionCallback = { [weak self] text in
-                    self?.attCellMentionTapCallBack?(text, indexPath, cellModel)
+                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                    self.attCellMentionTapCallBack?(text, current, cellModel)
                 }
                 textCell.urlCallback = { [weak self] text in
-                    self?.attCellUrlTapCallBack?(text, indexPath, cellModel)
+                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                    self.attCellUrlTapCallBack?(text, current, cellModel)
                 }
                 textCell.hashtagCallback = { [weak self] text in
-                    self?.attCellHashtagTapCallBack?(text, indexPath, cellModel)
+                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                    self.attCellHashtagTapCallBack?(text, current, cellModel)
                 }
                 textCell.customCallback = { [weak self] text in
-                    self?.attCellCustomTapCallBack?(text, indexPath, cellModel)
+                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                    self.attCellCustomTapCallBack?(text, current, cellModel)
                 }
             } else if itemRow.ID == PTChatMediaCell.ID, let mediaCell = cell as? PTChatMediaCell {
                 mediaCell.cellModel = cellModel
                 mediaCell.mediaPlayButtonTapCallback = { [weak self] in
                     PTMainActorBridge.perform { [weak self] in
-                        self?.tapMessageHandler?(cellModel, indexPath)
+                        guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                        self.tapMessageHandler?(cellModel, current)
                     }
                 }
                 mediaCell.mediaDownloadFinishCallback = { [weak self] in
                     PTMainActorBridge.perform { [weak self] in
-                        self?.messageDownloadedHandler?(cellModel, indexPath)
+                        guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                        self.messageDownloadedHandler?(cellModel, current)
                     }
                 }
             } else if itemRow.ID == PTChatMapCell.ID, let mapCell = cell as? PTChatMapCell {
@@ -280,9 +291,11 @@ public class PTChatView: UIView {
             cell.sendMessageError = { [weak self] errorModel in
                 self?.resendMessage(cellModel: errorModel, indexPath: indexPath)
             }
-            cell.sendExp = { [weak cell] expModel in
+            cell.sendExp = { [weak self, weak cell] expModel in
+                guard expModel.messageStatus == .Sending,
+                      self?.currentIndexPath(for: expModel) != nil else { return }
                 expModel.messageStatus = .Error
-                cell?.checkCellSendStatus(cellModel: expModel)
+                if cell?.outputModel === expModel { cell?.checkCellSendStatus(cellModel: expModel) }
             }
 
             // English: Remove interactions from the previous model before installing the current model's gestures.
@@ -293,17 +306,18 @@ public class PTChatView: UIView {
             let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
             if itemRow.ID != PTChatTextCell.ID {
                 let tap = UITapGestureRecognizer { [weak self, weak cell] _ in
-                    guard let self, let cell else { return }
+                    guard let self, let cell, cell.outputModel === cellModel,
+                          let current = self.currentIndexPath(for: cellModel) else { return }
                     if itemRow.ID == PTChatMediaCell.ID, let mediaCell = cell as? PTChatMediaCell {
                         if mediaCell.isImage || mediaCell.videoCacheURL != nil {
-                            self.tapMessageHandler?(cellModel, indexPath)
+                            self.tapMessageHandler?(cellModel, current)
                         } else if mediaCell.needLoadVideo, let needLoadURL = mediaCell.loadMediaURL {
                             mediaCell.mediaDownloadFunction(urlReal: needLoadURL)
                         } else {
-                            self.tapMessageHandler?(cellModel, indexPath)
+                            self.tapMessageHandler?(cellModel, current)
                         }
                     } else {
-                        self.tapMessageHandler?(cellModel, indexPath)
+                        self.tapMessageHandler?(cellModel, current)
                     }
                 }
                 gestures = [tap, longTap]
@@ -314,7 +328,8 @@ public class PTChatView: UIView {
 
             cell.userIcon.removeTargerAndAction()
             cell.userIcon.addActionHandlers { [weak self] _ in
-                self?.userIconTapHandler?(cellModel, indexPath)
+                guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                self.userIconTapHandler?(cellModel, current)
             }
             return cell
         }
@@ -391,7 +406,8 @@ public class PTChatView: UIView {
                             
                             let menuItem = PTEditMenuAction(title: title) { [weak self] in
                                 Task { @MainActor [weak self] in
-                                    self?.cellMenuItemsTapCallBack?(indexPath, cellModel, title, index)
+                                    guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
+                                    self.cellMenuItemsTapCallBack?(current, cellModel, title, index)
                                 }
                             }
                             return menuItem
@@ -410,30 +426,124 @@ public class PTChatView: UIView {
         return longTap
     }
     
+    private var lastOutgoingReceiptID: String? {
+        guard PTChatConfig.share.readStatusVisibility == .lastOutgoingOnly else { return nil }
+        return chatDataArr.last(where: {
+            $0.supportsReadReceipt && $0.belongToMe && $0.messageStatus == .Arrived
+        })?.diffId
+    }
+
+    /// Resolve the current collection location, not the path captured at cell creation.
+    private func currentIndexPath(for model: PTChatListModel) -> IndexPath? {
+        for (sectionIndex, section) in listCollection.collectionSectionDatas.enumerated() {
+            if let row = section.rows?.firstIndex(where: { $0.dataModel === model }) {
+                return IndexPath(item: row, section: sectionIndex)
+            }
+        }
+        return nil
+    }
+
+    /// Returns nil for missing or ambiguous external IDs.
+    public func message(withID id: String) -> PTChatListModel? {
+        guard !id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let matches = chatDataArr.filter { $0.msgId == id }
+        return matches.count == 1 ? matches.first : nil
+    }
+
+    /// Returns the unique stable identity, even if the external ID was rebound.
+    public func message(withIdentity identity: String) -> PTChatListModel? {
+        let matches = chatDataArr.filter { $0.diffId == identity }
+        return matches.count == 1 ? matches.first : nil
+    }
+
+    /// Apply a remote receipt without restarting content resources.
+    @discardableResult
+    @nonobjc public func updateReadStatus(messageId: String, status: PTChatReadStatus,
+                                          readAt: TimeInterval? = nil) -> Bool {
+        updateReadReceipts([messageId: PTChatReadReceipt(status: status, readAt: readAt)]).contains(messageId)
+    }
+
+    @discardableResult
+    @nonobjc public func updateReadStatus(messageIds: [String], status: PTChatReadStatus) -> Set<String> {
+        var receipts: [String: PTChatReadReceipt] = [:]
+        for id in messageIds { receipts[id] = PTChatReadReceipt(status: status) }
+        return updateReadReceipts(receipts)
+    }
+
+    /// Returns only IDs whose state changed; missing/ambiguous IDs remain caller-owned.
+    @discardableResult
+    @nonobjc public func updateReadReceipts(_ receipts: [String: PTChatReadReceipt],
+                                           authoritative: Bool = false) -> Set<String> {
+        let groups = Dictionary(grouping: chatDataArr.filter { !$0.msgId.isEmpty }, by: \.msgId)
+        let config = PTChatConfig.share
+        let lastID = lastOutgoingReceiptID
+        var changed = Set<String>()
+        var changedModels: [PTChatListModel] = []
+        var layoutChanged = false
+        for (id, receipt) in receipts {
+            guard let group = groups[id], group.count == 1, let model = group.first,
+                  model.supportsReadReceipt else { continue }
+            let last = lastID == model.diffId
+            let before = config.readStatusHeight(for: model, isLastOutgoing: last)
+            guard model.applyReadReceipt(receipt, authoritative: authoritative) else { continue }
+            changed.insert(id)
+            changedModels.append(model)
+            layoutChanged = layoutChanged || before != config.readStatusHeight(for: model, isLastOutgoing: last)
+        }
+        guard !changed.isEmpty else { return changed }
+        let identities = Set(changedModels.map(\.diffId))
+        for section in listCollection.collectionSectionDatas {
+            for row in section.rows ?? [] where identities.contains(row.diffId) {
+                if let model = row.dataModel as? PTChatListModel { row.diffHash = model.diffHash }
+            }
+        }
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+            guard let model = cell.outputModel, identities.contains(model.diffId) else { continue }
+            cell.refreshReadStatus(cellModel: model)
+        }
+        if layoutChanged {
+            listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+        }
+        return changed
+    }
+
+    /// Reapply explicit legacy/global configuration changes to visible status chrome and layout.
+    public func refreshReadStatusConfiguration() {
+        let lastID = lastOutgoingReceiptID
+        for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+            guard let model = cell.outputModel else { continue }
+            cell.isLastOutgoingReceipt = lastID == model.diffId
+            cell.refreshReadStatus(cellModel: model)
+        }
+        listCollection.contentCollectionView.collectionViewLayout.invalidateLayout()
+    }
+
     ///刷新数据
     public func viewReloadData(loadFinish:PTCollectionCallback? = nil) {
         if !chatDataArr.isEmpty {
             var sections = [PTSection]()
+            var seen = Set<String>()
             let rows:[PTRows] = chatDataArr.compactMap { value in
                 let diffIdentifier = value.diffId
+                guard seen.insert(diffIdentifier).inserted else { return nil }
                 switch value.messageType {
                 case .SystemMessage:
-                    return PTRows(ID: PTChatSystemMessageCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatSystemMessageCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .Text:
-                    return PTRows(ID: PTChatTextCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatTextCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .Media:
-                    return PTRows(ID: PTChatMediaCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatMediaCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .Map:
-                    return PTRows(ID: PTChatMapCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatMapCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .Voice:
-                    return PTRows(ID: PTChatVoiceCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatVoiceCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .Typing:
-                    return PTRows(ID: PTChatTypingIndicatorCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatTypingIndicatorCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .File:
-                    return PTRows(ID: PTChatFileCell.ID, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: PTChatFileCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .CustomerMessage:
                     guard !value.customerCellId.stringIsEmpty() else { return nil }
-                    return PTRows(ID: value.customerCellId, diffId: diffIdentifier, dataModel: value)
+                    return PTRows(ID: value.customerCellId, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 }
             }
             let section = PTSection(identifier: chatSectionIdentifier, rows: rows)

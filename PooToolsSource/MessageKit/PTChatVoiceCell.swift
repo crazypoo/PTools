@@ -165,18 +165,15 @@ public class PTChatVoiceCell: PTChatBaseCell {
         }
         
         if let url = audioURL {
-            waitImageView.setImage(PTChatConfig.share.chatWaitImage, for: .normal)
-            startWaitAnimation()
-            waitImageView.isHidden = false
+            durationLabel.text = "…"
+            durationLabel.accessibilityLabel = nil
             PTAudioService.shared.fetchDuration(for: url, completion: { [weak self] duration, url in
                 PTMainActorBridge.perform { [weak self] in
                     guard let self, self.audioGeneration == generation else { return }
                     self.audioDuration = duration
                     self.audioCachePath = url
                     self.durationLabel.text = duration.floatToPlayTimeString()
-                    self.stopWaitAnimation()
-                    self.waitImageView.isHidden = true
-                    self.waitImageView.isUserInteractionEnabled = false
+                    self.durationLabel.accessibilityLabel = self.durationLabel.text
                 }
             })
         }

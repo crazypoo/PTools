@@ -27,6 +27,39 @@ public enum PTChatMessageStatus: Int {
     case Error
 }
 
+/// The remote reader's state, independent of transport acknowledgement.
+@objc public enum PTChatReadStatus: Int, Sendable {
+    case unknown = 0
+    case unread = 1
+    case read = 2
+}
+
+/// Immutable, transport-neutral receipt data. Times use Unix seconds.
+public struct PTChatReadReceipt: Equatable, Sendable {
+    public var status: PTChatReadStatus
+    public var readAt: TimeInterval?
+    public var version: UInt64?
+    public var readCount: Int?
+    public var recipientCount: Int?
+
+    public init(status: PTChatReadStatus, readAt: TimeInterval? = nil,
+                version: UInt64? = nil, readCount: Int? = nil,
+                recipientCount: Int? = nil) {
+        self.status = status
+        self.readAt = readAt.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+        self.version = version
+        self.readCount = readCount.flatMap { $0 >= 0 ? $0 : nil }
+        self.recipientCount = recipientCount.flatMap { $0 >= 0 ? $0 : nil }
+        if let count = self.readCount, let total = self.recipientCount, count > total {
+            self.recipientCount = nil
+        }
+    }
+}
+
+@objc public enum PTChatDeliveryStatus: Int, Sendable {
+    case unknown, sent, delivered
+}
+
 @MainActor
 // SmartCodable's requirements are nonisolated in the legacy decoder; this UI model is only decoded and consumed on MainActor.
 // Los requisitos de SmartCodable no están aislados en el decodificador heredado; este modelo de UI solo se decodifica y consume en MainActor.
@@ -35,21 +68,84 @@ open class PTChatListModel {
     private let storedDiffIdentifier: String
     private var resolvedDiffIdentifier: String? = nil
 
+    public private(set) var contentRevision: UInt64 = 0
+    public private(set) var stateRevision: UInt64 = 0
+    public private(set) var layoutRevision: UInt64 = 0
+
+    private func contentChanged() {
+        contentRevision &+= 1
+        layoutRevision &+= 1
+    }
+
+    /// Call after mutating a reference stored inside the legacy Any payload.
+    public func invalidateContent() { contentChanged() }
+
+    public var deliveryStatus: PTChatDeliveryStatus = .unknown {
+        didSet { if oldValue != deliveryStatus { stateRevision &+= 1 } }
+    }
+
+    public var readReceipt = PTChatReadReceipt(status: .unknown) {
+        didSet {
+            if oldValue != readReceipt {
+                stateRevision &+= 1
+                layoutRevision &+= 1
+            }
+        }
+    }
+    public var readStatus: PTChatReadStatus {
+        get { readReceipt.status }
+        set {
+            guard newValue != readReceipt.status else { return }
+            readReceipt = PTChatReadReceipt(status: newValue)
+        }
+    }
+
+    /// Default merging never regresses a read receipt. Authoritative correction is explicit.
+    @discardableResult
+    public func applyReadReceipt(_ incoming: PTChatReadReceipt,
+                                 authoritative: Bool = false) -> Bool {
+        let previous = readReceipt
+        if let old = previous.version, let new = incoming.version, new < old { return false }
+        if !authoritative && incoming.status.rawValue < previous.status.rawValue { return false }
+        var merged = incoming
+        if !authoritative && previous.status == incoming.status {
+            merged.readAt = previous.readAt ?? incoming.readAt
+            if let a = previous.readCount, let b = incoming.readCount { merged.readCount = max(a, b) }
+            else { merged.readCount = previous.readCount ?? incoming.readCount }
+            merged.recipientCount = incoming.recipientCount ?? previous.recipientCount
+        }
+        merged.version = incoming.version ?? previous.version
+        if let count = merged.readCount, let total = merged.recipientCount, count > total {
+            merged.recipientCount = nil
+        }
+        guard previous != merged else { return false }
+        readReceipt = merged
+        return true
+    }
+
+    public func isOutgoing(ownerId: String) -> Bool {
+        creatorId == ownerId
+    }
+
+    public var supportsReadReceipt: Bool {
+        messageType != .SystemMessage && messageType != .Typing
+    }
+
     ///消息时间戳
-    public var messageTimeStamp:TimeInterval = 0
+    public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } }
     ///消息ID
-    public var msgId:String = ""
-    public var messageType:PTChatMessageType = .Text
+    public var msgId:String = "" { didSet { if oldValue != msgId { contentChanged() } } }
+    public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } }
     ///创建者ID
-    public var creatorId:String = ""
+    public var creatorId:String = "" { didSet { if oldValue != creatorId { contentChanged() } } }
     ///内容
-    public var msgContent:Any?
+    public var msgContent:Any? { didSet { contentChanged() } }
     ///消息人头像
-    public var senderCover:String = ""
+    public var senderCover:String = "" { didSet { if oldValue != senderCover { contentChanged() } } }
     ///消息状态
-    public var messageStatus:PTChatMessageStatus = .Arrived
+    public var messageStatus:PTChatMessageStatus = .Arrived { didSet { if oldValue != messageStatus { stateRevision &+= 1; layoutRevision &+= 1 } } }
     ///发送者名字
-    public var senderName:String = ""
+    public var senderName:String = "" { didSet { if oldValue != senderName { contentChanged() } } }
     ///是否属于我
     public var belongToMe: Bool {
         return creatorId == PTChatConfig.share.imOwnerId
@@ -57,11 +153,14 @@ open class PTChatListModel {
 
     //MARK: 这个是需要自定义cell时用
     ///自定义CELL的ID
-    public var customerCellId:String = ""
+    public var customerCellId:String = "" { didSet { if oldValue != customerCellId { contentChanged() } } }
     ///是否已讀
-    public var isRead:Bool = false
+    public var isRead:Bool {
+        get { readStatus == .read }
+        set { readStatus = newValue ? .read : .unread }
+    }
     ///额外扩展字段
-    public var msgExten:Any?
+    public var msgExten:Any? { didSet { contentChanged() } }
     
     public init() {
         storedDiffIdentifier = UUID().uuidString
@@ -69,6 +168,7 @@ open class PTChatListModel {
 
     public init(diffIdentifier: String) {
         storedDiffIdentifier = diffIdentifier.isEmpty ? UUID().uuidString : diffIdentifier
+        resolvedDiffIdentifier = storedDiffIdentifier
     }
 }
 
@@ -84,6 +184,13 @@ extension PTChatListModel: @MainActor PTDiffableModel {
     }
 
     public var diffHash: Int {
-        0
+        var hasher = Hasher()
+        hasher.combine(contentRevision)
+        hasher.combine(stateRevision)
+        hasher.combine(layoutRevision)
+        hasher.combine(msgId)
+        hasher.combine(messageStatus.rawValue)
+        hasher.combine(readStatus.rawValue)
+        return hasher.finalize()
     }
 }

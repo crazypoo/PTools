@@ -37,6 +37,26 @@ public final class PTMessageTextCustomAttTagModel {
     public init() {}
 }
 
+@objc public enum PTChatReadStatusVisibility: Int {
+    case legacyAll, outgoingOnly, lastOutgoingOnly
+}
+
+@objc public enum PTChatReadStatusDisplayMode: Int {
+    case text, icon, iconAndText, hidden
+}
+
+@MainActor
+public struct PTChatReceiptPresentation {
+    public let text: String?
+    public let image: UIImage?
+    public let color: UIColor
+    public let font: UIFont
+    public let height: CGFloat
+    public let spacing: CGFloat
+    public let accessibilityText: String?
+    public var isHidden: Bool { height == 0 }
+}
+
 @MainActor
 @objcMembers
 public class PTChatConfig: NSObject {
@@ -132,6 +152,72 @@ public class PTChatConfig: NSObject {
     public var readStatusColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel
     public var readStatusName:String = "Read"
     public var unreadStatusName:String = "unread"
+    // Legacy defaults remain unchanged. Modern callers opt into outgoingOnly.
+    public var readStatusVisibility: PTChatReadStatusVisibility = .legacyAll
+    public var readStatusDisplayMode: PTChatReadStatusDisplayMode = .text
+    public var readStatusReadColor: UIColor?
+    public var readStatusUnreadColor: UIColor?
+    public var readStatusUnknownColor: UIColor?
+    public var readStatusReadImage: UIImage? = UIImage(systemName: "checkmark.circle.fill")
+    public var readStatusUnreadImage: UIImage? = UIImage(systemName: "checkmark.circle")
+    public var readStatusSpacing: CGFloat = 0
+    public var readStatusVerticalPadding: CGFloat = 10
+    public var showReadTime = false
+    public var showReadCount = false
+    public var showUnknownReadStatus = false
+    public var unknownReadStatusName = "Sent"
+    public var hideReadStatusWhenSending = true
+    public var hideReadStatusWhenFailed = true
+    public var readStatusScalesWithDynamicType = false
+
+    /// Pass false for messages outside the last-outgoing selection.
+    @nonobjc public func receiptPresentation(for model: PTChatListModel,
+                                               isLastOutgoing: Bool = true) -> PTChatReceiptPresentation {
+        let legacy = readStatusVisibility == .legacyAll
+        let font = readStatusScalesWithDynamicType
+            ? UIFontMetrics(forTextStyle: .caption1).scaledFont(for: readStatusFont) : readStatusFont
+        let hidden = PTChatReceiptPresentation(text: nil, image: nil, color: readStatusColor,
+                                               font: font, height: 0, spacing: 0, accessibilityText: nil)
+        guard showReadStatus, readStatusDisplayMode != .hidden, model.supportsReadReceipt else { return hidden }
+        if !legacy {
+            guard model.isOutgoing(ownerId: imOwnerId),
+                  readStatusVisibility != .lastOutgoingOnly || isLastOutgoing else { return hidden }
+            if model.messageStatus == .Sending && hideReadStatusWhenSending { return hidden }
+            if model.messageStatus == .Error && hideReadStatusWhenFailed { return hidden }
+            if model.readStatus == .unknown && !showUnknownReadStatus { return hidden }
+        }
+        let read = model.readStatus == .read
+        let unknown = !legacy && model.readStatus == .unknown
+        var title = unknown ? unknownReadStatusName : (read ? readStatusName : unreadStatusName)
+        if read && showReadTime, let time = model.readReceipt.readAt {
+            title += " " + DateFormatter.localizedString(from: Date(timeIntervalSince1970: time),
+                                                         dateStyle: .none, timeStyle: .short)
+        }
+        if showReadCount, let count = model.readReceipt.readCount,
+           let total = model.readReceipt.recipientCount {
+            title += " \(count)/\(total)"
+        }
+        let color = unknown ? (readStatusUnknownColor ?? readStatusColor)
+            : (read ? readStatusReadColor : readStatusUnreadColor) ?? readStatusColor
+        let image = unknown ? nil : (read ? readStatusReadImage : readStatusUnreadImage)
+        let showImage = readStatusDisplayMode != .text
+        let showText = readStatusDisplayMode != .icon || image == nil || unknown
+        let spacing = readStatusSpacing.isFinite ? max(0, readStatusSpacing) : 0
+        let padding = readStatusVerticalPadding.isFinite ? max(0, readStatusVerticalPadding) : 10
+        let rowHeight = max(font.lineHeight, showImage && image != nil ? font.pointSize + 4 : 0) + padding
+        // Preserve the original pointSize + 10 height for legacy text clients.
+        let height = legacy && readStatusDisplayMode == .text && !readStatusScalesWithDynamicType
+            ? font.pointSize + padding : rowHeight
+        return PTChatReceiptPresentation(text: showText ? title : nil,
+                                         image: showImage ? image : nil, color: color, font: font,
+                                         height: height, spacing: spacing, accessibilityText: title)
+    }
+
+    @nonobjc public func readStatusHeight(for model: PTChatListModel,
+                                          isLastOutgoing: Bool = true) -> CGFloat {
+        let presentation = receiptPresentation(for: model, isLastOutgoing: isLastOutgoing)
+        return presentation.height + presentation.spacing
+    }
     ///时间到顶的距离,默认5最大100
     @PTClampedPropertyWrapper(range:5...100) open var timeTopSpace: CGFloat = 5
 

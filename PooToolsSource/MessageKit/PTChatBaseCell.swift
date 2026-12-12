@@ -38,6 +38,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     
     private var expirationTask: Task<Void, Never>?
     private var lastAdaptiveLayoutSignature: String?
+    internal var isLastOutgoingReceipt = true
     
     // Data model
     public var outputModel: PTChatListModel!
@@ -120,6 +121,14 @@ open class PTChatBaseCell: PTBaseNormalCell {
         waitImageView.isHidden = true
         waitImageView.isUserInteractionEnabled = false
         outputModel = nil
+        readStatusLabel.isHidden = true
+        readStatusLabel.isSelected = false
+        readStatusLabel.setTitle(nil, for: .normal)
+        readStatusLabel.setTitle(nil, for: .selected)
+        readStatusLabel.setImage(nil, for: .normal)
+        readStatusLabel.setImage(nil, for: .selected)
+        readStatusLabel.accessibilityLabel = nil
+        isLastOutgoingReceipt = true
         sendExp = nil
         sendMessageError = nil
     }
@@ -158,6 +167,10 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func setupUIWithModel(cellModel: PTChatListModel) {
         // Configure UI elements based on the data model
         lastAdaptiveLayoutSignature = nil
+        messageTimeLabel.isHidden = !PTChatConfig.share.showTimeLabel
+        messageTimeLabel.font = PTChatConfig.share.chatTimeFont
+        senderNameLabel.isHidden = !PTChatConfig.share.showSenderName
+        senderNameLabel.font = PTChatConfig.share.senderNameFont
         userIcon.loadImage(contentData: cellModel.senderCover)
         messageTimeLabel.text = cellModel.messageTimeStamp.conversationTimeSet(yesterdayString: PTChatConfig.share.yesterDayName)
         
@@ -208,20 +221,43 @@ open class PTChatBaseCell: PTBaseNormalCell {
         }
     }
     
+    /// Refresh only the receipt chrome, without binding content or restarting media.
+    open func refreshReadStatus(cellModel: PTChatListModel) {
+        guard outputModel === cellModel else { return }
+        setupReadStatusLabelConstraints(cellModel: cellModel)
+    }
+
     private func setupReadStatusLabelConstraints(cellModel: PTChatListModel) {
+        let presentation = PTChatConfig.share.receiptPresentation(for: cellModel,
+                                                                   isLastOutgoing: isLastOutgoingReceipt)
+        readStatusLabel.isHidden = presentation.isHidden
+        readStatusLabel.isUserInteractionEnabled = false
+        readStatusLabel.isAccessibilityElement = !presentation.isHidden
+        readStatusLabel.accessibilityLabel = presentation.accessibilityText
+        readStatusLabel.accessibilityTraits = .staticText
+        readStatusLabel.titleLabel?.font = presentation.font
+        readStatusLabel.titleLabel?.adjustsFontSizeToFitWidth = true
+        readStatusLabel.titleLabel?.minimumScaleFactor = 0.7
+        readStatusLabel.tintColor = presentation.color
+        for state: UIControl.State in [.normal, .selected] {
+            readStatusLabel.setTitle(presentation.text, for: state)
+            readStatusLabel.setTitleColor(presentation.color, for: state)
+            readStatusLabel.setImage(presentation.image?.withRenderingMode(.alwaysTemplate), for: state)
+        }
         let visibleRect = adaptiveVisibleRect()
         let leadingInset = visibleRect.minX + PTChatBaseCell.dataContentUserIconInset
         let trailingInset = max(0, contentView.bounds.width - visibleRect.maxX) + PTChatBaseCell.dataContentUserIconInset
         readStatusLabel.isSelected = cellModel.isRead
         readStatusLabel.titleLabel?.textAlignment = cellModel.belongToMe ? .right : .left
         readStatusLabel.snp.remakeConstraints { make in
-            make.top.equalTo(dataContent.snp.bottom)
+            make.top.equalTo(dataContent.snp.bottom).offset(presentation.spacing)
+            make.width.lessThanOrEqualTo(max(1, visibleRect.width - leadingInset - trailingInset))
             if cellModel.belongToMe {
                 make.right.equalToSuperview().inset(trailingInset)
             } else {
                 make.left.equalToSuperview().offset(leadingInset)
             }
-            make.height.equalTo(PTChatConfig.share.showReadStatus ? (PTChatConfig.share.readStatusFont.pointSize + 10) : 0)
+            make.height.equalTo(presentation.height)
         }
     }
 
@@ -246,6 +282,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
     // MARK: - Status Check and Animation Methods
 
     open func checkCellSendStatus(cellModel: PTChatListModel) {
+        refreshReadStatus(cellModel: cellModel)
         switch cellModel.messageStatus {
         case .Sending:
             waitImageView.setImage(PTChatConfig.share.chatWaitImage, for: .normal)
@@ -267,7 +304,9 @@ open class PTChatBaseCell: PTBaseNormalCell {
         waitImageView.isHidden = false
         waitImageView.isUserInteractionEnabled = false
         waitImageView.layer.removeAnimation(forKey: "rotationAnimation")
-        waitImageView.layer.add(rotationAnimation(), forKey: "rotationAnimation")
+        if !UIAccessibility.isReduceMotionEnabled {
+            waitImageView.layer.add(rotationAnimation(), forKey: "rotationAnimation")
+        }
     }
     
     open func stopWaitAnimation() {
@@ -305,7 +344,8 @@ open class PTChatBaseCell: PTBaseNormalCell {
     private func updateCountDown(to date: Date) {
         if PTChatConfig.timeExp(expTime: date) {
             expirationTask = nil
-            if let outputModel {
+            if let outputModel, outputModel.messageStatus == .Sending,
+               outputModel.messageTimeStamp.timeToDate() == date {
                 sendExp?(outputModel)
             }
         }
