@@ -68,7 +68,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 017 | I | 提供字体缩放和标题隐藏权限 | allowsFontScaling/allowsIconOnlyFallback |
 | 018 | I | 提供中间按钮缩放权限 | allowsCenterButtonScaling |
 | 019 | I | 保留显式关闭与既有 API | disabled + 兼容入口 |
-| 020 | I | 全参数消费路径审计及主题更新 | PTTabBarView.applyAppearance 与控制器 applyTabBarAppearance；保留 per-item 覆盖、选择、Badge/媒体实例；显式 adoptMediaAppearance 支持媒体热更新 |
+| 020 | I | 全参数消费路径审计及主题更新 | 新增独立 interactionSurfaceStyle / allowsTransientSelectionSurface / interactionSurfaceFadeDuration，常驻背景配置及现有外观字段保持原语义 |
 
 ### Item
 
@@ -127,51 +127,51 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
 | 057 | P | Swift 6 类型检查及并发审计 | 用户报告上一轮分支可编译，iPhone 初步使用正常（未提供具体 SHA/日志）；本轮新提交未重新编译，完整 Swift 6 CI 类型检查待验收 |
 | 058 | P | CocoaPods/SPM 源文件归属兼容 | 旧 CI 已通过 SPM ownership/iOS 17 manifest；48964809340 分发 job 通过 Swift 6/iOS 17 与 Core 源目录检查，但历史 boundary 脚本缺 rg；修复工具准备顺序，尚无 lint 通过结果 |
-| 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
+| 059 | I | Demo Catalog 可调容器页面 | Demo Catalog / TabBar Item Insets 新增 Transient Glass 模式，与常驻 Liquid Glass 直接对比 |
 | 060 | P | 完整迁移文档及发布验证 | 精确提交 worktree/iPad/分发验收命令及实际 CI 阻塞记录已补；发布验证未完成 |
 
 ### Native Glass
 
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
-| 061 | I | iOS 26+ 使用公开 UIGlassEffect | PTVisualStyleResolver + refreshSelectionMaterial |
+| 061 | I | iOS 26+ 使用公开 UIGlassEffect | 复用单一 sharedSelectionMaskView，常驻或临时均支持 UIKit 原生玻璃；闲置隐藏临时表面 |
 | 062 | I | 选中玻璃交互材质开关 | isInteractive |
 | 063 | I | 原生玻璃 tint 继承自定义颜色 | UIGlassEffect.tintColor |
 | 064 | I | Classic/Material 明确覆盖优先 | selectedSurfaceVisualStyle |
 | 065 | I | 显式 glass 在 iOS 26 生效 | usesGlassSurfaceContainer |
-| 066 | I | UIGlassContainerEffect 融合 | 选中专用 UIGlassContainerEffect + 原生 trail glass；普通与 Dynamic 复用 |
+| 066 | I | UIGlassContainerEffect 融合 | 交互表面独立选择材质，原生 UIGlassContainerEffect 和 trail 继续复用，不按拖动帧重复创建 Effect |
 | 067 | I | 光学边界、父容器裁切与高光 | native glass 光学边界取消外层强裁切；真实高光与折射需原生设备视觉验收 |
 | 068 | I | 旧 SDK 编译条件与运行时版本分支 | compiler(>=6.2)/iOS 26 |
 | 069 | I | iOS 17/18 Blur 和弹性回退 | PTVisualStyleResolver |
-| 070 | I | Reduce Transparency 材质回退 | 既有观察器调用新的刷新路径 |
+| 070 | I | Reduce Transparency 材质回退 | 临时动画可独立关闭；交互结束恢复常驻材质或隐藏临时表面；Reduce Motion/Transparency 保留降级 |
 
 ### Animation
 
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
-| 071 | I | 独立动画样式配置 | automatic/none/slide/spring/liquid |
+| 071 | I | 独立动画样式配置 | 单击切换即使关闭常驻背景也能显示临时游标，从旧选中槽动画至新槽 |
 | 072 | I | 可调时长与阻尼 | selectionAnimationConfiguration |
 | 073 | I | 液态选中游标拉伸 | sharedMaskGlassView.transform |
 | 074 | I | 弹性吸附与回弹 | UIViewPropertyAnimator |
-| 075 | I | 按压高光、浮起与释放反馈 | touchDown、release/cancel、可配置 pressedScale 与 pressElevation；玻璃材质独立 |
-| 076 | I | 中断时读取当前 presentation 位置 | interruptSelectionAnimation |
+| 075 | I | 按压高光、浮起与释放反馈 | 按压和重复选择可显示临时液态游标，松手回弹后收起；旧反馈 completion 使用代际保护 |
+| 076 | I | 中断时读取当前 presentation 位置 | 松手沿现有选择事务完成吸附；无常驻背景时随后自动隐藏 |
 | 077 | I | 动画代际避免旧 completion 修改新状态 | selectionAnimationGeneration |
-| 078 | I | Reduce Motion 降级 | updateSelectionMaskFrame |
+| 078 | I | Reduce Motion 降级 | 单一游标生命周期含运动、退出 Effect 过渡及新交互打断；旧 completion 不隐藏新交互 |
 | 079 | I | 速度驱动的形变与方向 | selectionStretch 按方向与速度计算有界形变，拖动和切换共用 |
-| 080 | I | 重复点击独立液态反馈 | 重复选中使用独立 keyframe 反馈，不改变原回调和触觉配置 |
+| 080 | I | 重复点击独立液态反馈 | 重复点击反馈使用同一交互表面，不改变业务回调与触觉语义 |
 
 ### Gestures
 
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
 | 081 | I | 可选开启横向拖动 | iOS 26+ 默认开启横向/垂直 drag-to-select，旧系统默认关闭，允许显式 opt-out/opt-in；不依赖永久选中背景开关 |
-| 082 | I | 拖动期间仅预览，不提交页面 | 实际 Item frame 命中与手指跟随；仅更新游标/临时标题高亮，不切换 VC 或重载媒体；无永久选中背景时采用临时高亮 |
+| 082 | I | 拖动期间仅预览，不提交页面 | 真实 Item 帧跟踪；有临时/常驻表面时移动共享游标，否则保留标题/临时高亮；不提交页面 |
 | 083 | I | 松手后调用现有选中事务 | 松手命中真实可选 Item 才提交原 select 事务；排除独立 Center Action、Overflow 代表、禁用 Item 和槽位外区域 |
 | 084 | I | 拦截后恢复当前游标 | 保留 shouldSelectIndex 与当前 selection 事务；拦截后吸附回原游标，释放期间避免被动 layout 抢占 |
-| 085 | I | 取消及失败恢复 | 取消、失败、明显离开拖动轴、模式/尺寸变化以及显式关闭手势均清理预览与旧状态 |
+| 085 | I | 取消及失败恢复 | 取消、越界、模式/尺寸变化、显式关闭均清理临时表面及预览 |
 | 086 | I | 排除 Badge 拖拽及中心点击 | gesture delegate / shouldBegin |
 | 087 | I | 排除垂直滚动方向 | gestureRecognizerShouldBegin |
-| 088 | I | Mini/隐藏/尺寸变化取消预览 | 宿主 bounds 宽高变化、模式/材质/隐藏切换、Mini 和投影变化统一取消过期预览 |
+| 088 | I | Mini/隐藏/尺寸变化取消预览 | 交互态、反馈态、淡出 animator 与选择 animator 统一取消及代际保护；Mini、Overflow、Rail、隐藏和热更新回到正确闲置态 |
 | 089 | I | Dynamic Overflow 拖动与选中联动 | 可见真实 Tab 拖动；代表槽保留菜单语义；过期 Surface/菜单回调使用身份与代际校验 |
 | 090 | I | Rail 与所有高级模式交互一致 | Rail 按 Y 轴交互；normal/centerRaised/Rail 的滚动兜底明确交给 UIScrollView，排除 selection pan，保留真实 Tab 点击回调和 Mini 专用行为 |
 
@@ -184,9 +184,9 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 新增 iOS 26 默认/显式关闭、无背景拖动、游标跟随/拦截及独立操作区域排除回归；本轮未执行 |
-| 097 | I | 全交互状态与回调测试 | drag-to-select 业务及状态测试代码已落实，包含默认策略、预览无业务回调、实际目标命中、越界释放、取消、拦截、Overflow 与 Center；实际 UIKit/触摸验收单列 098/100 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 开发者报告上一轮可编译且 iPhone 初步正常；新增拖动默认策略及交互补丁尚未重新编译/执行 XCTest，按要求暂缓验收 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 6 个临时表面用例：单击完成隐藏、拖动拦截/取消、常驻材质恢复、显式关闭/重新开启、Mini/按压及淡出中断；更新旧测试假设；尚未执行 |
+| 097 | I | 全交互状态与回调测试 | 业务逻辑覆盖常驻/临时表面、按压、拖动、点击、吸附、淡出及模式迁移；真实 UIKit/触摸验收单列 098/100 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 用户此前报告旧版可编译和 iPhone 正常；本轮新交互材质 API、生命周期及测试尚未重新编译/执行，按要求暂缓验收 |
 | 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 48964809340 distribution job 因 rg 缺失失败，未执行 CocoaPods lint；已先准备质量门禁工具，48965118800 distribution queued；SwiftPM matrix 48964508160 inventory queued |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
@@ -311,11 +311,37 @@ The business-logic implementation scope is recorded as complete against the curr
 ## Round 9: iOS 26 drag-to-select parity
 
 - Root cause: the previous gesture was implemented but defaulted to disabled and was gated by `tabSelectedMetail`. The configuration now defaults to enabled on iOS 26 and later, disabled on older systems. Explicit `allowsInteractiveDragging = false` still disables it; explicit true opts older systems in. This is a deliberate interaction-default change, not a change to selected material or other appearance parameters.
-- The pan starts on an enabled, visible, real selectable item, and follows the relevant axis. Preview changes the selection surface position and target title tint only. If the persistent selected surface is disabled, a temporary item highlight is used instead; no permanent material is forced. Preview never invokes content selection, controller switching or selection callbacks.
+- The pan starts on an enabled, visible, real selectable item, and follows the relevant axis. Preview changes the selection surface position and target title tint only. At round 9 a temporary item highlight was used without a persistent selected surface; round 10 replaces it with an optional reusable transient surface (below). Preview never invokes content selection, controller switching or selection callbacks.
 - Release commits only on the actual eligible item frame. Leaving the row, releasing in the independent Center Action, overflow representative or an empty slot cannot select a neighboring page. Existing selection veto, cancellation and generation guards remain in effect. Scroll fallback retains UIScrollView ownership; Mini and expanded menus do not compete for this pan.
-- Use `bar.selectionAnimationConfiguration.allowsInteractiveDragging = true` to opt in explicitly; for the full glass appearance use the existing `tabSelectedMetail` configuration and automatic/liquid animation style. The framework does not require private UIKit APIs.
+- Use `bar.selectionAnimationConfiguration.allowsInteractiveDragging = true` to opt in explicitly; round 10 removes the need to enable `tabSelectedMetail` for full interactive glass. The framework does not require private UIKit APIs.
 - Existing compatibility test now checks OS-aware default and explicit opt-out. Three new integration cases exercise drag without selected background, preview/commit separation, release outside the row, selected-surface movement/veto and independent control exclusions. These are authored tests, not executed evidence; physical touch and native optical parity remain separate verification items.
 - No new public configuration fields and no master merge. Business implementation scope remains complete in the ledger; overall implementation/acceptance count remains 90/100 pending actual tests, distribution and device/performance comparison.
+
+## Round 10: transient interaction surface independent of persistent selection
+
+Three independently configured dimensions: `tabSelectedMetail` controls the idle persistent selected background; the existing `style` controls motion; `interactionSurfaceStyle` controls the interaction material. All use a single shared selection surface.
+
+```swift
+var motion = PTTabBarSelectionAnimationConfiguration()
+motion.style = .liquid
+motion.allowsInteractiveDragging = true
+motion.interactionSurfaceStyle = .glass
+motion.allowsTransientSelectionSurface = true
+motion.interactionSurfaceFadeDuration = 0.2
+let layout = PTTabBarLayoutAppearance(
+    tab26Mode: true,
+    tabSelectedMetail: false,
+    selectionAnimationConfiguration: motion
+)
+```
+
+- New public enum `PTTabBarInteractionSurfaceStyle`: automatic, none, classic, material, glass. The default transient option is enabled and fade duration is 0.2 seconds. Automatic honors an explicit selected-material override; with no persistent background and no explicit override, iOS 26+ prefers native glass. Older systems use the existing style/fallback resolver; the iOS 26 drag-default rule is unchanged.
+- `allowsTransientSelectionSurface = false` or `interactionSurfaceStyle = .none` disables temporary material. A configured persistent background continues to use its existing selection animation; when neither surface is enabled, drag selection retains title/item highlight feedback. `style = .none` disables timed motion while allowing direct drag feedback.
+- A hidden surface retains measured committed-slot geometry. Tap selection reveals it, animates from the old frame and settles; press/drag/repeat reuse the surface, while the preview never calls media/controller selection. Veto, invalid release and cancellations restore the committed frame/idle state.
+- Persistent mode restores its original material after interaction; transient-only mode hides when idle. UIKit visual effects are removed through an effect transition rather than reducing a glass parent opacity; the configured material is restored on the next interaction. Solid fallback uses a fade. Generation/animator identity guards prevent a previous fade or feedback from hiding new interaction.
+- Reparenting reuses the same surface in ordinary, Center, Rail, dynamic and scroll hosts. The scroll renderer retains scroll gesture priority; Mini and open overflow menus do not start the drag. Hidden, resized, rebuilt and hot-updated bars cancel obsolete interaction.
+- Demo Catalog now includes "Transient Glass" alongside "Liquid Glass". Six new integration tests and adjusted older assertions cover transient visibility, actual selection transaction, veto/cancel, material restoration, opt-out/re-enable, Mini and fade interruption.
+- Business implementation status remains 90/100 tasks landed with all planned business code implemented; ten verification tasks remain. New code and tests have not been compiled or executed in this round. No master merge.
 
 ## Verification
 
