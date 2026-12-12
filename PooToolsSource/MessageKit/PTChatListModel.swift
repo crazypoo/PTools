@@ -108,7 +108,9 @@ open class PTChatListModel {
         let previous = readReceipt
         if let old = previous.version, let new = incoming.version, new < old { return false }
         if !authoritative && incoming.status.rawValue < previous.status.rawValue { return false }
-        var merged = incoming
+        var merged = PTChatReadReceipt(status: incoming.status, readAt: incoming.readAt,
+                                       version: incoming.version, readCount: incoming.readCount,
+                                       recipientCount: incoming.recipientCount)
         if !authoritative && previous.status == incoming.status {
             merged.readAt = previous.readAt ?? incoming.readAt
             if let a = previous.readCount, let b = incoming.readCount { merged.readCount = max(a, b) }

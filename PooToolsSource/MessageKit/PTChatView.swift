@@ -604,6 +604,7 @@ public class PTChatView: UIView {
         }
         if !expired.isEmpty {
             let ids = Set(expired.map(\.diffId))
+            for model in expired { listCollection.getRow(by: model.diffId)?.diffHash = model.diffHash }
             for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
                 if let model = cell.outputModel, ids.contains(model.diffId) {
                     cell.checkCellSendStatus(cellModel: model)
@@ -816,6 +817,7 @@ public class PTChatView: UIView {
     @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                           authoritative: Bool = false) -> PTChatReceiptBatchResult {
         let groups = Dictionary(grouping: chatDataArr.filter { !$0.msgId.isEmpty }, by: \.msgId)
+        let stableCounts = Dictionary(grouping: chatDataArr, by: \.diffId).mapValues(\.count)
         let config = configuration
         let lastID = lastOutgoingReceiptID
         var result = PTChatReceiptBatchResult()
@@ -823,7 +825,9 @@ public class PTChatView: UIView {
         var layoutChanged = false
         for (id, receipt) in receipts {
             guard let group = groups[id] else { result.missing.insert(id); continue }
-            guard group.count == 1, let model = group.first else { result.ambiguous.insert(id); continue }
+            guard group.count == 1, let model = group.first, stableCounts[model.diffId] == 1 else {
+                result.ambiguous.insert(id); continue
+            }
             guard model.supportsReadReceipt else { result.ineligible.insert(id); continue }
             let last = lastID == model.diffId
             let before = config.readStatusHeight(for: model, isLastOutgoing: last)

@@ -120,3 +120,28 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
+
+## MessageKit receipt and state APIs
+
+Existing PTChatConfig.share, chatDataArr, isRead and viewReloadData remain compatible. Legacy display remains the default; opt into outgoingOnly or lastOutgoingOnly. Unknown is not unread; the legacy getter returns false for unknown, while setting false explicitly means unread. Arrived is the legacy send acknowledgement, not proof of delivery or reading. Receipt timestamps use Unix seconds.
+
+```swift
+let config = PTChatConfig()
+config.imOwnerId = currentUserID
+config.readStatusVisibility = .outgoingOnly
+config.readStatusDisplayMode = .iconAndText
+config.managesSendTimeouts = true
+config.skipsUnchangedMessageReconfigure = true
+config.useReadStatusLanguage("zh-Hans")
+let chat = PTChatView(configuration: config)
+let model = PTChatListModel(diffIdentifier: localID)
+model.msgId = remoteMessageID
+model.creatorId = currentUserID
+chat.appendMessages([model])
+let result = chat.applyReadReceipts([
+    remoteMessageID: PTChatReadReceipt(status: .read, readAt: Date().timeIntervalSince1970)
+])
+// Reconcile result.missing and result.ambiguous in the host.
+```
+
+applyReadReceipts returns changed, unchanged, missing, ambiguous and ineligible IDs. Merges are monotonic by default; authoritative correction still rejects older versions. Use beginSendAttempt and updateSendStatus for attempt-scoped updates. Visibility callbacks are candidates, not automatic receipts; call resetVisibilityTracking on scope changes. Custom cells may use the legacy full-height handler or the content-only height handler and messageHeight. Apply configuration explicitly. Authentication, transport, persistence and reconciliation belong to the host; runtime and performance validation remain pending.

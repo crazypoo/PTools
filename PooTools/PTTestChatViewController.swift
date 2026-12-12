@@ -12,21 +12,21 @@ import PooTools
 
 @MainActor
 private final class PTChatDemoCardCell: PTChatBaseCell {
-    static let reuseID = "PTChatDemoCardCell"
-    private let titleLabel = UILabel()
+    static let demoReuseID = "PTChatDemoCardCell"
+    private let demoTitleLabel = UILabel()
     override init(frame: CGRect) {
         super.init(frame: frame)
-        titleLabel.numberOfLines = 2
-        titleLabel.font = .systemFont(ofSize: 15, weight: .medium)
-        dataContent.addSubview(titleLabel)
-        titleLabel.snp.makeConstraints { make in make.edges.equalToSuperview().inset(12) }
+        demoTitleLabel.numberOfLines = 2
+        demoTitleLabel.font = .systemFont(ofSize: 15, weight: .medium)
+        dataContent.addSubview(demoTitleLabel)
+        demoTitleLabel.snp.makeConstraints { make in make.edges.equalToSuperview().inset(12) }
     }
     required init?(coder: NSCoder) { fatalError("Programmatic demo cell") }
 
     func bind(_ model: PTChatListModel) {
         setBaseSubviews(cellModel: model)
-        titleLabel.text = model.msgContent as? String
-        titleLabel.textColor = .label
+        demoTitleLabel.text = model.msgContent as? String
+        demoTitleLabel.textColor = .label
         dataContentStatusView.backgroundColor = .secondarySystemBackground
         dataContentStatusView.layer.cornerRadius = 12
         dataContent.snp.remakeConstraints { make in
@@ -60,7 +60,7 @@ class PTTestChatViewController: PTBaseViewController {
         config.managesSendTimeouts = true
         config.skipsUnchangedMessageReconfigure = true
         let view = PTChatView(configuration: config)
-        view.chatRegisterClass(classs: [PTChatDemoCardCell.reuseID: PTChatDemoCardCell.self])
+        view.chatRegisterClass(classs: [PTChatDemoCardCell.demoReuseID: PTChatDemoCardCell.self])
         view.customerCellContentHeightHandler = { _, _ in 82 }
         view.customerCellHandler = { _, section, path, base in
             guard let card = base as? PTChatDemoCardCell,
@@ -69,8 +69,9 @@ class PTTestChatViewController: PTBaseViewController {
             return card
         }
         view.listBottomOffset = CGFloat.kTabbarSaveAreaHeight
-        view.headerLoadReadyHandler = {
-            Task { @MainActor in
+        view.headerLoadReadyHandler = { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
                 self.chatContent.prependMessages(self.testModel()) { _ in
                     self.chatContent.listCollection.endRefresh()
                 }
@@ -108,7 +109,8 @@ class PTTestChatViewController: PTBaseViewController {
         view.attCellCustomTapCallBack = { text,indexPath,cellModel in
             PTNSLogConsole("\(text)")
         }
-        view.tapMessageHandler = { cellModel,indexPath in
+        view.tapMessageHandler = { [weak self] cellModel,indexPath in
+            guard let self else { return }
             PTNSLogConsole("\(cellModel)\(indexPath)")
             switch cellModel.messageType {
             case .Media:
@@ -127,9 +129,9 @@ class PTTestChatViewController: PTBaseViewController {
                         PTAlertTipsViewController.tipsAlertShow(title:"",subtitle: "error",icon: .Error)
                     }
                 }
-                vc.viewDismissBlock = {
-                    Task { @MainActor in
-                        self.changeStatusBar(type: .Dark)
+                vc.viewDismissBlock = { [weak self] in
+                    Task { @MainActor [weak self] in
+                        self?.changeStatusBar(type: .Dark)
                     }
                 }
                 vc.modalPresentationStyle = .fullScreen
@@ -268,7 +270,7 @@ class PTTestChatViewController: PTBaseViewController {
         card.creatorId = "46709394"
         card.messageTimeStamp = Date().timeIntervalSince1970
         card.messageType = .CustomerMessage
-        card.customerCellId = PTChatDemoCardCell.reuseID
+        card.customerCellId = PTChatDemoCardCell.demoReuseID
         card.msgContent = "Sample product / order card\nCustom content"
         card.readStatus = .read
         let samples = [systemModel,meSendTextModel,othetSendTextModel,othetSendTextErrorModel,meSendImageModel,otherSendImageModel,meSendMapModel,meSendAppleMapModel,meSendVoiceModel,meSendVideoModel,meSendFileModel,meSendAttModel,customAttTag,card,typingModel]

@@ -256,7 +256,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         let presentation = self.chatConfiguration.receiptPresentation(for: cellModel,
                                                                    isLastOutgoing: isLastOutgoingReceipt)
         readStatusLabel.isHidden = presentation.isHidden
-        readStatusLabel.isUserInteractionEnabled = false
+        readStatusLabel.isUserInteractionEnabled = chatConfiguration.readStatusVisibility == .legacyAll && !presentation.isHidden
         readStatusLabel.isAccessibilityElement = !presentation.isHidden
         readStatusLabel.accessibilityLabel = presentation.accessibilityText
         readStatusLabel.accessibilityTraits = .staticText
@@ -268,6 +268,16 @@ open class PTChatBaseCell: PTBaseNormalCell {
             readStatusLabel.setTitle(presentation.text, for: state)
             readStatusLabel.setTitleColor(presentation.color, for: state)
             readStatusLabel.setImage(presentation.image?.withRenderingMode(.alwaysTemplate), for: state)
+        }
+        if chatConfiguration.readStatusVisibility == .legacyAll,
+           chatConfiguration.readStatusDisplayMode == .text,
+           chatConfiguration.readStatusTextProvider == nil,
+           chatConfiguration.readStatusPresentationProvider == nil,
+           !chatConfiguration.showReadTime, !chatConfiguration.showReadCount {
+            readStatusLabel.setTitle(chatConfiguration.unreadStatusName, for: .normal)
+            readStatusLabel.setTitle(chatConfiguration.readStatusName, for: .selected)
+            readStatusLabel.setTitleColor(chatConfiguration.readStatusUnreadColor ?? chatConfiguration.readStatusColor, for: .normal)
+            readStatusLabel.setTitleColor(chatConfiguration.readStatusReadColor ?? chatConfiguration.readStatusColor, for: .selected)
         }
         let visibleRect = adaptiveVisibleRect()
         let leadingInset = visibleRect.minX + PTChatBaseCell.dataContentUserIconInset

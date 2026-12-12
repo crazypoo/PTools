@@ -105,6 +105,28 @@ final class PTChatReceiptTests: XCTestCase {
         XCTAssertEqual(view.paginationState, .exhausted)
     }
 
+    @MainActor func testBatchStressFixtures() {
+        for count in [100, 1000, 5000] {
+            let config = PTChatConfig()
+            config.showReadStatus = false
+            let view = PTChatView(configuration: config)
+            let models = (0..<count).map { index -> PTChatListModel in
+                let model = PTChatListModel(diffIdentifier: "local-\(index)")
+                model.msgId = "message-\(index)"
+                model.creatorId = "owner"
+                model.messageType = index.isMultiple(of: 7) ? .Media : .Text
+                model.msgContent = "Fixture \(index)"
+                return model
+            }
+            view.chatDataArr = models
+            let ids = models.map(\.msgId)
+            let changed = view.updateReadStatus(messageIds: ids, status: .read)
+            XCTAssertEqual(changed.count, count)
+            XCTAssertTrue(view.updateReadStatus(messageIds: ids, status: .read).isEmpty)
+            XCTAssertTrue(models.allSatisfy(\.isRead))
+        }
+    }
+
     @MainActor func testTextMetricsBoundedWidth() {
         let config = PTChatConfig()
         let width: CGFloat = 320
