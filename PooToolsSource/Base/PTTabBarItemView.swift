@@ -232,9 +232,10 @@ final public class PTTabBarItemView: UIControl {
         let requestedOffset = resolvedContentOffset
         let resolvedSize = resolvedContentSize
         let titleHeight = measuredTitleHeight
+        let titleWidth = titleHeight > 0 ? max(0, min(bounds.width, titleLabel.intrinsicContentSize.width)) : 0
         let resolvedOffset = PTTabBarLayoutEngine.fittedContentOffset(
             requestedOffset, slot: bounds.size,
-            group: CGSize(width: max(resolvedSize.width, min(bounds.width, titleLabel.intrinsicContentSize.width)),
+            group: CGSize(width: max(resolvedSize.width, titleWidth),
                           height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
         guard force || lastContentLayoutBounds != bounds.size
                 || lastResolvedContentInsets != resolvedInsets
