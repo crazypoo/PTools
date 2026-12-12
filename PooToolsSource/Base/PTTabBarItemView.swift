@@ -241,6 +241,19 @@ final public class PTTabBarItemView: UIControl {
         guard content.view.superview === contentStackView else { return }
         updateAdaptiveTitleAndSpacing()
         applyContentLayout()
+        updateAdaptiveBadgeLayout()
+    }
+
+    func updateAdaptiveBadgeLayout() {
+        guard let badge = imageContent.badge else { return }
+        let policy = appearance.layout.adaptiveConfiguration
+        let adapts = policy.adapts && policy.allowsBadgeRepositioning
+        let region: CGRect? = adapts && bounds.width > 4 && bounds.height > 4
+            ? convert(bounds.insetBy(dx: 2, dy: 2), to: imageContent) : nil
+        imageContent.layoutTabBarBadge(in: region,
+                                      allowsCompression: adapts && policy.allowsBadgeCompression,
+                                      direction: effectiveUserInterfaceLayoutDirection)
+        accessibilityValue = badge.isHidden ? nil : badge.accessibilityLabel
     }
 
     // English: Keep content padding and translation in one resolver used by setup and restoration.
@@ -285,6 +298,12 @@ final public class PTTabBarItemView: UIControl {
     }
     
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        if bounds.contains(point), !isHidden, alpha > 0.01, isUserInteractionEnabled,
+           let badge = imageContent.badge, !badge.isHidden, badge.isUserInteractionEnabled,
+           imageContent.badgeConfig.canDragToDelete,
+           badge.bounds.contains(convert(point, to: badge)) {
+            return badge.hitTest(convert(point, to: badge), with: event)
+        }
         guard let hitView = super.hitTest(point, with: event) else {
             return nil
         }
