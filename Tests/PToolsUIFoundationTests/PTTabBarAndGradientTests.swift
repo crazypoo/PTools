@@ -173,6 +173,73 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertEqual(locked.content, content)
     }
 
+    func testElasticTrackerIsRefreshRateIndependent() {
+        let config = PTTabBarSelectionAnimationConfiguration()
+        let initial = CGRect(x: 0, y: 0, width: 70, height: 50)
+        let target = CGRect(x: 140, y: 0, width: 90, height: 54)
+        var sixty = PTTabBarDragMotion(frame: initial)
+        var oneTwenty = sixty
+        sixty.target = target
+        oneTwenty.target = target
+        sixty.inputSpeed = 600
+        oneTwenty.inputSpeed = 600
+        for _ in 0..<6 { sixty.step(dt: 1.0 / 60, configuration: config) }
+        for _ in 0..<12 { oneTwenty.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertEqual(sixty.frame.midX, oneTwenty.frame.midX, accuracy: 0.01)
+        XCTAssertEqual(sixty.frame.width, oneTwenty.frame.width, accuracy: 0.01)
+        XCTAssertEqual(sixty.filteredSpeed, oneTwenty.filteredSpeed, accuracy: 0.01)
+        XCTAssertGreaterThan(sixty.frame.midX, initial.midX)
+        XCTAssertLessThan(sixty.frame.midX, target.midX)
+        XCTAssertGreaterThan(sixty.velocity.x, 0)
+    }
+
+    func testElasticTrackerRelaxesVelocityAndPredictionWhenFingerStops() {
+        let config = PTTabBarSelectionAnimationConfiguration()
+        var motion = PTTabBarDragMotion(frame: CGRect(x: 0, y: 0, width: 60, height: 50))
+        motion.target = CGRect(x: 100, y: 0, width: 60, height: 50)
+        motion.rawAxisPosition = 100
+        motion.axisLimits = 0...200
+        motion.inputSpeed = 900
+        for _ in 0..<12 { motion.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertGreaterThan(motion.filteredSpeed, 0)
+        motion.inputSpeed = 0
+        for _ in 0..<120 { motion.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertEqual(motion.frame.minX, motion.target.minX, accuracy: 0.05)
+        XCTAssertEqual(motion.filteredSpeed, 0, accuracy: 0.01)
+        XCTAssertEqual(motion.velocity.x, 0, accuracy: 0.1)
+        XCTAssertEqual(motion.lift, 1, accuracy: 0.01)
+    }
+
+    func testElasticGeometryInterpolateAndRespectPhysicalAxis() throws {
+        let a = CGRect(x: 0, y: 0, width: 40, height: 44)
+        let b = CGRect(x: 80, y: 0, width: 80, height: 54)
+        let middle = try XCTUnwrap(PTTabBarDragMotion.interpolatedFrame(at: 70, frames: [b, a], vertical: false))
+        XCTAssertEqual(middle.width, 60, accuracy: 0.001)
+        XCTAssertEqual(middle.height, 49, accuracy: 0.001)
+        let top = CGRect(x: 0, y: 0, width: 44, height: 40)
+        let bottom = CGRect(x: 0, y: 80, width: 54, height: 80)
+        let rail = try XCTUnwrap(PTTabBarDragMotion.interpolatedFrame(at: 70, frames: [bottom, top], vertical: true))
+        XCTAssertEqual(rail.height, 60, accuracy: 0.001)
+        XCTAssertEqual(rail.width, 49, accuracy: 0.001)
+        XCTAssertEqual(PTTabBarDragMotion.resisted(50, lower: 0, upper: 100), 50)
+        XCTAssertGreaterThan(PTTabBarDragMotion.resisted(-1000, lower: 0, upper: 100), -10)
+        XCTAssertLessThan(PTTabBarDragMotion.resisted(1000, lower: 0, upper: 100), 110)
+    }
+
+    func testReleaseVelocityAndPressHandoffAreBounded() {
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(400, distance: 100), 4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(-400, distance: 100), -4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(-400, distance: -100), 4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(4000, distance: 10), 6)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(4000, distance: 0), 0)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(.infinity, distance: 10), 0)
+        let pressed = CGAffineTransform(scaleX: 0.96, y: 0.96)
+        let lifted = CGAffineTransform(scaleX: 1.06, y: 1.06)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 0), pressed)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 1), lifted)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 0.5).a, 1.01, accuracy: 0.001)
+    }
+
     func testVelocityMorphIsBoundedAndSymmetric() {
         var config = PTTabBarSelectionAnimationConfiguration()
         config.maximumStretchScale = 1.2
