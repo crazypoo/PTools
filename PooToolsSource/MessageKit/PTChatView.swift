@@ -74,8 +74,8 @@ public class PTChatView: UIView {
     private var sendTimeoutTask: Task<Void, Never>?
     private var timeoutRescheduleTask: Task<Void, Never>?
     private var visibilityTask: Task<Void, Never>?
-    private var visibleSince: [String: TimeInterval] = [:]
-    private var reportedVisible = Set<String>()
+    private var dwellTracker = PTChatDwellTracker()
+    private var keyboardScreenFrame: CGRect?
     public var scrollPolicy: PTChatScrollPolicy = .callerControlled
     public var paginationEnabled = false
     public private(set) var paginationState: PTChatPaginationState = .idle
@@ -436,6 +436,16 @@ public class PTChatView: UIView {
                                                name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(chatContentSizeChanged(_:)),
                                                name: UIContentSizeCategory.didChangeNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(chatKeyboardChanged(_:)),
+                                               name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(chatKeyboardChanged(_:)),
+                                               name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+
+    @objc private func chatKeyboardChanged(_ notification: Notification) {
+        keyboardScreenFrame = notification.name == UIResponder.keyboardWillHideNotification ? nil
+            : (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue
+        requestVisibilityRefresh()
     }
 
     @objc private func chatContentSizeChanged(_ notification: Notification) {
@@ -476,6 +486,7 @@ public class PTChatView: UIView {
         let visibleRect = horizontalVisibleRect.isEmpty ? bounds : horizontalVisibleRect
         let signature = "\(region.signature)|\(visibleRect.integral)"
         guard signature != lastAdaptiveLayoutSignature else { return }
+        let anchor = lastAdaptiveLayoutSignature != nil ? captureScrollAnchor() : nil
         lastAdaptiveLayoutSignature = signature
 
         // English: Size the message list to the local visible pane so cells and sender metadata share one coordinate space.
@@ -486,7 +497,14 @@ public class PTChatView: UIView {
             make.right.equalToSuperview().inset(max(0, bounds.width - visibleRect.maxX))
             make.top.bottom.equalToSuperview()
         }
-        listCollection.invalidateRuntimeLayout()
+        invalidateChatLayout()
+        if let anchor {
+            Task { @MainActor [weak self] in
+                guard let self, self.lastAdaptiveLayoutSignature == signature,
+                      !self.listCollection.contentCollectionView.isDragging else { return }
+                self.restoreScrollAnchor(anchor)
+            }
+        }
     }
     
     public required init?(coder: NSCoder) {
@@ -614,23 +632,32 @@ public class PTChatView: UIView {
 
     /// Read-only visibility snapshots. No transport event or receipt mutation is implied.
     @nonobjc public func currentVisibleMessages() -> [PTChatVisibleMessage] {
-        guard visibilityEnabled, visibilityActive, foregroundActive, window != nil,
-              !isHidden, alpha > 0.01, UIApplication.shared.applicationState == .active else { return [] }
+        guard visibilityEnabled, visibilityActive, foregroundActive, let window,
+              UIApplication.shared.applicationState == .active,
+              window.windowScene?.activationState == .foregroundActive || window.windowScene == nil else { return [] }
+        ensureMessageIndex()
         let collection = listCollection.contentCollectionView
-        let viewport = collection.bounds.inset(by: collection.adjustedContentInset)
+        var viewport = collection.bounds.inset(by: collection.adjustedContentInset)
+            .intersection(collection.convert(window.bounds, from: window))
+        var ancestor: UIView? = collection
+        while let view = ancestor {
+            guard !view.isHidden, view.alpha > 0.01 else { return [] }
+            if view.clipsToBounds {
+                viewport = viewport.intersection(collection.convert(view.bounds, from: view))
+            }
+            ancestor = view.superview
+        }
+        guard !viewport.isNull, !viewport.isEmpty else { return [] }
+        let keyboard = keyboardScreenFrame.map { collection.convert($0, from: window.screen.coordinateSpace) }
         let threshold = minimumVisibleFraction.isFinite ? min(1, max(0, minimumVisibleFraction)) : 0.5
         var result: [PTChatVisibleMessage] = []
         for path in collection.indexPathsForVisibleItems.sorted() {
             guard let cell = collection.cellForItem(at: path),
                   let model = listCollection.getRow(at: path)?.dataModel as? PTChatListModel,
-                  model.supportsReadReceipt,
+                  messageStore.uniqueStable(model.diffId) === model, model.supportsReadReceipt,
                   visibilityFilter?(model) ?? !model.isOutgoing(ownerId: self.configuration.imOwnerId) else { continue }
-            let rect = cell.frame
-            let intersection = viewport.intersection(rect)
-            let area = rect.width * rect.height
-            guard area > 0, !intersection.isNull, !intersection.isEmpty else { continue }
-            let fraction = min(1, intersection.width * intersection.height / area)
-            guard fraction >= threshold else { continue }
+            let fraction = PTChatVisibilityGeometry.fraction(of: cell.frame, inside: viewport, occludedBy: keyboard)
+            guard fraction > 0, fraction >= threshold else { continue }
             result.append(PTChatVisibleMessage(identity: model.diffId, messageId: model.msgId,
                                                visibleFraction: fraction))
         }
@@ -641,8 +668,7 @@ public class PTChatView: UIView {
     public func resetVisibilityTracking() {
         visibilityTask?.cancel()
         visibilityTask = nil
-        visibleSince.removeAll()
-        reportedVisible.removeAll()
+        dwellTracker.reset()
         visibleMessageSetChanged?([])
         requestVisibilityRefresh()
     }
@@ -651,25 +677,17 @@ public class PTChatView: UIView {
         visibilityTask?.cancel()
         visibilityTask = nil
         let candidates = currentVisibleMessages()
-        let identities = Set(candidates.map(\.identity))
-        let previous = Set(visibleSince.keys)
-        visibleSince = visibleSince.filter { identities.contains($0.key) }
-        reportedVisible.formIntersection(identities)
         let now = ProcessInfo.processInfo.systemUptime
-        for item in candidates where visibleSince[item.identity] == nil { visibleSince[item.identity] = now }
-        if previous != identities { visibleMessageSetChanged?(identities) }
-        let dwell = minimumVisibleDuration.isFinite ? max(0, minimumVisibleDuration) : 0.3
-        let qualified = candidates.filter {
-            !reportedVisible.contains($0.identity) && now - (visibleSince[$0.identity] ?? now) >= dwell
-        }
-        reportedVisible.formUnion(qualified.map(\.identity))
-        if !qualified.isEmpty { visibleMessagesHandler?(qualified) }
-        if let deadline = candidates.filter({ !reportedVisible.contains($0.identity) })
-            .compactMap({ visibleSince[$0.identity] }).min() {
-            visibilityTask = PTMainActorBridge.after(max(0.01, deadline + dwell - now)) { [weak self] in
+        let result = dwellTracker.update(Set(candidates.map(\.identity)), now: now,
+                                         duration: minimumVisibleDuration)
+        if let deadline = result.nextDeadline {
+            visibilityTask = PTMainActorBridge.after(max(0.01, deadline - now)) { [weak self] in
                 self?.refreshVisibleMessages()
             }
         }
+        if result.changed { visibleMessageSetChanged?(result.current) }
+        let qualified = candidates.filter { result.newlyQualified.contains($0.identity) }
+        if !qualified.isEmpty { visibleMessagesHandler?(qualified) }
     }
 
     private struct ScrollAnchor {
@@ -1003,7 +1021,7 @@ public class PTChatView: UIView {
             cell.isLastOutgoingReceipt = lastID == model.diffId
             cell.refreshReadStatus(cellModel: model)
         }
-        listCollection.invalidateRuntimeLayout()
+        invalidateChatLayout()
         restoreScrollAnchor(anchor)
         requestTimeoutReschedule()
     }
