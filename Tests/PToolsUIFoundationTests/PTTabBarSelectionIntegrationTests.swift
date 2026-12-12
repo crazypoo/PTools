@@ -221,4 +221,29 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertEqual(bar.sharedMaskGlassView.transform, .identity)
     }
 
+
+    func testSelectionLayoutDoesNotConsumePendingTransitionOrMiniState() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .slide
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 70),
+                               appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<3).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        let before = bar.sharedSelectionMaskView.frame
+        bar.selectionTransitionPending = true
+        bar.updateSelectionMaskFrame(to: 2, animated: false)
+        XCTAssertEqual(bar.sharedSelectionMaskView.frame, before)
+        bar.selectionTransitionPending = false
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.updateSelectionMaskFrame(to: 2, animated: false)
+        XCTAssertEqual(bar.sharedSelectionMaskView.alpha, 0)
+        bar.toggleMinimize(isMinimized: false, selectedIndex: 0)
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.sharedSelectionMaskView.alpha, 1)
+    }
+
 }
