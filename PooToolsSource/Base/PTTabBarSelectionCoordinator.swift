@@ -563,9 +563,11 @@ extension PTTabBarView {
     }
 
     func advanceSelectionDrag(_ link: CADisplayLink) {
-        guard selectionDragDisplayLink === link, selectionPreviewIndex != nil,
-              canTrackSelectionDrag, permitsLiquidMotion, window != nil,
-              var motion = selectionDragMotion else {
+        // A late callback from an invalidated link cannot stop its successor.
+        guard selectionDragDisplayLink === link else { link.invalidate(); return }
+        guard selectionPreviewIndex != nil, canTrackSelectionDrag, permitsLiquidMotion,
+              window != nil, var motion = selectionDragMotion else {
+            cancelSelectionPreview()
             stopSelectionDragTracking()
             return
         }
@@ -592,7 +594,9 @@ extension PTTabBarView {
     private func renderSelectionDrag(frame: CGRect, velocity: CGFloat, lift: CGFloat,
                                      initialTransform: CGAffineTransform? = nil) {
         UIView.performWithoutAnimation {
+            let sizeChanged = self.sharedSelectionMaskView.bounds.size != frame.size
             self.sharedSelectionMaskView.frame = frame
+            if sizeChanged { self.sharedSelectionMaskView.layoutIfNeeded() }
             let radius = min(frame.width, frame.height) / 2
             self.sharedSelectionMaskView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerRadius = radius
@@ -638,7 +642,10 @@ extension PTTabBarView {
         defer { selectionTransitionPending = previousPending; selectionReleaseVelocity = 0 }
         let tracked = selectionDragMotion
         let renderedSpeed = tracked.map { selectionUsesVerticalAxis ? $0.velocity.y : $0.velocity.x }
-        selectionReleaseVelocity = renderedSpeed ?? PTTabBarDragMotion.finite(velocity)
+        let fingerSpeed = PTTabBarDragMotion.finite(velocity)
+        // Blend in a little final finger velocity when the tracker is active;
+        // retain its dominant actual momentum instead of jumping to raw input.
+        selectionReleaseVelocity = renderedSpeed.map { $0 * 0.85 + fingerSpeed * 0.15 } ?? fingerSpeed
         selectionReleaseFromDrag = true
         defer { selectionReleaseFromDrag = false }
         stopSelectionDragTracking()
