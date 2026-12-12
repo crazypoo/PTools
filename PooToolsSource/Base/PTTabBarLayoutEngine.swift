@@ -31,6 +31,19 @@ enum PTTabBarLayoutEngine {
                      floatingGap: gap, classicSafeArea: appearance.tab26Mode ? 0 : safe)
     }
 
+    static func validSpacing(_ value: CGFloat) -> CGFloat { value.isFinite ? max(0, value) : 0 }
+
+    /// Clamp only the effective translation when the complete content group cannot fit.
+    /// The input UIOffset remains immutable and is restored when space becomes available.
+    static func fittedContentOffset(_ requested: UIOffset, slot: CGSize, group: CGSize) -> UIOffset {
+        let offset = safeContentOffset(requested)
+        guard slot.width > 0, slot.height > 0, slot.width.isFinite, slot.height.isFinite else { return offset }
+        let x = max(0, (slot.width - max(0, group.width)) / 2)
+        let y = max(0, (slot.height - max(0, group.height)) / 2)
+        return UIOffset(horizontal: min(x, max(-x, offset.horizontal)),
+                        vertical: min(y, max(-y, offset.vertical)))
+    }
+
     /// Fit media after resolving signed content insets; selection insets never affect this calculation.
     static func fittedItemContent(preferred: CGSize, slot: CGSize, titleHeight: CGFloat,
                                   spacing: CGFloat, offset: UIOffset) -> CGSize {
@@ -61,14 +74,14 @@ enum PTTabBarLayoutEngine {
         guard itemCount > 0, containerWidth.isFinite, containerWidth > 0 else { return 0 }
 
         let sideSpacing = appearance.tab26Mode
-            ? appearance.tabbarBar26LRSpacing * 2
+            ? min(containerWidth, validSpacing(appearance.tabbarBar26LRSpacing) * 2)
             : 0
         let centerSize: CGFloat
         switch layoutStyle {
         case .normal:
             centerSize = 0
         case .centerRaised:
-            centerSize = appearance.tabbarCenterButtonSize
+            centerSize = validSpacing(appearance.tabbarCenterButtonSize)
         }
 
         let availableWidth = max(0, containerWidth - sideSpacing - centerSize)
