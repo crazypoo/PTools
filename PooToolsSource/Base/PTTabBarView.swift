@@ -864,15 +864,31 @@ final public class PTTabBarView: UIView {
         removeClassicScrollFallback()
         uninstallDynamicSurface()
         selectionRequestGeneration &+= 1
+        // The badge store is keyed by real identity. Preserve its presentation
+        // configuration when setup replaces or reorders media instances.
+        var savedBadges: [String: (configuration: PTBadgeConfiguration, media: UIView)] = [:]
+        for (index, config) in dynamicConfigs.enumerated() where items.indices.contains(index) {
+            if dynamicBadges.values[config.dynamicIdentity] != nil {
+                let media = items[index].imageContent
+                savedBadges[config.dynamicIdentity] = (media.badgeConfig, media)
+            }
+        }
+        for (id, saved) in savedBadges {
+            if !configs.contains(where: { $0.dynamicIdentity == id && $0.content.view === saved.media }) {
+                saved.media.clearBadge()
+                saved.media.badgeRemoveCallback = nil
+            }
+        }
         dynamicConfigs = configs
         dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
         self.layoutStyle = layoutStyle
         self.centerContent = centerContent
-        configureItems(configs,centerContent: centerContent)
+        configureItems(configs, centerContent: centerContent, savedBadges: savedBadges)
     }
 
     private func configureItems(_ configs: [PTTabBarItemConfig],
-                                centerContent:PTTabBarItemContent? = nil) {
+                                centerContent:PTTabBarItemContent? = nil,
+                                savedBadges: [String: (configuration: PTBadgeConfiguration, media: UIView)] = [:]) {
 
         // 清空
         items.forEach {
@@ -951,6 +967,19 @@ final public class PTTabBarView: UIView {
             }
         }
 
+        for (index, config) in configs.enumerated() where items.indices.contains(index) {
+            let id = config.dynamicIdentity
+            guard let content = dynamicBadges.values[id], let saved = savedBadges[id] else { continue }
+            let item = items[index]
+            if item.imageContent !== saved.media {
+                item.imageContent.badgeConfig = saved.configuration
+                item.imageContent.showBadge(content, animation: saved.configuration.animType)
+            } else if item.imageContent.badge?.isHidden == true {
+                item.imageContent.resumeBadge()
+            }
+            bindBadgeRemoval(to: item, at: index)
+            item.setNeedsLayout()
+        }
         currentIndex = min(max(currentIndex, 0), max(items.count - 1, 0))
         applyAdaptiveAxisLayout()
         if items.isEmpty {
@@ -1394,6 +1423,10 @@ final public class PTTabBarView: UIView {
         if !badgeCanDrag {
             item.imageContent.isUserInteractionEnabled = true
         }
+        bindBadgeRemoval(to: item, at: index)
+    }
+
+    private func bindBadgeRemoval(to item: PTTabBarItemView, at index: Int) {
         item.imageContent.badgeRemoveCallback = { [weak self, weak item] in
             guard let self, let item, self.items.indices.contains(index),
                   self.items[index] === item else { return }
