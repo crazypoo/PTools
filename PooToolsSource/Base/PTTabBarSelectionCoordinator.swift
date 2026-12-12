@@ -546,7 +546,7 @@ extension PTTabBarView {
         }
         let proxy = PTTabBarDragDisplayProxy(bar: self)
         let link = CADisplayLink(target: proxy, selector: #selector(PTTabBarDragDisplayProxy.tick(_:)))
-        let maximum = Float(window?.screen.maximumFramesPerSecond ?? 60)
+        let maximum = Float(max(1, window?.screen.maximumFramesPerSecond ?? 60))
         link.preferredFrameRateRange = CAFrameRateRange(minimum: min(60, maximum), maximum: maximum, preferred: maximum)
         selectionDragLastTimestamp = 0
         selectionDragDisplayLink = link
@@ -866,6 +866,13 @@ extension PTTabBarView {
         
         let style = resolvedSelectionAnimationStyle
         let config = selectionAnimationConfiguration
+        let releasingDrag = animated && selectionReleaseFromDrag
+        let releaseVelocity = releasingDrag ? selectionReleaseVelocity : 0
+        if releasingDrag {
+            // Consume once, before callbacks can start a nested selection.
+            selectionReleaseFromDrag = false
+            selectionReleaseVelocity = 0
+        }
         let duration = config.duration.isFinite ? max(0, min(2, config.duration)) : 0.35
         if !animated || !canPresentSelectionSurface || style == .none || UIAccessibility.isReduceMotionEnabled ||
             sharedSelectionMaskView.frame.isEmpty || duration == 0 {
@@ -889,11 +896,11 @@ extension PTTabBarView {
         let animator: UIViewPropertyAnimator
         if style == .slide {
             animator = UIViewPropertyAnimator(duration: duration, curve: .easeInOut, animations: layoutUpdates)
-        } else if selectionReleaseFromDrag, style == .liquid {
+        } else if releasingDrag, style == .liquid {
             let dx = finalFrame.midX - sharedSelectionMaskView.frame.midX
             let dy = finalFrame.midY - sharedSelectionMaskView.frame.midY
             let vertical = selectionUsesVerticalAxis
-            let normalized = PTTabBarDragMotion.normalizedReleaseVelocity(selectionReleaseVelocity,
+            let normalized = PTTabBarDragMotion.normalizedReleaseVelocity(releaseVelocity,
                 distance: vertical ? dy : dx)
             let velocity = CGVector(dx: vertical ? 0 : normalized, dy: vertical ? normalized : 0)
             let timing = UISpringTimingParameters(dampingRatio: damping, initialVelocity: velocity)
@@ -903,7 +910,7 @@ extension PTTabBarView {
             animator = UIViewPropertyAnimator(duration: duration, dampingRatio: damping, animations: layoutUpdates)
         }
         if style == .liquid, config.allowsMorphing {
-            if selectionReleaseFromDrag {
+            if releasingDrag {
                 sharedMaskGlassView.transform = handoffTransform
                 if handoffTrailVisible, selectionTrailView.effect != nil {
                     selectionTrailView.bounds = handoffTrailBounds
