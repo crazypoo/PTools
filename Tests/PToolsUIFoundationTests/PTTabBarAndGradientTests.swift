@@ -462,6 +462,32 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertFalse(media.hasPendingRasterLayout)
     }
 
+    func testRequiredOversizedMediaKeepsTitleAndOriginalConstraints() throws {
+        let content = AdaptiveCustomContent()
+        let width = content.view.widthAnchor.constraint(equalToConstant: 70)
+        let height = content.view.heightAnchor.constraint(equalToConstant: 86)
+        NSLayoutConstraint.activate([width, height])
+        let layout = PTTabBarLayoutAppearance(tabItemContentOffset: UIOffset(horizontal: 20, vertical: 12))
+        let item = PTTabBarItemView(content: content, title: "A long localized title",
+                                    appearance: PTTabBarAppearance(layout: layout))
+        item.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
+        for _ in 0..<3 { item.setNeedsLayout(); item.layoutIfNeeded() }
+        let label = try XCTUnwrap(item.titleLabelForLayout)
+        let rect = label.convert(label.bounds, to: item)
+        XCTAssertTrue(width.isActive)
+        XCTAssertTrue(height.isActive)
+        XCTAssertEqual(content.view.bounds.size, CGSize(width: 70, height: 86))
+        XCTAssertGreaterThan(rect.height, 0)
+        XCTAssertLessThanOrEqual(rect.maxY, item.bounds.maxY + 1)
+        XCTAssertLessThanOrEqual(rect.width, item.bounds.width + 1)
+        XCTAssertTrue(item.clipsToBounds)
+        XCTAssertEqual(item.accessibilityLabel, "A long localized title")
+        item.frame.size = CGSize(width: 200, height: 160)
+        for _ in 0..<3 { item.setNeedsLayout(); item.layoutIfNeeded() }
+        XCTAssertTrue(width.isActive && height.isActive)
+        XCTAssertGreaterThanOrEqual(label.convert(label.bounds, to: item).minY, 0)
+    }
+
     func testPersistentRasterCornersAreOptIn() {
         XCTAssertFalse(PTTabBarAdaptiveConfiguration().appliesPersistentMediaCorners)
         var policy = PTTabBarAdaptiveConfiguration()
