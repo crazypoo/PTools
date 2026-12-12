@@ -151,13 +151,13 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 |---|---|---|---|
 | 071 | I | 独立动画样式配置 | 单击切换即使关闭常驻背景也能显示临时游标，从旧选中槽动画至新槽 |
 | 072 | I | 可调时长与阻尼 | selectionAnimationConfiguration |
-| 073 | I | 液态选中游标拉伸 | sharedMaskGlassView.transform |
-| 074 | I | 弹性吸附与回弹 | UIViewPropertyAnimator |
+| 073 | I | 液态选中游标拉伸 | CADisplayLink 驱动的弹性跟随、相邻槽位连续尺寸插值、抓取偏移、平滑膨胀及轴向拉伸；保留直接跟随 opt-out |
+| 074 | I | 弹性吸附与回弹 | 临界阻尼跟随 + UISpringTimingParameters 松手吸附，继承实际运动速度与当前玻璃形变 |
 | 075 | I | 按压高光、浮起与释放反馈 | 按压和重复选择可显示临时液态游标，松手回弹后收起；旧反馈 completion 使用代际保护 |
-| 076 | I | 中断时读取当前 presentation 位置 | 松手沿现有选择事务完成吸附；无常驻背景时随后自动隐藏 |
+| 076 | I | 中断时读取当前 presentation 位置 | 拖动开始读取 presentation transform，松手保留当前形变/拖尾并从当前帧延续；动画中断不从固定起点重启 |
 | 077 | I | 动画代际避免旧 completion 修改新状态 | selectionAnimationGeneration |
 | 078 | I | Reduce Motion 降级 | 单一游标生命周期含运动、退出 Effect 过渡及新交互打断；旧 completion 不隐藏新交互 |
-| 079 | I | 速度驱动的形变与方向 | selectionStretch 按方向与速度计算有界形变，拖动和切换共用 |
+| 079 | I | 速度驱动的形变与方向 | 过滤有符号速度、渐变拖尾尺寸和位置、限幅预测及边缘阻力；静止自动回归零速 |
 | 080 | I | 重复点击独立液态反馈 | 重复点击反馈使用同一交互表面，不改变业务回调与触觉语义 |
 
 ### Gestures
@@ -165,13 +165,13 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
 | 081 | I | 可选开启横向拖动 | iOS 26+ 默认开启横向/垂直 drag-to-select，旧系统默认关闭，允许显式 opt-out/opt-in；不依赖永久选中背景开关 |
-| 082 | I | 拖动期间仅预览，不提交页面 | 真实 Item 帧跟踪；有临时/常驻表面时移动共享游标，否则保留标题/临时高亮；不提交页面 |
+| 082 | I | 拖动期间仅预览，不提交页面 | 弹性预览只更新游标 geometry，不触发控制器、媒体及选择回调；实际 Item 命中规则保持 |
 | 083 | I | 松手后调用现有选中事务 | 松手命中真实可选 Item 才提交原 select 事务；排除独立 Center Action、Overflow 代表、禁用 Item 和槽位外区域 |
 | 084 | I | 拦截后恢复当前游标 | 保留 shouldSelectIndex 与当前 selection 事务；拦截后吸附回原游标，释放期间避免被动 layout 抢占 |
-| 085 | I | 取消及失败恢复 | 取消、越界、模式/尺寸变化、显式关闭均清理临时表面及预览 |
+| 085 | I | 取消及失败恢复 | 取消/失败/脱离窗口/应用失活/配置或布局变化释放 display link 与预览 |
 | 086 | I | 排除 Badge 拖拽及中心点击 | gesture delegate / shouldBegin |
 | 087 | I | 排除垂直滚动方向 | gestureRecognizerShouldBegin |
-| 088 | I | Mini/隐藏/尺寸变化取消预览 | 交互态、反馈态、淡出 animator 与选择 animator 统一取消及代际保护；Mini、Overflow、Rail、隐藏和热更新回到正确闲置态 |
+| 088 | I | Mini/隐藏/尺寸变化取消预览 | 单一跟随状态、弱代理、失效 link 身份校验、速度一次性消费；Mini/Overflow/尺寸及显式关闭取消 |
 | 089 | I | Dynamic Overflow 拖动与选中联动 | 可见真实 Tab 拖动；代表槽保留菜单语义；过期 Surface/菜单回调使用身份与代际校验 |
 | 090 | I | Rail 与所有高级模式交互一致 | Rail 按 Y 轴交互；normal/centerRaised/Rail 的滚动兜底明确交给 UIScrollView，排除 selection pan，保留真实 Tab 点击回调和 Mini 专用行为 |
 
@@ -179,14 +179,14 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
-| 091 | I | 不用持续定时器/Metal/第三方依赖 | UIKit property animator |
-| 092 | I | 动画帧不重建 SnapKit 约束 | 选中游标使用 frame/transform |
+| 091 | I | 不用持续定时器/Metal/第三方依赖 | 按需 CADisplayLink 对齐设备刷新节奏；静止收敛、释放、取消时撤销 run-loop 注册，无常驻帧循环/Metal/第三方依赖 |
+| 092 | I | 动画帧不重建 SnapKit 约束 | 逐帧只更新已有 frame/transform 与拖尾；尺寸变化时刷新原约束布局，不新建约束或 glass effect |
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
-| 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 6 个临时表面用例：单击完成隐藏、拖动拦截/取消、常驻材质恢复、显式关闭/重新开启、Mini/按压及淡出中断；更新旧测试假设；尚未执行 |
-| 097 | I | 全交互状态与回调测试 | 业务逻辑覆盖常驻/临时表面、按压、拖动、点击、吸附、淡出及模式迁移；真实 UIKit/触摸验收单列 098/100 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 用户此前报告旧版可编译和 iPhone 正常；本轮新交互材质 API、生命周期及测试尚未重新编译/执行，按要求暂缓验收 |
+| 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 提供 ProMotion preferredFrameRateRange 提示与数学测试用例；实际设备帧率、CPU/GPU/内存尚未测量 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 6 个 XCTest：60/120Hz 数学一致性、速度与预测静止衰减、轴向插值/阻力、松手速度与 press handoff、跟随取消/配置切换及离窗清理；未执行 |
+| 097 | I | 全交互状态与回调测试 | 弹性跟随、动量一次性消费、失效帧回调、旧业务回调保护及独立材质均已落实；实际触摸/全交互运行待验 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 用户报告上一版本真机拖动生硬；新增弹性运动引擎、Demo 和测试尚未重新编译/执行，验收由用户后续进行 |
 | 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 48964809340 distribution job 因 rg 缺失失败，未执行 CocoaPods lint；已先准备质量门禁工具，48965118800 distribution queued；SwiftPM matrix 48964508160 inventory queued |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
@@ -342,6 +342,28 @@ let layout = PTTabBarLayoutAppearance(
 - Reparenting reuses the same surface in ordinary, Center, Rail, dynamic and scroll hosts. The scroll renderer retains scroll gesture priority; Mini and open overflow menus do not start the drag. Hidden, resized, rebuilt and hot-updated bars cancel obsolete interaction.
 - Demo Catalog now includes "Transient Glass" alongside "Liquid Glass". Six new integration tests and adjusted older assertions cover transient visibility, actual selection transaction, veto/cancel, material restoration, opt-out/re-enable, Mini and fade interruption.
 - Business implementation status remains 90/100 tasks landed with all planned business code implemented; ten verification tasks remain. New code and tests have not been compiled or executed in this round. No master merge.
+
+## Round 11: continuous elastic glass motion
+
+Physical iPhone testing by the developer found the previous drag too stiff. The old implementation directly assigned a frame and instantaneous velocity deformation for each pan event and restarted a zero-initial-velocity spring on release. The revised pipeline uses a bounded critically damped tracker, continuous slot geometry, filtered signed velocity, prediction with decay, optical lift and a velocity-aware release spring.
+
+```swift
+var motion = PTTabBarSelectionAnimationConfiguration()
+motion.style = .liquid
+motion.interactionSurfaceStyle = .glass
+motion.allowsInteractiveDragging = true
+motion.allowsElasticDragTracking = true
+motion.dragTrackingResponse = 0.105
+motion.dragVelocitySmoothingDuration = 0.055
+motion.dragPredictionDuration = 0.025
+motion.dragLiftScale = 1.045
+```
+
+- Display-synchronized tracking is the default for liquid animation on an attached window when Reduce Motion is off. The critical spring uses elapsed time rather than fixed frame increments, interpolates size across physical slot centers, preserves the initial grab offset on the current slot, and applies bounded edge resistance. It requests the actual screen's available maximum refresh rate; the OS decides the delivered rate.
+- The velocity filter controls both a capped predictive lead and smooth directional trail/lift. Once the finger stops sending movement, input speed decays, the prediction returns to zero, and a converged tracker unregisters the display link. A new input restarts it. Cancellation, release, hidden/resize/rebuild, window detachment and app inactivity stop tracking.
+- Release carries the current rendered transform/trail and dominant tracker velocity (85%, with 15% final finger speed) into UIKit spring timing. Normalized initial velocity is bounded and consumed only once before nested selection callbacks. Existing selection veto, release hit-testing, scroll priority, Mini/Overflow constraints and transient idle visibility remain authoritative.
+- Use `allowsElasticDragTracking = false` to compare direct following. Demo's Elastic/Direct options provide a same-layout A/B comparison. No new rendering dependency or private UIKit API; the effect remains an approximation, not Apple's private native TabBar implementation.
+- Six regression cases authored, not executed. 90/100 ledger tasks landed; the remaining ten are verification tasks. No claim of real 120Hz, optical parity or performance measurements.
 
 ## Verification
 
