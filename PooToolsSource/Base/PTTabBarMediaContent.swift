@@ -195,7 +195,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
                             borderWidth: appearance.layout.tabbarBorderWidth,
                             borderColor: appearance.layout.tabbarBorderColor,
                             showValueLabel: appearance.layout.tabbarShowValueLabel,
-                            valueLabelFont: appearance.layout.loadImageShowValueFont,
+                            valueLabelFont: appearance.layout.tabbarValueLabelFont ?? appearance.layout.loadImageShowValueFont,
                             valueLabelColor: appearance.layout.tabbarValueLabelColor)
     }
 
