@@ -296,6 +296,7 @@ final public class PTTabBarView: UIView {
         let gesture = UIPanGestureRecognizer(target: self, action: #selector(handleSelectionPan(_:)))
         gesture.maximumNumberOfTouches = 1
         gesture.cancelsTouchesInView = true
+        gesture.delegate = self
         return gesture
     }()
 
@@ -334,6 +335,16 @@ final public class PTTabBarView: UIView {
         return max(0, available - horizontalMetrics.floatingGap)
     }
 
+    private var resolvedHorizontalInset: CGFloat {
+        let requested = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarBar26LRSpacing)
+        guard bounds.width > 0 else { return requested }
+        let center = layoutStyle == .centerRaised && centerContent != nil
+            ? PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterButtonSize) : 0
+        let required = CGFloat(items.count) * 44 + center
+        return min(requested, max(0, (bounds.width - required) / 2))
+    }
+
+    private var lastHorizontalInset: CGFloat?
     private var classicRowBottomInset: CGFloat {
         let safe = usesGlassSurfaceContainer ? horizontalMetrics.classicSafeArea :
             horizontalMetrics.classicSafeArea + horizontalMetrics.floatingGap
@@ -393,7 +404,8 @@ final public class PTTabBarView: UIView {
         setupGlassEffect()
         setupSharedSelectionMask() // 🌟 1. 优先初始化共享遮罩（保证在 StackView 底层）
         addGestureRecognizer(selectionPanGesture)
-        selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
+        selectionPanGesture.isEnabled = appearanceSnapshot.layout.tabSelectedMetail &&
+            selectionAnimationConfiguration.allowsInteractiveDragging
         setupStackView()
         setupShadow()
         setupCenterButton()
@@ -414,7 +426,7 @@ final public class PTTabBarView: UIView {
             glassBackgroundView.snp.makeConstraints {
                 $0.top.equalToSuperview()
                 if appearanceSnapshot.layout.tab26Mode {
-                    $0.left.right.equalToSuperview().inset(appearanceSnapshot.layout.tabbarBar26LRSpacing)
+                    $0.left.right.equalToSuperview().inset(resolvedHorizontalInset)
                 } else {
                     $0.left.right.equalToSuperview()
                 }
@@ -514,8 +526,10 @@ final public class PTTabBarView: UIView {
     public override func layoutSubviews() {
         super.layoutSubviews()
         if adaptiveAxis == .horizontalClassic, minimizedCenterView.superview == nil,
-           lastHorizontalMetrics != horizontalMetrics {
+           lastHorizontalMetrics != horizontalMetrics || lastHorizontalInset != resolvedHorizontalInset {
             lastHorizontalMetrics = horizontalMetrics
+            lastHorizontalInset = resolvedHorizontalInset
+            cancelSelectionPreview()
             applyAdaptiveAxisLayout()
         }
         refreshDynamicProjection()
@@ -614,7 +628,7 @@ final public class PTTabBarView: UIView {
 
                 leftStackView.snp.remakeConstraints {
                     $0.left.equalToSuperview()
-                    $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
+                    $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
                     $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
                 }
@@ -668,7 +682,7 @@ final public class PTTabBarView: UIView {
                 } else {
                     make.top.equalToSuperview()
                     if appearanceSnapshot.layout.tab26Mode {
-                        make.left.right.equalToSuperview().inset(appearanceSnapshot.layout.tabbarBar26LRSpacing)
+                        make.left.right.equalToSuperview().inset(resolvedHorizontalInset)
                     } else {
                         make.left.right.equalToSuperview()
                     }
@@ -722,14 +736,14 @@ final public class PTTabBarView: UIView {
             centerButton.isHidden = true
             leftStackView.snp.remakeConstraints { make in
                 make.left.right.equalToSuperview()
-                make.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
+                make.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
                 make.bottom.equalToSuperview().inset(classicRowBottomInset)
             }
         } else {
             rightStackView.isHidden = false
             leftStackView.snp.remakeConstraints {
                 $0.left.equalToSuperview()
-                $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
+                $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
                 $0.bottom.equalToSuperview().inset(classicRowBottomInset)
                     $0.right.equalTo(self.centerButton.snp.left)
             }
@@ -764,7 +778,7 @@ final public class PTTabBarView: UIView {
 
         leftStackView.snp.remakeConstraints {
             $0.left.right.equalToSuperview()
-            $0.top.equalToSuperview().inset(appearanceSnapshot.layout.tabTopSpacing)
+            $0.top.equalToSuperview().inset(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabTopSpacing))
             $0.bottom.equalToSuperview().inset(classicRowBottomInset)
         }
     }
@@ -846,16 +860,9 @@ final public class PTTabBarView: UIView {
         var config = PTBadgeConfiguration()
         config.canDragToDelete = badgeCanDrag
 
-        let badgeWidth = PTBadgeMetrics.size(for: content, configuration: config).width
-        let contentWidth = item.resolvedContentSize.width
-        let offX: CGFloat
-        switch content {
-        case .text:
-            offX = contentWidth - badgeWidth / 4
-        case .redDot, .number:
-            offX = contentWidth + badgeWidth / 2
-        }
-        config.centerOffset = CGPointMake(offX, 7)
+        config.anchor = .topTrailing
+        // Resolve against the current media host's visible region after every layout,
+        // rather than baking the initial media width into an absolute offset.
         item.imageContent.badgeConfig = config
         item.imageContent.showBadge(content, animation: animationType)
         if dynamicConfigs.indices.contains(index) {
@@ -906,9 +913,13 @@ final public class PTTabBarView: UIView {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
-        let inset = max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing)
+        let inset = min(max(0, (bounds.width - 44) / 2), max(12, resolvedHorizontalInset))
         let width = max(0, bounds.width - inset * 2)
         let rowHeight = max(0, min(80, glassSurfaceHeight))
+        guard rowHeight >= 44 else {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
         var input = PTTabBarProjectionInput()
         input.configuration = dynamicConfiguration
         input.hasConfiguredAction = hasAction
@@ -1251,7 +1262,7 @@ final public class PTTabBarView: UIView {
                 glassBackgroundView.snp.remakeConstraints { make in
                     make.top.equalToSuperview()
                     if appearanceSnapshot.layout.tab26Mode {
-                        make.left.right.equalToSuperview().inset(appearanceSnapshot.layout.tabbarBar26LRSpacing)
+                        make.left.right.equalToSuperview().inset(resolvedHorizontalInset)
                     } else {
                         make.left.right.equalToSuperview()
                     }
