@@ -345,8 +345,9 @@ final public class PTTabBarView: UIView {
     }
     var horizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics {
         let layout = appearanceSnapshot.layout
-        let titleHeight = ceil(max(PTUIAccessibility.scaledFont(appearanceSnapshot.normalFont).lineHeight,
-                                   PTUIAccessibility.scaledFont(appearanceSnapshot.selectedFont).lineHeight))
+        let titleHeight = ceil(max(
+            UIFontMetrics.default.scaledFont(for: appearanceSnapshot.normalFont, compatibleWith: traitCollection).lineHeight,
+            UIFontMetrics.default.scaledFont(for: appearanceSnapshot.selectedFont, compatibleWith: traitCollection).lineHeight))
         let padding = [layout.tabTopSpacing, layout.tabBottomSpacing, layout.tabContentSpacing]
             .reduce(CGFloat.zero) { $0 + ($1.isFinite ? max(0, $1) : 0) }
         let policy = layout.adaptiveConfiguration
@@ -447,9 +448,7 @@ final public class PTTabBarView: UIView {
     }
 
     deinit {
-        NotificationCenter.default.removeObserver(self,
-                                                   name: UIAccessibility.reduceTransparencyStatusDidChangeNotification,
-                                                   object: nil)
+        NotificationCenter.default.removeObserver(self)
     }
 
     private func installAccessibilityObservers() {
@@ -457,12 +456,33 @@ final public class PTTabBarView: UIView {
                                                selector: #selector(accessibilityAppearanceDidChange),
                                                name: UIAccessibility.reduceTransparencyStatusDidChangeNotification,
                                                object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(selectionMotionAccessibilityDidChange),
+                                               name: UIAccessibility.reduceMotionStatusDidChangeNotification,
+                                               object: nil)
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) {
+            (bar: PTTabBarView, _: UITraitCollection) in
+            bar.accessibilityAppearanceDidChange()
+        }
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitLayoutDirection.self]) {
+            (bar: PTTabBarView, _: UITraitCollection) in
+            bar.setNeedsLayout()
+        }
+    }
+
+    @objc private func selectionMotionAccessibilityDidChange() {
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        updateSelectionMaskFrame(to: currentIndex, animated: false)
     }
 
     @objc private func accessibilityAppearanceDidChange() {
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
         updateVisualAppearance()
         closeDynamicMenu(animated: false)
         dynamicSurface?.refreshMaterial()
+        updateSelectionMaskFrame(to: currentIndex, animated: false)
     }
 
     // MARK: - Setup
@@ -574,8 +594,9 @@ final public class PTTabBarView: UIView {
     }
 
     private var resolvedCenterInsideOffset: CGFloat {
-        min(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterInsideOffset),
-            max(0, resolvedCenterButtonSize / 2))
+        let value = appearanceSnapshot.layout.tabbarCenterInsideOffset
+        let limit = max(0, resolvedCenterButtonSize / 2)
+        return value.isFinite ? min(limit, max(-limit, value)) : 0
     }
 
     private func setupShadow() {
@@ -1030,7 +1051,9 @@ final public class PTTabBarView: UIView {
         }
         let insets = resolveSideInsets(preferred: max(12, appearanceSnapshot.layout.tabbarBar26LRSpacing))
         let width = max(0, bounds.width - insets.total)
-        let rowHeight = max(0, min(80, glassSurfaceHeight))
+        let actualBottomSafeArea = min(horizontalMetrics.classicSafeArea,
+                                       max(0, glassSurfaceHeight - effectiveTouchTarget))
+        let rowHeight = max(0, glassSurfaceHeight - actualBottomSafeArea)
         guard rowHeight >= effectiveTouchTarget else {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
@@ -1109,7 +1132,7 @@ final public class PTTabBarView: UIView {
             centerNameLabel.isHidden = true
         }
         guard let surface = dynamicSurface else { return }
-        let bottom = min(bounds.height, glassSurfaceHeight)
+        let bottom = min(bounds.height, glassSurfaceHeight - actualBottomSafeArea)
         let safeTop = convert(CGPoint(x: 0, y: host.safeAreaLayoutGuide.layoutFrame.minY), from: host).y
         let top = min(0, safeTop)
         let nextFrame = CGRect(x: insets.left, y: top, width: width, height: max(0, bottom - top))
