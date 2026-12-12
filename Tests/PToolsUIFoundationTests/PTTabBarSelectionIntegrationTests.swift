@@ -496,4 +496,112 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertTrue(bar.items[0].imageContent.badge == nil || bar.items[0].imageContent.badge?.isHidden == true)
     }
 
+
+    func testDragWithoutPersistentSelectionSurfaceCommitsOnlyOnRelease() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        motion.allowsHapticFeedback = false
+        let appearance = PTTabBarAppearance(normalColor: .systemGray, selectedColor: .systemRed,
+            layout: PTTabBarLayoutAppearance(tabSelectedMetail: false, selectionAnimationConfiguration: motion))
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70), appearance: appearance)
+        let contents = (0..<3).map { _ in ReentrantContent() }
+        bar.setup(configs: contents.enumerated().map { index, content in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: content, viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        var selections: [Int] = []
+        var mediaUpdates = 0
+        bar.didSelectIndex = { selections.append($0) }
+        contents.forEach { $0.onSelection = { _ in mediaUpdates += 1 } }
+        let item = bar.items[2]
+        let point = item.convert(CGPoint(x: item.bounds.midX, y: item.bounds.midY), to: bar)
+        XCTAssertTrue(bar.selectionPanGesture.isEnabled)
+        XCTAssertTrue(bar.canTrackSelectionDrag)
+        XCTAssertNil(bar.sharedSelectionMaskView.superview)
+        XCTAssertEqual(bar.selectionDragIndex(at: point), 2)
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 400))
+        XCTAssertEqual(bar.selectionPreviewIndex, 2)
+        XCTAssertEqual(item.titleLabelForLayout?.textColor, .systemRed)
+        XCTAssertEqual(bar.currentIndex, 0)
+        XCTAssertFalse(item.isSelectedItem)
+        XCTAssertEqual(mediaUpdates, 0)
+        XCTAssertTrue(selections.isEmpty)
+
+        // Leaving the row must not choose the nearest item.
+        let outside = CGPoint(x: point.x, y: -100)
+        XCTAssertNil(bar.selectionDragIndex(at: outside))
+        bar.finishSelectionPreview(at: bar.selectionDragIndex(at: outside), velocity: 0)
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertEqual(item.titleLabelForLayout?.textColor, .systemGray)
+        XCTAssertEqual(bar.currentIndex, 0)
+        XCTAssertTrue(selections.isEmpty)
+
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 400))
+        bar.finishSelectionPreview(at: bar.selectionDragIndex(at: point), velocity: 400)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(selections, [2])
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertTrue(item.isSelectedItem)
+        bar.selectionAnimationConfiguration.allowsInteractiveDragging = false
+        XCTAssertFalse(bar.selectionPanGesture.isEnabled)
+        XCTAssertFalse(bar.updateSelectionDragPreview(at: point, velocity: 400))
+    }
+
+    func testDragTracksGlassAndVetoRestoresActualSelection() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                tab26Mode: true, tabSelectedMetail: true, selectionAnimationConfiguration: motion)))
+        bar.setup(configs: (0..<3).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        let initial = bar.sharedSelectionMaskView.frame
+        let item = bar.items[2]
+        let point = item.convert(CGPoint(x: item.bounds.midX, y: item.bounds.midY), to: bar)
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        bar.shouldSelectIndex = { $0 != 2 }
+        XCTAssertTrue(bar.updateSelectionDragPreview(at: point, velocity: 600))
+        XCTAssertNotEqual(bar.sharedSelectionMaskView.frame, initial)
+        XCTAssertEqual(bar.currentIndex, 0)
+        bar.finishSelectionPreview(at: bar.selectionDragIndex(at: point), velocity: 600)
+        XCTAssertEqual(bar.currentIndex, 0)
+        XCTAssertEqual(bar.sharedSelectionMaskView.frame, initial)
+        XCTAssertTrue(events.isEmpty)
+    }
+
+    func testDragCannotCommitOverflowRepresentativeOrIndependentAction() throws {
+        let host = UIView(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 720, width: 390, height: 70),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                tabSelectedMetail: true, selectionAnimationConfiguration: motion)))
+        host.addSubview(bar)
+        bar.dynamicConfiguration.overflowPolicy = .custom(maxVisibleCount: 4)
+        bar.dynamicConfiguration.actionPlacement = .trailing
+        bar.setup(configs: (0..<7).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        }, layoutStyle: .centerRaised, centerContent: ProbeContent())
+        bar.invalidateLayout()
+        let surface = try XCTUnwrap(bar.subviews.compactMap { $0 as? PTTabBarDynamicSurface }.first)
+        let representativeID = try XCTUnwrap(bar.tabBarState.dynamicSelection?.state.projection.representativeID)
+        let representative = try XCTUnwrap(bar.items.indices.first { String($0) == representativeID })
+        let item = bar.items[representative]
+        let point = item.convert(CGPoint(x: item.bounds.midX, y: item.bounds.midY), to: bar)
+        let action = surface.actionButton
+        let actionPoint = action.convert(CGPoint(x: action.bounds.midX, y: action.bounds.midY), to: bar)
+        XCTAssertNil(bar.selectionDragIndex(at: point))
+        XCTAssertNil(bar.selectionDragIndex(at: actionPoint))
+        XCTAssertFalse(bar.selectionDragIndices.contains(representative))
+    }
+
 }
