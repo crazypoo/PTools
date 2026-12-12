@@ -164,11 +164,11 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 
 | ID | Status | Scope | Evidence / remaining work |
 |---|---|---|---|
-| 081 | I | 可选开启横向拖动 | allowsInteractiveDragging |
-| 082 | I | 拖动期间仅预览，不提交页面 | handleSelectionPan |
-| 083 | I | 松手后调用现有选中事务 | select(target,userInitiated:) |
-| 084 | I | 拦截后恢复当前游标 | shouldSelectIndex 路径保留 |
-| 085 | I | 取消及失败恢复 | cancelSelectionPreview |
+| 081 | I | 可选开启横向拖动 | iOS 26+ 默认开启横向/垂直 drag-to-select，旧系统默认关闭，允许显式 opt-out/opt-in；不依赖永久选中背景开关 |
+| 082 | I | 拖动期间仅预览，不提交页面 | 实际 Item frame 命中与手指跟随；仅更新游标/临时标题高亮，不切换 VC 或重载媒体；无永久选中背景时采用临时高亮 |
+| 083 | I | 松手后调用现有选中事务 | 松手命中真实可选 Item 才提交原 select 事务；排除独立 Center Action、Overflow 代表、禁用 Item 和槽位外区域 |
+| 084 | I | 拦截后恢复当前游标 | 保留 shouldSelectIndex 与当前 selection 事务；拦截后吸附回原游标，释放期间避免被动 layout 抢占 |
+| 085 | I | 取消及失败恢复 | 取消、失败、明显离开拖动轴、模式/尺寸变化以及显式关闭手势均清理预览与旧状态 |
 | 086 | I | 排除 Badge 拖拽及中心点击 | gesture delegate / shouldBegin |
 | 087 | I | 排除垂直滚动方向 | gestureRecognizerShouldBegin |
 | 088 | I | Mini/隐藏/尺寸变化取消预览 | 宿主 bounds 宽高变化、模式/材质/隐藏切换、Mini 和投影变化统一取消过期预览 |
@@ -184,9 +184,9 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 5 个 XCTest：旧控件、宽度变化、Mini Badge、旧 Overflow 回调、稳定 ID Badge 恢复 |
-| 097 | I | 全交互状态与回调测试 | 业务交互与状态回归代码已落实：选择拦截/重入/过期事件、模式迁移、菜单生命周期、Badge 身份与回调；实际 UIKit/触摸运行验收单列 098/100，尚未执行本轮用例 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 用户报告上一轮可编译且 iPhone 初步使用正常；本轮新代码与全套 XCTest 尚未执行，按用户要求暂缓验收 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 新增 iOS 26 默认/显式关闭、无背景拖动、游标跟随/拦截及独立操作区域排除回归；本轮未执行 |
+| 097 | I | 全交互状态与回调测试 | drag-to-select 业务及状态测试代码已落实，包含默认策略、预览无业务回调、实际目标命中、越界释放、取消、拦截、Overflow 与 Center；实际 UIKit/触摸验收单列 098/100 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 开发者报告上一轮可编译且 iPhone 初步正常；新增拖动默认策略及交互补丁尚未重新编译/执行 XCTest，按要求暂缓验收 |
 | 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 48964809340 distribution job 因 rg 缺失失败，未执行 CocoaPods lint；已先准备质量门禁工具，48965118800 distribution queued；SwiftPM matrix 48964508160 inventory queued |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
@@ -195,7 +195,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 - Default `.preserveCustom` leaves original appearance and per-item values immutable. Geometry can compress effective spacings to preserve a usable row. The `.disabled` policy does not disable basic finite-value and safe-area correction.
 - `allowsBadgeCompression` defaults to false. With true, oversized numeric/text badges can display a red dot, while the original text/value and accessibility label remain intact; normal sizing restores the original presentation. Existing badge animation and long-press ownership are not recreated during resize.
 - `allowsScrollableFallback` defaults to true for horizontal, center-raised and Rail layouts when configured minimum touch lengths cannot fit. It never enables Overflow implicitly; an active successful Overflow projection takes precedence. Center action stays reachable inside the scroll region when its raised presentation cannot fit; it returns to its original raised presentation when space recovers.
-- `allowsInteractiveDragging` remains opt-in. On dynamic bars, the representative item continues to open the menu; drag targets are only visible normal slots. Scrolling fallback prioritizes normal scrolling rather than competing with the selection pan. Mini uses its own existing tap/double-tap path.
+- `allowsInteractiveDragging` defaults to true on iOS 26+ and false on older systems after round 9. An explicit Boolean assignment remains authoritative. On dynamic bars, the representative item continues to open the menu; drag targets are only visible normal slots. Scrolling fallback prioritizes normal scrolling rather than competing with the selection pan. Mini uses its own existing tap/double-tap path.
 - `allowsGlassFusion` and `pressElevation` apply to liquid motion without changing selected-material override. The selection fusion host uses public UIKit glass on supported OS/SDKs; older systems retain fallback materials. Exact optical parity is not guaranteed.
 - Existing `tabbarRadius`, per-corner values, `tabbarCapsule`, border width/color and value label settings historically target raster media. The round-4 audit confirmed these historical fields configure the image-load progress decoration, which is removed after loading. They are not repurposed as main bar styling. `tabbarValueLabelFont` is a new optional layout snapshot override; when nil the old `loadImageShowValueFont` path remains. The legacy global dedicated font is used only after an explicit assignment.
 - Runtime `selectionAnimationConfiguration` may be changed independently without rebuilding items. Round 3 adds explicit in-place appearance replacement (see below).
@@ -307,6 +307,15 @@ The developer reports the previous branch checkout compiles and initially works 
 - Five new regression cases target these paths. They have not been executed in this round. No new public configuration fields were added.
 
 The business-logic implementation scope is recorded as complete against the current ledger; this is not proof of absence of runtime defects. Remaining ten tasks are formal verification, performance, visual or distribution acceptance (040, 052, 053, 057, 058, 060, 095, 098, 099, 100). Keep master unchanged until separate acceptance is requested.
+
+## Round 9: iOS 26 drag-to-select parity
+
+- Root cause: the previous gesture was implemented but defaulted to disabled and was gated by `tabSelectedMetail`. The configuration now defaults to enabled on iOS 26 and later, disabled on older systems. Explicit `allowsInteractiveDragging = false` still disables it; explicit true opts older systems in. This is a deliberate interaction-default change, not a change to selected material or other appearance parameters.
+- The pan starts on an enabled, visible, real selectable item, and follows the relevant axis. Preview changes the selection surface position and target title tint only. If the persistent selected surface is disabled, a temporary item highlight is used instead; no permanent material is forced. Preview never invokes content selection, controller switching or selection callbacks.
+- Release commits only on the actual eligible item frame. Leaving the row, releasing in the independent Center Action, overflow representative or an empty slot cannot select a neighboring page. Existing selection veto, cancellation and generation guards remain in effect. Scroll fallback retains UIScrollView ownership; Mini and expanded menus do not compete for this pan.
+- Use `bar.selectionAnimationConfiguration.allowsInteractiveDragging = true` to opt in explicitly; for the full glass appearance use the existing `tabSelectedMetail` configuration and automatic/liquid animation style. The framework does not require private UIKit APIs.
+- Existing compatibility test now checks OS-aware default and explicit opt-out. Three new integration cases exercise drag without selected background, preview/commit separation, release outside the row, selected-surface movement/veto and independent control exclusions. These are authored tests, not executed evidence; physical touch and native optical parity remain separate verification items.
+- No new public configuration fields and no master merge. Business implementation scope remains complete in the ledger; overall implementation/acceptance count remains 90/100 pending actual tests, distribution and device/performance comparison.
 
 ## Verification
 
