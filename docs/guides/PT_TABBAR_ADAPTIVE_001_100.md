@@ -7,7 +7,7 @@ Status: development, **not ready for merge/release**. This ledger records code c
 - I: implementation landed in branch, not yet runtime-verified.
 - P: partially implemented; remaining work stated.
 - O: open.
-- Implementation landed: 89/100; partial: 7/100; open: 4/100; runtime-verified closure: 0/100.
+- Implementation landed: 90/100; partial: 6/100; open: 4/100; formal runtime-verified closure: 0/100 (developer reports prior checkout compiles and initially works on iPhone; full evidence deferred).
 
 ## Usage (new source-compatible options)
 
@@ -94,7 +94,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 033 | I | 悬浮圆角按当前背景尺寸更新 | PTTabBarView.layoutSubviews |
 | 034 | I | 主背景各个自定义圆角/边框完整适配 | 核对旧字段实际作用于图片加载进度层；新增 opt-in appliesPersistentMediaCorners，复用原生/旧版 corner resolver；保留默认历史行为，实际光学对比见 040 |
 | 035 | I | Badge 使用可见区域锚点 | Badge SlotPresentation 与 UIView.layoutTabBarBadge：按实际 Item 区域定位，不重建拖拽 |
-| 036 | I | 保留 Badge 原始内容与拖拽配置 | 既有 badge/drag 事务未替换 |
+| 036 | I | 保留 Badge 原始内容与拖拽配置 | Badge 业务值、拖拽配置与回调保持；重复 setup 时按稳定 ID 恢复原角标，移除旧媒体回调，避免索引串号 |
 | 037 | I | 数字/文本/红点极限降级策略 | allowsBadgeCompression：超限数字/文本显示红点，原内容保持，扩宽后恢复 |
 | 038 | I | RTL Badge 与选择指示器联动 | Badge 按 effectiveUserInterfaceLayoutDirection 锚定；Overflow Indicator 原物理方向语义保留 |
 | 039 | I | 暗黑/透明度/材质变化重渲染 | 局部 style/contrast/Dynamic Type/方向变化观察、Reduce Transparency/Motion 联动刷新 |
@@ -125,7 +125,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 054 | I | 多语言刷新及标题重新测量 | 本地化标题、centerTitle 真正读写覆盖与局部字体行高刷新，旧 API 和媒体身份保留 |
 | 055 | I | RTL 及物理 Offset 方向 | 局部布局方向观察、物理 Offset/RTL Badge 语义保留，Demo 可切换 LTR/RTL |
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
-| 057 | P | Swift 6 类型检查及并发审计 | 旧提交 567d0e5 在 Apple runner Swift 语法检查通过；最新源码尚未得到完整类型检查结果，48965118800 queued |
+| 057 | P | Swift 6 类型检查及并发审计 | 用户报告上一轮分支可编译，iPhone 初步使用正常（未提供具体 SHA/日志）；本轮新提交未重新编译，完整 Swift 6 CI 类型检查待验收 |
 | 058 | P | CocoaPods/SPM 源文件归属兼容 | 旧 CI 已通过 SPM ownership/iOS 17 manifest；48964809340 分发 job 通过 Swift 6/iOS 17 与 Core 源目录检查，但历史 boundary 脚本缺 rg；修复工具准备顺序，尚无 lint 通过结果 |
 | 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
 | 060 | P | 完整迁移文档及发布验证 | 精确提交 worktree/iPad/分发验收命令及实际 CI 阻塞记录已补；发布验证未完成 |
@@ -171,8 +171,8 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 085 | I | 取消及失败恢复 | cancelSelectionPreview |
 | 086 | I | 排除 Badge 拖拽及中心点击 | gesture delegate / shouldBegin |
 | 087 | I | 排除垂直滚动方向 | gestureRecognizerShouldBegin |
-| 088 | I | Mini/隐藏/尺寸变化取消预览 | 尺寸/材质/轴/隐藏/Mini/投影变化取消预览并清理动画 |
-| 089 | I | Dynamic Overflow 拖动与选中联动 | Dynamic 可见普通槽位支持拖动预览；代表槽仍保留菜单语义，不误切隐藏控制器 |
+| 088 | I | Mini/隐藏/尺寸变化取消预览 | 宿主 bounds 宽高变化、模式/材质/隐藏切换、Mini 和投影变化统一取消过期预览 |
+| 089 | I | Dynamic Overflow 拖动与选中联动 | 可见真实 Tab 拖动；代表槽保留菜单语义；过期 Surface/菜单回调使用身份与代际校验 |
 | 090 | I | Rail 与所有高级模式交互一致 | Rail 按 Y 轴交互；normal/centerRaised/Rail 的滚动兜底明确交给 UIScrollView，排除 selection pan，保留真实 Tab 点击回调和 Mini 专用行为 |
 
 ### Performance and verification
@@ -184,9 +184,9 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
 | 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增自定义媒体选中回调重入、Rail/Mini 取消预览两个 XCTest；CI 必须验证全部八个指定测试套件存在 |
-| 097 | P | 全交互状态与回调测试 | 补充同步/主动选中经过菜单和媒体回调的重入保护、嵌套 pending 状态恢复；两项新增回归，真实触摸及全模式运行仍未验证 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 48963767584 在 Scheme 发现失败；已修复测试入口，48964809340 iPhone/iPad jobs 后续取消，48965118800 最新双平台 jobs queued，尚无编译或 XCTest 结果 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 5 个 XCTest：旧控件、宽度变化、Mini Badge、旧 Overflow 回调、稳定 ID Badge 恢复 |
+| 097 | I | 全交互状态与回调测试 | 业务交互与状态回归代码已落实：选择拦截/重入/过期事件、模式迁移、菜单生命周期、Badge 身份与回调；实际 UIKit/触摸运行验收单列 098/100，尚未执行本轮用例 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 用户报告上一轮可编译且 iPhone 初步使用正常；本轮新代码与全套 XCTest 尚未执行，按用户要求暂缓验收 |
 | 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 48964809340 distribution job 因 rg 缺失失败，未执行 CocoaPods lint；已先准备质量门禁工具，48965118800 distribution queued；SwiftPM matrix 48964508160 inventory queued |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
@@ -294,6 +294,19 @@ The distribution job of [48964809340](https://github.com/crazypoo/PTools/actions
 Commit `1372b16e6741a37573077b7ed01302f957511abd` moves the existing `prepare_quality_environment.sh` tool bootstrap before the distribution contracts. The historical Core boundary gate is neither disabled nor relaxed. CocoaPods lint still runs against the local checkout after contract checks pass.
 
 Latest [48965118800](https://github.com/crazypoo/PTools/actions/runs/48965118800): distribution, iPhone and iPad jobs queued at inspection. [SwiftPM full matrix 48964508160](https://github.com/crazypoo/PTools/actions/runs/48964508160): inventory queued. No new runtime evidence yet. Avoid unnecessary source pushes that cancel the active CI. The code-implementation count remains 89/100; do not increment validation tasks without passing evidence.
+
+## Round 8: business-logic closure before acceptance
+
+The developer reports the previous branch checkout compiles and initially works on iPhone. At their request this round focuses on business logic only, without waiting for CI, device comparison, distribution or performance acceptance. No formal pass is inferred for the new commits.
+
+- Retired UIControl and double-tap events verify the current Item identity, attachment and renderer state. The overflow representative remains a menu control rather than a real tab double-tap target. Empty setup clears the previous selection mask.
+- Any actual host size change invalidates a selection preview, even when the computed side insets are unchanged. Selection checks its request again after Mini media transfer.
+- Dynamic menu callbacks validate the current Surface and eligible real ID. Opening completion also validates the transaction object and generation. Menu invalidation closes the UI even if the recalculated projection is unchanged. Teardown removes callbacks and defers the close notification until the old renderer is removed.
+- Mini owns badge positioning and accessibility label/value while the media is detached from its ordinary item; removing a badge clears the corresponding Mini value. Returning to the regular renderer restores Item ownership.
+- Repeated setup restores tracked badge content/configuration by stable ID rather than index. Old media callbacks are cleared when their identity/media no longer matches; a removed badge cannot reappear solely from the store.
+- Five new regression cases target these paths. They have not been executed in this round. No new public configuration fields were added.
+
+The business-logic implementation scope is recorded as complete against the current ledger; this is not proof of absence of runtime defects. Remaining ten tasks are formal verification, performance, visual or distribution acceptance (040, 052, 053, 057, 058, 060, 095, 098, 099, 100). Keep master unchanged until separate acceptance is requested.
 
 ## Verification
 
