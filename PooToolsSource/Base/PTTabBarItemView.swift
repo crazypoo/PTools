@@ -31,6 +31,11 @@ final public class PTTabBarItemView: UIControl {
     private var installedGroupConstraints = false
     private var mediaSizeConstraints: [NSLayoutConstraint] = []
     private var titleWidthConstraint: NSLayoutConstraint?
+    private var titleHeightConstraint: NSLayoutConstraint?
+    private var groupCenterX: NSLayoutConstraint?
+    private var groupCenterY: NSLayoutConstraint?
+    private var groupTop: NSLayoutConstraint?
+    private var groupBottom: NSLayoutConstraint?
     private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
@@ -99,10 +104,11 @@ final public class PTTabBarItemView: UIControl {
             gap = min(gap, available)
         }
         if contentStackView.spacing != gap { contentStackView.spacing = gap }
-        if let constraint = titleWidthConstraint {
-            let width = max(0, bounds.width)
-            let active = policy.adapts && width > 0
-            if constraint.constant != width { constraint.constant = width }
+        for (constraint, limit) in [(titleWidthConstraint, bounds.width), (titleHeightConstraint, bounds.height)] {
+            guard let constraint else { continue }
+            let value = max(0, limit)
+            let active = policy.adapts && value > 0
+            if constraint.constant != value { constraint.constant = value }
             if constraint.isActive != active { constraint.isActive = active }
         }
         let canScale = policy.adapts && policy.allowsFontScaling &&
@@ -135,9 +141,11 @@ final public class PTTabBarItemView: UIControl {
     // 中文：统一计算真实内容尺寸，供约束、角标和最小化模式共同使用。
     private var measuredTitleHeight: CGFloat {
         guard titleLabel.superview === contentStackView, !titleLabel.isHidden else { return 0 }
-        return ceil(max(titleLabel.font.lineHeight,
+        let height = ceil(max(titleLabel.font.lineHeight,
                         UIFontMetrics.default.scaledFont(for: appearance.normalFont, compatibleWith: traitCollection).lineHeight,
                         UIFontMetrics.default.scaledFont(for: appearance.selectedFont, compatibleWith: traitCollection).lineHeight))
+        return appearance.layout.adaptiveConfiguration.adapts && bounds.height > 0
+            ? min(height, bounds.height) : height
     }
 
     var preferredContentSize: CGSize {
@@ -250,6 +258,10 @@ final public class PTTabBarItemView: UIControl {
             let constraint = titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 0)
             constraint.priority = .init(999)
             titleWidthConstraint = constraint
+            let height = titleLabel.heightAnchor.constraint(lessThanOrEqualToConstant: 0)
+            height.priority = .init(999)
+            titleHeightConstraint = height
+            titleLabel.clipsToBounds = true
         }
         contentStackView.insertArrangedSubview(content.view, at: 0)
 
@@ -322,10 +334,22 @@ final public class PTTabBarItemView: UIControl {
                 group: CGSize(width: max(resolvedSize.width, titleWidth),
                               height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
             : requestedOffset
-        guard force || lastContentLayoutBounds != bounds.size
+        // Required custom media sizes can exceed the slot. In that case prefer
+        // retaining the title at the bottom of the slot over centering the
+        // overflowing group. Never remove or rewrite the caller's constraints.
+        let fitGroup = policy.adapts && policy.allowsContentOffsetClamping
+        let centerPriority = UILayoutPriority(rawValue: fitGroup ? 997 : 999)
+        let topPriority = UILayoutPriority(rawValue: fitGroup ? 998 : 999)
+        for constraint in [groupCenterX, groupCenterY] {
+            if let constraint, constraint.priority != centerPriority { constraint.priority = centerPriority }
+        }
+        if let groupTop, groupTop.priority != topPriority { groupTop.priority = topPriority }
+        let needsUpdate = force || lastContentLayoutBounds != bounds.size
                 || lastResolvedContentInsets != resolvedInsets
                 || lastResolvedContentOffset != resolvedOffset
-                || lastResolvedContentSize != resolvedSize else { return }
+                || lastResolvedContentSize != resolvedSize
+        clipsToBounds = policy.adapts && (policy.allowsIconScaling || policy.allowsContentOffsetClamping)
+        guard needsUpdate || mediaSizeConstraints.isEmpty || !installedGroupConstraints else { return }
 
         let sizeChanged = force || lastResolvedContentSize != resolvedSize
         let offsetChanged = force || lastResolvedContentOffset != resolvedOffset
@@ -347,24 +371,31 @@ final public class PTTabBarItemView: UIControl {
             mediaSizeConstraints[0].constant = resolvedSize.width
             mediaSizeConstraints[1].constant = resolvedSize.height
         }
-        clipsToBounds = policy.adapts && policy.allowsIconScaling
         if !installedGroupConstraints {
-            contentStackView.snp.makeConstraints { make in
-                make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
-                make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
-                make.leading.greaterThanOrEqualToSuperview().priority(999)
-                make.trailing.lessThanOrEqualToSuperview().priority(999)
-                make.top.greaterThanOrEqualToSuperview().priority(999)
-                make.bottom.lessThanOrEqualToSuperview().priority(999)
-            }
+            let stack = contentStackView
+            let host = contentContainerView
+            stack.translatesAutoresizingMaskIntoConstraints = false
+            let x = stack.centerXAnchor.constraint(equalTo: host.centerXAnchor, constant: resolvedOffset.horizontal)
+            let y = stack.centerYAnchor.constraint(equalTo: host.centerYAnchor, constant: resolvedOffset.vertical)
+            let left = stack.leadingAnchor.constraint(greaterThanOrEqualTo: host.leadingAnchor)
+            let right = stack.trailingAnchor.constraint(lessThanOrEqualTo: host.trailingAnchor)
+            let top = stack.topAnchor.constraint(greaterThanOrEqualTo: host.topAnchor)
+            let bottom = stack.bottomAnchor.constraint(lessThanOrEqualTo: host.bottomAnchor)
+            x.priority = centerPriority
+            y.priority = centerPriority
+            top.priority = topPriority
+            [left, right, bottom].forEach { $0.priority = .init(999) }
+            NSLayoutConstraint.activate([x, y, left, right, top, bottom])
+            groupCenterX = x
+            groupCenterY = y
+            groupTop = top
+            groupBottom = bottom
             installedGroupConstraints = true
         } else if offsetChanged {
-            contentStackView.snp.updateConstraints { make in
-                make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
-                make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
-            }
+            groupCenterX?.constant = resolvedOffset.horizontal
+            groupCenterY?.constant = resolvedOffset.vertical
         }
-        if sizeChanged || offsetChanged { contentContainerView.layoutIfNeeded() }
+        if needsUpdate { contentContainerView.layoutIfNeeded() }
     }
     
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
