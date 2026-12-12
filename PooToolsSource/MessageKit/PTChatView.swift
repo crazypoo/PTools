@@ -1223,8 +1223,16 @@ public class PTChatView: UIView {
     }
     
     func listContentInset(bottomInset:CGFloat = 0,topInset:CGFloat = 0) {
-        listCollection.contentCollectionView.contentInsetAdjustmentBehavior = .never
-        listCollection.contentCollectionView.contentInset.top = topInset
-        listCollection.contentCollectionView.contentInset.bottom = bottomInset
+        let collection = listCollection.contentCollectionView
+        collection.contentInsetAdjustmentBehavior = .never
+        // The refresh header owns its temporary inset; chat layout supplies only the base.
+        if let header = collection.pt.header {
+            header.updateBaseContentInsetTop(topInset)
+        } else if collection.contentInset.top != topInset {
+            collection.contentInset.top = topInset
+        }
+        if collection.contentInset.bottom != bottomInset {
+            collection.contentInset.bottom = bottomInset
+        }
     }
 }
