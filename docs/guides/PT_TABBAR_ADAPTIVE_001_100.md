@@ -186,7 +186,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
 | 096 | I | 新增本地几何和配置回归 XCTest | 新增几何、安全区、Badge、Mini、scroll fallback、字体与动画策略回归和截图生成 |
 | 097 | P | 全交互状态与回调测试 | 新增连续切换/拦截/动画中断与 Mini/滚动恢复测试；真实手指输入、融合视觉与完整交互矩阵尚未完成 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 当前没有 Apple SDK 或可确认的 XCTest 执行结果；专用 CI 入口待提交/运行 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 专用 CI 已提交；首次运行 48949728786 已入队，尚无 XCTest 执行结果 |
 | 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 未运行 CocoaPods 与 SPM 分发验收 |
 | 100 | O | 真机原生对比及完整合并门槛 | 真机与原生 TabBar 光学对比、性能和合并门槛未达到 |
 
@@ -211,7 +211,7 @@ git switch feature/pt-tabbar-adaptive-001-100
 bash Scripts/CI/test_tabbar_dynamic.sh
 ```
 
-The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No test has been executed in the current Linux environment. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
+The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No test has been executed in the current Linux environment. The scoped workflow `.github/workflows/pt-tabbar-adaptive.yml` is installed on the feature branch. First run: https://github.com/crazypoo/PTools/actions/runs/48949728786 (queued at the time of this record; code under test: `92add81984f9f9ac96ead3fea308c8d42ac3d863`). This documentation-only update does not alter that test input. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
 
 ## Remaining priority
 
