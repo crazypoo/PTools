@@ -95,6 +95,28 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertNil(bar.sharedMaskGlassView.effect)
     }
 
+    func testAdaptiveConfigurationPreservesExplicitDisabledPolicy() {
+        var config = PTTabBarAdaptiveConfiguration()
+        config.policy = .disabled
+        config.allowsIconOnlyFallback = true
+        config.minimumTouchTarget = 20
+        let layout = PTTabBarLayoutAppearance(adaptiveConfiguration: config)
+        XCTAssertEqual(layout.adaptiveConfiguration.policy, .disabled)
+        XCTAssertFalse(layout.adaptiveConfiguration.adapts)
+        XCTAssertFalse(layout.adaptiveConfiguration.canHideTitle)
+        XCTAssertEqual(layout.adaptiveConfiguration.touchTarget, 44)
+    }
+
+    func testAnimationConfigurationIsCapturedByAppearance() {
+        var config = PTTabBarSelectionAnimationConfiguration()
+        config.style = .none
+        config.allowsHapticFeedback = false
+        let appearance = PTTabBarAppearance(layout: PTTabBarLayoutAppearance(selectionAnimationConfiguration: config))
+        let bar = PTTabBarView(frame: .zero, appearance: appearance)
+        XCTAssertEqual(bar.selectionAnimationConfiguration, config)
+        XCTAssertEqual(bar.resolvedSelectionAnimationStyle, .none)
+    }
+
     func testTabBarImageContentExposesNativeImages() {
         guard let normal = UIImage(systemName: "house"),
               let selected = UIImage(systemName: "house.fill") else {
