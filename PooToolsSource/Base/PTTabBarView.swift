@@ -1613,16 +1613,21 @@ final public class PTTabBarView: UIView {
         let keyboard = host.keyboardLayoutGuide.layoutFrame
         guard keyboard.height <= host.safeAreaInsets.bottom + 1 || !row.intersects(keyboard) else { return }
         refreshDynamicMenuRows(surface)
-        guard !surface.menuView.rows.isEmpty, let token = tabBarState.dynamicSelection?.toggleMenu() else { return }
-        dynamicMenuOpen = true
-        host.bringSubviewToFront(self)
-        dynamicMenuVisibilityChanged?(true)
-        updateOverflowIndicatorAppearance()
-        surface.menuView.accessibilityViewIsModal = true
         let safeTop = host.safeAreaLayoutGuide.layoutFrame.minY
         let keyboardTop = keyboard.height > host.safeAreaInsets.bottom + 1 && keyboard.maxY <= row.minY
             ? keyboard.maxY : safeTop
         let limit = max(0, min(surface.bounds.height - surface.rowHeight, row.minY - max(safeTop, keyboardTop) - 8))
+        guard limit >= min(44, surface.menuView.preferredHeight(for: surface.rowHost.bounds.width)),
+              limit > 0, !surface.menuView.rows.isEmpty,
+              let token = tabBarState.dynamicSelection?.toggleMenu() else { return }
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        dynamicMenuOpen = true
+        host.bringSubviewToFront(self)
+        updateOverflowIndicatorAppearance()
+        surface.menuView.accessibilityViewIsModal = true
+        dynamicMenuVisibilityChanged?(true)
+        guard dynamicMenuOpen, dynamicSurface === surface else { return }
         surface.transition(open: true, maxMenuHeight: limit) { [weak self, weak surface] in
             guard let self, self.dynamicMenuOpen else { return }
             self.tabBarState.dynamicSelection?.completeMenu(generation: token)
@@ -2009,6 +2014,7 @@ public extension PTTabBarView {
 
                 // Keep VoiceOver text synchronized with the visible localized title.
                 item.accessibilityLabel = title
+                item.setNeedsLayout()
             }
 
             if let centerTitle {
@@ -2055,14 +2061,10 @@ private extension PTTabBarView {
     func pt_applyCenterTitle(_ title: String) {
         centerTitle = title
 
-        // centerNameLabel is the only UILabel directly owned by PTTabBarView.
-        // Item labels live inside left/right stack views.
-        let centerLabel = subviews
-            .compactMap { $0 as? UILabel }
-            .first
-
-        centerLabel?.text = title
-        centerLabel?.isHidden = title.isEmpty
-        centerLabel?.accessibilityLabel = title
+        // The title may be reparented in the scroll renderer. Update the
+        // actual owned label rather than searching unrelated direct subviews.
+        centerNameLabel.accessibilityLabel = title
+        dynamicSurface?.actionButton.accessibilityLabel = title.isEmpty
+            ? NSLocalizedString("Action", comment: "Tab bar center action") : title
     }
 }
