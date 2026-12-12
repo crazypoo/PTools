@@ -10,12 +10,9 @@ import Security
 import Foundation
 @preconcurrency import AuthenticationServices
 
-/// 自定义 Keychain 错误类型，方便外部捕获和处理
-public enum PTKeychainError: Error {
-    case invalidData                // 字符串转 Data 失败
-    case itemNotFound               // 找不到对应的数据
-    case unhandledError(OSStatus)   // 其他系统级 Keychain 错误
-}
+// English: Reuse the Core-owned PTKeychainError so iCloud and typed Keychain APIs never declare duplicate symbols.
+// Español: Reutiliza PTKeychainError, propiedad de Core, para que iCloud y Keychain tipado nunca declaren símbolos duplicados.
+// 中文：复用 Core 中的 PTKeychainError，避免 iCloud 和类型化 Keychain API 重复声明符号。
 
 public class PTiCloudKeychainService {
     

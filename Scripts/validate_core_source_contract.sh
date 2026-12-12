@@ -17,6 +17,21 @@ core_dirs=(
 
 printf 'Checking Core source contract (%s directories)\n' "${#core_dirs[@]}"
 
+# English: Keep the Keychain error symbol unique across the monolithic Core and the standalone KeyChain target.
+# Español: Mantén único el símbolo de error de Keychain entre Core monolítico y el target KeyChain independiente.
+# 中文：确保单体 Core 和独立 KeyChain target 之间只存在一个 Keychain 错误符号。
+if command -v rg >/dev/null 2>&1; then
+  keychain_error_declarations="$(rg -n '^public enum PTKeychainError' PooToolsSource 2>/dev/null || true)"
+else
+  keychain_error_declarations="$(grep -REn '^public enum PTKeychainError' PooToolsSource 2>/dev/null || true)"
+fi
+keychain_error_count="$(printf '%s\n' "$keychain_error_declarations" | sed '/^$/d' | wc -l | tr -d ' ')"
+if [[ "$keychain_error_count" != "1" || "$keychain_error_declarations" != *"PooToolsSource/Core/PTKeychainError.swift"* ]]; then
+  echo "FAIL: PTKeychainError must have one canonical declaration in PooToolsSource/Core/PTKeychainError.swift" >&2
+  exit 1
+fi
+echo "PASS: unique PTKeychainError declaration"
+
 # English: xcodeproj is already provided by the CocoaPods toolchain; no app dependency is added.
 # Español: xcodeproj ya lo proporciona la cadena de herramientas de CocoaPods; no se añade una dependencia de la aplicación.
 # 中文：xcodeproj 已由 CocoaPods 工具链提供，本检查不会新增应用依赖。

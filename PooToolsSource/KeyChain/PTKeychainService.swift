@@ -10,6 +10,13 @@
 import Foundation
 import Security
 
+#if SWIFT_PACKAGE
+// English: Re-export the Core-owned error contract for the standalone Swift Package target.
+// Español: Reexporta el contrato de errores propiedad de Core para el target Swift Package independiente.
+// 中文：为独立的 Swift Package target 重新导出 Core 所有的错误契约。
+@_exported import ptools
+#endif
+
 public struct PTKeychainQuery: Sendable, Hashable {
     public let service: String
     public let account: String
@@ -21,20 +28,6 @@ public struct PTKeychainQuery: Sendable, Hashable {
         self.service = service
         self.account = account
         self.synchronizable = synchronizable
-    }
-}
-
-public enum PTKeychainError: Error, LocalizedError, Sendable, Equatable {
-    case invalidQuery
-    case osStatus(Int32)
-
-    public var errorDescription: String? {
-        switch self {
-        case .invalidQuery:
-            return "The Keychain query is invalid."
-        case .osStatus(let status):
-            return SecCopyErrorMessageString(OSStatus(status), nil) as String? ?? "Keychain OSStatus: \(status)"
-        }
     }
 }
 

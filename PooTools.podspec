@@ -773,6 +773,7 @@ Pod::Spec.new do |s|
     end
     
     s.subspec 'KeyChain' do |subspec|
+        subspec.dependency 'PooTools/Core'
         subspec.source_files = 'PooToolsSource/KeyChain/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
             "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_KEYCHAIN POOTOOLS_COCOAPODS"
