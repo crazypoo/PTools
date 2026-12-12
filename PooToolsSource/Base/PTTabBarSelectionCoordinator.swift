@@ -694,6 +694,14 @@ extension PTTabBarView {
     func synchronizeSelection(to index: Int) {
         guard index >= 0, index < items.count else { return }
 
+        // UIKit may echo the just-committed index from didSelectIndex (or
+        // selectedViewController) while the shared mask is still moving.
+        // This is an acknowledgement, not a new selection transaction.
+        if index == currentIndex, selectionPreviewIndex == nil,
+           selectionTransitionPending || selectionAnimator != nil || selectionFeedbackActive {
+            return
+        }
+
         selectionRequestGeneration &+= 1
         let request = selectionRequestGeneration
         let targetItem = items[index]
@@ -717,7 +725,9 @@ extension PTTabBarView {
         refreshDynamicProjection()
         guard isCurrentRequest() else { return }
         revealSelectedScrollableTab(animated: false)
-        updateSelectionMaskFrame(to: index, animated: false)
+        // A genuinely different UIKit selection can supersede a callback
+        // synchronously. Only passive layout is blocked by the pending gate.
+        updateSelectionMaskFrame(to: index, animated: false, allowsPendingTransition: true)
     }
     
 
@@ -807,13 +817,14 @@ extension PTTabBarView {
     // 🌟 新增核心算法：追踪目标 Item 并执行 Frame 平移动画
     func updateSelectionMaskFrame(to index: Int,
                                   animated: Bool,
-                                  ensuringLayout: Bool = true) {
+                                  ensuringLayout: Bool = true,
+                                  allowsPendingTransition: Bool = false) {
         guard hasSelectionSurface,
               index >= 0, index < items.count else { return }
         
         guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
               sharedSelectionMaskView.superview != nil else { return }
-        if selectionTransitionPending && !animated { return }
+        if selectionTransitionPending && !animated && !allowsPendingTransition { return }
 
         // 确保布局刷新完毕，拿到最真实的子视图 Frame
         if ensuringLayout {

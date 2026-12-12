@@ -222,6 +222,92 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
     }
 
 
+    // Mirror the Demo's two UIKit selection setters during didSelectIndex.
+    // The echo must preserve both the animation and the internal callback.
+    func testSelectionEchoKeepsMaskMovingInClassicRaisedAndOverflowModes() throws {
+        for mode in 0..<3 {
+            let host = UIView(frame: CGRect(x: 0, y: 0, width: 390, height: 800))
+            var motion = PTTabBarSelectionAnimationConfiguration()
+            motion.style = .slide
+            motion.duration = 0.35
+            motion.allowsHapticFeedback = false
+            let bar = PTTabBarView(frame: CGRect(x: 0, y: 720, width: 390, height: 70),
+                appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                    tabSelectedMetail: true, tabSelectedMetailStyle: .classic,
+                    selectionAnimationConfiguration: motion)))
+            host.addSubview(bar)
+            bar.dynamicConfiguration.overflowPolicy = mode == 2 ? .custom(maxVisibleCount: 4) : .disabled
+            if mode == 2 { bar.dynamicConfiguration.actionPlacement = .trailing }
+            bar.setup(configs: (0..<(mode == 2 ? 7 : 4)).map { index in
+                PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                    content: ProbeContent(), viewController: UIViewController())
+            }, layoutStyle: mode == 0 ? .normal : .centerRaised,
+               centerContent: mode == 0 ? nil : ProbeContent())
+            bar.invalidateLayout()
+            if mode == 2 {
+                XCTAssertNotNil(bar.subviews.compactMap { $0 as? PTTabBarDynamicSurface }.first)
+            }
+            let initialFrame = bar.sharedSelectionMaskView.frame
+            XCTAssertFalse(initialFrame.isEmpty)
+            var internalEvents: [Int] = []
+            bar.didSelectInsideIndex = { internalEvents.append($0) }
+            bar.didSelectIndex = { [weak bar] index in
+                guard let bar else { return }
+                let animator = bar.selectionAnimator
+                let target = bar.selectionTargetFrame
+                let generation = bar.selectionRequestGeneration
+                bar.synchronizeSelection(to: index)
+                bar.synchronizeSelection(to: index)
+                XCTAssertTrue(bar.selectionAnimator === animator)
+                XCTAssertEqual(bar.selectionTargetFrame, target)
+                XCTAssertEqual(bar.selectionRequestGeneration, generation)
+            }
+
+            for index in [1, mode == 2 ? 6 : 3, 0] {
+                bar.select(index, userInitiated: true)
+                XCTAssertEqual(bar.currentIndex, index)
+                if let animator = bar.selectionAnimator {
+                    animator.stopAnimation(false)
+                    animator.finishAnimation(at: .end)
+                }
+                let displayIndex = try XCTUnwrap(bar.selectionDisplayIndex(for: index))
+                let maskHost = try XCTUnwrap(bar.sharedSelectionMaskView.superview)
+                let item = bar.items[displayIndex]
+                let expected = PTTabBarLayoutEngine.selectionFrame(
+                    frame: item.convert(item.bounds, to: maskHost),
+                    insets: bar.appearanceSnapshot.layout.tabSelectedMetailInsets)
+                XCTAssertFalse(expected.isEmpty)
+                XCTAssertEqual(bar.sharedSelectionMaskView.frame, expected, "mode=\(mode), index=\(index)")
+                XCTAssertFalse(bar.sharedSelectionMaskView.isHidden)
+                if index == 1 { XCTAssertNotEqual(expected, initialFrame) }
+            }
+            XCTAssertEqual(internalEvents, [1, mode == 2 ? 6 : 3, 0])
+        }
+    }
+
+    func testDifferentUIKitSelectionDuringCallbackMovesMaskWithoutStaleInternalCallback() throws {
+        let bar = makeTransientInteractionBar(persistent: true, animationStyle: .none)
+        let originalFrame = bar.sharedSelectionMaskView.frame
+        var internalEvents: [Int] = []
+        bar.didSelectInsideIndex = { internalEvents.append($0) }
+        bar.didSelectIndex = { [weak bar] index in
+            if index == 1 { bar?.synchronizeSelection(to: 2) }
+        }
+        bar.select(1)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(bar.items.indices.filter { bar.items[$0].isSelectedItem }, [2])
+        XCTAssertTrue(internalEvents.isEmpty)
+        let maskHost = try XCTUnwrap(bar.sharedSelectionMaskView.superview)
+        let item = bar.items[2]
+        let expected = PTTabBarLayoutEngine.selectionFrame(
+            frame: item.convert(item.bounds, to: maskHost),
+            insets: bar.appearanceSnapshot.layout.tabSelectedMetailInsets)
+        XCTAssertFalse(expected.isEmpty)
+        XCTAssertNotEqual(expected, originalFrame)
+        XCTAssertEqual(bar.sharedSelectionMaskView.frame, expected)
+        XCTAssertFalse(bar.selectionTransitionPending)
+    }
+
     func testSelectionLayoutDoesNotConsumePendingTransitionOrMiniState() {
         var motion = PTTabBarSelectionAnimationConfiguration()
         motion.style = .slide
