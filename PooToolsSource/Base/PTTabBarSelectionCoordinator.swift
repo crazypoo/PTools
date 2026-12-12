@@ -3,6 +3,7 @@
 // 中文：集中处理 PTTabBarView 的选择同步和选中表面动画几何。
 
 import UIKit
+import QuartzCore
 
 // English: Import the split Core target explicitly for feedback events in standalone SwiftPM builds.
 // Español: Importa explícitamente el target Core dividido para los eventos de feedback en SwiftPM independiente.
@@ -46,7 +47,105 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     /// Small optical lift on press; does not change any item or selection layout frame.
     public var pressElevation: CGFloat = 2
     public var velocityForMaximumStretch: CGFloat = 900
+    /// Display-synchronized elastic tracking, independent of the material.
+    public var allowsElasticDragTracking = true
+    public var dragTrackingResponse: TimeInterval = 0.105
+    public var dragVelocitySmoothingDuration: TimeInterval = 0.055
+    public var dragPredictionDuration: TimeInterval = 0.025
+    public var dragLiftScale: CGFloat = 1.045
     public init() {}
+}
+
+/// Refresh-rate-independent critical spring, with a separate optical velocity.
+struct PTTabBarDragMotion {
+    var frame: CGRect
+    var target: CGRect
+    var velocity = CGPoint.zero
+    var sizeVelocity = CGSize.zero
+    var filteredSpeed: CGFloat = 0
+    var inputSpeed: CGFloat = 0
+    var lift: CGFloat = 0
+
+    init(frame: CGRect) {
+        self.frame = frame
+        target = frame
+    }
+
+    static func finite(_ value: CGFloat) -> CGFloat { value.isFinite ? value : 0 }
+
+    static func spring(value: CGFloat, velocity: CGFloat, target: CGFloat,
+                       frequency: CGFloat, dt: CGFloat) -> (CGFloat, CGFloat) {
+        let displacement = value - target
+        let coefficient = velocity + frequency * displacement
+        let decay = exp(-frequency * dt)
+        return (target + (displacement + coefficient * dt) * decay,
+                (velocity - frequency * coefficient * dt) * decay)
+    }
+
+    mutating func step(dt rawDelta: TimeInterval, configuration: PTTabBarSelectionAnimationConfiguration) {
+        guard rawDelta.isFinite, rawDelta > 0 else { return }
+        let dt = CGFloat(min(rawDelta, 0.1))
+        let response = configuration.dragTrackingResponse
+        let frequency = 4 / CGFloat(response.isFinite ? min(0.30, max(0.055, response)) : 0.105)
+        let smoothing = configuration.dragVelocitySmoothingDuration
+        let tau = CGFloat(smoothing.isFinite ? min(0.20, max(0.012, smoothing)) : 0.055)
+        filteredSpeed += (min(2500, max(-2500, Self.finite(inputSpeed))) - filteredSpeed) * (1 - exp(-dt / tau))
+        lift += (1 - lift) * (1 - exp(-dt / 0.055))
+        let (x, vx) = Self.spring(value: frame.midX, velocity: velocity.x, target: target.midX, frequency: frequency, dt: dt)
+        let (y, vy) = Self.spring(value: frame.midY, velocity: velocity.y, target: target.midY, frequency: frequency, dt: dt)
+        let (w, vw) = Self.spring(value: frame.width, velocity: sizeVelocity.width, target: target.width, frequency: frequency, dt: dt)
+        let (h, vh) = Self.spring(value: frame.height, velocity: sizeVelocity.height, target: target.height, frequency: frequency, dt: dt)
+        let width = max(0, w), height = max(0, h)
+        frame = CGRect(x: x - width / 2, y: y - height / 2, width: width, height: height)
+        velocity = CGPoint(x: vx, y: vy)
+        sizeVelocity = CGSize(width: vw, height: vh)
+    }
+
+    static func interpolatedFrame(at coordinate: CGFloat, frames: [CGRect], vertical: Bool) -> CGRect? {
+        let axis: (CGRect) -> CGFloat = { vertical ? $0.midY : $0.midX }
+        let ordered = frames.sorted { axis($0) < axis($1) }
+        guard let first = ordered.first, let last = ordered.last else { return nil }
+        if coordinate <= axis(first) { return first }
+        if coordinate >= axis(last) { return last }
+        for (a, b) in zip(ordered, ordered.dropFirst()) where coordinate <= axis(b) {
+            let t = min(1, max(0, (coordinate - axis(a)) / max(0.001, axis(b) - axis(a))))
+            let u = t * t * (3 - 2 * t)
+            return CGRect(x: a.minX + (b.minX - a.minX) * u,
+                          y: a.minY + (b.minY - a.minY) * u,
+                          width: a.width + (b.width - a.width) * u,
+                          height: a.height + (b.height - a.height) * u)
+        }
+        return last
+    }
+
+    static func resisted(_ value: CGFloat, lower: CGFloat, upper: CGFloat) -> CGFloat {
+        let high = max(lower, upper)
+        if value < lower {
+            let d = lower - value
+            return lower - 10 * d / (d + 30)
+        }
+        if value > high {
+            let d = value - high
+            return high + 10 * d / (d + 30)
+        }
+        return value
+    }
+
+    static func normalizedReleaseVelocity(_ velocity: CGFloat, distance: CGFloat) -> CGFloat {
+        guard velocity.isFinite, distance.isFinite, abs(distance) >= 2 else { return 0 }
+        return min(6, max(-6, velocity / distance))
+    }
+}
+
+/// DisplayLink retains its target, so use a weak owner proxy.
+@MainActor
+final class PTTabBarDragDisplayProxy: NSObject {
+    weak var bar: PTTabBarView?
+    init(bar: PTTabBarView) { self.bar = bar }
+    @objc func tick(_ link: CADisplayLink) {
+        guard let bar else { link.invalidate(); return }
+        bar.advanceSelectionDrag(link)
+    }
 }
 
 @MainActor
@@ -210,24 +309,34 @@ extension PTTabBarView {
         return 1 + (maximum - 1) * min(1, speed / reference)
     }
 
-    private func applyLiquidDeformation(velocity: CGFloat) {
+    private func applyLiquidDeformation(velocity: CGFloat, lift: CGFloat = 0) {
         guard permitsLiquidMotion, selectionAnimationConfiguration.allowsMorphing else { return }
-        let scale = Self.selectionStretch(velocity: velocity, configuration: selectionAnimationConfiguration)
+        let config = selectionAnimationConfiguration
+        let scale = Self.selectionStretch(velocity: velocity, configuration: config)
         let vertical = selectionUsesVerticalAxis
-        sharedMaskGlassView.transform = CGAffineTransform(scaleX: vertical ? 1 / scale : scale,
-                                                            y: vertical ? scale : 1 / scale)
-        guard selectionTrailView.effect != nil, scale > 1.01 else {
+        let liftScale = config.dragLiftScale.isFinite ? min(1.12, max(1, config.dragLiftScale)) : 1.045
+        let expansion = 1 + (liftScale - 1) * min(1, max(0, lift))
+        let elevation = config.pressElevation.isFinite ? min(6, max(0, config.pressElevation)) : 2
+        let crossScale = expansion / sqrt(scale)
+        let axisScale = expansion * scale
+        sharedMaskGlassView.transform = CGAffineTransform(translationX: vertical ? -elevation * lift : 0,
+            y: vertical ? 0 : -elevation * lift)
+            .scaledBy(x: vertical ? crossScale : axisScale, y: vertical ? axisScale : crossScale)
+        let rect = sharedSelectionMaskView.bounds
+        let reference = config.velocityForMaximumStretch.isFinite ? max(1, config.velocityForMaximumStretch) : 900
+        let signed = min(1, max(-1, PTTabBarDragMotion.finite(velocity) / reference))
+        let strength = abs(signed)
+        let amount = strength * strength * (3 - 2 * strength)
+        let diameter = min(rect.width, rect.height) * 0.72 * amount
+        guard selectionTrailView.effect != nil, diameter > 0.5 else {
             selectionTrailView.isHidden = true
+            selectionTrailView.bounds.size = .zero
             return
         }
-        let rect = sharedSelectionMaskView.bounds
-        let diameter = min(rect.width, rect.height) * 0.65
-        guard diameter > 0 else { return }
-        let direction: CGFloat = velocity >= 0 ? -1 : 1
-        let displacement = (vertical ? rect.height : rect.width) * (0.35 + (scale - 1))
+        let displacement = -(vertical ? rect.height : rect.width) * 0.48 * signed
         selectionTrailView.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
-        selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? 0 : displacement * direction),
-                                            y: rect.midY + (vertical ? displacement * direction : 0))
+        selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? 0 : displacement),
+                                            y: rect.midY + (vertical ? displacement : 0))
         selectionTrailView.layer.cornerRadius = diameter / 2
         selectionTrailView.layer.cornerCurve = .continuous
         selectionTrailView.isHidden = false
@@ -340,7 +449,7 @@ extension PTTabBarView {
 
     /// Preview only; no selected controller, Lottie selection, or business callback changes.
     @discardableResult
-    func updateSelectionDragPreview(at point: CGPoint, velocity: CGFloat) -> Bool {
+    func updateSelectionDragPreview(at point: CGPoint, velocity: CGFloat, grabPoint: CGPoint? = nil) -> Bool {
         guard canTrackSelectionDrag else { return false }
         let candidates = selectionDragTargets
         guard candidates.count > 1 else { return false }
@@ -356,31 +465,112 @@ extension PTTabBarView {
             abs((vertical ? $0.frame.midY : $0.frame.midX) - (vertical ? point.y : point.x)) <
             abs((vertical ? $1.frame.midY : $1.frame.midX) - (vertical ? point.y : point.x))
         }) else { return false }
-        if selectionPreviewIndex == nil {
+        let starting = selectionPreviewIndex == nil
+        if starting {
             interruptSelectionAnimation(preservingSurface: true)
             beginSelectionInteraction()
         }
         selectionPreviewIndex = nearest.index
-        guard hasSelectionSurface,
-              let host = sharedSelectionMaskView.superview else { return true }
-        let frame = PTTabBarLayoutEngine.selectionFrame(frame: convert(nearest.frame, to: host),
-            insets: appearanceSnapshot.layout.tabSelectedMetailInsets)
+        guard hasSelectionSurface, let host = sharedSelectionMaskView.superview else { return true }
+        let frames = candidates.map { PTTabBarLayoutEngine.selectionFrame(frame: convert($0.frame, to: host),
+            insets: appearanceSnapshot.layout.tabSelectedMetailInsets) }
         let range = convert(extent, to: host)
         let location = convert(point, to: host)
+        let elastic = permitsLiquidMotion && selectionAnimationConfiguration.allowsElasticDragTracking && window != nil
+        if starting {
+            selectionDragGrabOffset = 0
+            if elastic, let grabPoint,
+               selectionDragIndex(at: grabPoint) == selectionDisplayIndex(for: currentIndex),
+               !sharedSelectionMaskView.frame.isEmpty {
+                let grab = convert(grabPoint, to: host)
+                let frame = sharedSelectionMaskView.frame
+                selectionDragGrabOffset = (vertical ? frame.midY - grab.y : frame.midX - grab.x)
+            }
+        }
+        let coordinate = (vertical ? location.y : location.x) + selectionDragGrabOffset
+        guard let frame = PTTabBarDragMotion.interpolatedFrame(at: coordinate, frames: frames, vertical: vertical) else { return false }
         let lower = vertical ? range.minY : range.minX
         let upper = vertical ? range.maxY : range.maxX
         let length = vertical ? frame.height : frame.width
-        let position = min(max((vertical ? location.y : location.x) - length / 2, lower), max(lower, upper - length))
+        let speed = PTTabBarDragMotion.finite(velocity)
+        let value = selectionAnimationConfiguration.dragPredictionDuration
+        let prediction = CGFloat(value.isFinite ? min(0.06, max(0, value)) : 0.025)
+        let lead = elastic ? min(16, max(-16, speed * prediction)) : 0
+        let raw = coordinate + lead - length / 2
+        let position = elastic ? PTTabBarDragMotion.resisted(raw, lower: lower, upper: upper - length)
+            : min(max(raw, lower), max(lower, upper - length))
         let target = CGRect(x: vertical ? frame.minX : position, y: vertical ? position : frame.minY,
                             width: frame.width, height: frame.height)
-        UIView.performWithoutAnimation {
-            self.sharedSelectionMaskView.frame = target
-            let radius = min(target.width, target.height) / 2
-            self.sharedSelectionMaskView.layer.cornerRadius = radius
-            self.sharedMaskGlassView.layer.cornerRadius = radius
-            self.applyLiquidDeformation(velocity: velocity)
+        if elastic {
+            if selectionDragMotion == nil {
+                let source = sharedSelectionMaskView.frame
+                selectionDragMotion = PTTabBarDragMotion(frame: source.isEmpty ? target : source)
+            }
+            selectionDragMotion?.target = target
+            selectionDragMotion?.inputSpeed = speed
+            selectionDragLastInputTime = CACurrentMediaTime()
+            startSelectionDragTracking()
+        } else {
+            renderSelectionDrag(frame: target, velocity: speed, lift: 0)
         }
         return true
+    }
+
+    private func startSelectionDragTracking() {
+        if let link = selectionDragDisplayLink {
+            link.isPaused = false
+            return
+        }
+        let proxy = PTTabBarDragDisplayProxy(bar: self)
+        let link = CADisplayLink(target: proxy, selector: #selector(PTTabBarDragDisplayProxy.tick(_:)))
+        let maximum = Float(window?.screen.maximumFramesPerSecond ?? 60)
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: min(60, maximum), maximum: maximum, preferred: maximum)
+        selectionDragLastTimestamp = 0
+        selectionDragDisplayLink = link
+        link.add(to: .main, forMode: .common)
+    }
+
+    func stopSelectionDragTracking() {
+        selectionDragDisplayLink?.invalidate()
+        selectionDragDisplayLink = nil
+        selectionDragMotion = nil
+        selectionDragLastTimestamp = 0
+        selectionDragLastInputTime = 0
+        selectionDragGrabOffset = 0
+    }
+
+    func advanceSelectionDrag(_ link: CADisplayLink) {
+        guard selectionDragDisplayLink === link, selectionPreviewIndex != nil,
+              canTrackSelectionDrag, permitsLiquidMotion, window != nil,
+              var motion = selectionDragMotion else {
+            stopSelectionDragTracking()
+            return
+        }
+        let dt = selectionDragLastTimestamp > 0 ? link.targetTimestamp - selectionDragLastTimestamp :
+            link.targetTimestamp - link.timestamp
+        selectionDragLastTimestamp = link.targetTimestamp
+        if CACurrentMediaTime() - selectionDragLastInputTime > 0.055 { motion.inputSpeed = 0 }
+        motion.step(dt: dt, configuration: selectionAnimationConfiguration)
+        selectionDragMotion = motion
+        renderSelectionDrag(frame: motion.frame, velocity: motion.filteredSpeed, lift: motion.lift)
+        let error = abs(motion.frame.midX - motion.target.midX) + abs(motion.frame.midY - motion.target.midY)
+            + abs(motion.frame.width - motion.target.width) + abs(motion.frame.height - motion.target.height)
+        if error < 0.05, abs(motion.velocity.x) + abs(motion.velocity.y) < 0.5,
+           abs(motion.filteredSpeed) < 0.5, abs(motion.inputSpeed) < 0.5, motion.lift > 0.995 {
+            link.isPaused = true
+            selectionDragLastTimestamp = 0
+        }
+    }
+
+    private func renderSelectionDrag(frame: CGRect, velocity: CGFloat, lift: CGFloat) {
+        UIView.performWithoutAnimation {
+            self.sharedSelectionMaskView.frame = frame
+            let radius = min(frame.width, frame.height) / 2
+            self.sharedSelectionMaskView.layer.cornerRadius = radius
+            self.sharedMaskGlassView.layer.cornerRadius = radius
+            self.sharedMaskGlassView.layer.cornerCurve = .continuous
+            self.applyLiquidDeformation(velocity: velocity, lift: lift)
+        }
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
@@ -394,7 +584,11 @@ extension PTTabBarView {
         let velocity = gesture.velocity(in: self)
         let speed = selectionUsesVerticalAxis ? velocity.y : velocity.x
         switch gesture.state {
-        case .began, .changed:
+        case .began:
+            let translation = gesture.translation(in: self)
+            let grab = CGPoint(x: point.x - translation.x, y: point.y - translation.y)
+            if !updateSelectionDragPreview(at: point, velocity: speed, grabPoint: grab) { cancelSelectionPreview() }
+        case .changed:
             if !updateSelectionDragPreview(at: point, velocity: speed) { cancelSelectionPreview() }
         case .ended:
             finishSelectionPreview(at: selectionDragIndex(at: point), velocity: speed)
@@ -410,8 +604,13 @@ extension PTTabBarView {
         let previousPending = selectionTransitionPending
         selectionTransitionPending = true
         defer { selectionTransitionPending = previousPending; selectionReleaseVelocity = 0 }
+        let tracked = selectionDragMotion
+        let renderedSpeed = tracked.map { selectionUsesVerticalAxis ? $0.velocity.y : $0.velocity.x }
+        selectionReleaseVelocity = renderedSpeed ?? PTTabBarDragMotion.finite(velocity)
+        selectionReleaseFromDrag = true
+        defer { selectionReleaseFromDrag = false }
+        stopSelectionDragTracking()
         selectionPreviewIndex = nil
-        selectionReleaseVelocity = velocity.isFinite ? velocity : 0
         guard canTrackSelectionDrag, let index, selectionDragIndices.contains(index),
               items.indices.contains(index), items[index].isEnabled else {
             updateSelectionMaskFrame(to: currentIndex, animated: true)
@@ -422,6 +621,7 @@ extension PTTabBarView {
     }
 
     func interruptSelectionAnimation(preservingSurface: Bool = false) {
+        stopSelectionDragTracking()
         selectionAnimationGeneration &+= 1
         selectionFadeAnimator?.stopAnimation(true)
         selectionFadeAnimator = nil
