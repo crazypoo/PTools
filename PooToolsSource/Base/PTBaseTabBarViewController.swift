@@ -26,6 +26,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     ) {
         didSet {
             adaptiveBarCoordinator?.configuration = adaptiveBarConfiguration
+            ptCustomBar.hostMinimumTouchTarget = adaptiveBarConfiguration.minimumTouchTarget
             viewIfLoaded?.setNeedsLayout()
         }
     }
@@ -342,7 +343,10 @@ open class PTBaseTabBarViewController: UITabBarController {
     }
 
     private func applyCustomAdaptiveGeometry(_ geometry: PTAdaptiveBarGeometry) {
-        guard !isTabBarMinimized else { return }
+        if isTabBarMinimized {
+            updateTabBarMinimizeState(shouldMinimize: true, animated: false, force: true)
+            return
+        }
         if geometry.axis == .verticalEdge, !geometry.customRailRect.isEmpty {
             let rail = geometry.customRailRect
             ptCustomBar.snp.remakeConstraints { make in
@@ -647,9 +651,13 @@ open class PTBaseTabBarViewController: UITabBarController {
                         // Español: Usa el área segura actual del host en lugar de inferir la familia del dispositivo.
                         // 中文：使用宿主当前 safe area，不再通过设备类型推断底部间距。
                         let safeBottom = max(16, self.view.safeAreaInsets.bottom)
-                        make.left.equalToSuperview().offset(20)
+                        let safeLeft = max(20, self.view.safeAreaInsets.left)
+                        let available = max(0, min(self.view.bounds.width - safeLeft - self.view.safeAreaInsets.right,
+                                                   self.view.bounds.height - safeBottom - self.view.safeAreaInsets.top))
+                        let size = min(PTTabBarLayoutEngine.validSpacing(self.minimizedCircleSize), available)
+                        make.left.equalToSuperview().offset(safeLeft)
                         make.bottom.equalToSuperview().offset(-safeBottom)
-                        make.width.height.equalTo(self.minimizedCircleSize)
+                        make.width.height.equalTo(size)
                     } else if let geometry = self.adaptiveBarGeometry,
                               geometry.axis == .verticalEdge, !geometry.customRailRect.isEmpty {
                         let rail = geometry.customRailRect
