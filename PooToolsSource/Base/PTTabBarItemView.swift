@@ -31,11 +31,9 @@ final public class PTTabBarItemView: UIControl {
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
-        let tab26ModeBottomSpacing = deviceInfo.isFaceIDCapable ? appearance.layout.tab26BottomSpacing : 0
-        let safeAreaHeight: CGFloat = appearance.layout.tab26Mode ? tab26ModeBottomSpacing : 0
-        let barHeight: CGFloat = appearance.layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
-        return PTTabBarLayoutEngine.itemImageSize(barHeight: barHeight,
-                                                  safeAreaHeight: safeAreaHeight,
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 0, appearance: appearance.layout)
+        return PTTabBarLayoutEngine.itemImageSize(barHeight: metrics.surfaceHeight,
+                                                  safeAreaHeight: 0,
                                                   titleHeight: appearance.selectedFont.pointSize + 2,
                                                   appearance: appearance.layout)
     }
@@ -45,12 +43,14 @@ final public class PTTabBarItemView: UIControl {
     // 中文：新实例使用捕获的外观快照计算图标尺寸。
     func itemImageSize() -> CGFloat {
         let layout = appearance.layout
-        let tab26ModeBottomSpacing = deviceInfo.isFaceIDCapable ? layout.tab26BottomSpacing : 0
-        let safeAreaHeight = layout.tab26Mode ? tab26ModeBottomSpacing : 0
-        let barHeight = layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
-        return PTTabBarLayoutEngine.itemImageSize(barHeight: barHeight,
-                                                  safeAreaHeight: safeAreaHeight,
-                                                  titleHeight: appearance.selectedFont.pointSize + 2,
+        let titleHeight = measuredTitleHeight
+        let spacing = titleHeight > 0 ? max(0, layout.tabContentSpacing) : 0
+        if bounds.width > 0, bounds.height > 0 {
+            return max(0, min(bounds.width, bounds.height - titleHeight - spacing))
+        }
+        return PTTabBarLayoutEngine.itemImageSize(barHeight: 49,
+                                                  safeAreaHeight: 0,
+                                                  titleHeight: titleHeight,
                                                   appearance: layout)
     }
 
@@ -93,9 +93,20 @@ final public class PTTabBarItemView: UIControl {
     // English: Resolve the actual content size once for constraints, badges and minimized mode.
     // Español: Resuelve una sola vez el tamaño real para las restricciones, los badges y el modo minimizado.
     // 中文：统一计算真实内容尺寸，供约束、角标和最小化模式共同使用。
+    private var measuredTitleHeight: CGFloat {
+        guard titleLabel.superview === contentStackView, !titleLabel.isHidden else { return 0 }
+        return ceil(max(titleLabel.font.lineHeight,
+                        PTUIAccessibility.scaledFont(appearance.normalFont).lineHeight,
+                        PTUIAccessibility.scaledFont(appearance.selectedFont).lineHeight))
+    }
+
     var resolvedContentSize: CGSize {
-        PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(),
-                                         insets: resolvedContentInsets)
+        let preferred = PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(),
+                                                          insets: resolvedContentInsets)
+        return PTTabBarLayoutEngine.fittedItemContent(preferred: preferred, slot: bounds.size,
+            titleHeight: measuredTitleHeight,
+            spacing: measuredTitleHeight > 0 ? contentStackView.spacing : 0,
+            offset: resolvedContentOffset)
     }
     
     public var imageContent: UIView {
@@ -157,6 +168,8 @@ final public class PTTabBarItemView: UIControl {
             PTUIAccessibility.applyDynamicType(to: titleLabel,
                                                font: appearance.normalFont)
             titleLabel.textAlignment = .center
+            titleLabel.lineBreakMode = .byTruncatingTail
+            titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
             titleLabel.textColor = appearance.normalColor
             contentStackView.addArrangedSubview(titleLabel)
         }
@@ -195,6 +208,8 @@ final public class PTTabBarItemView: UIControl {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        // The minimized host owns media constraints until restoration.
+        guard content.view.superview === contentStackView else { return }
         applyContentLayout()
     }
 
