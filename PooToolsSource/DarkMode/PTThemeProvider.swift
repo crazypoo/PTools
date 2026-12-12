@@ -63,8 +63,35 @@ public struct PTNavigationAppearance {
     }
 }
 
+/// Controls runtime fitting without mutating the original appearance.
+public enum PTTabBarAdaptivePolicy: Sendable, Equatable {
+    case disabled, preserveCustom, automatic, compact
+}
+
+public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable {
+    public var policy: PTTabBarAdaptivePolicy = .preserveCustom
+    public var minimumSurfaceHeight: CGFloat = 49
+    public var minimumTouchTarget: CGFloat = 44
+    public var allowsHorizontalInsetCompression = true
+    public var allowsIconScaling = true
+    public var allowsContentOffsetClamping = true
+    public var allowsCenterButtonScaling = false
+    public var allowsFontScaling = false
+    public var allowsIconOnlyFallback = false
+    public var allowsSpacingCompression = true
+    public var allowsBadgeRepositioning = true
+    public init() {}
+
+    var adapts: Bool { policy != .disabled }
+    var compact: Bool { policy == .compact }
+    var canHideTitle: Bool { (policy == .automatic || policy == .compact) && allowsIconOnlyFallback }
+    var touchTarget: CGFloat { minimumTouchTarget.isFinite ? max(44, minimumTouchTarget) : 44 }
+}
+
 @MainActor
 public struct PTTabBarLayoutAppearance {
+    public let adaptiveConfiguration: PTTabBarAdaptiveConfiguration
+    public let selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration
     public let loadImageShowValueFont: UIFont
     public let tab26BottomSpacing: CGFloat
     public let tab26Mode: Bool
@@ -152,7 +179,11 @@ public struct PTTabBarLayoutAppearance {
                 tabItemContentInsets: UIEdgeInsets = .zero,
                 tabItemContentOffset: UIOffset = .zero,
                 tabSelectedMetailInsets: UIEdgeInsets? = nil,
-                tabSelectedMetailStyle: PTVisualStyle? = nil) {
+                tabSelectedMetailStyle: PTVisualStyle? = nil,
+                adaptiveConfiguration: PTTabBarAdaptiveConfiguration = .init(),
+                selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration = .init()) {
+        self.adaptiveConfiguration = adaptiveConfiguration
+        self.selectionAnimationConfiguration = selectionAnimationConfiguration
         self.loadImageShowValueFont = loadImageShowValueFont
         self.tab26BottomSpacing = tab26BottomSpacing
         self.tab26Mode = tab26Mode
@@ -231,7 +262,9 @@ public struct PTTabBarLayoutAppearance {
                                         tabItemContentInsets: config.tabItemContentInsets,
                                         tabItemContentOffset: config.tabItemContentOffset,
                                         tabSelectedMetailInsets: config.tabSelectedMetailInsets,
-                                        tabSelectedMetailStyle: config.tabSelectedMetailStyle)
+                                        tabSelectedMetailStyle: config.tabSelectedMetailStyle,
+                                         adaptiveConfiguration: config.tabBarAdaptiveConfiguration,
+                                         selectionAnimationConfiguration: config.tabBarSelectionAnimationConfiguration)
     }
 }
 
