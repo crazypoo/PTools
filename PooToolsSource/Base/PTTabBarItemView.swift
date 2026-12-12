@@ -30,6 +30,7 @@ final public class PTTabBarItemView: UIControl {
     private var lastResolvedContentSize: CGSize = .zero
     private var installedGroupConstraints = false
     private var mediaSizeConstraints: [NSLayoutConstraint] = []
+    private var titleWidthConstraint: NSLayoutConstraint?
     private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
@@ -92,8 +93,18 @@ final public class PTTabBarItemView: UIControl {
         let hidden = currentAdaptiveAxis == .verticalEdge || (policy.canHideTitle && (narrow || short))
         if titleLabel.isHidden != hidden { titleLabel.isHidden = hidden }
         let configured = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
-        let gap = hidden ? 0 : (policy.compact && policy.allowsSpacingCompression ? min(2, configured) : configured)
+        var gap = hidden ? 0 : (policy.compact && policy.allowsSpacingCompression ? min(2, configured) : configured)
+        if !hidden, policy.adapts, policy.allowsSpacingCompression, bounds.height > 0 {
+            let available = max(0, bounds.height - measuredTitleHeight - min(18, preferredContentSize.height))
+            gap = min(gap, available)
+        }
         if contentStackView.spacing != gap { contentStackView.spacing = gap }
+        if let constraint = titleWidthConstraint {
+            let width = max(0, bounds.width)
+            let active = policy.adapts && width > 0
+            if constraint.constant != width { constraint.constant = width }
+            if constraint.isActive != active { constraint.isActive = active }
+        }
         let canScale = policy.adapts && policy.allowsFontScaling &&
             !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
         if titleLabel.adjustsFontSizeToFitWidth != canScale { titleLabel.adjustsFontSizeToFitWidth = canScale }
@@ -236,6 +247,9 @@ final public class PTTabBarItemView: UIControl {
             titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
             titleLabel.textColor = appearance.normalColor
             contentStackView.addArrangedSubview(titleLabel)
+            let constraint = titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 0)
+            constraint.priority = .init(999)
+            titleWidthConstraint = constraint
         }
         contentStackView.insertArrangedSubview(content.view, at: 0)
 
@@ -281,8 +295,12 @@ final public class PTTabBarItemView: UIControl {
         guard let badge = imageContent.badge else { return }
         let policy = appearance.layout.adaptiveConfiguration
         let adapts = policy.adapts && policy.allowsBadgeRepositioning
+        let titleRect = titleLabel.superview === contentStackView && !titleLabel.isHidden
+            ? titleLabel.convert(titleLabel.bounds, to: self) : nil
         let region: CGRect? = adapts && bounds.width > 4 && bounds.height > 4
-            ? convert(bounds.insetBy(dx: 2, dy: 2), to: imageContent) : nil
+            ? convert(PTTabBarLayoutEngine.badgeRegion(slot: bounds, title: titleRect,
+                badgeSize: imageContent.tabBarOriginalBadgeSize,
+                allowsCompression: policy.allowsBadgeCompression), to: imageContent) : nil
         imageContent.layoutTabBarBadge(in: region,
                                       allowsCompression: adapts && policy.allowsBadgeCompression,
                                       direction: effectiveUserInterfaceLayoutDirection)
