@@ -281,17 +281,25 @@ extension PTTabBarView {
         guard index >= 0, index < items.count else { return }
 
         selectionRequestGeneration &+= 1
+        let request = selectionRequestGeneration
+        let targetItem = items[index]
+        func isCurrentRequest() -> Bool {
+            selectionRequestGeneration == request && items.indices.contains(index) && items[index] === targetItem
+        }
         cancelSelectionPreview()
         let wasMinimized = minimizedCenterView.superview != nil
 
         if currentIndex != index { closeDynamicMenu(animated: false) }
+        guard isCurrentRequest() else { return }
         currentIndex = index
         for (itemIndex, item) in items.enumerated() {
             item.isSelectedItem = itemIndex == index
+            guard isCurrentRequest() else { return }
         }
 
         if wasMinimized { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
+        guard isCurrentRequest() else { return }
         revealSelectedScrollableTab(animated: false)
         updateSelectionMaskFrame(to: index, animated: false)
     }
@@ -316,9 +324,11 @@ extension PTTabBarView {
         // 如果是重复点击
         if index == currentIndex {
             closeDynamicMenu(animated: true)
+            guard isCurrentRequest() else { return }
             if userInitiated { repeatSelectionFeedback() }
             for i in items.indices {
                 items[i].isSelectedItem = i == index
+                guard isCurrentRequest() else { return }
             }
             didSelectIndex?(index)
             guard isCurrentRequest() else { return }
@@ -335,22 +345,26 @@ extension PTTabBarView {
 
         // Resolve any pending old geometry before committing the new selection.
         layoutIfNeeded()
+        guard isCurrentRequest() else { return }
+        let previousPending = selectionTransitionPending
         selectionTransitionPending = true
-        defer { selectionTransitionPending = false }
+        defer { selectionTransitionPending = previousPending }
 
         // 2️⃣ 即将选中
         willSelectIndex?(index)
         guard isCurrentRequest() else { return }
 
         // 3️⃣ 更新UI
+        closeDynamicMenu(animated: true)
+        guard isCurrentRequest() else { return }
+        currentIndex = index
         for (i, item) in items.enumerated() {
             item.isSelectedItem = (i == index)
+            guard isCurrentRequest() else { return }
         }
-
-        closeDynamicMenu(animated: true)
-        currentIndex = index
         if minimizedCenterView.superview != nil { moveMinimizedContent(to: index) }
         refreshDynamicProjection()
+        guard isCurrentRequest() else { return }
         revealSelectedScrollableTab(animated: true)
         // 🌟 触发底色游标的丝滑平移过渡
         updateSelectionMaskFrame(to: index, animated: true)
