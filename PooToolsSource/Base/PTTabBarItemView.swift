@@ -19,23 +19,35 @@ final public class PTTabBarItemView: UIControl {
     
     private let titleLabel = UILabel()
     private let contentContainerView = UIView()
+    private let dragPreviewSurface = UIView()
+    private var isSelectionDragPreview = false
     private let contentStackView = UIStackView()
     private var content: PTTabBarItemContent
-    private let appearance: PTTabBarAppearance
+    private var appearance: PTTabBarAppearance
     private let contentInsetsOverride: UIEdgeInsets?
     private let contentOffsetOverride: UIOffset?
     private var lastContentLayoutBounds: CGSize = .zero
     private var lastResolvedContentInsets: UIEdgeInsets = .zero
     private var lastResolvedContentOffset: UIOffset = .zero
     private var lastResolvedContentSize: CGSize = .zero
+    private var installedGroupConstraints = false
+    private var mediaSizeConstraints: [NSLayoutConstraint] = []
+    private var titleWidthConstraint: NSLayoutConstraint?
+    private var titleHeightConstraint: NSLayoutConstraint?
+    private var groupCenterX: NSLayoutConstraint?
+    private var groupCenterY: NSLayoutConstraint?
+    private var groupTop: NSLayoutConstraint?
+    private var groupBottom: NSLayoutConstraint?
+    private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
-        let tab26ModeBottomSpacing = deviceInfo.isFaceIDCapable ? appearance.layout.tab26BottomSpacing : 0
-        let safeAreaHeight: CGFloat = appearance.layout.tab26Mode ? tab26ModeBottomSpacing : 0
-        let barHeight: CGFloat = appearance.layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
+        // Preserve the legacy public estimate; live instances use their measured slot.
+        let gap = appearance.layout.tab26Mode && deviceInfo.isFaceIDCapable
+            ? appearance.layout.tab26BottomSpacing : 0
+        let barHeight = appearance.layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
         return PTTabBarLayoutEngine.itemImageSize(barHeight: barHeight,
-                                                  safeAreaHeight: safeAreaHeight,
+                                                  safeAreaHeight: gap,
                                                   titleHeight: appearance.selectedFont.pointSize + 2,
                                                   appearance: appearance.layout)
     }
@@ -45,11 +57,21 @@ final public class PTTabBarItemView: UIControl {
     // 中文：新实例使用捕获的外观快照计算图标尺寸。
     func itemImageSize() -> CGFloat {
         let layout = appearance.layout
-        let tab26ModeBottomSpacing = deviceInfo.isFaceIDCapable ? layout.tab26BottomSpacing : 0
-        let safeAreaHeight = layout.tab26Mode ? tab26ModeBottomSpacing : 0
-        let barHeight = layout.tab26Mode ? CGFloat.kTabbarHeight_Total : CGFloat.kTabbarHeight
-        return PTTabBarLayoutEngine.itemImageSize(barHeight: barHeight,
-                                                  safeAreaHeight: safeAreaHeight,
+        // Keep the configured preferred size in roomy slots; only fit it downward
+        // after signed insets have been applied. This also preserves standalone item callers.
+        var host = superview
+        var surfaceHeight: CGFloat = 49
+        while let view = host {
+            if let bar = view as? PTTabBarView {
+                if layout.tab26Mode, bar.adaptiveAxis == .horizontalClassic {
+                    surfaceHeight = bar.horizontalMetrics.surfaceHeight
+                }
+                break
+            }
+            host = view.superview
+        }
+        return PTTabBarLayoutEngine.itemImageSize(barHeight: surfaceHeight,
+                                                  safeAreaHeight: 0,
                                                   titleHeight: appearance.selectedFont.pointSize + 2,
                                                   appearance: layout)
     }
@@ -65,11 +87,44 @@ final public class PTTabBarItemView: UIControl {
     // Español: Las rails verticales conservan el título para accesibilidad y muestran el icono como visual compacto.
     // 中文：垂直 Rail 保留标题供无障碍使用，视觉上只突出图标。
     func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {
-        let isVertical = axis == .verticalEdge
-        titleLabel.isHidden = isVertical
-        contentStackView.spacing = isVertical ? 0 : appearance.layout.tabContentSpacing
+        currentAdaptiveAxis = axis
+        updateAdaptiveTitleAndSpacing()
         accessibilityLabel = titleLabel.text
         setNeedsLayout()
+    }
+
+    private func updateAdaptiveTitleAndSpacing() {
+        let policy = appearance.layout.adaptiveConfiguration
+        let narrow = bounds.width > 0 && bounds.width < max(54, policy.touchTarget)
+        let short = bounds.height > 0 && bounds.height < 42
+        let hidden = currentAdaptiveAxis == .verticalEdge || (policy.canHideTitle && (narrow || short))
+        if titleLabel.isHidden != hidden { titleLabel.isHidden = hidden }
+        let configured = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
+        var gap = hidden ? 0 : (policy.compact && policy.allowsSpacingCompression ? min(2, configured) : configured)
+        if !hidden, policy.adapts, policy.allowsSpacingCompression, bounds.height > 0 {
+            let available = max(0, bounds.height - measuredTitleHeight - min(18, preferredContentSize.height))
+            gap = min(gap, available)
+        }
+        if contentStackView.spacing != gap { contentStackView.spacing = gap }
+        if let constraint = titleWidthConstraint {
+            let value = max(0, bounds.width)
+            let active = policy.adapts && value > 0 && !hidden
+            if constraint.constant != value { constraint.constant = value }
+            if constraint.isActive != active { constraint.isActive = active }
+        }
+        if let constraint = titleHeightConstraint {
+            // Preserve the actual font line before breaking the soft group
+            // alignment, even if the custom media has required dimensions.
+            let value = min(max(0, bounds.height), ceil(titleLabel.font.lineHeight))
+            let active = policy.adapts && value > 0 && !hidden
+            if constraint.constant != value { constraint.constant = value }
+            if constraint.isActive != active { constraint.isActive = active }
+        }
+        let canScale = policy.adapts && policy.allowsFontScaling &&
+            !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        if titleLabel.adjustsFontSizeToFitWidth != canScale { titleLabel.adjustsFontSizeToFitWidth = canScale }
+        let scale = canScale ? min(1, 10 / max(1, titleLabel.font.pointSize)) : 1
+        if titleLabel.minimumScaleFactor != scale { titleLabel.minimumScaleFactor = scale }
     }
 
     // English: Resolve only the media/custom-content size insets; the title remains independently sized.
@@ -93,9 +148,27 @@ final public class PTTabBarItemView: UIControl {
     // English: Resolve the actual content size once for constraints, badges and minimized mode.
     // Español: Resuelve una sola vez el tamaño real para las restricciones, los badges y el modo minimizado.
     // 中文：统一计算真实内容尺寸，供约束、角标和最小化模式共同使用。
+    private var measuredTitleHeight: CGFloat {
+        guard titleLabel.superview === contentStackView, !titleLabel.isHidden else { return 0 }
+        let height = ceil(max(titleLabel.font.lineHeight,
+                        UIFontMetrics.default.scaledFont(for: appearance.normalFont, compatibleWith: traitCollection).lineHeight,
+                        UIFontMetrics.default.scaledFont(for: appearance.selectedFont, compatibleWith: traitCollection).lineHeight))
+        return appearance.layout.adaptiveConfiguration.adapts && bounds.height > 0
+            ? min(height, bounds.height) : height
+    }
+
+    var preferredContentSize: CGSize {
+        PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(), insets: resolvedContentInsets)
+    }
+
     var resolvedContentSize: CGSize {
-        PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(),
-                                         insets: resolvedContentInsets)
+        let preferred = preferredContentSize
+        let policy = appearance.layout.adaptiveConfiguration
+        guard policy.adapts && policy.allowsIconScaling else { return preferred }
+        return PTTabBarLayoutEngine.fittedItemContent(preferred: preferred, slot: bounds.size,
+            titleHeight: measuredTitleHeight,
+            spacing: measuredTitleHeight > 0 ? contentStackView.spacing : 0,
+            offset: policy.allowsContentOffsetClamping ? resolvedContentOffset : .zero)
     }
     
     public var imageContent: UIView {
@@ -104,17 +177,68 @@ final public class PTTabBarItemView: UIControl {
         }
     }
     
-    public var isSelectedItem = false {
-        didSet {
-            content.setSelected(isSelectedItem, animated: true)
-            titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
-            PTUIAccessibility.applyDynamicType(to: titleLabel,
-                                               font: isSelectedItem ? appearance.selectedFont : appearance.normalFont)
-            accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
-            accessibilityLabel = titleLabel.text
+    /// Temporary visual feedback only. Never invoke the custom content's
+    /// selection callback or change accessibility selection during a drag.
+    func setSelectionDragPreview(_ preview: Bool, showFallbackSurface: Bool) {
+        isSelectionDragPreview = preview
+        titleLabel.textColor = (preview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
+        if preview && showFallbackSurface {
+            if dragPreviewSurface.superview == nil {
+                dragPreviewSurface.isUserInteractionEnabled = false
+                dragPreviewSurface.isAccessibilityElement = false
+                insertSubview(dragPreviewSurface, at: 0)
+            }
+            dragPreviewSurface.backgroundColor = appearance.selectedColor.withAlphaComponent(0.14)
+            dragPreviewSurface.isHidden = false
+            updateDragPreviewSurface()
+        } else {
+            dragPreviewSurface.isHidden = true
         }
     }
+
+    private func updateDragPreviewSurface() {
+        guard dragPreviewSurface.superview != nil, !dragPreviewSurface.isHidden else { return }
+        let inset = min(3, min(bounds.width, bounds.height) / 2)
+        dragPreviewSurface.frame = bounds.insetBy(dx: inset, dy: inset)
+        dragPreviewSurface.layer.cornerRadius = min(dragPreviewSurface.bounds.width, dragPreviewSurface.bounds.height) / 2
+        dragPreviewSurface.layer.cornerCurve = .continuous
+    }
+
+    private var appliedSelection: Bool?
+    public var isSelectedItem = false {
+        didSet { applySelectionAppearance(force: false) }
+    }
+
+    func applySelectionAppearance(force: Bool) {
+        guard force || appliedSelection != isSelectedItem else { return }
+        appliedSelection = isSelectedItem
+        content.setSelected(isSelectedItem, animated: true)
+        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
+        refreshTitleFont()
+        accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
+        accessibilityLabel = titleLabel.text
+        setNeedsLayout()
+    }
     
+    func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool) {
+        self.appearance = appearance
+        if adoptMediaAppearance { content.applyTabBarAppearance(appearance) }
+        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
+        refreshTitleFont()
+        updateAdaptiveTitleAndSpacing()
+        if content.view.superview === contentStackView {
+            applyContentLayout(force: true)
+            updateAdaptiveBadgeLayout()
+        }
+        setNeedsLayout()
+    }
+
+    private func refreshTitleFont() {
+        let font = isSelectedItem ? appearance.selectedFont : appearance.normalFont
+        titleLabel.font = UIFontMetrics.default.scaledFont(for: font, compatibleWith: traitCollection)
+        titleLabel.adjustsFontForContentSizeCategory = true
+    }
+
     public init(content: PTTabBarItemContent, title: String) {
         self.appearance = .legacyDefault
         self.content = content
@@ -147,18 +271,33 @@ final public class PTTabBarItemView: UIControl {
         contentStackView.axis = .vertical
         contentStackView.alignment = .center
         contentStackView.distribution = .fill
-        contentStackView.spacing = appearance.layout.tabContentSpacing
+        contentStackView.spacing = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
         contentContainerView.addSubview(contentStackView)
         addSubview(contentContainerView)
+        contentContainerView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitLayoutDirection.self]) {
+            (item: PTTabBarItemView, _: UITraitCollection) in
+            item.refreshTitleFont()
+            item.setNeedsLayout()
+        }
 
         if !title.stringIsEmpty() {
             titleLabel.numberOfLines = 1
             titleLabel.text = title
-            PTUIAccessibility.applyDynamicType(to: titleLabel,
-                                               font: appearance.normalFont)
+            refreshTitleFont()
             titleLabel.textAlignment = .center
+            titleLabel.lineBreakMode = .byTruncatingTail
+            titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
             titleLabel.textColor = appearance.normalColor
             contentStackView.addArrangedSubview(titleLabel)
+            let constraint = titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 0)
+            constraint.priority = .init(999)
+            titleWidthConstraint = constraint
+            let height = titleLabel.heightAnchor.constraint(equalToConstant: 0)
+            height.priority = .init(999)
+            titleHeightConstraint = height
+            titleLabel.clipsToBounds = true
         }
         contentStackView.insertArrangedSubview(content.view, at: 0)
 
@@ -166,16 +305,6 @@ final public class PTTabBarItemView: UIControl {
         accessibilityLabel = title
 
         applyContentLayout(force: true)
-        
-        if appearance.layout.tabSelectedMetail {
-            PTMainActorBridge.after(0.1) { [weak self] in
-                self?.layoutMetailView()
-            }
-        }
-    }
-    
-    private func layoutMetailView() {
-        self.layoutSubviews()
     }
     
     // 🌟 新增方法：用于恢复 Icon 的初始布局
@@ -184,18 +313,47 @@ final public class PTTabBarItemView: UIControl {
             contentStackView.insertArrangedSubview(content.view, at: 0)
         }
         applyContentLayout(force: true)
+        setNeedsLayout()
     }
 
     // English: Detach only the content view when the selected tab enters minimized mode.
     // Español: Desvincula solo la vista de contenido cuando la pestaña seleccionada entra en modo minimizado.
     // 中文：选中 Tab 进入最小化模式时，只移出内容 View。
     func detachContentForMinimize() {
+        NSLayoutConstraint.deactivate(mediaSizeConstraints)
+        mediaSizeConstraints.removeAll()
         contentStackView.removeArrangedSubview(content.view)
+    }
+
+    func releaseContentForReuse() {
+        detachContentForMinimize()
+        if content.view.superview === contentStackView { content.view.removeFromSuperview() }
     }
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        updateDragPreviewSurface()
+        // The minimized host owns media constraints until restoration.
+        guard content.view.superview === contentStackView else { return }
+        updateAdaptiveTitleAndSpacing()
         applyContentLayout()
+        updateAdaptiveBadgeLayout()
+    }
+
+    func updateAdaptiveBadgeLayout() {
+        guard content.view.superview === contentStackView, let badge = imageContent.badge else { return }
+        let policy = appearance.layout.adaptiveConfiguration
+        let adapts = policy.adapts && policy.allowsBadgeRepositioning
+        let titleRect = titleLabel.superview === contentStackView && !titleLabel.isHidden
+            ? titleLabel.convert(titleLabel.bounds, to: self) : nil
+        let region: CGRect? = adapts && bounds.width > 4 && bounds.height > 4
+            ? convert(PTTabBarLayoutEngine.badgeRegion(slot: bounds, title: titleRect,
+                badgeSize: imageContent.tabBarOriginalBadgeSize,
+                allowsCompression: policy.allowsBadgeCompression), to: imageContent) : nil
+        imageContent.layoutTabBarBadge(in: region,
+                                      allowsCompression: adapts && policy.allowsBadgeCompression,
+                                      direction: effectiveUserInterfaceLayoutDirection)
+        accessibilityValue = badge.isHidden ? nil : badge.accessibilityLabel
     }
 
     // English: Keep content padding and translation in one resolver used by setup and restoration.
@@ -203,35 +361,87 @@ final public class PTTabBarItemView: UIControl {
     // 中文：让初始化和恢复布局共用同一个内容布局解析器。
     private func applyContentLayout(force: Bool = false) {
         let resolvedInsets = resolvedContentInsets
-        let resolvedOffset = resolvedContentOffset
+        let requestedOffset = resolvedContentOffset
         let resolvedSize = resolvedContentSize
-        guard force || lastContentLayoutBounds != bounds.size
+        let titleHeight = measuredTitleHeight
+        let titleWidth = titleHeight > 0 ? max(0, min(bounds.width, titleLabel.intrinsicContentSize.width)) : 0
+        let policy = appearance.layout.adaptiveConfiguration
+        let resolvedOffset = policy.adapts && policy.allowsContentOffsetClamping
+            ? PTTabBarLayoutEngine.fittedContentOffset(requestedOffset, slot: bounds.size,
+                group: CGSize(width: max(resolvedSize.width, titleWidth),
+                              height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
+            : requestedOffset
+        // Required custom media sizes can exceed the slot. In that case prefer
+        // retaining the title at the bottom of the slot over centering the
+        // overflowing group. Never remove or rewrite the caller's constraints.
+        let fitGroup = policy.adapts && policy.allowsContentOffsetClamping
+        let centerPriority = UILayoutPriority(rawValue: fitGroup ? 997 : 999)
+        let topPriority = UILayoutPriority(rawValue: fitGroup ? 998 : 999)
+        for constraint in [groupCenterX, groupCenterY] {
+            if let constraint, constraint.priority != centerPriority { constraint.priority = centerPriority }
+        }
+        if let groupTop, groupTop.priority != topPriority { groupTop.priority = topPriority }
+        let needsUpdate = force || lastContentLayoutBounds != bounds.size
                 || lastResolvedContentInsets != resolvedInsets
                 || lastResolvedContentOffset != resolvedOffset
-                || lastResolvedContentSize != resolvedSize else { return }
+                || lastResolvedContentSize != resolvedSize
+        clipsToBounds = policy.adapts && (policy.allowsIconScaling || policy.allowsContentOffsetClamping)
+        guard needsUpdate || mediaSizeConstraints.isEmpty || !installedGroupConstraints else { return }
 
+        let sizeChanged = force || lastResolvedContentSize != resolvedSize
+        let offsetChanged = force || lastResolvedContentOffset != resolvedOffset
         lastContentLayoutBounds = bounds.size
         lastResolvedContentInsets = resolvedInsets
         lastResolvedContentOffset = resolvedOffset
         lastResolvedContentSize = resolvedSize
 
-        contentContainerView.snp.remakeConstraints { make in
-            make.edges.equalToSuperview()
+        if mediaSizeConstraints.isEmpty {
+            let media = content.view
+            media.translatesAutoresizingMaskIntoConstraints = false
+            mediaSizeConstraints = [media.widthAnchor.constraint(equalToConstant: resolvedSize.width),
+                                    media.heightAnchor.constraint(equalToConstant: resolvedSize.height)]
+            // Own only our two size constraints. A custom view's own required
+            // intrinsic constraints remain authoritative, without solver conflicts.
+            mediaSizeConstraints.forEach { $0.priority = .init(998) }
+            NSLayoutConstraint.activate(mediaSizeConstraints)
+        } else if sizeChanged {
+            mediaSizeConstraints[0].constant = resolvedSize.width
+            mediaSizeConstraints[1].constant = resolvedSize.height
         }
-        content.view.snp.remakeConstraints { make in
-            make.size.equalTo(resolvedSize)
+        if !installedGroupConstraints {
+            let stack = contentStackView
+            let host = contentContainerView
+            stack.translatesAutoresizingMaskIntoConstraints = false
+            let x = stack.centerXAnchor.constraint(equalTo: host.centerXAnchor, constant: resolvedOffset.horizontal)
+            let y = stack.centerYAnchor.constraint(equalTo: host.centerYAnchor, constant: resolvedOffset.vertical)
+            let left = stack.leadingAnchor.constraint(greaterThanOrEqualTo: host.leadingAnchor)
+            let right = stack.trailingAnchor.constraint(lessThanOrEqualTo: host.trailingAnchor)
+            let top = stack.topAnchor.constraint(greaterThanOrEqualTo: host.topAnchor)
+            let bottom = stack.bottomAnchor.constraint(lessThanOrEqualTo: host.bottomAnchor)
+            x.priority = centerPriority
+            y.priority = centerPriority
+            top.priority = topPriority
+            [left, right, bottom].forEach { $0.priority = .init(999) }
+            NSLayoutConstraint.activate([x, y, left, right, top, bottom])
+            groupCenterX = x
+            groupCenterY = y
+            groupTop = top
+            groupBottom = bottom
+            installedGroupConstraints = true
+        } else if offsetChanged {
+            groupCenterX?.constant = resolvedOffset.horizontal
+            groupCenterY?.constant = resolvedOffset.vertical
         }
-        contentStackView.snp.remakeConstraints { make in
-            make.centerX.equalToSuperview().offset(resolvedOffset.horizontal)
-            make.centerY.equalToSuperview().offset(resolvedOffset.vertical)
-            make.leading.greaterThanOrEqualToSuperview()
-            make.trailing.lessThanOrEqualToSuperview()
-            make.top.greaterThanOrEqualToSuperview()
-            make.bottom.lessThanOrEqualToSuperview()
-        }
+        if needsUpdate { contentContainerView.layoutIfNeeded() }
     }
     
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        if bounds.contains(point), !isHidden, alpha > 0.01, isUserInteractionEnabled,
+           let badge = imageContent.badge, !badge.isHidden, badge.isUserInteractionEnabled,
+           imageContent.badgeConfig.canDragToDelete,
+           badge.bounds.contains(convert(point, to: badge)) {
+            return badge.hitTest(convert(point, to: badge), with: event)
+        }
         guard let hitView = super.hitTest(point, with: event) else {
             return nil
         }
@@ -558,6 +768,9 @@ final class PTTabBarDynamicSurface: UIView {
                 child.centerYAnchor.constraint(equalTo: actionButton.centerYAnchor),
                 width, height
             ]
+            width.priority = .init(998)
+            height.priority = .init(998)
+            actionButton.clipsToBounds = true
             NSLayoutConstraint.activate(actionContentConstraints)
             if let media = content as? PTTabBarImageContent {
                 media.resumeDynamicActionPresentation()
@@ -569,28 +782,17 @@ final class PTTabBarDynamicSurface: UIView {
         return true
     }
 
-    private func frames(menuHeight: CGFloat) -> (bar: CGRect, action: CGRect) {
-        let width = max(0, bounds.width)
-        let height = min(max(0, bounds.height), rowHeight)
-        let actionSize = min(height, width)
-        let hasAction = actionContent != nil
-        let trailing = hasAction && placement == .trailing
-        let barWidth = max(0, width - (trailing ? actionSize + 8 : 0))
-        let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
-        let barX: CGFloat = trailing && rtl ? width - barWidth : 0
-        let totalHeight = min(max(0, bounds.height), height + max(0, menuHeight))
-        let bar = CGRect(x: barX, y: bounds.height - totalHeight, width: barWidth, height: totalHeight)
-        let actionX = trailing ? (rtl ? 0 : width - actionSize) : (width - actionSize) / 2
-        let actionY = trailing ? bounds.height - height : max(0, bounds.height - height - actionSize / 2)
-        return (bar, CGRect(x: actionX, y: actionY, width: actionSize, height: actionSize))
+    private func frames(menuHeight: CGFloat) -> PTTabBarLayoutEngine.DynamicFrames {
+        PTTabBarLayoutEngine.dynamicFrames(size: bounds.size, rowHeight: rowHeight, menuHeight: menuHeight,
+            hasAction: actionContent != nil, trailing: placement == .trailing,
+            rtl: effectiveUserInterfaceLayoutDirection == .rightToLeft)
     }
 
     private func applyFrames(menuHeight: CGFloat) {
         let geometry = frames(menuHeight: menuHeight)
         barSurface.frame = geometry.bar
-        let row = min(rowHeight, geometry.bar.height)
-        rowHost.frame = CGRect(x: 0, y: geometry.bar.height - row, width: geometry.bar.width, height: row)
-        menuView.frame = CGRect(x: 0, y: 0, width: geometry.bar.width, height: max(0, geometry.bar.height - row))
+        rowHost.frame = geometry.row
+        menuView.frame = geometry.menu
         let radius = min(rowHeight / 2, min(geometry.bar.width, geometry.bar.height) / 2)
         barSurface.layer.cornerRadius = radius
         barSurface.contentView.layer.cornerRadius = radius

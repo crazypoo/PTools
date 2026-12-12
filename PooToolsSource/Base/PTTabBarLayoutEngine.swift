@@ -11,6 +11,222 @@ import UIKit
 
 @MainActor
 enum PTTabBarLayoutEngine {
+    /// Resolve the horizontal bar from the owning host, not device family.
+    /// Reserve the configured floating gap without reducing the usable row below its minimum.
+    struct HorizontalMetrics: Equatable {
+        let containerHeight: CGFloat
+        let surfaceHeight: CGFloat
+        let floatingGap: CGFloat
+        let classicSafeArea: CGFloat
+    }
+
+    static func horizontalMetrics(safeBottom: CGFloat, appearance: PTTabBarLayoutAppearance,
+                                  minimumRowHeight: CGFloat = 49) -> HorizontalMetrics {
+        let safe = safeBottom.isFinite ? max(0, safeBottom) : 0
+        let row = minimumRowHeight.isFinite ? max(44, minimumRowHeight) : 49
+        let configuredGap = appearance.tab26BottomSpacing.isFinite ? max(0, appearance.tab26BottomSpacing) : 0
+        let gap = appearance.tab26Mode ? configuredGap : 0
+        let total = row + max(safe, gap)
+        return .init(containerHeight: total, surfaceHeight: total - gap,
+                     floatingGap: gap, classicSafeArea: appearance.tab26Mode ? 0 : safe)
+    }
+
+    static func validSpacing(_ value: CGFloat) -> CGFloat { value.isFinite ? max(0, value) : 0 }
+
+    struct SideInsets: Equatable {
+        let left: CGFloat
+        let right: CGFloat
+        var total: CGFloat { left + right }
+    }
+
+    static func sideInsets(width: CGFloat, safeLeft: CGFloat, safeRight: CGFloat,
+                           preferred: CGFloat, required: CGFloat,
+                           allowsCompression: Bool) -> SideInsets {
+        let desired = validSpacing(preferred)
+        guard width.isFinite, width > 0 else { return .init(left: desired, right: desired) }
+        let left = min(width, validSpacing(safeLeft))
+        let right = min(width - left, validSpacing(safeRight))
+        let remaining = width - left - right
+        let margin = allowsCompression
+            ? min(desired, max(0, (remaining - validSpacing(required)) / 2))
+            : min(desired, remaining / 2)
+        return .init(left: left + margin, right: right + margin)
+    }
+
+    /// On externally constrained standalone bars, protect the actual row
+    /// before reserving a floating gap, safe-bottom padding or content spacing.
+    struct RowInsets: Equatable {
+        let floatingGap: CGFloat
+        let top: CGFloat
+        let bottom: CGFloat
+    }
+
+    static func rowInsets(height: CGFloat, metrics: HorizontalMetrics,
+                          appearance: PTTabBarLayoutAppearance,
+                          hasGlassContainer: Bool, touchTarget: CGFloat) -> RowInsets {
+        let height = validSpacing(height)
+        let minimum = min(height, validSpacing(touchTarget))
+        let reserve = max(0, height - minimum)
+        let floating = min(reserve, metrics.floatingGap)
+        let safe = min(max(0, reserve - floating), metrics.classicSafeArea)
+        let availablePadding = max(0, reserve - floating - safe)
+        let top = validSpacing(appearance.tabTopSpacing)
+        let bottom = validSpacing(appearance.tabBottomSpacing)
+        let scale = top + bottom > 0 ? min(1, availablePadding / (top + bottom)) : 1
+        return .init(floatingGap: floating, top: top * scale,
+                     bottom: safe + bottom * scale + (hasGlassContainer ? 0 : floating))
+    }
+
+    /// One coordinate-space result for the outer surface and its usable item row.
+    /// Insets in RowInsets are relative to the selected parent (glass or root).
+    struct RendererGeometry: Equatable {
+        let surface: CGRect
+        let row: CGRect
+        let dynamicSurface: CGRect
+        let dynamicRowHeight: CGFloat
+    }
+
+    static func rendererGeometry(size: CGSize, sides: SideInsets, dynamicSides: SideInsets,
+                                 rowInsets: RowInsets, hasGlassContainer: Bool,
+                                 vertical: Bool, classicSafeArea: CGFloat,
+                                 touchTarget: CGFloat, menuTop: CGFloat) -> RendererGeometry {
+        let width = validSpacing(size.width)
+        let height = validSpacing(size.height)
+        if vertical {
+            let rect = CGRect(x: 0, y: 0, width: width, height: height)
+            return .init(surface: rect, row: rect, dynamicSurface: .zero, dynamicRowHeight: 0)
+        }
+        let surfaceHeight = max(0, height - rowInsets.floatingGap)
+        let surface = CGRect(x: sides.left, y: 0, width: max(0, width - sides.total), height: surfaceHeight)
+        let rowBottom = max(0, (hasGlassContainer ? surfaceHeight : height) - rowInsets.bottom)
+        let top = min(rowBottom, rowInsets.top)
+        let row = CGRect(x: surface.minX, y: top, width: surface.width, height: max(0, rowBottom - top))
+        let safe = min(validSpacing(classicSafeArea), max(0, surfaceHeight - validSpacing(touchTarget)))
+        let dynamicBottom = max(0, surfaceHeight - safe)
+        let dynamicTop = menuTop.isFinite ? min(0, menuTop) : 0
+        let dynamic = CGRect(x: dynamicSides.left, y: dynamicTop,
+                             width: max(0, width - dynamicSides.total), height: dynamicBottom - dynamicTop)
+        return .init(surface: surface, row: row, dynamicSurface: dynamic, dynamicRowHeight: dynamicBottom)
+    }
+
+    struct DynamicFrames: Equatable {
+        let bar: CGRect
+        let action: CGRect
+        let row: CGRect
+        let menu: CGRect
+    }
+
+    static func dynamicFrames(size: CGSize, rowHeight: CGFloat, menuHeight: CGFloat,
+                              hasAction: Bool, trailing: Bool, rtl: Bool) -> DynamicFrames {
+        let width = validSpacing(size.width)
+        let fullHeight = validSpacing(size.height)
+        let height = min(fullHeight, validSpacing(rowHeight))
+        let actionSize = min(height, width)
+        let separated = hasAction && trailing
+        let barWidth = max(0, width - (separated ? actionSize + 8 : 0))
+        let totalHeight = min(fullHeight, height + validSpacing(menuHeight))
+        let bar = CGRect(x: separated && rtl ? width - barWidth : 0, y: fullHeight - totalHeight,
+                         width: barWidth, height: totalHeight)
+        let action = hasAction ? CGRect(x: separated ? (rtl ? 0 : width - actionSize) : (width - actionSize) / 2,
+            y: separated ? fullHeight - height : max(0, fullHeight - height - actionSize / 2),
+            width: actionSize, height: actionSize) : .zero
+        return .init(bar: bar, action: action,
+                     row: CGRect(x: 0, y: totalHeight - height, width: barWidth, height: height),
+                     menu: CGRect(x: 0, y: 0, width: barWidth, height: totalHeight - height))
+    }
+
+    /// Shared axis capacity: all real items remain reachable. A centered action
+    /// reserves equal space on both sides in the standard renderer; scrolling
+    /// needs only the sum of the actual group lengths.
+    struct AxisCapacity: Equatable {
+        let viewport: CGFloat
+        let itemLength: CGFloat
+        let centerLength: CGFloat
+        let leadingCount: Int
+        let trailingCount: Int
+        var requiredLength: CGFloat { CGFloat(leadingCount + trailingCount) * itemLength + centerLength }
+        var centeredRequiredLength: CGFloat {
+            centerLength > 0 ? CGFloat(max(leadingCount, trailingCount) * 2) * itemLength + centerLength : requiredLength
+        }
+        var requiresScroll: Bool { viewport > 0 && centeredRequiredLength > viewport + 0.5 }
+        var contentLength: CGFloat { max(viewport, requiredLength) }
+    }
+
+    static func axisCapacity(viewport: CGFloat, touchTarget: CGFloat, center: CGFloat,
+                             leading: Int, trailing: Int) -> AxisCapacity {
+        .init(viewport: validSpacing(viewport), itemLength: max(44, validSpacing(touchTarget)),
+              centerLength: validSpacing(center), leadingCount: max(0, leading), trailingCount: max(0, trailing))
+    }
+
+    /// Keep an accessory inside the local safe rectangle. A keyboard only
+    /// obstructs it when their horizontal ranges overlap; never move the bar itself.
+    static func accessoryFrame(preferred: CGRect, safe: CGRect, keyboard: CGRect) -> CGRect {
+        guard !preferred.isEmpty, !safe.isEmpty,
+              [preferred.minX, preferred.minY, preferred.width, preferred.height,
+               safe.minX, safe.minY, safe.width, safe.height].allSatisfy(\.isFinite) else { return .zero }
+        let width = min(preferred.width, safe.width)
+        let x = min(max(preferred.minX, safe.minX), safe.maxX - width)
+        var bottom = min(preferred.maxY, safe.maxY)
+        if !keyboard.isEmpty, keyboard.minX < x + width, keyboard.maxX > x,
+           keyboard.maxY > preferred.minY, keyboard.minY < bottom {
+            bottom = min(bottom, keyboard.minY)
+        }
+        let height = min(preferred.height, max(0, bottom - safe.minY))
+        guard height > 0, width > 0 else { return .zero }
+        return CGRect(x: x, y: bottom - height, width: width, height: height)
+    }
+
+    /// Divide the rail around a centered action without overlapping either group.
+    static func railGroupLength(total: CGFloat, actionSize: CGFloat, count: Int,
+                                touchTarget: CGFloat) -> CGFloat {
+        guard count > 0 else { return 0 }
+        let half = max(0, (validSpacing(total) - validSpacing(actionSize)) / 2)
+        return min(half, CGFloat(count) * validSpacing(touchTarget))
+    }
+
+    /// Prefer a title-free region; retain locked badge content if it cannot fit.
+    static func badgeRegion(slot: CGRect, title: CGRect?, badgeSize: CGSize,
+                            allowsCompression: Bool) -> CGRect {
+        let region = slot.insetBy(dx: 2, dy: 2)
+        guard region.width > 0, region.height > 0 else { return .zero }
+        guard let title, !title.isEmpty, title.intersects(region) else { return region }
+        let upper = CGRect(x: region.minX, y: region.minY, width: region.width,
+                           height: max(0, min(region.maxY, title.minY - 1) - region.minY))
+        if upper.height >= badgeSize.height && upper.width >= badgeSize.width { return upper }
+        if allowsCompression && upper.height > 0 && upper.width > 0 { return upper }
+        return region
+    }
+
+    /// Clamp only the effective translation when the complete content group cannot fit.
+    /// The input UIOffset remains immutable and is restored when space becomes available.
+    static func fittedContentOffset(_ requested: UIOffset, slot: CGSize, group: CGSize) -> UIOffset {
+        let offset = safeContentOffset(requested)
+        guard slot.width > 0, slot.height > 0, slot.width.isFinite, slot.height.isFinite else { return offset }
+        let x = max(0, (slot.width - max(0, group.width)) / 2)
+        let y = max(0, (slot.height - max(0, group.height)) / 2)
+        return UIOffset(horizontal: min(x, max(-x, offset.horizontal)),
+                        vertical: min(y, max(-y, offset.vertical)))
+    }
+
+    /// Fit media after resolving signed content insets; selection insets never affect this calculation.
+    static func fittedItemContent(preferred: CGSize, slot: CGSize, titleHeight: CGFloat,
+                                  spacing: CGFloat, offset: UIOffset) -> CGSize {
+        guard slot.width.isFinite, slot.height.isFinite, slot.width > 0, slot.height > 0 else {
+            return preferred
+        }
+        let translation = safeContentOffset(offset)
+        let title = titleHeight.isFinite ? max(0, titleHeight) : 0
+        let gap = spacing.isFinite ? max(0, spacing) : 0
+        let availableHeight = max(0, slot.height - title - gap)
+        // Keep at least the smaller of the preferred media size and an 18pt
+        // budget when the slot permits it; excessive offsets are clamped later.
+        let minWidth = min(slot.width, min(18, max(0, preferred.width)))
+        let minHeight = min(availableHeight, min(18, max(0, preferred.height)))
+        let available = CGSize(width: max(minWidth, slot.width - abs(translation.horizontal) * 2),
+                               height: max(minHeight, availableHeight - abs(translation.vertical) * 2))
+        return fittedSize(contentSize: preferred, inside: available)
+    }
+
     // G1: the existing layout engine consumes the shared projection, not a second geometry owner.
     static func slotProjection(ids: [String], selectedID: String?, rememberedID: String?,
                                input: PTTabBarProjectionInput) throws -> PTTabBarSlotProjection {
@@ -27,14 +243,14 @@ enum PTTabBarLayoutEngine {
         guard itemCount > 0, containerWidth.isFinite, containerWidth > 0 else { return 0 }
 
         let sideSpacing = appearance.tab26Mode
-            ? appearance.tabbarBar26LRSpacing * 2
+            ? min(containerWidth, validSpacing(appearance.tabbarBar26LRSpacing) * 2)
             : 0
         let centerSize: CGFloat
         switch layoutStyle {
         case .normal:
             centerSize = 0
         case .centerRaised:
-            centerSize = appearance.tabbarCenterButtonSize
+            centerSize = validSpacing(appearance.tabbarCenterButtonSize)
         }
 
         let availableWidth = max(0, containerWidth - sideSpacing - centerSize)

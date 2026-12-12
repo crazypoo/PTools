@@ -1,0 +1,78 @@
+name: PTTabBar Adaptive
+on:
+  push:
+    branches: [feature/pt-tabbar-adaptive-001-100]
+    paths:
+      - 'PooToolsSource/Base/PTTabBar*.swift'
+      - 'PooToolsSource/Base/PTBaseTabBarViewController.swift'
+      - 'PooToolsSource/Base/PTAppBaseConfig.swift'
+      - 'PooToolsSource/DarkMode/PTThemeProvider.swift'
+      - 'PooToolsSource/Badge/**'
+      - 'Tests/PToolsUIFoundationTests/**'
+      - 'PooTools/PTDemoCatalog.swift'
+      - 'Scripts/CI/test_tabbar_dynamic.sh'
+      - 'Scripts/CI/prepare_quality_environment.sh'
+      - 'Package.swift'
+      - 'PooTools.podspec'
+      - '.github/workflows/pt-tabbar-adaptive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pt-tabbar-adaptive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tabbar:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Swift source syntax
+        run: |
+          swift --version
+          swiftc -frontend -parse PooToolsSource/Base/PTTabBar*.swift PooToolsSource/Base/PTBaseTabBarViewController.swift PooToolsSource/Base/PTAppBaseConfig.swift PooToolsSource/DarkMode/PTThemeProvider.swift PooToolsSource/Badge/PTBadgeProtocol.swift PooToolsSource/Badge/UIView+BadgeEX.swift PooTools/PTDemoCatalog.swift Tests/PToolsUIFoundationTests/PTTabBar*.swift
+      - name: Compile and run existing UIKit regression gate
+        env:
+          QUALITY_REPORT_DIR: ${{ runner.temp }}/ptools-tabbar-adaptive
+          PTTABBAR_SIMULATOR_FAMILY: ${{ matrix.family }}
+        run: bash Scripts/CI/test_tabbar_dynamic.sh
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt-tabbar-adaptive-${{ matrix.family }}-test-evidence
+          path: ${{ runner.temp }}/ptools-tabbar-adaptive
+          if-no-files-found: warn
+          retention-days: 7
+  distribution:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare quality gate tools
+        run: bash Scripts/CI/prepare_quality_environment.sh
+      - name: Check distribution contracts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ptools-tabbar-distribution"
+          git rev-parse HEAD > "$RUNNER_TEMP/ptools-tabbar-distribution/sha.txt"
+          bash Scripts/validate_build_entries.sh 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/build-entries.log"
+          bash Scripts/validate_distribution_parity.sh 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/parity.log"
+      - name: Prepare CocoaPods
+        run: bash Scripts/CI/prepare_quality_environment.sh --cocoapods
+      - name: Lint Tabbar subspec from this checkout
+        run: |
+          set -o pipefail
+          pod lib lint PooTools.podspec --subspec=Tabbar --allow-warnings --skip-tests 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/pods-tabbar.log"
+      - name: Retain distribution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt-tabbar-distribution-evidence
+          path: ${{ runner.temp }}/ptools-tabbar-distribution
+          if-no-files-found: warn
+          retention-days: 7

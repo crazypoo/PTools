@@ -122,6 +122,10 @@ internal final class PTBadgeState {
     var interactionController: PTBadgeInteractionController?
     weak var hostView: UIView?
     var operationID: Int = 0
+    // Presentation-only slot override; original content/configuration and drag ownership stay intact.
+    var tabBarBadgeRegion: CGRect?
+    var tabBarBadgeAllowsCompression = false
+    var tabBarBadgeDirection: UIUserInterfaceLayoutDirection = .leftToRight
 }
 
 // MARK: - 统一内容和尺寸
@@ -172,6 +176,13 @@ internal enum PTBadgeMetrics {
         }
     }
 
+    static func accessibilityText(for content: PTBadgeContent, configuration: PTBadgeConfiguration) -> String? {
+        switch content {
+        case .number(let number): return number > 0 ? String(number) : nil
+        default: return displayText(for: content, configuration: configuration)
+        }
+    }
+
     static func size(for content: PTBadgeContent, configuration: PTBadgeConfiguration) -> CGSize {
         switch content {
         case .redDot:
@@ -187,6 +198,42 @@ internal enum PTBadgeMetrics {
             let width = max(ceil(textSize.width) + 8, fontHeight)
             return CGSize(width: width, height: fontHeight)
         }
+    }
+
+    struct SlotPresentation: Equatable {
+        let frame: CGRect
+        let content: PTBadgeContent
+    }
+
+    /// The slot is in media-host coordinates, and may extend outside the icon.
+    /// Never overwrite the original content when falling back to a red dot.
+    static func slotPresentation(content: PTBadgeContent, configuration: PTBadgeConfiguration,
+                                 region: CGRect, preferredCenter: CGPoint,
+                                 allowsCompression: Bool) -> SlotPresentation? {
+        guard region.minX.isFinite, region.minY.isFinite,
+              region.width.isFinite, region.height.isFinite,
+              region.width > 0, region.height > 0 else { return nil }
+        let originalSize = size(for: content, configuration: configuration)
+        guard originalSize.width > 0, originalSize.height > 0 else { return nil }
+        var effectiveContent = content
+        var effectiveSize = originalSize
+        if allowsCompression && (originalSize.width > region.width || originalSize.height > region.height) {
+            effectiveContent = .redDot
+            let diameter = min(size(for: .redDot, configuration: configuration).width,
+                               region.width, region.height)
+            effectiveSize = CGSize(width: diameter, height: diameter)
+        }
+        guard effectiveSize.width > 0, effectiveSize.height > 0 else { return nil }
+        let centerX = effectiveSize.width <= region.width
+            ? min(region.maxX - effectiveSize.width / 2, max(region.minX + effectiveSize.width / 2, preferredCenter.x))
+            : region.midX
+        let centerY = effectiveSize.height <= region.height
+            ? min(region.maxY - effectiveSize.height / 2, max(region.minY + effectiveSize.height / 2, preferredCenter.y))
+            : region.midY
+        return SlotPresentation(frame: CGRect(x: centerX - effectiveSize.width / 2,
+                                               y: centerY - effectiveSize.height / 2,
+                                               width: effectiveSize.width, height: effectiveSize.height),
+                                content: effectiveContent)
     }
 
     static func cornerRadius(for size: CGSize, configuration: PTBadgeConfiguration) -> CGFloat {

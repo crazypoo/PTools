@@ -10,6 +10,574 @@ final class PTTabBarAndGradientTests: XCTestCase {
     // English: Native TabBar integration can read local raster content without changing the custom renderer.
     // Español: La integración con el TabBar nativo puede leer contenido rasterizado local sin cambiar el renderizador personalizado.
     // 中文：系统 TabBar 可以读取本地位图内容，同时不改变自定义渲染器。
+    func testFloatingGapDoesNotCollapseRowWithoutHomeIndicator() {
+        let appearance = PTTabBarLayoutAppearance(tab26BottomSpacing: 15, tab26Mode: true)
+        let zero = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 0, appearance: appearance)
+        let phone = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 34, appearance: appearance)
+        XCTAssertEqual(zero.containerHeight, 64)
+        XCTAssertEqual(zero.surfaceHeight, 49)
+        XCTAssertEqual(zero.floatingGap, 15)
+        XCTAssertEqual(phone.containerHeight, 83)
+        XCTAssertEqual(phone.surfaceHeight, 68)
+        XCTAssertEqual(phone.floatingGap, 15)
+        XCTAssertEqual(appearance.tab26BottomSpacing, 15)
+    }
+
+    func testClassicSafeAreaIsNotPartOfItemRow() {
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 34,
+            appearance: PTTabBarLayoutAppearance())
+        XCTAssertEqual(metrics.containerHeight, 83)
+        XCTAssertEqual(metrics.classicSafeArea, 34)
+        XCTAssertEqual(metrics.floatingGap, 0)
+    }
+
+    func testInvalidGeometryUsesFiniteFallback() {
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: .nan,
+            appearance: PTTabBarLayoutAppearance(tab26BottomSpacing: .infinity, tab26Mode: true),
+            minimumRowHeight: .nan)
+        XCTAssertEqual(metrics.containerHeight, 49)
+        XCTAssertEqual(metrics.surfaceHeight, 49)
+    }
+
+    func testPreferredMediaFitsWithoutChangingAspectRatio() {
+        let preferred = CGSize(width: 40, height: 20)
+        let spacious = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 100, height: 80), titleHeight: 15, spacing: 2, offset: .zero)
+        XCTAssertEqual(spacious, preferred)
+        let compact = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 30, height: 35), titleHeight: 15, spacing: 2, offset: .zero)
+        XCTAssertEqual(compact, CGSize(width: 30, height: 15))
+    }
+
+    func testExtremeOffsetDoesNotEraseMediaAndRestoresInRoomySlot() {
+        let requested = UIOffset(horizontal: 100, vertical: -3)
+        let preferred = CGSize(width: 30, height: 30)
+        let size = PTTabBarLayoutEngine.fittedItemContent(preferred: preferred,
+            slot: CGSize(width: 50, height: 60), titleHeight: 13, spacing: 2, offset: requested)
+        XCTAssertGreaterThan(size.width, 0)
+        let compact = PTTabBarLayoutEngine.fittedContentOffset(requested,
+            slot: CGSize(width: 50, height: 60), group: CGSize(width: 30, height: 45))
+        XCTAssertEqual(compact.horizontal, 10)
+        XCTAssertEqual(compact.vertical, -3)
+        let restored = PTTabBarLayoutEngine.fittedContentOffset(requested,
+            slot: CGSize(width: 250, height: 80), group: CGSize(width: 30, height: 45))
+        XCTAssertEqual(restored, requested)
+    }
+
+    func testItemLayoutShrinksAndRestoresCustomInsets() {
+        let insets = UIEdgeInsets(top: -2, left: -4, bottom: -2, right: -4)
+        let appearance = PTTabBarAppearance(layout: PTTabBarLayoutAppearance(tabItemContentInsets: insets))
+        let item = PTTabBarItemView(content: PTTabBarImageContent(normal: UIImage()),
+                                    title: "Cart", appearance: appearance)
+        item.frame = CGRect(x: 0, y: 0, width: 100, height: 65)
+        item.layoutIfNeeded()
+        let original = item.resolvedContentSize
+        item.frame.size = CGSize(width: 35, height: 38)
+        item.setNeedsLayout()
+        item.layoutIfNeeded()
+        XCTAssertLessThanOrEqual(item.resolvedContentSize.width, 35)
+        XCTAssertLessThanOrEqual(item.resolvedContentSize.height, 38)
+        item.frame.size = CGSize(width: 100, height: 65)
+        item.setNeedsLayout()
+        item.layoutIfNeeded()
+        XCTAssertEqual(item.resolvedContentSize, original)
+        XCTAssertEqual(appearance.layout.tabItemContentInsets, insets)
+    }
+
+    func testSelectionAnimationConfigurationIsIndependentOfMaterial() {
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, tabSelectedMetailStyle: .classic)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 64),
+                               appearance: PTTabBarAppearance(layout: layout))
+        if #available(iOS 26.0, *) {
+            XCTAssertTrue(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+            XCTAssertTrue(bar.selectionPanGesture.isEnabled)
+        } else {
+            XCTAssertFalse(bar.selectionAnimationConfiguration.allowsInteractiveDragging)
+        }
+        bar.selectionAnimationConfiguration.allowsInteractiveDragging = false
+        XCTAssertFalse(bar.selectionPanGesture.isEnabled)
+        bar.selectionAnimationConfiguration.style = .liquid
+        XCTAssertEqual(bar.resolvedSelectionAnimationStyle, .liquid)
+        XCTAssertEqual(bar.appearanceSnapshot.layout.tabSelectedMetailStyle, .classic)
+        XCTAssertNil(bar.sharedMaskGlassView.effect)
+    }
+
+    func testAdaptiveConfigurationPreservesExplicitDisabledPolicy() {
+        var config = PTTabBarAdaptiveConfiguration()
+        config.policy = .disabled
+        config.allowsIconOnlyFallback = true
+        config.minimumTouchTarget = 20
+        let layout = PTTabBarLayoutAppearance(adaptiveConfiguration: config)
+        XCTAssertEqual(layout.adaptiveConfiguration.policy, .disabled)
+        XCTAssertFalse(layout.adaptiveConfiguration.adapts)
+        XCTAssertFalse(layout.adaptiveConfiguration.canHideTitle)
+        XCTAssertEqual(layout.adaptiveConfiguration.touchTarget, 44)
+    }
+
+    func testAnimationConfigurationIsCapturedByAppearance() {
+        var config = PTTabBarSelectionAnimationConfiguration()
+        config.style = .none
+        config.allowsHapticFeedback = false
+        let appearance = PTTabBarAppearance(layout: PTTabBarLayoutAppearance(selectionAnimationConfiguration: config))
+        let bar = PTTabBarView(frame: .zero, appearance: appearance)
+        XCTAssertEqual(bar.selectionAnimationConfiguration, config)
+        XCTAssertEqual(bar.resolvedSelectionAnimationStyle, .none)
+    }
+
+    func testAsymmetricSafeInsetsProtectTheActualWindow() {
+        let insets = PTTabBarLayoutEngine.sideInsets(width: 250, safeLeft: 32, safeRight: 8,
+            preferred: 24, required: 176, allowsCompression: true)
+        XCTAssertEqual(insets.left, 49)
+        XCTAssertEqual(insets.right, 25)
+        XCTAssertEqual(250 - insets.total, 176)
+    }
+
+    func testShortStandaloneRowCompressesGapBeforeTouchArea() {
+        let appearance = PTTabBarLayoutAppearance(tab26BottomSpacing: 15, tab26Mode: true,
+                                                   tabBottomSpacing: 5, tabTopSpacing: 5)
+        let metrics = PTTabBarLayoutEngine.horizontalMetrics(safeBottom: 0, appearance: appearance)
+        let row = PTTabBarLayoutEngine.rowInsets(height: 44, metrics: metrics, appearance: appearance,
+                                                hasGlassContainer: true, touchTarget: 44)
+        XCTAssertEqual(row.floatingGap, 0)
+        XCTAssertEqual(row.top, 0)
+        XCTAssertEqual(row.bottom, 0)
+        let normal = PTTabBarLayoutEngine.rowInsets(height: 69, metrics: metrics, appearance: appearance,
+                                                   hasGlassContainer: true, touchTarget: 44)
+        XCTAssertEqual(normal.floatingGap, 15)
+        XCTAssertEqual(normal.top + normal.bottom, 10)
+    }
+
+    func testRailGroupsCannotOverlapCenterAction() {
+        let first = PTTabBarLayoutEngine.railGroupLength(total: 180, actionSize: 60, count: 3, touchTarget: 44)
+        let second = PTTabBarLayoutEngine.railGroupLength(total: 180, actionSize: 60, count: 4, touchTarget: 44)
+        XCTAssertLessThanOrEqual(first + second + 60, 180)
+        XCTAssertEqual(first, 60)
+    }
+
+    func testBadgeCompressionPreservesOriginalValueAndRestores() throws {
+        let content = PTBadgeContent.number(120)
+        let config = PTBadgeConfiguration()
+        let narrow = try XCTUnwrap(PTBadgeMetrics.slotPresentation(content: content, configuration: config,
+            region: CGRect(x: 0, y: 0, width: 12, height: 12), preferredCenter: CGPoint(x: 20, y: -5),
+            allowsCompression: true))
+        XCTAssertEqual(narrow.content, .redDot)
+        XCTAssertTrue(CGRect(x: 0, y: 0, width: 12, height: 12).contains(narrow.frame))
+        let wide = try XCTUnwrap(PTBadgeMetrics.slotPresentation(content: content, configuration: config,
+            region: CGRect(x: 0, y: 0, width: 80, height: 44), preferredCenter: CGPoint(x: 70, y: 7),
+            allowsCompression: true))
+        XCTAssertEqual(wide.content, content)
+        XCTAssertEqual(PTBadgeMetrics.displayText(for: content, configuration: config), "99+")
+        let locked = try XCTUnwrap(PTBadgeMetrics.slotPresentation(content: content, configuration: config,
+            region: CGRect(x: 0, y: 0, width: 12, height: 12), preferredCenter: .zero,
+            allowsCompression: false))
+        XCTAssertEqual(locked.content, content)
+    }
+
+    func testElasticTrackerIsRefreshRateIndependent() {
+        let config = PTTabBarSelectionAnimationConfiguration()
+        let initial = CGRect(x: 0, y: 0, width: 70, height: 50)
+        let target = CGRect(x: 140, y: 0, width: 90, height: 54)
+        var sixty = PTTabBarDragMotion(frame: initial)
+        var oneTwenty = sixty
+        sixty.target = target
+        oneTwenty.target = target
+        sixty.inputSpeed = 600
+        oneTwenty.inputSpeed = 600
+        for _ in 0..<6 { sixty.step(dt: 1.0 / 60, configuration: config) }
+        for _ in 0..<12 { oneTwenty.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertEqual(sixty.frame.midX, oneTwenty.frame.midX, accuracy: 0.01)
+        XCTAssertEqual(sixty.frame.width, oneTwenty.frame.width, accuracy: 0.01)
+        XCTAssertEqual(sixty.filteredSpeed, oneTwenty.filteredSpeed, accuracy: 0.01)
+        XCTAssertGreaterThan(sixty.frame.midX, initial.midX)
+        XCTAssertLessThan(sixty.frame.midX, target.midX)
+        XCTAssertGreaterThan(sixty.velocity.x, 0)
+    }
+
+    func testElasticTrackerRelaxesVelocityAndPredictionWhenFingerStops() {
+        let config = PTTabBarSelectionAnimationConfiguration()
+        var motion = PTTabBarDragMotion(frame: CGRect(x: 0, y: 0, width: 60, height: 50))
+        motion.target = CGRect(x: 100, y: 0, width: 60, height: 50)
+        motion.rawAxisPosition = 100
+        motion.axisLimits = 0...200
+        motion.inputSpeed = 900
+        for _ in 0..<12 { motion.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertGreaterThan(motion.filteredSpeed, 0)
+        motion.inputSpeed = 0
+        for _ in 0..<120 { motion.step(dt: 1.0 / 120, configuration: config) }
+        XCTAssertEqual(motion.frame.minX, motion.target.minX, accuracy: 0.05)
+        XCTAssertEqual(motion.filteredSpeed, 0, accuracy: 0.01)
+        XCTAssertEqual(motion.velocity.x, 0, accuracy: 0.1)
+        XCTAssertEqual(motion.lift, 1, accuracy: 0.01)
+    }
+
+    func testElasticGeometryInterpolateAndRespectPhysicalAxis() throws {
+        let a = CGRect(x: 0, y: 0, width: 40, height: 44)
+        let b = CGRect(x: 80, y: 0, width: 80, height: 54)
+        let middle = try XCTUnwrap(PTTabBarDragMotion.interpolatedFrame(at: 70, frames: [b, a], vertical: false))
+        XCTAssertEqual(middle.width, 60, accuracy: 0.001)
+        XCTAssertEqual(middle.height, 49, accuracy: 0.001)
+        let top = CGRect(x: 0, y: 0, width: 44, height: 40)
+        let bottom = CGRect(x: 0, y: 80, width: 54, height: 80)
+        let rail = try XCTUnwrap(PTTabBarDragMotion.interpolatedFrame(at: 70, frames: [bottom, top], vertical: true))
+        XCTAssertEqual(rail.height, 60, accuracy: 0.001)
+        XCTAssertEqual(rail.width, 49, accuracy: 0.001)
+        XCTAssertEqual(PTTabBarDragMotion.resisted(50, lower: 0, upper: 100), 50)
+        XCTAssertGreaterThan(PTTabBarDragMotion.resisted(-1000, lower: 0, upper: 100), -10)
+        XCTAssertLessThan(PTTabBarDragMotion.resisted(1000, lower: 0, upper: 100), 110)
+    }
+
+    func testReleaseVelocityAndPressHandoffAreBounded() {
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(400, distance: 100), 4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(-400, distance: 100), -4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(-400, distance: -100), 4)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(4000, distance: 10), 6)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(4000, distance: 0), 0)
+        XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(.infinity, distance: 10), 0)
+        let pressed = CGAffineTransform(scaleX: 0.96, y: 0.96)
+        let lifted = CGAffineTransform(scaleX: 1.06, y: 1.06)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 0), pressed)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 1), lifted)
+        XCTAssertEqual(PTTabBarDragMotion.blend(from: pressed, to: lifted, progress: 0.5).a, 1.01, accuracy: 0.001)
+    }
+
+    func testVelocityMorphIsBoundedAndSymmetric() {
+        var config = PTTabBarSelectionAnimationConfiguration()
+        config.maximumStretchScale = 1.2
+        config.velocityForMaximumStretch = 900
+        XCTAssertEqual(PTTabBarView.selectionStretch(velocity: 0, configuration: config), 1)
+        XCTAssertEqual(PTTabBarView.selectionStretch(velocity: 450, configuration: config), 1.1, accuracy: 0.001)
+        XCTAssertEqual(PTTabBarView.selectionStretch(velocity: -450, configuration: config), 1.1, accuracy: 0.001)
+        XCTAssertEqual(PTTabBarView.selectionStretch(velocity: 5000, configuration: config), 1.2, accuracy: 0.001)
+    }
+
+    func testDedicatedValueFontDoesNotReplaceHistoricalFallback() {
+        let original = UIFont.systemFont(ofSize: 16)
+        let dedicated = UIFont.systemFont(ofSize: 9)
+        XCTAssertNil(PTTabBarLayoutAppearance(loadImageShowValueFont: original).tabbarValueLabelFont)
+        let appearance = PTTabBarLayoutAppearance(loadImageShowValueFont: original, tabbarValueLabelFont: dedicated)
+        XCTAssertEqual(appearance.loadImageShowValueFont.pointSize, 16)
+        XCTAssertEqual(appearance.tabbarValueLabelFont?.pointSize, 9)
+    }
+
+    func testMiniRepeatedResizeAndSelectionRetainsMediaInstances() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let appearance = PTTabBarAppearance(layout: PTTabBarLayoutAppearance(tabSelectedMetail: true,
+            selectionAnimationConfiguration: motion))
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 300, height: 70), appearance: appearance)
+        let configs = (0..<3).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        }
+        bar.setup(configs: configs)
+        bar.layoutIfNeeded()
+        let icons = bar.items.map { $0.imageContent }
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.frame.size = CGSize(width: 56, height: 56)
+        bar.layoutIfNeeded()
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.synchronizeSelection(to: 2)
+        XCTAssertTrue(icons[2].superview === bar.minimizedCenterView)
+        XCTAssertFalse(icons[0].superview === bar.minimizedCenterView)
+        bar.toggleMinimize(isMinimized: false, selectedIndex: 2)
+        bar.frame.size = CGSize(width: 300, height: 70)
+        bar.layoutIfNeeded()
+        XCTAssertNil(bar.minimizedCenterView.superview)
+        for index in icons.indices { XCTAssertTrue(bar.items[index].imageContent === icons[index]) }
+    }
+
+    func testScrollableFallbackRetainsEveryTabWithoutEnablingOverflow() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 160, height: 64),
+                               appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<6).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.setNeedsLayout()
+        bar.layoutIfNeeded()
+        bar.layoutIfNeeded()
+        XCTAssertTrue(bar.usesScrollableFallback)
+        XCTAssertEqual(bar.dynamicConfiguration.overflowPolicy, .disabled)
+        let media = bar.items.map { $0.imageContent }
+        bar.select(5)
+        XCTAssertEqual(bar.currentIndex, 5)
+        bar.frame.size.width = 390
+        bar.setNeedsLayout()
+        bar.layoutIfNeeded()
+        XCTAssertFalse(bar.usesScrollableFallback)
+        for index in media.indices { XCTAssertTrue(bar.items[index].imageContent === media[index]) }
+    }
+
+    func testAdaptivePreviewCapturesGeometryAtCommonWidths() {
+        let host = UIView(frame: CGRect(x: 0, y: 0, width: 420, height: 120))
+        host.backgroundColor = .systemBackground
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let layout = PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: true,
+            tabSelectedMetailColor: .systemPink, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 20, width: 320, height: 68),
+            appearance: PTTabBarAppearance(layout: layout))
+        host.addSubview(bar)
+        bar.setup(configs: (0..<4).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: ["Home", "List", "Cart", "Profile"][index],
+                content: PTTabBarImageContent(normal: UIImage(systemName: "house") ?? UIImage()),
+                viewController: UIViewController())
+        })
+        bar.badge(index: 2, content: .number(120))
+        bar.badge(index: 3, content: .text("new"))
+        for width: CGFloat in [240, 320, 390] {
+            bar.frame = CGRect(x: (host.bounds.width - width) / 2, y: 20, width: width, height: 68)
+            bar.invalidateLayout()
+            host.layoutIfNeeded()
+            XCTAssertEqual(bar.items.count, 4)
+            XCTAssertTrue(bar.items.allSatisfy { $0.bounds.width >= 0 && $0.bounds.height >= 0 })
+            let image = UIGraphicsImageRenderer(bounds: host.bounds).image { context in
+                // Geometry snapshot, not a claim of native optical pixel parity.
+                host.layer.render(in: context.cgContext)
+            }
+            let attachment = XCTAttachment(image: image)
+            attachment.name = "TabBar-adaptive-geometry-\(Int(width))pt"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    func testCenteredAxisCapacityReservesBothGroups() {
+        let narrow = PTTabBarLayoutEngine.axisCapacity(viewport: 240, touchTarget: 44,
+            center: 64, leading: 2, trailing: 3)
+        XCTAssertEqual(narrow.requiredLength, 284)
+        XCTAssertEqual(narrow.centeredRequiredLength, 328)
+        XCTAssertTrue(narrow.requiresScroll)
+        XCTAssertEqual(narrow.contentLength, 284)
+        XCTAssertFalse(PTTabBarLayoutEngine.axisCapacity(viewport: 390, touchTarget: 44,
+            center: 64, leading: 2, trailing: 3).requiresScroll)
+    }
+
+    func testAccessoryFrameAvoidsKeyboardAndClampsShortSafeArea() {
+        let safe = CGRect(x: 10, y: 20, width: 300, height: 280)
+        let desired = CGRect(x: 0, y: 230, width: 320, height: 44)
+        let keyboard = CGRect(x: 0, y: 245, width: 320, height: 100)
+        let fitted = PTTabBarLayoutEngine.accessoryFrame(preferred: desired, safe: safe, keyboard: keyboard)
+        XCTAssertEqual(fitted, CGRect(x: 10, y: 201, width: 300, height: 44))
+        XCTAssertLessThanOrEqual(fitted.maxY, keyboard.minY)
+        let floating = CGRect(x: 315, y: 245, width: 40, height: 100)
+        XCTAssertEqual(PTTabBarLayoutEngine.accessoryFrame(preferred: desired, safe: safe, keyboard: floating).maxY, 274)
+        let short = CGRect(x: 0, y: 270, width: 320, height: 20)
+        XCTAssertEqual(PTTabBarLayoutEngine.accessoryFrame(preferred: desired, safe: short, keyboard: .zero).height, 4)
+    }
+
+    private final class AdaptiveCustomContent: PTTabBarItemContent {
+        let view = UIView()
+        var selectionUpdates = 0
+        var themeUpdates = 0
+        func setSelected(_ selected: Bool, animated: Bool) { selectionUpdates += 1 }
+        func applyTabBarAppearance(_ appearance: PTTabBarAppearance) { themeUpdates += 1 }
+    }
+
+    func testAppearanceReplacementKeepsCustomMediaAndSelection() {
+        let original = PTTabBarAppearance(visualStyle: .classic, layout: PTTabBarLayoutAppearance(tabSelectedMetail: false))
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 68), appearance: original)
+        let contents = (0..<3).map { _ in AdaptiveCustomContent() }
+        bar.setup(configs: contents.enumerated().map { index, content in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)", content: content,
+                               viewController: UIViewController(), contentInsets: UIEdgeInsets(top: 2, left: 3, bottom: 4, right: 5))
+        })
+        bar.select(1)
+        bar.badge(index: 1, content: .number(8))
+        bar.layoutIfNeeded()
+        let items = bar.items
+        let selectedBadge = bar.items[1].imageContent.badge
+        let updates = contents.map { $0.selectionUpdates }
+        let next = PTTabBarAppearance(selectedColor: .systemRed, visualStyle: .material,
+            layout: PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: true,
+                tabSelectedMetailStyle: .classic))
+        bar.applyAppearance(next)
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.currentIndex, 1)
+        XCTAssertEqual(contents.map { $0.selectionUpdates }, updates)
+        XCTAssertTrue(bar.sharedSelectionMaskView.isDescendant(of: bar))
+        XCTAssertTrue(bar.items[1].imageContent.badge === selectedBadge)
+        XCTAssertEqual(bar.items[1].titleLabelForLayout?.textColor, .systemRed)
+        for index in items.indices {
+            XCTAssertTrue(bar.items[index] === items[index])
+            XCTAssertTrue(bar.items[index].imageContent === contents[index].view)
+            XCTAssertEqual(contents[index].themeUpdates, 0)
+        }
+        bar.applyAppearance(original, adoptMediaAppearance: true)
+        bar.invalidateLayout()
+        XCTAssertTrue(bar.sharedSelectionMaskView.isDescendant(of: bar))
+        XCTAssertTrue(bar.sharedSelectionMaskView.isHidden)
+        XCTAssertEqual(contents.map { $0.themeUpdates }, [1, 1, 1])
+        XCTAssertEqual(bar.currentIndex, 1)
+    }
+
+    func testCustomSizeConstraintSurvivesMiniAndAppearanceReplacement() {
+        let content = AdaptiveCustomContent()
+        let width = content.view.widthAnchor.constraint(equalToConstant: 22)
+        width.isActive = true
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 320, height: 68))
+        bar.setup(configs: [PTTabBarItemConfig(title: "Custom", content: content, viewController: UIViewController())])
+        bar.invalidateLayout()
+        XCTAssertTrue(width.isActive)
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.frame.size = CGSize(width: 56, height: 56)
+        bar.invalidateLayout()
+        XCTAssertTrue(width.isActive)
+        bar.applyAppearance(PTTabBarAppearance(visualStyle: .classic, layout: PTTabBarLayoutAppearance(tabSelectedMetail: true)))
+        bar.invalidateLayout()
+        XCTAssertTrue(content.view.superview === bar.minimizedCenterView)
+        XCTAssertTrue(width.isActive)
+        bar.toggleMinimize(isMinimized: false, selectedIndex: 0)
+        bar.frame.size = CGSize(width: 320, height: 68)
+        bar.invalidateLayout()
+        XCTAssertTrue(width.isActive)
+        XCTAssertTrue(bar.items[0].imageContent === content.view)
+    }
+
+    func testCenterAndRailFallbackRetainsRealItemsAndAction() {
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 180, height: 64),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(tabSelectedMetail: true)))
+        let action = AdaptiveCustomContent()
+        let contents = (0..<5).map { _ in AdaptiveCustomContent() }
+        bar.setup(configs: contents.enumerated().map { index, content in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)", content: content, viewController: UIViewController())
+        }, layoutStyle: .centerRaised, centerContent: action)
+        bar.invalidateLayout()
+        XCTAssertTrue(bar.usesScrollableFallback)
+        XCTAssertTrue(action.view.isDescendant(of: bar))
+        XCTAssertTrue(bar.hasCenterAction)
+        var selected: [Int] = []
+        bar.didSelectIndex = { selected.append($0) }
+        bar.items[4].sendActions(for: .touchUpInside)
+        XCTAssertEqual(bar.currentIndex, 4)
+        XCTAssertEqual(selected, [4])
+        bar.frame.size = CGSize(width: 64, height: 180)
+        bar.setAdaptiveAxis(.verticalEdge)
+        bar.invalidateLayout()
+        XCTAssertTrue(bar.usesScrollableFallback)
+        XCTAssertTrue(action.view.isDescendant(of: bar))
+        bar.items[1].sendActions(for: .touchUpInside)
+        XCTAssertEqual(selected, [4, 1])
+        bar.items[4].sendActions(for: .touchUpInside)
+        XCTAssertEqual(selected, [4, 1, 4])
+        bar.frame.size = CGSize(width: 64, height: 500)
+        bar.invalidateLayout()
+        XCTAssertFalse(bar.usesScrollableFallback)
+        bar.frame.size = CGSize(width: 390, height: 68)
+        bar.setAdaptiveAxis(.horizontalClassic)
+        bar.invalidateLayout()
+        XCTAssertFalse(bar.usesScrollableFallback)
+        XCTAssertEqual(bar.currentIndex, 4)
+        for index in contents.indices { XCTAssertTrue(bar.items[index].imageContent === contents[index].view) }
+    }
+
+    func testSharedRendererGeometryPreservesLocalSurfaceAndMenuCapacity() {
+        let sides = PTTabBarLayoutEngine.SideInsets(left: 20, right: 10)
+        let dynamicSides = PTTabBarLayoutEngine.SideInsets(left: 24, right: 12)
+        let rowInsets = PTTabBarLayoutEngine.RowInsets(floatingGap: 15, top: 5, bottom: 5)
+        let geometry = PTTabBarLayoutEngine.rendererGeometry(size: CGSize(width: 320, height: 83),
+            sides: sides, dynamicSides: dynamicSides, rowInsets: rowInsets, hasGlassContainer: true,
+            vertical: false, classicSafeArea: 0, touchTarget: 44, menuTop: -200)
+        XCTAssertEqual(geometry.surface, CGRect(x: 20, y: 0, width: 290, height: 68))
+        XCTAssertEqual(geometry.row, CGRect(x: 20, y: 5, width: 290, height: 58))
+        XCTAssertEqual(geometry.dynamicSurface, CGRect(x: 24, y: -200, width: 284, height: 268))
+        XCTAssertEqual(geometry.dynamicRowHeight, 68)
+        let rail = PTTabBarLayoutEngine.rendererGeometry(size: CGSize(width: 64, height: 240),
+            sides: sides, dynamicSides: dynamicSides, rowInsets: rowInsets, hasGlassContainer: true,
+            vertical: true, classicSafeArea: 0, touchTarget: 44, menuTop: -200)
+        XCTAssertEqual(rail.row, CGRect(x: 0, y: 0, width: 64, height: 240))
+        XCTAssertEqual(rail.dynamicSurface, .zero)
+    }
+
+    func testDynamicFramesKeepActionAndRowDisjointInBothDirections() {
+        for rtl in [false, true] {
+            let frames = PTTabBarLayoutEngine.dynamicFrames(size: CGSize(width: 320, height: 180),
+                rowHeight: 56, menuHeight: 80, hasAction: true, trailing: true, rtl: rtl)
+            XCTAssertEqual(frames.bar.width, 256)
+            XCTAssertEqual(frames.row.height, 56)
+            XCTAssertEqual(frames.menu.height, 80)
+            XCTAssertEqual(frames.action.width, 56)
+            XCTAssertFalse(frames.bar.intersects(frames.action))
+            XCTAssertEqual(frames.action.minX, rtl ? 0 : 264)
+        }
+    }
+
+    func testTitleAwareBadgeRegionAndFullAccessibilityValue() {
+        let slot = CGRect(x: 0, y: 0, width: 50, height: 44)
+        let title = CGRect(x: 0, y: 27, width: 50, height: 16)
+        let region = PTTabBarLayoutEngine.badgeRegion(slot: slot, title: title,
+            badgeSize: CGSize(width: 32, height: 18), allowsCompression: false)
+        XCTAssertLessThan(region.maxY, title.minY)
+        let oversized = CGSize(width: 65, height: 30)
+        let compressed = PTTabBarLayoutEngine.badgeRegion(slot: slot, title: title,
+            badgeSize: oversized, allowsCompression: true)
+        XCTAssertLessThan(compressed.maxY, title.minY)
+        let locked = PTTabBarLayoutEngine.badgeRegion(slot: slot, title: title,
+            badgeSize: oversized, allowsCompression: false)
+        XCTAssertEqual(locked, slot.insetBy(dx: 2, dy: 2))
+        let config = PTBadgeConfiguration()
+        XCTAssertEqual(PTBadgeMetrics.displayText(for: .number(120), configuration: config), "99+")
+        XCTAssertEqual(PTBadgeMetrics.accessibilityText(for: .number(120), configuration: config), "120")
+    }
+
+    func testRasterWaitsForNonzeroLayoutAndCancelsWhenSuspended() {
+        let media = PTTabBarImageContent(normal: UIImage())
+        media.setSelected(false, animated: false)
+        XCTAssertTrue(media.hasPendingRasterLayout)
+        media.setDynamicRenderingSuspended(true)
+        XCTAssertFalse(media.hasPendingRasterLayout)
+        media.setDynamicRenderingSuspended(false)
+        XCTAssertTrue(media.hasPendingRasterLayout)
+        media.view.frame = CGRect(x: 0, y: 0, width: 32, height: 32)
+        media.view.setNeedsLayout()
+        media.view.layoutIfNeeded()
+        XCTAssertFalse(media.hasPendingRasterLayout)
+    }
+
+    func testRequiredOversizedMediaKeepsTitleAndOriginalConstraints() throws {
+        let content = AdaptiveCustomContent()
+        let width = content.view.widthAnchor.constraint(equalToConstant: 70)
+        let height = content.view.heightAnchor.constraint(equalToConstant: 86)
+        NSLayoutConstraint.activate([width, height])
+        let layout = PTTabBarLayoutAppearance(tabItemContentOffset: UIOffset(horizontal: 20, vertical: 12))
+        let item = PTTabBarItemView(content: content, title: "A long localized title",
+                                    appearance: PTTabBarAppearance(layout: layout))
+        item.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
+        for _ in 0..<3 { item.setNeedsLayout(); item.layoutIfNeeded() }
+        let label = try XCTUnwrap(item.titleLabelForLayout)
+        let rect = label.convert(label.bounds, to: item)
+        XCTAssertTrue(width.isActive)
+        XCTAssertTrue(height.isActive)
+        XCTAssertEqual(content.view.bounds.size, CGSize(width: 70, height: 86))
+        XCTAssertGreaterThan(rect.height, 0)
+        XCTAssertLessThanOrEqual(rect.maxY, item.bounds.maxY + 1)
+        XCTAssertLessThanOrEqual(rect.width, item.bounds.width + 1)
+        XCTAssertTrue(item.clipsToBounds)
+        XCTAssertEqual(item.accessibilityLabel, "A long localized title")
+        item.frame.size = CGSize(width: 200, height: 160)
+        for _ in 0..<3 { item.setNeedsLayout(); item.layoutIfNeeded() }
+        XCTAssertTrue(width.isActive && height.isActive)
+        XCTAssertGreaterThanOrEqual(label.convert(label.bounds, to: item).minY, 0)
+    }
+
+    func testPersistentRasterCornersAreOptIn() {
+        XCTAssertFalse(PTTabBarAdaptiveConfiguration().appliesPersistentMediaCorners)
+        var policy = PTTabBarAdaptiveConfiguration()
+        policy.appliesPersistentMediaCorners = true
+        let layout = PTTabBarLayoutAppearance(tabbarBorderWidth: 2, tabbarRadius: 6,
+            adaptiveConfiguration: policy)
+        let media = PTTabBarImageContent(normal: UIImage(), appearance: PTTabBarAppearance(layout: layout))
+        media.view.frame = CGRect(x: 0, y: 0, width: 32, height: 32)
+        media.view.layoutIfNeeded()
+        media.setSelected(false, animated: false)
+        XCTAssertTrue(media.view.subviews.compactMap { $0 as? UIImageView }.first?.layer.masksToBounds == true)
+        media.applyTabBarAppearance(PTTabBarAppearance(layout: PTTabBarLayoutAppearance()))
+        XCTAssertFalse(media.view.subviews.compactMap { $0 as? UIImageView }.first?.layer.masksToBounds ?? true)
+    }
+
     func testTabBarImageContentExposesNativeImages() {
         guard let normal = UIImage(systemName: "house"),
               let selected = UIImage(systemName: "house.fill") else {

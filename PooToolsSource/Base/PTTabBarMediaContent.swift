@@ -15,19 +15,32 @@ import PToolsCore
 #endif
 
 @MainActor
+private final class PTTabBarRasterView: UIImageView {
+    var onValidLayout: (() -> Void)?
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if bounds.width > 0, bounds.height > 0 { onValidLayout?() }
+    }
+}
+
+@MainActor
 final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
 
     private let container = UIView()
-    private let imageView = UIImageView()
+    private let imageView = PTTabBarRasterView()
+    private var pendingRasterMedia: Any?
+    var hasPendingRasterLayout: Bool { pendingRasterMedia != nil }
     private let lottieView = LottieAnimationView()
 
     private let normalImage: Any
     private let selectedImage: Any?
-    private let appearance: PTTabBarAppearance
+    private var appearance: PTTabBarAppearance
     private var lottieLoadTask: Task<Void, Never>?
     private var mediaGeneration = 0
     private var dynamicRenderingSuspended = false
     private var latestSelected = false
+    private var renderedSelection: Bool?
+    private var rasterAppearanceDirty = false
 
     public init(normal: Any,
                 selected: Any? = nil,
@@ -38,6 +51,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         container.isUserInteractionEnabled = false
         imageView.isHidden = true
         imageView.contentMode = .scaleAspectFit
+        imageView.onValidLayout = { [weak self] in self?.startPendingRasterIfPossible() }
 
         container.addSubviews([imageView, lottieView])
         imageView.snp.makeConstraints { make in
@@ -72,7 +86,17 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     @MainActor public func setSelected(_ selected: Bool, animated: Bool) {
         latestSelected = selected
         guard !dynamicRenderingSuspended else { return }
+        renderedSelection = selected
         imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
+    }
+
+    public func applyTabBarAppearance(_ appearance: PTTabBarAppearance) {
+        self.appearance = appearance
+        // Pending asynchronous loads use the new snapshot at completion.
+        // Active Lottie progress is not reset by a theme change.
+        rasterAppearanceDirty = true
+        guard !dynamicRenderingSuspended, lottieLoadTask == nil, !imageView.isHidden else { return }
+        displayRasterImage(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
     }
 
     // Preserve the configured Center visual when it becomes a trailing action.
@@ -99,10 +123,24 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         dynamicRenderingSuspended = value
         if value {
             mediaGeneration &+= 1
-            lottieLoadTask?.cancel()
-            lottieLoadTask = nil
-            lottieView.stop()
+            if lottieLoadTask != nil {
+                lottieLoadTask?.cancel()
+                lottieLoadTask = nil
+                renderedSelection = nil
+            }
+            // Pause rather than stop: a previously loaded animation retains progress.
+            lottieView.pause()
+            if pendingRasterMedia != nil { rasterAppearanceDirty = true }
+            pendingRasterMedia = nil
+            imageView.cancelImageLoad()
+            // A cancelled raster may have only displayed a placeholder.
+            if !imageView.isHidden { rasterAppearanceDirty = true }
+        } else if renderedSelection == latestSelected, !lottieView.isHidden, lottieView.animation != nil {
+            updateLottieMotionState()
+        } else if renderedSelection == latestSelected, !imageView.isHidden, !rasterAppearanceDirty {
+            return
         } else {
+            renderedSelection = latestSelected
             imageSet(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
         }
     }
@@ -143,6 +181,9 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         let generation = mediaGeneration
         lottieLoadTask?.cancel()
         lottieLoadTask = nil
+        pendingRasterMedia = nil
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
 
         switch media {
         case let string as String:
@@ -182,8 +223,38 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     // Español: Renderiza medios que no son Lottie mediante el pipeline de imágenes existente.
     // 中文：非 Lottie 媒体继续复用现有图片加载管线。
     private func displayRasterImage(media: Any) {
+        rasterAppearanceDirty = false
         imageView.isHidden = false
         lottieView.isHidden = true
+        lottieView.pause()
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
+        applyPersistentRasterStyle()
+        // UIImageView's shared loader only retries a zero-sized view once.
+        // Wait for the actual media slot, even after several layout passes.
+        pendingRasterMedia = media
+        imageView.setNeedsLayout()
+        startPendingRasterIfPossible()
+    }
+
+    private func applyPersistentRasterStyle() {
+        let layout = appearance.layout
+        guard layout.adaptiveConfiguration.appliesPersistentMediaCorners else {
+            imageView.removeViewCorner()
+            return
+        }
+        imageView.viewCornerRectCorner(radius: layout.tabbarRadius,
+            topLeft: layout.tabbarTopLeft, topRight: layout.tabbarTopRight,
+            bottomLeft: layout.tabbarBottomLeft, bottomRight: layout.tabbarBottomRight,
+            borderWidth: layout.tabbarBorderWidth, borderColor: layout.tabbarBorderColor,
+            corner: layout.tabbarCorner, capsule: layout.tabbarCapsule)
+    }
+
+    private func startPendingRasterIfPossible() {
+        guard !dynamicRenderingSuspended, !imageView.isHidden,
+              imageView.bounds.width > 0, imageView.bounds.height > 0,
+              let media = pendingRasterMedia else { return }
+        pendingRasterMedia = nil
         imageView.loadImage(contentData: media,
                             radius: appearance.layout.tabbarRadius,
                             topLeft: appearance.layout.tabbarTopLeft,
@@ -195,11 +266,14 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
                             borderWidth: appearance.layout.tabbarBorderWidth,
                             borderColor: appearance.layout.tabbarBorderColor,
                             showValueLabel: appearance.layout.tabbarShowValueLabel,
-                            valueLabelFont: appearance.layout.loadImageShowValueFont,
+                            valueLabelFont: appearance.layout.tabbarValueLabelFont ?? appearance.layout.loadImageShowValueFont,
                             valueLabelColor: appearance.layout.tabbarValueLabelColor)
     }
 
     private func lottieAnimationSet(findAnimation: LottieAnimation) {
+        pendingRasterMedia = nil
+        imageView.cancelImageLoad()
+        imageView.clearProgressLayer()
         lottieView.contentMode = .scaleAspectFit
         imageView.isHidden = true
         lottieView.isHidden = false
@@ -213,7 +287,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     private func updateLottieMotionState() {
         guard lottieView.animation != nil else { return }
         if dynamicRenderingSuspended || UIAccessibility.isReduceMotionEnabled || lottieView.isHidden {
-            lottieView.stop()
+            lottieView.pause()
         } else {
             lottieView.play()
         }

@@ -202,6 +202,58 @@ extension UIView: @MainActor PTBadgeProtocol {
         renderBadge()
     }
 
+    var tabBarOriginalBadgeSize: CGSize {
+        let state = ptBadgeState
+        return PTBadgeMetrics.size(for: state.content, configuration: state.configuration)
+    }
+
+    /// TabBar-only presentation. A resize does not restart badge animation or recreate its long press.
+    /// The supplied region is in this media view's coordinate system.
+    func layoutTabBarBadge(in region: CGRect?, allowsCompression: Bool,
+                          direction: UIUserInterfaceLayoutDirection) {
+        let state = ptBadgeState
+        guard let label = state.label, state.hasContent else { return }
+        guard !(label.gestureRecognizers ?? []).contains(where: { $0.state == .began || $0.state == .changed }) else { return }
+        guard state.tabBarBadgeRegion != region || state.tabBarBadgeAllowsCompression != allowsCompression ||
+              state.tabBarBadgeDirection != direction else { return }
+        state.tabBarBadgeRegion = region
+        state.tabBarBadgeAllowsCompression = allowsCompression
+        state.tabBarBadgeDirection = direction
+        applyBadgeGeometry(label, state: state)
+    }
+
+    private func applyBadgeGeometry(_ label: UILabel, state: PTBadgeState) {
+        let configuration = state.configuration
+        let originalSize = PTBadgeMetrics.size(for: state.content, configuration: configuration)
+        let originalText = state.tabBarBadgeRegion != nil
+            ? PTBadgeMetrics.accessibilityText(for: state.content, configuration: configuration)
+            : PTBadgeMetrics.displayText(for: state.content, configuration: configuration)
+        var displayedContent = state.content
+        if let region = state.tabBarBadgeRegion,
+           !hasValidBadgeFrame(configuration.frame),
+           let placement = PTBadgeMetrics.slotPresentation(
+               content: state.content, configuration: configuration, region: region,
+               preferredCenter: CGPoint(x: state.tabBarBadgeDirection == .rightToLeft ? bounds.minX : bounds.maxX,
+                                        y: bounds.minY + 7),
+               allowsCompression: state.tabBarBadgeAllowsCompression) {
+            displayedContent = placement.content
+            label.bounds.size = placement.frame.size
+            label.center = CGPoint(x: placement.frame.midX, y: placement.frame.midY)
+        } else if hasValidBadgeFrame(configuration.frame) {
+            label.frame = configuration.frame
+        } else {
+            label.bounds.size = originalSize
+            label.center = badgeCenter(for: originalSize, configuration: configuration)
+        }
+        label.text = PTBadgeMetrics.displayText(for: displayedContent, configuration: configuration)
+        label.tag = badgeStyle(for: state.content).rawValue
+        label.numberOfLines = 1
+        label.isAccessibilityElement = originalText?.isEmpty == false
+        label.accessibilityLabel = originalText
+        label.layer.cornerRadius = PTBadgeMetrics.cornerRadius(for: label.bounds.size, configuration: configuration)
+        label.layer.masksToBounds = true
+    }
+
     // MARK: - 外观和布局
 
     private func updateBadgeAppearance() {
@@ -237,22 +289,7 @@ extension UIView: @MainActor PTBadgeProtocol {
             return
         }
 
-        label.text = PTBadgeMetrics.displayText(for: state.content, configuration: configuration)
-        label.tag = badgeStyle(for: state.content).rawValue
-        label.numberOfLines = 1
-        label.isAccessibilityElement = label.text?.isEmpty == false
-        label.accessibilityLabel = label.text
-
-        if hasValidBadgeFrame(configuration.frame) {
-            label.frame = configuration.frame
-        } else {
-            label.bounds.size = size
-            label.center = badgeCenter(for: size, configuration: configuration)
-        }
-
-        label.layer.cornerRadius = PTBadgeMetrics.cornerRadius(for: label.bounds.size,
-                                                               configuration: configuration)
-        label.layer.masksToBounds = true
+        applyBadgeGeometry(label, state: state)
 
         label.isHidden = !state.isVisible
         updateBadgeAppearance()

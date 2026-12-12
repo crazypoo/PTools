@@ -158,6 +158,8 @@ public class PTAppBaseConfig: NSObject {
     // Español: Selecciona la política de superficie compartida del TabBar; automático sigue la apariencia del sistema.
     // 中文：选择统一的 TabBar 表面策略；automatic 会跟随当前系统外观。
     @nonobjc public var tabBarVisualStyle: PTVisualStyle = .automatic
+    @nonobjc public var tabBarAdaptiveConfiguration = PTTabBarAdaptiveConfiguration()
+    @nonobjc public var tabBarSelectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration()
     public var tabSelectedMetailColor:UIColor = .lightGray
     // English: Overrides the selected surface style; nil keeps the legacy TabBar visual style inheritance.
     // Español: Sobrescribe el estilo de la superficie seleccionada; nil conserva la herencia visual heredada del TabBar.
@@ -198,7 +200,10 @@ public class PTAppBaseConfig: NSObject {
     public var tabbarBorderWidth: CGFloat = 0
     public var tabbarBorderColor: UIColor = .clear
     public var tabbarShowValueLabel: Bool = false
-    public var tabbarValueLabelFont: UIFont = .appfont(size: 10)
+    internal private(set) var hasExplicitTabBarValueLabelFont = false
+    public var tabbarValueLabelFont: UIFont = .appfont(size: 10) {
+        didSet { hasExplicitTabBarValueLabelFont = true }
+    }
     public var tabbarValueLabelColor: UIColor = .systemBlue
     
     public var tabBarAccessoryHeight: CGFloat = 44

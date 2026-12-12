@@ -26,6 +26,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     ) {
         didSet {
             adaptiveBarCoordinator?.configuration = adaptiveBarConfiguration
+            ptCustomBar.hostMinimumTouchTarget = adaptiveBarConfiguration.minimumTouchTarget
             viewIfLoaded?.setNeedsLayout()
         }
     }
@@ -64,13 +65,8 @@ open class PTBaseTabBarViewController: UITabBarController {
     public var centerRaisedSet:Bool = false {
         didSet {
             guard accessoryContainerInstalled else { return }
-            if adaptiveBarGeometry?.axis == .verticalEdge {
-                viewIfLoaded?.setNeedsLayout()
-                return
-            }
-            accessoryContainerView.snp.updateConstraints { make in
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
-            }
+            updateAccessoryGeometry()
+            viewIfLoaded?.setNeedsLayout()
         }
     }
     
@@ -78,6 +74,8 @@ open class PTBaseTabBarViewController: UITabBarController {
     public let accessoryContainerView = PTAccessoryContainerView()
     // 记录当前正在展示的子内容视图
     private var currentAccessoryContentView: UIView?
+    private var lastAccessoryFrame: CGRect?
+    private var lastAppliedCustomBarHeight: CGFloat?
     // 🌟 新增：专门用于毛玻璃效果的背景视图
     private let accessoryBlurView = UIVisualEffectView()
     // 🌟 新增：顶部分割线（可选，增加精致感）
@@ -87,7 +85,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     private var isTabBarGloballyHidden: Bool = false
     // 🌟 新增：记录当前的最小化状态和圆圈尺寸
     private var isTabBarMinimized: Bool = false
-    private let minimizedCircleSize: CGFloat = PTAppBaseConfig.share.tabbarMiniSize
+    private var minimizedCircleSize: CGFloat { ptCustomBar.appearanceSnapshot.layout.tabbarMiniSize }
     
     // MARK: - ScrollView 监听相关属性
     
@@ -167,6 +165,7 @@ open class PTBaseTabBarViewController: UITabBarController {
 
         updateAdaptiveBarLayout()
         applyAdaptiveRendererVisibility()
+        updateAccessoryGeometry()
     }
 
     // English: Recalculate custom bar and accessory geometry after safe-area changes.
@@ -226,10 +225,11 @@ open class PTBaseTabBarViewController: UITabBarController {
         delegate = self
 
         view.addSubview(ptCustomBar)
+        ptCustomBar.hostMinimumTouchTarget = adaptiveBarMinimumTouchTarget
         ptCustomBar.snp.makeConstraints {
             $0.left.right.equalToSuperview()
             $0.bottom.equalToSuperview()
-            $0.height.equalTo(CGFloat.kTabbarHeight_Total)
+            $0.height.equalTo(ptCustomBar.horizontalMetrics.containerHeight)
         }
         
         ptCustomBar.dynamicMenuVisibilityChanged = { [weak self] open in
@@ -279,6 +279,11 @@ open class PTBaseTabBarViewController: UITabBarController {
 
         guard geometry != adaptiveBarGeometry else {
             adaptiveHostView?.apply(geometry: geometry, showDebugOverlay: showsAdaptiveBarDebugOverlay)
+            if !isUsingSystemAdaptiveRenderer, geometry.axis == .horizontalClassic,
+               !isTabBarMinimized,
+               lastAppliedCustomBarHeight != resolvedCustomBarHeight {
+                applyCustomAdaptiveGeometry(geometry)
+            }
             if lastAppliedSystemAdaptiveRenderer != isUsingSystemAdaptiveRenderer {
                 applyAdaptiveRenderer(geometry)
             } else {
@@ -296,6 +301,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     // Español: Cambia la propiedad entre UIKit y la barra personalizada sin cambiar la identidad de elementos o controladores.
     // 中文：在 UIKit 与自定义 Bar 之间切换所有权，不改变项目和控制器身份。
     private func applyAdaptiveRenderer(_ geometry: PTAdaptiveBarGeometry) {
+        ptCustomBar.hostMinimumTouchTarget = adaptiveBarMinimumTouchTarget
         ptCustomBar.setAdaptiveAxis(geometry.axis)
         let useSystem = isUsingSystemAdaptiveRenderer
         lastAppliedSystemAdaptiveRenderer = useSystem
@@ -334,54 +340,100 @@ open class PTBaseTabBarViewController: UITabBarController {
         }
     }
 
+    private var resolvedCustomBarHeight: CGFloat {
+        let preferred = ptCustomBar.horizontalMetrics.containerHeight
+        return view.bounds.height > 0 ? min(preferred, view.bounds.height) : preferred
+    }
+
+    /// Host-level theme replacement preserves controller containment and the
+    /// current selection, and refreshes the accessory material in the same pass.
+    public func applyTabBarAppearance(_ appearance: PTTabBarAppearance,
+                                      adoptMediaAppearance: Bool = false) {
+        ptCustomBar.applyAppearance(appearance, adoptMediaAppearance: adoptMediaAppearance)
+        guard isViewLoaded else { return }
+        lastAppliedCustomBarHeight = nil
+        if let geometry = adaptiveBarGeometry, !isUsingSystemAdaptiveRenderer {
+            applyCustomAdaptiveGeometry(geometry)
+        }
+        accessibilityAppearanceDidChange()
+        view.setNeedsLayout()
+    }
+
     private func applyCustomAdaptiveGeometry(_ geometry: PTAdaptiveBarGeometry) {
-        guard !isTabBarMinimized else { return }
+        if isTabBarMinimized {
+            updateTabBarMinimizeState(shouldMinimize: true, animated: false, force: true)
+            updateAccessoryGeometry()
+            return
+        }
         if geometry.axis == .verticalEdge, !geometry.customRailRect.isEmpty {
             let rail = geometry.customRailRect
+            lastAppliedCustomBarHeight = nil
             ptCustomBar.snp.remakeConstraints { make in
                 make.left.equalToSuperview().offset(rail.minX)
                 make.top.equalToSuperview().offset(rail.minY)
                 make.width.equalTo(rail.width)
                 make.height.equalTo(rail.height)
             }
-            if geometry.accessoryRect.isEmpty {
-                accessoryContainerView.isHidden = true
-            } else {
-                // English: A wide accessory belongs in the content pane, not inside a narrow vertical rail.
-                // Español: Un accessory ancho pertenece al panel de contenido, no dentro de una rail vertical estrecha.
-                // 中文：宽型 Accessory 放在内容面板，不挤进狭窄的垂直 Rail。
-                let accessoryHeight = geometry.accessoryRect.height
-                let content = geometry.contentSafeRect
-                let accessoryIntrinsicWidth = currentAccessoryContentView?.intrinsicContentSize.width ?? 0
-                let isWideAccessory = accessoryIntrinsicWidth > geometry.customRailRect.width
-                let accessoryWidth = min(content.width, max(geometry.customRailRect.width, accessoryIntrinsicWidth > 0 ? accessoryIntrinsicWidth : 360))
-                let accessory = isWideAccessory && content.width > geometry.customRailRect.width
-                    ? CGRect(x: content.midX - accessoryWidth / 2,
-                             y: max(content.minY, content.maxY - accessoryHeight - PTAppBaseConfig.share.tabBarAccessoryBottomSpacing),
-                             width: accessoryWidth,
-                             height: accessoryHeight)
-                    : geometry.accessoryRect
-                accessoryContainerView.snp.remakeConstraints { make in
-                    make.left.equalToSuperview().offset(accessory.minX)
-                    make.top.equalToSuperview().offset(accessory.minY)
-                    make.width.equalTo(accessory.width)
-                    make.height.equalTo(accessory.height)
-                }
-            }
         } else {
+            let height = resolvedCustomBarHeight
+            lastAppliedCustomBarHeight = height
             ptCustomBar.snp.remakeConstraints { make in
                 make.left.right.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(CGFloat.kTabbarHeight_Total)
-            }
-            accessoryContainerView.snp.remakeConstraints { make in
-                make.left.right.equalToSuperview().inset(PTAppBaseConfig.share.tabbarBar26LRSpacing)
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
-                make.height.equalTo(currentAccessoryContentView == nil ? 0 : PTAppBaseConfig.share.tabBarAccessoryHeight)
+                make.height.equalTo(height)
             }
         }
+        updateAccessoryGeometry()
     }
-    
+
+    private func updateAccessoryGeometry() {
+        guard accessoryContainerInstalled, isViewLoaded else { return }
+        let safe = view.safeAreaLayoutGuide.layoutFrame
+        let keyboard = view.keyboardLayoutGuide.layoutFrame
+        let requestedHeight = PTTabBarLayoutEngine.validSpacing(PTAppBaseConfig.share.tabBarAccessoryHeight)
+        let gap = PTTabBarLayoutEngine.validSpacing(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing)
+        let obstruction = keyboard.height > view.safeAreaInsets.bottom + 1 ? keyboard : .zero
+        var preferred = CGRect.zero
+        if currentAccessoryContentView != nil, requestedHeight > 0,
+           !isTabBarGloballyHidden, !isUsingSystemAdaptiveRenderer, !ptCustomBar.dynamicMenuOpen {
+            if let geometry = adaptiveBarGeometry, geometry.axis == .verticalEdge {
+                let content = geometry.contentSafeRect.intersection(safe)
+                let rail = geometry.customRailRect
+                let intrinsic = currentAccessoryContentView?.intrinsicContentSize.width ?? 0
+                if !content.isEmpty, intrinsic > rail.width {
+                    let width = min(content.width, intrinsic)
+                    preferred = CGRect(x: content.midX - width / 2, y: content.maxY - gap - requestedHeight,
+                                       width: width, height: requestedHeight)
+                } else if !geometry.accessoryRect.isEmpty {
+                    preferred = geometry.accessoryRect
+                    preferred.size.height = min(preferred.height, requestedHeight)
+                }
+            } else {
+                let insets = ptCustomBar.resolvedHorizontalInsets
+                let left = max(safe.minX, view.bounds.minX + insets.left)
+                let right = min(safe.maxX, view.bounds.maxX - insets.right)
+                let barTop = ptCustomBar.bounds.height > 0 ? ptCustomBar.frame.minY : view.bounds.maxY - resolvedCustomBarHeight
+                let centerLift = centerRaisedSet && !ptCustomBar.usesScrollableFallback && !isTabBarMinimized
+                    ? ptCustomBar.resolvedCenterButtonSize / 2 : 0
+                preferred = CGRect(x: left, y: barTop - gap - centerLift - requestedHeight,
+                                   width: max(0, right - left), height: requestedHeight)
+            }
+        }
+        let frame = PTTabBarLayoutEngine.accessoryFrame(preferred: preferred, safe: safe, keyboard: obstruction)
+        if lastAccessoryFrame != frame {
+            lastAccessoryFrame = frame
+            accessoryContainerView.snp.remakeConstraints { make in
+                make.left.equalToSuperview().offset(frame.minX)
+                make.top.equalToSuperview().offset(frame.minY)
+                make.width.equalTo(frame.width)
+                make.height.equalTo(frame.height)
+            }
+            accessoryContainerView.viewCorner(radius: min(frame.width, frame.height) / 2)
+        }
+        accessoryContainerView.isHidden = frame.isEmpty
+        accessoryContainerView.isUserInteractionEnabled = !frame.isEmpty
+    }
+
     // 🌟 新增：设置卡槽容器的初始布局
     private func setupAccessoryContainer() {
         view.addSubview(accessoryContainerView)
@@ -390,8 +442,8 @@ open class PTBaseTabBarViewController: UITabBarController {
         
         // 1. 配置毛玻璃材质 (与你的 CustomBar 保持视觉统一)
         PTVisualStyleResolver.apply(to: accessoryBlurView,
-                                    style: PTAppBaseConfig.share.tabBarVisualStyle,
-                                    blurStyle: PTAppBaseConfig.share.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
+                                    style: ptCustomBar.appearanceSnapshot.visualStyle.coreStyle,
+                                    blurStyle: ptCustomBar.appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                     fallbackColor: .secondarySystemBackground)
         accessoryContainerView.addSubview(accessoryBlurView)
         accessoryBlurView.snp.makeConstraints { make in
@@ -408,11 +460,13 @@ open class PTBaseTabBarViewController: UITabBarController {
         
         // 3. 基础容器约束 (初始高度为 0)
         accessoryContainerView.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(PTAppBaseConfig.share.tabbarBar26LRSpacing)
-            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
+            make.left.equalToSuperview().offset(ptCustomBar.resolvedHorizontalInsets.left)
+                make.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInsets.right)
+            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
             make.height.equalTo(0)
         }
         accessoryContainerInstalled = true
+        updateAccessoryGeometry()
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(accessibilityAppearanceDidChange),
                                                name: UIAccessibility.reduceTransparencyStatusDidChangeNotification,
@@ -424,8 +478,8 @@ open class PTBaseTabBarViewController: UITabBarController {
     // 中文：当“降低透明度”设置变化时重新应用 Accessory 表面效果。
     @objc private func accessibilityAppearanceDidChange() {
         PTVisualStyleResolver.apply(to: accessoryBlurView,
-                                    style: PTAppBaseConfig.share.tabBarVisualStyle,
-                                    blurStyle: PTAppBaseConfig.share.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
+                                    style: ptCustomBar.appearanceSnapshot.visualStyle.coreStyle,
+                                    blurStyle: ptCustomBar.appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                     fallbackColor: .secondarySystemBackground)
     }
 
@@ -618,7 +672,7 @@ open class PTBaseTabBarViewController: UITabBarController {
             
             ptCustomBar.toggleMinimize(isMinimized: shouldMinimize, selectedIndex: selectedIndex)
             
-            let normalHeight = CGFloat.kTabbarHeight_Total
+            let normalHeight = resolvedCustomBarHeight
             
             // 🌟 将更新约束的逻辑单独提取出来
             let updateConstraints = {
@@ -638,9 +692,20 @@ open class PTBaseTabBarViewController: UITabBarController {
                         // Español: Usa el área segura actual del host en lugar de inferir la familia del dispositivo.
                         // 中文：使用宿主当前 safe area，不再通过设备类型推断底部间距。
                         let safeBottom = max(16, self.view.safeAreaInsets.bottom)
-                        make.left.equalToSuperview().offset(20)
+                        let safeLeft = max(20, self.view.safeAreaInsets.left)
+                        let available = max(0, min(self.view.bounds.width - safeLeft - self.view.safeAreaInsets.right,
+                                                   self.view.bounds.height - safeBottom - self.view.safeAreaInsets.top))
+                        let size = min(PTTabBarLayoutEngine.validSpacing(self.minimizedCircleSize), available)
+                        make.left.equalToSuperview().offset(safeLeft)
                         make.bottom.equalToSuperview().offset(-safeBottom)
-                        make.width.height.equalTo(self.minimizedCircleSize)
+                        make.width.height.equalTo(size)
+                    } else if let geometry = self.adaptiveBarGeometry,
+                              geometry.axis == .verticalEdge, !geometry.customRailRect.isEmpty {
+                        let rail = geometry.customRailRect
+                        make.left.equalToSuperview().offset(rail.minX)
+                        make.top.equalToSuperview().offset(rail.minY)
+                        make.width.equalTo(rail.width)
+                        make.height.equalTo(rail.height)
                     } else {
                         make.left.right.equalToSuperview()
                         make.bottom.equalToSuperview()
@@ -727,7 +792,7 @@ extension PTBaseTabBarViewController {
 
         tabBar.isHidden = true
                 
-        let height = CGFloat.kTabbarHeight_Total
+        let height = ptCustomBar.horizontalMetrics.containerHeight
 
         let offsetY: CGFloat = hidden ? height : 0
         let transform = CGAffineTransform(translationX: 0, y: offsetY)
@@ -777,11 +842,7 @@ extension PTBaseTabBarViewController {
     // 🌟 新增：执行 Accessory 视图的无缝插拔动画
     private func switchAccessoryView(to newContentView: UIView?, animated: Bool) {
         guard newContentView !== currentAccessoryContentView else {
-            if isTabBarGloballyHidden || newContentView == nil || isUsingSystemAdaptiveRenderer {
-                accessoryContainerView.isHidden = true
-            } else {
-                accessoryContainerView.isHidden = false
-            }
+            updateAccessoryGeometry()
             return
         }
 
@@ -805,14 +866,7 @@ extension PTBaseTabBarViewController {
         }
         
         // 2. 🌟 核心固化：直接读取全局统一配置的高度常量
-        let standardHeight = PTAppBaseConfig.share.tabBarAccessoryHeight
-        let targetHeight: CGFloat = (newContentView != nil) ? standardHeight : 0
-        
-        // 更新高度约束
-        accessoryContainerView.snp.updateConstraints { make in
-            make.height.equalTo(targetHeight)
-        }
-        accessoryContainerView.viewCorner(radius: standardHeight / 2)
+        updateAccessoryGeometry()
         
         // 🌟 核心动作封装
         let updateUIBlock = {
@@ -832,11 +886,7 @@ extension PTBaseTabBarViewController {
                 .forEach { $0.removeFromSuperview() }
 
             // 🌟 闭环保护：如果收缩为 0，立刻彻底物理隐藏
-            if targetHeight == 0 || self.isTabBarGloballyHidden || self.isUsingSystemAdaptiveRenderer {
-                self.accessoryContainerView.isHidden = true
-            } else {
-                self.accessoryContainerView.isHidden = false
-            }
+            self.updateAccessoryGeometry()
         }
         
         // 3. 执行丝滑转场动画

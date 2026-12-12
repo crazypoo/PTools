@@ -63,8 +63,43 @@ public struct PTNavigationAppearance {
     }
 }
 
+/// Controls runtime fitting without mutating the original appearance.
+public enum PTTabBarAdaptivePolicy: Sendable, Equatable {
+    case disabled, preserveCustom, automatic, compact
+}
+
+public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable {
+    public var policy: PTTabBarAdaptivePolicy = .preserveCustom
+    public var minimumSurfaceHeight: CGFloat = 49
+    public var minimumTouchTarget: CGFloat = 44
+    public var allowsHorizontalInsetCompression = true
+    public var allowsIconScaling = true
+    public var allowsContentOffsetClamping = true
+    public var allowsCenterButtonScaling = false
+    public var allowsFontScaling = false
+    public var allowsIconOnlyFallback = false
+    public var allowsSpacingCompression = true
+    public var allowsBadgeRepositioning = true
+    /// Opt-in: display a red dot if the original numeric/text badge cannot fit the item.
+    /// The complete badge value remains available for accessibility and restores on expansion.
+    public var allowsBadgeCompression = false
+    /// Keep every normal horizontal tab reachable when minimum touch widths cannot fit.
+    public var allowsScrollableFallback = true
+    /// The historic raster corner/border fields configure the load-progress
+    /// decoration. Opt in to also apply them to the loaded raster view.
+    public var appliesPersistentMediaCorners = false
+    public init() {}
+
+    var adapts: Bool { policy != .disabled }
+    var compact: Bool { policy == .compact }
+    var canHideTitle: Bool { (policy == .automatic || policy == .compact) && allowsIconOnlyFallback }
+    var touchTarget: CGFloat { minimumTouchTarget.isFinite ? max(44, minimumTouchTarget) : 44 }
+}
+
 @MainActor
 public struct PTTabBarLayoutAppearance {
+    public let adaptiveConfiguration: PTTabBarAdaptiveConfiguration
+    public let selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration
     public let loadImageShowValueFont: UIFont
     public let tab26BottomSpacing: CGFloat
     public let tab26Mode: Bool
@@ -116,6 +151,8 @@ public struct PTTabBarLayoutAppearance {
     public let tabbarTopLeft: CGFloat
     public let tabbarTopRight: CGFloat
     public let tabbarValueLabelColor: UIColor
+    /// Optional dedicated TabBar value font; nil retains the historical image-load font.
+    public let tabbarValueLabelFont: UIFont?
 
     public init(loadImageShowValueFont: UIFont = .systemFont(ofSize: 16),
                 tab26BottomSpacing: CGFloat = 15,
@@ -152,7 +189,12 @@ public struct PTTabBarLayoutAppearance {
                 tabItemContentInsets: UIEdgeInsets = .zero,
                 tabItemContentOffset: UIOffset = .zero,
                 tabSelectedMetailInsets: UIEdgeInsets? = nil,
-                tabSelectedMetailStyle: PTVisualStyle? = nil) {
+                tabSelectedMetailStyle: PTVisualStyle? = nil,
+                adaptiveConfiguration: PTTabBarAdaptiveConfiguration = .init(),
+                selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration = .init(),
+                tabbarValueLabelFont: UIFont? = nil) {
+        self.adaptiveConfiguration = adaptiveConfiguration
+        self.selectionAnimationConfiguration = selectionAnimationConfiguration
         self.loadImageShowValueFont = loadImageShowValueFont
         self.tab26BottomSpacing = tab26BottomSpacing
         self.tab26Mode = tab26Mode
@@ -192,6 +234,7 @@ public struct PTTabBarLayoutAppearance {
         self.tabbarTopLeft = tabbarTopLeft
         self.tabbarTopRight = tabbarTopRight
         self.tabbarValueLabelColor = tabbarValueLabelColor
+        self.tabbarValueLabelFont = tabbarValueLabelFont
     }
 
     public static var legacyDefault: PTTabBarLayoutAppearance {
@@ -231,7 +274,10 @@ public struct PTTabBarLayoutAppearance {
                                         tabItemContentInsets: config.tabItemContentInsets,
                                         tabItemContentOffset: config.tabItemContentOffset,
                                         tabSelectedMetailInsets: config.tabSelectedMetailInsets,
-                                        tabSelectedMetailStyle: config.tabSelectedMetailStyle)
+                                        tabSelectedMetailStyle: config.tabSelectedMetailStyle,
+                                         adaptiveConfiguration: config.tabBarAdaptiveConfiguration,
+                                         selectionAnimationConfiguration: config.tabBarSelectionAnimationConfiguration,
+                                         tabbarValueLabelFont: config.hasExplicitTabBarValueLabelFont ? config.tabbarValueLabelFont : nil)
     }
 }
 
