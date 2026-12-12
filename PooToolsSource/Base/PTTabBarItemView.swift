@@ -28,6 +28,7 @@ final public class PTTabBarItemView: UIControl {
     private var lastResolvedContentInsets: UIEdgeInsets = .zero
     private var lastResolvedContentOffset: UIOffset = .zero
     private var lastResolvedContentSize: CGSize = .zero
+    private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
@@ -76,11 +77,25 @@ final public class PTTabBarItemView: UIControl {
     // Español: Las rails verticales conservan el título para accesibilidad y muestran el icono como visual compacto.
     // 中文：垂直 Rail 保留标题供无障碍使用，视觉上只突出图标。
     func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {
-        let isVertical = axis == .verticalEdge
-        titleLabel.isHidden = isVertical
-        contentStackView.spacing = isVertical ? 0 : PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
+        currentAdaptiveAxis = axis
+        updateAdaptiveTitleAndSpacing()
         accessibilityLabel = titleLabel.text
         setNeedsLayout()
+    }
+
+    private func updateAdaptiveTitleAndSpacing() {
+        let policy = appearance.layout.adaptiveConfiguration
+        let narrow = bounds.width > 0 && bounds.width < max(54, policy.touchTarget)
+        let short = bounds.height > 0 && bounds.height < 42
+        let hidden = currentAdaptiveAxis == .verticalEdge || (policy.canHideTitle && (narrow || short))
+        if titleLabel.isHidden != hidden { titleLabel.isHidden = hidden }
+        let configured = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
+        let gap = hidden ? 0 : (policy.compact && policy.allowsSpacingCompression ? min(2, configured) : configured)
+        if contentStackView.spacing != gap { contentStackView.spacing = gap }
+        let canScale = policy.adapts && policy.allowsFontScaling &&
+            !traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+        titleLabel.adjustsFontSizeToFitWidth = canScale
+        titleLabel.minimumScaleFactor = canScale ? min(1, 10 / max(1, titleLabel.font.pointSize)) : 1
     }
 
     // English: Resolve only the media/custom-content size insets; the title remains independently sized.
@@ -114,10 +129,12 @@ final public class PTTabBarItemView: UIControl {
     var resolvedContentSize: CGSize {
         let preferred = PTTabBarLayoutEngine.contentSize(baseSize: itemImageSize(),
                                                           insets: resolvedContentInsets)
+        let policy = appearance.layout.adaptiveConfiguration
+        guard policy.adapts && policy.allowsIconScaling else { return preferred }
         return PTTabBarLayoutEngine.fittedItemContent(preferred: preferred, slot: bounds.size,
             titleHeight: measuredTitleHeight,
             spacing: measuredTitleHeight > 0 ? contentStackView.spacing : 0,
-            offset: resolvedContentOffset)
+            offset: policy.allowsContentOffsetClamping ? resolvedContentOffset : .zero)
     }
     
     public var imageContent: UIView {
@@ -221,6 +238,7 @@ final public class PTTabBarItemView: UIControl {
         super.layoutSubviews()
         // The minimized host owns media constraints until restoration.
         guard content.view.superview === contentStackView else { return }
+        updateAdaptiveTitleAndSpacing()
         applyContentLayout()
     }
 
@@ -233,10 +251,12 @@ final public class PTTabBarItemView: UIControl {
         let resolvedSize = resolvedContentSize
         let titleHeight = measuredTitleHeight
         let titleWidth = titleHeight > 0 ? max(0, min(bounds.width, titleLabel.intrinsicContentSize.width)) : 0
-        let resolvedOffset = PTTabBarLayoutEngine.fittedContentOffset(
-            requestedOffset, slot: bounds.size,
-            group: CGSize(width: max(resolvedSize.width, titleWidth),
-                          height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
+        let policy = appearance.layout.adaptiveConfiguration
+        let resolvedOffset = policy.adapts && policy.allowsContentOffsetClamping
+            ? PTTabBarLayoutEngine.fittedContentOffset(requestedOffset, slot: bounds.size,
+                group: CGSize(width: max(resolvedSize.width, titleWidth),
+                              height: resolvedSize.height + titleHeight + (titleHeight > 0 ? max(0, contentStackView.spacing) : 0)))
+            : requestedOffset
         guard force || lastContentLayoutBounds != bounds.size
                 || lastResolvedContentInsets != resolvedInsets
                 || lastResolvedContentOffset != resolvedOffset
