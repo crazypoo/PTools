@@ -80,6 +80,9 @@ public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable {
     public var allowsIconOnlyFallback = false
     public var allowsSpacingCompression = true
     public var allowsBadgeRepositioning = true
+    /// Opt-in: display a red dot if the original numeric/text badge cannot fit the item.
+    /// The complete badge value remains available for accessibility and restores on expansion.
+    public var allowsBadgeCompression = false
     public init() {}
 
     var adapts: Bool { policy != .disabled }
