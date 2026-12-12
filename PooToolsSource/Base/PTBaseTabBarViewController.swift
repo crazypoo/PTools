@@ -226,6 +226,7 @@ open class PTBaseTabBarViewController: UITabBarController {
         delegate = self
 
         view.addSubview(ptCustomBar)
+        ptCustomBar.hostMinimumTouchTarget = adaptiveBarMinimumTouchTarget
         ptCustomBar.snp.makeConstraints {
             $0.left.right.equalToSuperview()
             $0.bottom.equalToSuperview()
@@ -301,6 +302,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     // Español: Cambia la propiedad entre UIKit y la barra personalizada sin cambiar la identidad de elementos o controladores.
     // 中文：在 UIKit 与自定义 Bar 之间切换所有权，不改变项目和控制器身份。
     private func applyAdaptiveRenderer(_ geometry: PTAdaptiveBarGeometry) {
+        ptCustomBar.hostMinimumTouchTarget = adaptiveBarMinimumTouchTarget
         ptCustomBar.setAdaptiveAxis(geometry.axis)
         let useSystem = isUsingSystemAdaptiveRenderer
         lastAppliedSystemAdaptiveRenderer = useSystem
@@ -380,7 +382,8 @@ open class PTBaseTabBarViewController: UITabBarController {
                 make.height.equalTo(ptCustomBar.horizontalMetrics.containerHeight)
             }
             accessoryContainerView.snp.remakeConstraints { make in
-                make.left.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInset)
+                make.left.equalToSuperview().offset(ptCustomBar.resolvedHorizontalInsets.left)
+                make.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInsets.right)
                 make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
                 make.height.equalTo(currentAccessoryContentView == nil ? 0 : PTAppBaseConfig.share.tabBarAccessoryHeight)
             }
@@ -413,7 +416,8 @@ open class PTBaseTabBarViewController: UITabBarController {
         
         // 3. 基础容器约束 (初始高度为 0)
         accessoryContainerView.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInset)
+            make.left.equalToSuperview().offset(ptCustomBar.resolvedHorizontalInsets.left)
+                make.right.equalToSuperview().inset(ptCustomBar.resolvedHorizontalInsets.right)
             make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.resolvedCenterButtonSize / 2 : 0)))
             make.height.equalTo(0)
         }
@@ -646,6 +650,13 @@ open class PTBaseTabBarViewController: UITabBarController {
                         make.left.equalToSuperview().offset(20)
                         make.bottom.equalToSuperview().offset(-safeBottom)
                         make.width.height.equalTo(self.minimizedCircleSize)
+                    } else if let geometry = self.adaptiveBarGeometry,
+                              geometry.axis == .verticalEdge, !geometry.customRailRect.isEmpty {
+                        let rail = geometry.customRailRect
+                        make.left.equalToSuperview().offset(rail.minX)
+                        make.top.equalToSuperview().offset(rail.minY)
+                        make.width.equalTo(rail.width)
+                        make.height.equalTo(rail.height)
                     } else {
                         make.left.right.equalToSuperview()
                         make.bottom.equalToSuperview()
