@@ -77,6 +77,29 @@ enum PTTabBarLayoutEngine {
                      bottom: safe + bottom * scale + (hasGlassContainer ? 0 : floating))
     }
 
+    /// Shared axis capacity: all real items remain reachable. A centered action
+    /// reserves equal space on both sides in the standard renderer; scrolling
+    /// needs only the sum of the actual group lengths.
+    struct AxisCapacity: Equatable {
+        let viewport: CGFloat
+        let itemLength: CGFloat
+        let centerLength: CGFloat
+        let leadingCount: Int
+        let trailingCount: Int
+        var requiredLength: CGFloat { CGFloat(leadingCount + trailingCount) * itemLength + centerLength }
+        var centeredRequiredLength: CGFloat {
+            centerLength > 0 ? CGFloat(max(leadingCount, trailingCount) * 2) * itemLength + centerLength : requiredLength
+        }
+        var requiresScroll: Bool { viewport > 0 && centeredRequiredLength > viewport + 0.5 }
+        var contentLength: CGFloat { max(viewport, requiredLength) }
+    }
+
+    static func axisCapacity(viewport: CGFloat, touchTarget: CGFloat, center: CGFloat,
+                             leading: Int, trailing: Int) -> AxisCapacity {
+        .init(viewport: validSpacing(viewport), itemLength: max(44, validSpacing(touchTarget)),
+              centerLength: validSpacing(center), leadingCount: max(0, leading), trailingCount: max(0, trailing))
+    }
+
     /// Divide the rail around a centered action without overlapping either group.
     static func railGroupLength(total: CGFloat, actionSize: CGFloat, count: Int,
                                 touchTarget: CGFloat) -> CGFloat {
