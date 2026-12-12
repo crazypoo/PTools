@@ -176,6 +176,13 @@ internal enum PTBadgeMetrics {
         }
     }
 
+    static func accessibilityText(for content: PTBadgeContent, configuration: PTBadgeConfiguration) -> String? {
+        switch content {
+        case .number(let number): return number > 0 ? String(number) : nil
+        default: return displayText(for: content, configuration: configuration)
+        }
+    }
+
     static func size(for content: PTBadgeContent, configuration: PTBadgeConfiguration) -> CGSize {
         switch content {
         case .redDot:
