@@ -1715,13 +1715,19 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
     // 中文：在一个可横向浏览的 Demo 中集中展示全部尺寸契约。
     private let modeControl = UISegmentedControl(items: [
         "Legacy", "Selection", "Content +", "Content −", "Vertical", "Horizontal",
-        "Offset", "Combined", "Per-item", "Badge", "Mini", "Lottie"
+        "Offset", "Combined", "Per-item", "Badge", "Mini", "Lottie", "Liquid Glass"
     ])
     private let modeScrollView = UIScrollView()
     private let descriptionLabel = UILabel()
     private let actualSizeLabel = UILabel()
     private let previewContainer = UIView()
     private var previewBar: PTTabBarView?
+    private let widthSlider = UISlider()
+    private let heightSlider = UISlider()
+    private let geometryLabel = UILabel()
+    private let motionControl = UISegmentedControl(items: ["Configured", "Spring", "Liquid"])
+    private let directionControl = UISegmentedControl(items: ["LTR", "RTL"])
+    private var lastPreviewSize: CGSize = .zero
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -1731,7 +1737,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         modeScrollView.addSubview(modeControl)
         modeControl.snp.makeConstraints { make in
             make.edges.equalToSuperview()
-            make.width.equalTo(900)
+            make.width.equalTo(1040)
             make.height.equalTo(32)
         }
 
@@ -1744,7 +1750,26 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         modeControl.selectedSegmentIndex = 0
         modeControl.addTarget(self, action: #selector(modeChanged), for: .valueChanged)
 
-        let stack = UIStackView(arrangedSubviews: [modeScrollView, descriptionLabel, actualSizeLabel, previewContainer])
+        widthSlider.minimumValue = 160
+        widthSlider.maximumValue = 600
+        widthSlider.value = 320
+        heightSlider.minimumValue = 44
+        heightSlider.maximumValue = 110
+        heightSlider.value = 68
+        [widthSlider, heightSlider].forEach {
+            $0.addTarget(self, action: #selector(previewSizeChanged), for: .valueChanged)
+        }
+        geometryLabel.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
+        geometryLabel.numberOfLines = 0
+        geometryLabel.textAlignment = .center
+        motionControl.selectedSegmentIndex = 0
+        motionControl.addTarget(self, action: #selector(motionChanged), for: .valueChanged)
+        directionControl.selectedSegmentIndex = 0
+        directionControl.addTarget(self, action: #selector(directionChanged), for: .valueChanged)
+        widthSlider.accessibilityLabel = "Container width"
+        heightSlider.accessibilityLabel = "Container height"
+        let stack = UIStackView(arrangedSubviews: [modeScrollView, descriptionLabel, geometryLabel,
+            widthSlider, heightSlider, motionControl, directionControl, actualSizeLabel, previewContainer])
         stack.axis = .vertical
         stack.alignment = .fill
         stack.spacing = 12
@@ -1757,9 +1782,58 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
             make.height.equalTo(36)
         }
         previewContainer.snp.makeConstraints { make in
-            make.height.equalTo(CGFloat.kTabbarHeight_Total)
+            make.height.equalTo(CGFloat(heightSlider.value))
         }
         rebuildPreview()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        updatePreviewGeometry()
+    }
+
+    @objc private func previewSizeChanged() {
+        previewContainer.snp.updateConstraints { $0.height.equalTo(CGFloat(heightSlider.value)) }
+        view.setNeedsLayout()
+        view.layoutIfNeeded()
+        updatePreviewGeometry()
+    }
+
+    private func updatePreviewGeometry() {
+        guard let bar = previewBar, previewContainer.bounds.width > 0 else { return }
+        let mini = modeControl.selectedSegmentIndex == 10
+        let width = min(previewContainer.bounds.width, mini ? 56 : CGFloat(widthSlider.value))
+        let height = min(previewContainer.bounds.height, mini ? 56 : CGFloat(heightSlider.value))
+        let size = CGSize(width: width, height: height)
+        let target = CGRect(x: (previewContainer.bounds.width - width) / 2,
+                            y: (previewContainer.bounds.height - height) / 2, width: width, height: height)
+        if bar.frame != target || lastPreviewSize != size {
+            lastPreviewSize = size
+            bar.frame = target
+            bar.invalidateLayout()
+        }
+        geometryLabel.text = "Container: \(Int(width.rounded())) × \(Int(height.rounded())) pt"
+        actualSizeLabel.text = "Actual media: " + bar.items.map {
+            "\(Int($0.imageContent.bounds.width.rounded()))×\(Int($0.imageContent.bounds.height.rounded()))"
+        }.joined(separator: " / ")
+    }
+
+    @objc private func motionChanged() {
+        guard let bar = previewBar else { return }
+        var motion = bar.appearanceSnapshot.layout.selectionAnimationConfiguration
+        switch motionControl.selectedSegmentIndex {
+        case 1: motion.style = .spring
+        case 2:
+            motion.style = .liquid
+            motion.allowsInteractiveDragging = true
+        default: break
+        }
+        bar.selectionAnimationConfiguration = motion
+    }
+
+    @objc private func directionChanged() {
+        previewBar?.semanticContentAttribute = directionControl.selectedSegmentIndex == 1 ? .forceRightToLeft : .forceLeftToRight
+        previewBar?.invalidateLayout()
     }
 
     @objc private func modeChanged() {
@@ -1878,7 +1952,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
             minimized = true
             lottie = false
             descriptionLabel.text = "Mini mode fits the resolved content into the mini container without a size jump."
-        default:
+        case 11:
             layout = PTTabBarLayoutAppearance(tabSelectedMetail: true,
                                                tabSelectedMetailColor: .systemBlue,
                                                tabItemContentInsets: UIEdgeInsets(top: 2, left: 2, bottom: 2, right: 2))
@@ -1887,13 +1961,30 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
             minimized = false
             lottie = true
             descriptionLabel.text = "Lottie content uses the same resolved size and inset pipeline as raster content."
+        default:
+            var adaptive = PTTabBarAdaptiveConfiguration()
+            adaptive.policy = .automatic
+            adaptive.allowsBadgeCompression = true
+            adaptive.allowsIconOnlyFallback = true
+            var motion = PTTabBarSelectionAnimationConfiguration()
+            motion.style = .liquid
+            motion.allowsInteractiveDragging = true
+            layout = PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: true,
+                tabSelectedMetailColor: UIColor.systemPink.withAlphaComponent(0.28),
+                tabSelectedMetailInsets: UIEdgeInsets(top: 2, left: 3, bottom: 2, right: 3),
+                adaptiveConfiguration: adaptive, selectionAnimationConfiguration: motion)
+            itemInsets = UIEdgeInsets(top: -2, left: -3, bottom: -1, right: -3)
+            badge = .number(120)
+            minimized = false
+            lottie = false
+            descriptionLabel.text = "Liquid Glass: drag or tap, resize the same bar, compare RTL and spring motion. Badge value is retained."
         }
 
         let appearance = PTTabBarAppearance(normalColor: .secondaryLabel,
                                              selectedColor: .systemBlue,
                                              layout: layout)
         let bar = PTTabBarView(frame: .zero, appearance: appearance)
-        let configs = [
+        var configs = [
             PTTabBarItemConfig(title: "Home",
                                content: PTTabBarImageContent(normal: demoImage(systemName: "house"),
                                                              selected: demoImage(systemName: "house.fill"),
@@ -1913,26 +2004,27 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
                                                              appearance: appearance),
                                viewController: UIViewController())
         ]
-        bar.setup(configs: configs)
+        if mode == 12 {
+            configs.append(PTTabBarItemConfig(title: "Cart",
+                content: PTTabBarImageContent(normal: demoImage(systemName: "cart"),
+                    selected: demoImage(systemName: "cart.fill"), appearance: appearance),
+                viewController: UIViewController(), contentInsets: itemInsets))
+        }
         previewContainer.addSubview(bar)
-        bar.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-        }
-        previewContainer.layoutIfNeeded()
-        bar.layoutIfNeeded()
-        if let badge {
-            bar.badge(index: 1, content: badge)
-        }
+        previewBar = bar
+        lastPreviewSize = .zero
+        bar.setup(configs: configs)
+        updatePreviewGeometry()
+        if let badge { bar.badge(index: 1, content: badge, badgeCanDrag: true) }
+        if mode == 12 { bar.badge(index: 3, content: .text("new")) }
         if minimized {
+            bar.select(1)
             bar.toggleMinimize(isMinimized: true, selectedIndex: 1)
             bar.layoutIfNeeded()
         }
-        let sizes = bar.items.map { item in
-            let size = item.imageContent.bounds.size
-            return String(format: "%d×%d", Int(size.width.rounded()), Int(size.height.rounded()))
-        }.joined(separator: "  /  ")
-        actualSizeLabel.text = "Actual content.view size: " + sizes
-        previewBar = bar
+        motionChanged()
+        directionChanged()
+        updatePreviewGeometry()
     }
 
     private func demoImage(systemName: String) -> UIImage {
