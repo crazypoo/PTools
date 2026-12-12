@@ -185,7 +185,10 @@ final public class PTTabBarView: UIView {
 
     override public var isHidden: Bool {
         didSet {
-            if isHidden { closeDynamicMenu(animated: false) }
+            if isHidden {
+                cancelSelectionPreview()
+                closeDynamicMenu(animated: false)
+            }
             else { setNeedsLayout() }
         }
     }
@@ -278,6 +281,23 @@ final public class PTTabBarView: UIView {
     // 🌟 新增：全局共享的选中底色遮罩容器
     let sharedSelectionMaskView = UIView()
     let sharedMaskGlassView = UIVisualEffectView()
+    /// Runtime animation policy is independent of the appearance/material snapshot.
+    public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() {
+        didSet {
+            guard oldValue != selectionAnimationConfiguration else { return }
+            cancelSelectionPreview()
+            refreshSelectionMaterial()
+        }
+    }
+    var selectionAnimator: UIViewPropertyAnimator?
+    var selectionAnimationGeneration: UInt = 0
+    var selectionPreviewIndex: Int?
+    lazy var selectionPanGesture: UIPanGestureRecognizer = {
+        let gesture = UIPanGestureRecognizer(target: self, action: #selector(handleSelectionPan(_:)))
+        gesture.maximumNumberOfTouches = 1
+        gesture.cancelsTouchesInView = true
+        return gesture
+    }()
 
     // English: Enable the native glass surface automatically on iOS 27 while keeping explicit legacy styles authoritative.
     // Español: Activa automáticamente la superficie de vidrio nativa en iOS 27 y conserva la autoridad de los estilos heredados explícitos.
@@ -299,8 +319,14 @@ final public class PTTabBarView: UIView {
 
     private var lastHorizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics?
     var horizontalMetrics: PTTabBarLayoutEngine.HorizontalMetrics {
-        PTTabBarLayoutEngine.horizontalMetrics(safeBottom: superview?.safeAreaInsets.bottom ?? safeAreaInsets.bottom,
-                                               appearance: appearanceSnapshot.layout)
+        let layout = appearanceSnapshot.layout
+        let titleHeight = ceil(max(PTUIAccessibility.scaledFont(appearanceSnapshot.normalFont).lineHeight,
+                                   PTUIAccessibility.scaledFont(appearanceSnapshot.selectedFont).lineHeight))
+        let padding = [layout.tabTopSpacing, layout.tabBottomSpacing, layout.tabContentSpacing]
+            .reduce(CGFloat.zero) { $0 + ($1.isFinite ? max(0, $1) : 0) }
+        return PTTabBarLayoutEngine.horizontalMetrics(
+            safeBottom: superview?.safeAreaInsets.bottom ?? safeAreaInsets.bottom,
+            appearance: layout, minimumRowHeight: max(49, titleHeight + padding + 18))
     }
 
     private var glassSurfaceHeight: CGFloat {
@@ -366,6 +392,8 @@ final public class PTTabBarView: UIView {
 
         setupGlassEffect()
         setupSharedSelectionMask() // 🌟 1. 优先初始化共享遮罩（保证在 StackView 底层）
+        addGestureRecognizer(selectionPanGesture)
+        selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
         setupStackView()
         setupShadow()
         setupCenterButton()
@@ -528,6 +556,7 @@ final public class PTTabBarView: UIView {
             applyAdaptiveAxisLayout()
             return
         }
+        cancelSelectionPreview()
         adaptiveAxis = axis
         items.forEach { $0.setAdaptiveAxis(axis) }
         applyAdaptiveAxisLayout()
@@ -537,6 +566,7 @@ final public class PTTabBarView: UIView {
     public func setup(configs: [PTTabBarItemConfig],
                       layoutStyle: PTTabBarLayoutStyle = .normal,
                       centerContent:PTTabBarItemContent? = nil) {
+        cancelSelectionPreview()
         uninstallDynamicSurface()
         dynamicConfigs = configs
         dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
@@ -1162,6 +1192,7 @@ final public class PTTabBarView: UIView {
     // 🌟 新增：处理最小化/正常状态的内部 UI 切换
     public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {
         guard selectedIndex >= 0 && selectedIndex < items.count else { return }
+        cancelSelectionPreview()
         if isMinimized { uninstallDynamicSurface() }
         let selectedItem = items[selectedIndex]
         let circleRadius: CGFloat = appearanceSnapshot.layout.tabbarMiniSize / 2
@@ -1253,7 +1284,7 @@ final public class PTTabBarView: UIView {
     // English: Resolves the selected surface independently from the TabBar container style.
     // Español: Resuelve la superficie seleccionada de forma independiente del estilo del contenedor del TabBar.
     // 中文：让选中背景样式独立于 TabBar 容器样式解析。
-    private var selectedSurfaceVisualStyle: PTVisualStyle {
+    var selectedSurfaceVisualStyle: PTVisualStyle {
         appearanceSnapshot.layout.tabSelectedMetailStyle ?? appearanceSnapshot.visualStyle.coreStyle
     }
 
@@ -1263,10 +1294,7 @@ final public class PTTabBarView: UIView {
         sharedSelectionMaskView.backgroundColor = appearanceSnapshot.layout.tabSelectedMetailColor
         sharedSelectionMaskView.clipsToBounds = true
         
-        PTVisualStyleResolver.apply(to: sharedMaskGlassView,
-                                    style: selectedSurfaceVisualStyle,
-                                    blurStyle: .systemUltraThinMaterialDark,
-                                    fallbackColor: appearanceSnapshot.layout.tabSelectedMetailColor)
+        refreshSelectionMaterial()
         sharedSelectionMaskView.addSubview(sharedMaskGlassView)
         sharedMaskGlassView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
@@ -1281,15 +1309,13 @@ final public class PTTabBarView: UIView {
     // Español: Vuelve a aplicar el material del TabBar y la superficie seleccionada tras cambios de accesibilidad.
     // 中文：辅助功能设置变化后重新应用 TabBar 材质和选中项表面效果。
     private func updateVisualAppearance() {
-        guard glassBackgroundView.superview != nil else { return }
-        PTVisualStyleResolver.apply(to: glassBackgroundView,
+        if glassBackgroundView.superview != nil {
+            PTVisualStyleResolver.apply(to: glassBackgroundView,
                                     style: appearanceSnapshot.visualStyle.coreStyle,
                                     blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                     fallbackColor: .secondarySystemBackground)
-        PTVisualStyleResolver.apply(to: sharedMaskGlassView,
-                                    style: selectedSurfaceVisualStyle,
-                                    blurStyle: .systemUltraThinMaterialDark,
-                                    fallbackColor: appearanceSnapshot.layout.tabSelectedMetailColor)
+        }
+        refreshSelectionMaterial()
     }
 }
 
