@@ -696,28 +696,17 @@ final class PTTabBarDynamicSurface: UIView {
         return true
     }
 
-    private func frames(menuHeight: CGFloat) -> (bar: CGRect, action: CGRect) {
-        let width = max(0, bounds.width)
-        let height = min(max(0, bounds.height), rowHeight)
-        let actionSize = min(height, width)
-        let hasAction = actionContent != nil
-        let trailing = hasAction && placement == .trailing
-        let barWidth = max(0, width - (trailing ? actionSize + 8 : 0))
-        let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
-        let barX: CGFloat = trailing && rtl ? width - barWidth : 0
-        let totalHeight = min(max(0, bounds.height), height + max(0, menuHeight))
-        let bar = CGRect(x: barX, y: bounds.height - totalHeight, width: barWidth, height: totalHeight)
-        let actionX = trailing ? (rtl ? 0 : width - actionSize) : (width - actionSize) / 2
-        let actionY = trailing ? bounds.height - height : max(0, bounds.height - height - actionSize / 2)
-        return (bar, CGRect(x: actionX, y: actionY, width: actionSize, height: actionSize))
+    private func frames(menuHeight: CGFloat) -> PTTabBarLayoutEngine.DynamicFrames {
+        PTTabBarLayoutEngine.dynamicFrames(size: bounds.size, rowHeight: rowHeight, menuHeight: menuHeight,
+            hasAction: actionContent != nil, trailing: placement == .trailing,
+            rtl: effectiveUserInterfaceLayoutDirection == .rightToLeft)
     }
 
     private func applyFrames(menuHeight: CGFloat) {
         let geometry = frames(menuHeight: menuHeight)
         barSurface.frame = geometry.bar
-        let row = min(rowHeight, geometry.bar.height)
-        rowHost.frame = CGRect(x: 0, y: geometry.bar.height - row, width: geometry.bar.width, height: row)
-        menuView.frame = CGRect(x: 0, y: 0, width: geometry.bar.width, height: max(0, geometry.bar.height - row))
+        rowHost.frame = geometry.row
+        menuView.frame = geometry.menu
         let radius = min(rowHeight / 2, min(geometry.bar.width, geometry.bar.height) / 2)
         barSurface.layer.cornerRadius = radius
         barSurface.contentView.layer.cornerRadius = radius
