@@ -395,8 +395,10 @@ public class PTChatView: UIView {
         configuration.clearMessageLayoutCache()
         listCollection.invalidateRuntimeLayout()
         listCollection.reloadVisibleContent { [weak self] in
-            self?.restoreScrollAnchor(anchor)
-            self?.refreshVisibleMessages()
+            PTGCDManager.shared.runOnMain {
+                self?.restoreScrollAnchor(anchor)
+                self?.refreshVisibleMessages()
+            }
         }
         requestTimeoutReschedule()
     }
