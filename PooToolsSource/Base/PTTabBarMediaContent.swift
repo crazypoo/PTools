@@ -233,6 +233,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         // UIImageView's shared loader only retries a zero-sized view once.
         // Wait for the actual media slot, even after several layout passes.
         pendingRasterMedia = media
+        imageView.setNeedsLayout()
         startPendingRasterIfPossible()
     }
 
