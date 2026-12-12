@@ -297,7 +297,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         readStatusLabel.accessibilityTraits = .staticText
         readStatusLabel.titleLabel?.font = presentation.font
         readStatusLabel.titleLabel?.adjustsFontSizeToFitWidth = true
-        readStatusLabel.titleLabel?.minimumScaleFactor = 0.7
+        readStatusLabel.titleLabel?.minimumScaleFactor = chatConfiguration.readStatusScalesWithDynamicType ? 0.9 : 0.7
         readStatusLabel.titleLabel?.lineBreakMode = .byTruncatingTail
         readStatusLabel.titleLabel?.adjustsFontForContentSizeCategory = false
         readStatusLabel.contentHorizontalAlignment = isMessageOnRight(cellModel) ? .right : .left

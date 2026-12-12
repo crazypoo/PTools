@@ -195,6 +195,9 @@ public class PTChatConfig: NSObject {
     /// Legacy physical-right outgoing alignment remains the default.
     public var mirrorsMessageDirectionInRTL = false
     public private(set) var layoutConfigurationRevision: UInt64 = 0
+    public private(set) var textMeasurementCount: UInt64 = 0
+    public private(set) var textMeasurementCacheHits: UInt64 = 0
+    public func resetMeasurementDiagnostics() { textMeasurementCount = 0; textMeasurementCacheHits = 0 }
     @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)?
     @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)?
     @nonobjc public var readStatusPresentationProvider: ((PTChatListModel) -> PTChatReceiptPresentation?)?
@@ -228,7 +231,8 @@ public class PTChatConfig: NSObject {
                                  width: available, spacing: textLineSpace, left: edges.left,
                                  right: edges.right, top: edges.top, bottom: edges.bottom,
                                  minimum: contentBaseHeight)
-        if let value = textMetricsCache[key] { return value }
+        if let value = textMetricsCache[key] { textMeasurementCacheHits &+= 1; return value }
+        textMeasurementCount &+= 1
         let horizontal = max(0, edges.left + edges.right)
         let measureWidth = max(1, available - horizontal)
         let lines = max(1, text.numberOfLines(font: font, labelShowWidth: measureWidth, lineSpacing: textLineSpace))

@@ -152,6 +152,21 @@ open class PTChatListModel {
         return true
     }
 
+    @discardableResult
+    public func applyStateChange(_ change: PTChatStateChange) -> Bool {
+        switch change {
+        case .receipt(let receipt, let authoritative):
+            return supportsReadReceipt && applyReadReceipt(receipt, authoritative: authoritative)
+        case .send(let status, let attempt):
+            return supportsReadReceipt && applySendStatus(status, attempt: attempt)
+        case .delivery(let status, let authoritative):
+            guard supportsReadReceipt, status != deliveryStatus,
+                  authoritative || status.rawValue >= deliveryStatus.rawValue else { return false }
+            deliveryStatus = status
+            return true
+        }
+    }
+
     public func isOutgoing(ownerId: String) -> Bool {
         creatorId == ownerId
     }

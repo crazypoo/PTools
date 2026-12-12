@@ -49,6 +49,15 @@ public class PTChatView: UIView {
 
     private let chatSectionIdentifier = "PTChatView.messages"
     private let messageStore = PTChatMessageStore()
+    private var messageIndexDirty = false
+    private var stateScope = UUID()
+    private var pendingStateTask: Task<Void, Never>?
+    private var pendingStateMutations: [PTChatStateMutation] = []
+    private var pendingStateCallbacks: [(count: Int, callback: ((PTChatStateTransactionResult) -> Void)?)] = []
+    @nonobjc public private(set) var diagnostics = PTChatDiagnosticsSnapshot()
+    @nonobjc public var diagnosticHandler: ((PTChatDiagnosticEvent) -> Void)?
+    @nonobjc public var currentStateScope: UUID { stateScope }
+    public func resetDiagnostics() { diagnostics = PTChatDiagnosticsSnapshot(); configuration.resetMeasurementDiagnostics() }
     private var coalescedReloadTask: Task<Void, Never>?
     private var queuedReloadCompletions: [PTCollectionCallback] = []
     private var publishedPositions: [String: IndexPath] = [:]
@@ -60,7 +69,7 @@ public class PTChatView: UIView {
 
     ///消息数组
     public var chatDataArr:[PTChatListModel] = [PTChatListModel]() {
-        didSet { messageStore.replace(chatDataArr); requestTimeoutReschedule() }
+        didSet { messageIndexDirty = true; requestTimeoutReschedule() }
     }
     private var sendTimeoutTask: Task<Void, Never>?
     private var timeoutRescheduleTask: Task<Void, Never>?
@@ -87,6 +96,7 @@ public class PTChatView: UIView {
         visibilityTask?.cancel()
         visibilityRefreshTask?.cancel()
         coalescedReloadTask?.cancel()
+        pendingStateTask?.cancel()
         NotificationCenter.default.removeObserver(self)
     }
     ///重新发送消息回调
@@ -202,6 +212,7 @@ public class PTChatView: UIView {
             }
 
             let itemRow = rows[indexPath.item]
+            self.diagnostics.messageBindings += 1
             guard let cellModel = itemRow.dataModel as? PTChatListModel else {
                 return nil
             }
@@ -566,6 +577,7 @@ public class PTChatView: UIView {
                     cell.checkCellSendStatus(cellModel: model)
                 }
             }
+            diagnosticHandler?(.sendTimeout(count: expired.count))
             for model in expired { sendTimeoutHandler?(model) }
             refreshReadStatusConfiguration()
         }
@@ -724,7 +736,14 @@ public class PTChatView: UIView {
     }
 
     /// Resolve the current collection location, not the path captured at cell creation.
+    private func ensureMessageIndex() {
+        guard messageIndexDirty else { return }
+        messageStore.replace(chatDataArr)
+        messageIndexDirty = false
+    }
+
     private func currentIndexPath(for model: PTChatListModel) -> IndexPath? {
+        ensureMessageIndex()
         guard messageStore.uniqueStable(model.diffId) === model else { return nil }
         if let path = publishedPositions[model.diffId],
            listCollection.getRow(at: path)?.dataModel === model { return path }
@@ -743,16 +762,19 @@ public class PTChatView: UIView {
 
     /// Returns nil for missing or ambiguous external IDs.
     public func message(withID id: String) -> PTChatListModel? {
-        messageStore.uniqueExternal(id)
+        ensureMessageIndex()
+        return messageStore.uniqueExternal(id)
     }
 
     /// Returns the unique stable identity, even if the external ID was rebound.
     public func message(withIdentity identity: String) -> PTChatListModel? {
-        messageStore.uniqueStable(identity)
+        ensureMessageIndex()
+        return messageStore.uniqueStable(identity)
     }
 
     /// Local identity lookup is independent of the compatibility diffId.
     public func message(withLocalIdentity identity: String) -> PTChatListModel? {
+        ensureMessageIndex()
         let matches = messageStore.localMatches(identity)
         guard matches.count == 1, let model = matches.first,
               messageStore.uniqueStable(model.diffId) === model else { return nil }
@@ -762,11 +784,131 @@ public class PTChatView: UIView {
     /// Bind a server ID to an existing stable identity without replacing the row.
     @discardableResult
     public func bindMessageID(identity: String, messageID: String) -> PTChatIdentityBindingResult {
-        messageStore.bind(identity: identity, externalID: messageID)
+        ensureMessageIndex()
+        return messageStore.bind(identity: identity, externalID: messageID)
     }
 
     @nonobjc public func messageStateSnapshots() -> [PTChatMessageStateSnapshot] {
-        messageStore.snapshots
+        ensureMessageIndex()
+        return messageStore.snapshots
+    }
+
+    /// Invalidate pending external mutations when reusing the view for another account/conversation.
+    /// The host should also replace its message data when changing scope.
+    @nonobjc @discardableResult public func resetMessageScope() -> UUID {
+        stateScope = UUID()
+        pendingStateTask?.cancel()
+        pendingStateTask = nil
+        let callbacks = pendingStateCallbacks
+        pendingStateMutations.removeAll()
+        pendingStateCallbacks.removeAll()
+        resetVisibilityTracking()
+        for entry in callbacks {
+            entry.callback?(PTChatStateTransactionResult(outcomes: Array(repeating: .staleScope, count: entry.count),
+                                                         changedIdentities: [], layoutChanged: false))
+        }
+        return stateScope
+    }
+
+    /// Applies ordered immutable mutations by stable identity, with one presentation commit.
+    @discardableResult
+    @nonobjc public func applyStateTransaction(_ mutations: [PTChatStateMutation],
+                                               scope: UUID? = nil) -> PTChatStateTransactionResult {
+        guard scope == nil || scope == stateScope else {
+            return PTChatStateTransactionResult(outcomes: Array(repeating: .staleScope, count: mutations.count),
+                                                changedIdentities: [], layoutChanged: false)
+        }
+        ensureMessageIndex()
+        let previousLast = lastOutgoingReceiptID
+        let config = configuration
+        var outcomes: [PTChatMutationOutcome] = []
+        var changed: [String: PTChatListModel] = [:]
+        var before: [String: PTChatMessageStateSnapshot] = [:]
+        var beforeHeight: [String: CGFloat] = [:]
+        for mutation in mutations {
+            let matches = messageStore.stableMatches(mutation.identity)
+            guard !matches.isEmpty else { outcomes.append(.missing); continue }
+            guard matches.count == 1, let model = matches.first else { outcomes.append(.ambiguous); continue }
+            guard model.supportsReadReceipt else { outcomes.append(.ineligible); continue }
+            if before[mutation.identity] == nil {
+                before[mutation.identity] = model.stateSnapshot
+                beforeHeight[mutation.identity] = config.readStatusHeight(for: model,
+                    isLastOutgoing: previousLast == mutation.identity)
+            }
+            if model.applyStateChange(mutation.change) {
+                outcomes.append(.changed)
+                changed[mutation.identity] = model
+            } else { outcomes.append(.unchanged) }
+        }
+        let last = lastOutgoingReceiptID
+        let layoutChanged = previousLast != last || changed.contains { identity, model in
+            beforeHeight[identity] != config.readStatusHeight(for: model, isLastOutgoing: last == identity)
+        }
+        if !changed.isEmpty {
+            for section in listCollection.collectionSectionDatas {
+                for row in section.rows ?? [] {
+                    if let model = changed[row.diffId], row.dataModel === model { row.diffHash = model.diffHash }
+                }
+            }
+            for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
+                guard let model = cell.outputModel, messageStore.uniqueStable(model.diffId) === model else { continue }
+                cell.isLastOutgoingReceipt = last == model.diffId
+                if let old = before[model.diffId], changed[model.diffId] != nil, old.sendStatus != model.messageStatus {
+                    cell.checkCellSendStatus(cellModel: model)
+                } else if changed[model.diffId] != nil || (previousLast != last && (previousLast == model.diffId || last == model.diffId)) {
+                    cell.refreshReadStatus(cellModel: model)
+                    diagnostics.receiptOnlyCellUpdates += 1
+                }
+            }
+            if layoutChanged {
+                let anchor = captureScrollAnchor()
+                invalidateChatLayout()
+                restoreScrollAnchor(anchor)
+            }
+            requestTimeoutReschedule()
+        }
+        diagnostics.stateTransactions += 1
+        diagnosticHandler?(.stateTransaction(changed: changed.count, ignored: outcomes.filter { $0 != .changed }.count))
+        return PTChatStateTransactionResult(outcomes: outcomes, changedIdentities: Set(changed.keys), layoutChanged: layoutChanged)
+    }
+
+    /// Queue immutable updates in event order, preserving each caller's completion range.
+    @nonobjc public func scheduleStateTransaction(_ mutations: [PTChatStateMutation], scope: UUID,
+        completion: ((PTChatStateTransactionResult) -> Void)? = nil) {
+        guard scope == stateScope else {
+            completion?(PTChatStateTransactionResult(outcomes: Array(repeating: .staleScope, count: mutations.count),
+                                                     changedIdentities: [], layoutChanged: false))
+            return
+        }
+        pendingStateMutations.append(contentsOf: mutations)
+        pendingStateCallbacks.append((mutations.count, completion))
+        guard pendingStateTask == nil else { return }
+        pendingStateTask = Task { @MainActor [weak self] in
+            guard let self, !Task.isCancelled else { return }
+            self.pendingStateTask = nil
+            let batch = self.pendingStateMutations
+            let callbacks = self.pendingStateCallbacks
+            self.pendingStateMutations.removeAll(keepingCapacity: true)
+            self.pendingStateCallbacks.removeAll(keepingCapacity: true)
+            let result = self.applyStateTransaction(batch, scope: scope)
+            var offset = 0
+            for entry in callbacks {
+                let end = offset + entry.count
+                let outcomes = Array(result.outcomes[offset..<end])
+                let ids = Set(zip(batch[offset..<end], outcomes).compactMap { pair in
+                    pair.1 == .changed ? pair.0.identity : nil
+                })
+                entry.callback?(PTChatStateTransactionResult(outcomes: outcomes,
+                    changedIdentities: ids, layoutChanged: result.layoutChanged))
+                offset = end
+            }
+        }
+    }
+
+    private func invalidateChatLayout() {
+        diagnostics.layoutInvalidations += 1
+        listCollection.invalidateRuntimeLayout()
+        diagnosticHandler?(.layoutInvalidated)
     }
 
     /// Coalesce explicit modern update requests within one MainActor scheduling turn.
@@ -808,6 +950,7 @@ public class PTChatView: UIView {
     @discardableResult
     @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt],
                                           authoritative: Bool = false) -> PTChatReceiptBatchResult {
+        ensureMessageIndex()
         let config = configuration
         let lastID = lastOutgoingReceiptID
         var result = PTChatReceiptBatchResult()
@@ -828,20 +971,24 @@ public class PTChatView: UIView {
             changedModels.append(model)
             layoutChanged = layoutChanged || before != config.readStatusHeight(for: model, isLastOutgoing: last)
         }
+        diagnostics.receiptBatches += 1
+        diagnosticHandler?(.receiptBatch(changed: result.changed.count, missing: result.missing.count,
+            ambiguous: result.ambiguous.count, ignored: result.unchanged.count + result.ineligible.count))
         guard !result.changed.isEmpty else { return result }
-        let identities = Set(changedModels.map(\.diffId))
+        let identities = Set(changedModels.map { ObjectIdentifier($0) })
         for section in listCollection.collectionSectionDatas {
-            for row in section.rows ?? [] where identities.contains(row.diffId) {
-                if let model = row.dataModel as? PTChatListModel { row.diffHash = model.diffHash }
+            for row in section.rows ?? [] {
+                if let model = row.dataModel as? PTChatListModel, identities.contains(ObjectIdentifier(model)) { row.diffHash = model.diffHash }
             }
         }
         for case let cell as PTChatBaseCell in listCollection.contentCollectionView.visibleCells {
-            guard let model = cell.outputModel, identities.contains(model.diffId) else { continue }
+            guard let model = cell.outputModel, identities.contains(ObjectIdentifier(model)) else { continue }
             cell.refreshReadStatus(cellModel: model)
+            diagnostics.receiptOnlyCellUpdates += 1
         }
         if layoutChanged {
             let anchor = captureScrollAnchor()
-            listCollection.invalidateRuntimeLayout()
+            invalidateChatLayout()
             restoreScrollAnchor(anchor)
         }
         return result
@@ -863,6 +1010,7 @@ public class PTChatView: UIView {
 
     ///刷新数据
     public func viewReloadData(loadFinish:PTCollectionCallback? = nil) {
+        ensureMessageIndex()
         requestTimeoutReschedule()
         let collection = listCollection.contentCollectionView
         let anchor = scrollPolicy == .preservePosition || scrollPolicy == .bottomIfNear ? captureScrollAnchor() : nil
@@ -896,6 +1044,8 @@ public class PTChatView: UIView {
                     #if DEBUG
                     PTNSLogConsole("MessageKit rejected duplicate stable identity (redacted)")
                     #endif
+                    diagnostics.duplicateIdentities += 1
+                    diagnosticHandler?(.identityConflict)
                     duplicateIdentityHandler?(diffIdentifier)
                     return nil
                 }
@@ -919,16 +1069,21 @@ public class PTChatView: UIView {
                     return PTRows(ID: value.customerCellId, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 }
             }
+            diagnostics.listSubmissions += 1
+            diagnosticHandler?(.listSubmission(rows: rows.count))
             let section = PTSection(identifier: chatSectionIdentifier, rows: rows)
             sections.append(section)
             listCollection.showCollectionDetail(collectionData: sections,
                 reconfigureUnchanged: !configuration.skipsUnchangedMessageReconfigure, finishTask: finish)
         } else {
+            diagnostics.listSubmissions += 1
+            diagnosticHandler?(.listSubmission(rows: 0))
             listCollection.clearAllData(finishTask: finish)
         }
     }
     
     fileprivate func resendMessage(cellModel:PTChatListModel,indexPath:IndexPath) {
+        ensureMessageIndex()
         guard messageStore.uniqueStable(cellModel.diffId) === cellModel,
               let currentIndex = chatDataArr.firstIndex(where: { $0 === cellModel }) else {
             return

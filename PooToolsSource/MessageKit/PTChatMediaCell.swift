@@ -183,9 +183,9 @@ public class PTChatMediaCell: PTChatBaseCell {
             self.contentImageView.loadImage(contentData: contentURL,
                                              targetSize: CGSize(width: chatConfiguration.imageMessageImageWidth,
                                                                 height: chatConfiguration.imageMessageImageHeight),
-                                             loadFinish: { [weak self] _ in
+                                             loadFinish: { [weak self] result in
                                                  guard let self, self.loadGeneration == generation else { return }
-                                                 self.updateResourceState(.ready)
+                                                 self.updateResourceState(result.firstImage == nil ? .failed : .ready)
                                              })
         } else {
             needLoadVideo = true
@@ -229,9 +229,9 @@ public class PTChatMediaCell: PTChatBaseCell {
         self.contentImageView.loadImage(contentData: asset,
             targetSize: CGSize(width: chatConfiguration.imageMessageImageWidth,
                                height: chatConfiguration.imageMessageImageHeight),
-            loadFinish: { [weak self] _ in
+            loadFinish: { [weak self] result in
                 guard let self, self.loadGeneration == generation else { return }
-                self.updateResourceState(.ready)
+                self.updateResourceState(result.firstImage == nil ? .failed : .ready)
             })
     }
 
