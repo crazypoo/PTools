@@ -212,6 +212,31 @@ final class PTTabBarAndGradientTests: XCTestCase {
         for index in icons.indices { XCTAssertTrue(bar.items[index].imageContent === icons[index]) }
     }
 
+    func testScrollableFallbackRetainsEveryTabWithoutEnablingOverflow() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 160, height: 64),
+                               appearance: PTTabBarAppearance(layout: layout))
+        bar.setup(configs: (0..<6).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: PTTabBarImageContent(normal: UIImage()), viewController: UIViewController())
+        })
+        bar.setNeedsLayout()
+        bar.layoutIfNeeded()
+        bar.layoutIfNeeded()
+        XCTAssertTrue(bar.usesScrollableFallback)
+        XCTAssertEqual(bar.dynamicConfiguration.overflowPolicy, .disabled)
+        let media = bar.items.map { $0.imageContent }
+        bar.select(5)
+        XCTAssertEqual(bar.currentIndex, 5)
+        bar.frame.size.width = 390
+        bar.setNeedsLayout()
+        bar.layoutIfNeeded()
+        XCTAssertFalse(bar.usesScrollableFallback)
+        for index in media.indices { XCTAssertTrue(bar.items[index].imageContent === media[index]) }
+    }
+
     func testTabBarImageContentExposesNativeImages() {
         guard let normal = UIImage(systemName: "house"),
               let selected = UIImage(systemName: "house.fill") else {
