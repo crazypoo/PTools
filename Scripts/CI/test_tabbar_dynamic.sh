@@ -71,13 +71,16 @@ PY
 fi
 udid="${PTTABBAR_SIMULATOR_UDID:-}"
 if [[ -z "$udid" ]]; then
-  udid="$(python3 - "$report/tabbar-simulators.json" <<'PY'
+  udid="$(python3 - "$report/tabbar-simulators.json" "${PTTABBAR_SIMULATOR_FAMILY:-iPhone}" <<'PY'
 import json, sys
 data = json.load(open(sys.argv[1]))["devices"]
+family = sys.argv[2]
+if family not in ("iPhone", "iPad"):
+    sys.exit("BLOCKED: unknown simulator family: " + family)
 devices = [(r, d) for r, ds in data.items() if ".iOS-" in r
-           for d in ds if d.get("isAvailable") and d.get("name", "").startswith("iPhone")]
+           for d in ds if d.get("isAvailable") and d.get("name", "").startswith(family)]
 if not devices:
-    sys.exit("BLOCKED: no available iPhone simulator")
+    sys.exit("BLOCKED: no available " + family + " simulator")
 def key(item):
     r, d = item
     return (d.get("state") == "Booted", tuple(map(int, r.split(".iOS-")[-1].split("-"))), d["name"])
@@ -85,7 +88,7 @@ print(max(devices, key=key)[1]["udid"])
 PY
 )"
 fi
-printf 'scheme=%s\nsimulator=%s\n' "$scheme" "$udid" > "$report/tabbar-destination.txt"
+printf 'scheme=%s\nsimulator=%s\nfamily=%s\n' "$scheme" "$udid" "${PTTABBAR_SIMULATOR_FAMILY:-iPhone}" > "$report/tabbar-destination.txt"
 bundle="$report/TabBar-$(date +%Y%m%d-%H%M%S)-$$.xcresult"
 printf 'Using package test scheme %s on %s\n' "$scheme" "$udid"
 xcodebuild -scheme "$scheme" -destination "platform=iOS Simulator,id=$udid" \
@@ -101,10 +104,33 @@ xcodebuild -scheme "$scheme" -destination "platform=iOS Simulator,id=$udid" \
   -resultBundlePath "$bundle" test 2>&1 | tee "$report/tabbar-xcodebuild.log"
 printf '%s\n' "$bundle" > "$report/tabbar-result-bundle.txt"
 xcrun xcresulttool get test-results summary --path "$bundle" > "$report/tabbar-test-summary.json"
-python3 - "$report/tabbar-test-summary.json" <<'PY'
+xcrun xcresulttool get test-results tests --path "$bundle" > "$report/tabbar-test-cases.json"
+python3 - "$report/tabbar-test-summary.json" "$report/tabbar-test-cases.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1]))
 assert p.get("totalTestCount", 0) > 0, "BLOCKED: no XCTest cases executed"
 assert p.get("failedTests", 0) == 0, "FAIL: XCTest failures"
 assert p.get("skippedTests", 0) == 0, "BLOCKED: skipped XCTest cases"
+tree = json.load(open(sys.argv[2]))
+expected = {
+    "PTTabBarAndGradientTests", "PTAdaptiveBarLayoutTests",
+    "PTTabBarSelectionIntegrationTests", "PTTabBarOverflowProjectionTests",
+    "PTTabBarDynamicVisualTests", "PTTabBarDynamicLifecycleTests",
+    "PTTabBarPublicCompatibilityTests", "PTTabBarG4StressTests",
+}
+found = set()
+def walk(node):
+    if isinstance(node, dict):
+        if node.get("nodeType") == "Test Suite":
+            name = node.get("name", "")
+            if name in expected and node.get("children"):
+                found.add(name)
+        for value in node.values():
+            walk(value)
+    elif isinstance(node, list):
+        for value in node:
+            walk(value)
+walk(tree)
+assert expected <= found, "BLOCKED: missing XCTest suites: " + repr(sorted(expected - found))
+print("PASS: all eight requested suites appear in xcresult")
 PY
