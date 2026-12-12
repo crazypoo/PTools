@@ -23,6 +23,8 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var allowsInteractiveDragging = false
     public var allowsMorphing = true
     public var maximumStretchScale: CGFloat = 1.12
+    public var allowsHapticFeedback = true
+    public var allowsBounce = true
     public init() {}
 }
 
@@ -179,7 +181,7 @@ extension PTTabBarView {
             }
             didSelectIndex?(index)
             didSelectInsideIndex?(index)
-            if userInitiated { PTFeedbackCenter.shared.emit(.selectionChanged) }
+            if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
             return
         }
 
@@ -204,7 +206,7 @@ extension PTTabBarView {
         // 4️⃣ 已选中
         didSelectIndex?(index)
         didSelectInsideIndex?(index)
-        if userInitiated { PTFeedbackCenter.shared.emit(.selectionChanged) }
+        if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
     }
     
     // TAB-006: resolve the existing shared mask against a rendered slot, not the hidden item.
@@ -275,7 +277,7 @@ extension PTTabBarView {
             return
         }
         interruptSelectionAnimation()
-        let damping = config.damping.isFinite ? min(1, max(0.1, config.damping)) : 0.75
+        let damping = config.allowsBounce ? (config.damping.isFinite ? min(1, max(0.1, config.damping)) : 0.75) : 1
         let animator: UIViewPropertyAnimator
         if style == .slide {
             animator = UIViewPropertyAnimator(duration: duration, curve: .easeInOut, animations: layoutUpdates)
