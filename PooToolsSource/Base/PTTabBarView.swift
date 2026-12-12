@@ -308,6 +308,7 @@ final public class PTTabBarView: UIView {
             return true
         }
 
+        if #available(iOS 26.0, *), case .glass = appearanceSnapshot.visualStyle { return true }
         guard #available(iOS 27.0, *) else { return false }
 
         switch appearanceSnapshot.visualStyle {
@@ -337,7 +338,7 @@ final public class PTTabBarView: UIView {
         return max(0, available - horizontalMetrics.floatingGap)
     }
 
-    private var resolvedHorizontalInset: CGFloat {
+    var resolvedHorizontalInset: CGFloat {
         let requested = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarBar26LRSpacing)
         let policy = appearanceSnapshot.layout.adaptiveConfiguration
         guard bounds.width > 0 else { return requested }
@@ -348,7 +349,7 @@ final public class PTTabBarView: UIView {
         return min(requested, max(0, (bounds.width - required) / 2))
     }
 
-    private var resolvedCenterButtonSize: CGFloat {
+    var resolvedCenterButtonSize: CGFloat {
         let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterButtonSize)
         let policy = appearanceSnapshot.layout.adaptiveConfiguration
         guard bounds.width > 0, policy.adapts, policy.allowsCenterButtonScaling else { return configured }
@@ -524,7 +525,7 @@ final public class PTTabBarView: UIView {
                 make.edges.equalToSuperview()
             }
             
-            effectView.layer.cornerRadius = appearanceSnapshot.layout.tabbarCenterButtonSize / 2
+            effectView.layer.cornerRadius = resolvedCenterButtonSize / 2
             effectView.layer.cornerCurve = .continuous
         }
     }
@@ -548,6 +549,9 @@ final public class PTTabBarView: UIView {
             lastHorizontalMetrics = horizontalMetrics
             lastHorizontalInset = resolvedHorizontalInset
             lastCenterButtonSize = resolvedCenterButtonSize
+            if layoutStyle == .centerRaised {
+                centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
+            }
             cancelSelectionPreview()
             applyAdaptiveAxisLayout()
         }
@@ -661,7 +665,7 @@ final public class PTTabBarView: UIView {
                     }
                     $0.size.equalTo(resolvedCenterButtonSize)
                 }
-                centerButton.viewCorner(radius: appearanceSnapshot.layout.tabbarCenterButtonSize / 2)
+                centerButton.viewCorner(radius: resolvedCenterButtonSize / 2)
 
                 centerNameLabel.snp.remakeConstraints { make in
                     make.left.right.equalTo(self.centerButton)
@@ -721,8 +725,9 @@ final public class PTTabBarView: UIView {
             if layoutStyle == .centerRaised && !centerButton.isHidden {
                 rightStackView.isHidden = false
                 centerNameLabel.isHidden = true
-                let leftHeight = CGFloat(max(1, leftStackView.arrangedSubviews.count)) * 44
-                let rightHeight = CGFloat(max(1, rightStackView.arrangedSubviews.count)) * 44
+                let touchTarget = appearanceSnapshot.layout.adaptiveConfiguration.touchTarget
+                let leftHeight = CGFloat(max(1, leftStackView.arrangedSubviews.count)) * touchTarget
+                let rightHeight = CGFloat(max(1, rightStackView.arrangedSubviews.count)) * touchTarget
                 leftStackView.snp.remakeConstraints { make in
                     make.left.right.equalToSuperview()
                     make.top.equalToSuperview()
@@ -942,7 +947,7 @@ final public class PTTabBarView: UIView {
         let inset = min(max(0, (bounds.width - 44) / 2), max(12, resolvedHorizontalInset))
         let width = max(0, bounds.width - inset * 2)
         let rowHeight = max(0, min(80, glassSurfaceHeight))
-        guard rowHeight >= 44 else {
+        guard rowHeight >= appearanceSnapshot.layout.adaptiveConfiguration.touchTarget else {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
@@ -952,6 +957,7 @@ final public class PTTabBarView: UIView {
         input.availableWidth = Double(width)
         input.actionWidth = Double(rowHeight)
         input.actionGap = 8
+        input.minimumTouchTarget = Double(appearanceSnapshot.layout.adaptiveConfiguration.touchTarget)
         let previous = tabBarState.dynamicSelection?.state.projection
         do {
             let ids = dynamicConfigs.map(\.dynamicIdentity)
