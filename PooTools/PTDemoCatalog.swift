@@ -1715,7 +1715,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
     // 中文：在一个可横向浏览的 Demo 中集中展示全部尺寸契约。
     private let modeControl = UISegmentedControl(items: [
         "Legacy", "Selection", "Content +", "Content −", "Vertical", "Horizontal",
-        "Offset", "Combined", "Per-item", "Badge", "Mini", "Lottie", "Liquid Glass"
+        "Offset", "Combined", "Per-item", "Badge", "Mini", "Lottie", "Liquid Glass", "Transient Glass"
     ])
     private let modeScrollView = UIScrollView()
     private let descriptionLabel = UILabel()
@@ -1737,7 +1737,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         modeScrollView.addSubview(modeControl)
         modeControl.snp.makeConstraints { make in
             make.edges.equalToSuperview()
-            make.width.equalTo(1040)
+            make.width.equalTo(1180)
             make.height.equalTo(32)
         }
 
@@ -1969,7 +1969,10 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
             var motion = PTTabBarSelectionAnimationConfiguration()
             motion.style = .liquid
             motion.allowsInteractiveDragging = true
-            layout = PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: true,
+            motion.interactionSurfaceStyle = .glass
+            motion.allowsTransientSelectionSurface = true
+            motion.interactionSurfaceFadeDuration = 0.2
+            layout = PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: mode == 12,
                 tabSelectedMetailColor: UIColor.systemPink.withAlphaComponent(0.28),
                 tabSelectedMetailInsets: UIEdgeInsets(top: 2, left: 3, bottom: 2, right: 3),
                 adaptiveConfiguration: adaptive, selectionAnimationConfiguration: motion)
@@ -1977,7 +1980,9 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
             badge = .number(120)
             minimized = false
             lottie = false
-            descriptionLabel.text = "Liquid Glass: drag or tap, resize the same bar, compare RTL and spring motion. Badge value is retained."
+            descriptionLabel.text = mode == 12
+                ? "Liquid Glass: persistent selected background, tap or drag to compare."
+                : "Transient Glass: no idle selection background. Press, tap or drag to reveal the glass and let it disappear after release."
         }
 
         let appearance = PTTabBarAppearance(normalColor: .secondaryLabel,
@@ -2004,7 +2009,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
                                                              appearance: appearance),
                                viewController: UIViewController())
         ]
-        if mode == 12 {
+        if mode >= 12 {
             configs.append(PTTabBarItemConfig(title: "Cart",
                 content: PTTabBarImageContent(normal: demoImage(systemName: "cart"),
                     selected: demoImage(systemName: "cart.fill"), appearance: appearance),
@@ -2016,7 +2021,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         bar.setup(configs: configs)
         updatePreviewGeometry()
         if let badge { bar.badge(index: 1, content: badge, badgeCanDrag: true) }
-        if mode == 12 { bar.badge(index: 3, content: .text("new")) }
+        if mode >= 12 { bar.badge(index: 3, content: .text("new")) }
         if minimized {
             bar.select(1)
             bar.toggleMinimize(isMinimized: true, selectedIndex: 1)
