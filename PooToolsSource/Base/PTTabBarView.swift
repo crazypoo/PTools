@@ -378,8 +378,7 @@ final public class PTTabBarView: UIView {
     private var hostSideInsets: UIEdgeInsets {
         // Local safe area already intersects the host with this bar's actual frame.
         // Avoid importing a whole window's left/right insets into an inset standalone preview.
-        guard superview != nil else { return safeAreaInsets }
-        return safeAreaInsets
+        safeAreaInsets
     }
 
     private func resolveSideInsets(preferred: CGFloat) -> PTTabBarLayoutEngine.SideInsets {
@@ -768,8 +767,12 @@ final public class PTTabBarView: UIView {
                 }
 
                 centerButton.snp.remakeConstraints {
-                    $0.centerX.equalToSuperview()
-                    if usesGlassSurfaceContainer || appearanceSnapshot.layout.tabbarMetailMode {
+                    if glassBackgroundView.superview != nil {
+                        $0.centerX.equalTo(glassBackgroundView)
+                    } else {
+                        $0.centerX.equalToSuperview().offset((surfaceSideInsets.left - surfaceSideInsets.right) / 2)
+                    }
+                    if glassBackgroundView.superview != nil {
                         $0.centerY.equalTo(glassBackgroundView.snp.top)
                     } else {
                         $0.centerY.equalTo(self.snp.top)
@@ -890,8 +893,12 @@ final public class PTTabBarView: UIView {
                     $0.right.equalTo(self.centerButton.snp.left)
             }
             centerButton.snp.remakeConstraints {
-                $0.centerX.equalToSuperview()
-                if usesGlassSurfaceContainer || appearanceSnapshot.layout.tabbarMetailMode {
+                if glassBackgroundView.superview != nil {
+                    $0.centerX.equalTo(glassBackgroundView)
+                } else {
+                    $0.centerX.equalToSuperview().offset((surfaceSideInsets.left - surfaceSideInsets.right) / 2)
+                }
+                if glassBackgroundView.superview != nil {
                     $0.centerY.equalTo(glassBackgroundView.snp.top)
                 } else {
                     $0.centerY.equalTo(self.snp.top)
