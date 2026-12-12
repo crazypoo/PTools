@@ -143,7 +143,6 @@ extension PTTabBarView {
         guard selectionPressActive else { return }
         selectionPressActive = false
         guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil else { return }
-        if selectionTransitionPending && !animated { return }
         UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.16,
                        delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
             self.sharedMaskGlassView.transform = .identity
@@ -178,7 +177,15 @@ extension PTTabBarView {
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
-        guard appearanceSnapshot.layout.tabSelectedMetail, minimizedCenterView.superview == nil,
+        if gesture.state == .cancelled || gesture.state == .failed {
+            cancelSelectionPreview()
+            return
+        }
+        // A resize, programmatic selection or renderer transition may cancel
+        // a pan while UIKit continues sending changed/ended for that touch.
+        guard gesture.state == .began || selectionPreviewIndex != nil else { return }
+        guard selectionAnimationConfiguration.allowsInteractiveDragging,
+              appearanceSnapshot.layout.tabSelectedMetail, minimizedCenterView.superview == nil,
               !dynamicMenuOpen, !isHidden, let host = sharedSelectionMaskView.superview else {
             cancelSelectionPreview()
             return
@@ -220,16 +227,27 @@ extension PTTabBarView {
                 self.applyLiquidDeformation(velocity: speed)
             }
         case .ended:
-            guard selectionPreviewIndex != nil else { return }
-            selectionPreviewIndex = nil
-            selectionReleaseVelocity = speed
-            if nearest.0 != currentIndex { select(nearest.0, userInitiated: true) }
-            if selectionAnimator == nil { updateSelectionMaskFrame(to: currentIndex, animated: true) }
-            selectionReleaseVelocity = 0
+            finishSelectionPreview(at: nearest.0, velocity: speed)
         case .cancelled, .failed:
             cancelSelectionPreview()
         default: break
         }
+    }
+
+    /// Shared release transaction, also exercisable without synthesizing private UIKit touch events.
+    func finishSelectionPreview(at index: Int, velocity: CGFloat) {
+        guard selectionPreviewIndex != nil else { return }
+        selectionPreviewIndex = nil
+        guard selectionDragIndices.contains(index), !isHidden, !dynamicMenuOpen,
+              minimizedCenterView.superview == nil else {
+            selectionReleaseVelocity = 0
+            updateSelectionMaskFrame(to: currentIndex, animated: false)
+            return
+        }
+        selectionReleaseVelocity = velocity.isFinite ? velocity : 0
+        defer { selectionReleaseVelocity = 0 }
+        if index != currentIndex { select(index, userInitiated: true) }
+        if selectionAnimator == nil { updateSelectionMaskFrame(to: currentIndex, animated: true) }
     }
 
     func interruptSelectionAnimation() {
@@ -284,6 +302,9 @@ extension PTTabBarView {
 
     public func select(_ index: Int, userInitiated: Bool = false) {
         guard index >= 0, index < items.count else { return }
+        // Explicit selection supersedes an in-flight drag. Its eventual release
+        // must not switch back to the stale preview index.
+        if selectionPreviewIndex != nil { cancelSelectionPreview() }
 
         // 如果是重复点击
         if index == currentIndex {
