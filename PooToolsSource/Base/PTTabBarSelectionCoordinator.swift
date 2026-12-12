@@ -349,7 +349,9 @@ extension PTTabBarView {
               index >= 0,
               index < items.count else { return }
         
-        guard selectionPreviewIndex == nil else { return }
+        guard selectionPreviewIndex == nil, minimizedCenterView.superview == nil,
+              sharedSelectionMaskView.superview != nil else { return }
+        if selectionTransitionPending && !animated { return }
 
         // 确保布局刷新完毕，拿到最真实的子视图 Frame
         if ensuringLayout {
