@@ -177,6 +177,8 @@ final public class PTTabBarView: UIView {
     private var dynamicConfigs: [PTTabBarItemConfig] = []
     private var dynamicBadges = PTTabBarDynamicBadgeStore()
     private var dynamicSurface: PTTabBarDynamicSurface?
+    private var isUninstallingDynamicSurface = false
+    private var lastSelectionHostSize: CGSize?
     private let dynamicStack = UIStackView()
     private let dynamicChevron = UIImageView(image: UIImage(systemName: "chevron.up"))
     private let dynamicAggregate = UILabel()
@@ -769,6 +771,10 @@ final public class PTTabBarView: UIView {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        if lastSelectionHostSize != bounds.size {
+            lastSelectionHostSize = bounds.size
+            cancelSelectionPreview()
+        }
         let geometryChanged = adaptiveAxis == .horizontalClassic
             ? (lastHorizontalMetrics != horizontalMetrics || lastHorizontalInsets != surfaceSideInsets ||
                lastRowInsets != actualRowInsets || lastCenterButtonSize != resolvedCenterButtonSize)
@@ -857,6 +863,7 @@ final public class PTTabBarView: UIView {
         }
         removeClassicScrollFallback()
         uninstallDynamicSurface()
+        selectionRequestGeneration &+= 1
         dynamicConfigs = configs
         dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
         self.layoutStyle = layoutStyle
@@ -946,7 +953,13 @@ final public class PTTabBarView: UIView {
 
         currentIndex = min(max(currentIndex, 0), max(items.count - 1, 0))
         applyAdaptiveAxisLayout()
-        select(currentIndex)
+        if items.isEmpty {
+            sharedSelectionMaskView.frame = .zero
+            tabBarState.dynamicSelection = nil
+        } else {
+            select(currentIndex)
+        }
+        setNeedsLayout()
     }
 
     @MainActor
@@ -1277,14 +1290,16 @@ final public class PTTabBarView: UIView {
             contentOffset: config.contentOffset
         )
 
-        item.addAction(UIAction { [weak self] _ in
-            self?.beginSelectionPress(at: index)
+        item.addAction(UIAction { [weak self, weak item] _ in
+            guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
+            self.beginSelectionPress(at: index)
         }, for: .touchDown)
-        item.addAction(UIAction { [weak self] _ in
-            self?.endSelectionPress()
+        item.addAction(UIAction { [weak self, weak item] _ in
+            guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
+            self.endSelectionPress()
         }, for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit])
-        item.addAction(UIAction { [weak self] _ in
-            guard let self else { return }
+        item.addAction(UIAction { [weak self, weak item] _ in
+            guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
             if self.dynamicRepresentativeIndex == index, self.dynamicSurface != nil {
                 self.toggleDynamicMenu()
             } else {
@@ -1306,13 +1321,17 @@ final public class PTTabBarView: UIView {
         return item
     }
     
+    private func isCurrentInteractiveItem(_ item: PTTabBarItemView, at index: Int) -> Bool {
+        items.indices.contains(index) && items[index] === item &&
+            item.isDescendant(of: self) && !isHidden && minimizedCenterView.superview == nil
+    }
+
     // 🌟 新增：双击手势的响应方法
     @objc private func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
-        // 确保手势绑定的 View 是我们的 PTTabBarItemView
-        if let item = gesture.view as? PTTabBarItemView {
-            // 触发 Callback，把保存在 tag 中的 index 传给外部
-            didDoubleTapIndex?(item.tag)
-        }
+        guard let item = gesture.view as? PTTabBarItemView,
+              isCurrentInteractiveItem(item, at: item.tag),
+              dynamicSurface == nil || dynamicRepresentativeIndex != item.tag else { return }
+        didDoubleTapIndex?(item.tag)
     }
 
     private func barItemWidth() -> CGFloat {
@@ -1361,7 +1380,11 @@ final public class PTTabBarView: UIView {
         }
         item.imageContent.badgeConfig = config
         item.imageContent.showBadge(content, animation: animationType)
-        item.updateAdaptiveBadgeLayout()
+        if minimizedItemIndex == index, minimizedCenterView.superview != nil {
+            moveMinimizedContent(to: index)
+        } else {
+            item.updateAdaptiveBadgeLayout()
+        }
         item.setNeedsLayout()
         if dynamicConfigs.indices.contains(index) {
             _ = dynamicBadges.set(content, for: dynamicConfigs[index].dynamicIdentity,
@@ -1380,6 +1403,7 @@ final public class PTTabBarView: UIView {
                 self.updateDynamicBadgePresentation()
             }
             self.items[index].accessibilityValue = nil
+            if self.minimizedItemIndex == index { self.minimizedCenterView.accessibilityValue = nil }
             self.badgeDragRemoveIndex?(index)
         }
     }
@@ -1388,6 +1412,7 @@ final public class PTTabBarView: UIView {
         guard items.indices.contains(index) else { return }
         items[index].imageContent.clearBadge()
         items[index].accessibilityValue = nil
+        if minimizedItemIndex == index { minimizedCenterView.accessibilityValue = nil }
         if dynamicConfigs.indices.contains(index) {
             _ = dynamicBadges.remove(id: dynamicConfigs[index].dynamicIdentity, validIDs: dynamicConfigs.map(\.dynamicIdentity))
             updateDynamicBadgePresentation()
@@ -1398,6 +1423,7 @@ final public class PTTabBarView: UIView {
     // Render real item instances according to the shared G1 projection. The
     // overflow entry is the representative's existing item, never a fake VC.
     func refreshDynamicProjection() {
+        guard !isUninstallingDynamicSurface else { return }
         guard dynamicConfiguration.overflowPolicy != .disabled,
               adaptiveAxis == .horizontalClassic,
               minimizedCenterView.superview == nil, !isHidden,
@@ -1460,17 +1486,21 @@ final public class PTTabBarView: UIView {
             removeClassicScrollFallback()
             let surface = PTTabBarDynamicSurface(frame: .zero)
             surface.applyMaterial(style: appearanceSnapshot.visualStyle.coreStyle)
-            surface.onAction = { [weak self] in
-                self?.closeDynamicMenu(animated: false)
-                self?.triggerCenterAction()
+            surface.onAction = { [weak self, weak surface] in
+                guard let self, let surface, self.dynamicSurface === surface else { return }
+                self.closeDynamicMenu(animated: false)
+                guard self.dynamicSurface === surface, self.hasCenterAction else { return }
+                self.triggerCenterAction()
             }
-            surface.onEscape = { [weak self] in
-                guard let self, self.dynamicMenuOpen else { return false }
+            surface.onEscape = { [weak self, weak surface] in
+                guard let self, let surface, self.dynamicSurface === surface, self.dynamicMenuOpen else { return false }
                 self.closeDynamicMenu(animated: true)
                 return true
             }
-            surface.menuView.onSelect = { [weak self] id in
-                guard let self, let index = self.dynamicConfigs.firstIndex(where: { $0.dynamicIdentity == id }) else { return }
+            surface.menuView.onSelect = { [weak self, weak surface] id in
+                guard let self, let surface, self.dynamicSurface === surface, self.dynamicMenuOpen,
+                      self.tabBarState.dynamicSelection?.state.projection.overflowIDs.contains(id) == true,
+                      let index = self.dynamicConfigs.firstIndex(where: { $0.dynamicIdentity == id }) else { return }
                 self.select(index, userInitiated: true)
             }
             if hasAction, let centerContent {
@@ -1621,7 +1651,8 @@ final public class PTTabBarView: UIView {
         let limit = max(0, min(surface.bounds.height - surface.rowHeight, row.minY - max(safeTop, keyboardTop) - 8))
         guard limit >= min(44, surface.menuView.preferredHeight(for: surface.rowHost.bounds.width)),
               limit > 0, !surface.menuView.rows.isEmpty,
-              let token = tabBarState.dynamicSelection?.toggleMenu() else { return }
+              let transaction = tabBarState.dynamicSelection,
+              let token = transaction.toggleMenu() else { return }
         cancelSelectionPreview()
         interruptSelectionAnimation()
         dynamicMenuOpen = true
@@ -1629,32 +1660,38 @@ final public class PTTabBarView: UIView {
         updateOverflowIndicatorAppearance()
         surface.menuView.accessibilityViewIsModal = true
         dynamicMenuVisibilityChanged?(true)
-        guard dynamicMenuOpen, dynamicSurface === surface else { return }
-        surface.transition(open: true, maxMenuHeight: limit) { [weak self, weak surface] in
-            guard let self, self.dynamicMenuOpen else { return }
-            self.tabBarState.dynamicSelection?.completeMenu(generation: token)
-            if let surface {
-                surface.menuView.layoutIfNeeded()
-                UIAccessibility.post(notification: .layoutChanged, argument: surface.menuView.tableView)
-            }
+        guard dynamicMenuOpen, dynamicSurface === surface,
+              tabBarState.dynamicSelection === transaction, transaction.state.generation == token else { return }
+        surface.transition(open: true, maxMenuHeight: limit) { [weak self, weak surface, weak transaction] in
+            guard let self, let surface, let transaction, self.dynamicMenuOpen,
+                  self.dynamicSurface === surface, self.tabBarState.dynamicSelection === transaction,
+                  transaction.state.generation == token else { return }
+            transaction.completeMenu(generation: token)
+            surface.menuView.layoutIfNeeded()
+            UIAccessibility.post(notification: .layoutChanged, argument: surface.menuView.tableView)
         }
     }
 
-    func closeDynamicMenu(animated: Bool) {
+    func closeDynamicMenu(animated: Bool, notify: Bool = true) {
         guard dynamicMenuOpen, let surface = dynamicSurface else { return }
         dynamicMenuOpen = false
         tabBarState.dynamicSelection?.independentAction {}
         updateOverflowIndicatorAppearance()
         surface.menuView.accessibilityViewIsModal = false
         surface.transition(open: false, maxMenuHeight: 0, animated: animated)
-        dynamicMenuVisibilityChanged?(false)
+        if notify { dynamicMenuVisibilityChanged?(false) }
     }
 
     private func uninstallDynamicSurface() {
-        guard let surface = dynamicSurface else { return }
+        guard !isUninstallingDynamicSurface, let surface = dynamicSurface else { return }
+        isUninstallingDynamicSurface = true
+        let wasOpen = dynamicMenuOpen
         cancelSelectionPreview()
         interruptSelectionAnimation()
-        closeDynamicMenu(animated: false)
+        closeDynamicMenu(animated: false, notify: false)
+        surface.onAction = nil
+        surface.onEscape = nil
+        surface.menuView.onSelect = nil
         if let index = dynamicRepresentativeIndex, items.indices.contains(index),
            dynamicConfigs.indices.contains(index), dynamicBadges.values[dynamicConfigs[index].dynamicIdentity] != nil {
             items[index].imageContent.resumeBadge()
@@ -1693,8 +1730,10 @@ final public class PTTabBarView: UIView {
         glassBackgroundView.isHidden = false
         leftStackView.isHidden = false
         rightStackView.isHidden = !split
-        centerNameLabel.isHidden = centerTitle.isEmpty
+        centerNameLabel.isHidden = centerTitle.isEmpty || !split
         applyAdaptiveAxisLayout()
+        isUninstallingDynamicSurface = false
+        if wasOpen { dynamicMenuVisibilityChanged?(false) }
     }
 
     var selectionDragIndices: [Int] {
@@ -1773,6 +1812,9 @@ final public class PTTabBarView: UIView {
             NSLayoutConstraint.activate(miniMediaConstraints)
         }
         minimizedItemIndex = index
+        minimizedCenterView.accessibilityLabel = item.accessibilityLabel
+        minimizedCenterView.accessibilityTraits = [.button, .selected]
+        minimizedCenterView.isAccessibilityElement = true
         let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarMiniSize)
         let measured = minimizedCenterView.bounds.size
         let width = measured.width > 0 ? min(measured.width, configured) : configured
@@ -1792,10 +1834,11 @@ final public class PTTabBarView: UIView {
             icon.layoutTabBarBadge(in: region, allowsCompression: policy.adapts && policy.allowsBadgeCompression,
                                   direction: effectiveUserInterfaceLayoutDirection)
         }
+        minimizedCenterView.accessibilityValue = icon.badge.flatMap { $0.isHidden ? nil : $0.accessibilityLabel }
     }
 
     public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {
-        guard items.indices.contains(selectedIndex) else { return }
+        guard !isMinimized || items.indices.contains(selectedIndex) else { return }
         if isMinimized == (minimizedCenterView.superview != nil) {
             if isMinimized { moveMinimizedContent(to: selectedIndex) }
             return
