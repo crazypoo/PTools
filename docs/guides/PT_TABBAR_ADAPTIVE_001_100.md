@@ -7,7 +7,7 @@ Status: development, **not ready for merge/release**. This ledger records code c
 - I: implementation landed in branch, not yet runtime-verified.
 - P: partially implemented; remaining work stated.
 - O: open.
-- Implementation landed: 86/100; partial: 10/100; open: 4/100; runtime-verified closure: 0/100.
+- Implementation landed: 88/100; partial: 8/100; open: 4/100; runtime-verified closure: 0/100.
 
 ## Usage (new source-compatible options)
 
@@ -53,7 +53,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 007 | I | 窗口宽度变化触发边距重新计算 | resolvedHorizontalInset |
 | 008 | I | 运行时几何签名避免重复更新 | lastHorizontalMetrics/Inset/CenterButtonSize |
 | 009 | I | 所有可用空间/左右安全区及极端高度统一解算 | sideInsets、rowInsets、railGroupLength；保护真实左右安全区与受限高度 |
-| 010 | P | 所有布局模式共用一份完整几何结果 | AxisCapacity 统一普通、Center/Rail 和滚动兜底的容量、边距与点击预算；Dynamic 仍由独立 SlotProjection 输出，尚未完整统一 renderer 几何结果 |
+| 010 | I | 所有布局模式共用一份完整几何结果 | RendererGeometry 统一 surface/row/dynamicSurface；普通约束、Rail/scroll 容量及 Dynamic frame 消费共享结果，DynamicFrames 集中拆分 action/row/menu |
 
 ### Configuration
 
@@ -83,7 +83,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 027 | I | 紧凑间距和可选仅图标布局 | updateAdaptiveTitleAndSpacing |
 | 028 | I | 长标题单行截断并保留无障碍名称 | PTTabBarItemView |
 | 029 | I | 自定义 UIView/Lottie 全场景保持状态 | 普通/Mini/Center/Dynamic 独立拥有媒体约束；已加载 Lottie suspend/resume 保留播放进度；远程加载仍有 generation 防止旧结果回写；运行时矩阵待验 |
-| 030 | P | 标题、媒体、Badge 完整布局冲突解算 | 自定义 UIView 自身必需约束保留、框架媒体约束降低优先级并限制裁切；标题垂直压缩优先级已调整；Badge/标题/极端固定尺寸组合仍需完整验证与调整 |
+| 030 | P | 标题、媒体、Badge 完整布局冲突解算 | 增加 title 宽度上限、紧凑高度时 spacing 压缩、Badge 优先标题上方；压缩关闭/显式 frame/自定义 required 尺寸存在不可同时满足的极端组合，运行矩阵待验 |
 
 ### Visual and Badge
 
@@ -92,13 +92,13 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 031 | I | 选中背景 Insets 与媒体独立 | 原有 selectionFrame 路径保留 |
 | 032 | I | 选中材质独立覆盖及继承 | selectedSurfaceVisualStyle |
 | 033 | I | 悬浮圆角按当前背景尺寸更新 | PTTabBarView.layoutSubviews |
-| 034 | P | 主背景各个自定义圆角/边框完整适配 | 热更新保留 raster 圆角/边框历史字段和媒体样式；主动采用媒体主题时复用图片加载路径；不同尺寸的实际光学/媒体裁切矩阵尚未完成 |
+| 034 | I | 主背景各个自定义圆角/边框完整适配 | 核对旧字段实际作用于图片加载进度层；新增 opt-in appliesPersistentMediaCorners，复用原生/旧版 corner resolver；保留默认历史行为，实际光学对比见 040 |
 | 035 | I | Badge 使用可见区域锚点 | Badge SlotPresentation 与 UIView.layoutTabBarBadge：按实际 Item 区域定位，不重建拖拽 |
 | 036 | I | 保留 Badge 原始内容与拖拽配置 | 既有 badge/drag 事务未替换 |
 | 037 | I | 数字/文本/红点极限降级策略 | allowsBadgeCompression：超限数字/文本显示红点，原内容保持，扩宽后恢复 |
 | 038 | I | RTL Badge 与选择指示器联动 | Badge 按 effectiveUserInterfaceLayoutDirection 锚定；Overflow Indicator 原物理方向语义保留 |
 | 039 | I | 暗黑/透明度/材质变化重渲染 | 局部 style/contrast/Dynamic Type/方向变化观察、Reduce Transparency/Motion 联动刷新 |
-| 040 | P | 视觉截图对比基线 | 已提供 240/320/390pt 截图生成测试；尚无实际截图和 native glass 对比证据 |
+| 040 | P | 视觉截图对比基线 | 原有几何截图 XCTest 保留；本轮新增 renderer/RTL action frame 测试；实际附件和 native glass 对比待采集 |
 
 ### Advanced
 
@@ -125,10 +125,10 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 054 | I | 多语言刷新及标题重新测量 | 本地化标题、centerTitle 真正读写覆盖与局部字体行高刷新，旧 API 和媒体身份保留 |
 | 055 | I | RTL 及物理 Offset 方向 | 局部布局方向观察、物理 Offset/RTL Badge 语义保留，Demo 可切换 LTR/RTL |
 | 056 | I | Dynamic Type 字体家族和无障碍缩放保护 | PTUIAccessibility + 字体缩放条件 |
-| 057 | P | Swift 6 类型检查及并发审计 | 新增主线程 UIKit 实现与源码审计；最新 CI 尚在排队，无 Apple SDK 类型检查结论 |
-| 058 | P | CocoaPods/SPM 源文件归属兼容 | 继续复用原有 Base、Badge、DarkMode Swift 文件，SPM 源目录已核对；SwiftPM 全模块矩阵已触发但无结果，CocoaPods 尚未执行 |
+| 057 | P | Swift 6 类型检查及并发审计 | 最新 UIKit CI 48963006925 queued，未获得 Apple SDK 类型检查结论；上一轮 48962167672 已取消 |
+| 058 | P | CocoaPods/SPM 源文件归属兼容 | 继续复用现有文件；最新 SwiftPM matrix 48963006903 queued，CocoaPods lint 未运行 |
 | 059 | I | Demo Catalog 可调容器页面 | PTDemoCatalog 原 TabBar Item Insets 页面新增实时宽/高、Liquid Glass、Spring、RTL 和 Badge 预览 |
-| 060 | P | 完整迁移文档及发布验证 | 台账补充热更新 API、中心滚动、键盘和自定义内容迁移规则，尚缺正式发布验证 |
+| 060 | P | 完整迁移文档及发布验证 | 补充 renderer、永久圆角、标题与 Badge 边界，以及明确的真机/分发验收矩阵；尚缺发布验证 |
 
 ### Native Glass
 
@@ -182,13 +182,13 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 | 091 | I | 不用持续定时器/Metal/第三方依赖 | UIKit property animator |
 | 092 | I | 动画帧不重建 SnapKit 约束 | 选中游标使用 frame/transform |
 | 093 | I | 避免重复字体配置写入 | PTTabBarItemView |
-| 094 | I | 布局签名/字体测量/约束开销全面优化 | 静态容器约束一次创建、有效尺寸/偏移变化才更新，减少重复媒体加载和延时布局；性能实测在 095 |
+| 094 | I | 布局签名/字体测量/约束开销全面优化 | 共享几何函数移除重复 Dynamic frame 算法；零尺寸 raster 等实际 layout 再加载，模式切换取消旧任务，避免无效解码 |
 | 095 | O | 60/120Hz、CPU/GPU/内存真机性能基线 | 未运行 |
-| 096 | I | 新增本地几何和配置回归 XCTest | 新增 AxisCapacity、Accessory、主题替换、Custom UIView 约束、Center/Rail 切换及真实 UIControl 回调回归用例 |
-| 097 | P | 全交互状态与回调测试 | 新增横纵 scroll fallback 回调序列、热更新身份、Mini 自定义约束测试；实际触摸注入/原生玻璃/全高级模式组合尚未执行 |
-| 098 | O | 执行 iOS UIKit XCTest 与构建 | 首次 CI 48949728786 已取消；最新代码测试 48962167672 queued，尚无编译/XCTest 通过证据 |
-| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | SwiftPM 全模块矩阵已触发（48962002255），无通过证据；CocoaPods lint 未执行 |
-| 100 | O | 真机原生对比及完整合并门槛 | 真机原生光学对比、性能及合并门槛未达到 |
+| 096 | I | 新增本地几何和配置回归 XCTest | 本轮新增 6 个 XCTest：renderer geometry、RTL action、Badge 避让及可访问值、raster 延迟加载、永久圆角、selection pending/Mini guard |
+| 097 | P | 全交互状态与回调测试 | 恢复 selectionTransitionPending/Mini guard，新增交互回归；未取得实际手势注入、UIKit 执行或全模式组合通过证据 |
+| 098 | O | 执行 iOS UIKit XCTest 与构建 | 上一轮 48962167672 cancelled；最新代码 941f83b36daa34fbd4350380f0a16039fffd4c28 对应 48963006925 queued，尚无编译或 XCTest 通过证据 |
+| 099 | O | 运行 CocoaPods 与 SPM 分发验收 | 最新 SwiftPM full module matrix 48963006903 queued；CocoaPods lint 未执行 |
+| 100 | O | 真机原生对比及完整合并门槛 | 真机光学对比、性能和合并门槛未达到 |
 
 ## Compatibility and migration (round 2)
 
@@ -197,7 +197,7 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 - `allowsScrollableFallback` defaults to true for horizontal, center-raised and Rail layouts when configured minimum touch lengths cannot fit. It never enables Overflow implicitly; an active successful Overflow projection takes precedence. Center action stays reachable inside the scroll region when its raised presentation cannot fit; it returns to its original raised presentation when space recovers.
 - `allowsInteractiveDragging` remains opt-in. On dynamic bars, the representative item continues to open the menu; drag targets are only visible normal slots. Scrolling fallback prioritizes normal scrolling rather than competing with the selection pan. Mini uses its own existing tap/double-tap path.
 - `allowsGlassFusion` and `pressElevation` apply to liquid motion without changing selected-material override. The selection fusion host uses public UIKit glass on supported OS/SDKs; older systems retain fallback materials. Exact optical parity is not guaranteed.
-- Existing `tabbarRadius`, per-corner values, `tabbarCapsule`, border width/color and value label settings historically target raster media. They are not repurposed as main bar styling. `tabbarValueLabelFont` is a new optional layout snapshot override; when nil the old `loadImageShowValueFont` path remains. The legacy global dedicated font is used only after an explicit assignment.
+- Existing `tabbarRadius`, per-corner values, `tabbarCapsule`, border width/color and value label settings historically target raster media. The round-4 audit confirmed these historical fields configure the image-load progress decoration, which is removed after loading. They are not repurposed as main bar styling. `tabbarValueLabelFont` is a new optional layout snapshot override; when nil the old `loadImageShowValueFont` path remains. The legacy global dedicated font is used only after an explicit assignment.
 - Runtime `selectionAnimationConfiguration` may be changed independently without rebuilding items. Round 3 adds explicit in-place appearance replacement (see below).
 - The existing Demo Catalog / TabBar Item Insets demo now includes width and height sliders, motion and RTL selectors, and Liquid Glass mode. Resize changes the same preview bar rather than rebuilding it.
 
@@ -224,6 +224,38 @@ bar.applyAppearance(updated, adoptMediaAppearance: false)
 - Accessory geometry is clamped to the host's actual safe rectangle and avoids overlapping keyboard area. The existing global accessory height/gap remain the preferred configuration, with effective geometry reduced if the host cannot fit them.
 - New XCTest cases exercise pure capacity/accessory geometry, theme replacement, custom constraints, center/rail fallback and control callbacks. Actual UIKit execution remains a release gate.
 
+## Round 4: geometry and media compatibility
+
+- `RendererGeometry` supplies the outer surface, usable classic item row, dynamic host rectangle and row height. `DynamicFrames` supplies the bar, independent action, row and expanded-menu frames for LTR and RTL. Existing projection business rules remain unchanged.
+- Long titles have an effective width limit, and configured spacing may compress when the available height cannot preserve the icon budget. Badge placement prefers the area above the actual title. Explicit badge frames and non-compressible content remain authoritative; a locked oversized badge or fixed custom UIView may still overlap or clip in an impossible slot. Opt in to badge compression if required. Fitted numeric badges retain the exact accessible value even when the visual string is capped.
+- Raster media waits for valid bounds before calling the shared image loader, rather than relying on one deferred layout retry. Changing selection or suspending rendering cancels stale loads; loaded Lottie continues to use its existing pause/resume path.
+- The previous corner and border parameters remain load-progress decoration by default. To also use them for persistent raster clipping and borders:
+
+```swift
+var adaptive = PTTabBarAdaptiveConfiguration()
+adaptive.appliesPersistentMediaCorners = true
+let layout = PTTabBarLayoutAppearance(
+    tabbarBorderColor: .systemPink,
+    tabbarBorderWidth: 1,
+    tabbarCapsule: true,
+    adaptiveConfiguration: adaptive
+)
+```
+
+- Selection mask updates from passive layout must not consume a pending animated selection or update the hidden Mini mask. Regression tests cover these guards.
+
+### Acceptance matrix (not yet executed)
+
+| Environment / scenario | Evidence required |
+|---|---|
+| iOS 17/18 and iOS 26+ | Actual UIKit tests and classic/material/glass snapshots; verify older SDK availability branches |
+| Width 160/240/320/390pt, height 44/49/68/83pt | Compare original/custom insets, signed offsets, title fit, badge values and scroll restoration |
+| Center/Rail/Dynamic/Mini, LTR/RTL | Verify actual taps, drag cancellation, blocked selection, menu and action ownership, badge drag, selected real controller identity |
+| iPad split view / Stage Manager / Mac window | Resize live; verify safe areas, keyboard/accessory, no invalid constraints or unreachable real tabs |
+| Native optical comparison | Record native and custom bar on the same iOS 26+ device; compare press, drag, release and interruption at the same settings |
+| 60/120Hz performance | Instruments Core Animation, Time Profiler, Allocations; record device, OS, build SHA, duration, frame hitches and CPU/memory baseline |
+| Distribution | Run package ownership/parity scripts, SwiftPM build/tests and CocoaPods lint; retain logs and exact SHA |
+
 ## Verification
 
 Run on macOS/Xcode with iOS Simulator installed:
@@ -234,11 +266,10 @@ git switch feature/pt-tabbar-adaptive-001-100
 bash Scripts/CI/test_tabbar_dynamic.sh
 ```
 
-The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit test has been executed in the current Linux environment. The scoped workflow `.github/workflows/pt-tabbar-adaptive.yml` is installed. First run [48949728786](https://github.com/crazypoo/PTools/actions/runs/48949728786) was cancelled. Latest code under test: `5cf70253d78582e300e438a10154e9b2d49ab42c`; [PTTabBar Adaptive 48962167672](https://github.com/crazypoo/PTools/actions/runs/48962167672) was queued when this ledger was updated. The earlier round-3 [SwiftPM full module matrix 48962002255](https://github.com/crazypoo/PTools/actions/runs/48962002255) was also queued at inspection. This documentation-only update does not change test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
+The existing script includes PTTabBarAndGradientTests and the Dynamic/Selection/Adaptive integration suites. No UIKit test has been executed in the current Linux environment. The previous scoped run [48962167672](https://github.com/crazypoo/PTools/actions/runs/48962167672) was cancelled. Latest code under test: `941f83b36daa34fbd4350380f0a16039fffd4c28`; [PTTabBar Adaptive 48963006925](https://github.com/crazypoo/PTools/actions/runs/48963006925) and [SwiftPM full module matrix 48963006903](https://github.com/crazypoo/PTools/actions/runs/48963006903) were queued when inspected. This documentation-only update does not change test inputs. Verify source compatibility, standalone bars, app themes, Badge drag, actual iOS 26/27 optics, macOS window resize, and SPM/CocoaPods distribution before merging.
 
 ## Remaining priority
 
-1. Obtain actual Apple SDK compilation and XCTest results; fix any discovered source/runtime issues and capture real geometry screenshots.
-2. Complete a single renderer geometry result and joint title/Badge/custom-media extreme-size rendering matrix.
-3. Verify iPad/Stage Manager and macOS small windows, media rounding/borders and real iOS 26+ optics.
-4. Run 60/120Hz Instruments and full distribution checks; record CocoaPods lint, SwiftPM matrix and actual device results. Keep master unchanged until the gates pass.
+1. Obtain Apple SDK compilation and XCTest results; fix discovered issues.
+2. Exercise extreme locked custom UIView/Badge combinations and capture actual screenshots and touch interaction evidence.
+3. Execute Mac/iPad window matrix, native optical comparison, performance and distribution checks. Keep master unchanged until the gates pass.
