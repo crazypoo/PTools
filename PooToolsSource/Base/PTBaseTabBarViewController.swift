@@ -69,7 +69,7 @@ open class PTBaseTabBarViewController: UITabBarController {
                 return
             }
             accessoryContainerView.snp.updateConstraints { make in
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
+                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
             }
         }
     }
@@ -87,7 +87,7 @@ open class PTBaseTabBarViewController: UITabBarController {
     private var isTabBarGloballyHidden: Bool = false
     // 🌟 新增：记录当前的最小化状态和圆圈尺寸
     private var isTabBarMinimized: Bool = false
-    private let minimizedCircleSize: CGFloat = PTAppBaseConfig.share.tabbarMiniSize
+    private var minimizedCircleSize: CGFloat { ptCustomBar.appearanceSnapshot.layout.tabbarMiniSize }
     
     // MARK: - ScrollView 监听相关属性
     
@@ -229,7 +229,7 @@ open class PTBaseTabBarViewController: UITabBarController {
         ptCustomBar.snp.makeConstraints {
             $0.left.right.equalToSuperview()
             $0.bottom.equalToSuperview()
-            $0.height.equalTo(CGFloat.kTabbarHeight_Total)
+            $0.height.equalTo(ptCustomBar.horizontalMetrics.containerHeight)
         }
         
         ptCustomBar.dynamicMenuVisibilityChanged = { [weak self] open in
@@ -279,6 +279,11 @@ open class PTBaseTabBarViewController: UITabBarController {
 
         guard geometry != adaptiveBarGeometry else {
             adaptiveHostView?.apply(geometry: geometry, showDebugOverlay: showsAdaptiveBarDebugOverlay)
+            if !isUsingSystemAdaptiveRenderer, geometry.axis == .horizontalClassic,
+               !isTabBarMinimized,
+               abs(ptCustomBar.bounds.height - ptCustomBar.horizontalMetrics.containerHeight) > 0.5 {
+                applyCustomAdaptiveGeometry(geometry)
+            }
             if lastAppliedSystemAdaptiveRenderer != isUsingSystemAdaptiveRenderer {
                 applyAdaptiveRenderer(geometry)
             } else {
@@ -372,11 +377,11 @@ open class PTBaseTabBarViewController: UITabBarController {
             ptCustomBar.snp.remakeConstraints { make in
                 make.left.right.equalToSuperview()
                 make.bottom.equalToSuperview()
-                make.height.equalTo(CGFloat.kTabbarHeight_Total)
+                make.height.equalTo(ptCustomBar.horizontalMetrics.containerHeight)
             }
             accessoryContainerView.snp.remakeConstraints { make in
-                make.left.right.equalToSuperview().inset(PTAppBaseConfig.share.tabbarBar26LRSpacing)
-                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
+                make.left.right.equalToSuperview().inset(ptCustomBar.appearanceSnapshot.layout.tabbarBar26LRSpacing)
+                make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
                 make.height.equalTo(currentAccessoryContentView == nil ? 0 : PTAppBaseConfig.share.tabBarAccessoryHeight)
             }
         }
@@ -408,8 +413,8 @@ open class PTBaseTabBarViewController: UITabBarController {
         
         // 3. 基础容器约束 (初始高度为 0)
         accessoryContainerView.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(PTAppBaseConfig.share.tabbarBar26LRSpacing)
-            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? PTAppBaseConfig.share.tabbarCenterButtonSize / 2 : 0)))
+            make.left.right.equalToSuperview().inset(ptCustomBar.appearanceSnapshot.layout.tabbarBar26LRSpacing)
+            make.bottom.equalTo(ptCustomBar.snp.top).offset(-(PTAppBaseConfig.share.tabBarAccessoryBottomSpacing + (centerRaisedSet ? ptCustomBar.appearanceSnapshot.layout.tabbarCenterButtonSize / 2 : 0)))
             make.height.equalTo(0)
         }
         accessoryContainerInstalled = true
@@ -618,7 +623,7 @@ open class PTBaseTabBarViewController: UITabBarController {
             
             ptCustomBar.toggleMinimize(isMinimized: shouldMinimize, selectedIndex: selectedIndex)
             
-            let normalHeight = CGFloat.kTabbarHeight_Total
+            let normalHeight = ptCustomBar.horizontalMetrics.containerHeight
             
             // 🌟 将更新约束的逻辑单独提取出来
             let updateConstraints = {
@@ -727,7 +732,7 @@ extension PTBaseTabBarViewController {
 
         tabBar.isHidden = true
                 
-        let height = CGFloat.kTabbarHeight_Total
+        let height = ptCustomBar.horizontalMetrics.containerHeight
 
         let offsetY: CGFloat = hidden ? height : 0
         let transform = CGAffineTransform(translationX: 0, y: offsetY)
