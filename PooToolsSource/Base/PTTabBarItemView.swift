@@ -21,7 +21,7 @@ final public class PTTabBarItemView: UIControl {
     private let contentContainerView = UIView()
     private let contentStackView = UIStackView()
     private var content: PTTabBarItemContent
-    private let appearance: PTTabBarAppearance
+    private var appearance: PTTabBarAppearance
     private let contentInsetsOverride: UIEdgeInsets?
     private let contentOffsetOverride: UIOffset?
     private var lastContentLayoutBounds: CGSize = .zero
@@ -164,6 +164,19 @@ final public class PTTabBarItemView: UIControl {
         setNeedsLayout()
     }
     
+    func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool) {
+        self.appearance = appearance
+        if adoptMediaAppearance { content.applyTabBarAppearance(appearance) }
+        titleLabel.textColor = isSelectedItem ? appearance.selectedColor : appearance.normalColor
+        refreshTitleFont()
+        updateAdaptiveTitleAndSpacing()
+        if content.view.superview === contentStackView {
+            applyContentLayout(force: true)
+            updateAdaptiveBadgeLayout()
+        }
+        setNeedsLayout()
+    }
+
     private func refreshTitleFont() {
         let font = isSelectedItem ? appearance.selectedFont : appearance.normalFont
         titleLabel.font = UIFontMetrics.default.scaledFont(for: font, compatibleWith: traitCollection)
