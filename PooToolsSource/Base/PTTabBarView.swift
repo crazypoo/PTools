@@ -23,6 +23,8 @@ public enum PTTabBarLayoutStyle {
 public protocol PTTabBarItemContent {
     var view: UIView { get }
     func setSelected(_ selected: Bool, animated: Bool)
+    /// Optional explicit theme adoption. Existing custom content can keep its own appearance.
+    func applyTabBarAppearance(_ appearance: PTTabBarAppearance)
     // English: Expose an optional raster image for UIKit's native TabBar item.
     // Español: Expone una imagen rasterizada opcional para el elemento nativo de TabBar de UIKit.
     // 中文：为 UIKit 原生 TabBar 项目提供可选的位图图标。
@@ -40,6 +42,7 @@ public extension PTTabBarItemContent {
     // 中文：保持自定义内容兼容；非位图内容由 UIKit 使用安全兜底图标。
     var systemImage: UIImage? { nil }
     var systemSelectedImage: UIImage? { nil }
+    func applyTabBarAppearance(_ appearance: PTTabBarAppearance) {}
 }
 
 @MainActor
@@ -511,6 +514,76 @@ final public class PTTabBarView: UIView {
         setupCenterButton()
     }
 
+    /// Replace the captured appearance without rebuilding items, controllers or callbacks.
+    /// Explicit media adoption is opt-in to preserve independently themed custom content.
+    public func applyAppearance(_ appearance: PTTabBarAppearance,
+                                adoptMediaAppearance: Bool = false,
+                                resetCenterTitleOverride: Bool = false) {
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        removeClassicScrollFallback()
+        uninstallDynamicSurface()
+        let previousContainer = glassBackgroundView.superview != nil
+        appearanceSnapshot = appearance
+        if resetCenterTitleOverride { centerTitleOverride = nil }
+
+        if previousContainer != usesGlassSurfaceContainer {
+            for stack in [leftStackView, rightStackView] {
+                stack.snp.removeConstraints()
+                stack.removeFromSuperview()
+            }
+            sharedSelectionMaskView.removeFromSuperview()
+            if usesGlassSurfaceContainer {
+                setupGlassEffect()
+                sendSubviewToBack(glassBackgroundView)
+            } else {
+                glassBackgroundView.snp.removeConstraints()
+                glassBackgroundView.removeFromSuperview()
+                glassBackgroundView.effect = nil
+            }
+            let parent = usesGlassSurfaceContainer ? glassBackgroundView.contentView : self
+            for stack in [leftStackView, rightStackView] { parent.addSubview(stack) }
+            bringSubviewToFront(centerButton)
+            bringSubviewToFront(centerNameLabel)
+        }
+
+        if appearance.layout.tabSelectedMetail {
+            setupSharedSelectionMask()
+        } else {
+            sharedSelectionMaskView.removeFromSuperview()
+            sharedSelectionMaskView.frame = .zero
+        }
+        centerButton.backgroundColor = appearance.layout.tabbarCenterBGColor
+        centerNameLabel.text = centerTitle
+        centerNameLabel.textColor = appearance.layout.tabbarCenterNameColor
+        PTUIAccessibility.applyDynamicType(to: centerNameLabel, font: appearance.layout.tabbarCenterNameFont)
+        centerButton.accessibilityLabel = centerTitle.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : centerTitle
+        for item in items { item.applyAppearance(appearance, adoptMediaAppearance: adoptMediaAppearance) }
+        if adoptMediaAppearance { centerContent?.applyTabBarAppearance(appearance) }
+
+        lastHorizontalMetrics = nil
+        lastHorizontalInsets = nil
+        lastRowInsets = nil
+        lastCenterButtonSize = nil
+        lastRailBounds = nil
+        lastMinimizedMediaSize = nil
+        setupShadow()
+        selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
+        updateVisualAppearance()
+        if minimizedCenterView.superview != nil {
+            if glassBackgroundView.superview != nil {
+                glassBackgroundView.snp.remakeConstraints { $0.edges.equalToSuperview() }
+            }
+            sharedSelectionMaskView.alpha = 0
+            bringSubviewToFront(minimizedCenterView)
+        } else {
+            sharedSelectionMaskView.alpha = 1
+            applyAdaptiveAxisLayout()
+        }
+        setNeedsLayout()
+        superview?.setNeedsLayout()
+    }
+
     private func setupGlassEffect() {
 
         let tabContainerHeight = horizontalMetrics.surfaceHeight
@@ -530,9 +603,7 @@ final public class PTTabBarView: UIView {
                 $0.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
             }
 
-            if appearanceSnapshot.layout.tab26Mode {
-                glassBackgroundView.layer.cornerRadius = tabContainerHeight / 2
-            }
+            glassBackgroundView.layer.cornerRadius = appearanceSnapshot.layout.tab26Mode ? tabContainerHeight / 2 : 0
             glassBackgroundView.layer.cornerCurve = .continuous
 
             // 细边框
@@ -548,11 +619,10 @@ final public class PTTabBarView: UIView {
             ]
             highlightLayer.startPoint = CGPoint(x: 0.5, y: 0)
             highlightLayer.endPoint = CGPoint(x: 0.5, y: 1)
-            if appearanceSnapshot.layout.tab26Mode {
-                highlightLayer.cornerRadius = tabContainerHeight / 2
+            highlightLayer.cornerRadius = glassBackgroundView.layer.cornerRadius
+            if highlightLayer.superlayer !== glassBackgroundView.layer {
+                glassBackgroundView.layer.addSublayer(highlightLayer)
             }
-
-            glassBackgroundView.layer.addSublayer(highlightLayer)
         }
     }
 
@@ -625,6 +695,9 @@ final public class PTTabBarView: UIView {
             layer.shadowOpacity = 0.12
             layer.shadowRadius = 30
             layer.shadowOffset = CGSize(width: 0, height: 12)
+        } else {
+            layer.shadowOpacity = 0
+            layer.shadowPath = nil
         }
     }
 
@@ -684,6 +757,11 @@ final public class PTTabBarView: UIView {
                 let radius = min(glassBackgroundView.bounds.width, glassBackgroundView.bounds.height) / 2
                 glassBackgroundView.layer.cornerRadius = radius
                 highlightLayer.cornerRadius = radius
+            }
+            if adaptiveAxis == .horizontalClassic, !appearanceSnapshot.layout.tab26Mode,
+               minimizedCenterView.superview == nil {
+                glassBackgroundView.layer.cornerRadius = 0
+                highlightLayer.cornerRadius = 0
             }
             if highlightLayer.frame != glassBackgroundView.bounds {
                 highlightLayer.frame = glassBackgroundView.bounds
@@ -1720,11 +1798,13 @@ final public class PTTabBarView: UIView {
         selectionFusionView.isUserInteractionEnabled = false
         selectionTrailView.isUserInteractionEnabled = false
         selectionTrailView.isHidden = true
-        sharedSelectionMaskView.addSubview(selectionFusionView)
-        selectionFusionView.snp.makeConstraints { $0.edges.equalToSuperview() }
-        selectionFusionView.contentView.addSubview(selectionTrailView)
-        selectionFusionView.contentView.addSubview(sharedMaskGlassView)
-        sharedMaskGlassView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        if selectionFusionView.superview !== sharedSelectionMaskView {
+            sharedSelectionMaskView.addSubview(selectionFusionView)
+            selectionFusionView.snp.makeConstraints { $0.edges.equalToSuperview() }
+            selectionFusionView.contentView.addSubview(selectionTrailView)
+            selectionFusionView.contentView.addSubview(sharedMaskGlassView)
+            sharedMaskGlassView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        }
         refreshSelectionMaterial()
         
         // 决定父图层：如果主容器有毛玻璃，插在毛玻璃的 contentView 最底层；否则插在 self 最底层
