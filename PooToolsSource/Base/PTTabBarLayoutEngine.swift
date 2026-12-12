@@ -11,6 +11,40 @@ import UIKit
 
 @MainActor
 enum PTTabBarLayoutEngine {
+    /// Resolve the horizontal bar from the owning host, not device family.
+    /// The floating gap is a portion of the actual safe area, never a second deduction.
+    struct HorizontalMetrics: Equatable {
+        let containerHeight: CGFloat
+        let surfaceHeight: CGFloat
+        let floatingGap: CGFloat
+        let classicSafeArea: CGFloat
+    }
+
+    static func horizontalMetrics(safeBottom: CGFloat, appearance: PTTabBarLayoutAppearance,
+                                  minimumRowHeight: CGFloat = 49) -> HorizontalMetrics {
+        let safe = safeBottom.isFinite ? max(0, safeBottom) : 0
+        let row = minimumRowHeight.isFinite ? max(44, minimumRowHeight) : 49
+        let configuredGap = appearance.tab26BottomSpacing.isFinite ? max(0, appearance.tab26BottomSpacing) : 0
+        let gap = appearance.tab26Mode ? min(safe, configuredGap) : 0
+        let total = row + safe
+        return .init(containerHeight: total, surfaceHeight: total - gap,
+                     floatingGap: gap, classicSafeArea: appearance.tab26Mode ? 0 : safe)
+    }
+
+    /// Fit media after resolving signed content insets; selection insets never affect this calculation.
+    static func fittedItemContent(preferred: CGSize, slot: CGSize, titleHeight: CGFloat,
+                                  spacing: CGFloat, offset: UIOffset) -> CGSize {
+        guard slot.width.isFinite, slot.height.isFinite, slot.width > 0, slot.height > 0 else {
+            return preferred
+        }
+        let translation = safeContentOffset(offset)
+        let title = titleHeight.isFinite ? max(0, titleHeight) : 0
+        let gap = spacing.isFinite ? max(0, spacing) : 0
+        let available = CGSize(width: max(0, slot.width - abs(translation.horizontal) * 2),
+                               height: max(0, slot.height - abs(translation.vertical) * 2 - title - gap))
+        return fittedSize(contentSize: preferred, inside: available)
+    }
+
     // G1: the existing layout engine consumes the shared projection, not a second geometry owner.
     static func slotProjection(ids: [String], selectedID: String?, rememberedID: String?,
                                input: PTTabBarProjectionInput) throws -> PTTabBarSlotProjection {
