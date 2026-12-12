@@ -200,6 +200,10 @@ final public class PTTabBarView: UIView {
     let glassBackgroundView = UIVisualEffectView()
     private let leftStackView = UIStackView()
     private let rightStackView = UIStackView()
+    private let classicScrollView = UIScrollView()
+    private let classicScrollRow = UIView()
+    private var lastScrollGeometry: CGRect?
+    public var usesScrollableFallback: Bool { classicScrollView.superview != nil }
     private var centerButton = UIView()
     private let centerEffectView = UIVisualEffectView()
     private var centerContent:PTTabBarItemContent?
@@ -510,7 +514,7 @@ final public class PTTabBarView: UIView {
                                         style: appearanceSnapshot.visualStyle.coreStyle,
                                         blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                         fallbackColor: .secondarySystemBackground)
-            glassBackgroundView.clipsToBounds = true
+            updateGlassOpticalClipping()
             addSubview(glassBackgroundView)
             
             glassBackgroundView.snp.makeConstraints {
@@ -544,6 +548,16 @@ final public class PTTabBarView: UIView {
 
             glassBackgroundView.layer.addSublayer(highlightLayer)
         }
+    }
+
+    private func updateGlassOpticalClipping() {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *), glassBackgroundView.effect is UIGlassEffect {
+            glassBackgroundView.clipsToBounds = false
+            return
+        }
+        #endif
+        glassBackgroundView.clipsToBounds = true
     }
 
     private func setupStackView() {
@@ -650,6 +664,7 @@ final public class PTTabBarView: UIView {
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
             return
         }
+        refreshClassicScrollFallback()
         if usesGlassSurfaceContainer {
             if adaptiveAxis == .verticalEdge, !bounds.isEmpty {
                 // English: A vertical rail needs a full-height glass surface so its items are not compressed into the classic bar height.
@@ -684,6 +699,7 @@ final public class PTTabBarView: UIView {
         lastRailBounds = nil
         cancelSelectionPreview()
         interruptSelectionAnimation()
+        removeClassicScrollFallback()
         adaptiveAxis = axis
         items.forEach { $0.setAdaptiveAxis(axis) }
         if minimizedCenterView.superview == nil { applyAdaptiveAxisLayout() }
@@ -698,6 +714,7 @@ final public class PTTabBarView: UIView {
         if let index = minimizedItemIndex, items.indices.contains(index) {
             toggleMinimize(isMinimized: false, selectedIndex: index)
         }
+        removeClassicScrollFallback()
         uninstallDynamicSurface()
         dynamicConfigs = configs
         dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
@@ -811,6 +828,13 @@ final public class PTTabBarView: UIView {
             $0.alignment = .fill
         }
         items.forEach { $0.setAdaptiveAxis(adaptiveAxis) }
+        if usesScrollableFallback {
+            if !vertical && layoutStyle == .normal {
+                updateClassicScrollGeometry()
+                return
+            }
+            removeClassicScrollFallback()
+        }
 
         if vertical {
             if layoutStyle == .centerRaised && !centerButton.isHidden {
@@ -881,6 +905,101 @@ final public class PTTabBarView: UIView {
                 $0.left.equalTo(self.centerButton.snp.right)
             }
         }
+    }
+
+    /// Narrow-window fallback is intentionally limited to ordinary horizontal tabs.
+    /// It never overrides an enabled Overflow projection or a center action.
+    private func refreshClassicScrollFallback() {
+        let policy = appearanceSnapshot.layout.adaptiveConfiguration
+        let required = CGFloat(items.count) * effectiveTouchTarget
+        let available = max(0, bounds.width - surfaceSideInsets.total)
+        let needsScroll = policy.adapts && policy.allowsScrollableFallback &&
+            adaptiveAxis == .horizontalClassic && layoutStyle == .normal &&
+            dynamicSurface == nil && bounds.width > 0 && required > available + 0.5
+        if !needsScroll {
+            if usesScrollableFallback {
+                removeClassicScrollFallback()
+                applyAdaptiveAxisLayout()
+            }
+            return
+        }
+        if !usesScrollableFallback {
+            cancelSelectionPreview()
+            interruptSelectionAnimation()
+            let parent = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
+            leftStackView.snp.removeConstraints()
+            leftStackView.removeFromSuperview()
+            classicScrollView.showsHorizontalScrollIndicator = false
+            classicScrollView.showsVerticalScrollIndicator = false
+            classicScrollView.alwaysBounceHorizontal = false
+            classicScrollView.contentInsetAdjustmentBehavior = .never
+            classicScrollView.clipsToBounds = true
+            parent.addSubview(classicScrollView)
+            classicScrollView.addSubview(classicScrollRow)
+            classicScrollRow.addSubview(leftStackView)
+            leftStackView.snp.makeConstraints { $0.edges.equalToSuperview() }
+            if appearanceSnapshot.layout.tabSelectedMetail {
+                classicScrollRow.insertSubview(sharedSelectionMaskView, at: 0)
+            }
+            lastScrollGeometry = nil
+            updateClassicScrollGeometry()
+            classicScrollView.layoutIfNeeded()
+            revealSelectedScrollableTab(animated: false)
+        } else {
+            updateClassicScrollGeometry()
+        }
+    }
+
+    private func updateClassicScrollGeometry() {
+        guard usesScrollableFallback else { return }
+        let left = usesGlassSurfaceContainer ? 0 : surfaceSideInsets.left
+        let right = usesGlassSurfaceContainer ? 0 : surfaceSideInsets.right
+        let top = classicRowTopInset
+        let bottom = classicRowBottomInset
+        let required = max(CGFloat(items.count) * effectiveTouchTarget, bounds.width - surfaceSideInsets.total)
+        let signature = CGRect(x: left, y: top, width: required, height: bottom)
+        // Right inset is derived from the geometry and also changes the viewport;
+        // keep it separately encoded by updating when the host signature changes.
+        if lastScrollGeometry == signature && abs(classicScrollView.frame.maxX -
+            (classicScrollView.superview?.bounds.width ?? bounds.width) + right) < 0.5 { return }
+        lastScrollGeometry = signature
+        classicScrollView.snp.remakeConstraints {
+            $0.left.equalToSuperview().offset(left)
+            $0.right.equalToSuperview().inset(right)
+            $0.top.equalToSuperview().offset(top)
+            $0.bottom.equalToSuperview().inset(bottom)
+        }
+        classicScrollRow.snp.remakeConstraints {
+            $0.edges.equalTo(classicScrollView.contentLayoutGuide)
+            $0.height.equalTo(classicScrollView.frameLayoutGuide)
+            $0.width.equalTo(required)
+        }
+    }
+
+    private func removeClassicScrollFallback() {
+        guard usesScrollableFallback else { return }
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        leftStackView.snp.removeConstraints()
+        leftStackView.removeFromSuperview()
+        let parent = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
+        parent.addSubview(leftStackView)
+        if appearanceSnapshot.layout.tabSelectedMetail {
+            parent.insertSubview(sharedSelectionMaskView, at: 0)
+        }
+        classicScrollRow.snp.removeConstraints()
+        classicScrollRow.removeFromSuperview()
+        classicScrollView.snp.removeConstraints()
+        classicScrollView.removeFromSuperview()
+        classicScrollView.contentOffset = .zero
+        lastScrollGeometry = nil
+    }
+
+    func revealSelectedScrollableTab(animated: Bool) {
+        guard usesScrollableFallback, items.indices.contains(currentIndex) else { return }
+        classicScrollView.layoutIfNeeded()
+        let rect = items[currentIndex].convert(items[currentIndex].bounds, to: classicScrollView)
+        classicScrollView.scrollRectToVisible(rect, animated: animated && !UIAccessibility.isReduceMotionEnabled)
     }
 
     private func normalCaseStack(configs: [PTTabBarItemConfig]) {
@@ -1094,6 +1213,7 @@ final public class PTTabBarView: UIView {
             if dynamicMenuOpen { closeDynamicMenu(animated: false) }
         }
         if dynamicSurface == nil {
+            removeClassicScrollFallback()
             let surface = PTTabBarDynamicSurface(frame: .zero)
             surface.applyMaterial(style: appearanceSnapshot.visualStyle.coreStyle)
             surface.onAction = { [weak self] in
@@ -1330,6 +1450,7 @@ final public class PTTabBarView: UIView {
     }
 
     var selectionDragIndices: [Int] {
+        if usesScrollableFallback { return [] }
         if dynamicSurface != nil {
             return dynamicVisibleIndices.filter { $0 != dynamicRepresentativeIndex }
         }
@@ -1425,6 +1546,8 @@ final public class PTTabBarView: UIView {
         cancelSelectionPreview()
         interruptSelectionAnimation()
         if isMinimized {
+            removeClassicScrollFallback()
+            applyAdaptiveAxisLayout()
             uninstallDynamicSurface()
             sharedSelectionMaskView.alpha = 0
             addSubview(minimizedCenterView)
@@ -1483,7 +1606,7 @@ final public class PTTabBarView: UIView {
         sharedSelectionMaskView.isUserInteractionEnabled = false
         selectionFusionView.isUserInteractionEnabled = false
         selectionTrailView.isUserInteractionEnabled = false
-        selectionTrailView.alpha = 0
+        selectionTrailView.isHidden = true
         sharedSelectionMaskView.addSubview(selectionFusionView)
         selectionFusionView.snp.makeConstraints { $0.edges.equalToSuperview() }
         selectionFusionView.contentView.addSubview(selectionTrailView)
@@ -1505,6 +1628,7 @@ final public class PTTabBarView: UIView {
                                     style: appearanceSnapshot.visualStyle.coreStyle,
                                     blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                     fallbackColor: .secondarySystemBackground)
+            updateGlassOpticalClipping()
         }
         centetButtonEffect()
         refreshSelectionMaterial()
