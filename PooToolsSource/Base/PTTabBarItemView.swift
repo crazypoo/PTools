@@ -104,10 +104,17 @@ final public class PTTabBarItemView: UIControl {
             gap = min(gap, available)
         }
         if contentStackView.spacing != gap { contentStackView.spacing = gap }
-        for (constraint, limit) in [(titleWidthConstraint, bounds.width), (titleHeightConstraint, bounds.height)] {
-            guard let constraint else { continue }
-            let value = max(0, limit)
-            let active = policy.adapts && value > 0
+        if let constraint = titleWidthConstraint {
+            let value = max(0, bounds.width)
+            let active = policy.adapts && value > 0 && !hidden
+            if constraint.constant != value { constraint.constant = value }
+            if constraint.isActive != active { constraint.isActive = active }
+        }
+        if let constraint = titleHeightConstraint {
+            // Preserve the actual font line before breaking the soft group
+            // alignment, even if the custom media has required dimensions.
+            let value = min(max(0, bounds.height), ceil(titleLabel.font.lineHeight))
+            let active = policy.adapts && value > 0 && !hidden
             if constraint.constant != value { constraint.constant = value }
             if constraint.isActive != active { constraint.isActive = active }
         }
@@ -258,7 +265,7 @@ final public class PTTabBarItemView: UIControl {
             let constraint = titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 0)
             constraint.priority = .init(999)
             titleWidthConstraint = constraint
-            let height = titleLabel.heightAnchor.constraint(lessThanOrEqualToConstant: 0)
+            let height = titleLabel.heightAnchor.constraint(equalToConstant: 0)
             height.priority = .init(999)
             titleHeightConstraint = height
             titleLabel.clipsToBounds = true
