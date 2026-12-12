@@ -201,15 +201,22 @@ final public class PTTabBarView: UIView {
     private let leftStackView = UIStackView()
     private let rightStackView = UIStackView()
     private var centerButton = UIView()
+    private let centerEffectView = UIVisualEffectView()
     private var centerContent:PTTabBarItemContent?
+    private var centerTitleOverride: String?
+    private var minimizedItemIndex: Int?
+    private var lastMinimizedMediaSize: CGSize?
     private let highlightLayer = CAGradientLayer()
     
     public var centerTitle:String {
         get {
-            appearanceSnapshot.layout.tabbarCenterName
+            centerTitleOverride ?? appearanceSnapshot.layout.tabbarCenterName
         }
         set {
+            centerTitleOverride = newValue
             centerNameLabel.text = newValue
+            centerNameLabel.isHidden = newValue.isEmpty || adaptiveAxis == .verticalEdge || !hasCenterAction
+            setNeedsLayout()
         }
     }
     
@@ -542,34 +549,33 @@ final public class PTTabBarView: UIView {
         centerButton.layer.shadowOpacity = 0.2
         centerButton.layer.shadowRadius = 20
         centerButton.layer.shadowOffset = CGSize(width: 0, height: 10)
-        let tap = UITapGestureRecognizer { sender in
-            self.didTapCenter?()
+        let tap = UITapGestureRecognizer { [weak self] _ in
+            self?.didTapCenter?()
         }
         centerButton.addGestureRecognizer(tap)
     }
     
     private func centetButtonEffect() {
-        let effectView = UIVisualEffectView()
-        if usesGlassSurfaceContainer || appearanceSnapshot.layout.tabbarCenterMetail {
-            PTVisualStyleResolver.apply(to: effectView,
-                                        style: appearanceSnapshot.visualStyle.coreStyle,
-                                        blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
-                                        fallbackColor: .secondarySystemBackground)
-        } else {
-            effectView.effect = nil
-            effectView.backgroundColor = .clear
+        guard appearanceSnapshot.layout.tabbarCenterMetail else {
+            centerEffectView.removeFromSuperview()
+            return
         }
+        PTVisualStyleResolver.apply(to: centerEffectView, style: appearanceSnapshot.visualStyle.coreStyle,
+                                    blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
+                                    fallbackColor: appearanceSnapshot.layout.tabbarCenterBGColor)
+        centerEffectView.isUserInteractionEnabled = false
+        centerEffectView.clipsToBounds = true
+        centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
+        centerEffectView.layer.cornerCurve = .continuous
+        if centerEffectView.superview !== centerButton {
+            centerButton.insertSubview(centerEffectView, at: 0)
+            centerEffectView.snp.makeConstraints { $0.edges.equalToSuperview() }
+        }
+    }
 
-        if usesGlassSurfaceContainer && appearanceSnapshot.layout.tabbarCenterMetail {
-            effectView.clipsToBounds = true
-            centerButton.addSubview(effectView)
-            effectView.snp.makeConstraints { make in
-                make.edges.equalToSuperview()
-            }
-            
-            effectView.layer.cornerRadius = resolvedCenterButtonSize / 2
-            effectView.layer.cornerCurve = .continuous
-        }
+    private var resolvedCenterInsideOffset: CGFloat {
+        min(PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarCenterInsideOffset),
+            max(0, resolvedCenterButtonSize / 2))
     }
 
     private func setupShadow() {
@@ -602,9 +608,21 @@ final public class PTTabBarView: UIView {
             lastRailBounds = bounds.size
             if layoutStyle == .centerRaised {
                 centerButton.layer.cornerRadius = resolvedCenterButtonSize / 2
+                centerEffectView.layer.cornerRadius = resolvedCenterButtonSize / 2
+                if let content = centerContent?.view, content.superview === centerButton {
+                    content.snp.updateConstraints { $0.edges.equalToSuperview().inset(resolvedCenterInsideOffset) }
+                }
             }
             cancelSelectionPreview()
             applyAdaptiveAxisLayout()
+        }
+        if minimizedCenterView.superview != nil {
+            if let index = minimizedItemIndex { moveMinimizedContent(to: index) }
+            let radius = min(bounds.width, bounds.height) / 2
+            glassBackgroundView.layer.cornerRadius = radius
+            highlightLayer.cornerRadius = radius
+            highlightLayer.frame = glassBackgroundView.bounds
+            return
         }
         refreshDynamicProjection()
         if dynamicSurface != nil {
@@ -644,9 +662,10 @@ final public class PTTabBarView: UIView {
         lastHorizontalMetrics = nil
         lastRailBounds = nil
         cancelSelectionPreview()
+        interruptSelectionAnimation()
         adaptiveAxis = axis
         items.forEach { $0.setAdaptiveAxis(axis) }
-        applyAdaptiveAxisLayout()
+        if minimizedCenterView.superview == nil { applyAdaptiveAxisLayout() }
         setNeedsLayout()
     }
 
@@ -654,6 +673,10 @@ final public class PTTabBarView: UIView {
                       layoutStyle: PTTabBarLayoutStyle = .normal,
                       centerContent:PTTabBarItemContent? = nil) {
         cancelSelectionPreview()
+        interruptSelectionAnimation()
+        if let index = minimizedItemIndex, items.indices.contains(index) {
+            toggleMinimize(isMinimized: false, selectedIndex: index)
+        }
         uninstallDynamicSurface()
         dynamicConfigs = configs
         dynamicBadges.reconcile(ids: configs.map(\.dynamicIdentity))
@@ -681,7 +704,7 @@ final public class PTTabBarView: UIView {
                 centerButton.isHidden = false
                 centerButton.addSubviews([findBig])
                 findBig.snp.remakeConstraints { make in
-                    make.edges.equalToSuperview().inset(appearanceSnapshot.layout.tabbarCenterInsideOffset)
+                    make.edges.equalToSuperview().inset(resolvedCenterInsideOffset)
                 }
 
                 let midIndex = configs.count / 2
@@ -720,7 +743,7 @@ final public class PTTabBarView: UIView {
                 centerNameLabel.snp.remakeConstraints { make in
                     make.left.right.equalTo(self.centerButton)
                     make.top.equalTo(self.centerButton.snp.bottom).offset(appearanceSnapshot.layout.tabbarCenterNameContentSpacing)
-                    make.bottom.greaterThanOrEqualTo(self.rightStackView)
+                    make.bottom.lessThanOrEqualTo(self.rightStackView).priority(999)
                 }
                 
                 rightStackView.snp.remakeConstraints {
@@ -803,7 +826,7 @@ final public class PTTabBarView: UIView {
             return
         }
 
-        centerNameLabel.isHidden = centerTitle.isEmpty
+        centerNameLabel.isHidden = centerTitle.isEmpty || layoutStyle == .normal || centerButton.isHidden
         if layoutStyle == .normal || centerButton.isHidden {
             rightStackView.isHidden = true
             centerButton.isHidden = true
@@ -1257,7 +1280,7 @@ final public class PTTabBarView: UIView {
         if let centerContent, layoutStyle == .centerRaised {
             centerButton.addSubview(centerContent.view)
             centerContent.view.snp.remakeConstraints { make in
-                make.edges.equalToSuperview().inset(appearanceSnapshot.layout.tabbarCenterInsideOffset)
+                make.edges.equalToSuperview().inset(resolvedCenterInsideOffset)
             }
             centerButton.isHidden = false
             centerContent.setSelected(true, animated: false)
@@ -1332,85 +1355,84 @@ final public class PTTabBarView: UIView {
         return super.hitTest(point, with: event)
     }
     
-    // 🌟 新增：处理最小化/正常状态的内部 UI 切换
+    /// Mini owns exactly one live media view; repeated minimize/resize is idempotent.
+    func moveMinimizedContent(to index: Int) {
+        guard items.indices.contains(index), minimizedCenterView.superview != nil else { return }
+        if let previous = minimizedItemIndex, previous != index, items.indices.contains(previous) {
+            items[previous].restoreIconLayout()
+            lastMinimizedMediaSize = nil
+        }
+        let item = items[index]
+        let icon = item.imageContent
+        let preferred = item.preferredContentSize
+        if icon.superview !== minimizedCenterView {
+            icon.snp.removeConstraints()
+            item.detachContentForMinimize()
+            minimizedCenterView.addSubview(icon)
+            lastMinimizedMediaSize = nil
+        }
+        minimizedItemIndex = index
+        let configured = PTTabBarLayoutEngine.validSpacing(appearanceSnapshot.layout.tabbarMiniSize)
+        let measured = minimizedCenterView.bounds.size
+        let width = measured.width > 0 ? min(measured.width, configured) : configured
+        let height = measured.height > 0 ? min(measured.height, configured) : configured
+        let fitted = PTTabBarLayoutEngine.fittedSize(contentSize: preferred, inside: CGSize(width: width, height: height))
+        if lastMinimizedMediaSize != fitted {
+            lastMinimizedMediaSize = fitted
+            icon.snp.remakeConstraints { make in
+                make.center.equalToSuperview()
+                make.size.equalTo(fitted)
+            }
+        }
+        if icon.badge != nil, measured.width > 4, measured.height > 4 {
+            let policy = appearanceSnapshot.layout.adaptiveConfiguration
+            let region = policy.adapts && policy.allowsBadgeRepositioning
+                ? minimizedCenterView.convert(minimizedCenterView.bounds.insetBy(dx: 2, dy: 2), to: icon) : nil
+            icon.layoutTabBarBadge(in: region, allowsCompression: policy.adapts && policy.allowsBadgeCompression,
+                                  direction: effectiveUserInterfaceLayoutDirection)
+        }
+    }
+
     public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {
-        guard selectedIndex >= 0 && selectedIndex < items.count else { return }
+        guard items.indices.contains(selectedIndex) else { return }
+        if isMinimized == (minimizedCenterView.superview != nil) {
+            if isMinimized { moveMinimizedContent(to: selectedIndex) }
+            return
+        }
         cancelSelectionPreview()
         interruptSelectionAnimation()
-        if isMinimized { uninstallDynamicSurface() }
-        let selectedItem = items[selectedIndex]
-        let circleRadius: CGFloat = appearanceSnapshot.layout.tabbarMiniSize / 2
-
         if isMinimized {
-            sharedSelectionMaskView.alpha = 0 // 🌟 最小化时隐藏共享游标
-            // 1. 偷天换日：将当前选中的 Icon 转移到最小化容器中
-            let iconView = selectedItem.imageContent
-            selectedItem.detachContentForMinimize()
-            minimizedCenterView.addSubview(iconView)
-            let fallbackSize = max(appearanceSnapshot.layout.tabbarMiniSize, 0)
-            let availableSize = minimizedCenterView.bounds.size.width > 0 && minimizedCenterView.bounds.size.height > 0
-                ? minimizedCenterView.bounds.size
-                : CGSize(width: fallbackSize, height: fallbackSize)
-            let fittedSize = PTTabBarLayoutEngine.fittedSize(contentSize: selectedItem.resolvedContentSize,
-                                                              inside: availableSize)
-            iconView.snp.remakeConstraints { make in
-                make.center.equalToSuperview()
-                make.size.equalTo(fittedSize)
-            }
-
+            uninstallDynamicSurface()
+            sharedSelectionMaskView.alpha = 0
             addSubview(minimizedCenterView)
-            minimizedCenterView.snp.makeConstraints { make in
-                make.edges.equalToSuperview()
-            }
-
-            // 2. 隐藏其他普通状态的 UI（使用 alpha 隐藏，防止破坏 StackView 结构）
+            minimizedCenterView.snp.remakeConstraints { $0.edges.equalToSuperview() }
+            moveMinimizedContent(to: selectedIndex)
             leftStackView.alpha = 0
             rightStackView.alpha = 0
             centerButton.alpha = 0
             centerNameLabel.alpha = 0
-
-            // 3. ✅ 修复点 2：安全校验。只有当配置允许展示毛玻璃且它已在视图树中，才去更新约束
             if glassBackgroundView.superview != nil {
-                glassBackgroundView.snp.remakeConstraints { make in
-                    make.edges.equalToSuperview()
-                }
-                glassBackgroundView.layer.cornerRadius = circleRadius
-                highlightLayer.cornerRadius = circleRadius
+                glassBackgroundView.snp.remakeConstraints { $0.edges.equalToSuperview() }
             }
         } else {
-            // 1. 物归原主：恢复 Icon 到原本的 ItemView 中
-            selectedItem.restoreIconLayout() // 调用我们在步骤 1 写的恢复方法
-
+            if let previous = minimizedItemIndex, items.indices.contains(previous) {
+                items[previous].restoreIconLayout()
+            }
+            minimizedItemIndex = nil
+            lastMinimizedMediaSize = nil
             minimizedCenterView.removeFromSuperview()
-
-            // 2. 恢复普通 UI 的显示
             leftStackView.alpha = 1
             rightStackView.alpha = 1
             centerButton.alpha = 1
             centerNameLabel.alpha = 1
-
-            // 3. ✅ 安全校验：恢复毛玻璃背景的正常约束
-            if glassBackgroundView.superview != nil {
-                let tabContainerHeight = horizontalMetrics.surfaceHeight
-                glassBackgroundView.snp.remakeConstraints { make in
-                    make.top.equalToSuperview()
-                    make.left.equalToSuperview().offset(surfaceSideInsets.left)
-                    make.right.equalToSuperview().inset(surfaceSideInsets.right)
-                    make.bottom.equalToSuperview().inset(actualRowInsets.floatingGap)
-                }
-                let normalRadius = appearanceSnapshot.layout.tab26Mode ? tabContainerHeight / 2 : 0
-                glassBackgroundView.layer.cornerRadius = normalRadius
-                highlightLayer.cornerRadius = normalRadius
-            }
-            
-            sharedSelectionMaskView.alpha = 1 // 🌟 展开时恢复共享游标
+            sharedSelectionMaskView.alpha = 1
+            lastHorizontalMetrics = nil
+            lastRailBounds = nil
+            applyAdaptiveAxisLayout()
             setNeedsLayout()
-            DispatchQueue.main.async {
-                self.updateSelectionMaskFrame(to: self.currentIndex, animated: false)
-            }
         }
     }
-    
+
     @objc private func handleMinimizedSingleTap() {
         // 当点击左下角的小圆圈时，相当于点击了当前选中的 Item
         select(currentIndex)
@@ -1461,6 +1483,7 @@ final public class PTTabBarView: UIView {
                                     blurStyle: appearanceSnapshot.layout.tab26Mode ? .systemUltraThinMaterial : .systemMaterial,
                                     fallbackColor: .secondarySystemBackground)
         }
+        centetButtonEffect()
         refreshSelectionMaterial()
     }
 }
@@ -1483,6 +1506,7 @@ public extension PTTabBarView {
     func reloadItem(at index: Int) {
         guard items.indices.contains(index) else { return }
         items[index].isSelectedItem = index == currentIndex
+        items[index].applySelectionAppearance(force: true)
         items[index].setNeedsLayout()
         setNeedsLayout()
     }
