@@ -306,4 +306,72 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         XCTAssertFalse(bar.selectionTransitionPending)
     }
 
+
+    @MainActor
+    private final class ReentrantContent: PTTabBarItemContent {
+        let view = UIView()
+        var onSelection: ((Bool) -> Void)?
+        func setSelected(_ selected: Bool, animated: Bool) {
+            onSelection?(selected)
+        }
+    }
+
+    func testCustomContentReentryKeepsLatestSelection() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                tabSelectedMetail: true, selectionAnimationConfiguration: motion)))
+        let contents = (0..<3).map { _ in ReentrantContent() }
+        bar.setup(configs: contents.enumerated().map { index, content in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: content, viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        contents[1].onSelection = { [weak bar] selected in
+            if selected { bar?.select(2) }
+        }
+        bar.select(1)
+        XCTAssertEqual(bar.currentIndex, 2)
+        XCTAssertEqual(bar.items.indices.filter { bar.items[$0].isSelectedItem }, [2])
+        XCTAssertEqual(events, [2])
+        XCTAssertFalse(bar.selectionTransitionPending)
+    }
+
+    func testAxisAndMiniTransitionsInvalidatePreviewWithoutCallbacks() {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        motion.allowsInteractiveDragging = true
+        motion.allowsHapticFeedback = false
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 0, width: 390, height: 70),
+            appearance: PTTabBarAppearance(layout: PTTabBarLayoutAppearance(
+                tabSelectedMetail: true, selectionAnimationConfiguration: motion)))
+        bar.setup(configs: (0..<3).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: "Tab \(index)",
+                content: ProbeContent(), viewController: UIViewController())
+        })
+        bar.invalidateLayout()
+        var events: [Int] = []
+        bar.didSelectIndex = { events.append($0) }
+        bar.selectionPreviewIndex = 2
+        bar.frame.size = CGSize(width: 64, height: 320)
+        bar.setAdaptiveAxis(.verticalEdge)
+        bar.invalidateLayout()
+        bar.finishSelectionPreview(at: 2, velocity: 500)
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertEqual(bar.currentIndex, 0)
+        XCTAssertTrue(events.isEmpty)
+        bar.selectionPreviewIndex = 1
+        bar.toggleMinimize(isMinimized: true, selectedIndex: 0)
+        bar.finishSelectionPreview(at: 1, velocity: 500)
+        XCTAssertNil(bar.selectionPreviewIndex)
+        XCTAssertEqual(bar.currentIndex, 0)
+        XCTAssertTrue(events.isEmpty)
+        bar.toggleMinimize(isMinimized: false, selectedIndex: 0)
+        bar.invalidateLayout()
+        XCTAssertEqual(bar.items.indices.filter { bar.items[$0].isSelectedItem }, [0])
+    }
+
 }
