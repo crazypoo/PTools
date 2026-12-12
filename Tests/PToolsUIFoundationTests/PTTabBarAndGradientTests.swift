@@ -237,6 +237,40 @@ final class PTTabBarAndGradientTests: XCTestCase {
         for index in media.indices { XCTAssertTrue(bar.items[index].imageContent === media[index]) }
     }
 
+    func testAdaptivePreviewCapturesGeometryAtCommonWidths() {
+        let host = UIView(frame: CGRect(x: 0, y: 0, width: 420, height: 120))
+        host.backgroundColor = .systemBackground
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.style = .none
+        let layout = PTTabBarLayoutAppearance(tab26Mode: true, tabSelectedMetail: true,
+            tabSelectedMetailColor: .systemPink, selectionAnimationConfiguration: motion)
+        let bar = PTTabBarView(frame: CGRect(x: 0, y: 20, width: 320, height: 68),
+            appearance: PTTabBarAppearance(layout: layout))
+        host.addSubview(bar)
+        bar.setup(configs: (0..<4).map { index in
+            PTTabBarItemConfig(identifier: String(index), title: ["Home", "List", "Cart", "Profile"][index],
+                content: PTTabBarImageContent(normal: UIImage(systemName: "house") ?? UIImage()),
+                viewController: UIViewController())
+        })
+        bar.badge(index: 2, content: .number(120))
+        bar.badge(index: 3, content: .text("new"))
+        for width: CGFloat in [240, 320, 390] {
+            bar.frame = CGRect(x: (host.bounds.width - width) / 2, y: 20, width: width, height: 68)
+            bar.invalidateLayout()
+            host.layoutIfNeeded()
+            XCTAssertEqual(bar.items.count, 4)
+            XCTAssertTrue(bar.items.allSatisfy { $0.bounds.width >= 0 && $0.bounds.height >= 0 })
+            let image = UIGraphicsImageRenderer(bounds: host.bounds).image { context in
+                // Geometry snapshot, not a claim of native optical pixel parity.
+                host.layer.render(in: context.cgContext)
+            }
+            let attachment = XCTAttachment(image: image)
+            attachment.name = "TabBar-adaptive-geometry-\(Int(width))pt"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
     func testTabBarImageContentExposesNativeImages() {
         guard let normal = UIImage(systemName: "house"),
               let selected = UIImage(systemName: "house.fill") else {
