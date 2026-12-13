@@ -8,6 +8,7 @@
 
 import Foundation
 import AVFoundation
+import ObjectiveC
 #if canImport(PToolsCore)
 import PToolsCore
 #endif
@@ -20,116 +21,200 @@ import PToolsTransferCore
 // Core 媒体缓存共用的进度回调类型。
 public typealias FileDownloadProgress = @MainActor @Sendable (Int64, Int64, Double) -> Void
 
+/// Retain this handle for the entire asynchronous read or playback. Its
+/// lifetime, not a wall-clock TTL, protects the published cache file.
+@MainActor
+public final class PTAudioFileLease {
+    public let url: URL
+    fileprivate let id: UUID
+
+    fileprivate init(url: URL, id: UUID) {
+        self.url = url
+        self.id = id
+    }
+
+    deinit {
+        let id = id
+        Task { @MainActor in PTAudioCacheFileManager.shared.release(id) }
+    }
+}
+
 @MainActor
 public final class PTAudioCacheFileManager {
-
     public static let shared = PTAudioCacheFileManager()
 
-    // English: The audio file policy documents the bounded disk contract for this adapter.
-    // Español: La política de audio documenta el contrato de disco acotado de este adaptador.
-    // 中文：音频文件策略明确该适配器使用的有界磁盘契约。
-    fileprivate let cachePolicy = PTCachePolicy(namespace: "media.audio-file",
-                                                 diskLimit: 256 * 1024 * 1024,
-                                                 diskTarget: 192 * 1024 * 1024)
+    private let cachePolicy = PTCachePolicy(namespace: "media.audio-file",
+                                             diskLimit: 256 * 1024 * 1024,
+                                             diskTarget: 192 * 1024 * 1024)
     private let cacheDirectory: URL
+    private struct Subscriber {
+        let progress: FileDownloadProgress?
+        let completion: @MainActor (PTAudioFileLease?) -> Void
+    }
+    // Single MainActor owner of publication, reader reservations and eviction.
+    private var pending: [URL: [Subscriber]] = [:]
+    private var active: [UUID: URL] = [:]
+    private var trimDeferred = false
 
     private init() {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-        let directory = base.appendingPathComponent("PTAudio", isDirectory: true)
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        cacheDirectory = directory
+        cacheDirectory = base.appendingPathComponent("PTAudio", isDirectory: true)
+        try? FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
+        // Only our uniquely named, hidden staging files can be abandoned by a crash.
+        let files = (try? FileManager.default.contentsOfDirectory(at: cacheDirectory,
+            includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey, .contentModificationDateKey])) ?? []
+        for file in files where file.lastPathComponent.hasPrefix(".pt-audio-") {
+            guard let info = try? file.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .contentModificationDateKey]),
+                  info.isRegularFile == true, info.isSymbolicLink != true,
+                  let modified = info.contentModificationDate, Date().timeIntervalSince(modified) >= 86_400 else { continue }
+            try? FileManager.default.removeItem(at: file)
+        }
     }
 
-
-    // 同一个 URL → 同一个文件
     public func cacheFileURL(for url: URL) -> URL {
         let originalExt = url.pathExtension.lowercased()
         let ext = originalExt.isEmpty ? "m4a" : originalExt
-
-        let fileName =
-            (url.absoluteString.urlToUnicodeURLString() ?? url.absoluteString)
-            .md5
-
-        return cacheDirectory.appendingPathComponent("\(fileName).\(ext)")
+        let name = (url.absoluteString.urlToUnicodeURLString() ?? url.absoluteString).md5
+        return cacheDirectory.appendingPathComponent("\(name).\(ext)")
     }
 
-    /// 核心方法：拿到“可用的本地音频文件”
-    public func prepareLocalFile(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor (URL?) -> Void) {
-        // 本地文件直接返回
+    private func isUsable(_ url: URL) -> Bool {
+        guard url.isFileURL,
+              let info = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]),
+              info.isRegularFile == true, info.isSymbolicLink != true,
+              let size = info.fileSize, size > 0 else { return false }
+        return true
+    }
+
+    /// Also supports an already published file URL. External local recordings
+    /// are never deleted by this cache; their owner remains responsible for them.
+    public func leaseLocalFile(_ url: URL) -> PTAudioFileLease? {
+        guard isUsable(url) else { return nil }
+        let id = UUID()
+        active[id] = url.standardizedFileURL
+        return PTAudioFileLease(url: url, id: id)
+    }
+
+    fileprivate func release(_ id: UUID) {
+        guard active.removeValue(forKey: id) != nil else { return }
+        if trimDeferred { trimCacheIfNeeded() }
+    }
+
+    /// Compatibility API: the URL is protected during the synchronous callback.
+    /// Consumers that keep it or read it asynchronously must use the leased API.
+    public func prepareLocalFile(for url: URL, progress: FileDownloadProgress? = nil,
+                                 completion: @escaping @MainActor (URL?) -> Void) {
+        prepareLeasedLocalFile(for: url, progress: progress) { lease in
+            withExtendedLifetime(lease) { completion(lease?.url) }
+        }
+    }
+
+    public func prepareLeasedLocalFile(for url: URL, progress: FileDownloadProgress? = nil,
+                                       completion: @escaping @MainActor (PTAudioFileLease?) -> Void) {
         if url.isFileURL {
-            completion(url)
+            completion(leaseLocalFile(url))
             return
         }
-
-        let localURL = cacheFileURL(for: url)
-
-        let finalM4AURL = localURL.deletingPathExtension().appendingPathExtension("m4a")
-        if let attributes = try? FileManager.default.attributesOfItem(atPath: finalM4AURL.path),
-           let size = attributes[.size] as? NSNumber,
-           size.int64Value > 0 {
-            completion(finalM4AURL)
+        let local = cacheFileURL(for: url)
+        let final = local.deletingPathExtension().appendingPathExtension("m4a")
+        // The same published key coalesces both download and transcode.
+        let subscriber = Subscriber(progress: progress, completion: completion)
+        if pending[final] != nil {
+            pending[final]?.append(subscriber)
             return
         }
-
+        if let lease = leaseLocalFile(final) {
+            completion(lease)
+            return
+        }
+        pending[final] = [subscriber]
         Task { @MainActor in
-            do {
-                let progressHandler: PTTransferProgressHandler?
-                if let progress {
-                    progressHandler = { snapshot in
-                        await progress(snapshot.completed,
-                                       snapshot.total ?? 0,
-                                       snapshot.fraction)
-                    }
-                } else {
-                    progressHandler = nil
-                }
-                _ = try await PTTransferFileDownloadService.shared.download(from: url,
-                                                                            to: localURL,
-                                                                            allowsResume: false,
-                                                                            progress: progressHandler)
-
-                guard PTAudioTranscoder.needTranscode(localURL) else {
-                    self.trimCacheIfNeeded()
-                    completion(localURL)
-                    return
-                }
-
-                try? FileManager.default.removeItem(at: finalM4AURL)
-                let resultURL = await PTAudioTranscoder.transcodeToM4A(from: localURL, to: finalM4AURL)
-                try? FileManager.default.removeItem(at: localURL)
-                self.trimCacheIfNeeded()
-                completion(resultURL)
-            } catch {
-                completion(nil)
+            let nonce = ".pt-audio-" + UUID().uuidString
+            let source = self.cacheDirectory.appendingPathComponent(nonce)
+                .appendingPathExtension(local.pathExtension)
+            let converted = self.cacheDirectory.appendingPathComponent(nonce + "-converted")
+                .appendingPathExtension("m4a")
+            defer {
+                try? FileManager.default.removeItem(at: source)
+                try? FileManager.default.removeItem(at: converted)
             }
+            var result: URL?
+            do {
+                _ = try await PTTransferFileDownloadService.shared.download(from: url,
+                    to: source, allowsResume: false, progress: { snapshot in
+                        await self.publishProgress(final, completed: snapshot.completed,
+                                                   total: snapshot.total ?? 0, fraction: snapshot.fraction)
+                    })
+                var output = source
+                if PTAudioTranscoder.needTranscode(source) {
+                    guard let transcoded = await PTAudioTranscoder.transcodeToM4A(from: source, to: converted) else {
+                        self.finish(final, result: nil)
+                        return
+                    }
+                    output = transcoded
+                }
+                guard self.isUsable(output) else { self.finish(final, result: nil); return }
+                // Never replace a file being read. Publish only complete audio.
+                if !self.isUsable(final) {
+                    if FileManager.default.fileExists(atPath: final.path) {
+                        guard !self.active.values.contains(final.standardizedFileURL) else {
+                            self.finish(final, result: nil)
+                            return
+                        }
+                        try FileManager.default.removeItem(at: final)
+                    }
+                    try FileManager.default.moveItem(at: output, to: final)
+                }
+                result = final
+            } catch {
+                result = nil
+            }
+            self.finish(final, result: result)
         }
     }
 
-    // English: Trim the audio directory after a successful download without scanning it on every read.
-    // Español: Recorta el directorio de audio después de una descarga correcta sin escanearlo en cada lectura.
-    // 中文：仅在下载成功后整理音频目录，读取缓存时不重复扫描。
+    private func publishProgress(_ key: URL, completed: Int64, total: Int64, fraction: Double) {
+        for subscriber in pending[key] ?? [] {
+            subscriber.progress?(completed, total, fraction)
+        }
+    }
+
+    private func finish(_ key: URL, result: URL?) {
+        let subscribers = pending.removeValue(forKey: key) ?? []
+        // Reserve every subscriber before invoking any callback or trimming;
+        // callbacks may synchronously start another request.
+        let deliveries = subscribers.map { subscriber in
+            (subscriber, result.flatMap { leaseLocalFile($0) })
+        }
+        trimCacheIfNeeded()
+        for (subscriber, lease) in deliveries { subscriber.completion(lease) }
+    }
+
     private func trimCacheIfNeeded() {
         guard let maximumSize = cachePolicy.diskLimit,
               let directoryTarget = cachePolicy.diskTarget else { return }
-        let files = (try? FileManager.default.contentsOfDirectory(
-            at: cacheDirectory,
-            includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey],
-            options: [.skipsHiddenFiles]
-        )) ?? []
+        let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey, .isSymbolicLinkKey]
+        let files = (try? FileManager.default.contentsOfDirectory(at: cacheDirectory,
+            includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles])) ?? []
         var entries = files.compactMap { url -> (url: URL, size: Int64, date: Date)? in
-            guard let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey]),
-                  let size = values.fileSize,
-                  let date = values.contentModificationDate else { return nil }
+            guard let values = try? url.resourceValues(forKeys: keys),
+                  values.isRegularFile == true, values.isSymbolicLink != true,
+                  let size = values.fileSize, let date = values.contentModificationDate else { return nil }
             return (url, Int64(size), date)
         }
         var totalSize = entries.reduce(Int64.zero) { $0 + $1.size }
-        guard totalSize > maximumSize else { return }
+        guard totalSize > maximumSize || trimDeferred else { return }
+        let protected = Set(active.values).union(pending.keys.map { $0.standardizedFileURL })
         entries.sort { $0.date < $1.date }
         for entry in entries where totalSize > directoryTarget {
-            try? FileManager.default.removeItem(at: entry.url)
-            totalSize = max(0, totalSize - entry.size)
+            guard !protected.contains(entry.url.standardizedFileURL) else { continue }
+            do {
+                try FileManager.default.removeItem(at: entry.url)
+                totalSize = max(0, totalSize - entry.size)
+            } catch { /* A failed deletion does not reduce recorded disk cost. */ }
         }
+        trimDeferred = totalSize > directoryTarget
     }
 }
 
@@ -162,54 +247,49 @@ public final class PTAudioService {
         }
     }
 
-    /// 获取音频时长（一定基于 cache 文件）
-    public func fetchDuration(for url: URL,progress:FileDownloadProgress? = nil,completion: @escaping (Float, URL?) -> Void) {
-        PTAudioCacheFileManager.shared.prepareLocalFile(for: url, progress: progress) { localURL in
-            guard let localURL else {
-                completion(0, nil)
-                return
-            }
+    /// Compatibility wrapper. Keep a lease instead when retaining the local file.
+    public func fetchDuration(for url: URL, progress: FileDownloadProgress? = nil,
+                              completion: @escaping (Float, URL?) -> Void) {
+        fetchLeasedDuration(for: url, progress: progress) { duration, lease in
+            withExtendedLifetime(lease) { completion(duration, lease?.url) }
+        }
+    }
 
-            let key = NSString(string: localURL.path)
-
-            // 内存缓存
+    public func fetchLeasedDuration(for url: URL, progress: FileDownloadProgress? = nil,
+                                    completion: @escaping @MainActor (Float, PTAudioFileLease?) -> Void) {
+        PTAudioCacheFileManager.shared.prepareLeasedLocalFile(for: url, progress: progress) { lease in
+            guard let lease else { completion(0, nil); return }
+            let key = NSString(string: lease.url.path)
             if let value = self.durationCache.object(forKey: key) {
-                completion(value.floatValue, localURL)
+                completion(value.floatValue, lease)
                 return
             }
-
-            let asset = AVURLAsset(url: localURL)
-            Task {
+            let asset = AVURLAsset(url: lease.url)
+            Task { @MainActor in
                 do {
-                    // 使用 iOS 16+ 推荐的异步加载方式获取 duration
                     let duration = try await asset.load(.duration)
-                    let seconds = Float(CMTimeGetSeconds(duration))
-                    
-                    // 将结果存入缓存
-                    self.durationCache.setObject(NSNumber(value: seconds),
-                                                 forKey: key,
+                    let raw = Float(CMTimeGetSeconds(duration))
+                    let seconds = raw.isFinite && raw >= 0 ? raw : 0
+                    self.durationCache.setObject(NSNumber(value: seconds), forKey: key,
                                                  cost: MemoryLayout<Float>.size)
-                    
-                    // 返回计算好的秒数和本地 URL
-                    completion(seconds, localURL)
-                    
+                    completion(seconds, lease)
                 } catch {
-                    // 如果解析时长失败（比如文件损坏），可以在这里进行错误处理
-                    PTNSLogConsole("获取音频时长失败: \(error.localizedDescription)")
-                    completion(0, localURL) // 失败时默认返回 0
+                    completion(0, lease)
                 }
             }
         }
     }
 
-    /// 创建播放用 PlayerItem（只用 cache 文件）
-    public func playerItem(for url: URL,progress:FileDownloadProgress? = nil,completion: @escaping (AVPlayerItem?) -> Void) {
-        PTAudioCacheFileManager.shared.prepareLocalFile(for: url, progress: progress) { localURL in
-            guard let localURL else {
-                completion(nil)
-                return
-            }
-            completion(AVPlayerItem(url: localURL))
+    private static var playerLeaseKey: UInt8 = 0
+
+    public func playerItem(for url: URL, progress: FileDownloadProgress? = nil,
+                           completion: @escaping (AVPlayerItem?) -> Void) {
+        PTAudioCacheFileManager.shared.prepareLeasedLocalFile(for: url, progress: progress) { lease in
+            guard let lease else { completion(nil); return }
+            let item = AVPlayerItem(url: lease.url)
+            // The item can outlive this callback or move between players.
+            objc_setAssociatedObject(item, &Self.playerLeaseKey, lease, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            completion(item)
         }
     }
 }
