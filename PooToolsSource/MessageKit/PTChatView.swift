@@ -84,6 +84,7 @@ public class PTChatView: UIView {
     private var paginationCommitGeneration: UInt64?
     private var paginationPageToken: PTChatPageToken?
     private var paginationSeenTokens = Set<PTChatPageToken>()
+    private var paginationRefreshToken: PTRefreshToken?
     private var customBindingGeneration: UInt64 = 0
     private var customBindingGenerations: [String: UInt64] = [:]
     public var visibilityEnabled = false { didSet { refreshVisibleMessages() } }
@@ -382,7 +383,12 @@ public class PTChatView: UIView {
             PTMainActorBridge.perform { [weak self] in
                 guard let self else { return }
                 if self.paginationEnabled && self.beginPagination() == nil {
-                    self.listCollection.endRefresh()
+                    // A duplicate release callback must not end the active pull.
+                    if let header = self.listCollection.contentCollectionView.pt.header,
+                       let token = header.currentRefreshToken,
+                       token != self.paginationRefreshToken {
+                        header.endRefreshing(using: token)
+                    }
                     return
                 }
                 self.headerLoadReadyHandler?()
@@ -438,6 +444,7 @@ public class PTChatView: UIView {
         paginationGeneration &+= 1
         paginationCommitGeneration = nil
         paginationPageToken = pageToken
+        paginationRefreshToken = listCollection.contentCollectionView.pt.header?.currentRefreshToken
         // Only a successfully committed cursor is consumed. A failed request
         // must be retryable with the same opaque token and a new generation.
         paginationState = .loading
@@ -446,24 +453,36 @@ public class PTChatView: UIView {
 
     public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool,
                                 nextPageToken: PTChatPageToken? = nil) {
+        finishPagination(generation: generation, hasMore: hasMore, succeeded: succeeded,
+                         nextPageToken: nextPageToken, preservingPageToken: false)
+    }
+
+    private func endPaginationRefresh() {
+        guard let token = paginationRefreshToken else { return }
+        paginationRefreshToken = nil
+        listCollection.contentCollectionView.pt.header?.endRefreshing(using: token)
+    }
+
+    private func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool,
+                                  nextPageToken: PTChatPageToken?, preservingPageToken: Bool) {
         guard paginationState == .loading, generation.uint64Value == paginationGeneration else { return }
         paginationCommitGeneration = nil
-        if succeeded, hasMore {
+        if succeeded, hasMore, !preservingPageToken {
             if let nextPageToken, nextPageToken == paginationPageToken || paginationSeenTokens.contains(nextPageToken) {
                 diagnostics.paginationTokenConflicts += 1
                 diagnosticHandler?(.paginationTokenConflict)
                 paginationState = .failed
-                listCollection.endRefresh()
+                endPaginationRefresh()
                 return
             }
             if let current = paginationPageToken { paginationSeenTokens.insert(current) }
             paginationPageToken = nextPageToken
-        } else if succeeded {
+        } else if succeeded, !hasMore {
             if let current = paginationPageToken { paginationSeenTokens.insert(current) }
             paginationPageToken = nil
         }
         paginationState = succeeded ? (hasMore ? .idle : .exhausted) : .failed
-        listCollection.endRefresh()
+        endPaginationRefresh()
     }
 
     public func cancelPagination() {
@@ -472,7 +491,7 @@ public class PTChatView: UIView {
         paginationPageToken = nil
         paginationSeenTokens.removeAll()
         paginationState = .idle
-        listCollection.endRefresh()
+        endPaginationRefresh()
     }
 
     public var currentPaginationGeneration: NSNumber { NSNumber(value: paginationGeneration) }
@@ -496,11 +515,12 @@ public class PTChatView: UIView {
     @nonobjc @discardableResult public func commitHistoryPage(_ messages: [PTChatListModel],
         generation: NSNumber, scope: UUID, hasMore: Bool,
         nextPageToken: PTChatPageToken? = nil,
+        preservingPageToken: Bool = false,
         completion: PTCollectionCallback? = nil) -> Bool {
         guard scope == stateScope, !scopeAwaitingData, paginationState == .loading,
               generation.uint64Value == paginationGeneration,
               paginationCommitGeneration == nil else { return false }
-        if hasMore, let nextPageToken,
+        if hasMore, !preservingPageToken, let nextPageToken,
            nextPageToken == paginationPageToken || paginationSeenTokens.contains(nextPageToken) {
             finishPagination(generation: generation, hasMore: true, succeeded: true,
                              nextPageToken: nextPageToken)
@@ -543,9 +563,11 @@ public class PTChatView: UIView {
             unique.append(model)
         }
         prependMessages(unique) { [weak self] view in
-            guard let self, self.stateScope == scope, self.paginationGeneration == generation.uint64Value else { return }
+            guard let self, self.stateScope == scope, self.paginationGeneration == generation.uint64Value,
+                  self.paginationState == .loading else { return }
             self.finishPagination(generation: generation, hasMore: hasMore, succeeded: true,
-                                 nextPageToken: nextPageToken)
+                                  nextPageToken: nextPageToken, preservingPageToken: preservingPageToken)
+            guard self.paginationState == (hasMore ? .idle : .exhausted) else { return }
             completion?(view)
         }
         return true
