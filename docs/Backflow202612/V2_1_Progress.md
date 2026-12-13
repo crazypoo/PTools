@@ -98,3 +98,9 @@
 - 自动测试源码：已补齐 scheduler、MessageKit、Media、RichText、Skeleton、Core fixtures；iOS Simulator 的 `swift test` 执行阶段受当前 SwiftPM testing helper 不能在 macOS 直接 `dlopen` iOS test bundle 阻断，不能伪报为通过。
 - 待宿主/设备证据：MediaBrowser 多 scene/PIP、MessageKit socket 重连与长列表、Paging 大规模回收、Skeleton 视觉与 Instruments；这些不是源码未完成，而是本轮未具备真实宿主运行条件。
 - 本轮未修改版本号、未创建 tag、未修改第三方 Pods 源码或依赖版本。
+
+## 2026-12-13：YD 接入收口后的公共候选补齐
+
+- 30347c6 / e2d4d02：opaque cursor 只在成功提交后消费，失败同 token 可重试；拒绝已消费 cursor 循环，保留窗口回读期间的数据库 cursor；header 终止只结束本代 token。92219af 回归 fixture，未执行。
+- a338cc2 / 530b7ce / 8155383：PTAudioCacheFileManager 单一发布/驱逐 owner，下载与转码按最终文件合并，独立隐藏工作文件原子发布，PTAudioFileLease 保证实际 reader 生命周期，AVPlayerItem 与语音 Cell 保留 lease。兼容 URL 回调仅保证同步 callback 内有效，异步读取使用 lease API；外部文件仍由业务 owner 管理。d26ad79 双 lease 压力 fixture 未执行。
+- 代码候选 d26ad791818426e79894ece808f876ad12e0ed4a；Podspec/版本/SPM 清单未改，无 tag。真实设备/编译/性能未运行。
