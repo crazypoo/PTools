@@ -18,12 +18,13 @@ public class PTChatVoiceCell: PTChatBaseCell {
     public static let ID = "PTChatVoiceCell"
 
     var audioCachePath:URL?
+    private var audioFileLease: PTAudioFileLease?
     var audioDuration:Float = 0
     private var audioGeneration = 0
     internal var requestPlayback: (() -> Void)?
     private var playAfterLoad = false
     private var durationLoading = false
-    private struct AudioInfo { let duration: Float; let url: URL }
+    private struct AudioInfo { let duration: Float; let lease: PTAudioFileLease }
     private static let broker = PTChatResourceBroker<AudioInfo>(maximumActive: 3, budget: PTChatResourceBudget.shared)
     private var audioToken: UUID?
 
@@ -111,6 +112,7 @@ public class PTChatVoiceCell: PTChatBaseCell {
         audioPlayer?.stop()
         audioPlayer = nil
         audioCachePath = nil
+        audioFileLease = nil
         audioDuration = 0
         isPaused = false
         playButton.isSelected = false
@@ -190,6 +192,7 @@ public class PTChatVoiceCell: PTChatBaseCell {
         isPaused = false
         durationLoading = false
         audioCachePath = nil
+        audioFileLease = nil
         audioDuration = 0
         progressView.progress = 0
         durationLabel.text = "0:00"
@@ -206,9 +209,8 @@ public class PTChatVoiceCell: PTChatBaseCell {
             durationLabel.text = "…"
             durationLabel.accessibilityLabel = nil
             audioToken = Self.broker.request(key: url.absoluteString, start: { finish in
-                PTAudioService.shared.fetchDuration(for: url, completion: { duration, local in
-                    // PTAudioService delivers its completion from MainActor.
-                    finish(local.map { AudioInfo(duration: duration, url: $0) })
+                PTAudioService.shared.fetchLeasedDuration(for: url, completion: { duration, lease in
+                    finish(lease.map { AudioInfo(duration: duration, lease: $0) })
                 })
                 // The shared audio service cannot cancel an individual subscriber.
                 return nil
@@ -217,11 +219,12 @@ public class PTChatVoiceCell: PTChatBaseCell {
                 self.audioToken = nil
                 self.durationLoading = false
                 self.audioDuration = info?.duration ?? 0
-                self.audioCachePath = info?.url
+                self.audioFileLease = info?.lease
+                self.audioCachePath = info?.lease.url
                 self.durationLabel.text = info.map { $0.duration.floatToPlayTimeString() } ?? "—"
                 self.durationLabel.accessibilityLabel = info == nil ? "Audio unavailable" : self.durationLabel.text
                 self.updateResourceState(info == nil ? .failed : .ready)
-                if self.playAfterLoad, let url = info?.url {
+                if self.playAfterLoad, let url = info?.lease.url {
                     self.playAfterLoad = false
                     self.startAudioPlayback(from: url)
                 } else if info == nil {
@@ -239,14 +242,17 @@ public class PTChatVoiceCell: PTChatBaseCell {
     }
 
     public override func didEndMessageDisplay() {
-        guard resourceState == .loading, chatConfiguration.stopVoiceOnEndDisplay else { return }
+        guard chatConfiguration.stopVoiceOnEndDisplay else { return }
         audioGeneration += 1
         Self.broker.cancel(audioToken)
         audioToken = nil
         durationLoading = false
-        playAfterLoad = false
-        playButton.isSelected = false
-        updateResourceState(.cancelled)
+        stopPlaying()
+        audioCachePath = nil
+        audioFileLease = nil
+        if resourceState == .loading || resourceState == .ready {
+            updateResourceState(.cancelled)
+        }
     }
 
     public override func willDisplayMessage() {
