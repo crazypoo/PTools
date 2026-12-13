@@ -157,6 +157,7 @@ public struct PTLogRecord: Identifiable, Sendable {
 public struct PTLogConfiguration: Sendable {
     public var minimumLevel: PTLogLevel
     public var categoryLevels: [PTLogCategory: PTLogLevel]
+    public var samplingPolicies: [PTLogCategory: PTLogSamplingPolicy]
     public var subsystem: String
 
     public init(minimumLevel: PTLogLevel = {
@@ -167,14 +168,20 @@ public struct PTLogConfiguration: Sendable {
         #endif
     }(),
     categoryLevels: [PTLogCategory: PTLogLevel] = [:],
+    samplingPolicies: [PTLogCategory: PTLogSamplingPolicy] = [:],
     subsystem: String = Bundle.main.bundleIdentifier ?? "com.crazypoo.PTools") {
         self.minimumLevel = minimumLevel
         self.categoryLevels = categoryLevels
+        self.samplingPolicies = samplingPolicies
         self.subsystem = subsystem.isEmpty ? "com.crazypoo.PTools" : subsystem
     }
 
     public func minimumLevel(for category: PTLogCategory) -> PTLogLevel {
         categoryLevels[category] ?? minimumLevel
+    }
+
+    public func samplingPolicy(for category: PTLogCategory) -> PTLogSamplingPolicy {
+        samplingPolicies[category] ?? .default
     }
 }
 

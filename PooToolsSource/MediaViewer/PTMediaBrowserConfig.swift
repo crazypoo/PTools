@@ -14,6 +14,7 @@ import ptools
 public typealias PTViewerSaveBlock = (_ finish:Bool) -> Void
 public typealias PTViewerIndexBlock = (_ dataIndex:Int) -> Void
 public typealias PTViewerEXIndexBlock = (_ dataIndex:Int,_ image:UIImage?) -> Void
+public typealias PTMediaBrowserActionCallback = @MainActor (_ dataIndex: Int, _ image: UIImage?) -> Void
 
 @objc public enum PTViewerDataType:Int {
     case Normal
@@ -37,6 +38,68 @@ public typealias PTViewerEXIndexBlock = (_ dataIndex:Int,_ image:UIImage?) -> Vo
 @objcMembers
 public class PTMediaBrowserConfig: NSObject {
     public static let share = PTMediaBrowserConfig()
+
+    // English: A browser copies this value once at construction. It avoids
+    // reading the mutable compatibility singleton from cells and callbacks.
+    // Español: El navegador copia este valor al construirse y no vuelve a leer
+    // el singleton mutable desde celdas ni callbacks.
+    // 中文：浏览器创建时复制此值，Cell 和回调不再读取可变的全局 singleton。
+    @MainActor
+    public struct Snapshot {
+        public let titleColor: UIColor
+        public let titleFont: UIFont
+        public let viewerFont: UIFont
+        public let viewerContentBackgroundColor: UIColor
+        public let actionType: PTViewerActionType
+        public let closeViewerImage: UIImage
+        public let moreActionImage: UIImage
+        public let playButtonImage: UIImage
+        public let playButtonImageSize: CGSize
+        public let moreActionEX: [String]
+        public let moreActionCallbacks: [PTMediaBrowserActionCallback]
+        public let iCloudDocumentName: String
+        public let dynamicBackground: Bool
+        public let showMore: String
+        public let saveDesc: String
+        public let deleteDesc: String
+        public let actionTitle: String
+        public let actionCancel: String
+        public let imageReloadButton: String
+        public let pageControlOption: PTMediaPageControlOption
+        public let pageControlShow: Bool
+        public let imageLongTapAction: Bool
+        public let dismissY: CGFloat
+
+        fileprivate init(configuration: PTMediaBrowserConfig) {
+            titleColor = configuration.titleColor
+            titleFont = configuration.titleFont
+            viewerFont = configuration.viewerFont
+            viewerContentBackgroundColor = configuration.viewerContentBackgroundColor
+            actionType = configuration.actionType
+            closeViewerImage = (configuration.closeViewerImage.copy() as? UIImage) ?? configuration.closeViewerImage
+            moreActionImage = (configuration.moreActionImage.copy() as? UIImage) ?? configuration.moreActionImage
+            playButtonImage = (configuration.playButtonImage.copy() as? UIImage) ?? configuration.playButtonImage
+            playButtonImageSize = configuration.playButtonImageSize
+            moreActionEX = Array(configuration.moreActionEX)
+            moreActionCallbacks = Array(configuration.moreActionCallbacks)
+            iCloudDocumentName = configuration.iCloudDocumentName
+            dynamicBackground = configuration.dynamicBackground
+            showMore = configuration.showMore
+            saveDesc = configuration.saveDesc
+            deleteDesc = configuration.deleteDesc
+            actionTitle = configuration.actionTitle
+            actionCancel = configuration.actionCancel
+            imageReloadButton = configuration.imageReloadButton
+            pageControlOption = configuration.pageControlOption
+            pageControlShow = configuration.pageControlShow
+            imageLongTapAction = configuration.imageLongTapAction
+            dismissY = configuration.dismissY
+        }
+    }
+
+    @nonobjc public func makeSnapshot() -> Snapshot {
+        Snapshot(configuration: self)
+    }
     ///内容的文字颜色
     public var titleColor:UIColor = UIColor.white
     ///标题字体
@@ -57,6 +120,9 @@ public class PTMediaBrowserConfig: NSObject {
 
     ///更多功能扩展,如果选择全部,则默认保存0删除1........
     public var moreActionEX:[String] = []
+    /// Optional callbacks owned by this configuration snapshot. Existing
+    /// callers can continue to use the controller's callback properties.
+    @nonobjc public var moreActionCallbacks:[PTMediaBrowserActionCallback] = []
     ///iCloudDocumentName
     public var iCloudDocumentName:String = ""
     ///背景模糊

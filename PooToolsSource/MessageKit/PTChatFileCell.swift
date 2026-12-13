@@ -24,7 +24,7 @@ public class PTChatFileCell: PTChatBaseCell {
 
     private var fileInfoGeneration = 0
     private static var fileInfoCache: [URL: (size: UInt64, expiry: TimeInterval)] = [:]
-    private static let broker = PTChatResourceBroker<UInt64>(maximumActive: 4)
+    private static let broker = PTChatResourceBroker<UInt64>(maximumActive: 4, budget: PTChatResourceBudget.shared)
     private var resourceToken: UUID?
     internal static func clearFileInfoCache() { fileInfoCache.removeAll() }
 

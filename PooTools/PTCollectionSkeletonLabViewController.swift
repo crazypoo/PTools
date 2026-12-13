@@ -10,7 +10,6 @@
 import UIKit
 import SnapKit
 import PooTools
-import SnapKit
 
 @MainActor
 private final class PTCollectionSkeletonDemoCell: UICollectionViewCell {
@@ -45,11 +44,15 @@ private final class PTCollectionSkeletonDemoCell: UICollectionViewCell {
 final class PTCollectionSkeletonLabViewController: PTBaseViewController {
     private let skeletonStyleControl = UISegmentedControl(items: ["Shimmer", "Pulse", "Solid", "None"])
     private let contentControl = UISegmentedControl(items: ["Block", "Card", "Avatar"])
+    private let scenarioControl = UISegmentedControl(items: ["First frame", "Staged", "Cache", "Empty/Fail/Cancel", "Race"])
     private let stateLabel = UILabel()
+    private let diagnosticsLabel = UILabel()
     private let showButton = UIButton(type: .system)
     private let hideButton = UIButton(type: .system)
     private let refreshButton = UIButton(type: .system)
     private let list: PTCollectionView
+    private var activeRequestToken: PTCollectionSkeletonRequestToken?
+    private var scenarioTask: Task<Void, Never>?
 
     init() {
         let config = PTCollectionViewConfig()
@@ -79,8 +82,10 @@ final class PTCollectionSkeletonLabViewController: PTBaseViewController {
     private func configureControls() {
         skeletonStyleControl.selectedSegmentIndex = 0
         contentControl.selectedSegmentIndex = 1
+        scenarioControl.selectedSegmentIndex = 0
         skeletonStyleControl.addTarget(self, action: #selector(configurationChanged), for: .valueChanged)
         contentControl.addTarget(self, action: #selector(configurationChanged), for: .valueChanged)
+        scenarioControl.addTarget(self, action: #selector(configurationChanged), for: .valueChanged)
 
         showButton.setTitle("Show", for: .normal)
         hideButton.setTitle("Hide", for: .normal)
@@ -92,14 +97,20 @@ final class PTCollectionSkeletonLabViewController: PTBaseViewController {
         stateLabel.font = .preferredFont(forTextStyle: .caption1)
         stateLabel.textColor = .secondaryLabel
         stateLabel.text = "Content"
+        diagnosticsLabel.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        diagnosticsLabel.textColor = .tertiaryLabel
+        diagnosticsLabel.numberOfLines = 0
+        diagnosticsLabel.adjustsFontForContentSizeCategory = true
 
         let controls = UIStackView(arrangedSubviews: [
             skeletonStyleControl,
             contentControl,
+            scenarioControl,
             showButton,
             hideButton,
             refreshButton,
-            stateLabel
+            stateLabel,
+            diagnosticsLabel
         ])
         controls.axis = .vertical
         controls.spacing = 8
@@ -122,6 +133,7 @@ final class PTCollectionSkeletonLabViewController: PTBaseViewController {
             make.left.right.bottom.equalToSuperview()
             make.top.equalTo(controls.snp.bottom)
         }
+        updateDiagnostics()
     }
 
     private func reloadContent() {
@@ -132,6 +144,7 @@ final class PTCollectionSkeletonLabViewController: PTBaseViewController {
         }
         list.showCollectionDetail(collectionData: [PTSection(identifier: "skeleton-demo", rows: rows)], animated: false)
         stateLabel.text = "Content: \(rows.count) rows"
+        updateDiagnostics()
     }
 
     private var selectedAnimation: PTCollectionSkeletonAnimationStyle {
@@ -172,16 +185,131 @@ final class PTCollectionSkeletonLabViewController: PTBaseViewController {
     }
 
     @objc private func showSkeleton() {
-        list.showSkeleton(configuration: skeletonConfiguration)
+        activeRequestToken = list.beginSkeletonSession(configuration: skeletonConfiguration)
         stateLabel.text = "Skeleton: \(list.skeletonDiagnostics.itemCount) items"
+        updateDiagnostics()
     }
 
     @objc private func hideSkeleton() {
-        list.hideSkeleton()
+        if let activeRequestToken {
+            list.hideSkeleton(requestToken: activeRequestToken)
+        } else {
+            list.hideSkeleton()
+        }
         stateLabel.text = "Content"
+        updateDiagnostics()
     }
 
     @objc private func refreshContent() {
-        reloadContent()
+        scenarioTask?.cancel()
+        switch scenarioControl.selectedSegmentIndex {
+        case 1:
+            runStagedScenario()
+        case 2:
+            runCacheScenario()
+        case 3:
+            runEmptyCancellationScenario()
+        case 4:
+            runRaceScenario()
+        default:
+            runFirstFrameScenario()
+        }
     }
+
+    private func rows(count: Int, prefix: String) -> [PTRows] {
+        (0..<count).map { index in
+            PTRows(title: "Fixture row \(index + 1)",
+                   ID: PTCollectionSkeletonDemoCell.reuseIdentifier,
+                   diffId: "\(prefix)-\(index)")
+        }
+    }
+
+    private func runFirstFrameScenario() {
+        list.clearAllData()
+        activeRequestToken = list.beginSkeletonSession(configuration: skeletonConfiguration)
+        stateLabel.text = "First frame: waiting for real snapshot"
+        scenarioTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(120))
+            guard let self, !Task.isCancelled else { return }
+            let section = PTSection(identifier: "first-frame", rows: self.rows(count: 6, prefix: "first"))
+            self.list.showCollectionDetail(collectionData: [section], animated: false)
+            self.stateLabel.text = "First frame: committed"
+            self.updateDiagnostics()
+        }
+        updateDiagnostics()
+    }
+
+    private func runStagedScenario() {
+        list.clearAllData()
+        activeRequestToken = list.beginSkeletonSession(configuration: skeletonConfiguration)
+        stateLabel.text = "Staged: empty frame → real content"
+        scenarioTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(100))
+            guard let self, !Task.isCancelled else { return }
+            // This is a real empty snapshot; it must not dismiss the skeleton.
+            self.list.showCollectionDetail(collectionData: [PTSection(identifier: "staged", rows: [])], animated: false)
+            try? await Task.sleep(for: .milliseconds(180))
+            guard !Task.isCancelled else { return }
+            self.list.showCollectionDetail(collectionData: [PTSection(identifier: "staged", rows: self.rows(count: 5, prefix: "staged"))], animated: false)
+            self.stateLabel.text = "Staged: enrichment committed"
+            self.updateDiagnostics()
+        }
+        updateDiagnostics()
+    }
+
+    private func runCacheScenario() {
+        scenarioTask?.cancel()
+        let cached = PTSection(identifier: "cached", rows: rows(count: 4, prefix: "cached"))
+        list.showCollectionDetail(collectionData: [cached], animated: false)
+        activeRequestToken = nil
+        stateLabel.text = "Cache retained: no skeleton for valid content"
+        updateDiagnostics()
+    }
+
+    private func runEmptyCancellationScenario() {
+        list.clearAllData()
+        activeRequestToken = list.beginSkeletonSession(configuration: PTCollectionSkeletonConfiguration(
+            showDelay: 0.15,
+            minimumVisibleDuration: 0.2,
+            accessibilityLabel: "Fixture loading"))
+        stateLabel.text = "Empty/failure/cancel: request cancelled before delay"
+        let token = activeRequestToken
+        scenarioTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(50))
+            guard let self, !Task.isCancelled else { return }
+            if let token { self.list.hideSkeleton(requestToken: token) }
+            self.updateDiagnostics()
+        }
+        updateDiagnostics()
+    }
+
+    private func runRaceScenario() {
+        list.clearAllData()
+        let first = list.beginSkeletonSession(configuration: PTCollectionSkeletonConfiguration(showDelay: 0.18,
+                                                                                               accessibilityLabel: "First generation"))
+        activeRequestToken = list.beginSkeletonSession(configuration: skeletonConfiguration)
+        let second = activeRequestToken
+        stateLabel.text = "Race: old token cannot hide new session"
+        list.hideSkeleton(requestToken: first)
+        scenarioTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(140))
+            guard let self, !Task.isCancelled else { return }
+            self.list.showCollectionDetail(collectionData: [PTSection(identifier: "race", rows: self.rows(count: 3, prefix: "race"))], animated: false)
+            if let second {
+                _ = self.list.commitSkeleton(requestToken: second)
+            }
+            self.updateDiagnostics()
+        }
+        updateDiagnostics()
+    }
+
+    private func updateDiagnostics() {
+        let diagnostics = list.skeletonDiagnostics
+        let token = diagnostics.requestToken.map { String($0.rawValue) } ?? "-"
+        let committed = diagnostics.committedToken.map { String($0.rawValue) } ?? "-"
+        diagnosticsLabel.text = "token: \(token)  committed: \(committed)\n" +
+            "real snapshot: \(diagnostics.realSnapshotSectionCount)s/\(diagnostics.realSnapshotItemCount)i  " +
+            "applies: \(diagnostics.realSnapshotApplyCount)  activity: \(diagnostics.animationActivityCount)/\(diagnostics.animationActivityBudget)"
+    }
+
 }

@@ -76,6 +76,7 @@ public actor PTMediaCache {
     private var evictionCount: UInt64 = 0
     private var expiredCount: UInt64 = 0
     private var lastEvictionReason: PTCacheEvictionReason?
+    private let leaseStore = PTTemporaryResourceLeaseStore()
 
     public init(directory: URL? = nil,
                 maximumDiskSize: Int64 = 150 * 1024 * 1024,
@@ -95,12 +96,15 @@ public actor PTMediaCache {
         try? FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
     }
 
-    public func data(for key: PTMediaCacheKey) -> Data? {
+    public func data(for key: PTMediaCacheKey) async -> Data? {
         if isExpired(key) {
-            removeValue(for: key, reason: .expired)
-            expiredCount += 1
-            missCount += 1
-            return nil
+            let url = fileURL(for: key)
+            if !(await leaseStore.isLeased(url)) {
+                removeValue(for: key, reason: .expired)
+                expiredCount += 1
+                missCount += 1
+                return nil
+            }
         }
         if let data = memoryValues[key] {
             hitCount += 1
@@ -126,7 +130,54 @@ public actor PTMediaCache {
         }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try? data.write(to: fileURL(for: key), options: .atomic)
-        trimIfNeeded()
+        // Keep the legacy synchronous insert signature. Quota maintenance is
+        // scheduled after the atomic write and still consults active leases.
+        Task { [weak self] in
+            await self?.trimIfNeeded()
+        }
+    }
+
+    // English: Callers holding a decoded/playing media file can pin its cache
+    // entry. Quota maintenance will skip it until the lease expires or is
+    // released.
+    // 中文：调用方在解码或播放文件期间可固定缓存条目；容量维护会跳过该文件，
+    // 直到 lease 释放或过期。
+    public func acquireLease(for key: PTMediaCacheKey,
+                             ownerID: UUID,
+                             ttl: TimeInterval = 10 * 60,
+                             now: Date = .now) async -> PTTemporaryResourceLease? {
+        await leaseStore.acquire(url: fileURL(for: key),
+                                 ownerID: ownerID,
+                                 ttl: ttl,
+                                 now: now)
+    }
+
+    public func renewLease(_ lease: PTTemporaryResourceLease,
+                           ttl: TimeInterval = 10 * 60,
+                           now: Date = .now) async -> PTTemporaryResourceLease? {
+        await leaseStore.renew(lease.id, ttl: ttl, now: now)
+    }
+
+    public func releaseLease(_ lease: PTTemporaryResourceLease) async {
+        await leaseStore.release(lease.id)
+    }
+
+    @discardableResult
+    public func reapExpiredLeases(now: Date = .now) async -> [URL] {
+        await leaseStore.reapExpired(now: now)
+    }
+
+    // Deletes only lease-expired orphan entries. Active leases are filtered by
+    // the actor before this method receives the candidates.
+    @discardableResult
+    public func cleanupExpiredLeases(now: Date = .now) async -> [URL] {
+        let candidates = await leaseStore.reapExpired(now: now)
+        var deleted: [URL] = []
+        for url in candidates where FileManager.default.fileExists(atPath: url.path) {
+            guard (try? FileManager.default.removeItem(at: url)) != nil else { continue }
+            deleted.append(url)
+        }
+        return deleted
     }
 
     public func removeValue(for key: PTMediaCacheKey) {
@@ -151,8 +202,14 @@ public actor PTMediaCache {
         lastEvictionReason = .memoryWarning
     }
 
+    // Legacy fire-and-forget entry point. New callers that need deterministic
+    // completion can use handleLowDiskAndWait().
     public func handleLowDisk() {
-        trimIfNeeded(force: true, reason: .lowDisk)
+        Task { await trimIfNeeded(force: true, reason: .lowDisk) }
+    }
+
+    public func handleLowDiskAndWait() async {
+        await trimIfNeeded(force: true, reason: .lowDisk)
     }
 
     private func removeValue(for key: PTMediaCacheKey, reason: PTCacheEvictionReason) {
@@ -198,7 +255,7 @@ public actor PTMediaCache {
         memorySize -= Int64(data.count)
     }
 
-    private func trimIfNeeded(force: Bool = false, reason: PTCacheEvictionReason = .costLimit) {
+    private func trimIfNeeded(force: Bool = false, reason: PTCacheEvictionReason = .costLimit) async {
         let now = ProcessInfo.processInfo.systemUptime
         guard force || now - lastMaintenanceUptime >= 60 else { return }
         lastMaintenanceUptime = now
@@ -221,6 +278,7 @@ public actor PTMediaCache {
         guard totalSize > maximumDiskSize else { return }
         entries.sort { $0.date < $1.date }
         for entry in entries {
+            guard !(await leaseStore.isLeased(entry.url)) else { continue }
             try? FileManager.default.removeItem(at: entry.url)
             totalSize -= entry.size
             evictionCount += 1

@@ -199,20 +199,20 @@ final class PTRichTextUIKitLayoutTests: XCTestCase {
             withLabel(width: 140, height: 320, labelFactory: factory) { label in
                 label.pt_apply(richText: paragraphText(lineSpacing: 0))
                 let baseline = label.sizeThatFits(CGSize(width: 140,
-                                                         height: .greatestFiniteMagnitude)).height
+                                                         height: CGFloat.greatestFiniteMagnitude)).height
                 label.pt_apply(richText: paragraphText(lineSpacing: 8))
                 let spaced = label.sizeThatFits(CGSize(width: 140,
-                                                       height: .greatestFiniteMagnitude)).height
+                                                       height: CGFloat.greatestFiniteMagnitude)).height
                 XCTAssertGreaterThanOrEqual(lineCount(for: label), 3, name)
                 XCTAssertGreaterThan(spaced, baseline + 2, name)
-                guard let displayed = label.attributedText,
-                      let style = displayed.attribute(.paragraphStyle,
-                                                      at: 0,
-                                                      effectiveRange: nil) as? NSParagraphStyle else {
+                if let displayed = label.attributedText,
+                   let style = displayed.attribute(.paragraphStyle,
+                                                   at: 0,
+                                                   effectiveRange: nil) as? NSParagraphStyle {
+                    XCTAssertEqual(style.lineSpacing, 8, accuracy: 0.001, name)
+                } else {
                     XCTFail("Missing displayed paragraph style in \(name)")
-                    continue
                 }
-                XCTAssertEqual(style.lineSpacing, 8, accuracy: 0.001, name)
             }
         }
     }

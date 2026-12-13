@@ -64,6 +64,7 @@ public class PTCollectionView: UIView {
     var skeletonUnderlyingCollectionAlpha: CGFloat?
     lazy var presentationCoordinator = PTCollectionPresentationCoordinator()
     var explicitLoadingRequested = false
+    var emptyLoadingSkeletonToken: PTCollectionSkeletonRequestToken?
     public internal(set) var isSkeletonVisible = false
     
     ///索引
@@ -1830,6 +1831,10 @@ extension PTCollectionView {
     }
     
     public func hideEmptyLoading(task: PTActionTask?) {
+        if let token = emptyLoadingSkeletonToken {
+            hideSkeleton(requestToken: token)
+            emptyLoadingSkeletonToken = nil
+        }
         explicitLoadingRequested = false
         PTUnavailableManager.hideUnavailableView(in: self, task: task)
         reconcilePresentation()
@@ -1838,6 +1843,11 @@ extension PTCollectionView {
     public func showEmptyLoading() {
         guard !presentationCoordinator.skeletonRequested else { return }
         explicitLoadingRequested = true
+        if diffableDataSource.snapshot().numberOfItems == 0,
+           let skeletonConfiguration = viewConfig.skeletonConfiguration {
+            emptyLoadingSkeletonToken = beginSkeletonSession(configuration: skeletonConfiguration)
+            return
+        }
         PTUnavailableManager.render(.loading, in: self)
     }
     

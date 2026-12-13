@@ -929,6 +929,7 @@ let package = Package(
         ),
         .target(
             name: "PToolsObservabilityCore",
+            dependencies: ["PToolsCore"],
             path: "PooToolsSource/PToolsObservabilityCore",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),

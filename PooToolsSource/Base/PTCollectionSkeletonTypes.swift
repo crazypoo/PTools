@@ -9,6 +9,23 @@
 
 import UIKit
 
+/// An opaque, host-owned identity for one skeleton loading request.
+///
+/// The token is intentionally a value type.  It carries no business data and
+/// can safely cross an async boundary, while the collection view keeps the
+/// presentation generation private.
+public struct PTCollectionSkeletonRequestToken: Hashable, Sendable, CustomStringConvertible {
+    public let rawValue: UInt64
+
+    public init(rawValue: UInt64) {
+        self.rawValue = rawValue
+    }
+
+    public var description: String {
+        "skeleton-token-\(rawValue)"
+    }
+}
+
 // English: Keep count policies independent from the legacy 1...50 compatibility clamp.
 // Español: Mantiene las políticas de cantidad independientes del límite heredado 1...50.
 // 中文：让数量策略独立于旧 API 的 1...50 兼容限制。

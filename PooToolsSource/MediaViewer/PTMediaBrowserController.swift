@@ -37,8 +37,9 @@ public class PTMediaBrowserController: PTBaseViewController {
 
     public var defaultIndex: Int = 0
     
-    ///界面配置
-    fileprivate let viewConfig = PTMediaBrowserConfig.share
+    ///界面配置：创建浏览器时冻结，避免后续修改 `.share` 污染当前实例。
+    @nonobjc fileprivate let viewConfig: PTMediaBrowserConfig.Snapshot
+    fileprivate let mediaResourceScope = PTMediaResourceScope()
     
     ///更多按钮操作
     public var viewMoreActionBlock:PTViewerEXIndexBlock?
@@ -91,7 +92,7 @@ public class PTMediaBrowserController: PTBaseViewController {
     }()
     
     fileprivate lazy var bottomControl:PTMediaBrowserBottom = {
-        let view = PTMediaBrowserBottom()
+        let view = PTMediaBrowserBottom(frame: .zero, configuration: self.viewConfig)
         switch self.viewConfig.actionType {
         case .Empty:
             view.moreActionButton.isHidden = true
@@ -138,6 +139,7 @@ public class PTMediaBrowserController: PTBaseViewController {
                 return nil
             }
 
+            cell.apply(configuration: self.viewConfig, resourceScope: self.mediaResourceScope)
             cell.dataModel = cellModel
                 cell.viewerDismissBlock = { [weak self] in
                     Task { @MainActor in
@@ -167,9 +169,26 @@ public class PTMediaBrowserController: PTBaseViewController {
                     }
                 }
                 cell.videoPlayHandler = { [weak self] videoController in
+                    guard let self else { return }
                     videoController.modalPresentationStyle = .fullScreen
-                    videoController.onCloseTapped = {
+                    let resourceID = videoController.videoPlayer.flatMap {
+                        self.mediaResourceScope.resourceID(for: $0)
+                    }
+                    if let resourceID {
+                        _ = self.mediaResourceScope.ownership.transfer(
+                            resourceID: resourceID,
+                            from: .browser(self.mediaResourceScope.identifier),
+                            to: .fullScreen(self.mediaResourceScope.identifier)
+                        )
+                    }
+                    videoController.onCloseTapped = { [weak self] in
                         Task { @MainActor in
+                            if let self, let resourceID {
+                                _ = self.mediaResourceScope.releasePlayer(
+                                    resourceID,
+                                    owner: .fullScreen(self.mediaResourceScope.identifier)
+                                )
+                            }
                             let current = PTUtils.getCurrentVC()
                             if let sheet = current as? PTPlayerViewController {
                                 if sheet.checkVCIsPresenting() {
@@ -188,7 +207,7 @@ public class PTMediaBrowserController: PTBaseViewController {
                         videoController.videoPlayer?.play()
                         videoController.sheetViewController?.setSizes([.fullscreen])
                     } else {
-                        self?.present(videoController, animated: true) {
+                        self.present(videoController, animated: true) {
                             videoController.videoPlayer?.play()
                         }
                     }
@@ -286,9 +305,12 @@ public class PTMediaBrowserController: PTBaseViewController {
     ///数据源
     fileprivate var mediaData:[PTMediaBrowserModel] = []
     
-    public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int = 0) {
+    public init(mediaData: [PTMediaBrowserModel],
+                defaultIndex: Int = 0,
+                configuration: PTMediaBrowserConfig.Snapshot? = nil) {
         self.mediaData = mediaData
         self.defaultIndex = defaultIndex
+        self.viewConfig = configuration ?? PTMediaBrowserConfig.share.makeSnapshot()
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -326,6 +348,10 @@ public class PTMediaBrowserController: PTBaseViewController {
     
     public override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        guard isBeingDismissed || isMovingFromParent || navigationController?.isBeingDismissed == true else {
+            return
+        }
+        mediaResourceScope.invalidate()
     }
 
     public override func viewDidLoad() {
@@ -626,6 +652,9 @@ fileprivate extension PTMediaBrowserController {
     }
 
     private func executeMoreAction(index: Int, image: UIImage?) {
+        if viewConfig.moreActionCallbacks.indices.contains(index) {
+            viewConfig.moreActionCallbacks[index](index, image)
+        }
         viewMoreActionBlock?(index, image)
         viewMoreActionDismiss()
     }

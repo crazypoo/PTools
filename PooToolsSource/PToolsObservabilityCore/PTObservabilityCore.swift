@@ -3,6 +3,9 @@
 // 中文：所有 PTools 模块共享的隐私友好、Sendable 可观测性契约。
 
 import Foundation
+#if canImport(PToolsCore)
+import PToolsCore
+#endif
 
 public struct PTTraceID: Codable, Hashable, Sendable, CustomStringConvertible {
     public let rawValue: String
@@ -64,15 +67,6 @@ public struct PTNetworkContext: Codable, Hashable, Sendable {
         self.requestID = requestID
         self.statusCode = statusCode
         self.duration = duration
-    }
-}
-
-public struct PTSessionContext: Codable, Hashable, Sendable {
-    public let sessionID: String
-    public let startedAt: Date
-    public init(sessionID: String = UUID().uuidString, startedAt: Date = .now) {
-        self.sessionID = sessionID
-        self.startedAt = startedAt
     }
 }
 

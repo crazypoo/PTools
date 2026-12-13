@@ -66,7 +66,15 @@ public actor PTEventDeduplicator<Key: Hashable & Sendable> {
 
     private func isWithinTTL(_ timestamp: UInt64, now: UInt64) -> Bool {
         guard policy.ttl > 0 else { return false }
-        let ttl = UInt64((policy.ttl * 1_000_000_000).rounded(.down))
+        let maximumSeconds = Double(UInt64.max) / 1_000_000_000
+        let ttl: UInt64
+        if policy.ttl >= maximumSeconds {
+            ttl = UInt64.max
+        } else {
+            let raw = policy.ttl * 1_000_000_000
+            guard raw.isFinite, raw < Double(UInt64.max) else { return true }
+            ttl = UInt64(max(0, raw.rounded(.down)))
+        }
         return now >= timestamp && now - timestamp <= ttl
     }
 

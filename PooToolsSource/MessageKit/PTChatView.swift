@@ -82,6 +82,10 @@ public class PTChatView: UIView {
     public private(set) var paginationState: PTChatPaginationState = .idle
     private var paginationGeneration: UInt64 = 0
     private var paginationCommitGeneration: UInt64?
+    private var paginationPageToken: PTChatPageToken?
+    private var paginationSeenTokens = Set<PTChatPageToken>()
+    private var customBindingGeneration: UInt64 = 0
+    private var customBindingGenerations: [String: UInt64] = [:]
     public var visibilityEnabled = false { didSet { refreshVisibleMessages() } }
     public var visibilityActive = true { didSet { refreshVisibleMessages() } }
     public var minimumVisibleFraction: CGFloat = 0.5
@@ -91,6 +95,11 @@ public class PTChatView: UIView {
     @nonobjc public var visibleMessageSetChanged: ((Set<String>) -> Void)?
     @nonobjc public var sendTimeoutHandler: ((PTChatListModel) -> Void)?
     @nonobjc public var duplicateIdentityHandler: ((String) -> Void)?
+    /// Typed custom-message registration layered over the legacy handler/cell APIs.
+    @nonobjc public let customMessageRegistry = PTChatCustomMessageRegistry()
+    /// Windowing is opt-in. The view never trims `chatDataArr` automatically.
+    public var messageWindowPolicy: PTChatMessageWindowPolicy = .unbounded
+    @nonobjc public var messageWindowReadback: ((PTChatMessageWindowPlan) -> Void)?
 
     deinit {
         sendTimeoutTask?.cancel()
@@ -198,7 +207,15 @@ public class PTChatView: UIView {
                 case .Typing:
                     cellHeight = 44
                 case .CustomerMessage:
-                    if let fullHeight = customerCellHeightHandler?(cellModel,index) { cellHeight = fullHeight }
+                    if let self,
+                       self.isRegisteredCustomMessage(cellModel),
+                       let fullHeight = customerCellHeightHandler?(cellModel,index) { cellHeight = fullHeight }
+                    else if let self, !self.hasKnownCustomType(cellModel) {
+                        let size = config.contentSize(for: cellModel, containerWidth: containerWidth)
+                        cellHeight = config.messageHeight(for: cellModel, contentHeight: size.height,
+                                                          isLastOutgoing: lastReceiptID == cellModel.diffId,
+                                                          containerWidth: containerWidth, traits: traits)
+                    }
                     else if let height = customerCellContentHeightHandler?(cellModel,index) {
                         cellHeight = config.messageHeight(for: cellModel, contentHeight: height,
                             isLastOutgoing: lastReceiptID == cellModel.diffId, containerWidth: containerWidth, traits: traits)
@@ -238,7 +255,7 @@ public class PTChatView: UIView {
                 return cell
             }
 
-            if cellModel.messageType == .CustomerMessage {
+            if cellModel.messageType == .CustomerMessage && self.isRegisteredCustomMessage(cellModel) {
                 guard let cell = self.customerCellHandler?(collectionView, sectionModel, indexPath, baseCell) else {
                     return nil
                 }
@@ -249,7 +266,9 @@ public class PTChatView: UIView {
                 cell.refreshReadStatus(cellModel: cellModel)
                 self.installMessageStateHandlers(on: cell)
                 cell.checkCellSendStatus(cellModel: cellModel)
-                let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel, indexPath: indexPath)
+                let context = self.bindCustomMessage(cellModel)
+                let longTap = self.cellLongTap(cell: cell, itemId: itemRow.ID, cellModel: cellModel,
+                                               indexPath: indexPath, customContext: context)
                 cell.replaceMessageGestures([longTap])
                 return cell
             }
@@ -405,16 +424,41 @@ public class PTChatView: UIView {
 
     @discardableResult
     public func beginPagination() -> NSNumber? {
+        beginPagination(pageToken: paginationPageToken)
+    }
+
+    @discardableResult
+    public func beginPagination(pageToken: PTChatPageToken?) -> NSNumber? {
         guard paginationState != .loading, paginationState != .exhausted else { return nil }
+        if let pageToken, paginationSeenTokens.contains(pageToken) {
+            diagnostics.paginationTokenConflicts += 1
+            diagnosticHandler?(.paginationTokenConflict)
+            return nil
+        }
         paginationGeneration &+= 1
         paginationCommitGeneration = nil
+        paginationPageToken = pageToken
+        if let pageToken { paginationSeenTokens.insert(pageToken) }
         paginationState = .loading
         return NSNumber(value: paginationGeneration)
     }
 
-    public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool) {
+    public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool,
+                                nextPageToken: PTChatPageToken? = nil) {
         guard paginationState == .loading, generation.uint64Value == paginationGeneration else { return }
         paginationCommitGeneration = nil
+        if succeeded, hasMore {
+            if let current = paginationPageToken, current == nextPageToken {
+                diagnostics.paginationTokenConflicts += 1
+                diagnosticHandler?(.paginationTokenConflict)
+                paginationState = .failed
+                listCollection.endRefresh()
+                return
+            }
+            paginationPageToken = nextPageToken
+        } else if succeeded {
+            paginationPageToken = nil
+        }
         paginationState = succeeded ? (hasMore ? .idle : .exhausted) : .failed
         listCollection.endRefresh()
     }
@@ -422,37 +466,120 @@ public class PTChatView: UIView {
     public func cancelPagination() {
         paginationGeneration &+= 1
         paginationCommitGeneration = nil
+        paginationPageToken = nil
+        paginationSeenTokens.removeAll()
         paginationState = .idle
         listCollection.endRefresh()
     }
 
     public var currentPaginationGeneration: NSNumber { NSNumber(value: paginationGeneration) }
+    @nonobjc public var currentPaginationPageToken: PTChatPageToken? { paginationPageToken }
+
+    @nonobjc @discardableResult public func commitHistoryPage(_ page: PTChatMessagePage,
+        generation: NSNumber, scope: UUID, completion: PTCollectionCallback? = nil) -> Bool {
+        guard page.requestToken == paginationPageToken else {
+            diagnostics.paginationTokenConflicts += 1
+            diagnosticHandler?(.paginationTokenConflict)
+            return false
+        }
+        let models = page.messages.map(PTChatListModel.init(value:))
+        guard commitHistoryPage(models, generation: generation, scope: scope,
+                                hasMore: page.hasMore, nextPageToken: page.nextToken,
+                                completion: completion) else { return false }
+        return true
+    }
 
     /// Modern pagination path: reject a stale/duplicate response before it inserts any messages.
     @nonobjc @discardableResult public func commitHistoryPage(_ messages: [PTChatListModel],
-        generation: NSNumber, scope: UUID, hasMore: Bool, completion: PTCollectionCallback? = nil) -> Bool {
+        generation: NSNumber, scope: UUID, hasMore: Bool,
+        nextPageToken: PTChatPageToken? = nil,
+        completion: PTCollectionCallback? = nil) -> Bool {
         guard scope == stateScope, !scopeAwaitingData, paginationState == .loading,
               generation.uint64Value == paginationGeneration,
               paginationCommitGeneration == nil else { return false }
         paginationCommitGeneration = generation.uint64Value
-        // A history page may overlap the current first page. Never insert known rows twice.
+        // A history page may overlap the current first page. Merge by local ID
+        // first and server ID second; do not silently drop a conflicting row.
         ensureMessageIndex()
-        var identities = Set(chatDataArr.map(\.diffId))
-        var external = Set(chatDataArr.map(\.msgId).filter { PTChatMessageStore.validExternal($0) })
-        let unique = messages.filter { model in
-            guard !identities.contains(model.diffId) else { return false }
-            let id = model.msgId
-            if PTChatMessageStore.validExternal(id), external.contains(id) { return false }
-            identities.insert(model.diffId)
-            if PTChatMessageStore.validExternal(id) { external.insert(id) }
-            return true
+        var unique: [PTChatListModel] = []
+        for model in messages {
+            let localCandidates = messageStore.localMatches(model.localID)
+            let remoteCandidates = PTChatMessageStore.validExternal(model.serverID)
+                ? messageStore.externalMatches(model.serverID) : []
+            if localCandidates.count > 1 || remoteCandidates.count > 1 {
+                diagnostics.identityConflicts += 1
+                diagnosticHandler?(.identityMappingConflict)
+                continue
+            }
+            let localMatch = localCandidates.first
+            let remoteMatch = remoteCandidates.first
+            if let existing = localMatch ?? remoteMatch {
+                if let remoteMatch, remoteMatch.localID != model.localID {
+                    diagnostics.identityConflicts += 1
+                    diagnosticHandler?(.identityMappingConflict)
+                }
+                if localMatch != nil, remoteMatch != nil, localMatch !== remoteMatch {
+                    diagnostics.identityConflicts += 1
+                    diagnosticHandler?(.identityMappingConflict)
+                }
+                mergeHistoryModel(model, into: existing)
+                continue
+            }
+            if unique.contains(where: { $0.localID == model.localID ||
+                (PTChatMessageStore.validExternal(model.serverID) && $0.serverID == model.serverID) }) {
+                diagnostics.identityConflicts += 1
+                diagnosticHandler?(.identityMappingConflict)
+                continue
+            }
+            unique.append(model)
         }
         prependMessages(unique) { [weak self] view in
             guard let self, self.stateScope == scope, self.paginationGeneration == generation.uint64Value else { return }
-            self.finishPagination(generation: generation, hasMore: hasMore, succeeded: true)
+            self.finishPagination(generation: generation, hasMore: hasMore, succeeded: true,
+                                 nextPageToken: nextPageToken)
             completion?(view)
         }
         return true
+    }
+
+    private func mergeHistoryModel(_ incoming: PTChatListModel, into existing: PTChatListModel) {
+        guard incoming.conversationID.isEmpty || existing.conversationID.isEmpty ||
+                incoming.conversationID == existing.conversationID else {
+            diagnostics.identityConflicts += 1
+            diagnosticHandler?(.identityMappingConflict)
+            return
+        }
+        if existing.serverID.isEmpty, !incoming.serverID.isEmpty {
+            existing.serverID = incoming.serverID
+        } else if !existing.serverID.isEmpty, !incoming.serverID.isEmpty,
+                  existing.serverID != incoming.serverID {
+            diagnostics.identityConflicts += 1
+            diagnosticHandler?(.identityMappingConflict)
+        }
+        if existing.conversationID.isEmpty { existing.conversationID = incoming.conversationID }
+        if existing.messageTimeStamp <= 0 { existing.messageTimeStamp = incoming.messageTimeStamp }
+        if existing.attachmentValue == nil {
+            existing.attachmentValue = incoming.attachmentValue
+        } else if let incomingAttachment = incoming.attachmentValue {
+            existing.attachmentValue = PTChatMessageMerger.mergeAttachment(local: existing.attachmentValue,
+                                                                             remote: incomingAttachment)
+        }
+        if incoming.attempt >= existing.attempt {
+            _ = existing.applyRemoteSendStatus(incoming.messageStatus,
+                                                attempt: incoming.attempt,
+                                                timestamp: incoming.messageTimeStamp)
+        }
+        _ = existing.applyReadReceipt(incoming.readReceipt)
+        if existing.deliveryStatus.rawValue < incoming.deliveryStatus.rawValue {
+            existing.deliveryStatus = incoming.deliveryStatus
+        }
+        // Do not replace a local pending payload with a history placeholder.
+        if existing.msgContent == nil || existing.messageStatus != .Sending {
+            if incoming.msgContent != nil {
+                existing.msgContent = incoming.msgContent
+                existing.messageType = incoming.messageType
+            }
+        }
     }
 
     private func installActivityObservers() {
@@ -558,11 +685,66 @@ public class PTChatView: UIView {
         self.listCollection.contentCollectionView.registerClassCells(classs: classs)
     }
     
-    func cellLongTap(cell:PTChatBaseCell,itemId:String,cellModel:PTChatListModel,indexPath:IndexPath) ->UILongPressGestureRecognizer {
+    @discardableResult
+    public func registerCustomMessage(typeID: String, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult {
+        customMessageRegistry.register(typeID: typeID, cellIdentifier: cellIdentifier)
+    }
+
+    private func customCellIdentifier(for model: PTChatListModel) -> String? {
+        guard model.messageType == .CustomerMessage else { return nil }
+        if let rawType = model.customMessageType, !rawType.isEmpty {
+            return customMessageRegistry.registration(for: rawType)?.cellIdentifier
+        }
+        let legacy = model.customerCellId.trimmingCharacters(in: .whitespacesAndNewlines)
+        return legacy.isEmpty ? nil : legacy
+    }
+
+    private func isRegisteredCustomMessage(_ model: PTChatListModel) -> Bool {
+        customCellIdentifier(for: model) != nil
+    }
+
+    private func hasKnownCustomType(_ model: PTChatListModel) -> Bool {
+        guard let rawType = model.customMessageType, !rawType.isEmpty else { return isRegisteredCustomMessage(model) }
+        return customMessageRegistry.registration(for: rawType) != nil
+    }
+
+    private func bindCustomMessage(_ model: PTChatListModel) -> PTChatCustomMessageContext? {
+        guard let rawType = model.customMessageType, !rawType.isEmpty,
+              isRegisteredCustomMessage(model) else { return nil }
+        customBindingGeneration &+= 1
+        customBindingGenerations[model.localID] = customBindingGeneration
+        return PTChatCustomMessageContext(stableID: model.localID, scopeID: stateScope,
+                                          bindingGeneration: customBindingGeneration,
+                                          typeID: PTChatCustomMessageTypeID(rawValue: rawType))
+    }
+
+    @nonobjc public func customMessageContext(for identity: String) -> PTChatCustomMessageContext? {
+        ensureMessageIndex()
+        let localMatches = messageStore.localMatches(identity)
+        guard localMatches.count == 1, let model = localMatches.first,
+              let rawType = model.customMessageType, !rawType.isEmpty,
+              isRegisteredCustomMessage(model),
+              let generation = customBindingGenerations[model.localID] else { return nil }
+        return PTChatCustomMessageContext(stableID: model.localID, scopeID: stateScope,
+                                          bindingGeneration: generation,
+                                          typeID: PTChatCustomMessageTypeID(rawValue: rawType))
+    }
+
+    private func isCurrentCustomContext(_ context: PTChatCustomMessageContext?, model: PTChatListModel) -> Bool {
+        guard let context else { return true }
+        let localMatches = messageStore.localMatches(model.localID)
+        return context.scopeID == stateScope && context.stableID == model.localID &&
+            customBindingGenerations[model.localID] == context.bindingGeneration &&
+            localMatches.count == 1 && localMatches.first === model
+    }
+
+    func cellLongTap(cell:PTChatBaseCell,itemId:String,cellModel:PTChatListModel,indexPath:IndexPath,
+                     customContext: PTChatCustomMessageContext? = nil) ->UILongPressGestureRecognizer {
         let longTap = UILongPressGestureRecognizer { [weak self, weak cell] sender in
             if let longGes = sender as? UILongPressGestureRecognizer,
                let self,
                let cell, cell.outputModel === cellModel,
+               self.isCurrentCustomContext(customContext, model: cellModel),
                self.currentIndexPath(for: cellModel) != nil {
                 switch longGes.state {
                 case .possible:break
@@ -814,6 +996,23 @@ public class PTChatView: UIView {
         viewReloadData(loadFinish: completion)
     }
 
+    /// Returns an explicit opt-in window plan. Applying the returned values is
+    /// the host's decision, so pending/visible rows and the anchor are never
+    /// lost as a side effect of rendering.
+    @nonobjc public func messageWindowPlan(visibleIdentities: Set<String> = [],
+                                           pendingIdentities: Set<String> = [],
+                                           anchor: PTChatMessageAnchor? = nil) -> PTChatMessageWindowPlan {
+        ensureMessageIndex()
+        let values = chatDataArr.enumerated().map { index, model in
+            model.valueSnapshot(source: .live, sequence: UInt64(index))
+        }
+        let plan = PTChatMessageWindowPlanner.plan(messages: values, policy: messageWindowPolicy,
+                                                   visibleIDs: visibleIdentities,
+                                                   pendingIDs: pendingIdentities, anchor: anchor)
+        messageWindowReadback?(plan)
+        return plan
+    }
+
     @nonobjc public func removeMessage(identity: String, completion: PTCollectionCallback? = nil) {
         chatDataArr.removeAll { $0.diffId == identity }
         viewReloadData(loadFinish: completion)
@@ -885,6 +1084,11 @@ public class PTChatView: UIView {
         return messageStore.snapshots
     }
 
+    @nonobjc public var messageIdentityDiagnostics: PTChatIdentityDiagnostics {
+        ensureMessageIndex()
+        return messageStore.identityDiagnostics
+    }
+
     /// Invalidate pending external mutations when reusing the view for another account/conversation.
     /// The host should also replace its message data when changing scope.
     @nonobjc @discardableResult public func resetMessageScope() -> UUID {
@@ -903,6 +1107,9 @@ public class PTChatView: UIView {
         publishedPositions.removeAll()
         pendingStateTask?.cancel()
         pendingStateTask = nil
+        paginationPageToken = nil
+        paginationSeenTokens.removeAll()
+        customBindingGenerations.removeAll()
         let callbacks = pendingStateCallbacks
         pendingStateMutations.removeAll()
         pendingStateCallbacks.removeAll()
@@ -1182,8 +1389,15 @@ public class PTChatView: UIView {
                 case .File:
                     return PTRows(ID: PTChatFileCell.ID, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
                 case .CustomerMessage:
-                    guard !value.customerCellId.stringIsEmpty() else { return nil }
-                    return PTRows(ID: value.customerCellId, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
+                    let cellIdentifier = self.customCellIdentifier(for: value)
+                    if let cellIdentifier {
+                        return PTRows(ID: cellIdentifier, diffId: diffIdentifier, diffHash: value.diffHash, dataModel: value)
+                    }
+                    // Unknown typed custom messages deliberately downgrade to
+                    // the built-in text renderer instead of disappearing.
+                    guard value.customMessageType != nil else { return nil }
+                    return PTRows(ID: PTChatTextCell.ID, diffId: diffIdentifier,
+                                  diffHash: value.diffHash, dataModel: value)
                 }
             }
             diagnostics.listSubmissions += 1

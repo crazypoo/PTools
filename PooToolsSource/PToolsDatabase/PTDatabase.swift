@@ -141,6 +141,88 @@ public actor PTDatabase {
         return PTDatabasePage(values: values, offset: safeOffset, limit: safeLimit, hasMore: hasMore)
     }
 
+    // English: Keyset pagination uses the caller's stable composite key instead of OFFSET.
+    // Español: La paginación por clave usa la clave compuesta estable del llamador en lugar de OFFSET.
+    // 中文：键集分页使用调用方提供的稳定复合键，不依赖 OFFSET。
+    public func keysetPage(_ request: PTDatabaseKeysetRequest) throws -> PTDatabaseKeysetPage<PTDatabaseRow> {
+        guard !request.sort.isEmpty,
+              request.cursor.isEmpty || request.cursor.count == request.sort.count else {
+            throw PTDatabaseError.invalidValue
+        }
+
+        let sortSQL = try request.sort.map { sort -> String in
+            guard Self.isSafeIdentifier(sort.column) else { throw PTDatabaseError.invalidValue }
+            return "\"\(sort.column.replacingOccurrences(of: "\"", with: "\"\""))\" \(sort.descending ? "DESC" : "ASC")"
+        }.joined(separator: ", ")
+
+        let baseSQL = request.query.sql.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ";")))
+        var sql = "SELECT * FROM (\(baseSQL)) AS ptools_keyset"
+        var arguments = request.query.arguments
+
+        if !request.cursor.isEmpty {
+            var disjunctions: [String] = []
+            for index in request.sort.indices {
+                var conjunctions: [String] = []
+                if index > 0 {
+                    for prefix in 0..<index {
+                        conjunctions.append("\"\(request.sort[prefix].column.replacingOccurrences(of: "\"", with: "\"\""))\" = ?")
+                        arguments.append(request.cursor[prefix])
+                    }
+                }
+                let operatorName = request.sort[index].descending ? "<" : ">"
+                conjunctions.append("\"\(request.sort[index].column.replacingOccurrences(of: "\"", with: "\"\""))\" \(operatorName) ?")
+                arguments.append(request.cursor[index])
+                disjunctions.append("(" + conjunctions.joined(separator: " AND ") + ")")
+            }
+            sql += " WHERE " + disjunctions.joined(separator: " OR ")
+        }
+
+        let safeLimit = min(max(1, request.limit), 1_000)
+        sql += " ORDER BY \(sortSQL) LIMIT ?"
+        arguments.append(.integer(Int64(safeLimit + 1)))
+        var rows = try query(PTDatabaseQuery(sql, arguments: arguments))
+        let hasMore = rows.count > safeLimit
+        if hasMore { rows.removeLast() }
+        let nextCursor: [PTDatabaseValue]? = rows.last.map { row in
+            request.sort.map { row[$0.column] ?? .null }
+        }
+        return PTDatabaseKeysetPage(values: rows,
+                                    nextCursor: hasMore ? nextCursor : nil,
+                                    limit: safeLimit,
+                                    hasMore: hasMore)
+    }
+
+    public func keysetPageDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseKeysetRequest,
+                                                                as type: Value.Type) throws -> PTDatabaseKeysetPage<Value> {
+        let rows = try keysetPage(request)
+        let values = try rows.values.map { row -> Value in
+            let object = row.values.reduce(into: [String: Any]()) { result, item in
+                result[item.key] = jsonValue(item.value)
+            }
+            guard JSONSerialization.isValidJSONObject(object) else {
+                throw PTDatabaseError.decodingFailed("Invalid row")
+            }
+            do {
+                return try JSONDecoder().decode(type, from: JSONSerialization.data(withJSONObject: object))
+            } catch {
+                throw PTDatabaseError.decodingFailed(String(describing: error))
+            }
+        }
+        return PTDatabaseKeysetPage(values: values,
+                                    nextCursor: rows.nextCursor,
+                                    limit: rows.limit,
+                                    hasMore: rows.hasMore)
+    }
+
+    public func keysetPage<Value: Sendable>(_ request: PTDatabaseKeysetRequest,
+                                            decoder: PTDatabaseRowDecoder<Value>) throws -> PTDatabaseKeysetPage<Value> {
+        let rows = try keysetPage(request)
+        return PTDatabaseKeysetPage(values: try rows.values.map(decoder.decode),
+                                    nextCursor: rows.nextCursor,
+                                    limit: rows.limit,
+                                    hasMore: rows.hasMore)
+    }
+
     public func pageDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseQuery,
                                                          as type: Value.Type,
                                                          offset: Int = 0,
@@ -602,6 +684,14 @@ public actor PTDatabase {
         default: candidates = []
         }
         return candidates.first?.trimmingCharacters(in: CharacterSet(charactersIn: "`\";"))
+    }
+
+    private static func isSafeIdentifier(_ value: String) -> Bool {
+        guard let first = value.unicodeScalars.first,
+              (first == "_" || CharacterSet.letters.contains(first)) else { return false }
+        return value.unicodeScalars.dropFirst().allSatisfy {
+            $0 == "_" || CharacterSet.alphanumerics.contains($0)
+        }
     }
 
     private static func validate(migrations: [PTDatabaseMigration], currentVersion: Int) throws -> [PTDatabaseMigration] {

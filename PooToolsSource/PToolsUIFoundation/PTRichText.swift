@@ -186,6 +186,13 @@ public struct PTRichText: Sendable, Equatable, CustomStringConvertible,
         String(storage.characters)
     }
 
+    /// Stable identity for conversion and measurement caches. It includes
+    /// attributed runs, not only the visible string, so font/theme changes do
+    /// not reuse an incompatible layout.
+    public var contentHash: String {
+        ptRichTextContentHash(value)
+    }
+
     public var characters: Foundation.AttributedString.CharacterView {
         storage.characters
     }

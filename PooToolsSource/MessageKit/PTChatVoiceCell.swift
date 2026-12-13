@@ -24,7 +24,7 @@ public class PTChatVoiceCell: PTChatBaseCell {
     private var playAfterLoad = false
     private var durationLoading = false
     private struct AudioInfo { let duration: Float; let url: URL }
-    private static let broker = PTChatResourceBroker<AudioInfo>(maximumActive: 3)
+    private static let broker = PTChatResourceBroker<AudioInfo>(maximumActive: 3, budget: PTChatResourceBudget.shared)
     private var audioToken: UUID?
 
     public var cellModel:PTChatListModel! {

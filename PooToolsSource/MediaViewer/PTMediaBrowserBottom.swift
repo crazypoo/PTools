@@ -102,12 +102,21 @@ class PTMediaBrowserBottom: UIView {
         return view
     }()
     
-    fileprivate var viewConfig = PTMediaBrowserConfig.share
+    fileprivate let viewConfig: PTMediaBrowserConfig.Snapshot
     private var lastAdaptiveLayoutSignature: String?
-    
-    override init(frame: CGRect) {
+
+    override convenience init(frame: CGRect) {
+        self.init(frame: frame, configuration: PTMediaBrowserConfig.share.makeSnapshot())
+    }
+
+    init(frame: CGRect, configuration: PTMediaBrowserConfig.Snapshot) {
+        self.viewConfig = configuration
         super.init(frame: frame)
-        
+
+        configureView()
+    }
+
+    private func configureView() {
         if #available(iOS 26.0, *) {
             backgroundColor = .clear
         } else {

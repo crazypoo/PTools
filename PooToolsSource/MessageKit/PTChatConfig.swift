@@ -211,9 +211,11 @@ public class PTChatConfig: NSObject {
 
     private struct TextMeasureKey: Hashable {
         let text: String
+        let contentVersion: UInt64
         let font: String
         let pointSize: CGFloat
         let width: CGFloat
+        let localeIdentifier: String
         let spacing: CGFloat
         let left: CGFloat
         let right: CGFloat
@@ -230,12 +232,15 @@ public class PTChatConfig: NSObject {
 
     /// Shared bounded measurement used by both the built-in cell and list layout.
     @nonobjc public func textMetrics(for text: String, outgoing: Bool,
-                                      containerWidth: CGFloat) -> PTChatTextMetrics {
+                                      containerWidth: CGFloat, contentVersion: UInt64 = 0,
+                                      locale: Locale = .current) -> PTChatTextMetrics {
         let font = outgoing ? textMeMessageFont : textOtherMessageFont
         let edges = outgoing ? textOwnerContentEdges : textOtherContentEdges
         let available = availableContentWidth(containerWidth: containerWidth)
-        let key = TextMeasureKey(text: text, font: font.fontName, pointSize: font.pointSize,
-                                 width: available, spacing: textLineSpace, left: edges.left,
+        let localeIdentifier = locale.identifier
+        let key = TextMeasureKey(text: text, contentVersion: contentVersion, font: font.fontName,
+                                 pointSize: font.pointSize, width: available,
+                                 localeIdentifier: localeIdentifier, spacing: textLineSpace, left: edges.left,
                                  right: edges.right, top: edges.top, bottom: edges.bottom,
                                  minimum: contentBaseHeight)
         if let value = textMetricsCache[key] { textMeasurementCacheHits &+= 1; return value }

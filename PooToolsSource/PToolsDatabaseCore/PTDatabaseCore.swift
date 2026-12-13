@@ -223,6 +223,84 @@ public struct PTDatabasePage<Value: Sendable>: Sendable {
     }
 }
 
+/// English: Keyset pagination keeps the server/database cursor stable when rows are inserted before a page.
+/// Español: La paginación por clave mantiene estable el cursor cuando se insertan filas antes de una página.
+/// 中文：键集分页在前方插入数据时仍保持游标稳定，避免 offset 漏项和重复。
+public struct PTDatabaseKeysetRequest: Sendable, Equatable {
+    public let query: PTDatabaseQuery
+    public let sort: [PTDatabaseSort]
+    public let cursor: [PTDatabaseValue]
+    public let limit: Int
+
+    public init(query: PTDatabaseQuery,
+                sort: [PTDatabaseSort],
+                cursor: [PTDatabaseValue] = [],
+                limit: Int = 50) {
+        self.query = query
+        self.sort = sort
+        self.cursor = cursor
+        self.limit = min(max(1, limit), 1_000)
+    }
+}
+
+public struct PTDatabaseKeysetPage<Value: Sendable>: Sendable {
+    public let values: [Value]
+    public let nextCursor: [PTDatabaseValue]?
+    public let limit: Int
+    public let hasMore: Bool
+
+    public init(values: [Value],
+                nextCursor: [PTDatabaseValue]?,
+                limit: Int,
+                hasMore: Bool) {
+        self.values = values
+        self.nextCursor = nextCursor
+        self.limit = max(1, limit)
+        self.hasMore = hasMore
+    }
+}
+
+/// English: A generation-safe snapshot publisher prevents a failed or stale read from replacing the last good value.
+/// Español: Un publicador de snapshots con generaciones evita que una lectura fallida u obsoleta reemplace el último valor válido.
+/// 中文：代次安全的 snapshot 发布器可防止失败或过期读取覆盖最后一个有效快照。
+public struct PTDatabaseSnapshotToken: Sendable, Hashable {
+    public let generation: UInt64
+    public init(generation: UInt64) { self.generation = generation }
+}
+
+public actor PTDatabaseSnapshotCoordinator<Value: Sendable> {
+    private var generation: UInt64 = 0
+    private var current: Value?
+    private var dirty = false
+
+    public init(initialValue: Value? = nil) {
+        self.current = initialValue
+    }
+
+    @discardableResult
+    public func beginPublish() -> PTDatabaseSnapshotToken {
+        generation &+= 1
+        dirty = true
+        return PTDatabaseSnapshotToken(generation: generation)
+    }
+
+    @discardableResult
+    public func publish(_ value: Value, token: PTDatabaseSnapshotToken) -> Bool {
+        guard token.generation == generation else { return false }
+        current = value
+        dirty = false
+        return true
+    }
+
+    public func markDirty() { dirty = true }
+    public func isDirty() -> Bool { dirty }
+    public func value() -> Value? { current }
+    public func invalidate() {
+        generation &+= 1
+        dirty = true
+    }
+}
+
 public struct PTDatabaseSort: Sendable, Equatable {
     public let column: String
     public let descending: Bool

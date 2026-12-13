@@ -10,7 +10,7 @@ import UIKit
 import ptools
 #endif
 
-public enum PTChatMessageType: Int, Sendable {
+public enum PTChatMessageType: Int, Hashable, Sendable {
     case Text
     case Map
     case Media
@@ -21,21 +21,21 @@ public enum PTChatMessageType: Int, Sendable {
     case Typing
 }
 
-public enum PTChatMessageStatus: Int, Sendable {
+public enum PTChatMessageStatus: Int, Hashable, Sendable {
     case Sending
     case Arrived
     case Error
 }
 
 /// The remote reader's state, independent of transport acknowledgement.
-@objc public enum PTChatReadStatus: Int, Sendable {
+@objc public enum PTChatReadStatus: Int, Hashable, Sendable {
     case unknown = 0
     case unread = 1
     case read = 2
 }
 
 /// Immutable, transport-neutral receipt data. Times use Unix seconds.
-public struct PTChatReadReceipt: Equatable, Sendable {
+public struct PTChatReadReceipt: Hashable, Sendable {
     public var status: PTChatReadStatus
     public var readAt: TimeInterval?
     public var version: UInt64?
@@ -56,7 +56,7 @@ public struct PTChatReadReceipt: Equatable, Sendable {
     }
 }
 
-@objc public enum PTChatDeliveryStatus: Int, Sendable {
+@objc public enum PTChatDeliveryStatus: Int, Hashable, Sendable {
     case unknown, sent, delivered
 }
 
@@ -91,13 +91,15 @@ open class PTChatListModel {
         PTChatMessageStateSnapshot(identity: diffId, localIdentity: localIdentity, messageID: msgId,
             messageType: messageType, sendStatus: messageStatus, deliveryStatus: deliveryStatus,
             receipt: readReceipt, attempt: sendAttempt, contentRevision: contentRevision,
-            stateRevision: stateRevision, layoutRevision: layoutRevision, timestamp: messageTimeStamp)
+            stateRevision: stateRevision, layoutRevision: layoutRevision, timestamp: messageTimeStamp,
+            serverID: serverID, conversationID: conversationID)
     }
 
     public private(set) var contentRevision: UInt64 = 0
     public private(set) var stateRevision: UInt64 = 0
     public private(set) var layoutRevision: UInt64 = 0
     public private(set) var sendAttempt: UInt64 = 0
+    private var suppressAutomaticAttemptIncrement = false
 
     private func contentChanged() {
         contentRevision &+= 1
@@ -177,8 +179,18 @@ open class PTChatListModel {
 
     ///消息时间戳
     public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } }
+    /// Conversation scope is intentionally independent from the legacy message ID.
+    public var conversationID: String = "" { didSet { if oldValue != conversationID { contentChanged() } } }
     ///消息ID
     public var msgId:String = "" { didSet { if oldValue != msgId { contentChanged(); externalIdentityChanged(from: oldValue) } } }
+    /// Explicit server-ID spelling for value/repository adapters. `msgId` remains the compatibility storage.
+    public var serverID: String {
+        get { msgId }
+        set { msgId = newValue }
+    }
+    /// The client-owned stable identity and current attempt are value-only aliases.
+    public var localID: String { localIdentity }
+    public var attempt: UInt64 { sendAttempt }
     public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } }
     ///创建者ID
     public var creatorId:String = "" { didSet { if oldValue != creatorId { contentChanged() } } }
@@ -190,7 +202,7 @@ open class PTChatListModel {
     public var messageStatus:PTChatMessageStatus = .Arrived {
         didSet {
             if oldValue != messageStatus {
-                if messageStatus == .Sending { sendAttempt &+= 1 }
+                if messageStatus == .Sending && !suppressAutomaticAttemptIncrement { sendAttempt &+= 1 }
                 stateRevision &+= 1
                 layoutRevision &+= 1
             }
@@ -213,6 +225,39 @@ open class PTChatListModel {
         messageStatus = status
         return true
     }
+
+    /// Applies a transport-provided attempt without generating a second local
+    /// attempt when the remote status is `.Sending`. Older attempts are
+    /// ignored, while a newer attempt is allowed to recover the model.
+    @discardableResult
+    public func applyRemoteSendStatus(_ status: PTChatMessageStatus,
+                                      attempt: UInt64,
+                                      timestamp: TimeInterval? = nil) -> Bool {
+        guard attempt >= sendAttempt else { return false }
+        let oldAttempt = sendAttempt
+        var changed = false
+        if attempt > sendAttempt {
+            sendAttempt = attempt
+            stateRevision &+= 1
+            changed = true
+        }
+        if attempt > oldAttempt,
+           let timestamp,
+           timestamp.isFinite,
+           timestamp > 0,
+           messageTimeStamp != timestamp {
+            messageTimeStamp = timestamp
+            changed = true
+        }
+        if status == .Sending {
+            guard messageStatus != .Sending else { return changed }
+            suppressAutomaticAttemptIncrement = true
+            messageStatus = .Sending
+            suppressAutomaticAttemptIncrement = false
+            return true
+        }
+        return applySendStatus(status, attempt: attempt) || changed
+    }
     ///发送者名字
     public var senderName:String = "" { didSet { if oldValue != senderName { contentChanged() } } }
     ///是否属于我
@@ -230,6 +275,14 @@ open class PTChatListModel {
     }
     ///额外扩展字段
     public var msgExten:Any? { didSet { contentChanged() } }
+    /// Optional typed registration key. Empty keeps the legacy `customerCellId` path.
+    public var customMessageType: String? {
+        didSet { if oldValue != customMessageType { contentChanged() } }
+    }
+    /// Remote attachment metadata and local file ownership are kept in separate fields.
+    public var attachmentValue: PTChatAttachmentValue? {
+        didSet { if oldValue != attachmentValue { contentChanged() } }
+    }
     
     public init() {
         storedDiffIdentifier = UUID().uuidString
@@ -238,6 +291,41 @@ open class PTChatListModel {
     public init(diffIdentifier: String) {
         storedDiffIdentifier = diffIdentifier.isEmpty ? UUID().uuidString : diffIdentifier
         resolvedDiffIdentifier = storedDiffIdentifier
+    }
+
+    // English: Adapt a transport-neutral value snapshot at the UIKit boundary without exposing the persistence model to cells.
+    // Español: Adapta un snapshot de valor independiente del transporte en el límite UIKit sin exponer el modelo de persistencia a las celdas.
+    // 中文：在 UIKit 边界将与传输无关的值快照转换为列表模型，不让 Cell 直接依赖持久化模型。
+    public convenience init(value: PTChatMessageValue) {
+        self.init(diffIdentifier: value.identity.stableID)
+        msgId = value.identity.serverID ?? ""
+        conversationID = value.identity.conversationID
+        messageTimeStamp = value.identity.timestamp
+        messageType = value.messageType
+        suppressAutomaticAttemptIncrement = true
+        messageStatus = value.sendStatus
+        suppressAutomaticAttemptIncrement = false
+        sendAttempt = value.identity.attempt
+        deliveryStatus = value.deliveryStatus
+        readReceipt = value.receipt
+        msgContent = value.contentFingerprint
+        attachmentValue = value.attachment
+    }
+
+    public func valueSnapshot(source: PTChatMessageValueSource = .live,
+                              sequence: UInt64 = 0) -> PTChatMessageValue {
+        let fingerprint: String?
+        if let text = msgContent as? String { fingerprint = text }
+        else if let url = msgContent as? URL { fingerprint = url.absoluteString }
+        else { fingerprint = nil }
+        return PTChatMessageValue(
+            identity: PTChatMessageIdentity(localID: localID, serverID: serverID,
+                                             timestamp: messageTimeStamp,
+                                             conversationID: conversationID, attempt: attempt),
+            messageType: messageType, sendStatus: messageStatus,
+            deliveryStatus: deliveryStatus, receipt: readReceipt,
+            contentFingerprint: fingerprint, contentVersion: contentRevision,
+            source: source, sequence: sequence, attachment: attachmentValue)
     }
 }
 

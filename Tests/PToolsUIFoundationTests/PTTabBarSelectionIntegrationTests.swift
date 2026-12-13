@@ -166,33 +166,39 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
     func testLegacyCallbacksAndCenterActionDoNotChangeControllerIdentity() {
         withHost(count: 4, centerAction: true) { host, navigations, roots, window in
             host.ptCustomBar.select(0)
-            var events: [String] = []
+            let events = PTLocked<[String]>([])
             host.ptCustomBar.shouldSelectIndex = { index in
-                events.append("should:\(index)")
+                events.withLock { $0.append("should:\(index)") }
                 return index != 2
             }
-            host.ptCustomBar.willSelectIndex = { events.append("will:\($0)") }
-            host.ptCustomBar.didSelectIndex = { events.append("did:\($0)") }
-            host.ptCustomBar.didTapCenter = { events.append("center") }
+            host.ptCustomBar.willSelectIndex = { index in
+                events.withLock { $0.append("will:\(index)") }
+            }
+            host.ptCustomBar.didSelectIndex = { index in
+                events.withLock { $0.append("did:\(index)") }
+            }
+            host.ptCustomBar.didTapCenter = {
+                events.withLock { $0.append("center") }
+            }
 
             host.ptCustomBar.select(1)
-            XCTAssertEqual(events, ["should:1", "will:1", "did:1"])
+            XCTAssertEqual(events.value, ["should:1", "will:1", "did:1"])
             assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
-            events.removeAll()
+            events.replace(with: [])
             host.ptCustomBar.select(2)
-            XCTAssertEqual(events, ["should:2"])
+            XCTAssertEqual(events.value, ["should:2"])
             assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
-            events.removeAll()
+            events.replace(with: [])
             host.ptCustomBar.select(1)
-            XCTAssertEqual(events, ["did:1"])
-            events.removeAll()
+            XCTAssertEqual(events.value, ["did:1"])
+            events.replace(with: [])
             host.ptCustomBar.triggerCenterAction()
-            XCTAssertEqual(events, ["center"])
+            XCTAssertEqual(events.value, ["center"])
             assertSelection(host, navigations: navigations, index: 1, visible: roots[1], window: window)
-            events.removeAll()
+            events.replace(with: [])
             host.selectedIndex = 3
             assertSelection(host, navigations: navigations, index: 3, visible: roots[3], window: window)
-            XCTAssertTrue(events.isEmpty, "Programmatic synchronization must not emit custom callbacks")
+            XCTAssertTrue(events.value.isEmpty, "Programmatic synchronization must not emit custom callbacks")
         }
     }
 
@@ -543,16 +549,20 @@ final class PTTabBarSelectionIntegrationTests: XCTestCase {
         let surface = try XCTUnwrap(bar.subviews.compactMap { $0 as? PTTabBarDynamicSurface }.first)
         let oldSelect = try XCTUnwrap(surface.menuView.onSelect)
         let oldAction = try XCTUnwrap(surface.onAction)
-        var events: [Int] = []
-        var actions = 0
-        bar.didSelectIndex = { events.append($0) }
-        bar.didTapCenter = { actions += 1 }
+        let events = PTLocked<[Int]>([])
+        let actions = PTLocked(0)
+        bar.didSelectIndex = { index in
+            events.withLock { $0.append(index) }
+        }
+        bar.didTapCenter = {
+            actions.withLock { $0 += 1 }
+        }
         bar.dynamicConfiguration.overflowPolicy = .disabled
         bar.invalidateLayout()
         oldSelect("5")
         oldAction()
-        XCTAssertTrue(events.isEmpty)
-        XCTAssertEqual(actions, 0)
+        XCTAssertTrue(events.value.isEmpty)
+        XCTAssertEqual(actions.value, 0)
         XCTAssertEqual(bar.currentIndex, 0)
     }
 

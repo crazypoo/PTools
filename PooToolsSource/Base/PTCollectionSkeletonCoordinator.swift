@@ -8,39 +8,179 @@
 //
 
 import UIKit
+import ObjectiveC
+
+@MainActor
+private final class PTCollectionSkeletonArbiterState {
+    var nextToken: UInt64 = 0
+    var activeToken: PTCollectionSkeletonRequestToken?
+    var lastToken: PTCollectionSkeletonRequestToken?
+    var lastCommittedToken: PTCollectionSkeletonRequestToken?
+    var activePresentationGeneration: UInt64?
+    var baselineSnapshotApplyCount = 0
+    var baselineSnapshotItemCount = 0
+    var observedSnapshotApplyCount = 0
+    var observedSnapshotItemCount = 0
+    var snapshotMonitorTask: Task<Void, Never>?
+    var auxiliaryViewWasHidden: Bool?
+    var auxiliaryViewWasInteractive: Bool?
+
+    func makeToken() -> PTCollectionSkeletonRequestToken {
+        nextToken &+= 1
+        if nextToken == 0 { nextToken = 1 }
+        return PTCollectionSkeletonRequestToken(rawValue: nextToken)
+    }
+}
+
+@MainActor
+private enum PTCollectionSkeletonArbiterAssociation {
+    static var state: UInt8 = 0
+}
+
+@MainActor
+private extension PTCollectionView {
+    var skeletonArbiterState: PTCollectionSkeletonArbiterState {
+        if let state = objc_getAssociatedObject(self, &PTCollectionSkeletonArbiterAssociation.state) as? PTCollectionSkeletonArbiterState {
+            return state
+        }
+        let state = PTCollectionSkeletonArbiterState()
+        objc_setAssociatedObject(self,
+                                 &PTCollectionSkeletonArbiterAssociation.state,
+                                 state,
+                                 .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return state
+    }
+
+    func skeletonSnapshotMetrics() -> (applyCount: Int, sectionCount: Int, itemCount: Int) {
+        let snapshot = diffableDataSource?.snapshot()
+        return (snapshotApplyCount,
+                snapshot?.numberOfSections ?? 0,
+                snapshot?.numberOfItems ?? 0)
+    }
+
+    func cancelSkeletonSnapshotMonitor() {
+        skeletonArbiterState.snapshotMonitorTask?.cancel()
+        skeletonArbiterState.snapshotMonitorTask = nil
+    }
+
+    func beginSkeletonSnapshotMonitor(for token: PTCollectionSkeletonRequestToken) {
+        cancelSkeletonSnapshotMonitor()
+        let baseline = skeletonArbiterState.baselineSnapshotApplyCount
+        skeletonArbiterState.snapshotMonitorTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                guard let self,
+                      self.skeletonArbiterState.activeToken == token,
+                      self.presentationCoordinator.skeletonRequested else { return }
+
+                // One monitor per active session; back off while detached so a
+                // hidden Lab/list does not consume a foreground task budget.
+                let interval: Duration = self.window == nil ? .milliseconds(250) : .milliseconds(32)
+                try? await Task.sleep(for: interval)
+                guard !Task.isCancelled,
+                      self.skeletonArbiterState.activeToken == token,
+                      self.presentationCoordinator.skeletonRequested else { return }
+
+                let metrics = self.skeletonSnapshotMetrics()
+                self.skeletonArbiterState.observedSnapshotApplyCount = metrics.applyCount
+                self.skeletonArbiterState.observedSnapshotItemCount = metrics.itemCount
+
+                // A cached snapshot that existed before show must not dismiss a
+                // new session. Only a real post-show apply with content commits.
+                if metrics.applyCount > baseline, metrics.itemCount > 0 {
+                    _ = self.commitSkeleton(requestToken: token)
+                    return
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+extension PTCollectionView {
+    func skeletonArbiterDiagnostics() -> (token: PTCollectionSkeletonRequestToken?,
+                                           committedToken: PTCollectionSkeletonRequestToken?,
+                                           baselineApplyCount: Int,
+                                           observedApplyCount: Int,
+                                           baselineItemCount: Int,
+                                           observedItemCount: Int) {
+        let state = skeletonArbiterState
+        return (state.activeToken ?? state.lastToken,
+                state.lastCommittedToken,
+                state.baselineSnapshotApplyCount,
+                state.observedSnapshotApplyCount,
+                state.baselineSnapshotItemCount,
+                state.observedSnapshotItemCount)
+    }
+}
 
 extension PTCollectionView {
     /// 显示独立的骨架覆盖层，不改变当前 Diffable snapshot。
     public func showSkeleton(itemCount: Int? = nil) {
-        showSkeleton(itemCount: itemCount,
-                     configuration: viewConfig.skeletonConfiguration ?? PTCollectionSkeletonConfiguration())
+        _ = beginSkeletonSession(itemCount: itemCount,
+                                  configuration: viewConfig.skeletonConfiguration ?? PTCollectionSkeletonConfiguration())
     }
 
     /// 显示带独立几何、内容、动画和状态策略的骨架覆盖层。
     public func showSkeleton(itemCount: Int? = nil,
                              configuration: PTCollectionSkeletonConfiguration) {
+        _ = beginSkeletonSession(itemCount: itemCount, configuration: configuration)
+    }
+
+    /// Starts a token-owned skeleton session. Reusing the same token is
+    /// idempotent; a different token supersedes all delayed work from the old
+    /// request.
+    @discardableResult
+    public func beginSkeletonSession(itemCount: Int? = nil,
+                                     configuration: PTCollectionSkeletonConfiguration,
+                                     requestToken: PTCollectionSkeletonRequestToken? = nil) -> PTCollectionSkeletonRequestToken {
+        let state = skeletonArbiterState
+        let token = requestToken ?? state.makeToken()
+        let isSameSession = state.activeToken == token && presentationCoordinator.skeletonRequested
+
+        if isSameSession {
+            activeSkeletonConfiguration = configuration
+            activeSkeletonItemCount = itemCount.map { min(max($0, 1), 50) }
+            if isSkeletonVisible {
+                updateSkeletonLayout()
+                skeletonOverlayView.startAnimation(configuration.animation)
+            }
+            return token
+        }
+
         skeletonShowTask?.cancel()
         skeletonMinimumVisibleTask?.cancel()
+        cancelSkeletonSnapshotMonitor()
         activeSkeletonConfiguration = configuration
         activeSkeletonItemCount = itemCount.map { min(max($0, 1), 50) }
-        let token = presentationCoordinator.beginSkeleton()
-        explicitLoadingRequested = false
+        state.activeToken = token
+        state.lastToken = token
+        state.lastCommittedToken = nil
+        let generation = presentationCoordinator.beginSkeleton()
+        state.activePresentationGeneration = generation
+        let metrics = skeletonSnapshotMetrics()
+        state.baselineSnapshotApplyCount = metrics.applyCount
+        state.baselineSnapshotItemCount = metrics.itemCount
+        state.observedSnapshotApplyCount = metrics.applyCount
+        state.observedSnapshotItemCount = metrics.itemCount
         skeletonIsPending = configuration.showDelay > 0
         if !skeletonIsPending {
             PTUnavailableManager.hideUnavailableView(in: self)
         }
 
         let show = { @MainActor [weak self] in
-            guard let self, self.presentationCoordinator.isCurrent(token), self.presentationCoordinator.skeletonRequested else { return }
+            guard let self,
+                  self.skeletonArbiterState.activeToken == token,
+                  self.presentationCoordinator.isCurrent(generation),
+                  self.presentationCoordinator.skeletonRequested else { return }
             self.skeletonIsPending = false
             self.isSkeletonVisible = true
+            // Keep an existing loading/empty presentation during delay, then
+            // atomically hand ownership to the overlay once it is visible.
+            self.explicitLoadingRequested = false
             self.autoScrollCoordinator.pause()
             self.collectionView.isSkeletonPresentationSuppressed = true
             PTUnavailableManager.hideUnavailableView(in: self)
             self.skeletonVisibleSince = ContinuousClock.now
-            // English: Hide real cells while keeping the skeleton layer's original visual contrast.
-            // Español: Oculta las celdas reales y conserva el contraste visual original de la capa skeleton.
-            // 中文：隐藏真实 Cell，同时保留骨架层原有的视觉对比度。
             if self.skeletonUnderlyingCollectionAlpha == nil {
                 self.skeletonUnderlyingCollectionAlpha = self.collectionView.alpha
             }
@@ -48,35 +188,76 @@ extension PTCollectionView {
             self.skeletonOverlayView.isHidden = false
             self.skeletonOverlayView.alpha = 1
             self.skeletonOverlayView.isUserInteractionEnabled = configuration.interactionPolicy != .passthrough
+            self.skeletonOverlayView.interactionPolicy = configuration.interactionPolicy
+            let auxiliaryView = self.indexContainerView
+            if auxiliaryView.superview != nil {
+                let state = self.skeletonArbiterState
+                if state.auxiliaryViewWasHidden == nil {
+                    state.auxiliaryViewWasHidden = auxiliaryView.isHidden
+                    state.auxiliaryViewWasInteractive = auxiliaryView.isUserInteractionEnabled
+                }
+                switch configuration.auxiliaryViewPolicy {
+                case .unchanged:
+                    break
+                case .hideWhileVisible:
+                    auxiliaryView.isHidden = true
+                case .disableInteraction:
+                    auxiliaryView.isUserInteractionEnabled = false
+                }
+            }
             self.bringSubviewToFront(self.skeletonOverlayView)
             self.updateSkeletonLayout()
             self.skeletonOverlayView.startAnimation(configuration.animation)
         }
 
-        guard configuration.showDelay > 0 else {
-            show()
-            return
-        }
-        skeletonShowTask = Task { @MainActor [weak self] in
-            do {
-                try await Task.sleep(for: .seconds(configuration.showDelay))
-                guard !Task.isCancelled else { return }
-                show()
-            } catch {
-                // English: Cancellation is the expected path when a fast request finishes before the delay.
-                // Español: La cancelación es el camino esperado cuando una solicitud rápida termina antes del retraso.
-                // 中文：快速请求在延迟结束前完成时，取消任务是预期路径。
+        if configuration.showDelay > 0 {
+            skeletonShowTask = Task { @MainActor [weak self] in
+                do {
+                    try await Task.sleep(for: .seconds(configuration.showDelay))
+                    guard !Task.isCancelled else { return }
+                    show()
+                } catch {
+                    // Cancellation is expected when a fast request finishes
+                    // before the delayed overlay becomes visible.
+                }
+                self?.skeletonShowTask = nil
             }
-            self?.skeletonShowTask = nil
+        } else {
+            show()
         }
+
+        beginSkeletonSnapshotMonitor(for: token)
+        return token
+    }
+
+    /// Token-specific spelling for hosts that already own a request identity.
+    public func showSkeleton(itemCount: Int? = nil,
+                             configuration: PTCollectionSkeletonConfiguration,
+                             requestToken: PTCollectionSkeletonRequestToken) {
+        _ = beginSkeletonSession(itemCount: itemCount,
+                                  configuration: configuration,
+                                  requestToken: requestToken)
     }
 
     /// 隐藏骨架覆盖层，并按最新已提交 Snapshot 恢复 Empty 或 Content。
     public func hideSkeleton() {
+        hideSkeleton(requestToken: nil)
+    }
+
+    /// Hides only the session owned by `requestToken`. A stale token is a no-op.
+    public func hideSkeleton(requestToken: PTCollectionSkeletonRequestToken?) {
+        let state = skeletonArbiterState
+        if let requestToken, state.activeToken != requestToken {
+            return
+        }
+
         skeletonShowTask?.cancel()
         skeletonShowTask = nil
+        cancelSkeletonSnapshotMonitor()
         let configuration = activeSkeletonConfiguration
         let token = presentationCoordinator.endSkeleton()
+        state.lastToken = state.activeToken ?? state.lastToken
+        state.activeToken = nil
 
         guard isSkeletonVisible || !skeletonOverlayView.isHidden || configuration != nil else {
             reconcilePresentation()
@@ -103,15 +284,49 @@ extension PTCollectionView {
                 guard !Task.isCancelled else { return }
                 self?.finishSkeletonHide(token: token, configuration: configuration)
             } catch {
-                // English: A newer show/hide generation owns the overlay after cancellation.
-                // Español: Una generación nueva de show/hide posee el overlay después de la cancelación.
-                // 中文：取消后由更新的 show/hide generation 继续拥有覆盖层。
+                // A newer generation owns the overlay after cancellation.
             }
         }
     }
 
+    /// Commits the current real snapshot and dismisses the overlay. This is
+    /// idempotent for a completed token and refuses stale tokens.
+    @discardableResult
+    public func commitSkeleton(requestToken: PTCollectionSkeletonRequestToken? = nil) -> Bool {
+        let state = skeletonArbiterState
+        if let requestToken {
+            guard state.activeToken == requestToken else {
+                return state.lastCommittedToken == requestToken
+            }
+            state.lastCommittedToken = requestToken
+        } else if let activeToken = state.activeToken {
+            state.lastCommittedToken = activeToken
+        } else {
+            return false
+        }
+        // A real non-empty snapshot is an authoritative presentation commit;
+        // do not hold it behind the optional anti-flicker minimum duration.
+        if var configuration = activeSkeletonConfiguration {
+            configuration.minimumVisibleDuration = 0
+            activeSkeletonConfiguration = configuration
+        }
+        hideSkeleton(requestToken: requestToken)
+        return true
+    }
+
     public func updateSkeleton(configuration: PTCollectionSkeletonConfiguration,
                                animated: Bool = true) {
+        updateSkeleton(configuration: configuration, animated: animated, requestToken: nil)
+    }
+
+    /// Updates only the token-owned skeleton session. A stale update cannot
+    /// resurrect or restyle a newer session.
+    public func updateSkeleton(configuration: PTCollectionSkeletonConfiguration,
+                               animated: Bool = true,
+                               requestToken: PTCollectionSkeletonRequestToken?) {
+        if let requestToken, skeletonArbiterState.activeToken != requestToken {
+            return
+        }
         activeSkeletonConfiguration = configuration
         if isSkeletonVisible {
             let update = { @MainActor [weak self] in
@@ -123,6 +338,8 @@ extension PTCollectionView {
                 } else {
                     self.updateSkeletonLayout()
                 }
+                self.skeletonOverlayView.interactionPolicy = configuration.interactionPolicy
+                self.skeletonOverlayView.isUserInteractionEnabled = configuration.interactionPolicy != .passthrough
                 self.skeletonOverlayView.startAnimation(configuration.animation)
             }
             update()
@@ -149,15 +366,28 @@ extension PTCollectionView {
             self.skeletonOverlayView.stopShimmer()
             self.skeletonOverlayView.isHidden = true
             self.skeletonOverlayView.alpha = 1
-            // English: Restore the caller's collection alpha after the skeleton is fully hidden.
-            // Español: Restaura el alpha de la colección después de ocultar por completo el skeleton.
-            // 中文：骨架完全隐藏后恢复调用方原先设置的 Collection alpha。
+            self.skeletonOverlayView.interactionPolicy = .passthrough
+            self.skeletonOverlayView.isUserInteractionEnabled = false
+            self.skeletonOverlayView.isAccessibilityElement = false
             self.collectionView.alpha = self.skeletonUnderlyingCollectionAlpha ?? 1
             self.skeletonUnderlyingCollectionAlpha = nil
+            let state = self.skeletonArbiterState
+            if let wasHidden = state.auxiliaryViewWasHidden {
+                self.indexContainerView.isHidden = wasHidden
+            }
+            if let wasInteractive = state.auxiliaryViewWasInteractive {
+                self.indexContainerView.isUserInteractionEnabled = wasInteractive
+            }
+            state.auxiliaryViewWasHidden = nil
+            state.auxiliaryViewWasInteractive = nil
+            self.explicitLoadingRequested = false
             self.autoScrollCoordinator.resume()
             self.reconcilePresentation()
         }
         if duration > 0, !UIAccessibility.isReduceMotionEnabled {
+            // Reveal real content before fading the overlay to avoid a blank
+            // frame during a non-empty snapshot commit.
+            collectionView.alpha = skeletonUnderlyingCollectionAlpha ?? 1
             UIView.animate(withDuration: duration, animations: { [weak self] in
                 self?.skeletonOverlayView.alpha = 0
             }, completion: { _ in hide() })
@@ -193,7 +423,7 @@ extension PTCollectionView {
         collectionView
     }
 #endif
-    
+
     public func visibleCells() -> [UICollectionViewCell] {
         collectionView.visibleCells
     }
@@ -206,7 +436,7 @@ extension PTCollectionView {
                                     at: position,
                                     animated: !PTUIAccessibility.reduceMotionEnabled)
     }
-    
+
     public func mtSelectItem(indexPath:IndexPath,animated:Bool,scrollPosition:UICollectionView.ScrollPosition) {
         collectionView.selectItem(at: indexPath,
                                   animated: animated && !PTUIAccessibility.reduceMotionEnabled,

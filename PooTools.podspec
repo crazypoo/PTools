@@ -511,6 +511,7 @@ Pod::Spec.new do |s|
     end
 
     s.subspec 'ObservabilityCore' do |subspec|
+        subspec.dependency 'PooTools/PToolsCore'
         subspec.source_files = 'PooToolsSource/PToolsObservabilityCore/**/*.swift'
         subspec.frameworks = 'Foundation'
     end

@@ -10,6 +10,7 @@ import UIKit
 
 public extension Decimal {
     static func bankPrice(price:Decimal) -> Decimal {
+        guard price.isFinite else { return .zero }
         var newPrice = price
         var roundedTotalDiscountAmount = Decimal()
         NSDecimalRound(&roundedTotalDiscountAmount, &newPrice, 2, .bankers)
@@ -17,6 +18,7 @@ public extension Decimal {
     }
     
     static func bankPriceFor3(price:Decimal) -> Decimal {
+        guard price.isFinite else { return .zero }
         let handler = NSDecimalNumberHandler(roundingMode: .up,           // 無條件進位
                                              scale: 2,                    // 保留兩位小數
                                              raiseOnExactness: false,
@@ -34,6 +36,7 @@ public extension Decimal {
      把金額分割成小數點前和小數點後
      */
     func priceCut() -> (String,String) {
+        guard isFinite else { return ("0", ".00") }
         var beforeDecimal = ""
         var afterDecimal = ".00"
 

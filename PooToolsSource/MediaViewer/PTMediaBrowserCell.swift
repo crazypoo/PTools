@@ -26,6 +26,9 @@ class PTMediaBrowserCell: PTBaseNormalCell {
     
     private var loadIdentifier = UUID()
     private var loadTask: Task<Void, Never>?
+    private var scopeTaskIDs: Set<UUID> = []
+    private var playerResourceIDs: Set<UUID> = []
+    private var resourceScope: PTMediaResourceScope?
 
     var viewerDismissBlock:PTActionTask?
     var zoomTask:PTBoolTask?
@@ -41,6 +44,7 @@ class PTMediaBrowserCell: PTBaseNormalCell {
     fileprivate var videoCacheURL:URL?
     
     private var hasSetupGesture = false
+    private var longTapRecognizer: UILongPressGestureRecognizer?
 
     lazy var contentScrolView:UIScrollView = {
         let view = UIScrollView()
@@ -63,7 +67,7 @@ class PTMediaBrowserCell: PTBaseNormalCell {
       return view
     }()
 
-    let viewConfig = PTMediaBrowserConfig.share
+    private(set) var viewConfig: PTMediaBrowserConfig.Snapshot
     
     var dataModel:PTMediaBrowserModel! {
         didSet {
@@ -153,6 +157,7 @@ class PTMediaBrowserCell: PTBaseNormalCell {
     }()
     
     override init(frame: CGRect) {
+        viewConfig = PTMediaBrowserConfig.share.makeSnapshot()
         super.init(frame: frame)
                 
         contentView.addSubviews([backgroundImageView,effectView,contentScrolView, playBtn, loading, reloadButton])
@@ -193,6 +198,18 @@ class PTMediaBrowserCell: PTBaseNormalCell {
         loading.isHidden = true
         reloadButton.isHidden = true
         setupGestureOnce()
+    }
+
+    func apply(configuration: PTMediaBrowserConfig.Snapshot,
+               resourceScope: PTMediaResourceScope) {
+        self.viewConfig = configuration
+        self.resourceScope = resourceScope
+        effectView.isHidden = !configuration.dynamicBackground
+        backgroundImageView.isHidden = !configuration.dynamicBackground
+        playBtn.setImage(configuration.playButtonImage, for: .normal)
+        playBtn.snp.updateConstraints { $0.size.equalTo(configuration.playButtonImageSize) }
+        reloadButton.titleLabel?.font = configuration.viewerFont
+        longTapRecognizer?.isEnabled = configuration.imageLongTapAction
     }
 
     override func layoutSubviews() {
@@ -294,8 +311,7 @@ class PTMediaBrowserCell: PTBaseNormalCell {
 
         var imageActions:[UIGestureRecognizer] = [singleTap,doubleTap]
 
-        if viewConfig.imageLongTapAction {
-            let longTap = UILongPressGestureRecognizer { [weak self] sender in
+        let longTap = UILongPressGestureRecognizer { [weak self] sender in
                 guard let self = self else { return }
                 guard let longTap = sender as? UILongPressGestureRecognizer else { return }
 
@@ -312,11 +328,11 @@ class PTMediaBrowserCell: PTBaseNormalCell {
                 default:
                     break
                 }
-            }
-            longTap.numberOfTapsRequired = 1
-            longTap.minimumPressDuration = 1.5
-            imageActions.append(longTap)
         }
+        longTap.numberOfTapsRequired = 1
+        longTap.minimumPressDuration = 1.5
+        longTapRecognizer = longTap
+        imageActions.append(longTap)
         imageView.addGestureRecognizers(imageActions)
         
         let longPress = UILongPressGestureRecognizer { [weak self] sender in
@@ -358,6 +374,17 @@ class PTMediaBrowserCell: PTBaseNormalCell {
     func invalidateMediaResources() {
         loadTask?.cancel()
         loadTask = nil
+        for taskID in scopeTaskIDs {
+            resourceScope?.cancelTask(taskID)
+        }
+        scopeTaskIDs.removeAll(keepingCapacity: false)
+        if let resourceScope {
+            let browserOwner = PTMediaPlaybackOwner.browser(resourceScope.identifier)
+            for resourceID in playerResourceIDs where resourceScope.ownership.owner(of: resourceID) == browserOwner {
+                _ = resourceScope.releasePlayer(resourceID, owner: browserOwner)
+            }
+        }
+        playerResourceIDs.removeAll(keepingCapacity: false)
         loadIdentifier = UUID()
         pendingImageLoad = nil
         lastAdaptiveViewportSignature = nil
@@ -432,10 +459,13 @@ class PTMediaBrowserCell: PTBaseNormalCell {
     }
     
     func cellLoadData() {
-        loadTask?.cancel()
+        // A model can be rebound without UIKit calling prepareForReuse. Treat
+        // that path as a lifecycle boundary as well, otherwise old scope
+        // tasks and players survive under a new media identity.
+        invalidateMediaResources()
         let currentID = UUID()
         loadIdentifier = currentID
-        loadTask = Task { [weak self] in
+        loadTask = Task { @MainActor [weak self] in
             guard let self, let dataModel = self.dataModel else { return }
             self.showLoading()
             
@@ -481,6 +511,10 @@ class PTMediaBrowserCell: PTBaseNormalCell {
             default:
                 self.baseLoadImageData(imageData: imageData, currentID: currentID)
             }
+        }
+        if let loadTask,
+           let taskID = resourceScope?.register(task: loadTask) {
+            scopeTaskIDs.insert(taskID)
         }
     }
     
@@ -662,21 +696,37 @@ extension PTMediaBrowserCell {
 
     func handleVideoLoading(videoUrl: String, currentID: UUID) {
         if let url = URL(string: videoUrl) {
-            PTVideoManager.shared.getVideoItem(for: url.absoluteString,autoCacheVideo: true) { item in
-                PTGCDManager.shared.runOnMain {
-                    guard self.loadIdentifier == currentID else { return }
-                    if let findImage = item.coverImage {
-                        self.hideLoading()
-                        self.setupVideoView(image: findImage, videoUrl: videoUrl)
-                    } else {
-                        self.handleVideoLoadError()
+            let task = Task { @MainActor [weak self] in
+                guard let self else { return }
+                let cover = await PTVideoCoverCache.image(for: url)
+                guard !Task.isCancelled, self.loadIdentifier == currentID else { return }
+                guard let cover else {
+                    self.handleVideoLoadError()
+                    return
+                }
+                self.hideLoading()
+                self.setupVideoView(image: cover, videoUrl: videoUrl)
+
+                guard !Task.isCancelled,
+                      self.loadIdentifier == currentID,
+                      PTVideoFileCache.shared.cachedFileURL(for: url) == nil else { return }
+                let downloadTask = PTVideoFileCache.shared.prepareVideoTask(url: url) { [weak self] localURL in
+                    guard let self,
+                          self.loadIdentifier == currentID,
+                          let localURL else { return }
+                    self.videoCacheURL = localURL
+                    if let resourceScope = self.resourceScope {
+                        Task { @MainActor in
+                            _ = await resourceScope.acquireTemporaryFileLease(url: localURL)
+                        }
                     }
                 }
-            } videoReady: { item in
-                PTGCDManager.shared.runOnMain {
-                    guard self.loadIdentifier == currentID else { return }
-                    self.videoCacheURL = item.localVideoURL
+                if let taskID = self.resourceScope?.register(task: downloadTask) {
+                    self.scopeTaskIDs.insert(taskID)
                 }
+            }
+            if let taskID = resourceScope?.register(task: task) {
+                scopeTaskIDs.insert(taskID)
             }
         } else {
             self.handleVideoLoadError()
@@ -707,6 +757,11 @@ extension PTMediaBrowserCell {
         case let videoURL as String:
             if let findLocal = self.videoCacheURL {
                 videoController.videoPlayer = AVPlayer(url: findLocal)
+                if let resourceScope,
+                   let resourceID = resourceScope.track(player: videoController.videoPlayer!,
+                                                        owner: .browser(resourceScope.identifier)) {
+                    playerResourceIDs.insert(resourceID)
+                }
                 self.videoPlayHandler?(videoController)
             } else {
                 if let url = URL(string: videoURL) {
@@ -714,6 +769,11 @@ extension PTMediaBrowserCell {
                     // Español: Inicia la reproducción remota de inmediato; PTVideoManager almacena la misma URL en paralelo.
                     // 中文：立即开始远程播放；PTVideoManager 会并行缓存同一个 URL。
                     videoController.videoPlayer = AVPlayer(url: url)
+                    if let resourceScope,
+                       let resourceID = resourceScope.track(player: videoController.videoPlayer!,
+                                                            owner: .browser(resourceScope.identifier)) {
+                        playerResourceIDs.insert(resourceID)
+                    }
                     self.videoPlayHandler?(videoController)
                 } else {
                     PTNSLogConsole("Video url error")
@@ -721,6 +781,11 @@ extension PTMediaBrowserCell {
             }
         case let avItem as AVPlayerItem:
             videoController.videoPlayer = AVPlayer(playerItem: avItem)
+            if let resourceScope,
+               let resourceID = resourceScope.track(player: videoController.videoPlayer!,
+                                                    owner: .browser(resourceScope.identifier)) {
+                playerResourceIDs.insert(resourceID)
+            }
             self.videoPlayHandler?(videoController)
         default:
             PTNSLogConsole("Video item error")

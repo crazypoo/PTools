@@ -88,6 +88,7 @@ final class PTSkeletonOverlayView: UIView {
     private var wantsShimmer = false
     private var animationConfiguration = PTCollectionSkeletonAnimation.legacyShimmer
     private var appearanceConfiguration = PTCollectionSkeletonAppearance()
+    var interactionPolicy: PTCollectionSkeletonInteractionPolicy = .blocksTouches
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -132,6 +133,18 @@ final class PTSkeletonOverlayView: UIView {
         updateShimmerState()
     }
 
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard !isHidden, alpha > 0.01, isUserInteractionEnabled else { return nil }
+        switch interactionPolicy {
+        case .passthrough, .allowsScrolling:
+            // Returning nil lets the collection view receive its pan gesture
+            // and cell events. The overlay remains visually above the list.
+            return nil
+        case .blocksTouches:
+            return super.hitTest(point, with: event) ?? self
+        }
+    }
+
     func update(rects: [CGRect], cornerRadius: CGFloat) {
         let radius = max(0, cornerRadius)
         let signature = LayoutSignature(rects: rects, cornerRadius: radius, descriptors: "legacy")
@@ -153,6 +166,10 @@ final class PTSkeletonOverlayView: UIView {
         appearanceConfiguration = appearance
         animationConfiguration = animation
         self.accessibilityLabel = accessibilityLabel
+        let hasAccessibilityLabel = !(accessibilityLabel?.isEmpty ?? true)
+        isAccessibilityElement = hasAccessibilityLabel && !isHidden
+        accessibilityElementsHidden = !hasAccessibilityLabel
+        accessibilityTraits = hasAccessibilityLabel ? [.updatesFrequently] : []
 
         let path = UIBezierPath()
         for item in items.prefix(200) {
@@ -170,7 +187,7 @@ final class PTSkeletonOverlayView: UIView {
             shimmerMask.path = path.cgPath
         }
         updateColors()
-        wantsShimmer = animation.style != .none && animation.style != .solid && animation.style != .gradient
+        wantsShimmer = animation.style != .none && animation.style != .solid
         updateShimmerState()
     }
 
@@ -182,7 +199,7 @@ final class PTSkeletonOverlayView: UIView {
 
     func startAnimation(_ animation: PTCollectionSkeletonAnimation) {
         animationConfiguration = animation
-        wantsShimmer = animation.style != .none && animation.style != .solid && animation.style != .gradient
+        wantsShimmer = animation.style != .none && animation.style != .solid
         updateShimmerState()
     }
 
@@ -197,12 +214,13 @@ final class PTSkeletonOverlayView: UIView {
 
     private func updateShimmerState() {
         let reduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
-        shimmerLayer.isHidden = reduceMotionEnabled || animationConfiguration.style == .solid || animationConfiguration.style == .none
+        let isStaticGradient = animationConfiguration.style == .gradient
+        shimmerLayer.isHidden = animationConfiguration.style == .solid || animationConfiguration.style == .none || (reduceMotionEnabled && !isStaticGradient)
         baseLayer.isHidden = false
         baseLayer.opacity = animationConfiguration.style == .pulse ? appearanceConfiguration.pulseMaximumAlpha : 1
         shimmerLayer.removeAnimation(forKey: Self.animationKey)
         baseLayer.removeAnimation(forKey: Self.pulseKey)
-        guard wantsShimmer, window != nil, !isHidden, !reduceMotionEnabled else {
+        guard wantsShimmer, window != nil, !isHidden, (!reduceMotionEnabled || isStaticGradient) else {
             shimmerLayer.removeAnimation(forKey: Self.animationKey)
             return
         }

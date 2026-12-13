@@ -24,7 +24,7 @@ public class PTChatMapCell: PTChatBaseCell {
     internal static func clearSnapshotCache() { snapshotCache.removeAllObjects() }
 
     private var mapGeneration = 0
-    private static let broker = PTChatResourceBroker<UIImage>(maximumActive: 2)
+    private static let broker = PTChatResourceBroker<UIImage>(maximumActive: 2, budget: PTChatResourceBudget.shared)
     private var resourceToken: UUID?
 
     public var cellModel:PTChatListModel! {

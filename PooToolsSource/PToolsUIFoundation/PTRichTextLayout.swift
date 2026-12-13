@@ -11,6 +11,13 @@ import ObjectiveC
 // 中文：增加值类型构建入口，同时保留现有以插值为主的 DSL。
 @MainActor
 public extension PTRichText {
+    func measuredSize(constrainedTo size: CGSize,
+                      context: PTRichTextRenderContext? = nil) -> CGSize {
+        PTRichTextMeasurementCache.shared.measure(self,
+                                                  constrainedTo: size,
+                                                  context: context)
+    }
+
     static func image(source: Any,
                       configuration: PTRichTextImageConfiguration = .init(),
                       baselineOffset: CGFloat? = nil) -> Self {

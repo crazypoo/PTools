@@ -104,11 +104,15 @@ final class PTCoreContractTests: XCTestCase {
     // 中文：验证推进会话会让旧令牌失效。
     func testSessionCoordinatorRejectsStaleToken() {
         let coordinator = PTSessionCoordinator()
-        let first = coordinator.begin()
-        let second = coordinator.advance()
+        let first = coordinator.begin(accountID: "account-a", conversationID: "conversation-a")
+        let second = coordinator.advance(accountID: "account-b", conversationID: "conversation-b")
 
         XCTAssertFalse(coordinator.isCurrent(first))
         XCTAssertTrue(coordinator.isCurrent(second))
+        XCTAssertEqual(first.accountID, "account-a")
+        XCTAssertEqual(first.conversationID, "conversation-a")
+        XCTAssertEqual(coordinator.currentContext?.accountID, "account-b")
+        XCTAssertEqual(coordinator.currentContext?.conversationID, "conversation-b")
         coordinator.invalidate()
         XCTAssertNil(coordinator.current)
     }

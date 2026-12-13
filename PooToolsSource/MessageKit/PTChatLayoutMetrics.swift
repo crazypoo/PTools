@@ -5,6 +5,23 @@ import Photos
 import ptools
 #endif
 
+public struct PTChatLayoutCacheKey: Hashable, Sendable {
+    public let content: String
+    public let contentVersion: UInt64
+    public let width: CGFloat
+    public let font: String
+    public let localeIdentifier: String
+
+    public init(content: String, contentVersion: UInt64, width: CGFloat,
+                font: String, localeIdentifier: String) {
+        self.content = content
+        self.contentVersion = contentVersion
+        self.width = width
+        self.font = font
+        self.localeIdentifier = localeIdentifier
+    }
+}
+
 public struct PTChatLayoutContext {
     public let containerWidth: CGFloat
     public let visibleRect: CGRect
@@ -47,7 +64,8 @@ public extension PTChatConfig {
         case .Text:
             let metrics = textMetrics(for: model.msgContent as? String ?? "",
                                       outgoing: model.isOutgoing(ownerId: imOwnerId),
-                                      containerWidth: containerWidth)
+                                      containerWidth: containerWidth,
+                                      contentVersion: model.contentRevision)
             return CGSize(width: metrics.width, height: metrics.height)
         case .Media:
             return isVideoContent(model.msgContent)

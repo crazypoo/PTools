@@ -246,6 +246,9 @@ public enum PTLogger {
         let context: (sequence: UInt64, configuration: PTLogConfiguration, destinations: [any PTLogDestination])? = state.withLock { state in
             guard level >= state.configuration.minimumLevel(for: category) else { return nil }
             state.sequence &+= 1
+            guard state.configuration.samplingPolicy(for: category).accepts(index: state.sequence) else {
+                return nil
+            }
             return (state.sequence, state.configuration, Array(state.destinations.values))
         }
 

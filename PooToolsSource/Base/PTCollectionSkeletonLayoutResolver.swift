@@ -115,7 +115,8 @@ enum PTCollectionSkeletonLayoutResolver {
                                        layout: sectionLayout,
                                        viewConfig: viewConfig,
                                        layoutDirection: layoutDirection,
-                                       adjustedContentInset: adjustedContentInset)
+                                       adjustedContentInset: adjustedContentInset,
+                                       sectionIndex: sectionIndex)
             for (itemIndex, frame) in frames.enumerated() {
                 let context = PTSkeletonItemContext(skeletonSectionIndex: sectionIndex,
                                                     itemIndex: itemIndex,
@@ -206,7 +207,8 @@ enum PTCollectionSkeletonLayoutResolver {
                                      layout: PTCollectionSkeletonLayout,
                                      viewConfig: PTCollectionViewConfig,
                                      layoutDirection: UIUserInterfaceLayoutDirection,
-                                     adjustedContentInset: UIEdgeInsets) -> [CGRect] {
+                                     adjustedContentInset: UIEdgeInsets,
+                                     sectionIndex: Int = 0) -> [CGRect] {
         guard count > 0, contentRect.width > 0, contentRect.height > 0 else { return [] }
         let horizontalSpacing = safe(layout.horizontalSpacing ?? viewConfig.cellLeadingSpace)
         let verticalSpacing = safe(layout.verticalSpacing ?? viewConfig.cellTrailingSpace)
@@ -266,11 +268,11 @@ enum PTCollectionSkeletonLayoutResolver {
         return frames.enumerated().compactMap { index, frame in
             let safeFrame = clamped(frame, to: contentRect.insetBy(dx: 0, dy: -contentRect.height))
             guard isFinite(safeFrame) else { return nil }
-            let context = PTSkeletonItemContext(skeletonSectionIndex: 0,
+            let context = PTSkeletonItemContext(skeletonSectionIndex: sectionIndex,
                                                 itemIndex: index,
                                                 itemFrame: safeFrame,
                                                 layoutDirection: layoutDirection)
-            let provided = provider?(0, index, contentRect, context) ?? safeFrame
+            let provided = provider?(sectionIndex, index, contentRect, context) ?? safeFrame
             return mirrored(clamped(provided, to: contentRect.insetBy(dx: 0, dy: -contentRect.height)),
                             in: contentRect,
                             direction: layoutDirection)

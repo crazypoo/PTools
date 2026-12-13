@@ -12,19 +12,53 @@ import Foundation
 // English: An immutable session identity can cross actors without carrying UI or feature state.
 // Español: Una identidad de sesión inmutable puede cruzar actores sin transportar estado de UI o de función.
 // 中文：不可变会话身份可以跨 actor 传递，不携带 UI 或业务状态。
+// English: One session context is shared by lifecycle and observability APIs so aggregate builds cannot define two public symbols.
+// Español: Un único contexto de sesión lo comparten ciclo de vida y observabilidad para evitar dos símbolos públicos en builds agregados.
+// 中文：生命周期和可观测性 API 共用一个会话上下文，避免聚合构建产生两个公共同名符号。
+public struct PTSessionContext: Codable, Sendable, Hashable {
+    public let accountID: String?
+    public let conversationID: String?
+    public let sessionID: String
+    public let startedAt: Date
+
+    public init(sessionID: String = UUID().uuidString,
+                startedAt: Date = .now,
+                accountID: String? = nil,
+                conversationID: String? = nil) {
+        self.accountID = Self.normalized(accountID)
+        self.conversationID = Self.normalized(conversationID)
+        self.sessionID = sessionID
+        self.startedAt = startedAt
+    }
+
+    private static func normalized(_ value: String?) -> String? {
+        guard let value else { return nil }
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
+}
+
 public struct PTSessionToken: Sendable, Hashable {
     public let sequence: UInt64
     public let id: UUID
+    public let context: PTSessionContext
 
-    fileprivate init(sequence: UInt64, id: UUID = UUID()) {
+    public var accountID: String? { context.accountID }
+    public var conversationID: String? { context.conversationID }
+
+    fileprivate init(sequence: UInt64,
+                     id: UUID = UUID(),
+                     context: PTSessionContext = .init()) {
         self.sequence = sequence
         self.id = id
+        self.context = context
     }
 }
 
 private struct PTSessionState: Sendable {
     var sequence: UInt64 = 0
     var current: PTSessionToken?
+    var context = PTSessionContext()
     var observers: [UUID: @Sendable (PTSessionToken?) -> Void] = [:]
 }
 
@@ -40,19 +74,27 @@ public final class PTSessionCoordinator: Sendable, PTInvalidating {
         state.withLock { $0.current }
     }
 
+    public var currentContext: PTSessionContext? {
+        state.withLock { $0.current?.context }
+    }
+
     // English: Begin creates the first session or advances the existing one and notifies observers once.
     // Español: Begin crea la primera sesión o avanza la existente y notifica una vez a los observadores.
     // 中文：开始会创建首个会话或推进现有会话，并只通知观察者一次。
     @discardableResult
-    public func begin() -> PTSessionToken {
-        advance()
+    public func begin(accountID: String? = nil,
+                      conversationID: String? = nil) -> PTSessionToken {
+        advance(accountID: accountID, conversationID: conversationID)
     }
 
     @discardableResult
-    public func advance() -> PTSessionToken {
+    public func advance(accountID: String? = nil,
+                        conversationID: String? = nil) -> PTSessionToken {
         let result = state.withLock { state -> (PTSessionToken, [@Sendable (PTSessionToken?) -> Void]) in
             state.sequence &+= 1
-            let token = PTSessionToken(sequence: state.sequence)
+            state.context = PTSessionContext(accountID: accountID,
+                                             conversationID: conversationID)
+            let token = PTSessionToken(sequence: state.sequence, context: state.context)
             state.current = token
             return (token, Array(state.observers.values))
         }
@@ -84,6 +126,7 @@ public final class PTSessionCoordinator: Sendable, PTInvalidating {
         let observers = state.withLock { state -> [@Sendable (PTSessionToken?) -> Void] in
             state.sequence &+= 1
             state.current = nil
+            state.context = PTSessionContext()
             return Array(state.observers.values)
         }
         observers.forEach { $0(nil) }

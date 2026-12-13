@@ -30,7 +30,7 @@ public class PTChatMediaCell: PTChatBaseCell {
     private var downloadGeneration = 0
     private var downloadTask: Task<Void, Never>?
     public private(set) var downloadState: PTChatResourceState = .idle
-    private static let thumbnailBroker = PTChatResourceBroker<UIImage>(maximumActive: 2)
+    private static let thumbnailBroker = PTChatResourceBroker<UIImage>(maximumActive: 2, budget: PTChatResourceBudget.shared)
     private var thumbnailToken: UUID?
 
     public var cellModel: PTChatListModel! {
