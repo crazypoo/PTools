@@ -6,6 +6,25 @@ import XCTest
 
 @MainActor
 final class PTMediaBackflowTests: XCTestCase {
+    func testAudioCacheEvictionNeverRemovesLeasedPublishedFile() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let cache = PTAudioCacheFileManager(directory: root,
+            policy: PTCachePolicy(namespace: "audio-fixture", diskLimit: 12, diskTarget: 8))
+        let protected = root.appendingPathComponent("protected.m4a")
+        let disposable = root.appendingPathComponent("disposable.m4a")
+        try Data(repeating: 1, count: 8).write(to: protected)
+        try Data(repeating: 2, count: 8).write(to: disposable)
+        let lease1 = try XCTUnwrap(cache.leaseLocalFile(protected))
+        let lease2 = try XCTUnwrap(cache.leaseLocalFile(protected))
+        withExtendedLifetime((lease1, lease2)) {
+            cache.trimCacheIfNeeded()
+            XCTAssertTrue(FileManager.default.fileExists(atPath: protected.path))
+            XCTAssertFalse(FileManager.default.fileExists(atPath: disposable.path))
+        }
+        XCTAssertEqual(try Data(contentsOf: protected), Data(repeating: 1, count: 8))
+    }
+
     func testConfigurationSnapshotOwnsArraysAndCallbacks() {
         let configuration = PTMediaBrowserConfig()
         var callbackCount = 0
