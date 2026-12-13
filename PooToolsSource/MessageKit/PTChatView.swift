@@ -438,7 +438,8 @@ public class PTChatView: UIView {
         paginationGeneration &+= 1
         paginationCommitGeneration = nil
         paginationPageToken = pageToken
-        if let pageToken { paginationSeenTokens.insert(pageToken) }
+        // Only a successfully committed cursor is consumed. A failed request
+        // must be retryable with the same opaque token and a new generation.
         paginationState = .loading
         return NSNumber(value: paginationGeneration)
     }
@@ -448,15 +449,17 @@ public class PTChatView: UIView {
         guard paginationState == .loading, generation.uint64Value == paginationGeneration else { return }
         paginationCommitGeneration = nil
         if succeeded, hasMore {
-            if let current = paginationPageToken, current == nextPageToken {
+            if let nextPageToken, nextPageToken == paginationPageToken || paginationSeenTokens.contains(nextPageToken) {
                 diagnostics.paginationTokenConflicts += 1
                 diagnosticHandler?(.paginationTokenConflict)
                 paginationState = .failed
                 listCollection.endRefresh()
                 return
             }
+            if let current = paginationPageToken { paginationSeenTokens.insert(current) }
             paginationPageToken = nextPageToken
         } else if succeeded {
+            if let current = paginationPageToken { paginationSeenTokens.insert(current) }
             paginationPageToken = nil
         }
         paginationState = succeeded ? (hasMore ? .idle : .exhausted) : .failed
@@ -497,6 +500,12 @@ public class PTChatView: UIView {
         guard scope == stateScope, !scopeAwaitingData, paginationState == .loading,
               generation.uint64Value == paginationGeneration,
               paginationCommitGeneration == nil else { return false }
+        if hasMore, let nextPageToken,
+           nextPageToken == paginationPageToken || paginationSeenTokens.contains(nextPageToken) {
+            finishPagination(generation: generation, hasMore: true, succeeded: true,
+                             nextPageToken: nextPageToken)
+            return false
+        }
         paginationCommitGeneration = generation.uint64Value
         // A history page may overlap the current first page. Merge by local ID
         // first and server ID second; do not silently drop a conflicting row.
