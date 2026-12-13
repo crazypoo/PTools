@@ -105,6 +105,28 @@ final class PTChatReceiptTests: XCTestCase {
         XCTAssertEqual(view.paginationState, .exhausted)
     }
 
+    @MainActor func testOpaquePaginationRetryAndCommittedCycle() {
+        let view = PTChatView()
+        let a = PTChatPageToken("a")
+        let b = PTChatPageToken("b")
+        let first = view.beginPagination(pageToken: a)!
+        view.finishPagination(generation: first, hasMore: true, succeeded: false)
+        let retry = view.beginPagination(pageToken: a)!
+        XCTAssertNotEqual(first, retry)
+        view.finishPagination(generation: first, hasMore: false, succeeded: true)
+        XCTAssertEqual(view.paginationState, .loading)
+        view.finishPagination(generation: retry, hasMore: true, succeeded: true, nextPageToken: b)
+        XCTAssertEqual(view.currentPaginationPageToken, b)
+        XCTAssertNil(view.beginPagination(pageToken: a))
+        let next = view.beginPagination()!
+        view.finishPagination(generation: next, hasMore: true, succeeded: true, nextPageToken: a)
+        XCTAssertEqual(view.paginationState, .failed)
+        XCTAssertEqual(view.currentPaginationPageToken, b)
+        XCTAssertNotNil(view.beginPagination())
+        view.cancelPagination()
+        XCTAssertNotNil(view.beginPagination(pageToken: a))
+    }
+
     @MainActor func testBatchStressFixtures() {
         for count in [100, 1000, 5000] {
             let config = PTChatConfig()
