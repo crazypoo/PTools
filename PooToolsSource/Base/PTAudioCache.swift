@@ -27,15 +27,18 @@ public typealias FileDownloadProgress = @MainActor @Sendable (Int64, Int64, Doub
 public final class PTAudioFileLease {
     public let url: URL
     fileprivate let id: UUID
+    private let owner: PTAudioCacheFileManager
 
-    fileprivate init(url: URL, id: UUID) {
+    fileprivate init(url: URL, id: UUID, owner: PTAudioCacheFileManager) {
         self.url = url
         self.id = id
+        self.owner = owner
     }
 
     deinit {
         let id = id
-        Task { @MainActor in PTAudioCacheFileManager.shared.release(id) }
+        let owner = owner
+        Task { @MainActor in owner.release(id) }
     }
 }
 
@@ -43,9 +46,7 @@ public final class PTAudioFileLease {
 public final class PTAudioCacheFileManager {
     public static let shared = PTAudioCacheFileManager()
 
-    private let cachePolicy = PTCachePolicy(namespace: "media.audio-file",
-                                             diskLimit: 256 * 1024 * 1024,
-                                             diskTarget: 192 * 1024 * 1024)
+    private let cachePolicy: PTCachePolicy
     private let cacheDirectory: URL
     private struct Subscriber {
         let progress: FileDownloadProgress?
@@ -56,10 +57,17 @@ public final class PTAudioCacheFileManager {
     private var active: [UUID: URL] = [:]
     private var trimDeferred = false
 
-    private init() {
+    private convenience init() {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-        cacheDirectory = base.appendingPathComponent("PTAudio", isDirectory: true)
+        self.init(directory: base.appendingPathComponent("PTAudio", isDirectory: true),
+                  policy: PTCachePolicy(namespace: "media.audio-file",
+                                        diskLimit: 256 * 1024 * 1024, diskTarget: 192 * 1024 * 1024))
+    }
+
+    init(directory: URL, policy: PTCachePolicy) {
+        cacheDirectory = directory
+        cachePolicy = policy
         try? FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
         // Only our uniquely named, hidden staging files can be abandoned by a crash.
         let files = (try? FileManager.default.contentsOfDirectory(at: cacheDirectory,
@@ -93,7 +101,12 @@ public final class PTAudioCacheFileManager {
         guard isUsable(url) else { return nil }
         let id = UUID()
         active[id] = url.standardizedFileURL
-        return PTAudioFileLease(url: url, id: id)
+        return PTAudioFileLease(url: url, id: id, owner: self)
+    }
+
+    public func isManagedCacheFile(_ url: URL) -> Bool {
+        url.isFileURL && !url.lastPathComponent.hasPrefix(".") &&
+            url.standardizedFileURL.deletingLastPathComponent() == cacheDirectory.standardizedFileURL
     }
 
     fileprivate func release(_ id: UUID) {
@@ -191,7 +204,7 @@ public final class PTAudioCacheFileManager {
         for (subscriber, lease) in deliveries { subscriber.completion(lease) }
     }
 
-    private func trimCacheIfNeeded() {
+    func trimCacheIfNeeded() {
         guard let maximumSize = cachePolicy.diskLimit,
               let directoryTarget = cachePolicy.diskTarget else { return }
         let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey, .isSymbolicLinkKey]
