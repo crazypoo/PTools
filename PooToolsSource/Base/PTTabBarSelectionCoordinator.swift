@@ -846,8 +846,10 @@ extension PTTabBarView {
         selectionFadeAnimator = nil
         sharedSelectionMaskView.layer.removeAllAnimations()
         let previousStyle = renderedSelectionVisualStyle
+        let wasInteracting = selectionInteractionActive
         selectionInteractionActive = true
-        if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh || permitsFluidBridge { refreshSelectionMaterial() }
+        if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh ||
+            (!wasInteracting && permitsFluidBridge) { refreshSelectionMaterial() }
         sharedSelectionMaskView.alpha = 1
         sharedSelectionMaskView.isHidden = false
     }
@@ -856,8 +858,11 @@ extension PTTabBarView {
         selectionFadeAnimator?.stopAnimation(true)
         selectionFadeAnimator = nil
         let previousStyle = renderedSelectionVisualStyle
+        let wasInteracting = selectionInteractionActive
         selectionInteractionActive = false
-        if previousStyle != renderedSelectionVisualStyle || permitsFluidBridge { refreshSelectionMaterial() }
+        if previousStyle != renderedSelectionVisualStyle || (wasInteracting && permitsFluidBridge) {
+            refreshSelectionMaterial()
+        }
         if hasPersistentSelectionSurface && sharedSelectionMaskView.superview != nil &&
             minimizedCenterView.superview == nil && !items.isEmpty {
             sharedSelectionMaskView.alpha = 1
@@ -1223,7 +1228,8 @@ extension PTTabBarView {
             self.sharedSelectionMaskView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerCurve = .continuous
-            if self.permitsFluidBridge && self.selectionAnimationConfiguration.allowsMorphing {
+            if self.permitsFluidBridge && self.usesSelectionDragTracker &&
+                self.selectionAnimationConfiguration.allowsMorphing {
                 self.applyFluidDragDeformation(frame: frame, velocity: velocity, lift: lift, delta: delta)
             } else {
                 self.applyLiquidDeformation(velocity: velocity, lift: lift)
@@ -1588,7 +1594,7 @@ extension PTTabBarView {
         let animator: UIViewPropertyAnimator
         if style == .slide {
             animator = UIViewPropertyAnimator(duration: duration, curve: .easeInOut, animations: layoutUpdates)
-        } else if releasingDrag, style == .liquid {
+        } else if releasingDrag, style == .liquid || permitsFluidBridge {
             let dx = finalFrame.midX - sharedSelectionMaskView.frame.midX
             let dy = finalFrame.midY - sharedSelectionMaskView.frame.midY
             let vertical = selectionUsesVerticalAxis
@@ -1601,7 +1607,7 @@ extension PTTabBarView {
         } else {
             animator = UIViewPropertyAnimator(duration: duration, dampingRatio: damping, animations: layoutUpdates)
         }
-        if style == .liquid, config.allowsMorphing {
+        if config.allowsMorphing, style == .liquid || (releasingDrag && permitsFluidBridge) {
             if releasingDrag {
                 sharedMaskGlassView.transform = handoffTransform
                 if handoffTrailVisible, selectionTrailView.effect != nil {
