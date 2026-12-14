@@ -319,6 +319,26 @@ final class PTTabBarAndGradientTests: XCTestCase {
             configuration: configuration), 0.25)
     }
 
+    func testWaterVisualStrainAmplifiesLowSpeedWithoutDiscontinuity() {
+        let water = PTTabBarSelectionAnimationConfiguration.water
+        let viscous = PTTabBarSelectionAnimationConfiguration.viscous
+        XCTAssertEqual(water.fluidConfiguration.maximumDeformation, 1.35, accuracy: 0.0001)
+        XCTAssertEqual(viscous.fluidConfiguration.maximumDeformation, 1.20, accuracy: 0.0001)
+        XCTAssertLessThan(water.velocityForMaximumStretch, viscous.velocityForMaximumStretch)
+        XCTAssertEqual(PTTabBarFluidMotion.visualStrain(0.2, style: .waterDroplet), 0.4112, accuracy: 0.0001)
+        XCTAssertEqual(PTTabBarFluidMotion.visualStrain(-0.2, style: .waterDroplet), -0.4112, accuracy: 0.0001)
+        XCTAssertEqual(PTTabBarFluidMotion.visualStrain(0.2, style: .viscous), 0.2)
+        XCTAssertEqual(PTTabBarFluidMotion.visualStrain(.nan, style: .waterDroplet), 0)
+        var previous: CGFloat = 0
+        for i in 0...100 {
+            let value = PTTabBarFluidMotion.visualStrain(CGFloat(i) / 100, style: .waterDroplet)
+            XCTAssertGreaterThanOrEqual(value + 0.000001, previous)
+            XCTAssertLessThanOrEqual(value, 1)
+            previous = value
+        }
+        XCTAssertEqual(previous, 1, accuracy: 0.000001)
+    }
+
     func testSelectionAnimationPresetsResolveToDistinctPolicies() {
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.minimal.resolvedDragPhysicsStyle, .direct)
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.elastic.resolvedDragPhysicsStyle, .elastic)
