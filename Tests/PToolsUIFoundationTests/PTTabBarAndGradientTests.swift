@@ -323,7 +323,7 @@ final class PTTabBarAndGradientTests: XCTestCase {
         let water = PTTabBarSelectionAnimationConfiguration.water
         let viscous = PTTabBarSelectionAnimationConfiguration.viscous
         XCTAssertEqual(water.fluidConfiguration.maximumDeformation, 1.35, accuracy: 0.0001)
-        XCTAssertEqual(viscous.fluidConfiguration.maximumDeformation, 1.20, accuracy: 0.0001)
+        XCTAssertEqual(viscous.fluidConfiguration.maximumDeformation, 1.35, accuracy: 0.0001)
         XCTAssertLessThan(water.velocityForMaximumStretch, viscous.velocityForMaximumStretch)
         XCTAssertEqual(PTTabBarFluidMotion.visualStrain(0.2, style: .waterDroplet), 0.4112, accuracy: 0.0001)
         XCTAssertEqual(PTTabBarFluidMotion.visualStrain(-0.2, style: .waterDroplet), -0.4112, accuracy: 0.0001)
@@ -394,6 +394,84 @@ final class PTTabBarAndGradientTests: XCTestCase {
             pull = PTTabBarFluidMotion.advanceWaterLeadingPull(previous: pull, target: 0, dt: 1.0 / 120)
         }
         XCTAssertEqual(pull, 0)
+    }
+
+    func testViscousHeadAndTailRecoverAtDifferentRates() {
+        let config = PTTabBarSelectionAnimationConfiguration.viscous.fluidConfiguration
+        func step(_ old: CGFloat, _ target: CGFloat, _ tail: Bool, dt: TimeInterval = 1.0 / 60) -> CGFloat {
+            PTTabBarFluidMotion.advanceViscousEdge(previous: old, target: target,
+                dt: dt, tail: tail, configuration: config)
+        }
+        XCTAssertGreaterThan(step(0, 1, false), step(0, 1, true))
+        XCTAssertLessThan(step(0.8, 0, false), step(0.8, 0, true))
+        XCTAssertLessThan(step(0.8, -1, false), step(0.8, -1, true))
+        var head: CGFloat = 0.8
+        var tail: CGFloat = 0.8
+        for _ in 0..<240 {
+            head = step(head, 0, false)
+            tail = step(tail, 0, true)
+        }
+        XCTAssertEqual(head, 0)
+        XCTAssertEqual(tail, 0)
+        XCTAssertEqual(step(.nan, .infinity, false), 0)
+        XCTAssertEqual(step(0.3, 1, true, dt: .nan), 0.3)
+        func simulate(_ fps: Int) -> CGFloat {
+            var value: CGFloat = 0
+            for _ in 0..<fps { value = step(value, 0.8, true, dt: 1.0 / Double(fps)) }
+            return value
+        }
+        XCTAssertEqual(simulate(60), simulate(120), accuracy: 0.0001)
+    }
+
+    func testViscousContourIsSingleClosedPathWithStableTopology() throws {
+        let config = PTTabBarSelectionAnimationConfiguration.viscous
+        let frame = CGRect(x: 50, y: 20, width: 100, height: 44)
+        func contour(_ head: CGFloat, _ tail: CGFloat, vertical: Bool = false) throws -> UIBezierPath {
+            try XCTUnwrap(PTTabBarFluidGeometry.viscousPath(
+                frame: vertical ? CGRect(x: 20, y: 50, width: 44, height: 100) : frame,
+                head: head, tail: tail, lift: 0, vertical: vertical, configuration: config))
+        }
+        func commands(_ path: CGPath) -> [CGPathElementType] {
+            var elements: [CGPathElementType] = []
+            path.applyWithBlock { elements.append($0.pointee.type) }
+            return elements
+        }
+        let neutral = try contour(0, 0)
+        let stretched = try contour(1, 1)
+        let reversed = try contour(-1, -1)
+        let vertical = try contour(1, 1, vertical: true)
+        XCTAssertEqual(neutral.bounds.minX, frame.minX, accuracy: 0.001)
+        XCTAssertEqual(neutral.bounds.maxX, frame.maxX, accuracy: 0.001)
+        XCTAssertEqual(neutral.bounds.height, frame.height, accuracy: 0.001)
+        XCTAssertEqual(stretched.bounds.width, 135, accuracy: 0.001)
+        XCTAssertGreaterThan(stretched.bounds.maxX, frame.maxX)
+        XCTAssertLessThan(stretched.bounds.minX, frame.minX)
+        XCTAssertEqual(stretched.bounds.minX + reversed.bounds.maxX, frame.midX * 2, accuracy: 0.001)
+        XCTAssertEqual(vertical.bounds.height, stretched.bounds.width, accuracy: 0.001)
+        XCTAssertEqual(vertical.bounds.width, stretched.bounds.height, accuracy: 0.001)
+        XCTAssertEqual(commands(neutral.cgPath), commands(stretched.cgPath))
+        XCTAssertEqual(commands(stretched.cgPath).filter { $0 == .moveToPoint }.count, 1)
+        XCTAssertEqual(commands(stretched.cgPath).filter { $0 == .closeSubpath }.count, 1)
+        XCTAssertEqual(commands(stretched.cgPath).filter { $0 == .addCurveToPoint }.count, 8)
+        XCTAssertTrue(stretched.contains(CGPoint(x: frame.midX, y: frame.midY)))
+        XCTAssertFalse(stretched.contains(CGPoint(x: frame.midX, y: frame.minY + 1)))
+        XCTAssertNil(PTTabBarFluidGeometry.viscousPath(frame: .zero, head: 1, tail: 1,
+            lift: 1, vertical: false, configuration: config))
+    }
+
+    func testViscousTargetsRespondToDestinationAndMirrorDirection() {
+        let config = PTTabBarSelectionAnimationConfiguration.viscous.fluidConfiguration
+        func target(_ speed: CGFloat, _ lag: CGFloat, _ pull: CGFloat) -> (head: CGFloat, tail: CGFloat) {
+            PTTabBarFluidMotion.viscousTargets(speed: speed, lag: lag, length: 100,
+                referenceSpeed: 560, destinationPull: pull, configuration: config)
+        }
+        let forward = target(180, 12, 18)
+        let noPull = target(180, 12, 0)
+        let reverse = target(-180, -12, -18)
+        XCTAssertGreaterThan(forward.head, noPull.head)
+        XCTAssertEqual(forward.tail, noPull.tail)
+        XCTAssertEqual(forward.head, -reverse.head, accuracy: 0.0001)
+        XCTAssertEqual(forward.tail, -reverse.tail, accuracy: 0.0001)
     }
 
     func testSelectionAnimationPresetsResolveToDistinctPolicies() {
