@@ -417,7 +417,7 @@ struct PTTabBarFluidMotion {
         let strain = rawStrain.isFinite ? min(1, max(-1, rawStrain)) : 0
         guard style == .waterDroplet else { return strain }
         let magnitude = abs(strain)
-        let amplified = magnitude * (2.4 - 1.4 * magnitude)
+        let amplified = magnitude * (2.4 - magnitude * (1.8 - 0.4 * magnitude))
         return (strain < 0 ? -1 : 1) * min(1, amplified)
     }
 
