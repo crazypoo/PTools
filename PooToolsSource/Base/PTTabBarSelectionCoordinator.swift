@@ -199,6 +199,9 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
         value.style = .liquid
         value.dragPhysicsStyle = .waterDroplet
         value.itemAnimationStyle = .liquid
+        value.duration = 0.32
+        value.damping = 0.78
+        value.dragPredictionDuration = 0.018
         return value
     }
 
@@ -209,6 +212,11 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
         value.fluidConfiguration.surfaceTension = 0.86
         value.fluidConfiguration.recoilStrength = 0.82
         value.itemAnimationDuration = 0.20
+        value.duration = 0.42
+        value.damping = 0.92
+        value.dragTrackingResponse = 0.15
+        value.dragVelocitySmoothingDuration = 0.085
+        value.dragPredictionDuration = 0.008
         return value
     }
 
@@ -342,6 +350,7 @@ struct PTTabBarFluidState: Sendable, Equatable {
     var residualProgress: CGFloat
     var velocity: CGFloat
     var lastDistance: CGFloat
+    var dragStrain: CGFloat = 0
 
     init(phase: PTTabBarFluidPhase = .attached, bridgeProgress: CGFloat = 1,
          recoilProgress: CGFloat = 0, residualProgress: CGFloat = 0, velocity: CGFloat = 0,
@@ -359,6 +368,32 @@ struct PTTabBarFluidMotion {
     static func smoothStep(_ value: CGFloat) -> CGFloat {
         let value = min(1, max(0, value.isFinite ? value : 0))
         return value * value * (3 - 2 * value)
+    }
+
+    /// Signed, display-time-based strain. The reference length is the current
+    /// capsule, not the distance to the farthest tab. Viscosity slows both
+    /// stretching and recovery; reversal passes continuously through zero.
+    static func dragStrain(previous: CGFloat, speed: CGFloat, lag: CGFloat,
+                           length: CGFloat, referenceSpeed: CGFloat, dt rawDelta: TimeInterval,
+                           configuration rawConfiguration: PTTabBarFluidConfiguration) -> CGFloat {
+        let config = rawConfiguration.resolved
+        guard config.isEnabled, rawDelta.isFinite, rawDelta > 0 else {
+            return previous.isFinite ? min(1, max(-1, previous)) : 0
+        }
+        let old = previous.isFinite ? min(1, max(-1, previous)) : 0
+        let reference = referenceSpeed.isFinite ? max(1, referenceSpeed) : 900
+        let extent = length.isFinite ? max(1, length) : 1
+        let v = speed.isFinite ? min(1, max(-1, speed / reference)) : 0
+        let reach = max(1, extent * config.bridgeDistanceRatio)
+        let offset = lag.isFinite ? min(1, max(-1, lag / reach)) : 0
+        let target = min(1, max(-1, v * 0.58 + offset * config.adhesion * 0.42))
+        let recovering = abs(target) < abs(old) || target * old < 0
+        let tension = 0.065 / (0.65 + config.surfaceTension * 0.7)
+        let tau = tension * (1 + config.viscosity * 2.2) /
+            (recovering ? 0.75 + config.recoilStrength * 0.65 : 1)
+        let blend = 1 - exp(-CGFloat(min(rawDelta, 0.1)) / max(0.015, tau))
+        let next = old + (target - old) * blend
+        return abs(target) < 0.001 && abs(next) < 0.002 ? 0 : next
     }
 
     static func resolvePhase(distance: CGFloat, maximumDistance: CGFloat, minimumRadius: CGFloat) -> PTTabBarFluidPhase {
@@ -382,7 +417,7 @@ struct PTTabBarFluidMotion {
         let normalized = min(1, max(0, (distance.isFinite ? distance : 0) / limit))
         let targetBridge = 1 - normalized
         let response = 4 + config.surfaceTension * 10
-        let blend = 1 - exp(-response * dt / max(0.05, 1 - config.viscosity * 0.75))
+        let blend = 1 - exp(-response * dt / (1 + config.viscosity * 2.5))
         next.bridgeProgress += (targetBridge - next.bridgeProgress) * blend
         next.recoilProgress = min(1, next.recoilProgress + dt * (1.8 + config.recoilStrength * 3))
         next.residualProgress = config.allowsResidualDroplet
@@ -750,10 +785,11 @@ extension PTTabBarView {
         selectionFusionView.effect = nil
         selectionTrailView.effect = nil
         let morphSolid = visualStyle == .classic && resolvedSelectionAnimationStyle == .liquid
+        let morphFluid = selectionInteractionActive && permitsFluidBridge && selectionAnimationConfiguration.allowsMorphing
         // Preserve the historical persistent fallback composition; transient
         // feedback uses one tint layer and does not alter the stored appearance.
-        sharedSelectionMaskView.backgroundColor = hasPersistentSelectionSurface && !morphSolid ? color : .clear
-        sharedSelectionMaskView.clipsToBounds = !(morphSolid || (!hasPersistentSelectionSurface && resolvedSelectionAnimationStyle == .liquid))
+        sharedSelectionMaskView.backgroundColor = hasPersistentSelectionSurface && !morphSolid && !morphFluid ? color : .clear
+        sharedSelectionMaskView.clipsToBounds = !(morphSolid || morphFluid || (!hasPersistentSelectionSurface && resolvedSelectionAnimationStyle == .liquid))
     }
 
     private var permitsLiquidMotion: Bool {
@@ -811,7 +847,7 @@ extension PTTabBarView {
         sharedSelectionMaskView.layer.removeAllAnimations()
         let previousStyle = renderedSelectionVisualStyle
         selectionInteractionActive = true
-        if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh { refreshSelectionMaterial() }
+        if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh || permitsFluidBridge { refreshSelectionMaterial() }
         sharedSelectionMaskView.alpha = 1
         sharedSelectionMaskView.isHidden = false
     }
@@ -821,7 +857,7 @@ extension PTTabBarView {
         selectionFadeAnimator = nil
         let previousStyle = renderedSelectionVisualStyle
         selectionInteractionActive = false
-        if previousStyle != renderedSelectionVisualStyle { refreshSelectionMaterial() }
+        if previousStyle != renderedSelectionVisualStyle || permitsFluidBridge { refreshSelectionMaterial() }
         if hasPersistentSelectionSurface && sharedSelectionMaskView.superview != nil &&
             minimizedCenterView.superview == nil && !items.isEmpty {
             sharedSelectionMaskView.alpha = 1
@@ -1088,22 +1124,6 @@ extension PTTabBarView {
         } else {
             selectionMagneticCapturedIndex = nil
         }
-        if permitsFluidBridge, selectionFluidSourceFrame == nil {
-            let sourceIndex = selectionDisplayIndex(for: currentIndex)
-            selectionFluidSourceFrame = sourceIndex.flatMap { source in
-                candidates.enumerated().first(where: { $0.element.index == source }).map { frames[$0.offset] }
-            } ?? sharedSelectionMaskView.frame
-            if let source = selectionFluidSourceFrame {
-                let sourceCenter = CGPoint(x: source.midX, y: source.midY)
-                selectionFluidMaximumDistance = max(1, frames.map { target in
-                    let center = CGPoint(x: target.midX, y: target.midY)
-                    let dx = center.x - sourceCenter.x
-                    let dy = center.y - sourceCenter.y
-                    return sqrt(dx * dx + dy * dy)
-                }.max() ?? 1)
-                selectionFluidState = selectionFluidState ?? PTTabBarFluidState()
-            }
-        }
         let lower = vertical ? range.minY : range.minX
         let upper = vertical ? range.maxY : range.maxX
         let length = vertical ? frame.height : frame.width
@@ -1181,7 +1201,8 @@ extension PTTabBarView {
         let error = abs(motion.frame.midX - motion.target.midX) + abs(motion.frame.midY - motion.target.midY)
             + abs(motion.frame.width - motion.target.width) + abs(motion.frame.height - motion.target.height)
         if error < 0.05, abs(motion.velocity.x) + abs(motion.velocity.y) < 0.5,
-           abs(motion.filteredSpeed) < 0.5, abs(motion.inputSpeed) < 0.5, motion.lift > 0.995 {
+           abs(motion.filteredSpeed) < 0.5, abs(motion.inputSpeed) < 0.5, motion.lift > 0.995,
+           abs(selectionFluidState?.dragStrain ?? 0) < 0.002 {
             // Release the run-loop registration while stationary; an incoming
             // touch event restarts it without losing the settled motion state.
             link.invalidate()
@@ -1202,51 +1223,69 @@ extension PTTabBarView {
             self.sharedSelectionMaskView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerCurve = .continuous
-            self.applyLiquidDeformation(velocity: velocity, lift: lift)
+            if self.permitsFluidBridge && self.selectionAnimationConfiguration.allowsMorphing {
+                self.applyFluidDragDeformation(frame: frame, velocity: velocity, lift: lift, delta: delta)
+            } else {
+                self.applyLiquidDeformation(velocity: velocity, lift: lift)
+            }
             if let initialTransform, self.selectionAnimationConfiguration.allowsMorphing {
                 self.sharedMaskGlassView.transform = PTTabBarDragMotion.blend(from: initialTransform,
                     to: self.sharedMaskGlassView.transform, progress: min(1, lift * 2))
             }
-            self.renderFluidBridge(targetFrame: frame, velocity: velocity, delta: delta)
         }
     }
 
-    private func renderFluidBridge(targetFrame: CGRect, velocity: CGFloat, delta: TimeInterval) {
-        guard permitsFluidBridge,
-              let sourceFrame = selectionFluidSourceFrame,
-              let host = selectionFluidLayer.superlayer,
-              !targetFrame.isEmpty else {
-            selectionFluidLayer.path = nil
-            selectionFluidLayer.isHidden = true
-            return
-        }
-        let sourceCenter = CGPoint(x: sourceFrame.midX, y: sourceFrame.midY)
-        let targetCenter = CGPoint(x: targetFrame.midX, y: targetFrame.midY)
-        let dx = targetCenter.x - sourceCenter.x
-        let dy = targetCenter.y - sourceCenter.y
-        let distance = sqrt(dx * dx + dy * dy)
+    /// Deform one existing material surface. The old fallback bridge painted
+    /// two full-size ovals anchored to the committed tab, producing ghosts.
+    /// Keep the physical lag local to the rendered capsule instead.
+    private func applyFluidDragDeformation(frame: CGRect, velocity: CGFloat, lift: CGFloat,
+                                           delta: TimeInterval) {
         let configuration = selectionAnimationConfiguration.resolved
-        let maximumDistance = max(1, selectionFluidMaximumDistance)
+        let fluid = configuration.fluidConfiguration
+        let vertical = selectionUsesVerticalAxis
+        let length = vertical ? frame.height : frame.width
+        let motion = selectionDragMotion
+        let lag = motion.map { vertical ? $0.target.midY - frame.midY : $0.target.midX - frame.midX } ?? 0
+        let speed = motion.map { vertical ? $0.velocity.y : $0.velocity.x } ?? velocity
         var state = selectionFluidState ?? PTTabBarFluidState()
-        state = PTTabBarFluidMotion.advance(state, dt: delta, distance: distance,
-                                            maximumDistance: maximumDistance,
-                                            configuration: configuration.fluidConfiguration)
-        state.velocity = velocity.isFinite ? velocity : 0
+        state.dragStrain = PTTabBarFluidMotion.dragStrain(previous: state.dragStrain,
+            speed: speed, lag: lag, length: length, referenceSpeed: configuration.velocityForMaximumStretch,
+            dt: delta, configuration: fluid)
         selectionFluidState = state
-        guard let path = PTTabBarFluidGeometry.bridgePath(source: sourceFrame,
-                                                           target: targetFrame,
-                                                           maximumDistance: maximumDistance,
-                                                           configuration: configuration.fluidConfiguration,
-                                                           vertical: selectionUsesVerticalAxis) else {
-            selectionFluidLayer.path = nil
-            selectionFluidLayer.isHidden = true
+
+        let strain = state.dragStrain
+        let strength = abs(strain)
+        let expansion = 1 + (configuration.dragLiftScale - 1) * min(1, max(0, lift))
+        let stretch = 1 + (fluid.maximumDeformation - 1) * strength
+        let axisScale = expansion * stretch
+        let crossScale = expansion * (fluid.preservesVolume ? 1 / stretch : 1)
+        // The trailing edge retains a little adhesion while the leading edge
+        // follows the finger. No second full-size surface is drawn.
+        let trailingShift = -strain * min(8, length * 0.065) * fluid.adhesion
+        let elevation = configuration.pressElevation * min(1, max(0, lift))
+        sharedMaskGlassView.transform = CGAffineTransform(
+            translationX: vertical ? -elevation : trailingShift,
+            y: vertical ? trailingShift : -elevation)
+            .scaledBy(x: vertical ? crossScale : axisScale, y: vertical ? axisScale : crossScale)
+
+        // Only native glass can fuse a residual droplet with the same material.
+        // Classic/material fallback deliberately remains a single silhouette.
+        let diameter = min(frame.width, frame.height) * 0.38 * strength
+        guard fluid.allowsResidualDroplet, configuration.allowsGlassFusion,
+              selectionTrailView.effect != nil, diameter > 0.5 else {
+            selectionTrailView.isHidden = true
+            selectionTrailView.bounds.size = .zero
             return
         }
-        selectionFluidLayer.frame = host.bounds
-        selectionFluidLayer.fillColor = appearanceSnapshot.layout.tabSelectedMetailColor
-            .withAlphaComponent(0.46).cgColor
-        selectionFluidLayer.path = path.cgPath
-        selectionFluidLayer.isHidden = false
+        let direction: CGFloat = strain < 0 ? 1 : -1
+        let rect = sharedSelectionMaskView.bounds
+        let displacement = direction * max(0, length * axisScale / 2 - diameter * 0.38) + trailingShift
+        selectionTrailView.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
+        selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? -elevation : displacement),
+                                            y: rect.midY + (vertical ? displacement : -elevation))
+        selectionTrailView.layer.cornerRadius = diameter / 2
+        selectionTrailView.layer.cornerCurve = .continuous
+        selectionTrailView.isHidden = false
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
