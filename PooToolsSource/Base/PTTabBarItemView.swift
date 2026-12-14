@@ -21,9 +21,12 @@ final public class PTTabBarItemView: UIControl {
     private let contentContainerView = UIView()
     private let dragPreviewSurface = UIView()
     private var isSelectionDragPreview = false
+    private var selectionPreview: Bool?
     private let contentStackView = UIStackView()
     private var content: PTTabBarItemContent
     private var appearance: PTTabBarAppearance
+    private var selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration
+    private let itemAnimationOverride: PTTabBarItemAnimationStyle?
     private let contentInsetsOverride: UIEdgeInsets?
     private let contentOffsetOverride: UIOffset?
     private var lastContentLayoutBounds: CGSize = .zero
@@ -178,11 +181,20 @@ final public class PTTabBarItemView: UIControl {
     }
     
     /// Temporary visual feedback only. Never invoke the custom content's
-    /// selection callback or change accessibility selection during a drag.
-    func setSelectionDragPreview(_ preview: Bool, showFallbackSurface: Bool) {
-        isSelectionDragPreview = preview
-        titleLabel.textColor = (preview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
-        if preview && showFallbackSurface {
+    /// committed-selection callback or change accessibility selection during a drag.
+    /// A false value intentionally suppresses the committed visual state while
+    /// another item is being previewed; nil clears the override.
+    func setSelectionDragPreview(_ preview: Bool?, showFallbackSurface: Bool) {
+        selectionPreview = preview
+        isSelectionDragPreview = preview != nil
+        let visualSelected = preview ?? isSelectedItem
+        titleLabel.textColor = visualSelected ? appearance.selectedColor : appearance.normalColor
+        let configuration = selectionAnimationConfiguration.resolved
+        let animated = configuration.allowsItemAnimationDuringDrag &&
+            configuration.itemAnimationStyle != .none && !UIAccessibility.isReduceMotionEnabled
+        content.setSelectionPreview(preview, animated: animated)
+        refreshTitleFont(animated: animated)
+        if preview == true && showFallbackSurface {
             if dragPreviewSurface.superview == nil {
                 dragPreviewSurface.isUserInteractionEnabled = false
                 dragPreviewSurface.isAccessibilityElement = false
@@ -194,6 +206,14 @@ final public class PTTabBarItemView: UIControl {
         } else {
             dragPreviewSurface.isHidden = true
         }
+    }
+
+    func applySelectionAnimationConfiguration(_ configuration: PTTabBarSelectionAnimationConfiguration) {
+        selectionAnimationConfiguration = configuration
+        var resolved = configuration.resolved
+        if let itemAnimationOverride { resolved.itemAnimationStyle = itemAnimationOverride }
+        content.setSelectionAnimationConfiguration(resolved)
+        content.setSelectionAnimationStyle(resolved.itemAnimationStyle)
     }
 
     private func updateDragPreviewSurface() {
@@ -213,8 +233,16 @@ final public class PTTabBarItemView: UIControl {
         guard force || appliedSelection != isSelectedItem else { return }
         appliedSelection = isSelectedItem
         content.setSelected(isSelectedItem, animated: true)
-        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
-        refreshTitleFont()
+        if let selectionPreview {
+            let configuration = selectionAnimationConfiguration.resolved
+            content.setSelectionPreview(selectionPreview,
+                                        animated: configuration.allowsItemAnimationDuringDrag &&
+                                            configuration.itemAnimationStyle != .none &&
+                                            !UIAccessibility.isReduceMotionEnabled)
+        }
+        let visualSelected = selectionPreview ?? isSelectedItem
+        titleLabel.textColor = visualSelected ? appearance.selectedColor : appearance.normalColor
+        refreshTitleFont(animated: false)
         accessibilityTraits = isSelectedItem ? [.button, .selected] : [.button]
         accessibilityLabel = titleLabel.text
         setNeedsLayout()
@@ -223,7 +251,7 @@ final public class PTTabBarItemView: UIControl {
     func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool) {
         self.appearance = appearance
         if adoptMediaAppearance { content.applyTabBarAppearance(appearance) }
-        titleLabel.textColor = (isSelectionDragPreview || isSelectedItem) ? appearance.selectedColor : appearance.normalColor
+        titleLabel.textColor = (selectionPreview ?? isSelectedItem) ? appearance.selectedColor : appearance.normalColor
         refreshTitleFont()
         updateAdaptiveTitleAndSpacing()
         if content.view.superview === contentStackView {
@@ -233,15 +261,32 @@ final public class PTTabBarItemView: UIControl {
         setNeedsLayout()
     }
 
-    private func refreshTitleFont() {
-        let font = isSelectedItem ? appearance.selectedFont : appearance.normalFont
-        titleLabel.font = UIFontMetrics.default.scaledFont(for: font, compatibleWith: traitCollection)
-        titleLabel.adjustsFontForContentSizeCategory = true
+    private func refreshTitleFont(animated: Bool = false) {
+        let changes = {
+            let font = (self.selectionPreview ?? self.isSelectedItem) ? self.appearance.selectedFont : self.appearance.normalFont
+            self.titleLabel.font = UIFontMetrics.default.scaledFont(for: font, compatibleWith: self.traitCollection)
+            self.titleLabel.adjustsFontForContentSizeCategory = true
+        }
+        guard animated, !UIAccessibility.isReduceMotionEnabled else {
+            changes()
+            return
+        }
+        let duration = selectionAnimationConfiguration.resolved.itemAnimationDuration
+        guard duration > 0 else {
+            changes()
+            return
+        }
+        UIView.transition(with: titleLabel, duration: duration,
+                          options: [.transitionCrossDissolve, .beginFromCurrentState, .allowAnimatedContent],
+                          animations: changes)
     }
 
     public init(content: PTTabBarItemContent, title: String) {
-        self.appearance = .legacyDefault
+        let legacyAppearance = PTTabBarAppearance.legacyDefault
+        self.appearance = legacyAppearance
         self.content = content
+        self.selectionAnimationConfiguration = legacyAppearance.layout.selectionAnimationConfiguration
+        self.itemAnimationOverride = nil
         self.contentInsetsOverride = nil
         self.contentOffsetOverride = nil
         super.init(frame: .zero)
@@ -255,9 +300,12 @@ final public class PTTabBarItemView: UIControl {
                 title: String,
                 appearance: PTTabBarAppearance,
                 contentInsets: UIEdgeInsets? = nil,
-                contentOffset: UIOffset? = nil) {
+                contentOffset: UIOffset? = nil,
+                itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {
         self.appearance = appearance
         self.content = content
+        self.selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration
+        self.itemAnimationOverride = itemAnimationOverride
         self.contentInsetsOverride = contentInsets
         self.contentOffsetOverride = contentOffset
         super.init(frame: .zero)
@@ -267,6 +315,7 @@ final public class PTTabBarItemView: UIControl {
     public required init?(coder: NSCoder) { fatalError() }
     
     private func setupUI(title: String) {
+        applySelectionAnimationConfiguration(selectionAnimationConfiguration)
         contentContainerView.backgroundColor = .clear
         contentStackView.axis = .vertical
         contentStackView.alignment = .center

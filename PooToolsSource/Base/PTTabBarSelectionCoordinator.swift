@@ -12,18 +12,107 @@ import QuartzCore
 import PToolsCore
 #endif
 
-public enum PTTabBarSelectionAnimationStyle: Sendable, Equatable {
+public enum PTTabBarSelectionAnimationStyle: String, Sendable, Equatable, Codable, CaseIterable {
     case automatic, none, slide, spring, liquid
+
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer().decode(String.self)
+        self = Self(rawValue: value) ?? .automatic
+    }
 }
 
 /// Material used during interaction, independently of the persistent selected background.
-public enum PTTabBarInteractionSurfaceStyle: Sendable, Equatable {
+public enum PTTabBarInteractionSurfaceStyle: String, Sendable, Equatable, Codable, CaseIterable {
     case automatic, none, classic, material, glass
+
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer().decode(String.self)
+        self = Self(rawValue: value) ?? .automatic
+    }
+}
+
+/// Physics used by the interactive drag preview. This is deliberately independent
+/// from the material renderer and the committed selection transaction.
+public enum PTTabBarDragPhysicsStyle: String, Sendable, Equatable, Codable, CaseIterable {
+    case automatic, direct, elastic, magnetic, liquid, waterDroplet, viscous
+
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer().decode(String.self)
+        self = Self(rawValue: value) ?? .automatic
+    }
+}
+
+/// Visual transition used by an item content when its preview state changes.
+public enum PTTabBarItemAnimationStyle: String, Sendable, Equatable, Codable, CaseIterable {
+    case none, crossFade, scale, spring, bounce, symbolTransition, liquid
+
+    public init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer().decode(String.self)
+        self = Self(rawValue: value) ?? .crossFade
+    }
+}
+
+/// Debug-only-friendly counters that describe the local interaction pipeline.
+/// They intentionally contain no user content, identifiers, or coordinates.
+public struct PTTabBarSelectionDebugMetrics: Sendable, Equatable {
+    public private(set) var displayLinkFrameSamples = 0
+    public private(set) var previewCandidateChanges = 0
+    public private(set) var activeDisplayLinkCount = 0
+    public private(set) var lastFrameInterval: TimeInterval = 0
+
+    public init() {}
+
+    mutating func recordFrame(interval: TimeInterval) {
+        displayLinkFrameSamples &+= 1
+        lastFrameInterval = interval.isFinite ? max(0, interval) : 0
+    }
+
+    mutating func setDisplayLinkActive(_ active: Bool) {
+        activeDisplayLinkCount = active ? 1 : 0
+    }
+
+    mutating func recordPreviewCandidateChange() {
+        previewCandidateChanges &+= 1
+    }
+}
+
+/// Lightweight UI approximation of a water droplet. It is bounded and does not
+/// attempt a full fluid simulation.
+public struct PTTabBarFluidConfiguration: Sendable, Equatable, Codable {
+    public var isEnabled = true
+    public var surfaceTension: CGFloat = 0.75
+    public var viscosity: CGFloat = 0.28
+    public var adhesion: CGFloat = 0.65
+    public var bridgeDistanceRatio: CGFloat = 0.45
+    public var maximumDeformation: CGFloat = 1.20
+    public var recoilStrength: CGFloat = 0.65
+    public var preservesVolume = true
+    public var allowsResidualDroplet = true
+    public var allowsFusion = true
+
+    public init() {}
+
+    var resolved: Self {
+        var value = self
+        value.surfaceTension = Self.clamped(value.surfaceTension, fallback: 0.75)
+        value.viscosity = Self.clamped(value.viscosity, fallback: 0.28)
+        value.adhesion = Self.clamped(value.adhesion, fallback: 0.65)
+        value.bridgeDistanceRatio = Self.clamped(value.bridgeDistanceRatio, lower: 0.05, upper: 1, fallback: 0.45)
+        value.maximumDeformation = Self.clamped(value.maximumDeformation, lower: 1, upper: 1.35, fallback: 1.20)
+        value.recoilStrength = Self.clamped(value.recoilStrength, fallback: 0.65)
+        return value
+    }
+
+    private static func clamped(_ value: CGFloat, lower: CGFloat = 0, upper: CGFloat = 1,
+                                fallback: CGFloat) -> CGFloat {
+        guard value.isFinite else { return fallback }
+        return min(upper, max(lower, value))
+    }
 }
 
 /// Motion and temporary interaction surface policy. The persistent selected
 /// background still uses the existing layout appearance and its overrides.
-public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
+public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Codable {
     public var style: PTTabBarSelectionAnimationStyle = .automatic
     public var duration: TimeInterval = 0.35
     public var damping: CGFloat = 0.75
@@ -53,7 +142,421 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable {
     public var dragVelocitySmoothingDuration: TimeInterval = 0.055
     public var dragPredictionDuration: TimeInterval = 0.025
     public var dragLiftScale: CGFloat = 1.045
+
+    public var dragPhysicsStyle: PTTabBarDragPhysicsStyle = .automatic
+    public var itemAnimationStyle: PTTabBarItemAnimationStyle = .crossFade
+    public var allowsMagneticSnap = true
+    public var magneticSnapStrength: CGFloat = 0.65
+    public var magneticCaptureRatio: CGFloat = 0.35
+    public var magneticReleaseResistance: CGFloat = 0.18
+    public var magneticVelocityThreshold: CGFloat = 850
+    public var magneticHysteresisRatio: CGFloat = 0.08
+    public var allowsMagneticHapticFeedback = true
+    public var magneticHapticMinimumInterval: TimeInterval = 0.08
+    public var fluidConfiguration = PTTabBarFluidConfiguration()
+    public var itemAnimationDuration: TimeInterval = 0.15
+    public var allowsItemAnimationDuringDrag = true
+
     public init() {}
+
+    public static var systemLike: Self {
+        var value = Self()
+        value.style = .automatic
+        value.dragPhysicsStyle = .automatic
+        value.itemAnimationStyle = .crossFade
+        return value
+    }
+
+    public static var minimal: Self {
+        var value = Self()
+        value.style = .slide
+        value.dragPhysicsStyle = .direct
+        value.itemAnimationStyle = .crossFade
+        value.allowsMorphing = false
+        value.allowsMagneticSnap = false
+        value.fluidConfiguration.isEnabled = false
+        return value
+    }
+
+    public static var elastic: Self {
+        var value = Self()
+        value.style = .spring
+        value.dragPhysicsStyle = .elastic
+        value.itemAnimationStyle = .spring
+        return value
+    }
+
+    public static var magnetic: Self {
+        var value = Self()
+        value.style = .spring
+        value.dragPhysicsStyle = .magnetic
+        value.itemAnimationStyle = .crossFade
+        return value
+    }
+
+    public static var water: Self {
+        var value = Self()
+        value.style = .liquid
+        value.dragPhysicsStyle = .waterDroplet
+        value.itemAnimationStyle = .liquid
+        return value
+    }
+
+    public static var viscous: Self {
+        var value = Self.water
+        value.dragPhysicsStyle = .viscous
+        value.fluidConfiguration.viscosity = 0.72
+        value.fluidConfiguration.surfaceTension = 0.86
+        value.fluidConfiguration.recoilStrength = 0.82
+        value.itemAnimationDuration = 0.20
+        return value
+    }
+
+    public static var playful: Self {
+        var value = Self.water
+        value.dragPhysicsStyle = .magnetic
+        value.itemAnimationStyle = .bounce
+        value.allowsBounce = true
+        return value
+    }
+
+    public static var performance: Self {
+        var value = Self.minimal
+        value.itemAnimationStyle = .none
+        value.allowsItemAnimationDuringDrag = false
+        value.allowsTransientSelectionSurface = false
+        value.allowsGlassFusion = false
+        value.fluidConfiguration.allowsResidualDroplet = false
+        return value
+    }
+
+    public init(from decoder: Decoder) throws {
+        self.init()
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        style = try container.decodeIfPresent(PTTabBarSelectionAnimationStyle.self, forKey: .style) ?? style
+        duration = try container.decodeIfPresent(TimeInterval.self, forKey: .duration) ?? duration
+        damping = try container.decodeIfPresent(CGFloat.self, forKey: .damping) ?? damping
+        allowsInteractiveDragging = try container.decodeIfPresent(Bool.self, forKey: .allowsInteractiveDragging) ?? allowsInteractiveDragging
+        interactionSurfaceStyle = try container.decodeIfPresent(PTTabBarInteractionSurfaceStyle.self, forKey: .interactionSurfaceStyle) ?? interactionSurfaceStyle
+        allowsTransientSelectionSurface = try container.decodeIfPresent(Bool.self, forKey: .allowsTransientSelectionSurface) ?? allowsTransientSelectionSurface
+        interactionSurfaceFadeDuration = try container.decodeIfPresent(TimeInterval.self, forKey: .interactionSurfaceFadeDuration) ?? interactionSurfaceFadeDuration
+        allowsMorphing = try container.decodeIfPresent(Bool.self, forKey: .allowsMorphing) ?? allowsMorphing
+        maximumStretchScale = try container.decodeIfPresent(CGFloat.self, forKey: .maximumStretchScale) ?? maximumStretchScale
+        allowsHapticFeedback = try container.decodeIfPresent(Bool.self, forKey: .allowsHapticFeedback) ?? allowsHapticFeedback
+        allowsBounce = try container.decodeIfPresent(Bool.self, forKey: .allowsBounce) ?? allowsBounce
+        allowsPressFeedback = try container.decodeIfPresent(Bool.self, forKey: .allowsPressFeedback) ?? allowsPressFeedback
+        allowsGlassFusion = try container.decodeIfPresent(Bool.self, forKey: .allowsGlassFusion) ?? allowsGlassFusion
+        glassFusionSpacing = try container.decodeIfPresent(CGFloat.self, forKey: .glassFusionSpacing) ?? glassFusionSpacing
+        pressedScale = try container.decodeIfPresent(CGFloat.self, forKey: .pressedScale) ?? pressedScale
+        pressElevation = try container.decodeIfPresent(CGFloat.self, forKey: .pressElevation) ?? pressElevation
+        velocityForMaximumStretch = try container.decodeIfPresent(CGFloat.self, forKey: .velocityForMaximumStretch) ?? velocityForMaximumStretch
+        allowsElasticDragTracking = try container.decodeIfPresent(Bool.self, forKey: .allowsElasticDragTracking) ?? allowsElasticDragTracking
+        dragTrackingResponse = try container.decodeIfPresent(TimeInterval.self, forKey: .dragTrackingResponse) ?? dragTrackingResponse
+        dragVelocitySmoothingDuration = try container.decodeIfPresent(TimeInterval.self, forKey: .dragVelocitySmoothingDuration) ?? dragVelocitySmoothingDuration
+        dragPredictionDuration = try container.decodeIfPresent(TimeInterval.self, forKey: .dragPredictionDuration) ?? dragPredictionDuration
+        dragLiftScale = try container.decodeIfPresent(CGFloat.self, forKey: .dragLiftScale) ?? dragLiftScale
+        dragPhysicsStyle = try container.decodeIfPresent(PTTabBarDragPhysicsStyle.self, forKey: .dragPhysicsStyle) ?? dragPhysicsStyle
+        itemAnimationStyle = try container.decodeIfPresent(PTTabBarItemAnimationStyle.self, forKey: .itemAnimationStyle) ?? itemAnimationStyle
+        allowsMagneticSnap = try container.decodeIfPresent(Bool.self, forKey: .allowsMagneticSnap) ?? allowsMagneticSnap
+        magneticSnapStrength = try container.decodeIfPresent(CGFloat.self, forKey: .magneticSnapStrength) ?? magneticSnapStrength
+        magneticCaptureRatio = try container.decodeIfPresent(CGFloat.self, forKey: .magneticCaptureRatio) ?? magneticCaptureRatio
+        magneticReleaseResistance = try container.decodeIfPresent(CGFloat.self, forKey: .magneticReleaseResistance) ?? magneticReleaseResistance
+        magneticVelocityThreshold = try container.decodeIfPresent(CGFloat.self, forKey: .magneticVelocityThreshold) ?? magneticVelocityThreshold
+        magneticHysteresisRatio = try container.decodeIfPresent(CGFloat.self, forKey: .magneticHysteresisRatio) ?? magneticHysteresisRatio
+        allowsMagneticHapticFeedback = try container.decodeIfPresent(Bool.self, forKey: .allowsMagneticHapticFeedback) ?? allowsMagneticHapticFeedback
+        magneticHapticMinimumInterval = try container.decodeIfPresent(TimeInterval.self, forKey: .magneticHapticMinimumInterval) ?? magneticHapticMinimumInterval
+        fluidConfiguration = try container.decodeIfPresent(PTTabBarFluidConfiguration.self, forKey: .fluidConfiguration) ?? fluidConfiguration
+        itemAnimationDuration = try container.decodeIfPresent(TimeInterval.self, forKey: .itemAnimationDuration) ?? itemAnimationDuration
+        allowsItemAnimationDuringDrag = try container.decodeIfPresent(Bool.self, forKey: .allowsItemAnimationDuringDrag) ?? allowsItemAnimationDuringDrag
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case style, duration, damping, allowsInteractiveDragging, interactionSurfaceStyle
+        case allowsTransientSelectionSurface, interactionSurfaceFadeDuration, allowsMorphing
+        case maximumStretchScale, allowsHapticFeedback, allowsBounce, allowsPressFeedback
+        case allowsGlassFusion, glassFusionSpacing, pressedScale, pressElevation
+        case velocityForMaximumStretch, allowsElasticDragTracking, dragTrackingResponse
+        case dragVelocitySmoothingDuration, dragPredictionDuration, dragLiftScale
+        case dragPhysicsStyle, itemAnimationStyle, allowsMagneticSnap, magneticSnapStrength
+        case magneticCaptureRatio, magneticReleaseResistance, magneticVelocityThreshold
+        case magneticHysteresisRatio, allowsMagneticHapticFeedback, magneticHapticMinimumInterval
+        case fluidConfiguration, itemAnimationDuration, allowsItemAnimationDuringDrag
+    }
+
+    var resolved: Self {
+        var value = self
+        value.duration = Self.finite(value.duration, fallback: 0.35, lower: 0, upper: 2)
+        value.damping = Self.finite(value.damping, fallback: 0.75, lower: 0.1, upper: 1)
+        value.interactionSurfaceFadeDuration = Self.finite(value.interactionSurfaceFadeDuration, fallback: 0.2, lower: 0, upper: 1)
+        value.maximumStretchScale = Self.finite(value.maximumStretchScale, fallback: 1.12, lower: 1, upper: 1.25)
+        value.glassFusionSpacing = Self.finite(value.glassFusionSpacing, fallback: 8, lower: 0, upper: 32)
+        value.pressedScale = Self.finite(value.pressedScale, fallback: 0.96, lower: 0.85, upper: 1.15)
+        value.pressElevation = Self.finite(value.pressElevation, fallback: 2, lower: 0, upper: 6)
+        value.velocityForMaximumStretch = Self.finite(value.velocityForMaximumStretch, fallback: 900, lower: 1, upper: 3000)
+        value.dragTrackingResponse = Self.finite(value.dragTrackingResponse, fallback: 0.105, lower: 0.055, upper: 0.30)
+        value.dragVelocitySmoothingDuration = Self.finite(value.dragVelocitySmoothingDuration, fallback: 0.055, lower: 0.012, upper: 0.20)
+        value.dragPredictionDuration = Self.finite(value.dragPredictionDuration, fallback: 0.025, lower: 0, upper: 0.06)
+        value.dragLiftScale = Self.finite(value.dragLiftScale, fallback: 1.045, lower: 1, upper: 1.12)
+        value.magneticSnapStrength = Self.finite(value.magneticSnapStrength, fallback: 0.65)
+        value.magneticCaptureRatio = Self.finite(value.magneticCaptureRatio, fallback: 0.35, lower: 0.05, upper: 0.49)
+        value.magneticReleaseResistance = Self.finite(value.magneticReleaseResistance, fallback: 0.18)
+        value.magneticVelocityThreshold = Self.finite(value.magneticVelocityThreshold, fallback: 850, lower: 100, upper: 3000)
+        value.magneticHysteresisRatio = Self.finite(value.magneticHysteresisRatio, fallback: 0.08, lower: 0, upper: 0.25)
+        value.magneticHapticMinimumInterval = Self.finite(value.magneticHapticMinimumInterval, fallback: 0.08, lower: 0.05, upper: 0.5)
+        value.itemAnimationDuration = Self.finite(value.itemAnimationDuration, fallback: 0.15, lower: 0, upper: 0.5)
+        value.fluidConfiguration = value.fluidConfiguration.resolved
+        return value
+    }
+
+    private static func finite<T: BinaryFloatingPoint>(_ value: T, fallback: T,
+                                                       lower: T? = nil, upper: T? = nil) -> T {
+        guard value.isFinite else { return fallback }
+        var result = value
+        if let lower { result = max(lower, result) }
+        if let upper { result = min(upper, result) }
+        return result
+    }
+
+    var resolvedDragPhysicsStyle: PTTabBarDragPhysicsStyle {
+        switch dragPhysicsStyle {
+        case .automatic:
+            if style == .liquid { return .waterDroplet }
+            if style == .none || !allowsElasticDragTracking { return .direct }
+            return .magnetic
+        case .liquid:
+            return .liquid
+        default:
+            return dragPhysicsStyle
+        }
+    }
+}
+
+enum PTTabBarFluidPhase: String, Sendable, Equatable {
+    case attached, stretching, detached, attracting, merging, settling
+}
+
+struct PTTabBarFluidState: Sendable, Equatable {
+    var phase: PTTabBarFluidPhase
+    var bridgeProgress: CGFloat
+    var recoilProgress: CGFloat
+    var residualProgress: CGFloat
+    var velocity: CGFloat
+    var lastDistance: CGFloat
+
+    init(phase: PTTabBarFluidPhase = .attached, bridgeProgress: CGFloat = 1,
+         recoilProgress: CGFloat = 0, residualProgress: CGFloat = 0, velocity: CGFloat = 0,
+         lastDistance: CGFloat = 0) {
+        self.phase = phase
+        self.bridgeProgress = bridgeProgress
+        self.recoilProgress = recoilProgress
+        self.residualProgress = residualProgress
+        self.velocity = velocity
+        self.lastDistance = lastDistance
+    }
+}
+
+struct PTTabBarFluidMotion {
+    static func smoothStep(_ value: CGFloat) -> CGFloat {
+        let value = min(1, max(0, value.isFinite ? value : 0))
+        return value * value * (3 - 2 * value)
+    }
+
+    static func resolvePhase(distance: CGFloat, maximumDistance: CGFloat, minimumRadius: CGFloat) -> PTTabBarFluidPhase {
+        let distance = max(0, distance.isFinite ? distance : 0)
+        let limit = max(0.001, maximumDistance.isFinite ? maximumDistance : 1)
+        let radius = max(0, minimumRadius.isFinite ? minimumRadius : 0)
+        if distance <= radius * 0.45 { return .merging }
+        if distance <= limit * 0.35 { return .attached }
+        if distance < limit * 0.85 { return .stretching }
+        return .detached
+    }
+
+    static func advance(_ state: PTTabBarFluidState, dt rawDelta: TimeInterval,
+                        distance: CGFloat, maximumDistance: CGFloat,
+                        configuration: PTTabBarFluidConfiguration) -> PTTabBarFluidState {
+        var next = state
+        guard rawDelta.isFinite, rawDelta > 0 else { return next }
+        let dt = CGFloat(min(0.1, rawDelta))
+        let config = configuration.resolved
+        let limit = max(0.001, maximumDistance.isFinite ? maximumDistance : 1)
+        let normalized = min(1, max(0, (distance.isFinite ? distance : 0) / limit))
+        let targetBridge = 1 - normalized
+        let response = 4 + config.surfaceTension * 10
+        let blend = 1 - exp(-response * dt / max(0.05, 1 - config.viscosity * 0.75))
+        next.bridgeProgress += (targetBridge - next.bridgeProgress) * blend
+        next.recoilProgress = min(1, next.recoilProgress + dt * (1.8 + config.recoilStrength * 3))
+        next.residualProgress = config.allowsResidualDroplet
+            ? min(1, next.residualProgress + dt * 2.5)
+            : 1
+        next.velocity = (targetBridge - state.bridgeProgress) / max(dt, 0.001)
+        let previousDistance = state.lastDistance.isFinite ? max(0, state.lastDistance) : 0
+        let isAttracting = previousDistance > 1 && distance < previousDistance - 0.5
+        let isSettling = state.phase == .detached && !isAttracting &&
+            next.recoilProgress > 0.55 && abs(next.velocity) < 0.12
+        if distance <= 0.45 {
+            next.phase = .merging
+        } else if isAttracting && normalized > 0.35 {
+            next.phase = .attracting
+        } else if isSettling {
+            next.phase = .settling
+        } else {
+            next.phase = resolvePhase(distance: distance, maximumDistance: limit, minimumRadius: 1)
+        }
+        next.lastDistance = distance.isFinite ? max(0, distance) : previousDistance
+        return next
+    }
+}
+
+struct PTTabBarMagneticTarget: Equatable {
+    let index: Int
+    let frame: CGRect
+}
+
+struct PTTabBarMagneticResolution: Equatable {
+    let index: Int
+    let coordinate: CGFloat
+    let weight: CGFloat
+    let isCaptured: Bool
+}
+
+/// Pure, layout-aware magnetic math. It consumes real item frames and never
+/// changes the business selection index by itself.
+struct PTTabBarMagneticMotion {
+    static func smoothStep(_ value: CGFloat) -> CGFloat {
+        PTTabBarFluidMotion.smoothStep(value)
+    }
+
+    static func resolve(coordinate rawCoordinate: CGFloat,
+                        velocity rawVelocity: CGFloat,
+                        candidates: [PTTabBarMagneticTarget],
+                        currentIndex: Int?,
+                        vertical: Bool,
+                        configuration rawConfiguration: PTTabBarSelectionAnimationConfiguration) -> PTTabBarMagneticResolution? {
+        guard !candidates.isEmpty else { return nil }
+        let configuration = rawConfiguration.resolved
+        let axis: (CGRect) -> CGFloat = { vertical ? $0.midY : $0.midX }
+        let coordinate = rawCoordinate.isFinite ? rawCoordinate : 0
+        let velocity = rawVelocity.isFinite ? rawVelocity : 0
+        let nearest = candidates.min { abs(axis($0.frame) - coordinate) < abs(axis($1.frame) - coordinate) } ?? candidates[0]
+        let selected: PTTabBarMagneticTarget
+        if let currentIndex,
+           let current = candidates.first(where: { $0.index == currentIndex }),
+           current.index != nearest.index {
+            let distance = abs(axis(current.frame) - coordinate)
+            let centerDistance = abs(axis(nearest.frame) - axis(current.frame))
+            let hysteresis = centerDistance * configuration.magneticHysteresisRatio
+            if distance <= centerDistance * 0.5 + hysteresis,
+               distance <= abs(axis(nearest.frame) - coordinate) + hysteresis {
+                selected = current
+            } else {
+                selected = nearest
+            }
+        } else {
+            selected = nearest
+        }
+
+        let center = axis(selected.frame)
+        let neighborDistance = candidates
+            .filter { $0.index != selected.index }
+            .map { abs(axis($0.frame) - center) }
+            .filter { $0.isFinite && $0 > 0.001 }
+            .min() ?? max(axis(selected.frame), 1)
+        let radius = max(1, neighborDistance * configuration.magneticCaptureRatio)
+        let normalizedDistance = min(1, max(0, abs(coordinate - center) / radius))
+        let distanceWeight = smoothStep(1 - normalizedDistance)
+        let speedWeight = 1 - smoothStep(min(1, max(0, abs(velocity) / configuration.magneticVelocityThreshold)))
+        var weight = configuration.allowsMagneticSnap
+            ? configuration.magneticSnapStrength * distanceWeight * speedWeight
+            : 0
+        if currentIndex == selected.index, weight > 0 {
+            weight = min(1, weight + configuration.magneticReleaseResistance * 0.25)
+        }
+        let isCaptured = weight > 0.001
+        let magneticCoordinate = coordinate + (center - coordinate) * min(1, max(0, weight))
+        return PTTabBarMagneticResolution(index: selected.index,
+                                          coordinate: magneticCoordinate,
+                                          weight: weight,
+                                          isCaptured: isCaptured)
+    }
+}
+
+@MainActor
+struct PTTabBarFluidGeometry {
+    static func bridgePath(source rawSource: CGRect, target rawTarget: CGRect,
+                           maximumDistance rawMaximumDistance: CGFloat,
+                           configuration rawConfiguration: PTTabBarFluidConfiguration,
+                           vertical: Bool) -> UIBezierPath? {
+        let source = rawSource.ptIsFinite ? rawSource : .zero
+        let target = rawTarget.ptIsFinite ? rawTarget : .zero
+        guard !source.isEmpty, !target.isEmpty else { return nil }
+        let sourceCenter = CGPoint(x: source.midX, y: source.midY)
+        let targetCenter = CGPoint(x: target.midX, y: target.midY)
+        let dx = targetCenter.x - sourceCenter.x
+        let dy = targetCenter.y - sourceCenter.y
+        let distance = sqrt(dx * dx + dy * dy)
+        guard distance > 0.5 else { return nil }
+        let maximumDistance = max(distance, rawMaximumDistance.isFinite ? rawMaximumDistance : distance)
+        let configuration = rawConfiguration.resolved
+        let normalizedDistance = min(1, max(0, distance / maximumDistance))
+        // bridgeDistanceRatio controls how much of the available travel still
+        // behaves as one connected droplet, while the lower bound keeps the
+        // default usable for adjacent compact tab slots.
+        let connectionReach = max(0.55, configuration.bridgeDistanceRatio)
+        let connection = smoothStep(1 - normalizedDistance) *
+            (0.55 + 0.45 * min(1, connectionReach))
+        guard connection > 0.001, configuration.isEnabled, configuration.allowsFusion else { return nil }
+
+        let sourceRadius = min(source.width, source.height) * 0.5
+        let targetRadius = min(target.width, target.height) * 0.5
+        let normal = CGPoint(x: -dy / distance, y: dx / distance)
+        let deformation = 1 + (configuration.maximumDeformation - 1) * connection
+        let volumeCompensation = configuration.preservesVolume ? 1 + (1 - connection) * 0.12 : 1
+        let neck = max(0.8, min(sourceRadius, targetRadius) * 0.85 *
+            min(1, max(0.05, configuration.adhesion * (0.25 + connection * 0.75) *
+                deformation * volumeCompensation)))
+        let sourceTop = sourceCenter.offset(by: normal, scale: neck)
+        let sourceBottom = sourceCenter.offset(by: normal, scale: -neck)
+        let targetTop = targetCenter.offset(by: normal, scale: neck)
+        let targetBottom = targetCenter.offset(by: normal, scale: -neck)
+        let controlScale = min(0.45, max(0.12, configuration.surfaceTension * 0.45))
+        let firstControl = sourceTop.offset(by: CGPoint(x: dx, y: dy), scale: controlScale)
+        let secondControl = targetTop.offset(by: CGPoint(x: -dx, y: -dy), scale: controlScale)
+        let thirdControl = targetBottom.offset(by: CGPoint(x: -dx, y: -dy), scale: controlScale)
+        let fourthControl = sourceBottom.offset(by: CGPoint(x: dx, y: dy), scale: controlScale)
+
+        let path = UIBezierPath()
+        path.append(UIBezierPath(ovalIn: source))
+        path.append(UIBezierPath(ovalIn: target))
+        path.move(to: sourceTop)
+        path.addCurve(to: targetTop, controlPoint1: firstControl, controlPoint2: secondControl)
+        path.addCurve(to: targetBottom, controlPoint1: targetTop, controlPoint2: targetBottom)
+        path.addCurve(to: sourceBottom, controlPoint1: thirdControl, controlPoint2: fourthControl)
+        path.addCurve(to: sourceTop, controlPoint1: sourceBottom, controlPoint2: sourceTop)
+        path.close()
+        if vertical {
+            // The normal is already expressed in host coordinates. Keeping a
+            // physical-axis branch here makes the intended coordinate contract
+            // explicit and prevents future horizontal-only geometry changes.
+            path.usesEvenOddFillRule = false
+        }
+        return path
+    }
+
+    private static func smoothStep(_ value: CGFloat) -> CGFloat {
+        PTTabBarFluidMotion.smoothStep(value)
+    }
+}
+
+private extension CGPoint {
+    func offset(by direction: CGPoint, scale: CGFloat) -> CGPoint {
+        CGPoint(x: x + direction.x * scale, y: y + direction.y * scale)
+    }
+}
+
+private extension CGRect {
+    var ptIsFinite: Bool {
+        origin.x.isFinite && origin.y.isFinite && size.width.isFinite && size.height.isFinite
+    }
 }
 
 /// Refresh-rate-independent critical spring, with a separate optical velocity.
@@ -67,6 +570,7 @@ struct PTTabBarDragMotion {
     var lift: CGFloat = 0
     var initialTransform = CGAffineTransform.identity
     var rawAxisPosition: CGFloat = 0
+    var trackingAxisPosition: CGFloat? = nil
     var axisLimits: ClosedRange<CGFloat>?
     var vertical = false
 
@@ -89,6 +593,7 @@ struct PTTabBarDragMotion {
     mutating func step(dt rawDelta: TimeInterval, configuration: PTTabBarSelectionAnimationConfiguration) {
         guard rawDelta.isFinite, rawDelta > 0 else { return }
         let dt = CGFloat(min(rawDelta, 0.1))
+        let configuration = configuration.resolved
         let response = configuration.dragTrackingResponse
         let frequency = 4 / CGFloat(response.isFinite ? min(0.30, max(0.055, response)) : 0.105)
         let smoothing = configuration.dragVelocitySmoothingDuration
@@ -100,7 +605,8 @@ struct PTTabBarDragMotion {
             let value = configuration.dragPredictionDuration
             let prediction = CGFloat(value.isFinite ? min(0.06, max(0, value)) : 0.025)
             let lead = min(16, max(-16, filteredSpeed * prediction))
-            let position = Self.resisted(rawAxisPosition + lead, lower: limits.lowerBound, upper: limits.upperBound)
+            let baseAxisPosition = trackingAxisPosition ?? rawAxisPosition
+            let position = Self.resisted(baseAxisPosition + lead, lower: limits.lowerBound, upper: limits.upperBound)
             if vertical { predicted.origin.y = position } else { predicted.origin.x = position }
         }
         let (x, vx) = Self.spring(value: frame.midX, velocity: velocity.x, target: predicted.midX, frequency: frequency, dt: dt)
@@ -253,6 +759,41 @@ extension PTTabBarView {
     private var permitsLiquidMotion: Bool {
         resolvedSelectionAnimationStyle == .liquid && !UIAccessibility.isReduceMotionEnabled &&
             hasSelectionSurface
+    }
+
+    private var resolvedDragPhysicsStyle: PTTabBarDragPhysicsStyle {
+        selectionAnimationConfiguration.resolved.resolvedDragPhysicsStyle
+    }
+
+    /// Drag tracking is opt-in through the resolved physics policy, but remains
+    /// display-link driven so the gesture callback only supplies fresh input.
+    private var usesSelectionDragTracker: Bool {
+        let configuration = selectionAnimationConfiguration.resolved
+        return configuration.allowsElasticDragTracking &&
+            resolvedDragPhysicsStyle != .direct &&
+            !UIAccessibility.isReduceMotionEnabled &&
+            hasSelectionSurface && window != nil
+    }
+
+    private var permitsFluidBridge: Bool {
+        let configuration = selectionAnimationConfiguration.resolved
+        switch resolvedDragPhysicsStyle {
+        case .liquid, .waterDroplet, .viscous:
+            return configuration.fluidConfiguration.isEnabled &&
+                configuration.fluidConfiguration.allowsFusion &&
+                !UIAccessibility.isReduceMotionEnabled && hasSelectionSurface
+        case .automatic, .direct, .elastic, .magnetic:
+            return false
+        }
+    }
+
+    private func resetSelectionFluidPreview() {
+        selectionFluidState = nil
+        selectionFluidSourceFrame = nil
+        selectionFluidMaximumDistance = 0
+        selectionMagneticCapturedIndex = nil
+        selectionFluidLayer.path = nil
+        selectionFluidLayer.isHidden = true
     }
 
     private var canPresentSelectionSurface: Bool {
@@ -432,12 +973,15 @@ extension PTTabBarView {
 
     func cancelSelectionPreview() {
         let hadPreview = selectionPreviewIndex != nil
-        let hadInteraction = selectionPressActive || selectionFeedbackActive || selectionInteractionActive
+        let hadInteraction = selectionPressActive || selectionFeedbackActive || selectionInteractionActive ||
+            selectionFluidState != nil || selectionFluidLayer.path != nil
         selectionPreviewIndex = nil
         selectionReleaseVelocity = 0
         if hadPreview || hadInteraction {
             interruptSelectionAnimation()
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+        } else {
+            resetSelectionFluidPreview()
         }
     }
 
@@ -492,16 +1036,18 @@ extension PTTabBarView {
             interruptSelectionAnimation(preservingSurface: true)
             beginSelectionInteraction()
         }
-        selectionPreviewIndex = nearest.index
-        guard hasSelectionSurface, let host = sharedSelectionMaskView.superview else { return true }
+        guard hasSelectionSurface, let host = sharedSelectionMaskView.superview else {
+            selectionPreviewIndex = nearest.index
+            return true
+        }
         let frames = candidates.map { PTTabBarLayoutEngine.selectionFrame(frame: convert($0.frame, to: host),
             insets: appearanceSnapshot.layout.tabSelectedMetailInsets) }
         let range = convert(extent, to: host)
         let location = convert(point, to: host)
-        let elastic = permitsLiquidMotion && selectionAnimationConfiguration.allowsElasticDragTracking && window != nil
+        let configuration = selectionAnimationConfiguration.resolved
         if starting {
             selectionDragGrabOffset = 0
-            if elastic, let grabPoint,
+            if usesSelectionDragTracker, let grabPoint,
                selectionDragIndex(at: grabPoint) == selectionDisplayIndex(for: currentIndex),
                !sharedSelectionMaskView.frame.isEmpty {
                 let grab = convert(grabPoint, to: host)
@@ -510,17 +1056,65 @@ extension PTTabBarView {
             }
         }
         let coordinate = (vertical ? location.y : location.x) + selectionDragGrabOffset
-        guard let frame = PTTabBarDragMotion.interpolatedFrame(at: coordinate, frames: frames, vertical: vertical) else { return false }
+        let magneticEnabled = configuration.allowsMagneticSnap &&
+            [.magnetic, .liquid, .waterDroplet, .viscous].contains(resolvedDragPhysicsStyle)
+        let magneticResolution = magneticEnabled
+            ? PTTabBarMagneticMotion.resolve(coordinate: coordinate,
+                                              velocity: velocity,
+                                              candidates: candidates.enumerated().map { offset, candidate in
+                                                  PTTabBarMagneticTarget(index: candidate.index, frame: frames[offset])
+                                              },
+                                              currentIndex: selectionPreviewIndex ?? selectionDisplayIndex(for: currentIndex),
+                                              vertical: vertical,
+                                              configuration: configuration)
+            : nil
+        let visualCoordinate = magneticResolution?.coordinate ?? coordinate
+        guard let frame = PTTabBarDragMotion.interpolatedFrame(at: visualCoordinate, frames: frames, vertical: vertical) else {
+            return false
+        }
+        let previewIndex = magneticResolution?.index ?? nearest.index
+        selectionPreviewIndex = previewIndex
+        if let magneticResolution, magneticResolution.isCaptured {
+            let now = CACurrentMediaTime()
+            let minimumInterval = configuration.magneticHapticMinimumInterval
+            if selectionMagneticCapturedIndex != magneticResolution.index,
+               configuration.allowsHapticFeedback,
+               configuration.allowsMagneticHapticFeedback,
+               now - selectionLastMagneticHapticTime >= minimumInterval {
+                PTFeedbackCenter.shared.emit(.selectionChanged)
+                selectionLastMagneticHapticTime = now
+            }
+            selectionMagneticCapturedIndex = magneticResolution.index
+        } else {
+            selectionMagneticCapturedIndex = nil
+        }
+        if permitsFluidBridge, selectionFluidSourceFrame == nil {
+            let sourceIndex = selectionDisplayIndex(for: currentIndex)
+            selectionFluidSourceFrame = sourceIndex.flatMap { source in
+                candidates.enumerated().first(where: { $0.element.index == source }).map { frames[$0.offset] }
+            } ?? sharedSelectionMaskView.frame
+            if let source = selectionFluidSourceFrame {
+                let sourceCenter = CGPoint(x: source.midX, y: source.midY)
+                selectionFluidMaximumDistance = max(1, frames.map { target in
+                    let center = CGPoint(x: target.midX, y: target.midY)
+                    let dx = center.x - sourceCenter.x
+                    let dy = center.y - sourceCenter.y
+                    return sqrt(dx * dx + dy * dy)
+                }.max() ?? 1)
+                selectionFluidState = selectionFluidState ?? PTTabBarFluidState()
+            }
+        }
         let lower = vertical ? range.minY : range.minX
         let upper = vertical ? range.maxY : range.maxX
         let length = vertical ? frame.height : frame.width
         let speed = PTTabBarDragMotion.finite(velocity)
         let raw = coordinate - length / 2
-        let position = elastic ? PTTabBarDragMotion.resisted(raw, lower: lower, upper: upper - length)
+        let magneticRaw = visualCoordinate - length / 2
+        let position = usesSelectionDragTracker ? PTTabBarDragMotion.resisted(magneticRaw, lower: lower, upper: upper - length)
             : min(max(raw, lower), max(lower, upper - length))
         let target = CGRect(x: vertical ? frame.minX : position, y: vertical ? position : frame.minY,
                             width: frame.width, height: frame.height)
-        if elastic {
+        if usesSelectionDragTracker {
             if selectionDragMotion == nil {
                 let source = sharedSelectionMaskView.frame
                 selectionDragMotion = PTTabBarDragMotion(frame: source.isEmpty ? target : source)
@@ -528,13 +1122,14 @@ extension PTTabBarView {
             }
             selectionDragMotion?.target = target
             selectionDragMotion?.rawAxisPosition = raw
+            selectionDragMotion?.trackingAxisPosition = magneticResolution?.isCaptured == true ? position : nil
             selectionDragMotion?.axisLimits = lower...max(lower, upper - length)
             selectionDragMotion?.vertical = vertical
             selectionDragMotion?.inputSpeed = speed
             selectionDragLastInputTime = CACurrentMediaTime()
             startSelectionDragTracking()
         } else {
-            renderSelectionDrag(frame: target, velocity: speed, lift: 0)
+            renderSelectionDrag(frame: target, velocity: speed, lift: 0, delta: 1.0 / 60.0)
         }
         return true
     }
@@ -542,6 +1137,7 @@ extension PTTabBarView {
     private func startSelectionDragTracking() {
         if let link = selectionDragDisplayLink {
             link.isPaused = false
+            selectionDebugMetrics.setDisplayLinkActive(true)
             return
         }
         let proxy = PTTabBarDragDisplayProxy(bar: self)
@@ -550,12 +1146,14 @@ extension PTTabBarView {
         link.preferredFrameRateRange = CAFrameRateRange(minimum: min(60, maximum), maximum: maximum, preferred: maximum)
         selectionDragLastTimestamp = 0
         selectionDragDisplayLink = link
+        selectionDebugMetrics.setDisplayLinkActive(true)
         link.add(to: .main, forMode: .common)
     }
 
     func stopSelectionDragTracking() {
         selectionDragDisplayLink?.invalidate()
         selectionDragDisplayLink = nil
+        selectionDebugMetrics.setDisplayLinkActive(false)
         selectionDragMotion = nil
         selectionDragLastTimestamp = 0
         selectionDragLastInputTime = 0
@@ -565,7 +1163,7 @@ extension PTTabBarView {
     func advanceSelectionDrag(_ link: CADisplayLink) {
         // A late callback from an invalidated link cannot stop its successor.
         guard selectionDragDisplayLink === link else { link.invalidate(); return }
-        guard selectionPreviewIndex != nil, canTrackSelectionDrag, permitsLiquidMotion,
+        guard selectionPreviewIndex != nil, canTrackSelectionDrag, usesSelectionDragTracker,
               window != nil, var motion = selectionDragMotion else {
             cancelSelectionPreview()
             stopSelectionDragTracking()
@@ -578,7 +1176,8 @@ extension PTTabBarView {
         motion.step(dt: dt, configuration: selectionAnimationConfiguration)
         selectionDragMotion = motion
         renderSelectionDrag(frame: motion.frame, velocity: motion.filteredSpeed, lift: motion.lift,
-                            initialTransform: motion.initialTransform)
+                            initialTransform: motion.initialTransform, delta: dt)
+        selectionDebugMetrics.recordFrame(interval: dt)
         let error = abs(motion.frame.midX - motion.target.midX) + abs(motion.frame.midY - motion.target.midY)
             + abs(motion.frame.width - motion.target.width) + abs(motion.frame.height - motion.target.height)
         if error < 0.05, abs(motion.velocity.x) + abs(motion.velocity.y) < 0.5,
@@ -587,12 +1186,14 @@ extension PTTabBarView {
             // touch event restarts it without losing the settled motion state.
             link.invalidate()
             selectionDragDisplayLink = nil
+            selectionDebugMetrics.setDisplayLinkActive(false)
             selectionDragLastTimestamp = 0
         }
     }
 
     private func renderSelectionDrag(frame: CGRect, velocity: CGFloat, lift: CGFloat,
-                                     initialTransform: CGAffineTransform? = nil) {
+                                     initialTransform: CGAffineTransform? = nil,
+                                     delta: TimeInterval = 1.0 / 60.0) {
         UIView.performWithoutAnimation {
             let sizeChanged = self.sharedSelectionMaskView.bounds.size != frame.size
             self.sharedSelectionMaskView.frame = frame
@@ -606,7 +1207,46 @@ extension PTTabBarView {
                 self.sharedMaskGlassView.transform = PTTabBarDragMotion.blend(from: initialTransform,
                     to: self.sharedMaskGlassView.transform, progress: min(1, lift * 2))
             }
+            self.renderFluidBridge(targetFrame: frame, velocity: velocity, delta: delta)
         }
+    }
+
+    private func renderFluidBridge(targetFrame: CGRect, velocity: CGFloat, delta: TimeInterval) {
+        guard permitsFluidBridge,
+              let sourceFrame = selectionFluidSourceFrame,
+              let host = selectionFluidLayer.superlayer,
+              !targetFrame.isEmpty else {
+            selectionFluidLayer.path = nil
+            selectionFluidLayer.isHidden = true
+            return
+        }
+        let sourceCenter = CGPoint(x: sourceFrame.midX, y: sourceFrame.midY)
+        let targetCenter = CGPoint(x: targetFrame.midX, y: targetFrame.midY)
+        let dx = targetCenter.x - sourceCenter.x
+        let dy = targetCenter.y - sourceCenter.y
+        let distance = sqrt(dx * dx + dy * dy)
+        let configuration = selectionAnimationConfiguration.resolved
+        let maximumDistance = max(1, selectionFluidMaximumDistance)
+        var state = selectionFluidState ?? PTTabBarFluidState()
+        state = PTTabBarFluidMotion.advance(state, dt: delta, distance: distance,
+                                            maximumDistance: maximumDistance,
+                                            configuration: configuration.fluidConfiguration)
+        state.velocity = velocity.isFinite ? velocity : 0
+        selectionFluidState = state
+        guard let path = PTTabBarFluidGeometry.bridgePath(source: sourceFrame,
+                                                           target: targetFrame,
+                                                           maximumDistance: maximumDistance,
+                                                           configuration: configuration.fluidConfiguration,
+                                                           vertical: selectionUsesVerticalAxis) else {
+            selectionFluidLayer.path = nil
+            selectionFluidLayer.isHidden = true
+            return
+        }
+        selectionFluidLayer.frame = host.bounds
+        selectionFluidLayer.fillColor = appearanceSnapshot.layout.tabSelectedMetailColor
+            .withAlphaComponent(0.46).cgColor
+        selectionFluidLayer.path = path.cgPath
+        selectionFluidLayer.isHidden = false
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
@@ -650,6 +1290,7 @@ extension PTTabBarView {
         defer { selectionReleaseFromDrag = false }
         stopSelectionDragTracking()
         selectionPreviewIndex = nil
+        resetSelectionFluidPreview()
         guard canTrackSelectionDrag, let index, selectionDragIndices.contains(index),
               items.indices.contains(index), items[index].isEnabled else {
             updateSelectionMaskFrame(to: currentIndex, animated: true)
@@ -661,6 +1302,7 @@ extension PTTabBarView {
 
     func interruptSelectionAnimation(preservingSurface: Bool = false) {
         stopSelectionDragTracking()
+        resetSelectionFluidPreview()
         selectionAnimationGeneration &+= 1
         selectionFadeAnimator?.stopAnimation(true)
         selectionFadeAnimator = nil

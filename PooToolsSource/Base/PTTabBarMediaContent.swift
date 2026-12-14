@@ -36,9 +36,13 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
     private let selectedImage: Any?
     private var appearance: PTTabBarAppearance
     private var lottieLoadTask: Task<Void, Never>?
+    private var lottieAnimations: [String: LottieAnimation] = [:]
     private var mediaGeneration = 0
     private var dynamicRenderingSuspended = false
     private var latestSelected = false
+    private var selectionPreview: Bool?
+    private var selectionAnimationStyle: PTTabBarItemAnimationStyle = .crossFade
+    private var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration()
     private var renderedSelection: Bool?
     private var rasterAppearanceDirty = false
 
@@ -48,6 +52,8 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         self.normalImage = normal
         self.selectedImage = selected
         self.appearance = appearance
+        self.selectionAnimationConfiguration = appearance.layout.selectionAnimationConfiguration.resolved
+        self.selectionAnimationStyle = self.selectionAnimationConfiguration.itemAnimationStyle
         container.isUserInteractionEnabled = false
         imageView.isHidden = true
         imageView.contentMode = .scaleAspectFit
@@ -85,9 +91,24 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
 
     @MainActor public func setSelected(_ selected: Bool, animated: Bool) {
         latestSelected = selected
+        guard selectionPreview == nil else { return }
+        renderSelection(selected, animated: animated)
+    }
+
+    public func setSelectionPreview(_ selected: Bool?, animated: Bool) {
+        selectionPreview = selected
         guard !dynamicRenderingSuspended else { return }
-        renderedSelection = selected
-        imageSet(media: selected ? (selectedImage ?? normalImage) : normalImage)
+        renderSelection(selected ?? latestSelected, animated: animated)
+    }
+
+    public func setSelectionAnimationStyle(_ style: PTTabBarItemAnimationStyle) {
+        selectionAnimationStyle = style
+        selectionAnimationConfiguration.itemAnimationStyle = style
+    }
+
+    public func setSelectionAnimationConfiguration(_ configuration: PTTabBarSelectionAnimationConfiguration) {
+        selectionAnimationConfiguration = configuration
+        selectionAnimationStyle = configuration.itemAnimationStyle
     }
 
     public func applyTabBarAppearance(_ appearance: PTTabBarAppearance) {
@@ -96,7 +117,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         // Active Lottie progress is not reset by a theme change.
         rasterAppearanceDirty = true
         guard !dynamicRenderingSuspended, lottieLoadTask == nil, !imageView.isHidden else { return }
-        displayRasterImage(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
+        displayRasterImage(media: (selectionPreview ?? latestSelected) ? (selectedImage ?? normalImage) : normalImage)
     }
 
     // Preserve the configured Center visual when it becomes a trailing action.
@@ -140,8 +161,7 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         } else if renderedSelection == latestSelected, !imageView.isHidden, !rasterAppearanceDirty {
             return
         } else {
-            renderedSelection = latestSelected
-            imageSet(media: latestSelected ? (selectedImage ?? normalImage) : normalImage)
+            renderSelection(selectionPreview ?? latestSelected, animated: false, force: true)
         }
     }
 
@@ -176,6 +196,51 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         }
     }
 
+    @MainActor private func renderSelection(_ selected: Bool, animated: Bool, force: Bool = false) {
+        guard !dynamicRenderingSuspended else { return }
+        guard force || renderedSelection != selected else { return }
+        renderedSelection = selected
+        let update = { [weak self] in
+            guard let self else { return }
+            self.imageSet(media: selected ? (self.selectedImage ?? self.normalImage) : self.normalImage)
+        }
+        let configuration = selectionAnimationConfiguration.resolved
+        let duration = configuration.itemAnimationDuration
+        guard animated, selectionAnimationStyle != .none, duration > 0,
+              !UIAccessibility.isReduceMotionEnabled else {
+            update()
+            return
+        }
+        container.layer.removeAllAnimations()
+        switch selectionAnimationStyle {
+        case .crossFade, .symbolTransition:
+            UIView.transition(with: container, duration: duration,
+                              options: [.transitionCrossDissolve, .beginFromCurrentState, .allowAnimatedContent],
+                              animations: update)
+        case .scale, .spring, .bounce, .liquid:
+            let initialScale: CGFloat = selectionAnimationStyle == .liquid ? 0.92 : 0.88
+            container.transform = CGAffineTransform(scaleX: initialScale, y: initialScale)
+            update()
+            let usingSpring = selectionAnimationStyle == .spring || selectionAnimationStyle == .bounce || selectionAnimationStyle == .liquid
+            if usingSpring {
+                let damping: CGFloat = selectionAnimationStyle == .bounce ? 0.55 : 0.82
+                UIView.animate(withDuration: duration, delay: 0,
+                               usingSpringWithDamping: damping,
+                               initialSpringVelocity: 0.15,
+                               options: [.beginFromCurrentState, .allowUserInteraction]) {
+                    self.container.transform = .identity
+                }
+            } else {
+                UIView.animate(withDuration: duration, delay: 0,
+                               options: [.beginFromCurrentState, .allowUserInteraction]) {
+                    self.container.transform = .identity
+                }
+            }
+        case .none:
+            update()
+        }
+    }
+
     @MainActor private func imageSet(media: Any) {
         mediaGeneration &+= 1
         let generation = mediaGeneration
@@ -189,6 +254,11 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
         case let string as String:
             if string.lowercased().contains("json") {
                 if string.isURL(), let lottieURL = URL(string: string) {
+                    if let cached = lottieAnimations[string] {
+                        lottieAnimationSet(findAnimation: cached)
+                        return
+                    }
+                    let requestedSelection = selectionPreview ?? latestSelected
                     // English: Guard asynchronous Lottie results with the current media generation.
                     // Español: Protege los resultados asíncronos de Lottie con la generación multimedia actual.
                     // 中文：使用当前媒体 generation 校验异步 Lottie 结果，避免回写旧图标。
@@ -199,15 +269,18 @@ final public class PTTabBarImageContent: @MainActor PTTabBarItemContent {
                               self.mediaGeneration == generation else { return }
                         self.lottieLoadTask = nil
                         if let findAnimation = lottieAnimation {
+                            self.lottieAnimations[string] = findAnimation
                             self.lottieAnimationSet(findAnimation: findAnimation)
                         } else {
-                            self.displayRasterImage(media: self.normalImage)
+                            self.displayRasterImage(media: requestedSelection
+                                ? (self.selectedImage ?? self.normalImage) : self.normalImage)
                         }
                     }
                 } else {
                     displayRasterImage(media: media)
                 }
             } else if let findAnimation = LottieAnimation.named(string) {
+                lottieAnimations[string] = findAnimation
                 lottieAnimationSet(findAnimation: findAnimation)
             } else {
                 displayRasterImage(media: media)

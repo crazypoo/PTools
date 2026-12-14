@@ -226,6 +226,57 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertLessThan(PTTabBarDragMotion.resisted(1000, lower: 0, upper: 100), 110)
     }
 
+    func testMagneticResolutionUsesCaptureRadiusAndHysteresis() {
+        var configuration = PTTabBarSelectionAnimationConfiguration.magnetic
+        configuration.magneticSnapStrength = 1
+        configuration.magneticCaptureRatio = 0.45
+        configuration.magneticHysteresisRatio = 0.15
+        let targets = [
+            PTTabBarMagneticTarget(index: 0, frame: CGRect(x: 0, y: 0, width: 40, height: 40)),
+            PTTabBarMagneticTarget(index: 1, frame: CGRect(x: 80, y: 0, width: 40, height: 40))
+        ]
+        let captured = PTTabBarMagneticMotion.resolve(coordinate: 28, velocity: 0,
+            candidates: targets, currentIndex: 0, vertical: false, configuration: configuration)
+        XCTAssertEqual(captured?.index, 0)
+        XCTAssertTrue(captured?.isCaptured == true)
+        XCTAssertGreaterThan(captured?.weight ?? 0, 0.5)
+
+        let crossed = PTTabBarMagneticMotion.resolve(coordinate: 72, velocity: 0,
+            candidates: targets, currentIndex: 0, vertical: false, configuration: configuration)
+        XCTAssertEqual(crossed?.index, 1)
+        XCTAssertTrue(crossed?.coordinate ?? 0 > 60)
+    }
+
+    func testFluidMotionAndBridgeGeometryStayBounded() throws {
+        var state = PTTabBarFluidState()
+        var configuration = PTTabBarFluidConfiguration()
+        configuration.viscosity = 0.9
+        configuration.maximumDeformation = 10
+        state = PTTabBarFluidMotion.advance(state, dt: 1.0 / 60.0, distance: 60,
+            maximumDistance: 120, configuration: configuration)
+        XCTAssertGreaterThanOrEqual(state.bridgeProgress, 0)
+        XCTAssertLessThanOrEqual(state.bridgeProgress, 1)
+        XCTAssertEqual(state.phase, .stretching)
+
+        let path = try XCTUnwrap(PTTabBarFluidGeometry.bridgePath(
+            source: CGRect(x: 0, y: 0, width: 40, height: 40),
+            target: CGRect(x: 60, y: 0, width: 40, height: 40),
+            maximumDistance: 120,
+            configuration: configuration,
+            vertical: false))
+        XCTAssertFalse(path.isEmpty)
+    }
+
+    func testSelectionAnimationPresetsResolveToDistinctPolicies() {
+        XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.minimal.resolvedDragPhysicsStyle, .direct)
+        XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.elastic.resolvedDragPhysicsStyle, .elastic)
+        XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.magnetic.resolvedDragPhysicsStyle, .magnetic)
+        XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.water.resolvedDragPhysicsStyle, .waterDroplet)
+        XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.viscous.resolvedDragPhysicsStyle, .viscous)
+        XCTAssertFalse(PTTabBarSelectionAnimationConfiguration.performance.allowsItemAnimationDuringDrag)
+        XCTAssertFalse(PTTabBarSelectionAnimationConfiguration.performance.fluidConfiguration.allowsResidualDroplet)
+    }
+
     func testReleaseVelocityAndPressHandoffAreBounded() {
         XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(400, distance: 100), 4)
         XCTAssertEqual(PTTabBarDragMotion.normalizedReleaseVelocity(-400, distance: 100), -4)

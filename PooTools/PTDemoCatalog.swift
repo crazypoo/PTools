@@ -1725,7 +1725,9 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
     private let widthSlider = UISlider()
     private let heightSlider = UISlider()
     private let geometryLabel = UILabel()
-    private let motionControl = UISegmentedControl(items: ["Default", "Spring", "Elastic", "Direct"])
+    private let motionControl = UISegmentedControl(items: [
+        "Default", "Spring", "Elastic", "Direct", "Magnetic", "Water", "Viscous"
+    ])
     private let directionControl = UISegmentedControl(items: ["LTR", "RTL"])
     private var lastPreviewSize: CGSize = .zero
 
@@ -1822,12 +1824,29 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         guard let bar = previewBar else { return }
         var motion = bar.appearanceSnapshot.layout.selectionAnimationConfiguration
         switch motionControl.selectedSegmentIndex {
-        case 1: motion.style = .spring
-        case 2, 3:
+        case 1:
+            motion.style = .spring
+            motion.dragPhysicsStyle = .elastic
+        case 2:
             motion.style = .liquid
             motion.allowsInteractiveDragging = true
-            motion.allowsElasticDragTracking = motionControl.selectedSegmentIndex == 2
-        default: break
+            motion.dragPhysicsStyle = .elastic
+            motion.allowsElasticDragTracking = true
+        case 3:
+            motion = .minimal
+            motion.allowsInteractiveDragging = true
+        case 4:
+            motion.style = .spring
+            motion.dragPhysicsStyle = .magnetic
+            motion.allowsInteractiveDragging = true
+        case 5:
+            motion = .water
+            motion.allowsInteractiveDragging = true
+        case 6:
+            motion = .viscous
+            motion.allowsInteractiveDragging = true
+        default:
+            motion = .systemLike
         }
         bar.selectionAnimationConfiguration = motion
     }

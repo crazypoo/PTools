@@ -24,6 +24,13 @@ public enum PTTabBarLayoutStyle {
 public protocol PTTabBarItemContent {
     var view: UIView { get }
     func setSelected(_ selected: Bool, animated: Bool)
+    /// Applies a visual-only selection override. `nil` clears the override and
+    /// restores the last committed state; it must never trigger business work.
+    func setSelectionPreview(_ selected: Bool?, animated: Bool)
+    /// Receives the resolved item-media transition style without breaking old conformers.
+    func setSelectionAnimationStyle(_ style: PTTabBarItemAnimationStyle)
+    /// Receives the complete visual-only item transition policy without breaking old conformers.
+    func setSelectionAnimationConfiguration(_ configuration: PTTabBarSelectionAnimationConfiguration)
     /// Optional explicit theme adoption. Existing custom content can keep its own appearance.
     func applyTabBarAppearance(_ appearance: PTTabBarAppearance)
     // English: Expose an optional raster image for UIKit's native TabBar item.
@@ -43,6 +50,9 @@ public extension PTTabBarItemContent {
     // 中文：保持自定义内容兼容；非位图内容由 UIKit 使用安全兜底图标。
     var systemImage: UIImage? { nil }
     var systemSelectedImage: UIImage? { nil }
+    func setSelectionPreview(_ selected: Bool?, animated: Bool) {}
+    func setSelectionAnimationStyle(_ style: PTTabBarItemAnimationStyle) {}
+    func setSelectionAnimationConfiguration(_ configuration: PTTabBarSelectionAnimationConfiguration) {}
     func applyTabBarAppearance(_ appearance: PTTabBarAppearance) {}
 }
 
@@ -61,18 +71,22 @@ public struct PTTabBarItemConfig {
     // Español: La traslación opcional por elemento tiene prioridad sobre el offset global.
     // 中文：项目级可选偏移优先于全局内容偏移。
     public let contentOffset: UIOffset?
+    /// Optional media transition override for this item. Nil inherits the bar configuration.
+    public let itemAnimationOverride: PTTabBarItemAnimationStyle?
     
     public init(title: String,
                 content: PTTabBarItemContent,
                 viewController: UIViewController,
                 contentInsets: UIEdgeInsets? = nil,
-                contentOffset: UIOffset? = nil) {
+                contentOffset: UIOffset? = nil,
+                itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {
         self.title = title
         self.identifier = nil
         self.content = content
         self.viewController = viewController
         self.contentInsets = contentInsets
         self.contentOffset = contentOffset
+        self.itemAnimationOverride = itemAnimationOverride
     }
 
     public init(identifier: String,
@@ -80,13 +94,15 @@ public struct PTTabBarItemConfig {
                 content: PTTabBarItemContent,
                 viewController: UIViewController,
                 contentInsets: UIEdgeInsets? = nil,
-                contentOffset: UIOffset? = nil) {
+                contentOffset: UIOffset? = nil,
+                itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {
         self.identifier = identifier
         self.title = title
         self.content = content
         self.viewController = viewController
         self.contentInsets = contentInsets
         self.contentOffset = contentOffset
+        self.itemAnimationOverride = itemAnimationOverride
     }
 
     var dynamicIdentity: String {
@@ -312,6 +328,16 @@ final public class PTTabBarView: UIView {
     let sharedMaskGlassView = UIVisualEffectView()
     let selectionFusionView = UIVisualEffectView()
     let selectionTrailView = UIVisualEffectView()
+    /// One reusable iOS 17+ fallback layer for the fluid bridge. It is kept
+    /// behind the item stacks and never creates per-frame views or effects.
+    let selectionFluidLayer = CAShapeLayer()
+    private var selectionFluidHost: UIView?
+    var selectionFluidState: PTTabBarFluidState?
+    var selectionFluidSourceFrame: CGRect?
+    var selectionFluidMaximumDistance: CGFloat = 0
+    var selectionMagneticCapturedIndex: Int?
+    var selectionLastMagneticHapticTime: CFTimeInterval = 0
+    var selectionDebugMetrics = PTTabBarSelectionDebugMetrics()
     var selectionTransitionPending = false
     var selectionRequestGeneration: UInt = 0
     var selectionPressActive = false
@@ -333,6 +359,7 @@ final public class PTTabBarView: UIView {
             guard oldValue != selectionAnimationConfiguration else { return }
             cancelSelectionPreview()
             interruptSelectionAnimation()
+            for item in items { item.applySelectionAnimationConfiguration(selectionAnimationConfiguration) }
             setupSharedSelectionMask()
             updateSelectionMaskFrame(to: currentIndex, animated: false)
         }
@@ -343,12 +370,18 @@ final public class PTTabBarView: UIView {
         didSet {
             guard oldValue != selectionPreviewIndex else { return }
             if let oldValue, items.indices.contains(oldValue) {
-                items[oldValue].setSelectionDragPreview(false, showFallbackSurface: false)
+                items[oldValue].setSelectionDragPreview(nil, showFallbackSurface: false)
             }
             if let index = selectionPreviewIndex, items.indices.contains(index) {
+                if currentIndex != index, items.indices.contains(currentIndex) {
+                    items[currentIndex].setSelectionDragPreview(false, showFallbackSurface: false)
+                }
                 items[index].setSelectionDragPreview(true,
                     showFallbackSurface: !hasSelectionSurface)
+            } else if items.indices.contains(currentIndex) {
+                items[currentIndex].setSelectionDragPreview(nil, showFallbackSurface: false)
             }
+            selectionDebugMetrics.recordPreviewCandidateChange()
         }
     }
     lazy var selectionPanGesture: UIPanGestureRecognizer = {
@@ -806,6 +839,9 @@ final public class PTTabBarView: UIView {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
+        if let selectionFluidHost {
+            selectionFluidLayer.frame = selectionFluidHost.bounds
+        }
         if lastSelectionHostSize != bounds.size {
             lastSelectionHostSize = bounds.size
             cancelSelectionPreview()
@@ -1197,6 +1233,7 @@ final public class PTTabBarView: UIView {
             }
             if hasSelectionSurface {
                 classicScrollRow.insertSubview(sharedSelectionMaskView, at: 0)
+                synchronizeSelectionFluidLayer(to: classicScrollRow)
             }
             lastScrollGeometry = nil
             updateClassicScrollGeometry()
@@ -1309,6 +1346,7 @@ final public class PTTabBarView: UIView {
         }
         if hasSelectionSurface {
             parent.insertSubview(sharedSelectionMaskView, at: 0)
+            synchronizeSelectionFluidLayer(to: parent)
         }
         classicScrollRow.snp.removeConstraints()
         classicScrollRow.removeFromSuperview()
@@ -1352,8 +1390,10 @@ final public class PTTabBarView: UIView {
             title: config.title,
             appearance: appearanceSnapshot,
             contentInsets: config.contentInsets,
-            contentOffset: config.contentOffset
+            contentOffset: config.contentOffset,
+            itemAnimationOverride: config.itemAnimationOverride
         )
+        item.applySelectionAnimationConfiguration(selectionAnimationConfiguration)
 
         item.addAction(UIAction { [weak self, weak item] _ in
             guard let self, let item, self.isCurrentInteractiveItem(item, at: index) else { return }
@@ -1604,6 +1644,7 @@ final public class PTTabBarView: UIView {
             surface.rowHost.addSubview(dynamicStack)
             if hasSelectionSurface {
                 surface.rowHost.insertSubview(sharedSelectionMaskView, at: 0)
+                synchronizeSelectionFluidLayer(to: surface.rowHost)
             }
             addSubview(surface)
             dynamicSurface = surface
@@ -1810,6 +1851,7 @@ final public class PTTabBarView: UIView {
         if hasSelectionSurface {
             let target = glassBackgroundView.superview != nil ? glassBackgroundView.contentView : self
             target.insertSubview(sharedSelectionMaskView, at: 0)
+            synchronizeSelectionFluidLayer(to: target)
         }
         surface.removeFromSuperview()
         dynamicSurface = nil
@@ -1981,9 +2023,30 @@ final public class PTTabBarView: UIView {
         appearanceSnapshot.layout.tabSelectedMetailStyle ?? appearanceSnapshot.visualStyle.coreStyle
     }
 
+    private func synchronizeSelectionFluidLayer(to targetContainer: UIView?) {
+        guard hasSelectionSurface, let targetContainer else {
+            selectionFluidLayer.removeFromSuperlayer()
+            selectionFluidLayer.path = nil
+            selectionFluidLayer.isHidden = true
+            selectionFluidHost = nil
+            return
+        }
+        selectionFluidLayer.fillColor = appearanceSnapshot.layout.tabSelectedMetailColor
+            .withAlphaComponent(0.46).cgColor
+        selectionFluidLayer.strokeColor = nil
+        selectionFluidLayer.lineWidth = 0
+        if selectionFluidLayer.superlayer !== targetContainer.layer {
+            selectionFluidLayer.removeFromSuperlayer()
+            targetContainer.layer.insertSublayer(selectionFluidLayer, at: 0)
+        }
+        selectionFluidHost = targetContainer
+        selectionFluidLayer.frame = targetContainer.bounds
+    }
+
     private func setupSharedSelectionMask() {
         selectionPanGesture.isEnabled = selectionAnimationConfiguration.allowsInteractiveDragging
         guard hasSelectionSurface else {
+            synchronizeSelectionFluidLayer(to: nil)
             sharedSelectionMaskView.removeFromSuperview()
             sharedSelectionMaskView.frame = .zero
             sharedSelectionMaskView.isHidden = true
@@ -2021,6 +2084,8 @@ final public class PTTabBarView: UIView {
         if sharedSelectionMaskView.superview !== targetContainer {
             targetContainer.insertSubview(sharedSelectionMaskView, at: 0)
         }
+        selectionFluidLayer.isHidden = true
+        synchronizeSelectionFluidLayer(to: targetContainer)
         settleSelectionSurface(animated: false)
     }
 
