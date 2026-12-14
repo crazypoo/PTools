@@ -328,7 +328,7 @@ final public class PTTabBarView: UIView {
     let sharedMaskGlassView = UIVisualEffectView()
     let selectionFusionView = UIVisualEffectView()
     let selectionTrailView = UIVisualEffectView()
-    /// One reusable iOS 17+ fallback layer for the fluid bridge. It is kept
+    /// One reusable iOS 17+ shape layer for the Viscous contour. It is kept
     /// behind the item stacks and never creates per-frame views or effects.
     let selectionFluidLayer = CAShapeLayer()
     private var selectionFluidHost: UIView?
@@ -839,8 +839,11 @@ final public class PTTabBarView: UIView {
 
     public override func layoutSubviews() {
         super.layoutSubviews()
-        if let selectionFluidHost {
+        if let selectionFluidHost, selectionFluidLayer.frame != selectionFluidHost.bounds {
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
             selectionFluidLayer.frame = selectionFluidHost.bounds
+            CATransaction.commit()
         }
         if lastSelectionHostSize != bounds.size {
             lastSelectionHostSize = bounds.size
@@ -2025,6 +2028,8 @@ final public class PTTabBarView: UIView {
 
     private func synchronizeSelectionFluidLayer(to targetContainer: UIView?) {
         guard hasSelectionSurface, let targetContainer else {
+            selectionFluidLayer.removeAllAnimations()
+            selectionFusionView.isHidden = false
             selectionFluidLayer.removeFromSuperlayer()
             selectionFluidLayer.path = nil
             selectionFluidLayer.isHidden = true
@@ -2036,6 +2041,10 @@ final public class PTTabBarView: UIView {
         selectionFluidLayer.strokeColor = nil
         selectionFluidLayer.lineWidth = 0
         if selectionFluidLayer.superlayer !== targetContainer.layer {
+            selectionFluidLayer.removeAllAnimations()
+            selectionFluidLayer.path = nil
+            selectionFluidLayer.isHidden = true
+            selectionFusionView.isHidden = false
             selectionFluidLayer.removeFromSuperlayer()
             targetContainer.layer.insertSublayer(selectionFluidLayer, at: 0)
         }
@@ -2084,7 +2093,10 @@ final public class PTTabBarView: UIView {
         if sharedSelectionMaskView.superview !== targetContainer {
             targetContainer.insertSubview(sharedSelectionMaskView, at: 0)
         }
+        selectionFluidLayer.removeAllAnimations()
+        selectionFluidLayer.path = nil
         selectionFluidLayer.isHidden = true
+        selectionFusionView.isHidden = false
         synchronizeSelectionFluidLayer(to: targetContainer)
         settleSelectionSurface(animated: false)
     }
