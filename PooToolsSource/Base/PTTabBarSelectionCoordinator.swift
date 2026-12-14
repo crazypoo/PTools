@@ -1025,7 +1025,7 @@ extension PTTabBarView {
     }
 
     private func resetSelectionFluidPreview(preservingContour: Bool = false) {
-        selectionFluidState = nil
+        if !preservingContour { selectionFluidState = nil }
         selectionFluidSourceFrame = nil
         selectionFluidMaximumDistance = 0
         selectionMagneticCapturedIndex = nil
@@ -1604,7 +1604,12 @@ extension PTTabBarView {
 
     func interruptSelectionAnimation(preservingSurface: Bool = false) {
         stopSelectionDragTracking()
-        resetSelectionFluidPreview()
+        // A committed dynamic projection may change between drag and release.
+        // Retain the contour only for that explicit same-host handoff.
+        let preserveContour = preservingSurface && selectionReleaseFromDrag &&
+            selectionTransitionPending && selectionPreviewIndex == nil &&
+            resolvedDragPhysicsStyle == .viscous && !selectionFluidLayer.isHidden
+        resetSelectionFluidPreview(preservingContour: preserveContour)
         selectionAnimationGeneration &+= 1
         selectionFadeAnimator?.stopAnimation(true)
         selectionFadeAnimator = nil
@@ -1848,6 +1853,8 @@ extension PTTabBarView {
         let handoffTrailVisible = !selectionTrailView.isHidden
         let contourStart: CGPath? = resolvedDragPhysicsStyle == .viscous && !selectionFluidLayer.isHidden
             ? ((selectionFluidLayer.presentation() as? CAShapeLayer)?.path ?? selectionFluidLayer.path) : nil
+        let contourState = selectionFluidState
+        let contourSourceFrame = sharedSelectionMaskView.frame
         let contourEnd: CGPath? = contourStart.flatMap { _ in
             guard let host = selectionFluidLayer.superlayer else { return nil }
             return PTTabBarFluidGeometry.viscousPath(
@@ -1897,11 +1904,32 @@ extension PTTabBarView {
         }
         if let contourStart, let contourEnd {
             showViscousContour(contourEnd)
-            let recovery = CABasicAnimation(keyPath: "path")
-            recovery.fromValue = contourStart
-            recovery.toValue = contourEnd
+            let recovery = CAKeyframeAnimation(keyPath: "path")
+            if let state = contourState, let host = selectionFluidLayer.superlayer {
+                let vertical = selectionUsesVerticalAxis
+                let intermediate = CGRect(
+                    x: contourSourceFrame.minX + (finalFrame.minX - contourSourceFrame.minX) * 0.76,
+                    y: contourSourceFrame.minY + (finalFrame.minY - contourSourceFrame.minY) * 0.76,
+                    width: contourSourceFrame.width + (finalFrame.width - contourSourceFrame.width) * 0.76,
+                    height: contourSourceFrame.height + (finalFrame.height - contourSourceFrame.height) * 0.76)
+                if let mid = PTTabBarFluidGeometry.viscousPath(
+                    frame: intermediate.offsetBy(dx: -host.bounds.minX, dy: -host.bounds.minY),
+                    head: state.viscousHead * 0.13, tail: state.viscousTail * 0.58,
+                    lift: 0.25, vertical: vertical, configuration: config) {
+                    recovery.values = [contourStart, mid.cgPath, contourEnd]
+                    recovery.keyTimes = [0, 0.5, 1]
+                    recovery.timingFunctions = [
+                        CAMediaTimingFunction(name: .easeOut), CAMediaTimingFunction(name: .easeInEaseOut)
+                    ]
+                }
+            }
+            if recovery.values == nil {
+                recovery.values = [contourStart, contourEnd]
+                recovery.keyTimes = [0, 1]
+                recovery.timingFunctions = [CAMediaTimingFunction(name: .easeOut)]
+            }
             recovery.duration = duration
-            recovery.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            recovery.calculationMode = .linear
             selectionFluidLayer.add(recovery, forKey: "pt.viscous.recovery")
         }
         selectionTargetFrame = finalFrame
