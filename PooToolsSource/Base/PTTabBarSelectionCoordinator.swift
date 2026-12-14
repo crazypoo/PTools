@@ -365,6 +365,8 @@ struct PTTabBarFluidState: Sendable, Equatable {
     var velocity: CGFloat
     var lastDistance: CGFloat
     var dragStrain: CGFloat = 0
+    /// Signed leading-edge extension, in points, independent of trailing strain.
+    var leadingPull: CGFloat = 0
 
     init(phase: PTTabBarFluidPhase = .attached, bridgeProgress: CGFloat = 1,
          recoilProgress: CGFloat = 0, residualProgress: CGFloat = 0, velocity: CGFloat = 0,
@@ -419,6 +421,66 @@ struct PTTabBarFluidMotion {
         let magnitude = abs(strain)
         let amplified = magnitude * (2.4 - magnitude * (1.8 - 0.4 * magnitude))
         return (strain < 0 ? -1 : 1) * min(1, amplified)
+    }
+
+    /// Destination-aware attraction between the two physical neighboring slots.
+    /// It starts before magnetic capture, peaks during crossing, and vanishes
+    /// at the destination center. Never anchor a second full-size capsule.
+    static func waterLeadingTarget(frame: CGRect, candidates: [CGRect], speed: CGFloat,
+                                   vertical: Bool, adhesion: CGFloat) -> CGFloat {
+        guard frame.ptIsFinite, !frame.isEmpty, speed.isFinite, abs(speed) > 0.01 else { return 0 }
+        let axis: (CGRect) -> CGFloat = { vertical ? $0.midY : $0.midX }
+        let extent: (CGRect) -> CGFloat = { vertical ? $0.height : $0.width }
+        let center = axis(frame)
+        var lower: CGRect?
+        var upper: CGRect?
+        for candidate in candidates where candidate.ptIsFinite && !candidate.isEmpty {
+            let value = axis(candidate)
+            if value <= center, lower.map({ value > axis($0) }) ?? true { lower = candidate }
+            if value >= center, upper.map({ value < axis($0) }) ?? true { upper = candidate }
+        }
+        guard let lower, let upper else { return 0 }
+        let spacing = axis(upper) - axis(lower)
+        let length = extent(frame)
+        // Do not bridge an unusually large gap (e.g. a nonselectable action).
+        guard spacing > 0.001, length > 0,
+              spacing <= max(length, max(extent(lower), extent(upper))) * 2.1 else { return 0 }
+        let direction: CGFloat = speed > 0 ? 1 : -1
+        let target = speed > 0 ? upper : lower
+        let distance = abs(axis(target) - center)
+        let progress = min(1, max(0, 1 - distance / spacing))
+        let approach = smoothStep((progress - 0.08) / 0.38)
+        let merge = smoothStep((1 - progress) / 0.32)
+        let intent = smoothStep(abs(speed) / 24)
+        let grip = adhesion.isFinite ? min(1, max(0, adhesion)) : 0
+        let reach = min(length * 0.27, extent(target) * 0.27, distance * 0.90)
+        return direction * reach * approach * merge * intent * grip
+    }
+
+    static func advanceWaterLeadingPull(previous: CGFloat, target: CGFloat,
+                                        dt rawDelta: TimeInterval) -> CGFloat {
+        let old = previous.isFinite ? previous : 0
+        guard rawDelta.isFinite, rawDelta > 0 else { return old }
+        let desired = target.isFinite ? target : 0
+        let tau: CGFloat = abs(desired) > abs(old) && old * desired >= 0 ? 0.030 : 0.045
+        let next = old + (desired - old) * (1 - exp(-CGFloat(min(rawDelta, 0.1)) / tau))
+        return abs(desired) < 0.01 && abs(next) < 0.02 ? 0 : next
+    }
+
+    /// The front receives the full additional extension. Grow within the
+    /// configured deformation limit first, then redistribute existing stretch
+    /// towards the destination instead of enlarging a second background.
+    static func waterLeadingGeometry(length: CGFloat, expansion: CGFloat, stretch: CGFloat,
+                                     maximumDeformation: CGFloat, trailingShift: CGFloat,
+                                     leadingPull: CGFloat) -> (stretch: CGFloat, shift: CGFloat) {
+        guard length.isFinite, length > 0, expansion.isFinite, expansion > 0,
+              stretch.isFinite, maximumDeformation.isFinite, trailingShift.isFinite,
+              leadingPull.isFinite else { return (1, 0) }
+        let available = max(0, length * expansion * (maximumDeformation - stretch))
+        let extensionLength = min(abs(leadingPull), available)
+        let direction: CGFloat = leadingPull < 0 ? -1 : 1
+        return (stretch + extensionLength / (length * expansion),
+                trailingShift + direction * (abs(leadingPull) - extensionLength / 2))
     }
 
     static func resolvePhase(distance: CGFloat, maximumDistance: CGFloat, minimumRadius: CGFloat) -> PTTabBarFluidPhase {
@@ -633,6 +695,8 @@ struct PTTabBarDragMotion {
     var trackingAxisPosition: CGFloat? = nil
     var axisLimits: ClosedRange<CGFloat>?
     var vertical = false
+    /// Real, host-coordinate selectable frames used only by Water's front edge.
+    var waterAttractionFrames: [CGRect] = []
 
     init(frame: CGRect) {
         self.frame = frame
@@ -1175,6 +1239,8 @@ extension PTTabBarView {
             selectionDragMotion?.axisLimits = lower...max(lower, upper - length)
             selectionDragMotion?.vertical = vertical
             selectionDragMotion?.inputSpeed = speed
+            selectionDragMotion?.waterAttractionFrames = resolvedDragPhysicsStyle == .waterDroplet && magneticEnabled
+                ? frames : []
             selectionDragLastInputTime = CACurrentMediaTime()
             startSelectionDragTracking()
         } else {
@@ -1231,7 +1297,8 @@ extension PTTabBarView {
             + abs(motion.frame.width - motion.target.width) + abs(motion.frame.height - motion.target.height)
         if error < 0.05, abs(motion.velocity.x) + abs(motion.velocity.y) < 0.5,
            abs(motion.filteredSpeed) < 0.5, abs(motion.inputSpeed) < 0.5, motion.lift > 0.995,
-           abs(selectionFluidState?.dragStrain ?? 0) < 0.002 {
+           abs(selectionFluidState?.dragStrain ?? 0) < 0.002,
+           abs(selectionFluidState?.leadingPull ?? 0) < 0.02 {
             // Release the run-loop registration while stationary; an incoming
             // touch event restarts it without losing the settled motion state.
             link.invalidate()
@@ -1285,21 +1352,29 @@ extension PTTabBarView {
         state.dragStrain = PTTabBarFluidMotion.dragStrain(previous: state.dragStrain,
             speed: speed, lag: lag, length: length, referenceSpeed: configuration.velocityForMaximumStretch,
             dt: delta, configuration: fluid)
+        let leadingTarget = water && configuration.allowsMagneticSnap
+            ? PTTabBarFluidMotion.waterLeadingTarget(frame: frame,
+                candidates: motion?.waterAttractionFrames ?? [], speed: velocity,
+                vertical: vertical, adhesion: fluid.adhesion)
+            : 0
+        state.leadingPull = PTTabBarFluidMotion.advanceWaterLeadingPull(previous: state.leadingPull,
+            target: leadingTarget, dt: delta)
         selectionFluidState = state
 
         let strain = PTTabBarFluidMotion.visualStrain(state.dragStrain, style: resolvedDragPhysicsStyle)
         let strength = abs(strain)
         let expansion = 1 + (configuration.dragLiftScale - 1) * min(1, max(0, lift))
-        let stretch = 1 + (fluid.maximumDeformation - 1) * strength
-        let axisScale = expansion * stretch
-        let crossScale = expansion * (fluid.preservesVolume ? 1 / stretch : 1)
-        // The trailing edge retains a little adhesion while the leading edge
-        // follows the finger. No second full-size surface is drawn.
+        let baseStretch = 1 + (fluid.maximumDeformation - 1) * strength
         let trailingShift = -strain * (water ? min(13, length * 0.12) : min(8, length * 0.065)) * fluid.adhesion
+        let front = PTTabBarFluidMotion.waterLeadingGeometry(length: length, expansion: expansion,
+            stretch: baseStretch, maximumDeformation: fluid.maximumDeformation,
+            trailingShift: trailingShift, leadingPull: water ? state.leadingPull : 0)
+        let axisScale = expansion * front.stretch
+        let crossScale = expansion * (fluid.preservesVolume ? 1 / front.stretch : 1)
         let elevation = configuration.pressElevation * min(1, max(0, lift))
         sharedMaskGlassView.transform = CGAffineTransform(
-            translationX: vertical ? -elevation : trailingShift,
-            y: vertical ? trailingShift : -elevation)
+            translationX: vertical ? -elevation : front.shift,
+            y: vertical ? front.shift : -elevation)
             .scaledBy(x: vertical ? crossScale : axisScale, y: vertical ? axisScale : crossScale)
 
         // Only native glass can fuse a residual droplet with the same material.
@@ -1313,7 +1388,7 @@ extension PTTabBarView {
         }
         let direction: CGFloat = strain < 0 ? 1 : -1
         let rect = sharedSelectionMaskView.bounds
-        let displacement = direction * max(0, length * axisScale / 2 - diameter * (water ? 0.18 : 0.38)) + trailingShift
+        let displacement = direction * max(0, length * axisScale / 2 - diameter * (water ? 0.18 : 0.38)) + front.shift
         selectionTrailView.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
         selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? -elevation : displacement),
                                             y: rect.midY + (vertical ? displacement : -elevation))
