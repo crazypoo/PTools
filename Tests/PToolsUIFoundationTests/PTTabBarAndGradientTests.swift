@@ -267,6 +267,58 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertFalse(path.isEmpty)
     }
 
+    func testFluidDragStrainDistinguishesWaterAndViscousAndRecovers() {
+        let water = PTTabBarSelectionAnimationConfiguration.water.fluidConfiguration
+        let viscous = PTTabBarSelectionAnimationConfiguration.viscous.fluidConfiguration
+        func step(_ previous: CGFloat, speed: CGFloat, lag: CGFloat,
+                  dt: TimeInterval, configuration: PTTabBarFluidConfiguration) -> CGFloat {
+            PTTabBarFluidMotion.dragStrain(previous: previous, speed: speed, lag: lag,
+                length: 96, referenceSpeed: 900, dt: dt, configuration: configuration)
+        }
+        let waterStart = step(0, speed: 700, lag: 25, dt: 1.0 / 60, configuration: water)
+        let viscousStart = step(0, speed: 700, lag: 25, dt: 1.0 / 60, configuration: viscous)
+        XCTAssertGreaterThan(waterStart, viscousStart)
+        XCTAssertGreaterThan(viscousStart, 0)
+        let waterRecovery = step(0.7, speed: 0, lag: 0, dt: 1.0 / 60, configuration: water)
+        let viscousRecovery = step(0.7, speed: 0, lag: 0, dt: 1.0 / 60, configuration: viscous)
+        XCTAssertLessThan(waterRecovery, viscousRecovery)
+
+        var forward: CGFloat = 0
+        var reverse: CGFloat = 0
+        for _ in 0..<60 {
+            forward = step(forward, speed: 900, lag: 50, dt: 1.0 / 60, configuration: water)
+            reverse = step(reverse, speed: -900, lag: -50, dt: 1.0 / 60, configuration: water)
+        }
+        XCTAssertEqual(forward, -reverse, accuracy: 0.0001)
+        XCTAssertLessThanOrEqual(abs(forward), 1)
+        let firstReversal = step(forward, speed: -900, lag: -50, dt: 1.0 / 120, configuration: water)
+        XCTAssertGreaterThan(firstReversal, 0)
+        XCTAssertLessThan(firstReversal, forward)
+        for _ in 0..<180 {
+            forward = step(forward, speed: 0, lag: 0, dt: 1.0 / 120, configuration: water)
+        }
+        XCTAssertEqual(forward, 0)
+    }
+
+    func testFluidDragStrainUsesElapsedTimeAndRejectsInvalidInput() {
+        let configuration = PTTabBarSelectionAnimationConfiguration.viscous.fluidConfiguration
+        func simulate(fps: Int) -> CGFloat {
+            var strain: CGFloat = 0
+            for _ in 0..<(fps / 2) {
+                strain = PTTabBarFluidMotion.dragStrain(previous: strain, speed: 500, lag: 12,
+                    length: 96, referenceSpeed: 900, dt: 1.0 / Double(fps), configuration: configuration)
+            }
+            return strain
+        }
+        XCTAssertEqual(simulate(fps: 60), simulate(fps: 120), accuracy: 0.0001)
+        XCTAssertEqual(PTTabBarFluidMotion.dragStrain(previous: .nan, speed: .infinity,
+            lag: .nan, length: .nan, referenceSpeed: .nan, dt: 1.0 / 60,
+            configuration: configuration), 0)
+        XCTAssertEqual(PTTabBarFluidMotion.dragStrain(previous: 0.25, speed: 500,
+            lag: 12, length: 96, referenceSpeed: 900, dt: .nan,
+            configuration: configuration), 0.25)
+    }
+
     func testSelectionAnimationPresetsResolveToDistinctPolicies() {
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.minimal.resolvedDragPhysicsStyle, .direct)
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.elastic.resolvedDragPhysicsStyle, .elastic)
