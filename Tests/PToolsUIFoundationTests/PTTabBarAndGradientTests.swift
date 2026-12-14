@@ -339,6 +339,63 @@ final class PTTabBarAndGradientTests: XCTestCase {
         XCTAssertEqual(previous, 1, accuracy: 0.000001)
     }
 
+    func testWaterLeadingPullTracksDestinationAndMergesAtCenter() {
+        let slots = [CGRect(x: 0, y: 0, width: 80, height: 44),
+                     CGRect(x: 90, y: 0, width: 80, height: 44)]
+        func pull(_ center: CGFloat, speed: CGFloat, candidates: [CGRect] = []) -> CGFloat {
+            PTTabBarFluidMotion.waterLeadingTarget(
+                frame: CGRect(x: center - 40, y: 0, width: 80, height: 44),
+                candidates: candidates.isEmpty ? slots : candidates,
+                speed: speed, vertical: false, adhesion: 0.82)
+        }
+        XCTAssertEqual(pull(40, speed: 100), 0)
+        XCTAssertGreaterThan(pull(67, speed: 100), 0)
+        XCTAssertGreaterThan(pull(85, speed: 24), 10)
+        XCTAssertLessThan(pull(120, speed: 100), pull(85, speed: 100))
+        XCTAssertEqual(pull(130, speed: 100), 0)
+        XCTAssertEqual(pull(85, speed: 0), 0)
+        XCTAssertEqual(pull(85, speed: -100), -pull(85, speed: 100), accuracy: 0.0001)
+        XCTAssertEqual(pull(85, speed: 100, candidates: Array(slots.reversed())), pull(85, speed: 100), accuracy: 0.0001)
+        let verticalSlots = slots.map { CGRect(x: $0.minY, y: $0.minX, width: $0.height, height: $0.width) }
+        let vertical = PTTabBarFluidMotion.waterLeadingTarget(
+            frame: CGRect(x: 0, y: 45, width: 44, height: 80),
+            candidates: verticalSlots, speed: 100, vertical: true, adhesion: 0.82)
+        XCTAssertEqual(vertical, pull(85, speed: 100), accuracy: 0.0001)
+        let distantSlots = [slots[0], CGRect(x: 270, y: 0, width: 80, height: 44)]
+        XCTAssertEqual(pull(130, speed: 100, candidates: distantSlots), 0)
+    }
+
+    func testWaterLeadingGeometryExtendsFrontWithoutDuplicatingSurface() {
+        let result = PTTabBarFluidMotion.waterLeadingGeometry(length: 80, expansion: 1,
+            stretch: 1.1, maximumDeformation: 1.35, trailingShift: -3, leadingPull: 12)
+        XCTAssertEqual(result.stretch, 1.25, accuracy: 0.0001)
+        XCTAssertEqual(result.shift, 3, accuracy: 0.0001)
+        XCTAssertEqual(result.shift - 40 * result.stretch, -3 - 40 * 1.1, accuracy: 0.0001)
+        XCTAssertEqual(result.shift + 40 * result.stretch, -3 + 40 * 1.1 + 12, accuracy: 0.0001)
+        let capped = PTTabBarFluidMotion.waterLeadingGeometry(length: 80, expansion: 1,
+            stretch: 1.3, maximumDeformation: 1.35, trailingShift: -3, leadingPull: 12)
+        XCTAssertEqual(capped.stretch, 1.35, accuracy: 0.0001)
+        XCTAssertEqual(capped.shift + 40 * capped.stretch, -3 + 40 * 1.3 + 12, accuracy: 0.0001)
+        let mirrored = PTTabBarFluidMotion.waterLeadingGeometry(length: 80, expansion: 1,
+            stretch: 1.1, maximumDeformation: 1.35, trailingShift: 3, leadingPull: -12)
+        XCTAssertEqual(mirrored.stretch, result.stretch, accuracy: 0.0001)
+        XCTAssertEqual(mirrored.shift, -result.shift, accuracy: 0.0001)
+    }
+
+    func testWaterLeadingPullReversesContinuouslyAndSettles() {
+        var pull = PTTabBarFluidMotion.advanceWaterLeadingPull(previous: 0, target: 16, dt: 1.0 / 60)
+        XCTAssertGreaterThan(pull, 0)
+        XCTAssertLessThan(pull, 16)
+        let previous = pull
+        pull = PTTabBarFluidMotion.advanceWaterLeadingPull(previous: pull, target: -16, dt: 1.0 / 120)
+        XCTAssertLessThan(pull, previous)
+        XCTAssertGreaterThan(pull, -16)
+        for _ in 0..<120 {
+            pull = PTTabBarFluidMotion.advanceWaterLeadingPull(previous: pull, target: 0, dt: 1.0 / 120)
+        }
+        XCTAssertEqual(pull, 0)
+    }
+
     func testSelectionAnimationPresetsResolveToDistinctPolicies() {
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.minimal.resolvedDragPhysicsStyle, .direct)
         XCTAssertEqual(PTTabBarSelectionAnimationConfiguration.elastic.resolvedDragPhysicsStyle, .elastic)
