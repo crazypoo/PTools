@@ -194,7 +194,7 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
         return value
     }
 
-    public static var water: Self {
+    private static var baseWater: Self {
         var value = Self()
         value.style = .liquid
         value.dragPhysicsStyle = .waterDroplet
@@ -205,8 +205,22 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
         return value
     }
 
+    public static var water: Self {
+        var value = Self.baseWater
+        value.fluidConfiguration.maximumDeformation = 1.35
+        value.fluidConfiguration.adhesion = 0.82
+        value.fluidConfiguration.bridgeDistanceRatio = 0.32
+        value.fluidConfiguration.recoilStrength = 0.82
+        value.velocityForMaximumStretch = 480
+        value.dragLiftScale = 1.065
+        value.dragTrackingResponse = 0.095
+        value.dragVelocitySmoothingDuration = 0.040
+        value.damping = 0.70
+        return value
+    }
+
     public static var viscous: Self {
-        var value = Self.water
+        var value = Self.baseWater
         value.dragPhysicsStyle = .viscous
         value.fluidConfiguration.viscosity = 0.72
         value.fluidConfiguration.surfaceTension = 0.86
@@ -221,7 +235,7 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
     }
 
     public static var playful: Self {
-        var value = Self.water
+        var value = Self.baseWater
         value.dragPhysicsStyle = .magnetic
         value.itemAnimationStyle = .bounce
         value.allowsBounce = true
@@ -394,6 +408,17 @@ struct PTTabBarFluidMotion {
         let blend = 1 - exp(-CGFloat(min(rawDelta, 0.1)) / max(0.015, tau))
         let next = old + (target - old) * blend
         return abs(target) < 0.001 && abs(next) < 0.002 ? 0 : next
+    }
+
+    /// A bounded optical response for water. Unlike a square-root curve this
+    /// has a finite slope at rest, so tiny numerical changes cannot flicker.
+    /// Viscous/legacy liquid retain their original linear deformation.
+    static func visualStrain(_ rawStrain: CGFloat, style: PTTabBarDragPhysicsStyle) -> CGFloat {
+        let strain = rawStrain.isFinite ? min(1, max(-1, rawStrain)) : 0
+        guard style == .waterDroplet else { return strain }
+        let magnitude = abs(strain)
+        let amplified = magnitude * (2.4 - 1.4 * magnitude)
+        return (strain < 0 ? -1 : 1) * min(1, amplified)
     }
 
     static func resolvePhase(distance: CGFloat, maximumDistance: CGFloat, minimumRadius: CGFloat) -> PTTabBarFluidPhase {
@@ -785,7 +810,7 @@ extension PTTabBarView {
         selectionFusionView.effect = nil
         selectionTrailView.effect = nil
         let morphSolid = visualStyle == .classic && resolvedSelectionAnimationStyle == .liquid
-        let morphFluid = selectionInteractionActive && permitsFluidBridge && selectionAnimationConfiguration.allowsMorphing
+        let morphFluid = selectionInteractionActive && permitsFluidDeformation && selectionAnimationConfiguration.allowsMorphing
         // Preserve the historical persistent fallback composition; transient
         // feedback uses one tint layer and does not alter the stored appearance.
         sharedSelectionMaskView.backgroundColor = hasPersistentSelectionSurface && !morphSolid && !morphFluid ? color : .clear
@@ -811,12 +836,11 @@ extension PTTabBarView {
             hasSelectionSurface && window != nil
     }
 
-    private var permitsFluidBridge: Bool {
+    private var permitsFluidDeformation: Bool {
         let configuration = selectionAnimationConfiguration.resolved
         switch resolvedDragPhysicsStyle {
         case .liquid, .waterDroplet, .viscous:
             return configuration.fluidConfiguration.isEnabled &&
-                configuration.fluidConfiguration.allowsFusion &&
                 !UIAccessibility.isReduceMotionEnabled && hasSelectionSurface
         case .automatic, .direct, .elastic, .magnetic:
             return false
@@ -849,7 +873,7 @@ extension PTTabBarView {
         let wasInteracting = selectionInteractionActive
         selectionInteractionActive = true
         if previousStyle != renderedSelectionVisualStyle || selectionMaterialNeedsRefresh ||
-            (!wasInteracting && permitsFluidBridge) { refreshSelectionMaterial() }
+            (!wasInteracting && permitsFluidDeformation) { refreshSelectionMaterial() }
         sharedSelectionMaskView.alpha = 1
         sharedSelectionMaskView.isHidden = false
     }
@@ -860,7 +884,7 @@ extension PTTabBarView {
         let previousStyle = renderedSelectionVisualStyle
         let wasInteracting = selectionInteractionActive
         selectionInteractionActive = false
-        if previousStyle != renderedSelectionVisualStyle || (wasInteracting && permitsFluidBridge) {
+        if previousStyle != renderedSelectionVisualStyle || (wasInteracting && permitsFluidDeformation) {
             refreshSelectionMaterial()
         }
         if hasPersistentSelectionSurface && sharedSelectionMaskView.superview != nil &&
@@ -1228,7 +1252,7 @@ extension PTTabBarView {
             self.sharedSelectionMaskView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerRadius = radius
             self.sharedMaskGlassView.layer.cornerCurve = .continuous
-            if self.permitsFluidBridge && self.usesSelectionDragTracker &&
+            if self.permitsFluidDeformation && self.usesSelectionDragTracker &&
                 self.selectionAnimationConfiguration.allowsMorphing {
                 self.applyFluidDragDeformation(frame: frame, velocity: velocity, lift: lift, delta: delta)
             } else {
@@ -1252,14 +1276,18 @@ extension PTTabBarView {
         let length = vertical ? frame.height : frame.width
         let motion = selectionDragMotion
         let lag = motion.map { vertical ? $0.target.midY - frame.midY : $0.target.midX - frame.midX } ?? 0
-        let speed = motion.map { vertical ? $0.velocity.y : $0.velocity.x } ?? velocity
+        let trackedSpeed = motion.map { vertical ? $0.velocity.y : $0.velocity.x } ?? velocity
+        let water = resolvedDragPhysicsStyle == .waterDroplet
+        // Use a little of the filtered finger velocity for water so adhesion
+        // and prediction cannot entirely suppress the optical response.
+        let speed = water ? trackedSpeed * 0.65 + velocity * 0.35 : trackedSpeed
         var state = selectionFluidState ?? PTTabBarFluidState()
         state.dragStrain = PTTabBarFluidMotion.dragStrain(previous: state.dragStrain,
             speed: speed, lag: lag, length: length, referenceSpeed: configuration.velocityForMaximumStretch,
             dt: delta, configuration: fluid)
         selectionFluidState = state
 
-        let strain = state.dragStrain
+        let strain = PTTabBarFluidMotion.visualStrain(state.dragStrain, style: resolvedDragPhysicsStyle)
         let strength = abs(strain)
         let expansion = 1 + (configuration.dragLiftScale - 1) * min(1, max(0, lift))
         let stretch = 1 + (fluid.maximumDeformation - 1) * strength
@@ -1267,7 +1295,7 @@ extension PTTabBarView {
         let crossScale = expansion * (fluid.preservesVolume ? 1 / stretch : 1)
         // The trailing edge retains a little adhesion while the leading edge
         // follows the finger. No second full-size surface is drawn.
-        let trailingShift = -strain * min(8, length * 0.065) * fluid.adhesion
+        let trailingShift = -strain * (water ? min(13, length * 0.12) : min(8, length * 0.065)) * fluid.adhesion
         let elevation = configuration.pressElevation * min(1, max(0, lift))
         sharedMaskGlassView.transform = CGAffineTransform(
             translationX: vertical ? -elevation : trailingShift,
@@ -1276,8 +1304,8 @@ extension PTTabBarView {
 
         // Only native glass can fuse a residual droplet with the same material.
         // Classic/material fallback deliberately remains a single silhouette.
-        let diameter = min(frame.width, frame.height) * 0.38 * strength
-        guard fluid.allowsResidualDroplet, configuration.allowsGlassFusion,
+        let diameter = min(frame.width, frame.height) * (water ? 0.58 : 0.38) * strength
+        guard fluid.allowsResidualDroplet, fluid.allowsFusion, configuration.allowsGlassFusion,
               selectionTrailView.effect != nil, diameter > 0.5 else {
             selectionTrailView.isHidden = true
             selectionTrailView.bounds.size = .zero
@@ -1285,7 +1313,7 @@ extension PTTabBarView {
         }
         let direction: CGFloat = strain < 0 ? 1 : -1
         let rect = sharedSelectionMaskView.bounds
-        let displacement = direction * max(0, length * axisScale / 2 - diameter * 0.38) + trailingShift
+        let displacement = direction * max(0, length * axisScale / 2 - diameter * (water ? 0.18 : 0.38)) + trailingShift
         selectionTrailView.bounds = CGRect(x: 0, y: 0, width: diameter, height: diameter)
         selectionTrailView.center = CGPoint(x: rect.midX + (vertical ? -elevation : displacement),
                                             y: rect.midY + (vertical ? displacement : -elevation))
@@ -1594,7 +1622,7 @@ extension PTTabBarView {
         let animator: UIViewPropertyAnimator
         if style == .slide {
             animator = UIViewPropertyAnimator(duration: duration, curve: .easeInOut, animations: layoutUpdates)
-        } else if releasingDrag, style == .liquid || permitsFluidBridge {
+        } else if releasingDrag, style == .liquid || permitsFluidDeformation {
             let dx = finalFrame.midX - sharedSelectionMaskView.frame.midX
             let dy = finalFrame.midY - sharedSelectionMaskView.frame.midY
             let vertical = selectionUsesVerticalAxis
@@ -1607,7 +1635,7 @@ extension PTTabBarView {
         } else {
             animator = UIViewPropertyAnimator(duration: duration, dampingRatio: damping, animations: layoutUpdates)
         }
-        if config.allowsMorphing, style == .liquid || (releasingDrag && permitsFluidBridge) {
+        if config.allowsMorphing, style == .liquid || (releasingDrag && permitsFluidDeformation) {
             if releasingDrag {
                 sharedMaskGlassView.transform = handoffTransform
                 if handoffTrailVisible, selectionTrailView.effect != nil {
