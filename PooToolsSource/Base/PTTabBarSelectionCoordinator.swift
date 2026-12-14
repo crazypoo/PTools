@@ -224,10 +224,13 @@ public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Coda
         value.dragPhysicsStyle = .viscous
         value.fluidConfiguration.viscosity = 0.72
         value.fluidConfiguration.surfaceTension = 0.86
-        value.fluidConfiguration.recoilStrength = 0.82
+        value.fluidConfiguration.maximumDeformation = 1.35
+        value.fluidConfiguration.adhesion = 0.88
+        value.fluidConfiguration.recoilStrength = 0.48
+        value.velocityForMaximumStretch = 560
         value.itemAnimationDuration = 0.20
-        value.duration = 0.42
-        value.damping = 0.92
+        value.duration = 0.52
+        value.damping = 0.96
         value.dragTrackingResponse = 0.15
         value.dragVelocitySmoothingDuration = 0.085
         value.dragPredictionDuration = 0.008
@@ -367,6 +370,8 @@ struct PTTabBarFluidState: Sendable, Equatable {
     var dragStrain: CGFloat = 0
     /// Signed leading-edge extension, in points, independent of trailing strain.
     var leadingPull: CGFloat = 0
+    var viscousHead: CGFloat = 0
+    var viscousTail: CGFloat = 0
 
     init(phase: PTTabBarFluidPhase = .attached, bridgeProgress: CGFloat = 1,
          recoilProgress: CGFloat = 0, residualProgress: CGFloat = 0, velocity: CGFloat = 0,
@@ -481,6 +486,37 @@ struct PTTabBarFluidMotion {
         let direction: CGFloat = leadingPull < 0 ? -1 : 1
         return (stretch + extensionLength / (length * expansion),
                 trailingShift + direction * (abs(leadingPull) - extensionLength / 2))
+    }
+
+    /// Independent signed head and tail strain. The tail retains the previous
+    /// direction for longer on reversal and relaxes after the head has arrived.
+    static func advanceViscousEdge(previous: CGFloat, target: CGFloat, dt rawDelta: TimeInterval,
+                                   tail: Bool, configuration rawConfiguration: PTTabBarFluidConfiguration) -> CGFloat {
+        let old = previous.isFinite ? min(1, max(-1, previous)) : 0
+        guard rawDelta.isFinite, rawDelta > 0 else { return old }
+        let config = rawConfiguration.resolved
+        let desired = config.isEnabled && target.isFinite ? min(1, max(-1, target)) : 0
+        let relaxing = old * desired < 0 || abs(desired) < abs(old)
+        let viscosity = 0.5 + config.viscosity
+        let recovery = 1.15 - config.recoilStrength * 0.4
+        let tau: CGFloat = relaxing
+            ? (tail ? 0.23 : 0.095) * viscosity * recovery
+            : (tail ? 0.115 : 0.065) * viscosity
+        let next = old + (desired - old) * (1 - exp(-CGFloat(min(rawDelta, 0.1)) / max(0.015, tau)))
+        return abs(desired) < 0.001 && abs(next) < 0.002 ? 0 : next
+    }
+
+    static func viscousTargets(speed: CGFloat, lag: CGFloat, length: CGFloat,
+                               referenceSpeed: CGFloat, destinationPull: CGFloat,
+                               configuration rawConfiguration: PTTabBarFluidConfiguration) -> (head: CGFloat, tail: CGFloat) {
+        let config = rawConfiguration.resolved
+        let extent = length.isFinite ? max(1, length) : 1
+        let reference = referenceSpeed.isFinite ? max(1, referenceSpeed) : 560
+        let v = speed.isFinite ? min(1, max(-1, speed / reference)) : 0
+        let offset = lag.isFinite ? min(1, max(-1, lag / max(1, extent * config.bridgeDistanceRatio))) : 0
+        let pull = destinationPull.isFinite ? min(1, max(-1, destinationPull / max(1, extent * 0.27))) : 0
+        return (min(1, max(-1, v * 0.55 + offset * 0.30 + pull * 0.55)),
+                min(1, max(-1, (v * 0.75 + offset * 0.55) * config.adhesion)))
     }
 
     static func resolvePhase(distance: CGFloat, maximumDistance: CGFloat, minimumRadius: CGFloat) -> PTTabBarFluidPhase {
@@ -604,6 +640,69 @@ struct PTTabBarMagneticMotion {
 
 @MainActor
 struct PTTabBarFluidGeometry {
+    /// One closed cubic contour, not overlapping ovals. The command topology
+    /// is identical at rest and at full strain so Core Animation can morph it.
+    static func viscousPath(frame: CGRect, head rawHead: CGFloat, tail rawTail: CGFloat,
+                            lift rawLift: CGFloat, vertical: Bool,
+                            configuration rawConfiguration: PTTabBarSelectionAnimationConfiguration) -> UIBezierPath? {
+        guard frame.ptIsFinite, !frame.isEmpty else { return nil }
+        let config = rawConfiguration.resolved
+        let fluid = config.fluidConfiguration
+        let head = rawHead.isFinite ? min(1, max(-1, rawHead)) : 0
+        let tail = rawTail.isFinite ? min(1, max(-1, rawTail)) : 0
+        let lift = rawLift.isFinite ? min(1, max(0, rawLift)) : 0
+        let length = vertical ? frame.height : frame.width
+        let cross = vertical ? frame.width : frame.height
+        let expansion = 1 + (config.dragLiftScale - 1) * lift
+        let extent = length * expansion
+        let extra = extent * (fluid.maximumDeformation - 1)
+        let left = max(0, -head) * extra * 0.36 + max(0, tail) * extra * 0.64
+        let right = max(0, head) * extra * 0.36 + max(0, -tail) * extra * 0.64
+        let stretch = 1 + (left + right) / max(1, extent)
+        let strength = max(abs(head), abs(tail))
+        let half = cross * expansion / 2
+        // Approximate area compensation; retain a rounded leading lobe while
+        // the thinner neck trails it. Never let the contour self-intersect.
+        let shoulder = half * (fluid.preservesVolume ? min(1.08, (1 + strength * 0.22) / sqrt(stretch)) : 1)
+        let start = -extent / 2 - left
+        let end = extent / 2 + right
+        let cap = min(shoulder, (end - start) * 0.5)
+        let a = start + cap
+        let b = end - cap
+        let neckX = (a + b) / 2 - (b - a) * 0.22 * tail
+        let neck = shoulder * (1 - 0.48 * strength * fluid.adhesion)
+        let leftHeight = shoulder * (1 - max(0, tail) * 0.23)
+        let rightHeight = shoulder * (1 - max(0, -tail) * 0.23)
+        let elevation = config.pressElevation * lift
+        let center = CGPoint(x: frame.midX - (vertical ? elevation : 0),
+                             y: frame.midY - (vertical ? 0 : elevation))
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            vertical ? CGPoint(x: center.x + y, y: center.y + x)
+                     : CGPoint(x: center.x + x, y: center.y + y)
+        }
+        let path = UIBezierPath()
+        let k: CGFloat = 0.5522847498
+        path.move(to: point(start, 0))
+        path.addCurve(to: point(a, -leftHeight), controlPoint1: point(start, -leftHeight * k),
+                      controlPoint2: point(a - cap * k, -leftHeight))
+        path.addCurve(to: point(neckX, -neck), controlPoint1: point(a + (neckX - a) * 0.45, -leftHeight),
+                      controlPoint2: point(neckX - (neckX - a) * 0.45, -neck))
+        path.addCurve(to: point(b, -rightHeight), controlPoint1: point(neckX + (b - neckX) * 0.45, -neck),
+                      controlPoint2: point(b - (b - neckX) * 0.45, -rightHeight))
+        path.addCurve(to: point(end, 0), controlPoint1: point(b + cap * k, -rightHeight),
+                      controlPoint2: point(end, -rightHeight * k))
+        path.addCurve(to: point(b, rightHeight), controlPoint1: point(end, rightHeight * k),
+                      controlPoint2: point(b + cap * k, rightHeight))
+        path.addCurve(to: point(neckX, neck), controlPoint1: point(b - (b - neckX) * 0.45, rightHeight),
+                      controlPoint2: point(neckX + (b - neckX) * 0.45, neck))
+        path.addCurve(to: point(a, leftHeight), controlPoint1: point(neckX - (neckX - a) * 0.45, neck),
+                      controlPoint2: point(a + (neckX - a) * 0.45, leftHeight))
+        path.addCurve(to: point(start, 0), controlPoint1: point(a - cap * k, leftHeight),
+                      controlPoint2: point(start, leftHeight * k))
+        path.close()
+        return path
+    }
+
     static func bridgePath(source rawSource: CGRect, target rawTarget: CGRect,
                            maximumDistance rawMaximumDistance: CGFloat,
                            configuration rawConfiguration: PTTabBarFluidConfiguration,
@@ -911,13 +1010,26 @@ extension PTTabBarView {
         }
     }
 
-    private func resetSelectionFluidPreview() {
+    private func clearViscousContour() {
+        let wasVisible = !selectionFluidLayer.isHidden && selectionFluidLayer.path != nil
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        selectionFluidLayer.removeAllAnimations()
+        selectionFluidLayer.path = nil
+        selectionFluidLayer.isHidden = true
+        CATransaction.commit()
+        if wasVisible || selectionFusionView.isHidden {
+            selectionFusionView.isHidden = false
+            refreshSelectionMaterial()
+        }
+    }
+
+    private func resetSelectionFluidPreview(preservingContour: Bool = false) {
         selectionFluidState = nil
         selectionFluidSourceFrame = nil
         selectionFluidMaximumDistance = 0
         selectionMagneticCapturedIndex = nil
-        selectionFluidLayer.path = nil
-        selectionFluidLayer.isHidden = true
+        if !preservingContour { clearViscousContour() }
     }
 
     private var canPresentSelectionSurface: Bool {
@@ -1239,7 +1351,7 @@ extension PTTabBarView {
             selectionDragMotion?.axisLimits = lower...max(lower, upper - length)
             selectionDragMotion?.vertical = vertical
             selectionDragMotion?.inputSpeed = speed
-            selectionDragMotion?.waterAttractionFrames = resolvedDragPhysicsStyle == .waterDroplet && magneticEnabled
+            selectionDragMotion?.waterAttractionFrames = [.waterDroplet, .viscous].contains(resolvedDragPhysicsStyle) && magneticEnabled
                 ? frames : []
             selectionDragLastInputTime = CACurrentMediaTime()
             startSelectionDragTracking()
@@ -1298,7 +1410,9 @@ extension PTTabBarView {
         if error < 0.05, abs(motion.velocity.x) + abs(motion.velocity.y) < 0.5,
            abs(motion.filteredSpeed) < 0.5, abs(motion.inputSpeed) < 0.5, motion.lift > 0.995,
            abs(selectionFluidState?.dragStrain ?? 0) < 0.002,
-           abs(selectionFluidState?.leadingPull ?? 0) < 0.02 {
+           abs(selectionFluidState?.leadingPull ?? 0) < 0.02,
+           abs(selectionFluidState?.viscousHead ?? 0) < 0.002,
+           abs(selectionFluidState?.viscousTail ?? 0) < 0.002 {
             // Release the run-loop registration while stationary; an incoming
             // touch event restarts it without losing the settled motion state.
             link.invalidate()
@@ -1345,6 +1459,28 @@ extension PTTabBarView {
         let lag = motion.map { vertical ? $0.target.midY - frame.midY : $0.target.midX - frame.midX } ?? 0
         let trackedSpeed = motion.map { vertical ? $0.velocity.y : $0.velocity.x } ?? velocity
         let water = resolvedDragPhysicsStyle == .waterDroplet
+        if resolvedDragPhysicsStyle == .viscous, let host = selectionFluidLayer.superlayer {
+            let destinationPull = configuration.allowsMagneticSnap
+                ? PTTabBarFluidMotion.waterLeadingTarget(frame: frame,
+                    candidates: motion?.waterAttractionFrames ?? [], speed: velocity,
+                    vertical: vertical, adhesion: fluid.adhesion) : 0
+            let targets = PTTabBarFluidMotion.viscousTargets(speed: trackedSpeed * 0.6 + velocity * 0.4,
+                lag: lag, length: length, referenceSpeed: configuration.velocityForMaximumStretch,
+                destinationPull: destinationPull, configuration: fluid)
+            var state = selectionFluidState ?? PTTabBarFluidState()
+            state.viscousHead = PTTabBarFluidMotion.advanceViscousEdge(previous: state.viscousHead,
+                target: targets.head, dt: delta, tail: false, configuration: fluid)
+            state.viscousTail = PTTabBarFluidMotion.advanceViscousEdge(previous: state.viscousTail,
+                target: targets.tail, dt: delta, tail: true, configuration: fluid)
+            if let path = PTTabBarFluidGeometry.viscousPath(
+                frame: frame.offsetBy(dx: -host.bounds.minX, dy: -host.bounds.minY),
+                head: state.viscousHead, tail: state.viscousTail, lift: lift,
+                vertical: vertical, configuration: configuration) {
+                selectionFluidState = state
+                showViscousContour(path.cgPath)
+                return
+            }
+        }
         // Use a little of the filtered finger velocity for water so adhesion
         // and prediction cannot entirely suppress the optical response.
         let speed = water ? trackedSpeed * 0.65 + velocity * 0.35 : trackedSpeed
@@ -1397,6 +1533,23 @@ extension PTTabBarView {
         selectionTrailView.isHidden = false
     }
 
+    /// A custom silhouette replaces (rather than overlaps) the material
+    /// during Viscous tracking. UIKit's native effect returns after settling.
+    private func showViscousContour(_ path: CGPath) {
+        sharedSelectionMaskView.backgroundColor = .clear
+        selectionFusionView.isHidden = true
+        selectionTrailView.isHidden = true
+        sharedMaskGlassView.transform = .identity
+        let tint = appearanceSnapshot.layout.tabSelectedMetailColor.resolvedColor(with: traitCollection)
+        let fill = tint.cgColor.alpha > 0.01 ? tint : UIColor.secondarySystemFill.resolvedColor(with: traitCollection)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        selectionFluidLayer.fillColor = fill.cgColor
+        selectionFluidLayer.path = path
+        selectionFluidLayer.isHidden = false
+        CATransaction.commit()
+    }
+
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {
         if gesture.state == .cancelled || gesture.state == .failed {
             cancelSelectionPreview()
@@ -1438,7 +1591,8 @@ extension PTTabBarView {
         defer { selectionReleaseFromDrag = false }
         stopSelectionDragTracking()
         selectionPreviewIndex = nil
-        resetSelectionFluidPreview()
+        resetSelectionFluidPreview(preservingContour: resolvedDragPhysicsStyle == .viscous &&
+            !selectionFluidLayer.isHidden)
         guard canTrackSelectionDrag, let index, selectionDragIndices.contains(index),
               items.indices.contains(index), items[index].isEnabled else {
             updateSelectionMaskFrame(to: currentIndex, animated: true)
@@ -1648,7 +1802,8 @@ extension PTTabBarView {
         if !animated, selectionAnimator != nil, selectionTargetFrame == finalFrame { return }
         if !animated, (selectionPressActive || selectionFeedbackActive || selectionFadeAnimator != nil),
            !frameChanged && !cornerRadiusChanged { return }
-        let deformed = sharedMaskGlassView.transform != .identity || !selectionTrailView.isHidden
+        let deformed = sharedMaskGlassView.transform != .identity || !selectionTrailView.isHidden ||
+            !selectionFluidLayer.isHidden
         guard frameChanged || cornerRadiusChanged || deformed else {
             if animated && selectionInteractionActive {
                 settleSelectionSurface(animated: true)
@@ -1691,6 +1846,15 @@ extension PTTabBarView {
         let handoffTrailBounds = selectionTrailView.bounds
         let handoffTrailCenter = selectionTrailView.center
         let handoffTrailVisible = !selectionTrailView.isHidden
+        let contourStart: CGPath? = resolvedDragPhysicsStyle == .viscous && !selectionFluidLayer.isHidden
+            ? ((selectionFluidLayer.presentation() as? CAShapeLayer)?.path ?? selectionFluidLayer.path) : nil
+        let contourEnd: CGPath? = contourStart.flatMap { _ in
+            guard let host = selectionFluidLayer.superlayer else { return nil }
+            return PTTabBarFluidGeometry.viscousPath(
+                frame: finalFrame.offsetBy(dx: -host.bounds.minX, dy: -host.bounds.minY),
+                head: 0, tail: 0, lift: 0, vertical: selectionUsesVerticalAxis,
+                configuration: config)?.cgPath
+        }
         interruptSelectionAnimation(preservingSurface: true)
         beginSelectionInteraction()
         let damping = config.allowsBounce ? (config.damping.isFinite ? min(1, max(0.1, config.damping)) : 0.75) : 1
@@ -1731,6 +1895,15 @@ extension PTTabBarView {
                                                          y: self.sharedSelectionMaskView.bounds.midY)
             }
         }
+        if let contourStart, let contourEnd {
+            showViscousContour(contourEnd)
+            let recovery = CABasicAnimation(keyPath: "path")
+            recovery.fromValue = contourStart
+            recovery.toValue = contourEnd
+            recovery.duration = duration
+            recovery.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            selectionFluidLayer.add(recovery, forKey: "pt.viscous.recovery")
+        }
         selectionTargetFrame = finalFrame
         selectionAnimationGeneration &+= 1
         let generation = selectionAnimationGeneration
@@ -1741,6 +1914,7 @@ extension PTTabBarView {
             self.selectionTargetFrame = nil
             self.sharedMaskGlassView.transform = .identity
             self.selectionTrailView.isHidden = true
+            self.clearViscousContour()
             self.settleSelectionSurface(animated: true)
         }
         animator.startAnimation()
