@@ -15,8 +15,7 @@
 		<dict>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
-				<string>E174.1</string>
-				<string>7D9E.1</string>
+				<string>85F4.1</string>
 			</array>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
@@ -36,7 +35,6 @@
 			<array>
 				<string>CA92.1</string>
 				<string>1C8F.1</string>
-				<string>AC6B.1</string>
 				<string>C56D.1</string>
 			</array>
 		</dict>
