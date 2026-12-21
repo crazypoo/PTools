@@ -234,12 +234,20 @@ extension PTCollectionView {
 
     @discardableResult
     public func scrollToPage(index: Int, animated: Bool = true) -> Bool {
+        scrollToPage(index: index, animated: animated, preferredDirection: nil)
+    }
+
+    @discardableResult
+    private func scrollToPage(index: Int,
+                              animated: Bool,
+                              preferredDirection: Int?) -> Bool {
         guard totalPages > 0 else { return false }
         if !effectiveScrollStyle.isInfinite, !(0..<totalPages).contains(index) {
             lastScrollError = .invalidPageGeometry
             return false
         }
-        guard let target = physicalPageIndex(for: index) else {
+        guard let target = physicalPageIndex(for: index,
+                                             preferredDirection: preferredDirection) else {
             lastScrollError = .invalidPageGeometry
             return false
         }
@@ -282,9 +290,13 @@ extension PTCollectionView {
     public func nextPage(animated: Bool = true) -> Bool {
         guard totalPages > 0 else { return false }
         if effectiveScrollStyle.isInfinite {
-            return scrollToPage(index: (currentPage + 1) % totalPages, animated: animated)
+            return scrollToPage(index: (currentPage + 1) % totalPages,
+                                animated: animated,
+                                preferredDirection: 1)
         } else {
-            return scrollToPage(index: min(currentPage + 1, totalPages - 1), animated: animated)
+            return scrollToPage(index: min(currentPage + 1, totalPages - 1),
+                                animated: animated,
+                                preferredDirection: 1)
         }
     }
 
@@ -292,9 +304,13 @@ extension PTCollectionView {
     public func previousPage(animated: Bool = true) -> Bool {
         guard totalPages > 0 else { return false }
         if effectiveScrollStyle.isInfinite {
-            return scrollToPage(index: (currentPage - 1 + totalPages) % totalPages, animated: animated)
+            return scrollToPage(index: (currentPage - 1 + totalPages) % totalPages,
+                                animated: animated,
+                                preferredDirection: -1)
         } else {
-            return scrollToPage(index: max(currentPage - 1, 0), animated: animated)
+            return scrollToPage(index: max(currentPage - 1, 0),
+                                animated: animated,
+                                preferredDirection: -1)
         }
     }
 
@@ -386,7 +402,9 @@ extension PTCollectionView {
             let snapshot = presentationAdapter.snapshot(for: sections)
             didSetInitialPage = false
             applySnapshot(snapshot, animatingDifferences: false) { [weak self] in
-                self?.applyInitialPageIfNeeded()
+                guard let self else { return }
+                self.applyInitialPageIfNeeded()
+                self.presentationAdapter.finishRebind()
             }
         }
     }
@@ -472,13 +490,15 @@ extension PTCollectionView {
         return value.isFinite && value > 0 ? value : nil
     }
 
-    private func physicalPageIndex(for logicalPage: Int) -> Int? {
+    private func physicalPageIndex(for logicalPage: Int,
+                                   preferredDirection: Int? = nil) -> Int? {
         guard totalPages > 0 else { return nil }
         let normalized = effectiveScrollStyle.isInfinite
             ? ((logicalPage % totalPages) + totalPages) % totalPages
             : max(0, min(logicalPage, totalPages - 1))
         if presentationAdapter.isActive {
-            return presentationAdapter.physicalIndex(for: normalized)
+            return presentationAdapter.physicalIndex(for: normalized,
+                                                     preferredDirection: preferredDirection)
         }
         return normalized
     }

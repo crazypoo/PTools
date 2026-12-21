@@ -21,6 +21,8 @@ final class PTCollectionPresentationAdapter {
     private(set) var physicalIndexByID: [PTRowIdentifier: Int] = [:]
     private(set) var initialPhysicalIndex = 0
     private(set) var currentLogicalPage = 0
+    private(set) var currentPhysicalIndex = 0
+    private(set) var isRebinding = false
     private(set) var projectionUsesThreeCopies = false
     private(set) var lastError: PTCollectionScrollError?
     private var generation: UInt64 = 0
@@ -38,6 +40,8 @@ final class PTCollectionPresentationAdapter {
         physicalIndexByID = [:]
         initialPhysicalIndex = 0
         currentLogicalPage = 0
+        currentPhysicalIndex = 0
+        isRebinding = false
         projectionUsesThreeCopies = false
         lastError = nil
     }
@@ -120,32 +124,62 @@ final class PTCollectionPresentationAdapter {
         return physicalByLogical[logicalRows[page]]?.first
     }
 
-    func physicalIndex(for logicalPage: Int) -> Int? {
+    func physicalIndex(for logicalPage: Int,
+                       preferredDirection: Int? = nil) -> Int? {
         guard !logicalRows.isEmpty else { return nil }
         let page = ((logicalPage % logicalRows.count) + logicalRows.count) % logicalRows.count
-        let candidates = physicalByLogical[logicalRows[page]] ?? []
-        return candidates.compactMap { physicalIndexByID[$0] }
-            .min { abs($0 - initialPhysicalIndex) < abs($1 - initialPhysicalIndex) }
+        let candidates = (physicalByLogical[logicalRows[page]] ?? [])
+            .compactMap { physicalIndexByID[$0] }
+        guard !candidates.isEmpty else { return nil }
+
+        if currentPhysicalIndex < physicalRows.count,
+           logicalIndexByPhysical[physicalRows[currentPhysicalIndex]] == page {
+            return currentPhysicalIndex
+        }
+
+        let forwardDistance = (page - currentLogicalPage + logicalRows.count) % logicalRows.count
+        let backwardDistance = (currentLogicalPage - page + logicalRows.count) % logicalRows.count
+        let prefersForward = preferredDirection.map { $0 > 0 }
+            ?? (forwardDistance <= backwardDistance)
+        let directionalCandidates = candidates.filter {
+            prefersForward ? $0 > currentPhysicalIndex : $0 < currentPhysicalIndex
+        }
+        if prefersForward, let candidate = directionalCandidates.min() {
+            return candidate
+        }
+        if !prefersForward, let candidate = directionalCandidates.max() {
+            return candidate
+        }
+
+        return candidates.min {
+            abs($0 - currentPhysicalIndex) < abs($1 - currentPhysicalIndex)
+        }
     }
 
     func logicalPage(for physicalIndex: Int) -> Int? {
-        guard physicalRows.indices.contains(physicalIndex) else { return nil }
-        return logicalIndexByPhysical[physicalRows[physicalIndex]]
+        guard physicalRows.indices.contains(physicalIndex),
+              let page = logicalIndexByPhysical[physicalRows[physicalIndex]] else { return nil }
+        currentPhysicalIndex = physicalIndex
+        currentLogicalPage = page
+        return page
     }
 
     func shouldRebind(physicalIndex: Int) -> Bool {
-        guard isActive, !projectionUsesThreeCopies, physicalRows.count == 7 else { return false }
+        guard isActive, !isRebinding, !physicalRows.isEmpty else { return false }
         return physicalIndex <= 1 || physicalIndex >= physicalRows.count - 2
     }
 
     func rebind(around logicalPage: Int,
                 configuration: PTCollectionScrollConfiguration) -> Bool {
-        guard isActive, !projectionUsesThreeCopies else { return false }
-        let page = logicalRows.isEmpty ? 0 : ((logicalPage % logicalRows.count) + logicalRows.count) % logicalRows.count
-        guard page != currentLogicalPage || physicalRows.isEmpty else { return false }
-        currentLogicalPage = page
+        guard isActive, !isRebinding, !logicalRows.isEmpty else { return false }
+        let page = ((logicalPage % logicalRows.count) + logicalRows.count) % logicalRows.count
+        isRebinding = true
         buildProjection(around: page, configuration: configuration)
         return true
+    }
+
+    func finishRebind() {
+        isRebinding = false
     }
 
     private func buildProjection(around logicalPage: Int,
@@ -172,6 +206,8 @@ final class PTCollectionPresentationAdapter {
             physicalIndexByID[physicalID] = offset
         }
         initialPhysicalIndex = projectionUsesThreeCopies ? logicalRows.count + logicalPage : 3
+        currentLogicalPage = logicalPage
+        currentPhysicalIndex = initialPhysicalIndex
     }
 }
 
