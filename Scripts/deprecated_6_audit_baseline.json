@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-22",
+  "originalVersion": "5.69.0",
+  "capturedFromCommit": "13b576ad62c9d5cd5ff165ce54f0b8387cbb2ad3",
+  "source": "PTools_PT6_001_200_DEPRECATED_001_100_Master_Plan_V1(2).md",
+  "counts": {
+    "removalManifestEntries": 9,
+    "freezeManifestEntries": 411,
+    "namingDebtEntries": 15,
+    "compileFlagAliases": 3,
+    "generatedFontRecords": 292
+  },
+  "note": "These are the pre-D01 counts. The authoritative audit must record current-source drift instead of silently replacing this baseline."
+}

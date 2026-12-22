@@ -111,9 +111,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Base/PTBaseNavControl.swift:165:@available deprecated",
-      "path": "PooToolsSource/Base/PTBaseNavControl.swift",
-      "line": 165,
+      "id": "PooToolsSource/Base/PTAppBaseConfig.swift:171:@available deprecated",
+      "path": "PooToolsSource/Base/PTAppBaseConfig.swift",
+      "line": 171,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -124,9 +124,22 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Base/PTBaseNavControl.swift:166:GobalNavControl",
+      "id": "PooToolsSource/Base/PTBaseNavControl.swift:240:@available deprecated",
       "path": "PooToolsSource/Base/PTBaseNavControl.swift",
-      "line": 166,
+      "line": 240,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Base/PTBaseNavControl.swift:241:GobalNavControl",
+      "path": "PooToolsSource/Base/PTBaseNavControl.swift",
+      "line": 241,
       "symbol": "GobalNavControl",
       "replacement": "globalNavControl",
       "classification": "ALIAS",
@@ -137,9 +150,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Base/PTBaseViewController.swift:211:@available deprecated",
+      "id": "PooToolsSource/Base/PTBaseViewController.swift:234:@available deprecated",
       "path": "PooToolsSource/Base/PTBaseViewController.swift",
-      "line": 211,
+      "line": 234,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -150,9 +163,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Button/PTActionLayoutButton.swift:709:@available deprecated",
+      "id": "PooToolsSource/Button/PTActionLayoutButton.swift:722:@available deprecated",
       "path": "PooToolsSource/Button/PTActionLayoutButton.swift",
-      "line": 709,
+      "line": 722,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -306,9 +319,100 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift:746:@available deprecated",
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:102:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 102,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:119:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 119,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:135:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 135,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:35:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 35,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:51:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 51,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:71:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 71,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Category/UserDefaults+PTEX.swift:87:@available deprecated",
+      "path": "PooToolsSource/Category/UserDefaults+PTEX.swift",
+      "line": 87,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift:752:@available deprecated",
       "path": "PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift",
-      "line": 746,
+      "line": 752,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -475,9 +579,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Core/PTPhoneFeedBackControl.swift:12:@available deprecated",
+      "id": "PooToolsSource/Core/PTPhoneFeedBackControl.swift:18:@available deprecated",
       "path": "PooToolsSource/Core/PTPhoneFeedBackControl.swift",
-      "line": 12,
+      "line": 18,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -501,9 +605,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Debug/PTDebugFunction.swift:69:@available deprecated",
+      "id": "PooToolsSource/Debug/PTDebugFunction.swift:78:@available deprecated",
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 69,
+      "line": 78,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -514,8 +618,47 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Debug/PTDevFunction.swift:33:@available deprecated",
+      "id": "PooToolsSource/Debug/PTDevFunction.swift:36:@available deprecated",
       "path": "PooToolsSource/Debug/PTDevFunction.swift",
+      "line": 36,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Debug/PTDevFunction.swift:37:gobalWebImageLoadOption",
+      "path": "PooToolsSource/Debug/PTDevFunction.swift",
+      "line": 37,
+      "symbol": "gobalWebImageLoadOption",
+      "replacement": "webImageLoadOptions",
+      "classification": "ALIAS",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/DebugLibs/PTLoadedLibsFunction.swift:15:@available deprecated",
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibsFunction.swift",
+      "line": 15,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/DebugNetwork/PTHttpModel.swift:33:@available deprecated",
+      "path": "PooToolsSource/DebugNetwork/PTHttpModel.swift",
       "line": 33,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
@@ -527,35 +670,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Debug/PTDevFunction.swift:34:gobalWebImageLoadOption",
-      "path": "PooToolsSource/Debug/PTDevFunction.swift",
-      "line": 34,
-      "symbol": "gobalWebImageLoadOption",
-      "replacement": "webImageLoadOptions",
-      "classification": "ALIAS",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/DebugNetwork/PTHttpModel.swift:29:@available deprecated",
-      "path": "PooToolsSource/DebugNetwork/PTHttpModel.swift",
-      "line": 29,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/DebugNetwork/PTNetworkWatcherCell.swift:69:@available deprecated",
+      "id": "PooToolsSource/DebugNetwork/PTNetworkWatcherCell.swift:73:@available deprecated",
       "path": "PooToolsSource/DebugNetwork/PTNetworkWatcherCell.swift",
-      "line": 69,
+      "line": 73,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4427,9 +4544,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:547:@available deprecated",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 547,
+      "id": "PooToolsSource/IAP/PTIAPManager.swift:28:@available deprecated",
+      "path": "PooToolsSource/IAP/PTIAPManager.swift",
+      "line": 28,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4440,9 +4557,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:598:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:575:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 598,
+      "line": 575,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4453,9 +4570,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:627:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:626:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 627,
+      "line": 626,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4466,9 +4583,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:658:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:655:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 658,
+      "line": 655,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4479,48 +4596,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:660:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:686:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 660,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:666:@available deprecated",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 666,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:680:@available deprecated",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 680,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:682:@available deprecated",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 682,
+      "line": 686,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4544,9 +4622,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:727:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:694:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 727,
+      "line": 694,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4557,9 +4635,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:739:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:708:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 739,
+      "line": 708,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4570,9 +4648,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:754:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:710:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 754,
+      "line": 710,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4583,9 +4661,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:769:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:716:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 769,
+      "line": 716,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4596,9 +4674,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:786:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:755:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 786,
+      "line": 755,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4609,9 +4687,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:798:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:767:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 798,
+      "line": 767,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4622,9 +4700,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:818:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:782:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 818,
+      "line": 782,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4635,9 +4713,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:833:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:797:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 833,
+      "line": 797,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4648,9 +4726,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:850:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:814:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 850,
+      "line": 814,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4661,9 +4739,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:867:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:826:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 867,
+      "line": 826,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4674,9 +4752,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:888:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:846:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 888,
+      "line": 846,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4687,9 +4765,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:903:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:861:@available deprecated",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 903,
+      "line": 861,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4700,9 +4778,100 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Inspector/InspectorElementProperty.swift:123:@available deprecated",
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:878:@available deprecated",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 878,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:895:@available deprecated",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 895,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:916:@available deprecated",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 916,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/ImagePicker/PTImagePicker.swift:931:@available deprecated",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 931,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Input/HoshiTextField.swift:253:@available deprecated",
+      "path": "PooToolsSource/Input/HoshiTextField.swift",
+      "line": 253,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Input/PTFloatingPlaseholderTextField.swift:89:@available deprecated",
+      "path": "PooToolsSource/Input/PTFloatingPlaseholderTextField.swift",
+      "line": 89,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Input/TextFieldEffects.swift:153:@available deprecated",
+      "path": "PooToolsSource/Input/TextFieldEffects.swift",
+      "line": 153,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/Inspector/InspectorElementProperty.swift:126:@available deprecated",
       "path": "PooToolsSource/Inspector/InspectorElementProperty.swift",
-      "line": 123,
+      "line": 126,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4713,9 +4882,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Inspector/InspectorElementProperty.swift:9:@available deprecated",
+      "id": "PooToolsSource/Inspector/InspectorElementProperty.swift:12:@available deprecated",
       "path": "PooToolsSource/Inspector/InspectorElementProperty.swift",
-      "line": 9,
+      "line": 12,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4726,9 +4895,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift:9:@available deprecated",
+      "id": "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift:12:@available deprecated",
       "path": "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift",
-      "line": 9,
+      "line": 12,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4739,9 +4908,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Inspector/RootViewControllerProtocol.swift:11:@available deprecated",
+      "id": "PooToolsSource/Inspector/RootViewControllerProtocol.swift:14:@available deprecated",
       "path": "PooToolsSource/Inspector/RootViewControllerProtocol.swift",
-      "line": 11,
+      "line": 14,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4752,9 +4921,22 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/LocalConsole/ResizeController.swift:602:@available deprecated",
+      "id": "PooToolsSource/LocalConsole/ResizeController.swift:609:@available deprecated",
       "path": "PooToolsSource/LocalConsole/ResizeController.swift",
-      "line": 602,
+      "line": 609,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift:101:@available deprecated",
+      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
+      "line": 101,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4804,22 +4986,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift:101:@available deprecated",
-      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
-      "line": 101,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/NetWork/Network.swift:303:@available deprecated",
+      "id": "PooToolsSource/NetWork/Network.swift:301:@available deprecated",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 303,
+      "line": 301,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4830,9 +4999,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/Network.swift:312:@available deprecated",
+      "id": "PooToolsSource/NetWork/Network.swift:310:@available deprecated",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 312,
+      "line": 310,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4843,9 +5012,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/Network.swift:323:@available deprecated",
+      "id": "PooToolsSource/NetWork/Network.swift:321:@available deprecated",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 323,
+      "line": 321,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4856,9 +5025,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/Network.swift:373:@available deprecated",
+      "id": "PooToolsSource/NetWork/Network.swift:371:@available deprecated",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 373,
+      "line": 371,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4869,9 +5038,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/Network.swift:378:@available deprecated",
+      "id": "PooToolsSource/NetWork/Network.swift:376:@available deprecated",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 378,
+      "line": 376,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4882,9 +5051,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:222:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:253:@available deprecated",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 222,
+      "line": 253,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4895,9 +5064,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:223:netRequsetTime",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:254:netRequsetTime",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 223,
+      "line": 254,
       "symbol": "netRequsetTime",
       "replacement": "requestTimeout",
       "classification": "ALIAS",
@@ -4908,9 +5077,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:228:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:259:@available deprecated",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 228,
+      "line": 259,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4921,9 +5090,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:229:downloadRequsetTime",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:260:downloadRequsetTime",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 229,
+      "line": 260,
       "symbol": "downloadRequsetTime",
       "replacement": "downloadRequestTimeout",
       "classification": "ALIAS",
@@ -4934,9 +5103,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:234:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:265:@available deprecated",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 234,
+      "line": 265,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4947,9 +5116,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:240:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:271:@available deprecated",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 240,
+      "line": 271,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -4960,22 +5129,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:246:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:277:@available deprecated",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 246,
-      "symbol": "@available deprecated",
-      "replacement": "docs/migration/MIGRATION_6.md",
-      "classification": "DEPRECATED_API",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/NetWork/NetworkTypes.swift:80:@available deprecated",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 80,
+      "line": 277,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5012,9 +5168,61 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PToolsCore/PTCoreValueTypes.swift:165:@available deprecated",
+      "id": "PooToolsSource/NetWork/NetworkTypes.swift:80:@available deprecated",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 80,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift:307:@available deprecated",
+      "path": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift",
+      "line": 307,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift:314:@available deprecated",
+      "path": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift",
+      "line": 314,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift:321:@available deprecated",
+      "path": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift",
+      "line": 321,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/PToolsCore/PTCoreValueTypes.swift:180:@available deprecated",
       "path": "PooToolsSource/PToolsCore/PTCoreValueTypes.swift",
-      "line": 165,
+      "line": 180,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5025,9 +5233,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PToolsForm/PTForm.swift:910:@available deprecated",
+      "id": "PooToolsSource/PToolsForm/PTForm.swift:1087:@available deprecated",
       "path": "PooToolsSource/PToolsForm/PTForm.swift",
-      "line": 910,
+      "line": 1087,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5038,9 +5246,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PToolsForm/PTForm.swift:923:@available deprecated",
+      "id": "PooToolsSource/PToolsForm/PTForm.swift:1093:@available deprecated",
       "path": "PooToolsSource/PToolsForm/PTForm.swift",
-      "line": 923,
+      "line": 1093,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5077,9 +5285,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:25:@available deprecated",
-      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 25,
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:512:@available deprecated",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 512,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5090,9 +5298,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:338:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:1038:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 338,
+      "line": 1038,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5103,9 +5311,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:353:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:26:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 353,
+      "line": 26,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5116,9 +5324,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:420:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:444:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 420,
+      "line": 444,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5129,9 +5337,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:427:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:459:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 427,
+      "line": 459,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5142,9 +5350,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:563:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:526:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 563,
+      "line": 526,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5155,9 +5363,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:647:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:533:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 647,
+      "line": 533,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5168,9 +5376,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:702:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:728:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 702,
+      "line": 728,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5181,9 +5389,22 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:815:@available deprecated",
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:812:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 815,
+      "line": 812,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift:867:@available deprecated",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 867,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5220,9 +5441,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift:36:@available deprecated",
+      "id": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift:39:@available deprecated",
       "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 36,
+      "line": 39,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5233,9 +5454,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/SegmentControl/PTMainSegmentCell.swift:530:@available deprecated",
+      "id": "PooToolsSource/SegmentControl/PTMainSegmentCell.swift:523:@available deprecated",
       "path": "PooToolsSource/SegmentControl/PTMainSegmentCell.swift",
-      "line": 530,
+      "line": 523,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
@@ -5340,6 +5561,19 @@
       "id": "PooToolsSource/SegmentControl/PTSegmentedTypes.swift:26:@available deprecated",
       "path": "PooToolsSource/SegmentControl/PTSegmentedTypes.swift",
       "line": 26,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/SignView/PTSignView.swift:165:@available deprecated",
+      "path": "PooToolsSource/SignView/PTSignView.swift",
+      "line": 165,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",
