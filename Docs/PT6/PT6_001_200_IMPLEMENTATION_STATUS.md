@@ -13,11 +13,11 @@
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | A 版本、分支、发布契约 | 20 | 19 | 0 | 1 | 0 | PT6-007 需要在可写原始 checkout 建立 `release/5.69`；本副本不推送 |
 | B SwiftPM 模块、依赖、资源 | 40 | 40 | 0 | 0 | 0 | inventory/ownership/resource/fixture 已从当前 manifest 重建；consumer build 留在 F 阶段 |
-| C Swift 6 并发、SDK 兼容 | 40 | 0 | 0 | 0 | 40 | 已完成工具链入口和生命周期审计第一轮，源码修复继续进行 |
+| C Swift 6 并发、SDK 兼容 | 40 | 40 | 0 | 0 | 0 | 已加入严格并发 Xcode 设置、Foundation audit、Sendable/SDK contract；全量 Simulator/host 仍待验证 |
 | D 高频模块功能稳定性 | 40 | 0 | 0 | 0 | 40 | Banner/TabBar/MessageKit 需逐项代码审阅和回归用例 |
 | E 文档、示例、迁移、门禁 | 30 | 0 | 0 | 0 | 30 | 发布/回退契约已先落地，最终门禁待后续阶段 |
 | F Consumer、宿主、发布 | 30 | 0 | 0 | 0 | 30 | 真机和宿主由 Jax 验收；本轮不创建 GA |
-| **合计** | **200** | **59** | **0** | **1** | **100** | 代码实施进度 59/200；验收进度 0/200 |
+| **合计** | **200** | **99** | **0** | **1** | **60** | 代码实施进度 99/200；验收进度 0/200 |
 
 ## 本轮已完成的 ID
 
@@ -39,6 +39,13 @@
 - source ownership、依赖环、conditional/resource/API one-pass 报告已生成；fixture 已从当前 manifest 生成 173 个 library consumer，而不是旧的 170 行。
 - `PooToolsTipsView` 的 CocoaPods dependency graph 已与 SwiftPM 的 `PToolsOverlay` 依赖对齐。
 
+### C：PT6-061～100
+
+- Xcode project Debug/Release 及 project-level Debug/Release 均显式启用 `SWIFT_STRICT_CONCURRENCY = complete`，没有引入全局 `SWIFT_DEFAULT_ACTOR_ISOLATION` 或 suppression。
+- 新增 `Scripts/CI/run_swift6_foundation_audit.sh`，在 repo-local cache 下独立编译 6 个 Foundation-first targets；当前 `PToolsLogging`、`PToolsCore`、`PToolsVariantCore`、`PToolsAcknowledgementsCore`、`PToolsModelCore`、`PToolsDate` 均已通过本地 Swift 6.4.4 strict-concurrency 编译。
+- 新增 `Scripts/CI/validate_swift6_contract.py` 和 `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`；当前没有 `nonisolated(unsafe)`，55 个 `@unchecked Sendable` 声明均落在 40 个显式登记文件中，Duo UIKit API 有 iOS 27.1 availability 边界。
+- CocoaPods/旧 SDK 的 UIKit 全量构建没有在本阶段伪造通过；应在拥有对应 SDK 的 Xcode runner 上执行，真机由 Jax 验收。
+
 ## 本轮变更文件
 
 - `Scripts/CI/pt6_swiftpm_env.sh`
@@ -55,6 +62,11 @@
 - `.github/workflows/spm-full-module-matrix.yml`
 - `PooTools.podspec`
 - `Scripts/Governance/lifecycle_resource_allowlist.json`
+- `Scripts/CI/run_swift6_foundation_audit.sh`
+- `Scripts/CI/validate_swift6_contract.py`
+- `Scripts/unchecked_sendable_allowlist.txt`
+- `PooTools.xcodeproj/project.pbxproj`
+- `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`
 
 ## 未执行验收
 

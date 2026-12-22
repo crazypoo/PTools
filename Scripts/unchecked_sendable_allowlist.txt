@@ -47,6 +47,10 @@ PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift
 PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift
 PooToolsSource/VideoEditor/VideoConverter.swift
 PooToolsSource/Vision/PTVision.swift
+# Vision's CGImage is an immutable worker snapshot; callers receive value-like detection results and never mutate the image box.
+# La CGImage de Vision es una instantánea inmutable del worker; los resultados expuestos son valores y la caja nunca se modifica.
+# Vision 的 CGImage 是不可变 worker 快照；对外返回值类型结果，包装器不会被修改。
+PooToolsSource/Vision/PTVisionRectangleDetection.swift
 
 # compatibility-boundary: legacy framework, runtime and callback adapters
 PooToolsSource/Calendar/PTEventOnCalendar.swift
@@ -64,6 +68,10 @@ PooToolsSource/Core/OSSVoice.swift
 # UIKit 的同步 Objective-C 转发会立即返回系统 responder
 PooToolsSource/DebugCrash/PTCrashHandler.swift
 PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift
+# TLS pin delegate: immutable certificate digest plus NSLock-protected rejection state cross a URLSession delegate boundary.
+# Delegate TLS pin: digesto de certificado inmutable y estado de rechazo protegido por NSLock cruzan el límite de URLSession.
+# TLS pin 委托：不可变证书摘要与 NSLock 保护的拒绝状态跨越 URLSession 委托边界。
+PooToolsSource/DebugStudioBridge/PTStudioTransport.swift
 PooToolsSource/Inspector/MainThreadOperation.swift
 PooToolsSource/Inspector/MainThreadAsyncOperation.swift
 PooToolsSource/MXMetricKitManager/MetricsManager.swift
