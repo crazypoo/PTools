@@ -1376,6 +1376,17 @@
     }
   },
   {
+    "name": "PooToolsFlag",
+    "targets": [
+      "ptools"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
     "name": "PooToolsGuide",
     "targets": [
       "PooToolsGuide"
@@ -1632,6 +1643,17 @@
     "name": "PooToolsNetworkSpeedTest",
     "targets": [
       "PooToolsNetworkSpeedTest"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
+    "name": "PooToolsNotificationBanner",
+    "targets": [
+      "PooToolsBanner"
     ],
     "type": {
       "library": [
@@ -1929,6 +1951,17 @@
     "name": "PooToolsStepper",
     "targets": [
       "PooToolsStepper"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
+    "name": "PooToolsTabbar",
+    "targets": [
+      "ptools"
     ],
     "type": {
       "library": [

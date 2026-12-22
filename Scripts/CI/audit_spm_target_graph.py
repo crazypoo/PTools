@@ -14,6 +14,10 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from pt6_swiftpm import swift_package_command
+
 
 def run_json(command: list[str], cwd: Path) -> dict[str, Any]:
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True)
@@ -106,8 +110,8 @@ def main() -> int:
     inventory = output / "inventory"
     inventory.mkdir(parents=True, exist_ok=True)
 
-    manifest = run_json(["swift", "package", "dump-package"], root)
-    description = run_json(["swift", "package", "describe", "--type", "json"], root)
+    manifest = run_json(swift_package_command(root, "dump-package"), root)
+    description = run_json(swift_package_command(root, "describe", "--type", "json"), root)
     described_targets = {target["name"]: target for target in description.get("targets", [])}
     manifest_targets = {target["name"]: target for target in manifest.get("targets", [])}
 

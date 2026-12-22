@@ -1533,6 +1533,10 @@ Pod::Spec.new do |s|
     
     s.subspec 'TipsView' do |subspec|
         subspec.dependency 'PooTools/Core'
+        # PT6-005: PTTipsOverlayIntegration returns PTOverlayHandle and uses
+        # PTOverlayHost/PTAnchorResolver; keep CocoaPods' dependency graph in
+        # parity with the SwiftPM PooToolsTipsView target.
+        subspec.dependency 'PooTools/Overlay'
         subspec.source_files = 'PooToolsSource/TipsView/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
             "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_TIPSVIEW POOTOOLS_COCOAPODS"

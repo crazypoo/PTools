@@ -6,6 +6,7 @@
 set -uo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 require_build=0
 product_filter=""
 changed_only=0

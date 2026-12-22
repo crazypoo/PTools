@@ -6,6 +6,7 @@
 set -uo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 mode="inventory-only"
 configurations="Debug,Release"
 product=""
@@ -35,9 +36,9 @@ version="$(tr -d '[:space:]' < VERSION)"
 } > "$onepass/environment.txt"
 
 set +e
-swift package dump-package > "$onepass/manifest.json"
+pt6_swift_package dump-package > "$onepass/manifest.json"
 manifest_rc=$?
-swift package describe --type json > "$onepass/package-description.json"
+pt6_swift_package describe --type json > "$onepass/package-description.json"
 describe_rc=$?
 python3 Scripts/CI/audit_spm_target_graph.py --strict
 graph_rc=$?
@@ -49,7 +50,7 @@ python3 Scripts/CI/audit_spm_resources.py
 resources_rc=$?
 python3 Scripts/CI/audit_spm_api_surface.py --strict
 api_rc=$?
-python3 Scripts/CI/generate_spm_consumer_fixtures.py
+python3 Scripts/CI/generate_spm_consumer_fixtures.py --manifest-json "$onepass/manifest.json"
 fixture_rc=$?
 ruby Scripts/CI/generate_spm_consumer_host.rb
 host_rc=$?

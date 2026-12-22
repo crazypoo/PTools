@@ -1,0 +1,7 @@
+version=5.69.0
+sha=408f26a289acd1c11b5d830ced898b2482c8c88e
+xcode=Xcode 27.3
+xcode=Build version 27C47
+swift=Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+ios_simulator_sdk=27.3
+host=Darwin Hola.local 27.4.0 Darwin Kernel Version 27.4.0: Fri Dec  4 23:57:25 PST 2026; root:xnu-13432.80.42~45/RELEASE_ARM64_T8103 arm64

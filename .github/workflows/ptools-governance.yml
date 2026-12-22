@@ -21,4 +21,6 @@ jobs:
       - name: Run governance gate
         run: bash Scripts/CI/check_5_56_1_governance.sh
       - name: Validate SwiftPM manifest
-        run: swift package dump-package > /dev/null
+        run: |
+          source Scripts/CI/pt6_swiftpm_env.sh
+          pt6_swift_package dump-package > /dev/null

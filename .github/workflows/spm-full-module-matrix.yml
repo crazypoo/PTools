@@ -20,7 +20,8 @@ jobs:
         if: always()
         with:
           name: ptools-spm-inventory
-          path: report/spm/onepass
+          path: report
+          if-no-files-found: error
 
   consumer-matrix:
     needs: inventory
@@ -33,9 +34,8 @@ jobs:
         if: always()
         with:
           name: ptools-spm-consumer-matrix
-          path: |
-            report/spm/onepass
-            report/spm/spm_product_matrix.csv
+          path: report
+          if-no-files-found: error
 
   gate:
     if: always()

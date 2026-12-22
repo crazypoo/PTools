@@ -1,0 +1,11 @@
+issue_id,issue,dependent_target,status,source_sha,debug_evidence,release_evidence,device_evidence,runtime_smoke
+SPM-P0-001,BioID direct KeyChain ownership/import,PooToolsBioID,fixed-source-and-manifest,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-P0-002,ScrollBanner direct PageControl ownership/import,PooToolsScrollBanner,fixed-source-import,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-003,GlobalVideoExts replacement,PooToolsMediaViewer,fixed-in-5.65.6,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-004,PTRichText ownership,PToolsUIFoundation,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-005,PTSceneContext ownership,ptools,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-006,PTActionTask ownership,ptools,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-007,PTClampedPropertyWrapper ownership,ptools,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-008,DevMaskColor/HSL ownership,ptools,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-009,Banner/Vision ownership,PooToolsBanner;PooToolsVision,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
+SPM-R-010,WhatsNewsKit ownership,PooToolsWhatsNewsKit,static-review,working-tree,pending-consumer-matrix,pending-consumer-matrix,not-available-in-PTools-repository,external-BaboBuy-host-required
