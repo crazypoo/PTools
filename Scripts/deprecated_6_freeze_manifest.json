@@ -7,6 +7,19 @@
   ],
   "entries": [
     {
+      "id": "PooToolsSource/AESAndDES/PTDataEncryption.swift:49:@available deprecated",
+      "path": "PooToolsSource/AESAndDES/PTDataEncryption.swift",
+      "line": 49,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
       "id": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106:@available deprecated",
       "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
       "line": 106,
@@ -4921,6 +4934,19 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
+      "id": "PooToolsSource/KeyChain/PTKeyChain.swift:27:@available deprecated",
+      "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
+      "line": 27,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
       "id": "PooToolsSource/LocalConsole/ResizeController.swift:609:@available deprecated",
       "path": "PooToolsSource/LocalConsole/ResizeController.swift",
       "line": 609,
@@ -5285,6 +5311,19 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
+      "id": "PooToolsSource/PToolsStorage/PTStorage.swift:173:@available deprecated",
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 173,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
       "id": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:512:@available deprecated",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
       "line": 512,
@@ -5574,6 +5613,32 @@
       "id": "PooToolsSource/SignView/PTSignView.swift:165:@available deprecated",
       "path": "PooToolsSource/SignView/PTSignView.swift",
       "line": 165,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/SocketKit/PTSocketManager.swift:31:@available deprecated",
+      "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
+      "line": 31,
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
+      "status": "KEEP_UNTIL_6_0",
+      "firstDeprecated": "5.x",
+      "removeIn": "6.0.0",
+      "internalUsage": "tracked_by_source_scan",
+      "migrationEvidence": "docs/migration/MIGRATION_6.md"
+    },
+    {
+      "id": "PooToolsSource/SocketKit/PTSocketManager.swift:39:@available deprecated",
+      "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
+      "line": 39,
       "symbol": "@available deprecated",
       "replacement": "docs/migration/MIGRATION_6.md",
       "classification": "DEPRECATED_API",

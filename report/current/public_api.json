@@ -4,8 +4,8 @@
   "abi_claim": false,
   "generated_from": "PooToolsSource/**/*.swift",
   "generator": "Scripts/report_public_api.rb",
-  "source_revision": "d041a548a7e4e789f208a7ea4d7ff874935f54b4",
-  "generated_at": "2026-12-22T16:34:16Z",
+  "source_revision": "6d5dc15ebd01a75a767c7eb47bc5ca0f5d024a7d",
+  "generated_at": "2026-12-22T16:48:49Z",
   "declarations": [
     {
       "key": "PooToolsSource/AESAndDES/PTDataEncryption.swift|public|enum|public enum PTEncryptionError: LocalizedError",
@@ -26,7 +26,7 @@
     {
       "key": "PooToolsSource/AESAndDES/PTDataEncryption.swift|public|class|public class PTDataEncryption",
       "path": "PooToolsSource/AESAndDES/PTDataEncryption.swift",
-      "line": 44,
+      "line": 51,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTDataEncryption {"
@@ -38138,7 +38138,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class PTKeyChain: NSObject",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 27,
+      "line": 28,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTKeyChain: NSObject {"
@@ -38146,7 +38146,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfo(service: NSString,",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 34,
+      "line": 35,
       "access": "public",
       "kind": "class",
       "declaration": "public class func saveAccountInfo(service: NSString,"
@@ -38154,7 +38154,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfoCallback(service: NSString,",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 75,
+      "line": 76,
       "access": "public",
       "kind": "class",
       "declaration": "public class func saveAccountInfoCallback(service: NSString,"
@@ -38162,7 +38162,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getPassword(service: NSString,",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 84,
+      "line": 85,
       "access": "public",
       "kind": "class",
       "declaration": "public class func getPassword(service: NSString,"
@@ -38170,7 +38170,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getAccountInfo(service: NSString) -> [[String: String]]",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 115,
+      "line": 116,
       "access": "public",
       "kind": "class",
       "declaration": "public class func getAccountInfo(service: NSString) -> [[String: String]] {"
@@ -38178,7 +38178,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func deleteAccountInfo(service: NSString,",
       "path": "PooToolsSource/KeyChain/PTKeyChain.swift",
-      "line": 149,
+      "line": 150,
       "access": "public",
       "kind": "class",
       "declaration": "public class func deleteAccountInfo(service: NSString,"
@@ -38216,17 +38216,25 @@
       "declaration": "public let synchronizable: Bool"
     },
     {
-      "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false)",
+      "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let accessGroup: String?",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 27,
+      "line": 24,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let accessGroup: String?"
+    },
+    {
+      "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)",
+      "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
+      "line": 29,
       "access": "public",
       "kind": "init",
-      "declaration": "public init(service: String, account: String, synchronizable: Bool = false) {"
+      "declaration": "public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) {"
     },
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: Sendable",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 37,
+      "line": 40,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTKeychainService: Sendable {"
@@ -38234,7 +38242,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 40,
+      "line": 43,
       "access": "public",
       "kind": "init",
       "declaration": "public init() {}"
@@ -38242,7 +38250,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 43,
+      "line": 46,
       "access": "public",
       "kind": "func",
       "declaration": "public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
@@ -38250,7 +38258,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 60,
+      "line": 76,
       "access": "public",
       "kind": "func",
       "declaration": "public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {"
@@ -38258,7 +38266,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 75,
+      "line": 95,
       "access": "public",
       "kind": "func",
       "declaration": "public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
@@ -85650,23 +85658,23 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTKeychainStorage: PTStorageBackend",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 122,
+      "line": 121,
       "access": "public",
       "kind": "actor",
       "declaration": "public actor PTKeychainStorage: PTStorageBackend {"
     },
     {
-      "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(service: String)",
+      "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(service: String, accessGroup: String? = nil)",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
       "line": 125,
       "access": "public",
       "kind": "init",
-      "declaration": "public init(service: String) {"
+      "declaration": "public init(service: String, accessGroup: String? = nil) {"
     },
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 129,
+      "line": 130,
       "access": "public",
       "kind": "func",
       "declaration": "public func data(for key: String) async throws -> Data? {"
@@ -85674,7 +85682,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 136,
+      "line": 148,
       "access": "public",
       "kind": "func",
       "declaration": "public func set(_ data: Data, for key: String) async throws {"
@@ -85682,7 +85690,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 146,
+      "line": 156,
       "access": "public",
       "kind": "func",
       "declaration": "public func removeValue(for key: String) async throws {"
@@ -85690,7 +85698,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|typealias|public typealias PTKeychainStorageAdapter = PTKeychainStorage",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 160,
+      "line": 174,
       "access": "public",
       "kind": "typealias",
       "declaration": "public typealias PTKeychainStorageAdapter = PTKeychainStorage"
@@ -85698,7 +85706,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTCompositeStorage: PTStorageBackend",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 162,
+      "line": 176,
       "access": "public",
       "kind": "actor",
       "declaration": "public actor PTCompositeStorage: PTStorageBackend {"
@@ -85706,7 +85714,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil)",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 167,
+      "line": 181,
       "access": "public",
       "kind": "init",
       "declaration": "public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil) {"
@@ -85714,7 +85722,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 172,
+      "line": 186,
       "access": "public",
       "kind": "func",
       "declaration": "public func data(for key: String) async throws -> Data? {"
@@ -85722,7 +85730,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 177,
+      "line": 191,
       "access": "public",
       "kind": "func",
       "declaration": "public func set(_ data: Data, for key: String) async throws {"
@@ -85730,7 +85738,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 181,
+      "line": 195,
       "access": "public",
       "kind": "func",
       "declaration": "public func removeValue(for key: String) async throws {"
@@ -85738,7 +85746,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTStorage",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 187,
+      "line": 201,
       "access": "public",
       "kind": "actor",
       "declaration": "public actor PTStorage {"
@@ -85746,7 +85754,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|let|public let namespace: PTStorageNamespace",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 189,
+      "line": 203,
       "access": "public",
       "kind": "let",
       "declaration": "public let namespace: PTStorageNamespace"
@@ -85754,7 +85762,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage())",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 193,
+      "line": 207,
       "access": "public",
       "kind": "init",
       "declaration": "public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage()) {"
@@ -85762,7 +85770,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value?",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 198,
+      "line": 212,
       "access": "public",
       "kind": "func",
       "declaration": "public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? {"
@@ -85770,7 +85778,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 208,
+      "line": 222,
       "access": "public",
       "kind": "func",
       "declaration": "public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws {"
@@ -85778,7 +85786,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 218,
+      "line": 232,
       "access": "public",
       "kind": "func",
       "declaration": "public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable {"
@@ -85786,7 +85794,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 222,
+      "line": 236,
       "access": "public",
       "kind": "func",
       "declaration": "public func data(for key: String) async throws -> Data? {"
@@ -85794,7 +85802,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 226,
+      "line": 240,
       "access": "public",
       "kind": "func",
       "declaration": "public func set(_ data: Data, for key: String) async throws {"
@@ -85802,7 +85810,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove(for key: String) async throws",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 231,
+      "line": 245,
       "access": "public",
       "kind": "func",
       "declaration": "public func remove(for key: String) async throws {"
@@ -85810,7 +85818,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func values(for key: String) async throws -> AsyncStream<Data?>",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 236,
+      "line": 250,
       "access": "public",
       "kind": "func",
       "declaration": "public func values(for key: String) async throws -> AsyncStream<Data?> {"
@@ -85818,7 +85826,7 @@
     {
       "key": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 248,
+      "line": 262,
       "access": "public",
       "kind": "func",
       "declaration": "public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {"
@@ -106706,7 +106714,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|protocol|public protocol PTSocketManagerDelegate: AnyObject, Sendable",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 32,
+      "line": 33,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTSocketManagerDelegate: AnyObject, Sendable {"
@@ -106714,7 +106722,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|class|public final class PTSocketManager: NSObject",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 39,
+      "line": 41,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTSocketManager: NSObject {"
@@ -106722,7 +106730,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var maxReConnectCount: Int",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 51,
+      "line": 53,
       "access": "public",
       "kind": "var",
       "declaration": "public var maxReConnectCount: Int {"
@@ -106730,7 +106738,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var socketState: SocketConnectionState",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 56,
+      "line": 58,
       "access": "public",
       "kind": "var",
       "declaration": "public var socketState: SocketConnectionState { _socketState }"
@@ -106738,7 +106746,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var networkStatus: NetworkStatus",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 58,
+      "line": 60,
       "access": "public",
       "kind": "var",
       "declaration": "public var networkStatus: NetworkStatus {"
@@ -106746,7 +106754,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func addDelegate(_ delegate: PTSocketManagerDelegate)",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 80,
+      "line": 82,
       "access": "public",
       "kind": "func",
       "declaration": "public func addDelegate(_ delegate: PTSocketManagerDelegate) {"
@@ -106754,7 +106762,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func removeDelegate(_ delegate: PTSocketManagerDelegate)",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 84,
+      "line": 86,
       "access": "public",
       "kind": "func",
       "declaration": "public func removeDelegate(_ delegate: PTSocketManagerDelegate) {"
@@ -106762,7 +106770,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func socketSet(completion: @escaping @Sendable (Bool) -> Void)",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 88,
+      "line": 90,
       "access": "public",
       "kind": "func",
       "declaration": "public func socketSet(completion: @escaping @Sendable (Bool) -> Void) {"
@@ -106770,7 +106778,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func connect()",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 110,
+      "line": 112,
       "access": "public",
       "kind": "func",
       "declaration": "public func connect() {"
@@ -106778,7 +106786,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func disConnect(clearQueue: Bool = true)",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 122,
+      "line": 124,
       "access": "public",
       "kind": "func",
       "declaration": "public func disConnect(clearQueue: Bool = true) {"
@@ -106786,7 +106794,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func reConnect()",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 131,
+      "line": 133,
       "access": "public",
       "kind": "func",
       "declaration": "public func reConnect() {"
@@ -106794,7 +106802,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func sendMessage(_ msg: Sendable)",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 143,
+      "line": 145,
       "access": "public",
       "kind": "func",
       "declaration": "public func sendMessage(_ msg: Sendable) {"
@@ -106802,7 +106810,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func startHeartBeat()",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 156,
+      "line": 158,
       "access": "public",
       "kind": "func",
       "declaration": "public func startHeartBeat() {"
@@ -106810,7 +106818,7 @@
     {
       "key": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func stopHeartBeat()",
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 162,
+      "line": 164,
       "access": "public",
       "kind": "func",
       "declaration": "public func stopHeartBeat() {"

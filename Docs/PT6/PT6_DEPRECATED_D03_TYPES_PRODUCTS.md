@@ -24,5 +24,5 @@ D03（PT6-DEPRECATED-021～030）完成 canonical 类型、SwiftPM product/modul
 - legacy Network product/module：`PooToolsNetWork`，实现为 `@_exported import PooToolsNetwork`
 - internal `PooToolsSource` 不再直接 import `PooToolsNetWork`
 - `POOTOOLS_BILOGYID`、`POOTOOLS_ZIPARCHINE`、`POOTOOLS_MXMERRICKITMANAGER` 不再出现在 Package.swift 或 podspec 的 active compilation conditions 中
-- 公开 API 报告已按当前源码重建：`13916` 条 declaration 与 `13916` 条 classification 一一对应，`validate_public_api_freeze.py` 已通过
+- 公开 API 报告已按当前源码重建：`13917` 条 declaration 与 `13917` 条 classification 一一对应，`validate_public_api_freeze.py` 已通过
 

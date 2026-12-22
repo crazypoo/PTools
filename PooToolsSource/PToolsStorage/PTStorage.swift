@@ -113,50 +113,64 @@ public actor PTFileStorage: PTStorageBackend {
     }
 }
 
-// English: Use the existing PooTools KeyChain implementation as the single Security boundary.
-// Español: Usa la implementación existente de PooTools KeyChain como único límite de Security.
-// 中文：复用现有 PooTools KeyChain 实现，保证整个仓库只有一个 Security 边界。
-// English: Keep the historical actor as the single Keychain-backed implementation.
-// Español: Mantén el actor histórico como la única implementación respaldada por Keychain.
-// 中文：保留历史 actor 作为唯一的 Keychain 存储实现。
+// English: Use the canonical PTKeychainService boundary. The encoded payload
+// deliberately preserves PTKeyChain's historical storage format.
+// Español: Usa el límite canónico PTKeychainService. La carga codificada
+// conserva deliberadamente el formato histórico de PTKeyChain.
+// 中文：统一通过 canonical PTKeychainService 访问 Keychain，同时保留 PTKeyChain 历史数据格式。
 public actor PTKeychainStorage: PTStorageBackend {
     private let service: String
+    private let accessGroup: String?
 
-    public init(service: String) {
+    public init(service: String, accessGroup: String? = nil) {
         self.service = service
+        self.accessGroup = accessGroup
     }
 
     public func data(for key: String) async throws -> Data? {
         guard !service.isEmpty, !key.isEmpty else { throw PTStorageError.invalidKey }
-        guard let encoded = PTKeyChain.getPassword(service: service as NSString,
-                                                    account: key as NSString) else { return nil }
-        return Data(base64Encoded: encoded)
+        switch PTKeychainService.shared.data(for: keychainQuery(for: key)) {
+        case .success(let stored?):
+            guard let encoded = String(data: stored, encoding: .utf8),
+                  let decoded = Data(base64Encoded: encoded) else {
+                // Keep a defensive raw-data fallback for records written by a
+                // future canonical backend instead of silently losing a value.
+                return stored
+            }
+            return decoded
+        case .success(nil):
+            return nil
+        case .failure:
+            throw PTStorageError.unavailable
+        }
     }
 
     public func set(_ data: Data, for key: String) async throws {
         guard !service.isEmpty, !key.isEmpty else { throw PTStorageError.invalidKey }
-        let encoded = data.base64EncodedString()
-        guard PTKeyChain.saveAccountInfo(service: service as NSString,
-                                         account: key as NSString,
-                                         password: encoded as NSString) else {
+        let encoded = Data(data.base64EncodedString().utf8)
+        if case .failure = PTKeychainService.shared.set(encoded, for: keychainQuery(for: key)) {
             throw PTStorageError.unavailable
         }
     }
 
     public func removeValue(for key: String) async throws {
         guard !service.isEmpty, !key.isEmpty else { throw PTStorageError.invalidKey }
-        var deleted = false
-        PTKeyChain.deleteAccountInfo(service: service as NSString,
-                                     account: key as NSString) { success, status in
-            deleted = success || status == .itemNotFound
+        if case .failure = PTKeychainService.shared.remove(keychainQuery(for: key)) {
+            throw PTStorageError.unavailable
         }
-        guard deleted else { throw PTStorageError.unavailable }
+    }
+
+    private func keychainQuery(for key: String) -> PTKeychainQuery {
+        PTKeychainQuery(service: service,
+                        account: key,
+                        accessGroup: accessGroup)
     }
 }
 
 // English: Expose the canonical adapter spelling without creating a second Security implementation.
 // Español: Expone el nombre canónico del adaptador sin crear una segunda implementación de Security.
 // 中文：暴露规范的适配器名称，但不创建第二套 Security 实现。
+@available(*, deprecated, renamed: "PTKeychainStorage")
 public typealias PTKeychainStorageAdapter = PTKeychainStorage
 
 public actor PTCompositeStorage: PTStorageBackend {

@@ -3,8 +3,8 @@ AUTO-GENERATED FILE.
 DO NOT EDIT MANUALLY.
 
 Generator: Scripts/report_public_api.rb
-Source revision: d041a548a7e4e789f208a7ea4d7ff874935f54b4
-Generated at: 2026-12-22T16:34:16Z
+Source revision: 6d5dc15ebd01a75a767c7eb47bc5ca0f5d024a7d
+Generated at: 2026-12-22T16:48:49Z
 -->
 
 # PTools 当前公开 API 清单
@@ -15,7 +15,7 @@ Generated at: 2026-12-22T16:34:16Z
 | --- | --- | --- | --- |
 | PooToolsSource/AESAndDES/PTDataEncryption.swift:23 | enum | public | public enum PTEncryptionError: LocalizedError { |
 | PooToolsSource/AESAndDES/PTDataEncryption.swift:31 | var | public | public var errorDescription: String? { |
-| PooToolsSource/AESAndDES/PTDataEncryption.swift:44 | class | public | public class PTDataEncryption { |
+| PooToolsSource/AESAndDES/PTDataEncryption.swift:51 | class | public | public class PTDataEncryption { |
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:18 | typealias | public | public typealias PTActionSheetCallback = (_ sheet:PTActionSheetController) -> Void |
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:19 | typealias | public | public typealias PTActionSheetIndexCallback = (_ sheet:PTActionSheetController, _ index:Int,_ title:String) -> Void |
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:21 | class | public | public class PTActionCell:UIView { |
@@ -4779,22 +4779,23 @@ Generated at: 2026-12-22T16:34:16Z
 | PooToolsSource/KeyChain/PTKeyChain.swift:16 | enum | public | @objc public enum PTBiologyVerifyStatus: Int,Sendable { |
 | PooToolsSource/KeyChain/PTKeyChain.swift:23 | typealias | public | public typealias PTKeyChainBlock = (_ success: Bool) -> Void |
 | PooToolsSource/KeyChain/PTKeyChain.swift:24 | typealias | public | public typealias PTKeyChainStatusBlock = (_ success: Bool, _ status: PTBiologyVerifyStatus) -> Void |
-| PooToolsSource/KeyChain/PTKeyChain.swift:27 | class | public | public class PTKeyChain: NSObject { |
-| PooToolsSource/KeyChain/PTKeyChain.swift:34 | class | public | public class func saveAccountInfo(service: NSString, |
-| PooToolsSource/KeyChain/PTKeyChain.swift:75 | class | public | public class func saveAccountInfoCallback(service: NSString, |
-| PooToolsSource/KeyChain/PTKeyChain.swift:84 | class | public | public class func getPassword(service: NSString, |
-| PooToolsSource/KeyChain/PTKeyChain.swift:115 | class | public | public class func getAccountInfo(service: NSString) -> [[String: String]] { |
-| PooToolsSource/KeyChain/PTKeyChain.swift:149 | class | public | public class func deleteAccountInfo(service: NSString, |
+| PooToolsSource/KeyChain/PTKeyChain.swift:28 | class | public | public class PTKeyChain: NSObject { |
+| PooToolsSource/KeyChain/PTKeyChain.swift:35 | class | public | public class func saveAccountInfo(service: NSString, |
+| PooToolsSource/KeyChain/PTKeyChain.swift:76 | class | public | public class func saveAccountInfoCallback(service: NSString, |
+| PooToolsSource/KeyChain/PTKeyChain.swift:85 | class | public | public class func getPassword(service: NSString, |
+| PooToolsSource/KeyChain/PTKeyChain.swift:116 | class | public | public class func getAccountInfo(service: NSString) -> [[String: String]] { |
+| PooToolsSource/KeyChain/PTKeyChain.swift:150 | class | public | public class func deleteAccountInfo(service: NSString, |
 | PooToolsSource/KeyChain/PTKeychainService.swift:20 | struct | public | public struct PTKeychainQuery: Sendable, Hashable { |
 | PooToolsSource/KeyChain/PTKeychainService.swift:21 | let | public | public let service: String |
 | PooToolsSource/KeyChain/PTKeychainService.swift:22 | let | public | public let account: String |
 | PooToolsSource/KeyChain/PTKeychainService.swift:23 | let | public | public let synchronizable: Bool |
-| PooToolsSource/KeyChain/PTKeychainService.swift:27 | init | public | public init(service: String, account: String, synchronizable: Bool = false) { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:37 | class | public | public final class PTKeychainService: Sendable { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:40 | init | public | public init() {} |
-| PooToolsSource/KeyChain/PTKeychainService.swift:43 | func | public | public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:60 | func | public | public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:75 | func | public | public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:24 | let | public | public let accessGroup: String? |
+| PooToolsSource/KeyChain/PTKeychainService.swift:29 | init | public | public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:40 | class | public | public final class PTKeychainService: Sendable { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:43 | init | public | public init() {} |
+| PooToolsSource/KeyChain/PTKeychainService.swift:46 | func | public | public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:76 | func | public | public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:95 | func | public | public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:19 | enum | public | @objc public enum PTKeyboardType: Int { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:23 | typealias | public | public typealias PTNumberKeyBoardBackSpace = (_ keyboard: PTNumberKeyBoard) -> Void |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:24 | typealias | public | public typealias PTNumberKeyBoardReturnSTH = (_ keyboard: PTNumberKeyBoard, _ result: String) -> Void |
@@ -10718,28 +10719,28 @@ Generated at: 2026-12-22T16:34:16Z
 | PooToolsSource/PToolsStorage/PTStorage.swift:64 | func | public | public func data(for key: String) async throws -> Data? { |
 | PooToolsSource/PToolsStorage/PTStorage.swift:74 | func | public | public func set(_ data: Data, for key: String) async throws { |
 | PooToolsSource/PToolsStorage/PTStorage.swift:87 | func | public | public func removeValue(for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:122 | actor | public | public actor PTKeychainStorage: PTStorageBackend { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:125 | init | public | public init(service: String) { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:129 | func | public | public func data(for key: String) async throws -> Data? { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:136 | func | public | public func set(_ data: Data, for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:146 | func | public | public func removeValue(for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:160 | typealias | public | public typealias PTKeychainStorageAdapter = PTKeychainStorage |
-| PooToolsSource/PToolsStorage/PTStorage.swift:162 | actor | public | public actor PTCompositeStorage: PTStorageBackend { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:167 | init | public | public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil) { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:172 | func | public | public func data(for key: String) async throws -> Data? { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:177 | func | public | public func set(_ data: Data, for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:181 | func | public | public func removeValue(for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:187 | actor | public | public actor PTStorage { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:189 | let | public | public let namespace: PTStorageNamespace |
-| PooToolsSource/PToolsStorage/PTStorage.swift:193 | init | public | public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage()) { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:198 | func | public | public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:208 | func | public | public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:218 | func | public | public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:222 | func | public | public func data(for key: String) async throws -> Data? { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:226 | func | public | public func set(_ data: Data, for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:231 | func | public | public func remove(for key: String) async throws { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:236 | func | public | public func values(for key: String) async throws -> AsyncStream<Data?> { |
-| PooToolsSource/PToolsStorage/PTStorage.swift:248 | func | public | public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:121 | actor | public | public actor PTKeychainStorage: PTStorageBackend { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:125 | init | public | public init(service: String, accessGroup: String? = nil) { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:130 | func | public | public func data(for key: String) async throws -> Data? { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:148 | func | public | public func set(_ data: Data, for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:156 | func | public | public func removeValue(for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:174 | typealias | public | public typealias PTKeychainStorageAdapter = PTKeychainStorage |
+| PooToolsSource/PToolsStorage/PTStorage.swift:176 | actor | public | public actor PTCompositeStorage: PTStorageBackend { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:181 | init | public | public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil) { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:186 | func | public | public func data(for key: String) async throws -> Data? { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:191 | func | public | public func set(_ data: Data, for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:195 | func | public | public func removeValue(for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:201 | actor | public | public actor PTStorage { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:203 | let | public | public let namespace: PTStorageNamespace |
+| PooToolsSource/PToolsStorage/PTStorage.swift:207 | init | public | public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage()) { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:212 | func | public | public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:222 | func | public | public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:232 | func | public | public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:236 | func | public | public func data(for key: String) async throws -> Data? { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:240 | func | public | public func set(_ data: Data, for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:245 | func | public | public func remove(for key: String) async throws { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:250 | func | public | public func values(for key: String) async throws -> AsyncStream<Data?> { |
+| PooToolsSource/PToolsStorage/PTStorage.swift:262 | func | public | public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int { |
 | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:7 | struct | public | public struct PTStorageKey<Value: Codable & Sendable>: Hashable, Sendable { |
 | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:8 | let | public | public let rawValue: String |
 | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:10 | init | public | public init(_ rawValue: String) { |
@@ -13350,20 +13351,20 @@ Generated at: 2026-12-22T16:34:16Z
 | PooToolsSource/SocketKit/PTSocketManager.swift:21 | let | public | public let nWebSocketDidConnect = Notification.Name.ptWebSocketDidConnect |
 | PooToolsSource/SocketKit/PTSocketManager.swift:22 | let | public | public let nWebSocketDidDisconnect = Notification.Name.ptWebSocketDidDisconnect |
 | PooToolsSource/SocketKit/PTSocketManager.swift:24 | enum | public | public enum SocketConnectionState: Sendable { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:32 | protocol | public | public protocol PTSocketManagerDelegate: AnyObject, Sendable { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:39 | class | public | public final class PTSocketManager: NSObject { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:51 | var | public | public var maxReConnectCount: Int { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:56 | var | public | public var socketState: SocketConnectionState { _socketState } |
-| PooToolsSource/SocketKit/PTSocketManager.swift:58 | var | public | public var networkStatus: NetworkStatus { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:80 | func | public | public func addDelegate(_ delegate: PTSocketManagerDelegate) { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:84 | func | public | public func removeDelegate(_ delegate: PTSocketManagerDelegate) { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:88 | func | public | public func socketSet(completion: @escaping @Sendable (Bool) -> Void) { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:110 | func | public | public func connect() { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:122 | func | public | public func disConnect(clearQueue: Bool = true) { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:131 | func | public | public func reConnect() { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:143 | func | public | public func sendMessage(_ msg: Sendable) { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:156 | func | public | public func startHeartBeat() { |
-| PooToolsSource/SocketKit/PTSocketManager.swift:162 | func | public | public func stopHeartBeat() { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:33 | protocol | public | public protocol PTSocketManagerDelegate: AnyObject, Sendable { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:41 | class | public | public final class PTSocketManager: NSObject { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:53 | var | public | public var maxReConnectCount: Int { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:58 | var | public | public var socketState: SocketConnectionState { _socketState } |
+| PooToolsSource/SocketKit/PTSocketManager.swift:60 | var | public | public var networkStatus: NetworkStatus { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:82 | func | public | public func addDelegate(_ delegate: PTSocketManagerDelegate) { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:86 | func | public | public func removeDelegate(_ delegate: PTSocketManagerDelegate) { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:90 | func | public | public func socketSet(completion: @escaping @Sendable (Bool) -> Void) { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:112 | func | public | public func connect() { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:124 | func | public | public func disConnect(clearQueue: Bool = true) { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:133 | func | public | public func reConnect() { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:145 | func | public | public func sendMessage(_ msg: Sendable) { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:158 | func | public | public func startHeartBeat() { |
+| PooToolsSource/SocketKit/PTSocketManager.swift:164 | func | public | public func stopHeartBeat() { |
 | PooToolsSource/SocketKit/PTWebSocketClient.swift:14 | enum | public | public enum PTWebSocketState: Sendable, Equatable { |
 | PooToolsSource/SocketKit/PTWebSocketClient.swift:24 | enum | public | public enum PTWebSocketMessage: Sendable, Equatable { |
 | PooToolsSource/SocketKit/PTWebSocketClient.swift:29 | enum | public | public enum PTWebSocketCloseCode: Sendable, Equatable { |

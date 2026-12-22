@@ -21,13 +21,16 @@ public struct PTKeychainQuery: Sendable, Hashable {
     public let service: String
     public let account: String
     public let synchronizable: Bool
+    public let accessGroup: String?
 
     public init(service: String,
                 account: String,
-                synchronizable: Bool = false) {
+                synchronizable: Bool = false,
+                accessGroup: String? = nil) {
         self.service = service
         self.account = account
         self.synchronizable = synchronizable
+        self.accessGroup = accessGroup
     }
 }
 
@@ -42,41 +45,60 @@ public final class PTKeychainService: Sendable {
     @discardableResult
     public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
-        var lookup = baseQuery(for: query)
-        let status = SecItemCopyMatching(lookup as CFDictionary, nil)
 
-        if status == errSecSuccess {
-            let updateStatus = SecItemUpdate(lookup as CFDictionary,
-                                             [kSecValueData: value] as CFDictionary)
-            return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+        for candidate in queryCandidates(for: query) {
+            let status = SecItemCopyMatching(candidate as CFDictionary, nil)
+            if status == errSecSuccess {
+                let updateStatus = SecItemUpdate(candidate as CFDictionary,
+                                                 [kSecValueData: value] as CFDictionary)
+                return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+            }
+            if status != errSecItemNotFound {
+                return .failure(.osStatus(status))
+            }
         }
 
-        guard status == errSecItemNotFound else { return .failure(.osStatus(status)) }
+        var lookup = canonicalQuery(for: query)
         lookup[kSecValueData] = value
         let addStatus = SecItemAdd(lookup as CFDictionary, nil)
-        return addStatus == errSecSuccess ? .success(()) : .failure(.osStatus(addStatus))
+        if addStatus == errSecSuccess { return .success(()) }
+        guard addStatus == errSecDuplicateItem else { return .failure(.osStatus(addStatus)) }
+        for candidate in queryCandidates(for: query) {
+            if SecItemCopyMatching(candidate as CFDictionary, nil) == errSecSuccess {
+                let updateStatus = SecItemUpdate(candidate as CFDictionary,
+                                                 [kSecValueData: value] as CFDictionary)
+                return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+            }
+        }
+        return .failure(.osStatus(addStatus))
     }
 
     public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
-        var lookup = baseQuery(for: query)
-        lookup[kSecReturnData] = kCFBooleanTrue as Any
-        lookup[kSecMatchLimit] = kSecMatchLimitOne
+        for candidate in queryCandidates(for: query) {
+            var lookup = candidate
+            lookup[kSecReturnData] = kCFBooleanTrue as Any
+            lookup[kSecMatchLimit] = kSecMatchLimitOne
 
-        var item: CFTypeRef?
-        let status = SecItemCopyMatching(lookup as CFDictionary, &item)
-        if status == errSecItemNotFound { return .success(nil) }
-        guard status == errSecSuccess else { return .failure(.osStatus(status)) }
-        guard let value = item as? Data else { return .failure(.osStatus(errSecDecode)) }
-        return .success(value)
+            var item: CFTypeRef?
+            let status = SecItemCopyMatching(lookup as CFDictionary, &item)
+            if status == errSecSuccess {
+                guard let value = item as? Data else { return .failure(.osStatus(errSecDecode)) }
+                return .success(value)
+            }
+            if status != errSecItemNotFound { return .failure(.osStatus(status)) }
+        }
+        return .success(nil)
     }
 
     @discardableResult
     public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
-        let status = SecItemDelete(baseQuery(for: query) as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else {
-            return .failure(.osStatus(status))
+        for candidate in queryCandidates(for: query) {
+            let status = SecItemDelete(candidate as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                return .failure(.osStatus(status))
+            }
         }
         return .success(())
     }
@@ -85,7 +107,7 @@ public final class PTKeychainService: Sendable {
         !query.service.isEmpty && !query.account.isEmpty
     }
 
-    private func baseQuery(for query: PTKeychainQuery) -> [CFString: Any] {
+    private func canonicalQuery(for query: PTKeychainQuery) -> [CFString: Any] {
         var values: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: query.service as NSString,
@@ -94,6 +116,19 @@ public final class PTKeychainService: Sendable {
         if query.synchronizable {
             values[kSecAttrSynchronizable] = kCFBooleanTrue as Any
         }
+        if let accessGroup = query.accessGroup, !accessGroup.isEmpty {
+            values[kSecAttrAccessGroup] = accessGroup as NSString
+        }
         return values
+    }
+
+    // PTKeyChain historically stored kSecAttrAccount as UTF-8 Data. Keep the
+    // legacy candidate after the canonical String account so updates do not
+    // create duplicate records for an existing service/account pair.
+    private func queryCandidates(for query: PTKeychainQuery) -> [[CFString: Any]] {
+        let canonical = canonicalQuery(for: query)
+        var legacy = canonical
+        legacy[kSecAttrAccount] = Data(query.account.utf8)
+        return [canonical, legacy]
     }
 }

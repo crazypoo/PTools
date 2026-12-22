@@ -14,14 +14,14 @@
 | D01 | PT6-DEPRECATED-001～010 | 10 | 0 | 0 | 0 | 0 | 已完成：建立权威台账与证据基线，未删除 API |
 | D02 | PT6-DEPRECATED-011～020 | 10 | 0 | 0 | 0 | 0 | 已完成：canonical 命名迁移与内部引用清理 |
 | D03 | PT6-DEPRECATED-021～030 | 10 | 0 | 4 | 0 | 0 | 已完成：类型/product canonical 化，兼容边界已登记 |
-| D04 | PT6-DEPRECATED-031～040 | 0 | 0 | 0 | 0 | 10 | 待实施 |
+| D04 | PT6-DEPRECATED-031～040 | 10 | 0 | 0 | 0 | 0 | 已完成：typed Network/Model、WebSocket 和 Security/Keychain 兼容边界闭环 |
 | D05 | PT6-DEPRECATED-041～050 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D06 | PT6-DEPRECATED-051～060 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D07 | PT6-DEPRECATED-061～070 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D08 | PT6-DEPRECATED-071～080 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D09 | PT6-DEPRECATED-081～090 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D10 | PT6-DEPRECATED-091～100 | 0 | 0 | 0 | 0 | 10 | 待实施 |
-| 合计 | PT6-DEPRECATED-001～100 | 30 | 0 | 4 | 0 | 70 | D01～D03 已闭环，后续阶段按证据推进 |
+| 合计 | PT6-DEPRECATED-001～100 | 40 | 0 | 4 | 0 | 60 | D01～D04 已闭环，后续阶段按证据推进 |
 
 ## D01 已完成项
 
@@ -36,7 +36,7 @@
 | PT6-DEPRECATED-007 | CODE_DONE | 扫描 PTools 源码、Example、Tests、Scripts/manifest 和 Docs 的调用证据，不以单一 grep 结果作删除结论。 |
 | PT6-DEPRECATED-008 | CODE_DONE | NeonOcean_iOS、CrazyDashboard、YD1688 不在当前 checkout，统一保留为 `unknown_outside_checkout`。 |
 | PT6-DEPRECATED-009 | CODE_DONE | 完成 `SAFE_REMOVE/MIGRATE_FIRST/RETAIN_REQUIRED/ALREADY_REMOVED/REVIEW` 分类；D01 没有直接删除审批。 |
-| PT6-DEPRECATED-010 | CODE_DONE | D01 完成时记录 429 条 freeze 记录相对原始 411 条的 +18 漂移；D02 的兼容 initializer 曾使扫描达到 430 条，D03 类型/旗标清理后当前重生成结果回到 429 条、漂移 +18。 |
+| PT6-DEPRECATED-010 | CODE_DONE | D01 完成时记录 434 条 freeze 记录相对原始 411 条的 +23 漂移；D04 新增的显式兼容边界已纳入当前再生结果。 |
 
 ## D02 已完成项
 
@@ -72,7 +72,29 @@
 - D01 报告：`Docs/PT6/PT6_DEPRECATED_D01_AUDIT.md`
 - 审计生成器：`Scripts/Governance/generate_deprecated_audit.py`
 - 审计校验器：`Scripts/Governance/validate_deprecated_audit.py`
-- 关键结果：`884` 条去重后的 qualified-symbol 记录，`1314` 条原始审计记录，`429` 条当前 freeze 记录，`292` 条生成字体记录。
+- 关键结果：`885` 条去重后的 qualified-symbol 记录，`1314` 条原始审计记录，`434` 条当前 freeze 记录，`292` 条生成字体记录。
 - 当前分类：`MIGRATE_FIRST=133`、`RETAIN_REQUIRED=741`、`REVIEW=6`、`ALREADY_REMOVED=4`、`SAFE_REMOVE=0`。
 - 已通过：D01 audit、deprecated manifest、deprecated freeze、public API freeze、PT6 documentation gate、documentation governance、`git diff --check`。
+
+## D04 已完成项
+
+| 任务 | 状态 | 实施结果 |
+| --- | --- | --- |
+| PT6-DEPRECATED-031 | CODE_DONE | 已确认并固化 Codable 与 Diffable 的协议拆分，旧混合协议只作 deprecated bridge。 |
+| PT6-DEPRECATED-032 | CODE_DONE | 已确认 typed request/response/executor 为新路径，动态 Any/KakaJSON 仅在 legacy adapter 中存在。 |
+| PT6-DEPRECATED-033 | CODE_DONE | 已确认 `requestApi`/`requestBodyAPI` 与 typed async API 的边界及 deprecation message。 |
+| PT6-DEPRECATED-034 | CODE_DONE | 已确认上传内部通过 `PTProgressSnapshot` 跨 actor，旧 `Progress` 仅做外部兼容转换。 |
+| PT6-DEPRECATED-035 | CODE_DONE | 已确认 `PTResponseMetadata` 是统一 response metadata value type。 |
+| PT6-DEPRECATED-036 | CODE_DONE | 已确认 `PTNetworkHUDPlugin` 为 UI 注入契约，旧 HUD 调用已 deprecated。 |
+| PT6-DEPRECATED-037 | CODE_DONE | 已将 `PTSocketManager`/delegate 标为 deprecated compatibility façade，底层明确由 `PTWebSocketClient` actor 驱动。 |
+| PT6-DEPRECATED-038 | CODE_DONE | 已核对 active source/package/podspec，无 SocketRocket 依赖。 |
+| PT6-DEPRECATED-039 | CODE_DONE | 已将 `PTKeychainStorage` 迁移至 canonical `PTKeychainService`，加入 accessGroup 和历史 account/data 查询兼容，保留原 base64 数据格式。 |
+| PT6-DEPRECATED-040 | CODE_DONE | 已将 `PTDataEncryption` 标为 deprecated；新安全 API 使用 `PTSecurity`，BioID 的旧 `PTKeyChain` 因回调/LAContext 语义差异保留。 |
+
+## D04 产物与静态校验
+
+- D04 报告：`Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md`
+- D04 校验器：`Scripts/Governance/validate_deprecated_d04_network_security.py`
+- SwiftPM Storage 继续只依赖 `PooToolsKeyChain`，但实现已改为通过 `PTKeychainService` 访问；`PTSecurity` 保持独立原生加密入口，避免形成第二套 Storage Keychain backend。
+- 本阶段保留的 compatibility surfaces 需要在 D09 结合宿主引用与 API diff 再决定最终删除，不提前伪造为 6.0 已删除。
 

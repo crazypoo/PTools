@@ -22,7 +22,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/AESAndDES/PTDataEncryption.swift|public|class|public class PTDataEncryption@44",
+      "symbol": "PooToolsSource/AESAndDES/PTDataEncryption.swift|public|class|public class PTDataEncryption@51",
       "module": "AESAndDES",
       "category": "canonical",
       "replacement": null,
@@ -42898,7 +42898,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class PTKeyChain: NSObject@27",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class PTKeyChain: NSObject@28",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42907,7 +42907,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfo(service: NSString,@34",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfo(service: NSString,@35",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42916,7 +42916,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfoCallback(service: NSString,@75",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func saveAccountInfoCallback(service: NSString,@76",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42925,7 +42925,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getPassword(service: NSString,@84",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getPassword(service: NSString,@85",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42934,7 +42934,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getAccountInfo(service: NSString) -> [[String: String]]@115",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func getAccountInfo(service: NSString) -> [[String: String]]@116",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42943,7 +42943,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func deleteAccountInfo(service: NSString,@149",
+      "symbol": "PooToolsSource/KeyChain/PTKeyChain.swift|public|class|public class func deleteAccountInfo(service: NSString,@150",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42988,7 +42988,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false)@27",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let accessGroup: String?@24",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42997,7 +42997,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: Sendable@37",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)@29",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -43006,7 +43006,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()@40",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: Sendable@40",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -43015,7 +43015,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>@43",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()@43",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -43024,7 +43024,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>@60",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>@46",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -43033,7 +43033,16 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>@75",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>@76",
+      "module": "KeyChain",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "KeyChain",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>@95",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -96349,7 +96358,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTKeychainStorage: PTStorageBackend@122",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTKeychainStorage: PTStorageBackend@121",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96358,7 +96367,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(service: String)@125",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(service: String, accessGroup: String? = nil)@125",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96367,7 +96376,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@129",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@130",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96376,7 +96385,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@136",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@148",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96385,7 +96394,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws@146",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws@156",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96394,7 +96403,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|typealias|public typealias PTKeychainStorageAdapter = PTKeychainStorage@160",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|typealias|public typealias PTKeychainStorageAdapter = PTKeychainStorage@174",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96403,7 +96412,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTCompositeStorage: PTStorageBackend@162",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTCompositeStorage: PTStorageBackend@176",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96412,7 +96421,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil)@167",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil)@181",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96421,7 +96430,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@172",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@186",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96430,7 +96439,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@177",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@191",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96439,7 +96448,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws@181",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func removeValue(for key: String) async throws@195",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96448,7 +96457,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTStorage@187",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|actor|public actor PTStorage@201",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96457,7 +96466,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|let|public let namespace: PTStorageNamespace@189",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|let|public let namespace: PTStorageNamespace@203",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96466,7 +96475,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage())@193",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|init|public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage())@207",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96475,7 +96484,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value?@198",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value?@212",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96484,7 +96493,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws@208",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws@222",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96493,7 +96502,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable@218",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable@232",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96502,7 +96511,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@222",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func data(for key: String) async throws -> Data?@236",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96511,7 +96520,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@226",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func set(_ data: Data, for key: String) async throws@240",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96520,7 +96529,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove(for key: String) async throws@231",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func remove(for key: String) async throws@245",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96529,7 +96538,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func values(for key: String) async throws -> AsyncStream<Data?>@236",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func values(for key: String) async throws -> AsyncStream<Data?>@250",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -96538,7 +96547,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int@248",
+      "symbol": "PooToolsSource/PToolsStorage/PTStorage.swift|public|func|public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int@262",
       "module": "PToolsStorage",
       "category": "canonical",
       "replacement": null,
@@ -120037,7 +120046,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|protocol|public protocol PTSocketManagerDelegate: AnyObject, Sendable@32",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|protocol|public protocol PTSocketManagerDelegate: AnyObject, Sendable@33",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120046,7 +120055,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|class|public final class PTSocketManager: NSObject@39",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|class|public final class PTSocketManager: NSObject@41",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120055,7 +120064,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var maxReConnectCount: Int@51",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var maxReConnectCount: Int@53",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120064,7 +120073,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var socketState: SocketConnectionState@56",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var socketState: SocketConnectionState@58",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120073,7 +120082,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var networkStatus: NetworkStatus@58",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|var|public var networkStatus: NetworkStatus@60",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120082,7 +120091,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func addDelegate(_ delegate: PTSocketManagerDelegate)@80",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func addDelegate(_ delegate: PTSocketManagerDelegate)@82",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120091,7 +120100,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func removeDelegate(_ delegate: PTSocketManagerDelegate)@84",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func removeDelegate(_ delegate: PTSocketManagerDelegate)@86",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120100,7 +120109,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func socketSet(completion: @escaping @Sendable (Bool) -> Void)@88",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func socketSet(completion: @escaping @Sendable (Bool) -> Void)@90",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120109,7 +120118,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func connect()@110",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func connect()@112",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120118,7 +120127,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func disConnect(clearQueue: Bool = true)@122",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func disConnect(clearQueue: Bool = true)@124",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120127,7 +120136,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func reConnect()@131",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func reConnect()@133",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120136,7 +120145,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func sendMessage(_ msg: Sendable)@143",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func sendMessage(_ msg: Sendable)@145",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120145,7 +120154,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func startHeartBeat()@156",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func startHeartBeat()@158",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
@@ -120154,7 +120163,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func stopHeartBeat()@162",
+      "symbol": "PooToolsSource/SocketKit/PTSocketManager.swift|public|func|public func stopHeartBeat()@164",
       "module": "SocketKit",
       "category": "canonical",
       "replacement": null,
