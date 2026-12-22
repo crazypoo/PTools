@@ -242,6 +242,9 @@ Pod::Spec.new do |s|
     # 中文：将仅依赖 Foundation 的设备层作为独立 subspec 发布。
     s.subspec 'Device' do |subspec|
         subspec.source_files = 'PooToolsSource/PToolsDevice/**/*.swift'
+        subspec.resource_bundles = {
+            'PooToolsDeviceResources' => ['PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy']
+        }
         subspec.frameworks = 'Foundation'
     end
 

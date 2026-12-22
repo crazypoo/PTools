@@ -9,7 +9,7 @@ swiftpm_product: "PooToolsCodeView"
 cocoapods_subspec: "CodeView"
 source: "PooToolsSource/CodeView"
 category: "ui-leaf"
-last_reviewed: "2026-10-20"
+last_reviewed: "2026-09-28"
 canonical: true
 canonical_source: "self"
 product_version_source: "repository:VERSION"
@@ -20,7 +20,7 @@ document_schema_version: 1
 
 ## 1. Overview
 
-PooToolsCodeView is the SwiftPM-facing name of the stable PTools UI-leaf module. This guide is generated from the canonical module registry and documents the supported boundary for iOS 17+ and Swift 6+.
+PooToolsCodeView is a PTools ui-leaf module. This guide is generated from the canonical module registry and documents the supported boundary for iOS 17+ and Swift 6+.
 
 ## 2. Requirements
 
@@ -28,7 +28,6 @@ PooToolsCodeView is the SwiftPM-facing name of the stable PTools UI-leaf module.
 - Swift: 6+
 - Category: `ui-leaf`
 - Status: `stable`
-- Platform boundary: this UIKit view is provided for iOS; no watchOS or macOS UIKit target is exposed, and visionOS support is not claimed by this module.
 
 ## 3. Installation
 
@@ -52,31 +51,15 @@ import PooToolsCodeView
 
 ## 5. Quick Start
 
-Use `PooToolsCodeView` from SwiftPM or `PooTools/CodeView` from CocoaPods. The module exposes local generated code, host-supplied text, and host-supplied images.
+Use the smallest published product or subspec. The registry name is `PooToolsCodeView`; do not infer an unpublished product or dependency.
 
 ## 6. Core Concepts
 
-The module depends on the PTools Core boundary only. It does not download or decode remote media; the host owns any network work and supplies the resulting text or image.
+The public boundary is value-first where possible. Direct dependencies recorded by the registry: Core.
 
 ## 7. Main APIs
 
-Use `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)` for local generation; `changeTimes` is the automatic refresh interval in seconds and `0` disables it. Use `setCode(_:)` for external text, `setCodeImage(_:)` for an image, and `requestRefresh()` for a programmatic refresh. External refreshes arrive through `onRefreshRequested`; local refreshes arrive through `codeBlock`.
-
-For local CAPTCHA generation, `characterType` supports `.numeric` (0–9), `.alphabetic` (A–Z and a–z), and `.alphanumeric` (default). You can set it during initialization or later; changing it while in local mode immediately regenerates the code and calls `codeBlock`. Text set with `setCode(_:)` and images set with `setCodeImage(_:)` are unaffected.
-
-```swift
-let localCodeView = PTCodeView(numberOfCodes: 6, numberOfLines: 3, changeTimes: 0, characterType: .numeric)
-localCodeView.characterType = .alphabetic
-localCodeView.characterType = .alphanumeric // The default for existing initializers.
-```
-
-```swift
-let codeView = PTCodeView(numberOfCodes: 4, numberOfLines: 3, changeTimes: 0)
-codeView.setCode("SERVER-001")
-codeView.onRefreshRequested = { view, reason in
-    view.setCode("SERVER-002")
-}
-```
+Use only stable public symbols documented by the module source. Complete symbol data belongs to generated API reports, not hand-maintained prose.
 
 ## 8. Common Use Cases
 
@@ -88,7 +71,7 @@ Inject a provider or policy only when the public API exposes one. Avoid reaching
 
 ## 10. Swift Concurrency
 
-UI work is `@MainActor`. `PTCodeRefreshReason` is `Sendable`; external callbacks stay on the view's actor. Automatic refresh is cancelled when the view leaves its window or the application enters the background.
+UI work is `@MainActor`; shared values should be `Sendable`; cancellation must propagate through the owning `Task`.
 
 ## 11. Lifecycle
 
@@ -108,7 +91,7 @@ Simulator behavior may differ for hardware, notifications, background execution,
 
 ## 15. Accessibility
 
-The view exposes a container-level VoiceOver action named “刷新验证码” and keeps the image view non-interactive. Hosts should provide an accessible label when the code is not safe to announce.
+UI integrations must preserve Dynamic Type, VoiceOver, Reduce Motion, Reduce Transparency, and RTL behavior.
 
 ## 16. Performance
 
@@ -137,3 +120,7 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
+
+## CodeView API notes
+
+Use `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)` for local generation; `changeTimes == 0` disables automatic refresh. Host-supplied text and image use `setCode(_:)` and `setCodeImage(_:)`; programmatic refresh uses `requestRefresh()` and `onRefreshRequested`. `characterType` supports numeric, alphabetic and alphanumeric local generation. The view does not download remote media; the host owns network work and supplies the result.

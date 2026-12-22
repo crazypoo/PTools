@@ -1,16 +1,27 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 535f9ab5b3a5d2cda66e846c8d6ac09178ec7bc8
-Generated at: 2026-10-06T12:05:14+08:00 -->
+Source revision: 2a53a9988bb301d106e11c27005a5b6a3c8d6397
+Generated at: 2026-12-22T23:28:32+08:00 -->
 # Script Inventory
 
-- Version: `5.62.2`
-- Records: `157`
+- Version: `5.69.0`
+- Records: `206`
 
 | path | language | domain | status | canonical | action |
 | --- | --- | --- | --- | --- | --- |
+| Scripts/CI/audit_layout_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_ptlayout_crash_safety.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_ptlayout_dependencies.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_ptlayout_dsl_coverage.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_ptlayout_migration.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_spm_api_surface.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_spm_conditional_compilation.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_spm_resources.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_spm_symbol_ownership.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/audit_spm_target_graph.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/build_cocoapods_device.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/build_cocoapods_simulator.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/build_spm_consumer_matrix.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_5_56_1_governance.sh | sh | CI | LEGACY_REVIEW | False | KEEP |
 | Scripts/CI/check_devicekit_removed.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_example_source_ownership.rb | rb | CI | ACTIVE | True | KEEP |
@@ -23,9 +34,38 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/CI/check_p1_advanced_modules.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_p2_modern_modules.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_popovers_removed.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/check_yd1688_spm_products.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_spm_consumer_fixtures.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_spm_consumer_host.rb | rb | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_spm_onepass_reports.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/merge_spm_diagnostics.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/prepare_cocoapods.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/prepare_quality_environment.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/pt6_swiftpm.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/pt6_swiftpm_env.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/quality_gate.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_ptlayout_differential_tests.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_ptlayout_performance_tests.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_ptlayout_typecheck.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_ptlayout_visual_regression.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_spm_onepass_audit.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_swift6_foundation_audit.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/test_tabbar_dynamic.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_api_contract_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_demo_catalog_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_migration_coverage_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_negative_fixtures_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_no_snapkit_dependency_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_layout_source_ownership_567.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_documentation_gate.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_high_frequency.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_privacy_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_ptlayout_5_67_release.sh | sh | CI | LEGACY_REVIEW | False | KEEP |
+| Scripts/CI/validate_ptlayout_migration_scope.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_ptlayout_runtime_release_gate.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_spm_release_gate.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_swift6_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/verify_studio_native_targets.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/version_facts.rb | rb | CI | ACTIVE | True | KEEP |
 | Scripts/Device/check_unknown_identifiers.py | py | Device | ACTIVE | True | KEEP |
 | Scripts/Device/diff_device_catalog.py | py | Device | ACTIVE | True | KEEP |
@@ -67,6 +107,7 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/Governance/validate_module_freeze.py | py | Governance | ACTIVE | True | KEEP |
 | Scripts/Governance/validate_public_api_freeze.py | py | Governance | ACTIVE | True | KEEP |
 | Scripts/Governance/validate_ui_singleton_ownership.py | py | Governance | ACTIVE | True | KEEP |
+| Scripts/MessageKitCoreChecks.swift | swift | Scripts | ACTIVE | True | KEEP |
 | Scripts/Migration/cleanup_example_source_membership.rb | rb | Migration | ACTIVE | True | KEEP |
 | Scripts/PTModel/audit_model_dependencies.swift | swift | PTModel | ACTIVE | True | KEEP |
 | Scripts/PTModel/benchmark_models.swift | swift | PTModel | ACTIVE | True | KEEP |
@@ -79,9 +120,12 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/Symbols/symbol-diff.sh | sh | Symbols | ACTIVE | True | KEEP |
 | Scripts/Symbols/update-symbols.sh | sh | Symbols | ACTIVE | True | KEEP |
 | Scripts/Symbols/verify-generated-symbols.sh | sh | Symbols | ACTIVE | True | KEEP |
+| Scripts/audit_duo_uikit_coverage.py | py | Scripts | ACTIVE | True | KEEP |
+| Scripts/check_messagekit_core.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/compare_public_api.rb | rb | Scripts | ACTIVE | True | KEEP |
 | Scripts/generate_dependency_matrix.rb | rb | Scripts | ACTIVE | True | KEEP |
 | Scripts/generate_package_matrix.rb | rb | Scripts | ACTIVE | True | KEEP |
+| Scripts/pt_acknowledgements_build.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/ptools.py | py | Scripts | ACTIVE | True | KEEP |
 | Scripts/quality.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/report_5_61_runtime_safety.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
@@ -109,10 +153,13 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/validate_59_contracts.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_5_61_release.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
 | Scripts/validate_5_61_splitview_demo.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
+| Scripts/validate_acknowledgements.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_api_baseline.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_application_infrastructure.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_attributedstring_absorption_5_25.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
 | Scripts/validate_auth.sh | sh | Scripts | ACTIVE | True | KEEP |
+| Scripts/validate_backflow.sh | sh | Scripts | ACTIVE | True | KEEP |
+| Scripts/validate_bluetooth_isolated.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_branch_dependencies.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_build_entries.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_concurrency_5_19.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
@@ -121,12 +168,14 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/validate_database.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_debug_foundation_5_10.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
 | Scripts/validate_debug_instruments_5_18.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
+| Scripts/validate_debug_studio_pr54.py | py | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_dependencies_5_9_6.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
 | Scripts/validate_dependency_direction.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_deprecated_inventory.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_distribution_parity.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_docs.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_document_versions.sh | sh | Scripts | ACTIVE | True | KEEP |
+| Scripts/validate_duo_adaptive_bars.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_file_size_gate.sh | sh | Scripts | ACTIVE | True | KEEP |
 | Scripts/validate_gcdwebserver_removal_5_28.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |
 | Scripts/validate_instruments_5_11.sh | sh | Scripts | LEGACY_REVIEW | False | KEEP |

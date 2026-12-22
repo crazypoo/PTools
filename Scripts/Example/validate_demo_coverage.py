@@ -119,18 +119,18 @@ def factory_contract_failures() -> list[str]:
     # New interactive labs must have a registered route AND a real case handler;
     # a metadata-only PTFuncDetailViewController fallback is not sufficient.
     lab_descriptors = set(re.findall(
-        r'^\\s*make\\("([^"]+)".*tags: \\["missing-module"',
+        r'^\s*make\("([^"]+)".*tags: \["missing-module"',
         source,
         re.MULTILINE,
     ))
     match = re.search(
-        r'static let supportedIDs: Set<String> = \\[(.*?)\\]',
+        r'static let supportedIDs: Set<String> = \[(.*?)\]',
         source,
         re.DOTALL,
     )
     lab_routes = set(re.findall(r'"([^"]+)"', match.group(1))) if match else set()
     lab_handlers = set(re.findall(
-        r'^\\s*case "([^"]+)": configure[A-Za-z0-9_]+\\(\\)',
+        r'^\s*case "([^"]+)": configure[A-Za-z0-9_]+\(\)',
         source,
         re.MULTILINE,
     ))

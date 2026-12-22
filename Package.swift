@@ -570,6 +570,9 @@ let package = Package(
         .target(
             name: "PToolsDevice",
             path: "PooToolsSource/PToolsDevice",
+            resources: [
+                .process("PrivacyInfo.xcprivacy")
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("StrictConcurrency")
             ]

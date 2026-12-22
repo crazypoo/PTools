@@ -69,11 +69,6 @@ modules:
   canonical_module_id: null
   demos: []
 -
-  module_id: "code-view"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
   module_id: "connectivity"
   coverage: "documentation"
   canonical_module_id: null
@@ -972,6 +967,8 @@ modules:
     - "input.stepper-list"
     - "input.login-description"
     - "duo.form-keyboard-search"
+    - "input.form3-embedded-settings"
+    - "input.form3-controller"
 -
   module_id: "ptools-httpfile-portal"
   coverage: "runnable"
@@ -1423,4 +1420,134 @@ modules:
   module_id: "split-view"
   coverage: "compatibility_alias"
   canonical_module_id: "poo-tools-split-view"
+  demos: []
+-
+  module_id: "acknowledgements"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "acknowledgements-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "constraint-layout"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "debug-studio-bridge"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "poo-tools-flag"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "poo-tools-notification-banner"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-acknowledgements"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-acknowledgements-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-constraint-layout"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-console-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-console-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-inspector-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-inspector-legacy-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-inspector-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-inventory-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-metrics-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-metrics-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-network-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-storage-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-debug-studio-bridge"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-font-catalog-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-network-model-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-studio-protocol-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "ptools-variant-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos: []
+-
+  module_id: "variant-core"
+  coverage: "documentation"
+  canonical_module_id: null
   demos: []

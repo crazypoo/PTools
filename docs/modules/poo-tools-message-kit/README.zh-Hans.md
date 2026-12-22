@@ -121,27 +121,6 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
 
-## MessageKit 已读与状态管理（增量 API）
+## MessageKit 已读回执与状态 API
 
-原有 `PTChatConfig.share`、`chatDataArr`、`isRead`、`viewReloadData` 继续兼容。默认显示仍是 legacyAll；新模式显式使用 outgoingOnly 或 lastOutgoingOnly。unknown 不是未读；旧 isRead getter 为 false，显式赋值 false 为 unread。Arrived 只是原有发送确认；不能推断对方已送达或阅读。时间统一 Unix 秒。
-
-```swift
-let config = PTChatConfig()
-config.imOwnerId = currentUserID
-config.readStatusVisibility = .outgoingOnly
-config.readStatusDisplayMode = .iconAndText
-config.managesSendTimeouts = true
-config.skipsUnchangedMessageReconfigure = true
-config.useReadStatusLanguage("zh-Hans")
-let chat = PTChatView(configuration: config)
-let model = PTChatListModel(diffIdentifier: localID)
-model.msgId = remoteMessageID
-model.creatorId = currentUserID
-chat.appendMessages([model])
-let result = chat.applyReadReceipts([
-    remoteMessageID: PTChatReadReceipt(status: .read, readAt: Date().timeIntervalSince1970)
-])
-// Reconcile result.missing and result.ambiguous in the host.
-```
-
-`applyReadReceipts` 区分 changed、unchanged、missing、ambiguous、ineligible。默认合并不降级已读；显式 authoritative 仍拒绝旧版本。发送重试用 beginSendAttempt 的代次，并通过 updateSendStatus 校验。回执只更新状态区域，不自动请求服务器；visibleMessagesHandler 只返回可见候选，切换账号/会话时调用 resetVisibilityTracking。自定义 Cell 可继续使用旧完整高度回调，或使用 customerCellContentHeightHandler 及配置的 messageHeight helper。实例配置变化调用 applyConfiguration，仅回执外观变化调用 refreshReadStatusConfiguration。真实协议、身份认证、存储及跨设备同步由业务层负责。UIKit 真机和性能验收仍需执行。
+继续兼容 `PTChatConfig.share`、`chatDataArr`、`isRead` 和 `viewReloadData`。默认保持旧展示，可选择 `outgoingOnly` 或 `lastOutgoingOnly`。Unknown 不等于未读，Arrived 只是发送确认，不代表投递或已读；`applyReadReceipts` 会返回 changed、unchanged、missing、ambiguous 和 ineligible 标识，认证、传输、持久化和回执协调由宿主负责。

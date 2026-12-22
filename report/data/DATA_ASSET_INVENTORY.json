@@ -15,7 +15,25 @@
       "format": "yml",
       "generated": false,
       "kind": "CI",
+      "path": ".github/workflows/bluetooth-isolated.yml",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "CI",
       "path": ".github/workflows/device-catalog-watch.yml",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "CI",
+      "path": ".github/workflows/pt-tabbar-adaptive.yml",
       "source_of_truth": false
     },
     {
@@ -42,7 +60,25 @@
       "format": "yml",
       "generated": false,
       "kind": "CI",
+      "path": ".github/workflows/refresh-current-reports-pr46.yml",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "CI",
       "path": ".github/workflows/release-validation.yml",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "CI",
+      "path": ".github/workflows/spm-full-module-matrix.yml",
       "source_of_truth": false
     },
     {
@@ -93,10 +129,100 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/cleanup.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/data-assets.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/document-policy.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/glossary.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/languages.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/modules.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/provenance.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/scripts.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Docs/_meta/tests.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "json",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
       "path": "Example/Extensions/extension_targets.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Fixtures/Acknowledgements/PTAcknowledgements.sample.json",
       "source_of_truth": true
     },
     {
@@ -1596,10 +1722,28 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "FIXTURE",
+      "path": "Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "DEV_TOOL",
       "path": "Scripts/CI/quality_gates.yml",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "DEV_TOOL",
+      "path": "Scripts/CI/yd1688_spm_products.json",
       "source_of_truth": false
     },
     {
@@ -1654,6 +1798,15 @@
       "generated": false,
       "kind": "DEV_TOOL",
       "path": "Scripts/deprecated_6_removal_manifest.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "DEV_TOOL",
+      "path": "Scripts/duo_geometry_review_registry.json",
       "source_of_truth": false
     },
     {
@@ -1758,6 +1911,24 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
@@ -1793,84 +1964,30 @@
     },
     {
       "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
+      "consumer": "repository",
+      "format": "json",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/cleanup.yml",
+      "path": "api-baseline/5.64.4/public_api.json",
       "source_of_truth": true
     },
     {
       "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/data-assets.yml",
-      "source_of_truth": true
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/architecture/API_COMPATIBILITY_BASELINE.json",
+      "source_of_truth": false
     },
     {
       "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/document-policy.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/glossary.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/languages.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/modules.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/provenance.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/scripts.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "governance-audit",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "docs/_meta/tests.yml",
-      "source_of_truth": true
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/architecture/FUNCTION_DUPLICATION_AUDIT.json",
+      "source_of_truth": false
     },
     {
       "action": "KEEP",
@@ -2040,6 +2157,33 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/current/duo_audit_metadata.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/current/duo_finding_evidence.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/current/duo_global_geometry_hits.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/current/governance.json",
       "source_of_truth": false
     },
@@ -2157,6 +2301,87 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/layout/PTLayout_crash_safety.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/layout/PTLayout_diagnostic_coverage.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/layout/PTLayout_performance_comparison.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/layout/iphone26_validation_5.67.1.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/layout/runtime_parity_5.67.1.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/layout/visual_regression_5.67.1.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6/swift6/concurrency.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6/swift6/sendable_exceptions.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6/swift6/swift6_contract.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/repository/DATA_ASSET_INVENTORY.json",
       "source_of_truth": false
     },
@@ -2202,12 +2427,93 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/spm/audits/symbol_declarations.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/audits/symbol_references.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/inventory/manifest_products.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/inventory/manifest_targets.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/inventory/source_ownership.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/onepass/api_surface.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/onepass/manifest.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/onepass/package-description.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/spm/onepass/product_import_map.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/tests/TEST_INVENTORY.json",
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-10-06T12:05:14+08:00",
+  "generated_at": "2026-12-22T23:28:32+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "535f9ab5b3a5d2cda66e846c8d6ac09178ec7bc8",
-  "version": "5.62.2"
+  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
+  "version": "5.69.0"
 }

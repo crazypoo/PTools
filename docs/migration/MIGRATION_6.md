@@ -16,6 +16,24 @@ Breaking Cleanup 统一进入 6.0，不在 5.x 再增加平行实现。
 6.0 只有在仓库、Example 和至少一个真实宿主完成回归后，才删除已批准的入口。删除清单不能仅
 根据静态搜索生成，必须人工确认公开调用方和行为差异。
 
+### 1.1 6.0 安装与行为变化
+
+6.0 主线使用 **SwiftPM-only** 的产品消费规则：每个 target 直接声明实际使用的 product 和
+`import` module；不再把 CocoaPods umbrella 的传递可见性当作 SwiftPM 依赖。5.69.x 继续作为
+CocoaPods 兼容维护线，旧宿主可在维护分支或正式 tag 上继续使用 subspec。
+
+| 行为变化 | 5.69.x 兼容线 | 6.0 主线 |
+| --- | --- | --- |
+| 安装 | CocoaPods subspec 或 SwiftPM | SwiftPM product |
+| 依赖声明 | Pod umbrella 可能提供传递可见性 | target 必须直接声明源码使用的 product |
+| Core 入口 | `PooTools/Core` / `ptools` | `ptools` 或更窄的 Core product |
+| Debug / Inspector | 可选 subspec | 必须显式选择 Debug product，不进入默认 Core |
+| 权限 / entitlement | 宿主逐步迁移 | 始终由 App / extension host 负责 |
+| deprecated API | 保留兼容包装器 | 满足宿主迁移、baseline、回滚和 release gate 后才删除 |
+
+6.0 主线具体 product、import、YD1688 直接映射和 `not_run` 语义见
+[`PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`](../PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md)。
+
 ## 2. Canonical API
 
 | 能力 | 推荐入口 | 旧入口/兼容层 | 起始版本 | 6.0 条件 |

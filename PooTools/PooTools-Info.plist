@@ -47,11 +47,6 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>New item</key>
-			<string></string>
-		</dict>
 	</dict>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>apple music</string>

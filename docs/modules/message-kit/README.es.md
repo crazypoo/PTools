@@ -123,25 +123,4 @@ Consulta el proyecto Example y el registro de tests para cobertura ejecutable. L
 
 ## API de recibos de lectura y estado de MessageKit
 
-Se mantienen PTChatConfig.share, chatDataArr, isRead y viewReloadData. La presentación heredada sigue siendo predeterminada; active outgoingOnly o lastOutgoingOnly para el modo moderno. Unknown no significa no leído; asignar false explícitamente significa unread. Arrived representa la confirmación de envío anterior, no entrega ni lectura. Los tiempos utilizan segundos Unix.
-
-```swift
-let config = PTChatConfig()
-config.imOwnerId = currentUserID
-config.readStatusVisibility = .outgoingOnly
-config.readStatusDisplayMode = .iconAndText
-config.managesSendTimeouts = true
-config.skipsUnchangedMessageReconfigure = true
-config.useReadStatusLanguage("zh-Hans")
-let chat = PTChatView(configuration: config)
-let model = PTChatListModel(diffIdentifier: localID)
-model.msgId = remoteMessageID
-model.creatorId = currentUserID
-chat.appendMessages([model])
-let result = chat.applyReadReceipts([
-    remoteMessageID: PTChatReadReceipt(status: .read, readAt: Date().timeIntervalSince1970)
-])
-// Reconcile result.missing and result.ambiguous in the host.
-```
-
-applyReadReceipts devuelve los identificadores cambiados, sin cambios, ausentes, ambiguos y no elegibles. La fusión es monotónica por defecto y rechaza versiones antiguas. Use beginSendAttempt y updateSendStatus para cada intento. Los eventos de visibilidad solo son candidatos; resetVisibilityTracking reinicia el seguimiento al cambiar de conversación. La aplicación anfitriona controla autenticación, transporte, persistencia y reconciliación. Quedan pendientes las pruebas de ejecución y rendimiento.
+Se mantienen `PTChatConfig.share`, `chatDataArr`, `isRead` y `viewReloadData`. La presentación heredada es predeterminada; `outgoingOnly` y `lastOutgoingOnly` habilitan el modo moderno. Unknown no significa no leído y Arrived es confirmación de envío, no prueba de entrega o lectura. `applyReadReceipts` devuelve identificadores cambiados, sin cambios, ausentes, ambiguos y no elegibles; autenticación, transporte, persistencia y reconciliación pertenecen al host.

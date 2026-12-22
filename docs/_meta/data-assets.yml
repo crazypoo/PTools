@@ -11,7 +11,23 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: ".github/workflows/bluetooth-isolated.yml"
+  kind: "CI"
+  format: "yml"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: ".github/workflows/device-catalog-watch.yml"
+  kind: "CI"
+  format: "yml"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: ".github/workflows/pt-tabbar-adaptive.yml"
   kind: "CI"
   format: "yml"
   generated: false
@@ -35,7 +51,23 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: ".github/workflows/refresh-current-reports-pr46.yml"
+  kind: "CI"
+  format: "yml"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: ".github/workflows/release-validation.yml"
+  kind: "CI"
+  format: "yml"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: ".github/workflows/spm-full-module-matrix.yml"
   kind: "CI"
   format: "yml"
   generated: false
@@ -83,7 +115,87 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Docs/_meta/cleanup.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/data-assets.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/document-policy.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/glossary.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/languages.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/modules.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/provenance.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/scripts.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Docs/_meta/tests.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Example/Extensions/extension_targets.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Fixtures/Acknowledgements/PTAcknowledgements.sample.json"
   kind: "SOURCE_OF_TRUTH"
   format: "json"
   generated: false
@@ -1419,9 +1531,25 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json"
+  kind: "FIXTURE"
+  format: "json"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Scripts/CI/quality_gates.yml"
   kind: "DEV_TOOL"
   format: "yml"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Scripts/CI/yd1688_spm_products.json"
+  kind: "DEV_TOOL"
+  format: "json"
   generated: false
   source_of_truth: false
   consumer: "repository"
@@ -1468,6 +1596,14 @@
   action: "KEEP"
 -
   path: "Scripts/deprecated_6_removal_manifest.json"
+  kind: "DEV_TOOL"
+  format: "json"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Scripts/duo_geometry_review_registry.json"
   kind: "DEV_TOOL"
   format: "json"
   generated: false
@@ -1563,6 +1699,22 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Tests/SPMConsumerFixtures/Generated/ProductIndex.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Tests/SPMConsumerFixtures/ProductImportMatrix.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Tests/registry.yml"
   kind: "SOURCE_OF_TRUTH"
   format: "yml"
@@ -1595,76 +1747,28 @@
   consumer: "repository"
   action: "KEEP"
 -
-  path: "docs/_meta/cleanup.yml"
+  path: "api-baseline/5.64.4/public_api.json"
   kind: "SOURCE_OF_TRUTH"
-  format: "yml"
+  format: "json"
   generated: false
   source_of_truth: true
-  consumer: "governance-audit"
+  consumer: "repository"
   action: "KEEP"
 -
-  path: "docs/_meta/data-assets.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
+  path: "report/architecture/API_COMPATIBILITY_BASELINE.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
   action: "KEEP"
 -
-  path: "docs/_meta/document-policy.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/glossary.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/languages.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/modules.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/provenance.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/scripts.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
-  action: "KEEP"
--
-  path: "docs/_meta/tests.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "governance-audit"
+  path: "report/architecture/FUNCTION_DUPLICATION_AUDIT.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
   action: "KEEP"
 -
   path: "report/baselines/5.10/public_api.json"
@@ -1811,6 +1915,30 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "report/current/duo_audit_metadata.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/current/duo_finding_evidence.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/current/duo_global_geometry_hits.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "report/current/governance.json"
   kind: "REPORT"
   format: "json"
@@ -1915,6 +2043,78 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "report/layout/PTLayout_crash_safety.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/layout/PTLayout_diagnostic_coverage.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/layout/PTLayout_performance_comparison.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/layout/iphone26_validation_5.67.1.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/layout/runtime_parity_5.67.1.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/layout/visual_regression_5.67.1.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6/swift6/concurrency.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6/swift6/sendable_exceptions.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6/swift6/swift6_contract.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "report/repository/DATA_ASSET_INVENTORY.json"
   kind: "REPORT"
   format: "json"
@@ -1948,6 +2148,78 @@
   action: "KEEP"
 -
   path: "report/scripts/SCRIPT_INVENTORY.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/audits/symbol_declarations.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/audits/symbol_references.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/inventory/manifest_products.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/inventory/manifest_targets.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/inventory/source_ownership.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/onepass/api_surface.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/onepass/manifest.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/onepass/package-description.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/onepass/product_import_map.json"
   kind: "REPORT"
   format: "json"
   generated: true

@@ -15,9 +15,9 @@
 | B SwiftPM 模块、依赖、资源 | 40 | 40 | 0 | 0 | 0 | inventory/ownership/resource/fixture 已从当前 manifest 重建；consumer build 留在 F 阶段 |
 | C Swift 6 并发、SDK 兼容 | 40 | 40 | 0 | 0 | 0 | 已加入严格并发 Xcode 设置、Foundation audit、Sendable/SDK contract；全量 Simulator/host 仍待验证 |
 | D 高频模块功能稳定性 | 40 | 40 | 0 | 1 | 0 | Banner/TabBar/MessageKit/PhotoPicker 等 40 个合同已完成源码闭环；SwiftPM 定向单测被外部依赖缓存竞态阻塞 |
-| E 文档、示例、迁移、门禁 | 30 | 0 | 0 | 0 | 30 | 发布/回退契约已先落地，最终门禁待后续阶段 |
+| E 文档、示例、迁移、门禁 | 30 | 30 | 0 | 0 | 0 | 隐私/安全、SwiftPM 6.0 矩阵、Example host boundary、Demo registry 和完整 docs audit 已落地 |
 | F Consumer、宿主、发布 | 30 | 0 | 0 | 0 | 30 | 真机和宿主由 Jax 验收；本轮不创建 GA |
-| **合计** | **200** | **139** | **0** | **2** | **20** | 代码实施进度 139/200；验收进度 0/200；D 阶段真机按要求不执行 |
+| **合计** | **200** | **169** | **0** | **2** | **30** | 代码实施进度 169/200；验收进度 0/200；真机按要求不执行 |
 
 ## 本轮已完成的 ID
 
@@ -54,6 +54,14 @@
 - MessageKit 修复了发送/投递状态错误依赖 `supportsReadReceipt` 的逻辑；PhotoPicker 修复了 `replaceSelectedModels` 不清理旧 pending/reservation 的迟到回调风险。
 - 详情见 `Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`；源码/测试合同检查结果为 `40/40 PASS`。
 
+### E：PT6-141～170
+
+- 已按源码实际调用补齐 Required Reason API 证据；DiskSpace 统一为 `85F4.1`，拒绝旧 `E174.1` / `7D9E.1`，并新增 `PToolsDevice/PrivacyInfo.xcprivacy`，同时接入 SwiftPM、CocoaPods 和 Example 资源边界。
+- 已完成 UserDefaults、Info.plist、ATS、Debug network、WebBridge、错误导出、凭据扫描、许可证和第三方 notice 的宿主责任审计；默认 Core 不隐式带 Debug/Inspector/抓包或额外 capability。
+- 已补齐 6.0 SwiftPM product/import/migration matrix、YD1688 42 条直接映射、Example Demo/host boundary、local fake data 规则和三语文档索引入口。
+- 新增 `Scripts/CI/validate_pt6_privacy_contract.py` 与 `Scripts/CI/validate_pt6_documentation_gate.py`；二者只证明静态合同，不把 consumer `not_run`、Archive、真机或真实宿主标为 `VERIFIED`。
+- `python3 Scripts/Docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
+
 ## 本轮变更文件
 
 - `Scripts/CI/pt6_swiftpm_env.sh`
@@ -81,9 +89,25 @@
 - `PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift`
 - `Tests/PToolsMessageKitTests/PTChatReceiptTests.swift`
 - `Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift`
+- `PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy`
+- `Scripts/CI/validate_pt6_privacy_contract.py`
+- `Scripts/CI/validate_pt6_documentation_gate.py`
+- `Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md`
+- `Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`
+- `Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md`
+- `Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`
+- `Docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md`
+- `Docs/Migration/MIGRATION_6.md`
+- `README.md`
+- `CHANGELOG.md`
+- `ROADMAP.md`
+- `PooTools/PooTools-Info.plist`
+- `Data/demo-registry.yml`
+- `Scripts/Example/validate_demo_coverage.py`
 
 ## 未执行验收
 
 - 未执行全量 iOS Simulator Debug/Release consumer matrix；因此没有把任何产品标为 `VERIFIED`。
 - 未执行真机、宿主业务路径、archive、隐私最终报告或正式发布 tag。
 - D 阶段定向 `swift test` 尝试因 SwiftPM 外部依赖 repository cache 并发抓取竞态中止；已完成 parser、静态覆盖和 `git diff --check`，没有将该单测结果标为通过。
+- E 阶段完整 `Scripts/Docs/audit_docs.py --check` 已通过；仍未执行的仅是 F 阶段 consumer/host/archive/真机类验收。

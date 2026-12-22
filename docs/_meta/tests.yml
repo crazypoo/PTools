@@ -3,6 +3,15 @@
 # 中文：由仓库治理的 canonical 输入生成，请勿手工修改生成字段。
 # Canonical test target registry generated from Package.swift.
 -
+  target: "PToolsAcknowledgementsCoreTests"
+  path: "Tests/PToolsAcknowledgementsCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsAcknowledgementsCoreTests/PTAcknowledgementsCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsAdvancedTests"
   path: "Tests/PToolsAdvancedTests"
   level: "CONTRACT"
@@ -30,12 +39,32 @@
   canonical: true
   action: "KEEP"
 -
-  target: "PToolsCoreTests"
-  path: "Tests/PooToolsCoreTests"
+  target: "PToolsBluetoothTests"
+  path: "Tests/PToolsBluetoothTests"
   level: "CONTRACT"
   file_count: 1
   files:
+    - "Tests/PToolsBluetoothTests/PTBluetoothRequestRegistryTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsCodeViewTests"
+  path: "Tests/PToolsCodeViewTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsCodeViewTests/PTCodeViewTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsCoreTests"
+  path: "Tests/PooToolsCoreTests"
+  level: "CONTRACT"
+  file_count: 3
+  files:
+    - "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift"
     - "Tests/PooToolsCoreTests/PTCoreContractTests.swift"
+    - "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
   canonical: true
   action: "KEEP"
 -
@@ -48,19 +77,90 @@
   canonical: true
   action: "KEEP"
 -
+  target: "PToolsDebugConsoleCoreTests"
+  path: "Tests/PToolsDebugConsoleCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugConsoleCoreTests/PTDebugConsoleCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugCoreTests"
+  path: "Tests/PToolsDebugCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugCoreTests/PTDebugCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugInspectorCoreTests"
+  path: "Tests/PToolsDebugInspectorCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugInspectorCoreTests/PTDebugInspectorCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugInventoryCoreTests"
+  path: "Tests/PToolsDebugInventoryCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugInventoryCoreTests/PTDebugInventoryCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugNetworkCoreTests"
+  path: "Tests/PToolsDebugNetworkCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugNetworkCoreTests/PTDebugNetworkCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugStorageCoreTests"
+  path: "Tests/PToolsDebugStorageCoreTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugStorageCoreTests/PTDebugStorageCoreTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsDebugStudioBridgeTests"
+  path: "Tests/PToolsDebugStudioBridgeTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsDebugStudioBridgeTests/PTStudioBridgeTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsDebugTests"
   path: "Tests/PToolsDebugTests"
   level: "CONTRACT"
-  file_count: 8
+  file_count: 16
   files:
     - "Tests/PToolsDebugTests/Fixtures/PTDebugNetworkHTTPFixture.swift"
     - "Tests/PToolsDebugTests/Fixtures/PTDebugNetworkURLProtocolStub.swift"
+    - "Tests/PToolsDebugTests/PTDebugHookOwnerLifecycleTests.swift"
     - "Tests/PToolsDebugTests/PTDebugNetworkBodyStoreTests.swift"
     - "Tests/PToolsDebugTests/PTDebugNetworkCaptureMatrixTests.swift"
     - "Tests/PToolsDebugTests/PTDebugNetworkParityTests.swift"
     - "Tests/PToolsDebugTests/PTDebugNetworkPerformanceTests.swift"
+    - "Tests/PToolsDebugTests/PTDebugStorageFacadeCompatibilityTests.swift"
+    - "Tests/PToolsDebugTests/PTExtractedDebugUIKitLeafTests.swift"
+    - "Tests/PToolsDebugTests/PTEyeTrackingCalibrationTests.swift"
+    - "Tests/PToolsDebugTests/PTInspectorStandaloneCompatibilityTests.swift"
+    - "Tests/PToolsDebugTests/PTInstrumentLatestSampleTests.swift"
+    - "Tests/PToolsDebugTests/PTLegacyHTTPProjectionTests.swift"
     - "Tests/PToolsDebugTests/PTLoadedLibsTests.swift"
     - "Tests/PToolsDebugTests/PTNetworkCaptureContractTests.swift"
+    - "Tests/PToolsDebugTests/PTNetworkCaptureFacadeCompatibilityTests.swift"
   canonical: true
   action: "KEEP"
 -
@@ -109,8 +209,10 @@
   target: "PToolsListTests"
   path: "Tests/PToolsListTests"
   level: "CONTRACT"
-  file_count: 1
+  file_count: 3
   files:
+    - "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift"
+    - "Tests/PToolsListTests/PTCollectionScrollContractTests.swift"
     - "Tests/PToolsListTests/PTListQualityTests.swift"
   canonical: true
   action: "KEEP"
@@ -128,9 +230,25 @@
   target: "PToolsMediaTests"
   path: "Tests/PToolsMediaTests"
   level: "CONTRACT"
-  file_count: 1
+  file_count: 5
   files:
+    - "Tests/PToolsMediaTests/PTImageCropInteractionTests.swift"
+    - "Tests/PToolsMediaTests/PTImageEditorInteractionRegressionTests.swift"
+    - "Tests/PToolsMediaTests/PTMediaBackflowTests.swift"
+    - "Tests/PToolsMediaTests/PTMediaBrowserPresentationTests.swift"
     - "Tests/PToolsMediaTests/PTMediaQualityTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsMessageKitTests"
+  path: "Tests/PToolsMessageKitTests"
+  level: "CONTRACT"
+  file_count: 4
+  files:
+    - "Tests/PToolsMessageKitTests/PTChatBackflowTests.swift"
+    - "Tests/PToolsMessageKitTests/PTChatClosureTests.swift"
+    - "Tests/PToolsMessageKitTests/PTChatReceiptTests.swift"
+    - "Tests/PToolsMessageKitTests/PTChatUpgradeTests.swift"
   canonical: true
   action: "KEEP"
 -
@@ -148,17 +266,22 @@
   target: "PToolsNavigationTests"
   path: "Tests/PToolsNavigationTests"
   level: "CONTRACT"
-  file_count: 1
+  file_count: 5
   files:
+    - "Tests/PToolsNavigationTests/PTNavigationContentRowResolverTests.swift"
+    - "Tests/PToolsNavigationTests/PTNavigationLargeTitleIntegrationTests.swift"
     - "Tests/PToolsNavigationTests/PTNavigationRegressionTests.swift"
+    - "Tests/PToolsNavigationTests/PTNavigationRendererReconciliationTests.swift"
+    - "Tests/PToolsNavigationTests/PTNavigationTitleLayoutTests.swift"
   canonical: true
   action: "KEEP"
 -
   target: "PToolsNetworkRuntimeTests"
   path: "Tests/PToolsNetworkTests"
   level: "CONTRACT"
-  file_count: 2
+  file_count: 3
   files:
+    - "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
   canonical: true
@@ -167,8 +290,9 @@
   target: "PToolsNetworkTests"
   path: "Tests/PToolsNetworkTests"
   level: "CONTRACT"
-  file_count: 2
+  file_count: 3
   files:
+    - "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
   canonical: true
@@ -193,6 +317,17 @@
   canonical: true
   action: "KEEP"
 -
+  target: "PToolsPhotoPickerTests"
+  path: "Tests/PToolsPhotoPickerTests"
+  level: "CONTRACT"
+  file_count: 3
+  files:
+    - "Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift"
+    - "Tests/PToolsPhotoPickerTests/PTMediaSelectionPolicyTests.swift"
+    - "Tests/PToolsPhotoPickerTests/PTMediaSelectionProjectionTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsPlatformTests"
   path: "Tests/PToolsPlatformTests"
   level: "CONTRACT"
@@ -205,11 +340,22 @@
   target: "PToolsRichTextTests"
   path: "Tests/PToolsRichTextTests"
   level: "CONTRACT"
-  file_count: 3
+  file_count: 5
   files:
+    - "Tests/PToolsRichTextTests/PTRichTextBackflowTests.swift"
     - "Tests/PToolsRichTextTests/PTRichTextCoreTests.swift"
-    - "Tests/PToolsRichTextTests/PTRichTextUIKitLayoutTests.swift"
     - "Tests/PToolsRichTextTests/PTRichTextFragmentLayoutTests.swift"
+    - "Tests/PToolsRichTextTests/PTRichTextRoundedBackgroundTests.swift"
+    - "Tests/PToolsRichTextTests/PTRichTextUIKitLayoutTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsScrollBannerTests"
+  path: "Tests/PToolsScrollBannerTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift"
   canonical: true
   action: "KEEP"
 -
@@ -219,6 +365,16 @@
   file_count: 1
   files:
     - "Tests/PToolsSocketKitTests/PTWebSocketContractTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsStudioProtocolCoreTests"
+  path: "Tests/PToolsStudioProtocolCoreTests"
+  level: "CONTRACT"
+  file_count: 2
+  files:
+    - "Tests/PToolsStudioProtocolCoreTests/PTStudioDiagnosticPrivacyTests.swift"
+    - "Tests/PToolsStudioProtocolCoreTests/PTStudioProtocolCoreTests.swift"
   canonical: true
   action: "KEEP"
 -
@@ -234,12 +390,30 @@
   target: "PToolsUIFoundationTests"
   path: "Tests/PToolsUIFoundationTests"
   level: "CONTRACT"
-  file_count: 5
+  file_count: 14
   files:
+    - "Tests/PToolsUIFoundationTests/PTAdaptiveBarLayoutTests.swift"
     - "Tests/PToolsUIFoundationTests/PTCategoryCompatibilityTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTCollectionSkeletonBackflowTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTControlMenuTests.swift"
     - "Tests/PToolsUIFoundationTests/PTPagingTests.swift"
     - "Tests/PToolsUIFoundationTests/PTSegmentedPagingTests.swift"
     - "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarDynamicLifecycleTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarDynamicVisualTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarG4StressTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarPublicCompatibilityTests.swift"
+    - "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift"
     - "Tests/PToolsUIFoundationTests/PTUIFoundationContractTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PooToolsMotionTests"
+  path: "Tests/PooToolsMotionTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PooToolsMotionTests/PTDeviceMotionSessionTests.swift"
   canonical: true
   action: "KEEP"

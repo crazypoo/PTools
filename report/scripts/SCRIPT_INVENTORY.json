@@ -1,7 +1,97 @@
 {
-  "generated_at": "2026-10-06T12:05:14+08:00",
+  "generated_at": "2026-12-22T23:28:32+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
   "scripts": [
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_layout_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_ptlayout_crash_safety.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_ptlayout_dependencies.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_ptlayout_dsl_coverage.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_ptlayout_migration.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_spm_api_surface.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_spm_conditional_compilation.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_spm_resources.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_spm_symbol_ownership.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/audit_spm_target_graph.py",
+      "status": "ACTIVE"
+    },
     {
       "action": "KEEP",
       "canonical": true,
@@ -18,6 +108,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/build_cocoapods_simulator.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/build_spm_consumer_matrix.sh",
       "status": "ACTIVE"
     },
     {
@@ -133,6 +232,51 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/check_yd1688_spm_products.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_spm_consumer_fixtures.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "rb",
+      "path": "Scripts/CI/generate_spm_consumer_host.rb",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_spm_onepass_reports.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/merge_spm_diagnostics.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/prepare_cocoapods.sh",
       "status": "ACTIVE"
@@ -151,8 +295,224 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/pt6_swiftpm.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/pt6_swiftpm_env.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/quality_gate.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_ptlayout_differential_tests.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_ptlayout_performance_tests.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_ptlayout_typecheck.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_ptlayout_visual_regression.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_spm_onepass_audit.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_swift6_foundation_audit.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/test_tabbar_dynamic.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_api_contract_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_demo_catalog_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_migration_coverage_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_negative_fixtures_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_no_snapkit_dependency_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_layout_source_ownership_567.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_documentation_gate.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_high_frequency.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_privacy_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": false,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/validate_ptlayout_5_67_release.sh",
+      "status": "LEGACY_REVIEW"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_ptlayout_migration_scope.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_ptlayout_runtime_release_gate.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_spm_release_gate.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_swift6_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/verify_studio_native_targets.sh",
       "status": "ACTIVE"
     },
     {
@@ -527,6 +887,15 @@
     {
       "action": "KEEP",
       "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "swift",
+      "path": "Scripts/MessageKitCoreChecks.swift",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
       "domain": "Migration",
       "entrypoint": false,
       "language": "rb",
@@ -637,6 +1006,24 @@
       "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/audit_duo_uikit_coverage.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/check_messagekit_core.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
       "language": "rb",
       "path": "Scripts/compare_public_api.rb",
       "status": "ACTIVE"
@@ -657,6 +1044,15 @@
       "entrypoint": false,
       "language": "rb",
       "path": "Scripts/generate_package_matrix.rb",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/pt_acknowledgements_build.sh",
       "status": "ACTIVE"
     },
     {
@@ -908,6 +1304,15 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/validate_acknowledgements.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/validate_api_baseline.sh",
       "status": "ACTIVE"
     },
@@ -936,6 +1341,24 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/validate_auth.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_backflow.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_bluetooth_isolated.sh",
       "status": "ACTIVE"
     },
     {
@@ -1012,6 +1435,15 @@
     },
     {
       "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/validate_debug_studio_pr54.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
       "canonical": false,
       "domain": "Scripts",
       "entrypoint": false,
@@ -1062,6 +1494,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/validate_document_versions.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_duo_adaptive_bars.sh",
       "status": "ACTIVE"
     },
     {
@@ -1416,6 +1857,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "535f9ab5b3a5d2cda66e846c8d6ac09178ec7bc8",
-  "version": "5.62.2"
+  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
+  "version": "5.69.0"
 }

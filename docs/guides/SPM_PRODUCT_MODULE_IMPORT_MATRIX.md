@@ -1,4 +1,7 @@
-# PTools 5.65.8 SwiftPM Product / Module 矩阵
+# PTools 6.0 SwiftPM Product / Module 矩阵
+
+本文件保留详细的模块消费规则；当前产品和 target 数量以 PT6 one-pass manifest 为准（179 products /
+213 targets）。旧版本号只代表历史变更背景，不是 6.0 主线的产品清单版本。
 
 PTools 的 SwiftPM product 名称不总是等于 Swift `import` 名称。调用方应按实际 product 和 module 组合声明依赖，不要依赖 `PooToolsAll` 的传递可见性。
 

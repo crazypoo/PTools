@@ -3,8 +3,38 @@
 # 中文：由仓库治理的 canonical 输入生成，请勿手工修改生成字段。
 # Canonical module registry; compare against Package.swift and PooTools.podspec.
 -
+  id: "acknowledgements"
+  name: "Acknowledgements"
+  swiftpm_product: ""
+  cocoapods_subspec: "Acknowledgements"
+  source: ""
+  category: "compatibility"
+  status: "compatibility"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "acknowledgements"
+  aliases: []
+-
+  id: "acknowledgements-core"
+  name: "AcknowledgementsCore"
+  swiftpm_product: ""
+  cocoapods_subspec: "AcknowledgementsCore"
+  source: ""
+  category: "compatibility"
+  status: "compatibility"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "acknowledgements-core"
+  aliases: []
+-
   id: "application-links"
-  name: "ApplicationLinks"
+  name: "PToolsApplicationLinks"
   swiftpm_product: "PToolsApplicationLinks"
   cocoapods_subspec: "ApplicationLinks"
   source: "PooToolsSource/PToolsAppz"
@@ -198,22 +228,6 @@
   canonical_slug: "circle"
   aliases: []
 -
-  id: "code-view"
-  name: "CodeView"
-  swiftpm_product: "PooToolsCodeView"
-  cocoapods_subspec: "CodeView"
-  source: "PooToolsSource/CodeView"
-  category: "ui-leaf"
-  status: "stable"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies:
-    - "Core"
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "code-view"
-  aliases: []
--
   id: "connectivity"
   name: "Connectivity"
   swiftpm_product: ""
@@ -227,6 +241,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "connectivity"
+  aliases: []
+-
+  id: "constraint-layout"
+  name: "ConstraintLayout"
+  swiftpm_product: ""
+  cocoapods_subspec: "ConstraintLayout"
+  source: ""
+  category: "compatibility"
+  status: "compatibility"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "constraint-layout"
   aliases: []
 -
   id: "contact"
@@ -362,6 +391,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "debug"
+  aliases: []
+-
+  id: "debug-studio-bridge"
+  name: "DEBUG_StudioBridge"
+  swiftpm_product: ""
+  cocoapods_subspec: "DEBUG_StudioBridge"
+  source: ""
+  category: "compatibility"
+  status: "compatibility"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "debug-studio-bridge"
   aliases: []
 -
   id: "debug-tracking-eyes"
@@ -1375,6 +1419,21 @@
   canonical_slug: "poo-tools-debugtracking-eyes"
   aliases: []
 -
+  id: "poo-tools-flag"
+  name: "PooToolsFlag"
+  swiftpm_product: "PooToolsFlag"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "poo-tools-flag"
+  aliases: []
+-
   id: "poo-tools-guide"
   name: "PooToolsGuide"
   swiftpm_product: "PooToolsGuide"
@@ -1749,6 +1808,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "poo-tools-network-speed-test"
+  aliases: []
+-
+  id: "poo-tools-notification-banner"
+  name: "PooToolsNotificationBanner"
+  swiftpm_product: "PooToolsNotificationBanner"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "poo-tools-notification-banner"
   aliases: []
 -
   id: "poo-tools-osskit-speech"
@@ -2502,6 +2576,36 @@
   canonical_slug: "ptools-accessibility"
   aliases: []
 -
+  id: "ptools-acknowledgements"
+  name: "PToolsAcknowledgements"
+  swiftpm_product: "PToolsAcknowledgements"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-acknowledgements"
+  aliases: []
+-
+  id: "ptools-acknowledgements-core"
+  name: "PToolsAcknowledgementsCore"
+  swiftpm_product: "PToolsAcknowledgementsCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-acknowledgements-core"
+  aliases: []
+-
   id: "ptools-activities"
   name: "PToolsActivities"
   swiftpm_product: "PToolsActivities"
@@ -2658,6 +2762,21 @@
   canonical_slug: "ptools-connectivity"
   aliases: []
 -
+  id: "ptools-constraint-layout"
+  name: "PToolsConstraintLayout"
+  swiftpm_product: "PToolsConstraintLayout"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-constraint-layout"
+  aliases: []
+-
   id: "ptools-content-state"
   name: "PToolsContentState"
   swiftpm_product: "PToolsContentState"
@@ -2736,6 +2855,186 @@
   canonical_slug: "ptools-date"
   aliases: []
 -
+  id: "ptools-debug-console-core"
+  name: "PToolsDebugConsoleCore"
+  swiftpm_product: "PToolsDebugConsoleCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-console-core"
+  aliases: []
+-
+  id: "ptools-debug-console-ui"
+  name: "PToolsDebugConsoleUI"
+  swiftpm_product: "PToolsDebugConsoleUI"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-console-ui"
+  aliases: []
+-
+  id: "ptools-debug-core"
+  name: "PToolsDebugCore"
+  swiftpm_product: "PToolsDebugCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-core"
+  aliases: []
+-
+  id: "ptools-debug-inspector-core"
+  name: "PToolsDebugInspectorCore"
+  swiftpm_product: "PToolsDebugInspectorCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-inspector-core"
+  aliases: []
+-
+  id: "ptools-debug-inspector-legacy-ui"
+  name: "PToolsDebugInspectorLegacyUI"
+  swiftpm_product: "PToolsDebugInspectorLegacyUI"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-inspector-legacy-ui"
+  aliases: []
+-
+  id: "ptools-debug-inspector-ui"
+  name: "PToolsDebugInspectorUI"
+  swiftpm_product: "PToolsDebugInspectorUI"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-inspector-ui"
+  aliases: []
+-
+  id: "ptools-debug-inventory-core"
+  name: "PToolsDebugInventoryCore"
+  swiftpm_product: "PToolsDebugInventoryCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-inventory-core"
+  aliases: []
+-
+  id: "ptools-debug-metrics-core"
+  name: "PToolsDebugMetricsCore"
+  swiftpm_product: "PToolsDebugMetricsCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-metrics-core"
+  aliases: []
+-
+  id: "ptools-debug-metrics-ui"
+  name: "PToolsDebugMetricsUI"
+  swiftpm_product: "PToolsDebugMetricsUI"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-metrics-ui"
+  aliases: []
+-
+  id: "ptools-debug-network-core"
+  name: "PToolsDebugNetworkCore"
+  swiftpm_product: "PToolsDebugNetworkCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-network-core"
+  aliases: []
+-
+  id: "ptools-debug-storage-core"
+  name: "PToolsDebugStorageCore"
+  swiftpm_product: "PToolsDebugStorageCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-storage-core"
+  aliases: []
+-
+  id: "ptools-debug-studio-bridge"
+  name: "PToolsDebugStudioBridge"
+  swiftpm_product: "PToolsDebugStudioBridge"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-debug-studio-bridge"
+  aliases: []
+-
   id: "ptools-deep-link"
   name: "PToolsDeepLink"
   swiftpm_product: "PToolsDeepLink"
@@ -2794,6 +3093,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "ptools-feedback"
+  aliases: []
+-
+  id: "ptools-font-catalog-core"
+  name: "PToolsFontCatalogCore"
+  swiftpm_product: "PToolsFontCatalogCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-font-catalog-core"
   aliases: []
 -
   id: "ptools-form"
@@ -2985,6 +3299,21 @@
   canonical_slug: "ptools-model-uikit"
   aliases:
     - "ptools-model-uikit-2"
+-
+  id: "ptools-network-model-core"
+  name: "PToolsNetworkModelCore"
+  swiftpm_product: "PToolsNetworkModelCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-network-model-core"
+  aliases: []
 -
   id: "ptools-notifications"
   name: "PToolsNotifications"
@@ -3205,6 +3534,21 @@
   canonical_slug: "ptools-storekit"
   aliases: []
 -
+  id: "ptools-studio-protocol-core"
+  name: "PToolsStudioProtocolCore"
+  swiftpm_product: "PToolsStudioProtocolCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-studio-protocol-core"
+  aliases: []
+-
   id: "ptools-symbols"
   name: "PToolsSymbols"
   swiftpm_product: "PToolsSymbols"
@@ -3312,6 +3656,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "ptools-uifoundation"
+  aliases: []
+-
+  id: "ptools-variant-core"
+  name: "PToolsVariantCore"
+  swiftpm_product: "PToolsVariantCore"
+  cocoapods_subspec: ""
+  source: ""
+  category: "unclassified"
+  status: "review"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-variant-core"
   aliases: []
 -
   id: "ptools-web"
@@ -3843,6 +4202,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "tracking-permission"
+  aliases: []
+-
+  id: "variant-core"
+  name: "VariantCore"
+  swiftpm_product: ""
+  cocoapods_subspec: "VariantCore"
+  source: ""
+  category: "compatibility"
+  status: "compatibility"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "variant-core"
   aliases: []
 -
   id: "video-cache"

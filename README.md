@@ -144,6 +144,18 @@ Core 的 `UIControl` 原生菜单、动态菜单和 Selection Menu 用法见
 https://github.com/crazypoo/PTools.git
 ```
 
+### PTools 6.0 主线安装规则
+
+PTools 6.0 主线以 Swift Package Manager 为唯一推荐安装入口，调用方应选择最小的公开 product，
+并在 target 中直接声明实际使用的 Swift module。`PooToolsAll` 仅用于完整展厅或确实需要全量能力的
+宿主，不应作为业务模块的隐式依赖。产品/import 对照和 6.0 迁移行为见
+[PT6 SwiftPM Product / Module Matrix](docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md) 与
+[6.0 迁移说明](docs/migration/MIGRATION_6.md)。
+
+5.69.x 是仍保留 CocoaPods 兼容入口的维护线；需要固定 5.69 兼容行为时使用对应的维护分支或
+正式 Git tag，并按 `PooTools.podspec` 选择 subspec。不要把 5.69 的 Pod 聚合导入方式复制到
+6.0 主线的 SwiftPM target。
+
 最常用的 product 是 `ptools`（Core）。其他功能 product 和 CocoaPods subspec 的对应关系见
 [模块选择与安装指南](docs/guides/MODULES.md)。
 
