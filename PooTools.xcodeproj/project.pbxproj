@@ -139,8 +139,6 @@
 		23898D852543FAD7004DDE1A /* AssetsLibrary.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AssetsLibrary.framework; path = System/Library/Frameworks/AssetsLibrary.framework; sourceTree = SDKROOT; };
 		23898D872543FAEB004DDE1A /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk/System/Library/Frameworks/Photos.framework; sourceTree = DEVELOPER_DIR; };
 		25DA4BFA187E46B2BDCC596B /* PTNavigationBarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTNavigationBarManager.swift; sourceTree = "<group>"; };
-		A36F20261030000000000001 /* PTNavigationBarManagerSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTNavigationBarManagerSupport.swift; sourceTree = "<group>"; };
-		A36F20261030000000000002 /* PTNavigationBarManager+Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PTNavigationBarManager+Components.swift"; sourceTree = "<group>"; };
 		550026872FBD44B400E3B347 /* PTRangeSeekSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTRangeSeekSlider.swift; sourceTree = "<group>"; };
 		55024DDC29F2831500244E44 /* PTFaceEye.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTFaceEye.swift; sourceTree = "<group>"; };
 		55024DDF29F2855300244E44 /* PTEyeTrackingSessionManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTEyeTrackingSessionManager.swift; sourceTree = "<group>"; };
@@ -577,8 +575,6 @@
 		55B6D7CB2C1DB47300033309 /* PTActionSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTActionSheetController.swift; sourceTree = "<group>"; };
 		55B721483056E7C0001E9020 /* PTInstruments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTInstruments.swift; sourceTree = "<group>"; };
 		55B721493056E7C0001E9020 /* PTInstrumentsUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTInstrumentsUI.swift; sourceTree = "<group>"; };
-		A38F20261030000000000001 /* PTConsoleWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../PToolsDebugConsoleUI/PTConsoleWindow.swift"; sourceTree = "<group>"; };
-		A39F20261030000000000001 /* PTDebugMetricsTrackRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift"; sourceTree = "<group>"; };
 		55B8FD922CBC9163006D82AD /* ElementLibrary.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ElementLibrary.xcassets; sourceTree = "<group>"; };
 		55B8FD932CBC9163006D82AD /* Symbols.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Symbols.xcassets; sourceTree = "<group>"; };
 		55BA093B2BBD09C400F58126 /* PTTestChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTTestChatViewController.swift; sourceTree = "<group>"; };
@@ -1121,6 +1117,10 @@
 		9AE446AA2859B1FE007DC2B5 /* PTThemeProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTThemeProvider.swift; sourceTree = "<group>"; };
 		9AE446AC2859B5DD007DC2B5 /* DateFormatter+PTEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateFormatter+PTEX.swift"; sourceTree = "<group>"; };
 		9F153667E2C256A39438DB9D /* Pods-PooTools_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PooTools_Example.release.xcconfig"; path = "Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example.release.xcconfig"; sourceTree = "<group>"; };
+		A36F20261030000000000001 /* PTNavigationBarManagerSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTNavigationBarManagerSupport.swift; sourceTree = "<group>"; };
+		A36F20261030000000000002 /* PTNavigationBarManager+Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PTNavigationBarManager+Components.swift"; sourceTree = "<group>"; };
+		A38F20261030000000000001 /* ../PToolsDebugConsoleUI/PTConsoleWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../PToolsDebugConsoleUI/PTConsoleWindow.swift; sourceTree = "<group>"; };
+		A39F20261030000000000001 /* ../PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift; sourceTree = "<group>"; };
 		A530000000000000000001 /* PTSegmentedTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTSegmentedTypes.swift; sourceTree = "<group>"; };
 		A530000000000000000002 /* PTSegmentedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTSegmentedView.swift; sourceTree = "<group>"; };
 		A530000000000000000003 /* PTPaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPaging.swift; sourceTree = "<group>"; };
@@ -1682,8 +1682,8 @@
 				55F8ED7D30600BEA00488EFA /* PTDebugHookRegistry.swift */,
 				55B721483056E7C0001E9020 /* PTInstruments.swift */,
 				55B721493056E7C0001E9020 /* PTInstrumentsUI.swift */,
-				A38F20261030000000000001 /* PTConsoleWindow.swift */,
-				A39F20261030000000000001 /* PTDebugMetricsTrackRenderer.swift */,
+				A38F20261030000000000001 /* ../PToolsDebugConsoleUI/PTConsoleWindow.swift */,
+				A39F20261030000000000001 /* ../PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift */,
 				557E3A8D2C044157002466A0 /* CwlDemangle.swift */,
 				557E3AAB2C0471BF002466A0 /* PTApplicationDirectories.swift */,
 				55024DF129F3711000244E44 /* PTBaseViewController+Debug.swift */,
@@ -3643,7 +3643,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "\n";
+			shellScript = "
+";
 		};
 		77DEF0E5330AE8F10D521FD7 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -3653,9 +3654,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -3670,9 +3675,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -3872,7 +3881,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = K7WGCAZJH8;
+				DEVELOPMENT_TEAM = SY5YXQQ54W;
 				EXCLUDED_ARCHS = "";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "PooTools/PooTools-Prefix.pch";
@@ -3897,7 +3906,8 @@
 					"-ObjC",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hxm.free.--PRODUCT-NAME-rfc1034identifier-";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "com.hxm.free.PooTools-Example";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
