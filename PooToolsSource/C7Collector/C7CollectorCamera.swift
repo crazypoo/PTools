@@ -33,7 +33,11 @@ public final class C7CollectorCamera: C7Collector {
     public var shotImageCallback: ((UIImage) -> Void)!
     private var videoUrl: URL?
     
-    private lazy var cameraConfig = C7CameraConfig.share
+    // English: Keep camera and filter settings owned by this capture session so concurrent cameras cannot overwrite each other.
+    // Español: Mantén la configuración de cámara y filtros en esta sesión para que cámaras concurrentes no se sobrescriban.
+    // 中文：让相机与滤镜配置归属于当前采集会话，避免并行相机互相覆盖。
+    public let cameraConfig: C7CameraConfig
+    public let filterConfig: PTCameraFilterConfig
     
     public var largeCircleView: UIView!
     
@@ -98,13 +102,27 @@ public final class C7CollectorCamera: C7Collector {
     public var avPlayer:C7CollectorVideo?
     public var savedVideo:PTActionTask? = nil
 
+    public required init(delegate: C7CollectorImageDelegate) {
+        self.cameraConfig = C7CameraConfig()
+        self.filterConfig = PTCameraFilterConfig()
+        super.init(delegate: delegate)
+    }
+
+    public init(delegate: C7CollectorImageDelegate,
+                cameraConfig: C7CameraConfig = C7CameraConfig(),
+                filterConfig: PTCameraFilterConfig = PTCameraFilterConfig()) {
+        self.cameraConfig = cameraConfig
+        self.filterConfig = filterConfig
+        super.init(delegate: delegate)
+    }
+
     deinit { }
     
     public override func setupInit() {
         super.setupInit()
                 
         Task { @MainActor in
-            if PTCameraFilterConfig.share.allowRecordVideo {
+            if self.filterConfig.allowRecordVideo {
                 do {
                     try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .videoRecording, options: .duckOthers)
                     try AVAudioSession.sharedInstance().setActive(true, options: .notifyOthersOnDeactivation)
@@ -178,7 +196,7 @@ public final class C7CollectorCamera: C7Collector {
     }
     
     private func addAudioInput() {
-        guard PTCameraFilterConfig.share.allowRecordVideo else { return }
+        guard filterConfig.allowRecordVideo else { return }
         
         // 音频输入流
         var audioInput: AVCaptureDeviceInput?
@@ -349,9 +367,9 @@ public final class C7CollectorCamera: C7Collector {
         }
         
         // 解决不同系统版本,因为录制视频编码导致安卓端无法播放的问题
-        if movieFileOutput.availableVideoCodecTypes.contains(PTCameraFilterConfig.share.videoCodecType),
+        if movieFileOutput.availableVideoCodecTypes.contains(filterConfig.videoCodecType),
            let connection = connection {
-            let outputSettings = [AVVideoCodecKey: PTCameraFilterConfig.share.videoCodecType]
+            let outputSettings = [AVVideoCodecKey: filterConfig.videoCodecType]
             movieFileOutput.setOutputSettings(outputSettings, for: connection)
         }
         // 解决前置摄像头录制视频时候左右颠倒的问题
@@ -363,7 +381,7 @@ public final class C7CollectorCamera: C7Collector {
             closeTorch()
         }
         
-        let url = URL(fileURLWithPath: PTCameraFilterConfig.getVideoExportFilePath())
+        let url = URL(fileURLWithPath: filterConfig.makeVideoExportFilePath())
         movieFileOutput.startRecording(to: url, recordingDelegate: self)
     }
     
@@ -527,7 +545,7 @@ extension C7CollectorCamera: @MainActor AVCaptureFileOutputRecordingDelegate {
             
             // 重置焦距
             self.setVideoZoomFactor(1)
-            if duration < Double(PTCameraFilterConfig.share.minRecordDuration) {
+            if duration < Double(self.filterConfig.minRecordDuration) {
                 self.recordUrls.forEach { try? FileManager.default.removeItem(at: $0) }
                 self.recordUrls.removeAll()
                 self.recordDurations.removeAll()
@@ -538,7 +556,7 @@ extension C7CollectorCamera: @MainActor AVCaptureFileOutputRecordingDelegate {
             
             // 拼接视频
             if self.recordUrls.count > 1 {
-                PTCameraFilterConfig.mergeVideos(fileUrls: self.recordUrls) { [weak self = self] url, error in
+                self.filterConfig.mergeVideos(fileUrls: self.recordUrls) { [weak self = self] url, error in
                     PTGCDManager.shared.runOnMain { [weak self = self] in
                         if let url = url, error == nil {
                             self?.videoUrl = url
@@ -574,7 +592,7 @@ extension C7CollectorCamera: @MainActor AVCaptureFileOutputRecordingDelegate {
             let animation = CABasicAnimation(keyPath: "strokeEnd")
             animation.fromValue = 0
             animation.toValue = 1
-            animation.duration = Double(PTCameraFilterConfig.share.maxRecordDuration)
+            animation.duration = Double(self.filterConfig.maxRecordDuration)
             animation.delegate = self
             self.animateLayer.add(animation, forKey: nil)
         }
@@ -608,9 +626,9 @@ extension C7CollectorCamera: @MainActor AVCaptureFileOutputRecordingDelegate {
     
     public func saveVideoToAlbum() {
         if let fileUrl = self.videoUrl {
-            C7CameraConfig.share.hudShow()
-            let timeRange = CMTimeRange(start: CMTime(seconds: Double(PTCameraFilterConfig.share.minRecordDuration), preferredTimescale: 600),
-                                        duration: CMTime(seconds: Double(PTCameraFilterConfig.share.maxRecordDuration - PTCameraFilterConfig.share.minRecordDuration), preferredTimescale: 600))
+            cameraConfig.hudShow()
+            let timeRange = CMTimeRange(start: CMTime(seconds: Double(filterConfig.minRecordDuration), preferredTimescale: 600),
+                                        duration: CMTime(seconds: Double(filterConfig.maxRecordDuration - filterConfig.minRecordDuration), preferredTimescale: 600))
             Task { [weak self] in
                 guard let self else { return }
                 do {
@@ -629,12 +647,12 @@ extension C7CollectorCamera: @MainActor AVCaptureFileOutputRecordingDelegate {
                             } else {
                                 self.savedVideo?()
                             }
-                            C7CameraConfig.share.hudHide()
+                            self.cameraConfig.hudHide()
                         }
                     }
                 } catch {
                     PTNSLogConsole(error.localizedDescription, levelType: .error, loggerType: .media)
-                    C7CameraConfig.share.hudHide()
+                    self.cameraConfig.hudHide()
                 }
             }
         }

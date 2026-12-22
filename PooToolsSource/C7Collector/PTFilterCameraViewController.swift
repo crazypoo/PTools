@@ -34,7 +34,10 @@ public class PTFilterCameraViewController: PTBaseViewController {
     public var useThisImageHandler:((UIImage) -> Void)?
     public var mediaLibDismissCallback:PTActionTask? = nil
     
-    private lazy var cameraConfig = PTCameraFilterConfig.share
+    // English: Keep the filter settings with this editing/capture session instead of mutating the shared default.
+    // Español: Mantén los ajustes del filtro en esta sesión de edición/captura en lugar de mutar el valor compartido.
+    // 中文：让滤镜配置归属于当前编辑/采集会话，不再修改全局默认值。
+    private let cameraConfig = PTCameraFilterConfig()
     /// 是否正在调整焦距
     private var isAdjustingFocusPoint = false
     private var dragStart = false
@@ -64,7 +67,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
     }()
     
     lazy var camera: C7CollectorCamera = {
-        let camera = C7CollectorCamera(delegate: self)
+        let camera = C7CollectorCamera(delegate: self, filterConfig: self.cameraConfig)
         camera.largeCircleView = self.largeCircleView
         camera.smallCircleView = self.smallCircleView
         camera.borderLayer = self.borderLayer
@@ -133,7 +136,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
                 } else {
                     self.camera.stopRunning()
                     
-                    let reviewView = PTFlashImageReviewView(image: image)
+                    let reviewView = PTFlashImageReviewView(image: image, config: self.cameraConfig)
                     AppWindows?.addSubview(reviewView)
                     reviewView.snp.makeConstraints { make in
                         make.edges.equalToSuperview()
@@ -276,7 +279,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
         view.cellInCollection = { collection,sectionModel,indexPath in
             let config = PTImageEditorConfig.share
             if let itemRow = sectionModel.rows?[indexPath.row],let cell = collection.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath) as? PTFilterImageCell,let cellTools = itemRow.dataModel as? UIImage {
-                let cellFilter = PTCameraFilterConfig.share.filters[indexPath.row]
+                let cellFilter = cameraConfig.filters[indexPath.row]
                 cell.imageView.image = cellTools
                 cell.nameLabel.text = cellFilter.name
                 
@@ -290,7 +293,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
             return nil
         }
         view.collectionDidSelect = { collection,sectionModel,indexPath in
-            let filters = PTCameraFilterConfig.share.filters[indexPath.row]
+            let filters = cameraConfig.filters[indexPath.row]
             if filters.type == .none {
                 self.camera.filters = []
                 self.currentFilter = PTHarBethFilter.none
@@ -301,7 +304,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
                 }
 
                 PTHarBethFilter.share.texureSize = originImage.size
-                guard let filter = PTCameraFilterConfig.share.filters[indexPath.row].type.getFilterResult(texture: PTHarBethFilter.overTexture()).filter else {
+                guard let filter = cameraConfig.filters[indexPath.row].type.getFilterResult(texture: PTHarBethFilter.overTexture()).filter else {
                     PTNSLogConsole("❌ 错误：无法生成对应的滤镜")
                     return
                 }
@@ -309,7 +312,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
                 Task { @MainActor [weak self = self] in
                     guard let self = self else { return }
                     self.camera.filters = [filter]
-                    self.currentFilter = PTCameraFilterConfig.share.filters[indexPath.row]
+                    self.currentFilter = self.cameraConfig.filters[indexPath.row]
                     self.resetToolBarView()
                 }
             }
@@ -365,7 +368,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
         let thumbnailImage = image.pt.resize_vI(size) ?? PTAppBaseConfig.share.defaultEmptyImage
         
         Task { @MainActor in
-            let filters = PTCameraFilterConfig.share.filters
+            let filters = cameraConfig.filters
             filters.enumerated().forEach { index,value in
                 if value.type == .none {
                     self.thumbnailFilterImages.append(PTAppBaseConfig.share.defaultEmptyImage)
@@ -442,7 +445,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
         
         let layer = CAShapeLayer()
         layer.path = path.cgPath
-        layer.strokeColor = PTCameraFilterConfig.share.recordingLineColor.cgColor
+        layer.strokeColor = cameraConfig.recordingLineColor.cgColor
         layer.fillColor = UIColor.clear.cgColor
         layer.lineWidth = PTFilterCameraViewController.animateLayerWidth
         layer.lineCap = .round
@@ -771,6 +774,8 @@ extension PTFilterCameraViewController: @MainActor CAAnimationDelegate {
 }
 
 class PTFlashImageReviewView:UIView {
+
+    private let config: PTCameraFilterConfig
     
     lazy var imageView:UIImageView = {
         let view = UIImageView()
@@ -780,23 +785,24 @@ class PTFlashImageReviewView:UIView {
     
     lazy var backButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(PTCameraFilterConfig.share.reviewImageBack, for: .normal)
+        view.setImage(cameraConfig.reviewImageBack, for: .normal)
         return view
     }()
     
     lazy var editButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(PTCameraFilterConfig.share.reviewImageEdit, for: .normal)
+        view.setImage(cameraConfig.reviewImageEdit, for: .normal)
         return view
     }()
     
     lazy var justThisButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(PTCameraFilterConfig.share.reviewImageUse, for: .normal)
+        view.setImage(cameraConfig.reviewImageUse, for: .normal)
         return view
     }()
     
-    init(image:UIImage) {
+    init(image:UIImage, config: PTCameraFilterConfig = .share) {
+        self.config = config
         super.init(frame: .zero)
         
         backgroundColor = .black

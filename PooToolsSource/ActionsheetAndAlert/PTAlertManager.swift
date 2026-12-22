@@ -26,6 +26,7 @@ public struct PTAlertDebugSnapshot {
 @MainActor
 public final class PTAlertDebugView: UIView {
 
+    private var manager = PTAlertManager.shared
     private let textView = UITextView()
     private let refreshButton = UIButton(type: .system)
     private let closeButton = UIButton(type: .system)
@@ -34,6 +35,15 @@ public final class PTAlertDebugView: UIView {
         super.init(frame: frame)
         setupView()
         setupGesture()
+        refresh()
+    }
+
+    // English: Let a debug surface inspect the alert manager owned by its scene.
+    // Español: Permite que una superficie de depuración inspeccione el gestor de alertas propiedad de su escena.
+    // 中文：允许调试面板查看所属 Scene 持有的弹窗管理器。
+    public convenience init(frame: CGRect = .zero, manager: PTAlertManager) {
+        self.init(frame: frame)
+        self.manager = manager
         refresh()
     }
 
@@ -65,7 +75,7 @@ public final class PTAlertDebugView: UIView {
     }
 
     @objc private func refresh() {
-        let snapshot = PTAlertManager.shared.debugSnapshot()
+        let snapshot = manager.debugSnapshot()
         var text = "📊 Alert Debug\n"
         text += "Scene Count: \(snapshot.sceneCount)\n\n"
 
@@ -213,6 +223,26 @@ public final class PTAlertManager: NSObject {
 
     public static func dismissAll(completion: PTActionTask? = nil) {
         shared.dismissAllOnMainActor(completion: completion)
+    }
+
+    // English: Instance-owned alert entry points keep new pages out of the global shared manager.
+    // Español: Las entradas por instancia mantienen las páginas nuevas fuera del gestor global compartido.
+    // 中文：实例调用入口让新页面不再依赖全局 shared 弹窗管理器。
+    public func present(_ controller: PTAlertProtocol,
+                        completion: PTActionTask? = nil) {
+        showOnMainActor(controller, completion: completion)
+    }
+
+    public func close(_ key: String?, completion: PTActionTask? = nil) {
+        guard let key else {
+            completion?()
+            return
+        }
+        dismissOnMainActor(key, completion: completion)
+    }
+
+    public func closeAll(completion: PTActionTask? = nil) {
+        dismissAllOnMainActor(completion: completion)
     }
 
     public func debugSnapshot() -> PTAlertDebugSnapshot {

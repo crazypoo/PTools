@@ -69,7 +69,9 @@ public class PTHudConfig: NSObject {
 @objcMembers
 public class PTHudView: UIView {
     
-    fileprivate let hudShare = PTHudConfig.share
+    // Keep the legacy default for PTHudView() while allowing each HUD session to
+    // own a mutable configuration without touching the process-wide singleton.
+    fileprivate var hudConfig = PTHudConfig.share
     private var isShowing = false
     
     lazy var centerView: UIView = {
@@ -80,6 +82,7 @@ public class PTHudView: UIView {
     
     lazy var hudView: PTLoadingHud = {
         let views = PTLoadingHud(frame: .zero)
+        views.hudConfig = hudConfig
         return views
     }()
     
@@ -89,7 +92,7 @@ public class PTHudView: UIView {
         addSubview(centerView)
         centerView.snp.makeConstraints { make in
             make.centerY.centerX.equalToSuperview()
-            make.width.height.equalTo(hudShare.conterViewSize)
+            make.width.height.equalTo(hudConfig.conterViewSize)
         }
         
         centerView.addSubview(hudView)
@@ -97,7 +100,25 @@ public class PTHudView: UIView {
             make.edges.equalToSuperview().inset(loadingHudSpace)
         }
         centerView.layoutIfNeeded()
-        centerView.viewCorner(radius: hudShare.conterViewSize * 0.1)
+        centerView.viewCorner(radius: hudConfig.conterViewSize * 0.1)
+    }
+
+    // English: Inject a session-owned HUD configuration after construction while preserving PTHudView() compatibility.
+    // Español: Inyecta una configuración propia de la sesión después de construir la vista y conserva la compatibilidad de PTHudView().
+    // 中文：构造后注入会话独立 HUD 配置，同时保留 PTHudView() 兼容行为。
+    public convenience init(config: PTHudConfig) {
+        self.init(frame: .zero)
+        configure(with: config)
+    }
+
+    public func configure(with config: PTHudConfig) {
+        hudConfig = config
+        hudView.hudConfig = config
+        centerView.snp.updateConstraints { make in
+            make.width.height.equalTo(config.conterViewSize)
+        }
+        centerView.layoutIfNeeded()
+        centerView.viewCorner(radius: config.conterViewSize * 0.1)
     }
     
     required init?(coder: NSCoder) {
@@ -105,7 +126,7 @@ public class PTHudView: UIView {
     }
     
     public func hudShow() {
-        if PTHudConfig.share.hudColors.count < 2 {
+        if hudConfig.hudColors.count < 2 {
             // 保留你的自定义日志
             PTNSLogConsole("不可以小于两个颜色", levelType: .error, loggerType: .alert)
             return
@@ -119,7 +140,7 @@ public class PTHudView: UIView {
             return
         }
 
-        backgroundColor = PTHudConfig.share.backgroundColor
+        backgroundColor = hudConfig.backgroundColor
         if superview !== window {
             removeFromSuperview()
             window.addSubview(self)
@@ -162,7 +183,7 @@ public class PTHudView: UIView {
     }
 
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        if PTHudConfig.share.masked {
+        if hudConfig.masked {
             return super.hitTest(point, with: event)
         } else {
             for view in subviews {

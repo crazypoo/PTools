@@ -15,13 +15,13 @@
 | D02 | PT6-DEPRECATED-011～020 | 10 | 0 | 0 | 0 | 0 | 已完成：canonical 命名迁移与内部引用清理 |
 | D03 | PT6-DEPRECATED-021～030 | 10 | 0 | 4 | 0 | 0 | 已完成：类型/product canonical 化，兼容边界已登记 |
 | D04 | PT6-DEPRECATED-031～040 | 10 | 0 | 0 | 0 | 0 | 已完成：typed Network/Model、WebSocket 和 Security/Keychain 兼容边界闭环 |
-| D05 | PT6-DEPRECATED-041～050 | 0 | 0 | 0 | 0 | 10 | 待实施 |
+| D05 | PT6-DEPRECATED-041～050 | 10 | 0 | 0 | 0 | 0 | 已完成：场景归属、MainActor 桥接、实例配置和进程级 owner 边界闭环 |
 | D06 | PT6-DEPRECATED-051～060 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D07 | PT6-DEPRECATED-061～070 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D08 | PT6-DEPRECATED-071～080 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D09 | PT6-DEPRECATED-081～090 | 0 | 0 | 0 | 0 | 10 | 待实施 |
 | D10 | PT6-DEPRECATED-091～100 | 0 | 0 | 0 | 0 | 10 | 待实施 |
-| 合计 | PT6-DEPRECATED-001～100 | 40 | 0 | 4 | 0 | 60 | D01～D04 已闭环，后续阶段按证据推进 |
+| 合计 | PT6-DEPRECATED-001～100 | 50 | 0 | 4 | 0 | 50 | D01～D05 已闭环，后续阶段按证据推进 |
 
 ## D01 已完成项
 
@@ -97,4 +97,27 @@
 - D04 校验器：`Scripts/Governance/validate_deprecated_d04_network_security.py`
 - SwiftPM Storage 继续只依赖 `PooToolsKeyChain`，但实现已改为通过 `PTKeychainService` 访问；`PTSecurity` 保持独立原生加密入口，避免形成第二套 Storage Keychain backend。
 - 本阶段保留的 compatibility surfaces 需要在 D09 结合宿主引用与 API diff 再决定最终删除，不提前伪造为 6.0 已删除。
+
+## D05 已完成项
+
+| 任务 | 状态 | 实施结果 |
+| --- | --- | --- |
+| PT6-DEPRECATED-041 | CODE_DONE | `PTSceneContext` 成为窗口/场景解析唯一实现；`UIApplication.currentWindow/currentWindows`、`AppWindows` 统一走 canonical resolver，`kKEYWINDOW` 仅保留无 active 调用的 Objective-C 兼容宏。 |
+| PT6-DEPRECATED-042 | CODE_DONE | `PTGCDManager.delayOnMain/runOnMain` 统一转发 `PTMainActorBridge`；后台入口继续显式 detached，避免把 UI 调度和 actor 状态混在一起。 |
+| PT6-DEPRECATED-043 | CODE_DONE | `PTAlertManager` 支持实例 `present/close/closeAll`、注入 `PTSceneContextProviding` 和按 Scene 容器；`PTAlertDebugView` 支持注入所属管理器。 |
+| PT6-DEPRECATED-044 | CODE_DONE | `PTLaunchAdMonitor` 与 `PTAppBaseConfig` 保留 public instance initializer；`PTAppBaseConfig.webImageLoadOptions` 改为读取当前实例，不再回读 share。 |
+| PT6-DEPRECATED-045 | CODE_DONE | `PTNavigationBarManager` 继续按 Scene persistentIdentifier 隔离导航上下文，实例管理器可独立持有，shared 仅作旧默认入口。 |
+| PT6-DEPRECATED-046 | CODE_DONE | `C7CollectorCamera` 接受会话级 `C7CameraConfig/PTCameraFilterConfig`；`PTFilterCameraViewController` 和图片回看页不再从 shared 读取会话滤镜状态；旧静态导出/合并入口仍保留兼容默认。 |
+| PT6-DEPRECATED-047 | CODE_DONE | `LegacyThemeProvider` 可显式创建；`PTDarkModeScheduleMonitor` 明确保留为进程级 MainActor 环境监听器；现有 Scene theme registry 作为值类型/范围化补充入口。 |
+| PT6-DEPRECATED-048 | CODE_DONE | 取色器和标尺均提供 `show(in:)`，调试窗口由对应插件绑定目标 Scene。 |
+| PT6-DEPRECATED-049 | CODE_DONE | `PTHudView` 支持 `PTHudConfig` 注入并将配置传递给内部加载视图；相机会话使用独立 HUD 配置，`PTHudView()` 继续保持 shared 兼容行为；`PTImageEditorConfig` 保留实例化入口。 |
+| PT6-DEPRECATED-050 | CODE_DONE | `PTLaunchProfiler`、`LaunchVisualizer` 均可显式创建；看板入口与内部 `EntryWindow` 绑定明确 Scene，冷启动默认 profiler 保留单进程 owner。 |
+
+## D05 产物与静态校验
+
+- D05 证据台账：`Scripts/deprecated_d05_scene_ownership.json`
+- D05 校验器：`Scripts/Governance/validate_deprecated_d05_scene_ownership.py`
+- D05 校验器覆盖：PTSceneContext、PTMainActorBridge、Alert Scene 容器、Navigation Scene 隔离、相机会话配置、主题 provider/进程监听器、调试 Scene 入口、HUD 配置注入和 Launch Scene 绑定。
+- shared 兼容入口没有在 D05 越权删除；最终 6.0 删除仍需 D09 结合宿主引用和 API diff 决定。
+- 真机、宿主工程、Archive 和实际多 Scene/相机/HUD 回归由 Jax 另行完成，本阶段不标记为 VERIFIED。
 

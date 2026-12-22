@@ -106,8 +106,8 @@ public class PTAppBaseConfig: NSObject {
         if let provider = PTUIKitRuntimeHooks.webImageOptionsProvider {
             return provider(maxCount, retryInterval)
         }
-        let maxC = maxCount ?? PTAppBaseConfig.share.loadImageRetryMaxCount
-        let retry = retryInterval ?? PTAppBaseConfig.share.loadImageRetryInerval
+        let maxC = maxCount ?? loadImageRetryMaxCount
+        let retry = retryInterval ?? loadImageRetryInerval
         return [KingfisherOptionsInfoItem.cacheOriginalImage,KingfisherOptionsInfoItem.backgroundDecode,KingfisherOptionsInfoItem.retryStrategy(DelayRetryStrategy(maxRetryCount: maxC, retryInterval: .seconds(retry)))]
     }
 
