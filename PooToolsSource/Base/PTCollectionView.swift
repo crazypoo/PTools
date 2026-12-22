@@ -888,6 +888,10 @@ extension PTCollectionView {
 
             self.autoRegisterIfNeeded(sections: collectionData)
             let previousSnapshot = self.diffableDataSource.snapshot()
+            let preservesVisibleRow = self.viewConfig.scrollConfiguration.paging.preservesVisibleRowOnUpdates
+                && previousSnapshot.numberOfItems > 0
+            let preservedRowID = preservesVisibleRow ? self.currentPageContext?.rowID : nil
+            let fallbackPage = preservesVisibleRow ? self.currentPage : nil
             let previousSectionIdentifiers = Set(previousSnapshot.sectionIdentifiers.map(\.identifier))
             let previousRowIdentifiers = Set(previousSnapshot.itemIdentifiers.map(\.diffId))
             var previousVersions: [String: (Int, String)] = [:]
@@ -932,7 +936,9 @@ extension PTCollectionView {
                 }
             }
 
-            snapshot = self.configurePresentation(for: collectionData)
+            snapshot = self.configurePresentation(for: collectionData,
+                                                  preservingRowID: preservedRowID,
+                                                  fallbackPage: fallbackPage)
 
             if !rowsToReconfigure.isEmpty {
                 let reconfigurableRows = rowsToReconfigure.filter { row in
