@@ -191,7 +191,7 @@
 		9149B0DE183E8F26527FC388 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44E5C90130C6B2C37B9D8A56 /* Foundation.framework */; };
 		9194413078DADA4E80DE7BBE /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7EE30C5FD424EB8D8759750 /* ImportSmoke.swift */; };
 		9223F242A1CD04DC2575E1CF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44E5C90130C6B2C37B9D8A56 /* Foundation.framework */; };
-		923D167B2EE5AF8825B0533E /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CBD961911B27234E73CC87 /* ImportSmoke.swift */; };
+		923D167B2EE5AF8825B0533E /* ScrollBannerPublicAPISmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CBD961911B27234E73CC87 /* ScrollBannerPublicAPISmoke.swift */; };
 		93E1A98B892D63B8C4F17C30 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44E5C90130C6B2C37B9D8A56 /* Foundation.framework */; };
 		93F12E8805963284285BA3CE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44E5C90130C6B2C37B9D8A56 /* Foundation.framework */; };
 		944F894EBFDC2C4D1FE4D0E3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44E5C90130C6B2C37B9D8A56 /* Foundation.framework */; };
@@ -423,7 +423,7 @@
 		33C5D283C49B087E1128313C /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsSVG/ImportSmoke.swift; sourceTree = "<group>"; };
 		340908BB6E79E5BE2BE74CFF /* SPMConsumer_PToolsStoreKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsStoreKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		353425445DDDB739A3BBE50B /* SPMConsumer_PToolsModel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsModel.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		35CBD961911B27234E73CC87 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsScrollBanner/ImportSmoke.swift; sourceTree = "<group>"; };
+		35CBD961911B27234E73CC87 /* ScrollBannerPublicAPISmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScrollBannerPublicAPISmoke.swift; path = ../SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift; sourceTree = "<group>"; };
 		3651F448A6F2818509DC1B5E /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsPDF/ImportSmoke.swift; sourceTree = "<group>"; };
 		36E2240CB2C958FDB5985F09 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsStorage/ImportSmoke.swift; sourceTree = "<group>"; };
 		37E212E2D676F0DE08B7B33A /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsHandSign/ImportSmoke.swift; sourceTree = "<group>"; };
@@ -2422,7 +2422,7 @@
 				F2EBB2CDBA3E9D592D1F1E92 /* ImportSmoke.swift */,
 				953FBF3583A145BB41332328 /* ImportSmoke.swift */,
 				C9F41B704D1F069A7BC6BEBB /* ImportSmoke.swift */,
-				35CBD961911B27234E73CC87 /* ImportSmoke.swift */,
+				35CBD961911B27234E73CC87 /* ScrollBannerPublicAPISmoke.swift */,
 				64B9B8FACEC43BC7E2233FFA /* ImportSmoke.swift */,
 				37E212E2D676F0DE08B7B33A /* ImportSmoke.swift */,
 				9FF3CCD5E716D405DD152FC2 /* ImportSmoke.swift */,
@@ -7508,7 +7508,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				923D167B2EE5AF8825B0533E /* ImportSmoke.swift in Sources */,
+				923D167B2EE5AF8825B0533E /* ScrollBannerPublicAPISmoke.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

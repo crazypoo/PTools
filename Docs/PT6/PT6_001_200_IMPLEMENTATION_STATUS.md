@@ -16,8 +16,8 @@
 | C Swift 6 并发、SDK 兼容 | 40 | 40 | 0 | 0 | 0 | 已加入严格并发 Xcode 设置、Foundation audit、Sendable/SDK contract；全量 Simulator/host 仍待验证 |
 | D 高频模块功能稳定性 | 40 | 40 | 0 | 1 | 0 | Banner/TabBar/MessageKit/PhotoPicker 等 40 个合同已完成源码闭环；SwiftPM 定向单测被外部依赖缓存竞态阻塞 |
 | E 文档、示例、迁移、门禁 | 30 | 30 | 0 | 0 | 0 | 隐私/安全、SwiftPM 6.0 矩阵、Example host boundary、Demo registry 和完整 docs audit 已落地 |
-| F Consumer、宿主、发布 | 30 | 0 | 0 | 0 | 30 | 真机和宿主由 Jax 验收；本轮不创建 GA |
-| **合计** | **200** | **169** | **0** | **2** | **30** | 代码实施进度 169/200；验收进度 0/200；真机按要求不执行 |
+| F Consumer、宿主、发布 | 30 | 25 | 0 | 5 | 0 | consumer/artifact/API/RC 合同已落地；3 个外部宿主分支任务和 2 个发布授权任务不能在 PTools checkout 内代办 |
+| **合计** | **200** | **194** | **0** | **7** | **0** | 代码/脚本/迁移包实施进度 194/200；验收进度 0/200；真机和真实宿主验证按要求不执行 |
 
 ## 本轮已完成的 ID
 
@@ -62,6 +62,14 @@
 - 新增 `Scripts/CI/validate_pt6_privacy_contract.py` 与 `Scripts/CI/validate_pt6_documentation_gate.py`；二者只证明静态合同，不把 consumer `not_run`、Archive、真机或真实宿主标为 `VERIFIED`。
 - `python3 Scripts/Docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
 
+### F：PT6-171～200
+
+- 已建立 `report/` artifact upload/download round-trip 检查；workflow 下载时显式恢复到 `report/`，避免 gate job 把报告落在错误相对路径。
+- 已固定 consumer job 的 `DEVELOPER_DIR`、Xcode 27.3 和 iOS Simulator SDK 27.3 合同，并让 `failed` 与环境型 `blocked` 分开记录；完整 Debug/Release log 和 `.xcresult` 保留在 matrix report 下。
+- `PooToolsScrollBanner` 已增加独立的 public UIKit construction smoke；所有 173 个 library products 都有独立 fixture/scheme 生成和静态完整性检查。
+- 已建立 API diff contract、外部宿主迁移包和 RC readiness checklist；YD1688 当前 PTools 快照维持 42/42 映射，同时把历史计划中的 44 条 direct subspec 差异明确登记，不能静默合并。
+- 已完成 `PT6_CONSUMER_RELEASE_AUDIT.md`、`PT6_HOST_MIGRATION_PACKET.md`、`PT6_RC_READINESS.md` 和对应静态 validator。NeonOcean_iOS、CrazyDashboard、YD1688 的外部分支、真机/宿主业务回归、额外 release 授权仍由 Jax 负责；本分支没有创建 RC/GA tag。
+
 ## 本轮变更文件
 
 - `Scripts/CI/pt6_swiftpm_env.sh`
@@ -104,10 +112,20 @@
 - `PooTools/PooTools-Info.plist`
 - `Data/demo-registry.yml`
 - `Scripts/Example/validate_demo_coverage.py`
+- `Scripts/CI/test_spm_report_roundtrip.sh`
+- `Scripts/CI/validate_pt6_xcode_toolchain.sh`
+- `Scripts/CI/validate_pt6_consumer_release_contract.py`
+- `Scripts/CI/validate_pt6_api_diff_contract.py`
+- `Scripts/CI/validate_pt6_host_migration_packet.py`
+- `Scripts/CI/validate_pt6_rc_readiness.py`
+- `Tests/SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift`
+- `Docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md`
+- `Docs/PT6/PT6_HOST_MIGRATION_PACKET.md`
+- `Docs/PT6/PT6_RC_READINESS.md`
 
 ## 未执行验收
 
 - 未执行全量 iOS Simulator Debug/Release consumer matrix；因此没有把任何产品标为 `VERIFIED`。
 - 未执行真机、宿主业务路径、archive、隐私最终报告或正式发布 tag。
 - D 阶段定向 `swift test` 尝试因 SwiftPM 外部依赖 repository cache 并发抓取竞态中止；已完成 parser、静态覆盖和 `git diff --check`，没有将该单测结果标为通过。
-- E 阶段完整 `Scripts/Docs/audit_docs.py --check` 已通过；仍未执行的仅是 F 阶段 consumer/host/archive/真机类验收。
+- E 阶段完整 `Scripts/Docs/audit_docs.py --check` 已通过；F 阶段的静态合同和迁移包已落地，仍未执行的是 consumer/host/archive/真机类验收及正式发布授权。
