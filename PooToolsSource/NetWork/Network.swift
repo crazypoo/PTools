@@ -368,12 +368,12 @@ public final class Network: @unchecked Sendable {
         }
     }
     
-    @available(*, deprecated, message: "Use globalURL() instead")
+    @available(*, deprecated, renamed: "globalURL", message: "Use globalURL() instead")
     @MainActor public class func gobalUrl() async -> String {
         await globalURL()
     }
 
-    @available(*, deprecated, message: "Use socketGlobalURL() instead")
+    @available(*, deprecated, renamed: "socketGlobalURL", message: "Use socketGlobalURL() instead")
     @MainActor public class func socketGobalUrl() async -> String {
         await socketGlobalURL()
     }

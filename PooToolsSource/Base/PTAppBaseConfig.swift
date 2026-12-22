@@ -111,7 +111,7 @@ public class PTAppBaseConfig: NSObject {
         return [KingfisherOptionsInfoItem.cacheOriginalImage,KingfisherOptionsInfoItem.backgroundDecode,KingfisherOptionsInfoItem.retryStrategy(DelayRetryStrategy(maxRetryCount: maxC, retryInterval: .seconds(retry)))]
     }
 
-    @available(*, deprecated, message: "Use webImageLoadOptions(maxCount:retryInterval:) instead")
+    @available(*, deprecated, renamed: "webImageLoadOptions(maxCount:retryInterval:)", message: "Use webImageLoadOptions(maxCount:retryInterval:) instead")
     public func gobalWebImageLoadOption(maxCount:Int? = nil,
                                         retryInterval:TimeInterval? = nil) -> KingfisherOptionsInfo {
         webImageLoadOptions(maxCount: maxCount, retryInterval: retryInterval)

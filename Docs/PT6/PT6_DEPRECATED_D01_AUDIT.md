@@ -2,11 +2,11 @@
 
 D01（PT6-DEPRECATED-001～010）只建立 qualified-symbol 权威台账，不执行 API 删除。外部宿主不在本 checkout 内，因此宿主引用统一记录为 unknown。
 
-- base revision: `13b576ad62c9d5cd5ff165ce54f0b8387cbb2ad3`
-- source tree digest: `c8b671c653b67502970f2fc65b12b6b473813fa20e5808cfda082aeb0776bf6f`
-- current audit entries: `884`
+- base revision: `639fbde49f263bb96492fb58076627e79ad15f1e`
+- source tree digest: `3588f4951d84da70b015d9c435bfee7736f26c16c661320e92f02712758024fa`
+- current audit entries: `885`
 - dedupe key: `qualifiedSymbol|path|line|module`
-- current freeze records: `429`（基线 `411`，漂移 `18`）
+- current freeze records: `430`（基线 `411`，漂移 `19`）
 - generated font records: `292`
 - external hosts: `unknown_outside_checkout`（NeonOcean_iOS / CrazyDashboard / YD1688）
 
@@ -15,7 +15,7 @@ D01（PT6-DEPRECATED-001～010）只建立 qualified-symbol 权威台账，不�
 | 项目 | D01 前基线 | 当前源码/清单 | 漂移 |
 | --- | ---: | ---: | ---: |
 | removal manifest | 9 | 9 | 0 |
-| freeze manifest | 411 | 429 | 18 |
+| freeze manifest | 411 | 430 | 19 |
 | naming debt | 15 | 15 | 0 |
 | compile flag aliases | 3 | 3 | 0 |
 | generated font records | 292 | 292 | 0 |
@@ -26,7 +26,7 @@ D01（PT6-DEPRECATED-001～010）只建立 qualified-symbol 权威台账，不�
 | --- | ---: |
 | availability | 1 |
 | compile_flag_alias | 3 |
-| freeze_entry | 130 |
+| freeze_entry | 131 |
 | generated_font | 292 |
 | product_alias | 5 |
 | public_typealias | 449 |
@@ -35,7 +35,7 @@ D01（PT6-DEPRECATED-001～010）只建立 qualified-symbol 权威台账，不�
 | classification | count |
 | --- | ---: |
 | ALREADY_REMOVED | 4 |
-| MIGRATE_FIRST | 133 |
+| MIGRATE_FIRST | 134 |
 | RETAIN_REQUIRED | 741 |
 | REVIEW | 6 |
 

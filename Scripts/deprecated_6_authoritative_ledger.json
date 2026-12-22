@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "targetVersion": "6.0.0",
   "phase": "D01",
-  "baseRevision": "13b576ad62c9d5cd5ff165ce54f0b8387cbb2ad3",
-  "sourceTreeDigest": "c8b671c653b67502970f2fc65b12b6b473813fa20e5808cfda082aeb0776bf6f",
+  "baseRevision": "639fbde49f263bb96492fb58076627e79ad15f1e",
+  "sourceTreeDigest": "3588f4951d84da70b015d9c435bfee7736f26c16c661320e92f02712758024fa",
   "baseline": {
     "schemaVersion": 1,
     "capturedAt": "2026-12-22",
@@ -21,21 +21,21 @@
   },
   "currentCounts": {
     "removalManifestEntries": 9,
-    "freezeManifestEntries": 429,
+    "freezeManifestEntries": 430,
     "namingDebtEntries": 15,
     "compileFlagAliases": 3,
     "generatedFontRecords": 292
   },
   "drift": {
     "removalManifestEntries": 0,
-    "freezeManifestEntries": 18,
+    "freezeManifestEntries": 19,
     "namingDebtEntries": 0,
     "compileFlagAliases": 0,
     "generatedFontRecords": 0
   },
   "externalHostStatus": "unknown_outside_checkout",
   "classificationPolicy": "D01 is evidence-only; no entry is approved for deletion by this scan.",
-  "rawAuditEntryCount": 1314,
+  "rawAuditEntryCount": 1316,
   "dedupeKeyPolicy": "qualifiedSymbol|path|line|module",
   "entries": [
     {
@@ -263,6 +263,210 @@
       ]
     },
     {
+      "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106:@available deprecated",
+      "kind": "freeze_entry",
+      "qualifiedSymbol": "ActionsheetAndAlert::public convenience init(title: String,",
+      "dedupeKey": "ActionsheetAndAlert::public convenience init(title: String,|PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|107|ActionsheetAndAlert",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
+      "line": 107,
+      "module": "ActionsheetAndAlert",
+      "symbol": "public convenience init(title: String,",
+      "canonicalReplacement": "docs/migration/MIGRATION_6.md",
+      "classification": "MIGRATE_FIRST",
+      "status": "AUDIT_READY",
+      "reason": "The source scan found a legacy/deprecated entry; migrate internal references and obtain host evidence before deletion.",
+      "semanticRisk": [
+        "external_host_unknown"
+      ],
+      "evidence": {
+        "counts": {
+          "source": 1,
+          "example": 0,
+          "tests": 0,
+          "macros_and_manifests": 0,
+          "documentation": 0,
+          "external_hosts": 0
+        },
+        "locations": {
+          "source": [
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:107"
+          ],
+          "example": [],
+          "tests": [],
+          "macros_and_manifests": [],
+          "documentation": [],
+          "external_hosts": [
+            "unknown:NeonOcean_iOS is outside this checkout",
+            "unknown:CrazyDashboard is outside this checkout",
+            "unknown:YD1688 is outside this checkout"
+          ]
+        }
+      },
+      "sourceClassification": "DEPRECATED_API",
+      "originId": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106:@available deprecated",
+      "rawFreezeSymbol": "@available deprecated",
+      "sourceKinds": [
+        "freeze_entry",
+        "availability"
+      ],
+      "originIds": [
+        "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106:@available deprecated",
+        "availability:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106:public convenience init(title: String,"
+      ]
+    },
+    {
+      "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113:heightlightColor",
+      "kind": "freeze_entry",
+      "qualifiedSymbol": "ActionsheetAndAlert::heightlightColor",
+      "dedupeKey": "ActionsheetAndAlert::heightlightColor|PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|113|ActionsheetAndAlert",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
+      "line": 113,
+      "module": "ActionsheetAndAlert",
+      "symbol": "heightlightColor",
+      "canonicalReplacement": "highlightColor",
+      "classification": "MIGRATE_FIRST",
+      "status": "AUDIT_READY",
+      "reason": "The source scan found a legacy/deprecated entry; migrate internal references and obtain host evidence before deletion.",
+      "semanticRisk": [
+        "external_host_unknown"
+      ],
+      "evidence": {
+        "counts": {
+          "source": 3,
+          "example": 0,
+          "tests": 0,
+          "macros_and_manifests": 18,
+          "documentation": 4,
+          "external_hosts": 0
+        },
+        "locations": {
+          "source": [
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124"
+          ],
+          "example": [],
+          "tests": [],
+          "macros_and_manifests": [
+            "Scripts/Governance/generate_deprecated_freeze_manifest.py:20",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:18",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:34",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:35",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:36",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:37",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:89",
+            "Scripts/Governance/validate_deprecated_freeze.py:29",
+            "Scripts/deprecated_6_freeze_manifest.json:23",
+            "Scripts/deprecated_6_freeze_manifest.json:26",
+            "Scripts/deprecated_6_freeze_manifest.json:36",
+            "Scripts/deprecated_6_freeze_manifest.json:39",
+            "Scripts/deprecated_6_freeze_manifest.json:62",
+            "Scripts/deprecated_6_freeze_manifest.json:65",
+            "Scripts/deprecated_6_removal_manifest.json:137",
+            "Scripts/naming_debt_registry.json:9",
+            "Scripts/public_api_classification.json:142",
+            "Scripts/report_current_summaries.rb:147"
+          ],
+          "documentation": [
+            "Docs/Migration/MIGRATION_6.md:58",
+            "Docs/Migration/MIGRATION_6.md:129",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
+          ],
+          "external_hosts": [
+            "unknown:NeonOcean_iOS is outside this checkout",
+            "unknown:CrazyDashboard is outside this checkout",
+            "unknown:YD1688 is outside this checkout"
+          ]
+        }
+      },
+      "sourceClassification": "ALIAS",
+      "originId": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113:heightlightColor",
+      "rawFreezeSymbol": "heightlightColor",
+      "sourceKinds": [
+        "freeze_entry"
+      ],
+      "originIds": [
+        "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113:heightlightColor"
+      ]
+    },
+    {
+      "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124:heightlightColor",
+      "kind": "freeze_entry",
+      "qualifiedSymbol": "ActionsheetAndAlert::heightlightColor",
+      "dedupeKey": "ActionsheetAndAlert::heightlightColor|PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|124|ActionsheetAndAlert",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
+      "line": 124,
+      "module": "ActionsheetAndAlert",
+      "symbol": "heightlightColor",
+      "canonicalReplacement": "highlightColor",
+      "classification": "MIGRATE_FIRST",
+      "status": "AUDIT_READY",
+      "reason": "The source scan found a legacy/deprecated entry; migrate internal references and obtain host evidence before deletion.",
+      "semanticRisk": [
+        "external_host_unknown"
+      ],
+      "evidence": {
+        "counts": {
+          "source": 3,
+          "example": 0,
+          "tests": 0,
+          "macros_and_manifests": 18,
+          "documentation": 4,
+          "external_hosts": 0
+        },
+        "locations": {
+          "source": [
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124"
+          ],
+          "example": [],
+          "tests": [],
+          "macros_and_manifests": [
+            "Scripts/Governance/generate_deprecated_freeze_manifest.py:20",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:18",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:34",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:35",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:36",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:37",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:89",
+            "Scripts/Governance/validate_deprecated_freeze.py:29",
+            "Scripts/deprecated_6_freeze_manifest.json:23",
+            "Scripts/deprecated_6_freeze_manifest.json:26",
+            "Scripts/deprecated_6_freeze_manifest.json:36",
+            "Scripts/deprecated_6_freeze_manifest.json:39",
+            "Scripts/deprecated_6_freeze_manifest.json:62",
+            "Scripts/deprecated_6_freeze_manifest.json:65",
+            "Scripts/deprecated_6_removal_manifest.json:137",
+            "Scripts/naming_debt_registry.json:9",
+            "Scripts/public_api_classification.json:142",
+            "Scripts/report_current_summaries.rb:147"
+          ],
+          "documentation": [
+            "Docs/Migration/MIGRATION_6.md:58",
+            "Docs/Migration/MIGRATION_6.md:129",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
+          ],
+          "external_hosts": [
+            "unknown:NeonOcean_iOS is outside this checkout",
+            "unknown:CrazyDashboard is outside this checkout",
+            "unknown:YD1688 is outside this checkout"
+          ]
+        }
+      },
+      "sourceClassification": "ALIAS",
+      "originId": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124:heightlightColor",
+      "rawFreezeSymbol": "heightlightColor",
+      "sourceKinds": [
+        "freeze_entry"
+      ],
+      "originIds": [
+        "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124:heightlightColor"
+      ]
+    },
+    {
       "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:72:@available deprecated",
       "kind": "freeze_entry",
       "qualifiedSymbol": "ActionsheetAndAlert::heightlightColor",
@@ -283,27 +487,33 @@
           "source": 3,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 12,
-          "documentation": 2,
+          "macros_and_manifests": 18,
+          "documentation": 4,
           "external_hosts": 0
         },
         "locations": {
           "source": [
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98"
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124"
           ],
           "example": [],
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:20",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:18",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:34",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:35",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:36",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:37",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:89",
             "Scripts/Governance/validate_deprecated_freeze.py:29",
             "Scripts/deprecated_6_freeze_manifest.json:23",
             "Scripts/deprecated_6_freeze_manifest.json:26",
             "Scripts/deprecated_6_freeze_manifest.json:36",
             "Scripts/deprecated_6_freeze_manifest.json:39",
-            "Scripts/deprecated_6_freeze_manifest.json:49",
-            "Scripts/deprecated_6_freeze_manifest.json:52",
+            "Scripts/deprecated_6_freeze_manifest.json:62",
+            "Scripts/deprecated_6_freeze_manifest.json:65",
             "Scripts/deprecated_6_removal_manifest.json:137",
             "Scripts/naming_debt_registry.json:9",
             "Scripts/public_api_classification.json:142",
@@ -311,7 +521,9 @@
           ],
           "documentation": [
             "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129"
+            "Docs/Migration/MIGRATION_6.md:129",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -334,142 +546,6 @@
       ],
       "rawFreezeSymbols": [
         "heightlightColor"
-      ]
-    },
-    {
-      "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88:heightlightColor",
-      "kind": "freeze_entry",
-      "qualifiedSymbol": "ActionsheetAndAlert::heightlightColor",
-      "dedupeKey": "ActionsheetAndAlert::heightlightColor|PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|88|ActionsheetAndAlert",
-      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
-      "line": 88,
-      "module": "ActionsheetAndAlert",
-      "symbol": "heightlightColor",
-      "canonicalReplacement": "highlightColor",
-      "classification": "MIGRATE_FIRST",
-      "status": "AUDIT_READY",
-      "reason": "The source scan found a legacy/deprecated entry; migrate internal references and obtain host evidence before deletion.",
-      "semanticRisk": [
-        "external_host_unknown"
-      ],
-      "evidence": {
-        "counts": {
-          "source": 3,
-          "example": 0,
-          "tests": 0,
-          "macros_and_manifests": 12,
-          "documentation": 2,
-          "external_hosts": 0
-        },
-        "locations": {
-          "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98"
-          ],
-          "example": [],
-          "tests": [],
-          "macros_and_manifests": [
-            "Scripts/Governance/generate_deprecated_freeze_manifest.py:20",
-            "Scripts/Governance/validate_deprecated_freeze.py:29",
-            "Scripts/deprecated_6_freeze_manifest.json:23",
-            "Scripts/deprecated_6_freeze_manifest.json:26",
-            "Scripts/deprecated_6_freeze_manifest.json:36",
-            "Scripts/deprecated_6_freeze_manifest.json:39",
-            "Scripts/deprecated_6_freeze_manifest.json:49",
-            "Scripts/deprecated_6_freeze_manifest.json:52",
-            "Scripts/deprecated_6_removal_manifest.json:137",
-            "Scripts/naming_debt_registry.json:9",
-            "Scripts/public_api_classification.json:142",
-            "Scripts/report_current_summaries.rb:147"
-          ],
-          "documentation": [
-            "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129"
-          ],
-          "external_hosts": [
-            "unknown:NeonOcean_iOS is outside this checkout",
-            "unknown:CrazyDashboard is outside this checkout",
-            "unknown:YD1688 is outside this checkout"
-          ]
-        }
-      },
-      "sourceClassification": "ALIAS",
-      "originId": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88:heightlightColor",
-      "rawFreezeSymbol": "heightlightColor",
-      "sourceKinds": [
-        "freeze_entry"
-      ],
-      "originIds": [
-        "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88:heightlightColor"
-      ]
-    },
-    {
-      "id": "freeze:PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98:heightlightColor",
-      "kind": "freeze_entry",
-      "qualifiedSymbol": "ActionsheetAndAlert::heightlightColor",
-      "dedupeKey": "ActionsheetAndAlert::heightlightColor|PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|98|ActionsheetAndAlert",
-      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
-      "line": 98,
-      "module": "ActionsheetAndAlert",
-      "symbol": "heightlightColor",
-      "canonicalReplacement": "highlightColor",
-      "classification": "MIGRATE_FIRST",
-      "status": "AUDIT_READY",
-      "reason": "The source scan found a legacy/deprecated entry; migrate internal references and obtain host evidence before deletion.",
-      "semanticRisk": [
-        "external_host_unknown"
-      ],
-      "evidence": {
-        "counts": {
-          "source": 3,
-          "example": 0,
-          "tests": 0,
-          "macros_and_manifests": 12,
-          "documentation": 2,
-          "external_hosts": 0
-        },
-        "locations": {
-          "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98"
-          ],
-          "example": [],
-          "tests": [],
-          "macros_and_manifests": [
-            "Scripts/Governance/generate_deprecated_freeze_manifest.py:20",
-            "Scripts/Governance/validate_deprecated_freeze.py:29",
-            "Scripts/deprecated_6_freeze_manifest.json:23",
-            "Scripts/deprecated_6_freeze_manifest.json:26",
-            "Scripts/deprecated_6_freeze_manifest.json:36",
-            "Scripts/deprecated_6_freeze_manifest.json:39",
-            "Scripts/deprecated_6_freeze_manifest.json:49",
-            "Scripts/deprecated_6_freeze_manifest.json:52",
-            "Scripts/deprecated_6_removal_manifest.json:137",
-            "Scripts/naming_debt_registry.json:9",
-            "Scripts/public_api_classification.json:142",
-            "Scripts/report_current_summaries.rb:147"
-          ],
-          "documentation": [
-            "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129"
-          ],
-          "external_hosts": [
-            "unknown:NeonOcean_iOS is outside this checkout",
-            "unknown:CrazyDashboard is outside this checkout",
-            "unknown:YD1688 is outside this checkout"
-          ]
-        }
-      },
-      "sourceClassification": "ALIAS",
-      "originId": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98:heightlightColor",
-      "rawFreezeSymbol": "heightlightColor",
-      "sourceKinds": [
-        "freeze_entry"
-      ],
-      "originIds": [
-        "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98:heightlightColor"
       ]
     },
     {
@@ -601,8 +677,8 @@
           "source": 2,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 11,
-          "documentation": 3,
+          "macros_and_manifests": 15,
+          "documentation": 4,
           "external_hosts": 0
         },
         "locations": {
@@ -614,11 +690,15 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:19",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:17",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:30",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:31",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:32",
             "Scripts/Governance/validate_deprecated_freeze.py:28",
-            "Scripts/deprecated_6_freeze_manifest.json:101",
-            "Scripts/deprecated_6_freeze_manifest.json:104",
-            "Scripts/deprecated_6_freeze_manifest.json:634",
-            "Scripts/deprecated_6_freeze_manifest.json:637",
+            "Scripts/deprecated_6_freeze_manifest.json:114",
+            "Scripts/deprecated_6_freeze_manifest.json:117",
+            "Scripts/deprecated_6_freeze_manifest.json:647",
+            "Scripts/deprecated_6_freeze_manifest.json:650",
             "Scripts/deprecated_6_removal_manifest.json:98",
             "Scripts/naming_debt_registry.json:8",
             "Scripts/public_api_classification.json:4309",
@@ -628,7 +708,8 @@
           "documentation": [
             "Docs/Migration/5.x-canonical-api.md:13",
             "Docs/Migration/MIGRATION_6.md:57",
-            "Docs/Migration/MIGRATION_6.md:128"
+            "Docs/Migration/MIGRATION_6.md:128",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -741,8 +822,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 7,
-          "documentation": 3,
+          "macros_and_manifests": 10,
+          "documentation": 5,
           "external_hosts": 0
         },
         "locations": {
@@ -753,9 +834,11 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:18",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:16",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:29",
             "Scripts/Governance/validate_deprecated_freeze.py:27",
-            "Scripts/deprecated_6_freeze_manifest.json:140",
-            "Scripts/deprecated_6_freeze_manifest.json:143",
+            "Scripts/deprecated_6_freeze_manifest.json:153",
+            "Scripts/deprecated_6_freeze_manifest.json:156",
             "Scripts/deprecated_6_removal_manifest.json:64",
             "Scripts/public_api_classification.json:5335",
             "Scripts/report_current_summaries.rb:145"
@@ -763,7 +846,9 @@
           "documentation": [
             "Docs/Migration/5.x-canonical-api.md:10",
             "Docs/Migration/MIGRATION_6.md:56",
-            "Docs/Migration/MIGRATION_6.md:127"
+            "Docs/Migration/MIGRATION_6.md:127",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:47",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:9"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -2010,12 +2095,12 @@
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:24",
             "Scripts/Governance/validate_deprecated_freeze.py:33",
-            "Scripts/deprecated_6_freeze_manifest.json:426",
-            "Scripts/deprecated_6_freeze_manifest.json:429",
             "Scripts/deprecated_6_freeze_manifest.json:439",
             "Scripts/deprecated_6_freeze_manifest.json:442",
             "Scripts/deprecated_6_freeze_manifest.json:452",
             "Scripts/deprecated_6_freeze_manifest.json:455",
+            "Scripts/deprecated_6_freeze_manifest.json:465",
+            "Scripts/deprecated_6_freeze_manifest.json:468",
             "Scripts/deprecated_6_removal_manifest.json:216",
             "Scripts/naming_debt_registry.json:15",
             "Scripts/public_api_classification.json:18160",
@@ -2080,12 +2165,12 @@
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:24",
             "Scripts/Governance/validate_deprecated_freeze.py:33",
-            "Scripts/deprecated_6_freeze_manifest.json:426",
-            "Scripts/deprecated_6_freeze_manifest.json:429",
             "Scripts/deprecated_6_freeze_manifest.json:439",
             "Scripts/deprecated_6_freeze_manifest.json:442",
             "Scripts/deprecated_6_freeze_manifest.json:452",
             "Scripts/deprecated_6_freeze_manifest.json:455",
+            "Scripts/deprecated_6_freeze_manifest.json:465",
+            "Scripts/deprecated_6_freeze_manifest.json:468",
             "Scripts/deprecated_6_removal_manifest.json:216",
             "Scripts/naming_debt_registry.json:15",
             "Scripts/public_api_classification.json:18160",
@@ -2150,12 +2235,12 @@
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:24",
             "Scripts/Governance/validate_deprecated_freeze.py:33",
-            "Scripts/deprecated_6_freeze_manifest.json:426",
-            "Scripts/deprecated_6_freeze_manifest.json:429",
             "Scripts/deprecated_6_freeze_manifest.json:439",
             "Scripts/deprecated_6_freeze_manifest.json:442",
             "Scripts/deprecated_6_freeze_manifest.json:452",
             "Scripts/deprecated_6_freeze_manifest.json:455",
+            "Scripts/deprecated_6_freeze_manifest.json:465",
+            "Scripts/deprecated_6_freeze_manifest.json:468",
             "Scripts/deprecated_6_removal_manifest.json:216",
             "Scripts/naming_debt_registry.json:15",
             "Scripts/public_api_classification.json:18160",
@@ -2854,8 +2939,8 @@
           "source": 2,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 11,
-          "documentation": 3,
+          "macros_and_manifests": 15,
+          "documentation": 4,
           "external_hosts": 0
         },
         "locations": {
@@ -2867,11 +2952,15 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:19",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:17",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:30",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:31",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:32",
             "Scripts/Governance/validate_deprecated_freeze.py:28",
-            "Scripts/deprecated_6_freeze_manifest.json:101",
-            "Scripts/deprecated_6_freeze_manifest.json:104",
-            "Scripts/deprecated_6_freeze_manifest.json:634",
-            "Scripts/deprecated_6_freeze_manifest.json:637",
+            "Scripts/deprecated_6_freeze_manifest.json:114",
+            "Scripts/deprecated_6_freeze_manifest.json:117",
+            "Scripts/deprecated_6_freeze_manifest.json:647",
+            "Scripts/deprecated_6_freeze_manifest.json:650",
             "Scripts/deprecated_6_removal_manifest.json:98",
             "Scripts/naming_debt_registry.json:8",
             "Scripts/public_api_classification.json:4309",
@@ -2881,7 +2970,8 @@
           "documentation": [
             "Docs/Migration/5.x-canonical-api.md:13",
             "Docs/Migration/MIGRATION_6.md:57",
-            "Docs/Migration/MIGRATION_6.md:128"
+            "Docs/Migration/MIGRATION_6.md:128",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -2939,8 +3029,8 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
-            "Scripts/deprecated_6_freeze_manifest.json:647",
-            "Scripts/deprecated_6_freeze_manifest.json:648"
+            "Scripts/deprecated_6_freeze_manifest.json:660",
+            "Scripts/deprecated_6_freeze_manifest.json:661"
           ],
           "documentation": [
             "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:362"
@@ -3317,8 +3407,8 @@
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:23",
             "Scripts/Governance/validate_deprecated_freeze.py:32",
-            "Scripts/deprecated_6_freeze_manifest.json:738",
-            "Scripts/deprecated_6_freeze_manifest.json:741",
+            "Scripts/deprecated_6_freeze_manifest.json:751",
+            "Scripts/deprecated_6_freeze_manifest.json:754",
             "Scripts/public_api_classification.json:26584"
           ],
           "documentation": [
@@ -19247,8 +19337,8 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/lifecycle_resource_allowlist.json:43",
-            "Scripts/deprecated_6_freeze_manifest.json:4547",
-            "Scripts/deprecated_6_freeze_manifest.json:4548",
+            "Scripts/deprecated_6_freeze_manifest.json:4560",
+            "Scripts/deprecated_6_freeze_manifest.json:4561",
             "Scripts/public_api_classification.json:28087",
             "Scripts/public_api_classification.json:28096",
             "Scripts/public_api_classification.json:28105",
@@ -19312,7 +19402,7 @@
           "source": 4423,
           "example": 534,
           "tests": 687,
-          "macros_and_manifests": 1000,
+          "macros_and_manifests": 1006,
           "documentation": 508,
           "external_hosts": 0
         },
@@ -19321,9 +19411,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:2",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:18",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:19",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:533",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:540",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:558",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:565",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:2",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:13",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:36",
@@ -19473,9 +19563,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:533",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:540",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:558",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:565",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:13",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:41",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:58",
@@ -19581,9 +19671,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:533",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:540",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:558",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:565",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:13",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:41",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:58",
@@ -19689,9 +19779,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:533",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:540",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:558",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:565",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:13",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:41",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:58",
@@ -19927,9 +20017,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:533",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:540",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:558",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:565",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:13",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:41",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:58",
@@ -21780,8 +21870,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 6,
-          "documentation": 4,
+          "macros_and_manifests": 9,
+          "documentation": 6,
           "external_hosts": 0
         },
         "locations": {
@@ -21792,6 +21882,8 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:16",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:14",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:27",
             "Scripts/Governance/validate_deprecated_freeze.py:25",
             "Scripts/deprecated_6_removal_manifest.json:6",
             "Scripts/naming_debt_registry.json:6",
@@ -21802,7 +21894,9 @@
             "Docs/Migration/5.x-canonical-api.md:11",
             "Docs/Migration/MIGRATION_6.md:54",
             "Docs/Migration/MIGRATION_6.md:125",
-            "Docs/Migration/MIGRATION_6.md:194"
+            "Docs/Migration/MIGRATION_6.md:194",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21844,8 +21938,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 6,
-          "documentation": 3,
+          "macros_and_manifests": 9,
+          "documentation": 5,
           "external_hosts": 0
         },
         "locations": {
@@ -21856,6 +21950,8 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:17",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:15",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:28",
             "Scripts/Governance/validate_deprecated_freeze.py:26",
             "Scripts/deprecated_6_removal_manifest.json:35",
             "Scripts/naming_debt_registry.json:7",
@@ -21865,7 +21961,9 @@
           "documentation": [
             "Docs/Migration/5.x-canonical-api.md:12",
             "Docs/Migration/MIGRATION_6.md:55",
-            "Docs/Migration/MIGRATION_6.md:126"
+            "Docs/Migration/MIGRATION_6.md:126",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21907,8 +22005,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 8,
-          "documentation": 4,
+          "macros_and_manifests": 11,
+          "documentation": 6,
           "external_hosts": 0
         },
         "locations": {
@@ -21919,9 +22017,11 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:21",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:19",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:39",
             "Scripts/Governance/validate_deprecated_freeze.py:30",
-            "Scripts/deprecated_6_freeze_manifest.json:5067",
-            "Scripts/deprecated_6_freeze_manifest.json:5070",
+            "Scripts/deprecated_6_freeze_manifest.json:5080",
+            "Scripts/deprecated_6_freeze_manifest.json:5083",
             "Scripts/deprecated_6_removal_manifest.json:175",
             "Scripts/naming_debt_registry.json:10",
             "Scripts/public_api_classification.json:41596",
@@ -21931,7 +22031,9 @@
             "Docs/Migration/5.x-canonical-api.md:17",
             "Docs/Migration/MIGRATION_6.md:59",
             "Docs/Migration/MIGRATION_6.md:130",
-            "Docs/Migration/MIGRATION_6.md:194"
+            "Docs/Migration/MIGRATION_6.md:194",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:50",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21977,8 +22079,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 6,
-          "documentation": 1,
+          "macros_and_manifests": 9,
+          "documentation": 3,
           "external_hosts": 0
         },
         "locations": {
@@ -21989,14 +22091,18 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:22",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:20",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:40",
             "Scripts/Governance/validate_deprecated_freeze.py:31",
-            "Scripts/deprecated_6_freeze_manifest.json:5093",
-            "Scripts/deprecated_6_freeze_manifest.json:5096",
+            "Scripts/deprecated_6_freeze_manifest.json:5106",
+            "Scripts/deprecated_6_freeze_manifest.json:5109",
             "Scripts/naming_debt_registry.json:11",
             "Scripts/public_api_classification.json:41605"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:18"
+            "Docs/Migration/5.x-canonical-api.md:18",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:51",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:13"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22042,8 +22148,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 2,
-          "documentation": 0,
+          "macros_and_manifests": 5,
+          "documentation": 2,
           "external_hosts": 0
         },
         "locations": {
@@ -22053,10 +22159,15 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
+            "Scripts/Governance/validate_deprecated_d02_naming.py:21",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:41",
             "Scripts/naming_debt_registry.json:12",
             "Scripts/public_api_classification.json:41614"
           ],
-          "documentation": [],
+          "documentation": [
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:52",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:14"
+          ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
             "unknown:CrazyDashboard is outside this checkout",
@@ -22097,8 +22208,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 2,
-          "documentation": 0,
+          "macros_and_manifests": 5,
+          "documentation": 2,
           "external_hosts": 0
         },
         "locations": {
@@ -22108,10 +22219,15 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
+            "Scripts/Governance/validate_deprecated_d02_naming.py:22",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:42",
             "Scripts/naming_debt_registry.json:13",
             "Scripts/public_api_classification.json:41623"
           ],
-          "documentation": [],
+          "documentation": [
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:53",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:15"
+          ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
             "unknown:CrazyDashboard is outside this checkout",
@@ -22152,8 +22268,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 2,
-          "documentation": 0,
+          "macros_and_manifests": 5,
+          "documentation": 2,
           "external_hosts": 0
         },
         "locations": {
@@ -22163,10 +22279,15 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
+            "Scripts/Governance/validate_deprecated_d02_naming.py:23",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:43",
             "Scripts/naming_debt_registry.json:14",
             "Scripts/public_api_classification.json:41632"
           ],
-          "documentation": [],
+          "documentation": [
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:54",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:16"
+          ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
             "unknown:CrazyDashboard is outside this checkout",
@@ -24043,8 +24164,8 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
-            "Scripts/deprecated_6_freeze_manifest.json:5470",
-            "Scripts/deprecated_6_freeze_manifest.json:5471",
+            "Scripts/deprecated_6_freeze_manifest.json:5483",
+            "Scripts/deprecated_6_freeze_manifest.json:5484",
             "Scripts/public_api_classification.json:77524",
             "Scripts/public_api_classification.json:77533",
             "Scripts/public_api_classification.json:77542",
@@ -24114,8 +24235,8 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
-            "Scripts/deprecated_6_freeze_manifest.json:5483",
-            "Scripts/deprecated_6_freeze_manifest.json:5484",
+            "Scripts/deprecated_6_freeze_manifest.json:5496",
+            "Scripts/deprecated_6_freeze_manifest.json:5497",
             "Scripts/public_api_classification.json:77515",
             "Scripts/public_api_classification.json:77632",
             "Scripts/public_api_classification.json:77641",
@@ -24397,7 +24518,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 3652,
+          "source": 3661,
           "example": 548,
           "tests": 288,
           "macros_and_manifests": 186,
@@ -24416,16 +24537,16 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:93",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:94",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:95",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:111",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:121",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:190",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:220",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:221",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:222",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:250",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:256"
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:107",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:108",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:109",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:118",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:119",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:120",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:136",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:138",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:139",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:146"
           ],
           "example": [
             "PooTools/AppDelegate.swift:276",
@@ -24552,7 +24673,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 4689,
+          "source": 4695,
           "example": 282,
           "tests": 158,
           "macros_and_manifests": 166,
@@ -24567,20 +24688,20 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:86",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:96",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:97",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:115",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:110",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:111",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:121",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:354",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:355",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:357",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:358",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:361",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:365",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:17",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:31",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:32",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:33",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:34"
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:122",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:140",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:141",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:146",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:379",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:380",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:382",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:383",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:386",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:390",
+            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:17"
           ],
           "example": [
             "PooTools/Images.xcassets/AppIcon.appiconset/Contents.json:2",
@@ -25598,8 +25719,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 6,
-          "documentation": 4,
+          "macros_and_manifests": 9,
+          "documentation": 6,
           "external_hosts": 0
         },
         "locations": {
@@ -25610,6 +25731,8 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:16",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:14",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:27",
             "Scripts/Governance/validate_deprecated_freeze.py:25",
             "Scripts/deprecated_6_removal_manifest.json:6",
             "Scripts/naming_debt_registry.json:6",
@@ -25620,7 +25743,9 @@
             "Docs/Migration/5.x-canonical-api.md:11",
             "Docs/Migration/MIGRATION_6.md:54",
             "Docs/Migration/MIGRATION_6.md:125",
-            "Docs/Migration/MIGRATION_6.md:194"
+            "Docs/Migration/MIGRATION_6.md:194",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25688,8 +25813,8 @@
           "source": 1,
           "example": 0,
           "tests": 0,
-          "macros_and_manifests": 6,
-          "documentation": 3,
+          "macros_and_manifests": 9,
+          "documentation": 5,
           "external_hosts": 0
         },
         "locations": {
@@ -25700,6 +25825,8 @@
           "tests": [],
           "macros_and_manifests": [
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:17",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:15",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:28",
             "Scripts/Governance/validate_deprecated_freeze.py:26",
             "Scripts/deprecated_6_removal_manifest.json:35",
             "Scripts/naming_debt_registry.json:7",
@@ -25709,7 +25836,9 @@
           "documentation": [
             "Docs/Migration/5.x-canonical-api.md:12",
             "Docs/Migration/MIGRATION_6.md:55",
-            "Docs/Migration/MIGRATION_6.md:126"
+            "Docs/Migration/MIGRATION_6.md:126",
+            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
+            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25784,8 +25913,8 @@
         "locations": {
           "source": [
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:18",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:181",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:184",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:206",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:209",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:50",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:52",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:86",
@@ -25842,8 +25971,8 @@
         "locations": {
           "source": [
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:19",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:182",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:183",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:207",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:208",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:49",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:51",
             "PooToolsSource/Category/UIAlertController+PTEX.swift:85",
@@ -29966,12 +30095,12 @@
             "Scripts/audit_duo_uikit_coverage.py:53",
             "Scripts/audit_duo_uikit_coverage.py:64",
             "Scripts/audit_duo_uikit_coverage.py:149",
-            "Scripts/deprecated_6_freeze_manifest.json:270",
-            "Scripts/deprecated_6_freeze_manifest.json:271",
             "Scripts/deprecated_6_freeze_manifest.json:283",
             "Scripts/deprecated_6_freeze_manifest.json:284",
             "Scripts/deprecated_6_freeze_manifest.json:296",
             "Scripts/deprecated_6_freeze_manifest.json:297",
+            "Scripts/deprecated_6_freeze_manifest.json:309",
+            "Scripts/deprecated_6_freeze_manifest.json:310",
             "Scripts/deprecated_6_removal_manifest.json:128",
             "Scripts/duo_geometry_review_registry.json:1",
             "Scripts/p1_performance_registry.json:105",
@@ -30036,10 +30165,10 @@
       ],
       "evidence": {
         "counts": {
-          "source": 1227,
+          "source": 1229,
           "example": 21,
           "tests": 9,
-          "macros_and_manifests": 453,
+          "macros_and_manifests": 455,
           "documentation": 15,
           "external_hosts": 0
         },
@@ -30051,8 +30180,10 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:83",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:555",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:108",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:139",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:580",
             "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift:92",
             "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift:71",
             "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift:73",
@@ -30062,9 +30193,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift:335",
             "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:69",
             "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:120",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:151",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:191",
-            "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift:28"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift:151"
           ],
           "example": [
             "PooTools/PTDemoCatalog.swift:1996",
@@ -30100,6 +30229,8 @@
             "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift:1084"
           ],
           "macros_and_manifests": [
+            "Scripts/Governance/validate_deprecated_d02_naming.py:36",
+            "Scripts/Governance/validate_deprecated_d02_naming.py:86",
             "Scripts/public_api_classification.json:88",
             "Scripts/public_api_classification.json:133",
             "Scripts/public_api_classification.json:142",
@@ -30117,9 +30248,7 @@
             "Scripts/public_api_classification.json:2518",
             "Scripts/public_api_classification.json:2527",
             "Scripts/public_api_classification.json:2572",
-            "Scripts/public_api_classification.json:3238",
-            "Scripts/public_api_classification.json:3247",
-            "Scripts/public_api_classification.json:3256"
+            "Scripts/public_api_classification.json:3238"
           ],
           "documentation": [
             "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:91",
@@ -30205,9 +30334,9 @@
           "macros_and_manifests": [
             "Scripts/CI/audit_spm_symbol_ownership.py:69",
             "Scripts/Governance/generate_deprecated_freeze_manifest.py:24",
-            "Scripts/deprecated_6_freeze_manifest.json:430",
             "Scripts/deprecated_6_freeze_manifest.json:443",
             "Scripts/deprecated_6_freeze_manifest.json:456",
+            "Scripts/deprecated_6_freeze_manifest.json:469",
             "Scripts/deprecated_6_removal_manifest.json:217",
             "Scripts/naming_debt_registry.json:15",
             "Scripts/public_api_classification.json:18259",
@@ -30260,9 +30389,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:322",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:541",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:562",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:347",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:566",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:587",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:107",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:115",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:119",
@@ -30348,9 +30477,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:322",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:541",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:562",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:347",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:566",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:587",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:107",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:115",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:119",
@@ -50549,7 +50678,7 @@
           "source": 3912,
           "example": 220,
           "tests": 148,
-          "macros_and_manifests": 422,
+          "macros_and_manifests": 426,
           "documentation": 90,
           "external_hosts": 0
         },
@@ -52553,12 +52682,12 @@
             "Scripts/CI/validate_pt6_documentation_gate.py:14",
             "Scripts/Governance/lifecycle_resource_allowlist.json:47",
             "Scripts/audit_duo_uikit_coverage.py:41",
-            "Scripts/deprecated_6_freeze_manifest.json:4872",
-            "Scripts/deprecated_6_freeze_manifest.json:4873",
             "Scripts/deprecated_6_freeze_manifest.json:4885",
             "Scripts/deprecated_6_freeze_manifest.json:4886",
             "Scripts/deprecated_6_freeze_manifest.json:4898",
             "Scripts/deprecated_6_freeze_manifest.json:4899",
+            "Scripts/deprecated_6_freeze_manifest.json:4911",
+            "Scripts/deprecated_6_freeze_manifest.json:4912",
             "Scripts/duo_geometry_review_registry.json:1",
             "Scripts/public_api_classification.json:1438",
             "Scripts/public_api_classification.json:6136",
@@ -52679,12 +52808,12 @@
             "Scripts/CI/validate_pt6_documentation_gate.py:14",
             "Scripts/Governance/lifecycle_resource_allowlist.json:47",
             "Scripts/audit_duo_uikit_coverage.py:41",
-            "Scripts/deprecated_6_freeze_manifest.json:4872",
-            "Scripts/deprecated_6_freeze_manifest.json:4873",
             "Scripts/deprecated_6_freeze_manifest.json:4885",
             "Scripts/deprecated_6_freeze_manifest.json:4886",
             "Scripts/deprecated_6_freeze_manifest.json:4898",
             "Scripts/deprecated_6_freeze_manifest.json:4899",
+            "Scripts/deprecated_6_freeze_manifest.json:4911",
+            "Scripts/deprecated_6_freeze_manifest.json:4912",
             "Scripts/duo_geometry_review_registry.json:1",
             "Scripts/public_api_classification.json:1438",
             "Scripts/public_api_classification.json:6136",
@@ -52805,12 +52934,12 @@
             "Scripts/CI/validate_pt6_documentation_gate.py:14",
             "Scripts/Governance/lifecycle_resource_allowlist.json:47",
             "Scripts/audit_duo_uikit_coverage.py:41",
-            "Scripts/deprecated_6_freeze_manifest.json:4872",
-            "Scripts/deprecated_6_freeze_manifest.json:4873",
             "Scripts/deprecated_6_freeze_manifest.json:4885",
             "Scripts/deprecated_6_freeze_manifest.json:4886",
             "Scripts/deprecated_6_freeze_manifest.json:4898",
             "Scripts/deprecated_6_freeze_manifest.json:4899",
+            "Scripts/deprecated_6_freeze_manifest.json:4911",
+            "Scripts/deprecated_6_freeze_manifest.json:4912",
             "Scripts/duo_geometry_review_registry.json:1",
             "Scripts/public_api_classification.json:1438",
             "Scripts/public_api_classification.json:6136",
@@ -52931,12 +53060,12 @@
             "Scripts/CI/validate_pt6_documentation_gate.py:14",
             "Scripts/Governance/lifecycle_resource_allowlist.json:47",
             "Scripts/audit_duo_uikit_coverage.py:41",
-            "Scripts/deprecated_6_freeze_manifest.json:4872",
-            "Scripts/deprecated_6_freeze_manifest.json:4873",
             "Scripts/deprecated_6_freeze_manifest.json:4885",
             "Scripts/deprecated_6_freeze_manifest.json:4886",
             "Scripts/deprecated_6_freeze_manifest.json:4898",
             "Scripts/deprecated_6_freeze_manifest.json:4899",
+            "Scripts/deprecated_6_freeze_manifest.json:4911",
+            "Scripts/deprecated_6_freeze_manifest.json:4912",
             "Scripts/duo_geometry_review_registry.json:1",
             "Scripts/public_api_classification.json:1438",
             "Scripts/public_api_classification.json:6136",
@@ -53596,9 +53725,9 @@
         },
         "locations": {
           "source": [
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:322",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:541",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:562",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:347",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:566",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:587",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:107",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:115",
             "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift:119",
@@ -53785,7 +53914,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 5822,
+          "source": 5825,
           "example": 176,
           "tests": 351,
           "macros_and_manifests": 466,
@@ -53802,7 +53931,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:91",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:102",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:339",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:127",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:364",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:36",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:37",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:49",
@@ -53811,9 +53942,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:63",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:67",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:71",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:121"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75"
           ],
           "example": [
             "PooTools/AppDelegate.swift:449",
@@ -53936,7 +54065,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 5822,
+          "source": 5825,
           "example": 176,
           "tests": 351,
           "macros_and_manifests": 466,
@@ -53953,7 +54082,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:91",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:102",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:339",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:127",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:364",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:36",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:37",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:49",
@@ -53962,9 +54093,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:63",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:67",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:71",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:121"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75"
           ],
           "example": [
             "PooTools/AppDelegate.swift:449",
@@ -54087,7 +54216,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 5822,
+          "source": 5825,
           "example": 176,
           "tests": 351,
           "macros_and_manifests": 466,
@@ -54104,7 +54233,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:91",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:102",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:339",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:127",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:364",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:36",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:37",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:49",
@@ -54113,9 +54244,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:63",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:67",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:71",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:121"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75"
           ],
           "example": [
             "PooTools/AppDelegate.swift:449",
@@ -54238,7 +54367,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 5822,
+          "source": 5825,
           "example": 176,
           "tests": 351,
           "macros_and_manifests": 466,
@@ -54255,7 +54384,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:91",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:102",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:339",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:127",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:364",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:36",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:37",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:49",
@@ -54264,9 +54395,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:63",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:67",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:71",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:121"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75"
           ],
           "example": [
             "PooTools/AppDelegate.swift:449",
@@ -54672,7 +54801,7 @@
       ],
       "evidence": {
         "counts": {
-          "source": 5822,
+          "source": 5825,
           "example": 176,
           "tests": 351,
           "macros_and_manifests": 466,
@@ -54689,7 +54818,9 @@
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:91",
             "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:102",
-            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:339",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:116",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:127",
+            "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:364",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:36",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:37",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:49",
@@ -54698,9 +54829,7 @@
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:63",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:67",
             "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:71",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:114",
-            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:121"
+            "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:75"
           ],
           "example": [
             "PooTools/AppDelegate.swift:449",
@@ -55669,8 +55798,6 @@
           "example": [],
           "tests": [],
           "macros_and_manifests": [
-            "Scripts/deprecated_6_freeze_manifest.json:4560",
-            "Scripts/deprecated_6_freeze_manifest.json:4561",
             "Scripts/deprecated_6_freeze_manifest.json:4573",
             "Scripts/deprecated_6_freeze_manifest.json:4574",
             "Scripts/deprecated_6_freeze_manifest.json:4586",
@@ -55688,7 +55815,9 @@
             "Scripts/deprecated_6_freeze_manifest.json:4664",
             "Scripts/deprecated_6_freeze_manifest.json:4665",
             "Scripts/deprecated_6_freeze_manifest.json:4677",
-            "Scripts/deprecated_6_freeze_manifest.json:4678"
+            "Scripts/deprecated_6_freeze_manifest.json:4678",
+            "Scripts/deprecated_6_freeze_manifest.json:4690",
+            "Scripts/deprecated_6_freeze_manifest.json:4691"
           ],
           "documentation": [
             "Docs/Migration/MIGRATION_6.md:62",
