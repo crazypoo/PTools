@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "generator": "Scripts/report_sendable_exceptions.rb",
+  "source_revision": "63f24173345af643b517515ba15ceb6bf874c8b5",
+  "generated_at": "2026-12-22T15:06:17Z",
+  "generated_from": "PooToolsSource/**/*.swift",
+  "allowlist": [
+    "PooToolsSource/Category/AVExport+PTEX.swift",
+    "PooToolsSource/Category/PHAsset+PTEX.swift",
+    "PooToolsSource/Category/PTVideoThumbnailService.swift",
+    "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+    "PooToolsSource/C7Collector/C7Collector.swift",
+    "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+    "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+    "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+    "PooToolsSource/Motion/PTMotion.swift",
+    "PooToolsSource/NFC/PTNFCToolKit.swift",
+    "PooToolsSource/NetWork/Network.swift",
+    "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
+    "PooToolsSource/NetWork/NetworkSupport.swift",
+    "PooToolsSource/Core/PTMediaSaveService.swift",
+    "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+    "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+    "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+    "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+    "PooToolsSource/PToolsActivities/PTActivities.swift",
+    "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+    "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+    "PooToolsSource/VideoEditor/Compositor.swift",
+    "PooToolsSource/VideoEditor/Exporter.swift",
+    "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+    "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+    "PooToolsSource/VideoEditor/VideoConverter.swift",
+    "PooToolsSource/Vision/PTVision.swift",
+    "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+    "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+    "PooToolsSource/Core/OSSVoice.swift",
+    "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+    "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+    "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+    "PooToolsSource/Inspector/MainThreadOperation.swift",
+    "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+    "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
+    "PooToolsSource/OSSKit/OSSSpeech.swift",
+    "PooToolsSource/OSSKit/OSSUtterance.swift",
+    "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+    "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift"
+  ],
+  "declarations": [
+    {
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 23,
+      "declaration": "private struct PTSystemTextureBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 27,
+      "declaration": "private struct PTSystemImageBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 24,
+      "declaration": "private struct PTSystemPixelBufferBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 20,
+      "declaration": "private struct PTC7FilterBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 24,
+      "declaration": "private final class PTC7VideoCompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 49,
+      "declaration": "private final class PTC7VideoFilterCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 17,
+      "declaration": "private struct PTSendableEventStoreBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 21,
+      "declaration": "public struct PTSendableEventArrayBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 29,
+      "declaration": "public struct PTSendableReminderArrayBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Category/AVExport+PTEX.swift",
+      "line": 13,
+      "declaration": "public struct PTAssetExportResult: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 21,
+      "declaration": "public struct PTSendableAVAsset: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 45,
+      "declaration": "private struct PTSendableExportSession: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 37,
+      "declaration": "private struct PTVideoAssetSendableBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Core/OSSVoice.swift",
+      "line": 162,
+      "declaration": "public class OSSVoice: AVSpeechSynthesisVoice, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "line": 243,
+      "declaration": "private struct PTSystemCGImageBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "line": 16,
+      "declaration": "private struct PTSafeExceptionBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "line": 20,
+      "declaration": "private struct PTSafeSignalPointerBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+      "line": 31,
+      "declaration": "final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "line": 77,
+      "declaration": "final class PTStudioCertificatePinDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+      "line": 24,
+      "declaration": "private struct PTHeartRateSampleBufferBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "line": 15,
+      "declaration": "final class MainThreadAsyncOperation: MainThreadOperation, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "line": 15,
+      "declaration": "class MainThreadOperation: Operation, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 24,
+      "declaration": "private final class AVContext: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 44,
+      "declaration": "private struct PTAVSendableBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 51,
+      "declaration": "private final class ProgressState: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
+      "line": 13,
+      "declaration": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "line": 88,
+      "declaration": "public class PTMotion: NSObject, @unchecked Sendable,CMHeadphoneMotionManagerDelegate {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 14,
+      "declaration": "private struct PTNFCSessionAndTagSendableBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 19,
+      "declaration": "private struct PTNFCSessionSendableBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 23,
+      "declaration": "private struct PTNFCSessionAndNDEFSendableBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
+      "line": 18,
+      "declaration": "private struct PTLegacyModelTypeBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "line": 153,
+      "declaration": "public final class Network: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 22,
+      "declaration": "public final class NetworkReachability: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 61,
+      "declaration": "public final class PTNetWorkStatus: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 136,
+      "declaration": "public class OSSSpeech: NSObject, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 392,
+      "declaration": "final class ConverterState: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/OSSKit/OSSUtterance.swift",
+      "line": 27,
+      "declaration": "public class OSSUtterance: AVSpeechUtterance, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "line": 88,
+      "declaration": "private final class PTActivityKitSendableBox<Value>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+      "line": 39,
+      "declaration": "private final class PTSQLiteHandle: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 68,
+      "declaration": "private final class PTHTTPNetworkConnectionTransport: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 300,
+      "declaration": "public struct PTTLSIdentity: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 306,
+      "declaration": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "line": 13,
+      "declaration": "final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 15,
+      "declaration": "final class PTTextMatcherCache: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 19,
+      "declaration": "private struct PTSafeMediaBox<T>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 27,
+      "declaration": "public struct PTSendableDictionaryBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 365,
+      "declaration": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+      "line": 11,
+      "declaration": "class CompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/Compositor.swift",
+      "line": 15,
+      "declaration": "public final class Compositor: NSObject, AVVideoCompositing, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/Exporter.swift",
+      "line": 19,
+      "declaration": "struct PTSystemAVAssetBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+      "line": 16,
+      "declaration": "private struct PTSafeMediaBox<T>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1539,
+      "declaration": "private struct PTC7SafeBox:@unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 50,
+      "declaration": "private struct PTSafeAudioExportBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 30,
+      "declaration": "private struct PTObservationBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "line": 175,
+      "declaration": "private struct PTVisionCGImageBox: @unchecked Sendable {",
+      "allowlisted": true
+    }
+  ]
+}

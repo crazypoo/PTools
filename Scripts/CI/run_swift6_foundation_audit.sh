@@ -27,7 +27,7 @@ run_capture() {
 {
   printf 'PTools PT6 Swift 6 Foundation audit\n'
   printf 'generated_at_utc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-  printf 'repo=%s\n' "$repo_root"
+  printf 'repo=checkout\n'
   printf 'head=%s\n' "$(git rev-parse HEAD)"
   printf '\n-- swiftc --\n'
   swiftc --version
