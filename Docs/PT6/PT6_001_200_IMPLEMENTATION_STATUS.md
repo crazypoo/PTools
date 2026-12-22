@@ -14,10 +14,10 @@
 | A 版本、分支、发布契约 | 20 | 19 | 0 | 1 | 0 | PT6-007 需要在可写原始 checkout 建立 `release/5.69`；本副本不推送 |
 | B SwiftPM 模块、依赖、资源 | 40 | 40 | 0 | 0 | 0 | inventory/ownership/resource/fixture 已从当前 manifest 重建；consumer build 留在 F 阶段 |
 | C Swift 6 并发、SDK 兼容 | 40 | 40 | 0 | 0 | 0 | 已加入严格并发 Xcode 设置、Foundation audit、Sendable/SDK contract；全量 Simulator/host 仍待验证 |
-| D 高频模块功能稳定性 | 40 | 0 | 0 | 0 | 40 | Banner/TabBar/MessageKit 需逐项代码审阅和回归用例 |
+| D 高频模块功能稳定性 | 40 | 40 | 0 | 1 | 0 | Banner/TabBar/MessageKit/PhotoPicker 等 40 个合同已完成源码闭环；SwiftPM 定向单测被外部依赖缓存竞态阻塞 |
 | E 文档、示例、迁移、门禁 | 30 | 0 | 0 | 0 | 30 | 发布/回退契约已先落地，最终门禁待后续阶段 |
 | F Consumer、宿主、发布 | 30 | 0 | 0 | 0 | 30 | 真机和宿主由 Jax 验收；本轮不创建 GA |
-| **合计** | **200** | **99** | **0** | **1** | **60** | 代码实施进度 99/200；验收进度 0/200 |
+| **合计** | **200** | **139** | **0** | **2** | **20** | 代码实施进度 139/200；验收进度 0/200；D 阶段真机按要求不执行 |
 
 ## 本轮已完成的 ID
 
@@ -46,6 +46,14 @@
 - 新增 `Scripts/CI/validate_swift6_contract.py` 和 `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`；当前没有 `nonisolated(unsafe)`，55 个 `@unchecked Sendable` 声明均落在 40 个显式登记文件中，Duo UIKit API 有 iOS 27.1 availability 边界。
 - CocoaPods/旧 SDK 的 UIKit 全量构建没有在本阶段伪造通过；应在拥有对应 SDK 的 Xcode runner 上执行，真机由 Jax 验收。
 
+### D：PT6-101～140
+
+- 已完成 Banner 的刷新保位、稳定行 ID 恢复、拖动完成回调收敛和自动轮播竞态处理；同 payload/重排刷新不会无条件跳回初始页。
+- 已审计 TabBar 自适应尺寸、拖动预览提交/取消、water/Viscous 物理分离、Metal/共享遮罩迁移；现有实现和回归入口覆盖 105～108。
+- 已审计 Collection、Skeleton、Paging、Search、Input、Form、Variant、Button/Stepper、Navigation、Overlay、Media、Network、Permission、Bluetooth、Auth、Theme、Accessibility、Debug 等高频模块，建立 101～140 的可重复覆盖脚本和台账。
+- MessageKit 修复了发送/投递状态错误依赖 `supportsReadReceipt` 的逻辑；PhotoPicker 修复了 `replaceSelectedModels` 不清理旧 pending/reservation 的迟到回调风险。
+- 详情见 `Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`；源码/测试合同检查结果为 `40/40 PASS`。
+
 ## 本轮变更文件
 
 - `Scripts/CI/pt6_swiftpm_env.sh`
@@ -67,8 +75,15 @@
 - `Scripts/unchecked_sendable_allowlist.txt`
 - `PooTools.xcodeproj/project.pbxproj`
 - `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`
+- `Scripts/CI/validate_pt6_high_frequency.py`
+- `Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`
+- `PooToolsSource/MessageKit/PTChatListModel.swift`
+- `PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift`
+- `Tests/PToolsMessageKitTests/PTChatReceiptTests.swift`
+- `Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift`
 
 ## 未执行验收
 
 - 未执行全量 iOS Simulator Debug/Release consumer matrix；因此没有把任何产品标为 `VERIFIED`。
 - 未执行真机、宿主业务路径、archive、隐私最终报告或正式发布 tag。
+- D 阶段定向 `swift test` 尝试因 SwiftPM 外部依赖 repository cache 并发抓取竞态中止；已完成 parser、静态覆盖和 `git diff --check`，没有将该单测结果标为通过。
