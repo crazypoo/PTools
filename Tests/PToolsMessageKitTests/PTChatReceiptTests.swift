@@ -62,6 +62,20 @@ final class PTChatReceiptTests: XCTestCase {
         XCTAssertFalse(model.applySendStatus(.Error, attempt: second))
     }
 
+    @MainActor func testTransportStateTransactionIsIndependentFromReceiptPresentation() {
+        let model = PTChatListModel()
+        model.messageType = .SystemMessage
+        let attempt = model.beginSendAttempt(at: 100)
+        XCTAssertFalse(model.supportsReadReceipt)
+
+        XCTAssertTrue(model.applyStateChange(.send(.Arrived, attempt: attempt)))
+        XCTAssertTrue(model.applyStateChange(.delivery(.delivered)))
+        XCTAssertEqual(model.messageStatus, .Arrived)
+        XCTAssertEqual(model.deliveryStatus, .delivered)
+
+        XCTAssertFalse(model.applyStateChange(.receipt(.init(status: .read))))
+    }
+
     @MainActor func testConfigurationIsolationAndBatchResults() {
         let a = PTChatConfig(), b = PTChatConfig()
         a.imOwnerId = "a"; b.imOwnerId = "b"

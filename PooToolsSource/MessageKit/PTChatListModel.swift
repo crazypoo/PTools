@@ -160,9 +160,14 @@ open class PTChatListModel {
         case .receipt(let receipt, let authoritative):
             return supportsReadReceipt && applyReadReceipt(receipt, authoritative: authoritative)
         case .send(let status, let attempt):
-            return supportsReadReceipt && applySendStatus(status, attempt: attempt)
+            // Transport state is independent from read-receipt presentation. System and
+            // typing rows do not render receipts, but a transport adapter may still use
+            // this transaction path to finish an in-flight send attempt.
+            return applySendStatus(status, attempt: attempt)
         case .delivery(let status, let authoritative):
-            guard supportsReadReceipt, status != deliveryStatus,
+            // Delivery acknowledgements are also transport state. Keep the receipt
+            // capability gate limited to the `.receipt` mutation above.
+            guard status != deliveryStatus,
                   authoritative || status.rawValue >= deliveryStatus.rawValue else { return false }
             deliveryStatus = status
             return true
