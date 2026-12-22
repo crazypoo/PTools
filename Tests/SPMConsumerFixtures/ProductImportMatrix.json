@@ -1229,10 +1229,10 @@
     {
       "product": "PooToolsNetwork",
       "targets": [
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ],
       "modules": [
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsNetwork",

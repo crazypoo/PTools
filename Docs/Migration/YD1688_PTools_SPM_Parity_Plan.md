@@ -28,7 +28,7 @@
 2. **`PooTools/NotificationBanner`**：podspec 本身是指向 `PooTools/Banner` 的**兼容别名**，没有独立源码；SPM 已声明 `PooToolsBanner`，现追加 `PooToolsNotificationBanner` product alias。优先映射到 `PooToolsBanner`，核对旧接口和 UI 行为。仅在确有旧入口需要维持时追加兼容 product/adapter。
 3. **`PooTools/Flag`**：podspec 仅依赖 `PooTools/Core`，不含独立源码；现已添加 `PooToolsFlag` product，复用 `ptools` target；不将 `FlagKit` 偷偷并入。先扫描 YD1688 是否实际使用 PTools Flag API、是否来自独立 `FlagKit`，防止重复引入或错误归属；若只是 Core 兼容占位则映射 `ptools`，否则补明确的可用 product 和实现/依赖。
 
-> **特别注意**：`PooTools/Core` 对应综合 `ptools`（不是只有 Foundation 功能的 `PToolsCore`）。`PooTools/VideoCache` 的 SPM 产品已作为 `ptools` target alias；`BilogyID` 对应 `PooToolsBioID`，`NetWork` 对应 `PooToolsNetWork`。这些要验证旧公开 API，不能只比较字符串名称。
+> **特别注意**：`PooTools/Core` 对应综合 `ptools`（不是只有 Foundation 功能的 `PToolsCore`）。`PooTools/VideoCache` 的 SPM 产品已作为 `ptools` target alias；`BilogyID` 对应 `PooToolsBioID`，`NetWork` 的 canonical product/module 是 `PooToolsNetwork`，旧 `PooToolsNetWork` 仅保留为重导出兼容边界。这些要验证旧公开 API，不能只比较字符串名称。
 
 ## 42 个使用方 Pod → SPM 候选对应表
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | Core | `ptools` | 候选；非 `PToolsCore` |
 | ScanQRCode | `PooToolsScanQRCode` | 候选 |
-| NetWork | `PooToolsNetWork` | 候选；旧拼写 |
+| NetWork | `PooToolsNetwork` | canonical；`PooToolsNetWork` 仅为兼容重导出 |
 | Acknowledgements | `PToolsAcknowledgements` | 候选；资源/生成器需验收 |
 | Date | `PToolsDate` | 候选 |
 | WebBridge | `PToolsWebBridge` | 候选 |

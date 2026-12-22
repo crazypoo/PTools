@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Source version: 5.69.0
-Source inputs digest: ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_public_api.rb
-Generated at: 2026-11-12T02:17:28Z
+Source revision: d041a548a7e4e789f208a7ea4d7ff874935f54b4
+Generated at: 2026-12-22T16:34:16Z
 -->
 
 # PTools 当前公开 API 清单
@@ -37,27 +33,27 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:78 | var | public | public var itemLayout:PTSheetButtonStyle = .leftImageRightTitle |
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:79 | var | public | public var contentEdgeValue:CGFloat = 20 |
 | PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:80 | var | public | public var contentImageSpace:CGFloat = 15 |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:92 | init | public | public init(title: String, titleColor: UIColor = .systemBlue, titleFont: UIFont = .systemFont(ofSize: 20), image: Any? = nil, imageSize:CGSize = CGSizeMake(34, 34), iCloudDocumentName:String = "", heightlightColor: UIColor = .systemGray4, itemAlignment: UIControl.ContentHorizontalAlignment = .center, itemLayout:PTSheetButtonStyle = .leftImageRightTitle, contentEdgeValue:CGFloat = 20, contentImageSpace:CGFloat = 15) { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:108 | class | public | public class PTActionSheetTitleItem: PTActionSheetItem { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:109 | var | public | public var subTitle:String = "" |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:119 | init | public | public init(title: String = "", subTitle: String = "", titleFont: UIFont = .systemFont(ofSize: 16), titleColor: UIColor = .systemGray, image: Any? = nil, imageSize:CGSize = CGSizeMake(34, 34), iCloudDocumentName:String = "", itemLayout:PTSheetButtonStyle = .leftImageRightTitle, contentImageSpace:CGFloat = 15) { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:128 | struct | public | public struct PTActionSheetViewConfigSnapshot: Sendable { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:129 | let | public | public let lineHeight: CGFloat |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:130 | let | public | public let rowHeight: CGFloat |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:131 | let | public | public let separatorHeight: CGFloat |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:132 | let | public | public let viewSpace: CGFloat |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:133 | let | public | public let cornerRadii: CGFloat |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:139 | init | public | public init(lineHeight: CGFloat, rowHeight: CGFloat, separatorHeight: CGFloat, viewSpace: CGFloat, cornerRadii: CGFloat) { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:148 | class | public | public class PTActionSheetViewConfig:NSObject { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:160 | init | public | public init(@PTClampedPropertyWrapper(range:0.1...0.5) lineHeight: CGFloat = 0.5, @PTClampedPropertyWrapper(range:44...74) rowHeight: CGFloat = 54, @PTClampedPropertyWrapper(range:1...10) separatorHeight: CGFloat = 5, @PTClampedPropertyWrapper(range:10...50) viewSpace: CGFloat = 10, @PTClampedPropertyWrapper(range:0...15) cornerRadii: CGFloat = 15, dismissWithTapBG: Bool = true) { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:170 | func | public | public func snapshot() -> PTActionSheetViewConfigSnapshot { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:179 | class | public | public class PTActionSheetController: PTAlertController { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:181 | var | public | public var actionSheetCancelSelectBlock: PTActionSheetCallback? |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:182 | var | public | public var actionSheetDestructiveSelectBlock: PTActionSheetIndexCallback? |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:183 | var | public | public var actionSheetSelectBlock: PTActionSheetIndexCallback? |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:184 | var | public | public var tapBackgroundBlock: PTActionSheetCallback? |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:254 | init | public | public init(viewConfig:PTActionSheetViewConfig = PTActionSheetViewConfig(), titleItem:PTActionSheetTitleItem? = nil, cancelItem:PTActionSheetItem? = nil, destructiveItems:[PTActionSheetItem] = [PTActionSheetItem](), contentItems:[PTActionSheetItem]? = [PTActionSheetItem](), canTapBackground:Bool = false) { |
-| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:535 | func | public | public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:92 | init | public | public init(title: String, titleColor: UIColor = .systemBlue, titleFont: UIFont = .systemFont(ofSize: 20), image: Any? = nil, imageSize:CGSize = CGSizeMake(34, 34), iCloudDocumentName:String = "", highlightColor: UIColor = .systemGray4, itemAlignment: UIControl.ContentHorizontalAlignment = .center, itemLayout:PTSheetButtonStyle = .leftImageRightTitle, contentEdgeValue:CGFloat = 20, contentImageSpace:CGFloat = 15) { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:133 | class | public | public class PTActionSheetTitleItem: PTActionSheetItem { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:134 | var | public | public var subTitle:String = "" |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:144 | init | public | public init(title: String = "", subTitle: String = "", titleFont: UIFont = .systemFont(ofSize: 16), titleColor: UIColor = .systemGray, image: Any? = nil, imageSize:CGSize = CGSizeMake(34, 34), iCloudDocumentName:String = "", itemLayout:PTSheetButtonStyle = .leftImageRightTitle, contentImageSpace:CGFloat = 15) { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:153 | struct | public | public struct PTActionSheetViewConfigSnapshot: Sendable { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:154 | let | public | public let lineHeight: CGFloat |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:155 | let | public | public let rowHeight: CGFloat |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:156 | let | public | public let separatorHeight: CGFloat |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:157 | let | public | public let viewSpace: CGFloat |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:158 | let | public | public let cornerRadii: CGFloat |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:164 | init | public | public init(lineHeight: CGFloat, rowHeight: CGFloat, separatorHeight: CGFloat, viewSpace: CGFloat, cornerRadii: CGFloat) { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:173 | class | public | public class PTActionSheetViewConfig:NSObject { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:185 | init | public | public init(@PTClampedPropertyWrapper(range:0.1...0.5) lineHeight: CGFloat = 0.5, @PTClampedPropertyWrapper(range:44...74) rowHeight: CGFloat = 54, @PTClampedPropertyWrapper(range:1...10) separatorHeight: CGFloat = 5, @PTClampedPropertyWrapper(range:10...50) viewSpace: CGFloat = 10, @PTClampedPropertyWrapper(range:0...15) cornerRadii: CGFloat = 15, dismissWithTapBG: Bool = true) { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:195 | func | public | public func snapshot() -> PTActionSheetViewConfigSnapshot { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:204 | class | public | public class PTActionSheetController: PTAlertController { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:206 | var | public | public var actionSheetCancelSelectBlock: PTActionSheetCallback? |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:207 | var | public | public var actionSheetDestructiveSelectBlock: PTActionSheetIndexCallback? |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:208 | var | public | public var actionSheetSelectBlock: PTActionSheetIndexCallback? |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:209 | var | public | public var tapBackgroundBlock: PTActionSheetCallback? |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:279 | init | public | public init(viewConfig:PTActionSheetViewConfig = PTActionSheetViewConfig(), titleItem:PTActionSheetTitleItem? = nil, cancelItem:PTActionSheetItem? = nil, destructiveItems:[PTActionSheetItem] = [PTActionSheetItem](), contentItems:[PTActionSheetItem]? = [PTActionSheetItem](), canTapBackground:Bool = false) { |
+| PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:560 | func | public | public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool { |
 | PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:14 | class | public | public class PTAlertConfig: NSObject { |
 | PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:24 | enum | public | public enum PTUserInterfaceStyle: Int { |
 | PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:30 | enum | public | public enum PTAlertPriority { |
@@ -193,7 +189,8 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:42 | class | public | public final class PTEditMenuKit: NSObject { |
 | PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:45 | var | public | public var actions: [PTEditMenuAction] { |
 | PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:51 | init | public | public init(view: UIView, actions: [PTEditMenuAction]) { |
-| PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:58 | func | public | public func present(from rect: CGRect) { |
+| PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:59 | func | public | public func unbind() { |
+| PooToolsSource/ActionsheetAndAlert/PTEditMenuKit.swift:69 | func | public | public func present(from rect: CGRect) { |
 | PooToolsSource/ActionsheetAndAlert/PTMapActionSheet.swift:30 | class | open | open class PTMapActionSheet: NSObject { |
 | PooToolsSource/ActionsheetAndAlert/PTMapActionSheet.swift:33 | class | open | open class func mapNavAlert(currentAppScheme: String, |
 | PooToolsSource/ActionsheetAndAlert/PTPopoverMenuContent.swift:13 | class | public | public class PTPopoverItem:NSObject { |
@@ -322,8 +319,8 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Badge/PTBadgeProtocol.swift:84 | var | public | public var canDragToDelete: Bool = false |
 | PooToolsSource/Badge/PTBadgeProtocol.swift:85 | var | public | public var longPressTime: TimeInterval = 0.5 |
 | PooToolsSource/Badge/PTBadgeProtocol.swift:89 | init | public | public init() { |
-| PooToolsSource/Badge/PTBadgeProtocol.swift:130 | enum | public | public enum PTBadgeContentResolver { |
-| PooToolsSource/Badge/PTBadgeProtocol.swift:320 | protocol | public | public protocol PTBadgeProtocol { |
+| PooToolsSource/Badge/PTBadgeProtocol.swift:134 | enum | public | public enum PTBadgeContentResolver { |
+| PooToolsSource/Badge/PTBadgeProtocol.swift:367 | protocol | public | public protocol PTBadgeProtocol { |
 | PooToolsSource/Badge/UIBarButtonItem+BadgeEX.swift:21 | var | public | public var badge: UILabel? { |
 | PooToolsSource/Badge/UIBarButtonItem+BadgeEX.swift:43 | var | public | public var badgeConfig: PTBadgeConfiguration { |
 | PooToolsSource/Badge/UIBarButtonItem+BadgeEX.swift:52 | var | public | public var badgeRemoveCallback: (() -> Void)? { |
@@ -599,46 +596,54 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTAppBaseConfig.swift:152 | var | public | public var tabItemContentOffset: UIOffset = .zero |
 | PooToolsSource/Base/PTAppBaseConfig.swift:156 | var | public | public var tabSelectedMetailInsets: UIEdgeInsets = UIEdgeInsets(top: 0, left: 5, bottom: 0, right: 5) |
 | PooToolsSource/Base/PTAppBaseConfig.swift:160 | var | public | @nonobjc public var tabBarVisualStyle: PTVisualStyle = .automatic |
-| PooToolsSource/Base/PTAppBaseConfig.swift:161 | var | public | public var tabSelectedMetailColor:UIColor = .lightGray |
-| PooToolsSource/Base/PTAppBaseConfig.swift:165 | var | public | public var tabSelectedMetailStyle: PTVisualStyle? = nil |
-| PooToolsSource/Base/PTAppBaseConfig.swift:170 | var | public | public var tabSelectedMetailLRSpacing: CGFloat { |
-| PooToolsSource/Base/PTAppBaseConfig.swift:177 | var | public | public var tabbarMetailMode:Bool = false |
-| PooToolsSource/Base/PTAppBaseConfig.swift:178 | var | public | public var tabbarCenterMetail:Bool = false |
-| PooToolsSource/Base/PTAppBaseConfig.swift:179 | var | public | public var tabbarCenterBGColor:UIColor = .clear |
-| PooToolsSource/Base/PTAppBaseConfig.swift:180 | var | public | public var tabbarCenterInsideOffset:CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:181 | var | public | public var tabbarCenterName:String = "" |
-| PooToolsSource/Base/PTAppBaseConfig.swift:182 | var | public | public var tabbarCenterNameFont:UIFont = .appfont(size: 10) |
-| PooToolsSource/Base/PTAppBaseConfig.swift:183 | var | public | public var tabbarCenterNameColor:UIColor = .black |
-| PooToolsSource/Base/PTAppBaseConfig.swift:184 | var | public | public var tabbarCenterNameContentSpacing:CGFloat = 2 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:185 | var | public | public var tabbarMiniSize:CGFloat = 56 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:186 | var | public | public var tabbarScrollEnabled:Bool = false |
-| PooToolsSource/Base/PTAppBaseConfig.swift:187 | var | public | public var tabbarScrollOffset:CGFloat = 20 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:188 | var | public | public var tabbarCenterButtonSize: CGFloat = 64 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:189 | var | public | public var tabbarBar26LRSpacing:CGFloat = 24.adapter |
-| PooToolsSource/Base/PTAppBaseConfig.swift:191 | var | public | public var tabbarRadius: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:192 | var | public | public var tabbarTopLeft: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:193 | var | public | public var tabbarTopRight: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:194 | var | public | public var tabbarBottomLeft: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:195 | var | public | public var tabbarBottomRight: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:196 | var | public | public var tabbarCorner: UIRectCorner = .allCorners |
-| PooToolsSource/Base/PTAppBaseConfig.swift:197 | var | public | public var tabbarCapsule: Bool = false |
-| PooToolsSource/Base/PTAppBaseConfig.swift:198 | var | public | public var tabbarBorderWidth: CGFloat = 0 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:199 | var | public | public var tabbarBorderColor: UIColor = .clear |
-| PooToolsSource/Base/PTAppBaseConfig.swift:200 | var | public | public var tabbarShowValueLabel: Bool = false |
-| PooToolsSource/Base/PTAppBaseConfig.swift:201 | var | public | public var tabbarValueLabelFont: UIFont = .appfont(size: 10) |
-| PooToolsSource/Base/PTAppBaseConfig.swift:202 | var | public | public var tabbarValueLabelColor: UIColor = .systemBlue |
-| PooToolsSource/Base/PTAppBaseConfig.swift:204 | var | public | public var tabBarAccessoryHeight: CGFloat = 44 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:205 | var | public | public var tabBarAccessoryBottomSpacing: CGFloat = 10 |
-| PooToolsSource/Base/PTAppBaseConfig.swift:210 | var | public | public var adaptiveBarPresentationPolicy: PTAdaptiveBarPresentationPolicy = .automatic |
-| PooToolsSource/Base/PTAppBaseConfig.swift:211 | var | public | public var adaptiveBarMinimumTouchTarget: CGFloat = 44 |
-| PooToolsSource/Base/PTAudioCache.swift:21 | typealias | public | public typealias FileDownloadProgress = @MainActor @Sendable (Int64, Int64, Double) -> Void |
-| PooToolsSource/Base/PTAudioCache.swift:24 | class | public | public final class PTAudioCacheFileManager { |
-| PooToolsSource/Base/PTAudioCache.swift:46 | func | public | public func cacheFileURL(for url: URL) -> URL { |
-| PooToolsSource/Base/PTAudioCache.swift:58 | func | public | public func prepareLocalFile(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor (URL?) -> Void) { |
-| PooToolsSource/Base/PTAudioCache.swift:137 | class | public | public final class PTAudioService { |
-| PooToolsSource/Base/PTAudioCache.swift:166 | func | public | public func fetchDuration(for url: URL,progress:FileDownloadProgress? = nil,completion: @escaping (Float, URL?) -> Void) { |
-| PooToolsSource/Base/PTAudioCache.swift:206 | func | public | public func playerItem(for url: URL,progress:FileDownloadProgress? = nil,completion: @escaping (AVPlayerItem?) -> Void) { |
-| PooToolsSource/Base/PTAudioCache.swift:217 | enum | public | public enum PTAudioTranscoder { |
+| PooToolsSource/Base/PTAppBaseConfig.swift:161 | var | public | @nonobjc public var tabBarAdaptiveConfiguration = PTTabBarAdaptiveConfiguration() |
+| PooToolsSource/Base/PTAppBaseConfig.swift:162 | var | public | @nonobjc public var tabBarSelectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() |
+| PooToolsSource/Base/PTAppBaseConfig.swift:163 | var | public | public var tabSelectedMetailColor:UIColor = .lightGray |
+| PooToolsSource/Base/PTAppBaseConfig.swift:167 | var | public | public var tabSelectedMetailStyle: PTVisualStyle? = nil |
+| PooToolsSource/Base/PTAppBaseConfig.swift:172 | var | public | public var tabSelectedMetailLRSpacing: CGFloat { |
+| PooToolsSource/Base/PTAppBaseConfig.swift:179 | var | public | public var tabbarMetailMode:Bool = false |
+| PooToolsSource/Base/PTAppBaseConfig.swift:180 | var | public | public var tabbarCenterMetail:Bool = false |
+| PooToolsSource/Base/PTAppBaseConfig.swift:181 | var | public | public var tabbarCenterBGColor:UIColor = .clear |
+| PooToolsSource/Base/PTAppBaseConfig.swift:182 | var | public | public var tabbarCenterInsideOffset:CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:183 | var | public | public var tabbarCenterName:String = "" |
+| PooToolsSource/Base/PTAppBaseConfig.swift:184 | var | public | public var tabbarCenterNameFont:UIFont = .appfont(size: 10) |
+| PooToolsSource/Base/PTAppBaseConfig.swift:185 | var | public | public var tabbarCenterNameColor:UIColor = .black |
+| PooToolsSource/Base/PTAppBaseConfig.swift:186 | var | public | public var tabbarCenterNameContentSpacing:CGFloat = 2 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:187 | var | public | public var tabbarMiniSize:CGFloat = 56 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:188 | var | public | public var tabbarScrollEnabled:Bool = false |
+| PooToolsSource/Base/PTAppBaseConfig.swift:189 | var | public | public var tabbarScrollOffset:CGFloat = 20 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:190 | var | public | public var tabbarCenterButtonSize: CGFloat = 64 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:191 | var | public | public var tabbarBar26LRSpacing:CGFloat = 24.adapter |
+| PooToolsSource/Base/PTAppBaseConfig.swift:193 | var | public | public var tabbarRadius: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:194 | var | public | public var tabbarTopLeft: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:195 | var | public | public var tabbarTopRight: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:196 | var | public | public var tabbarBottomLeft: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:197 | var | public | public var tabbarBottomRight: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:198 | var | public | public var tabbarCorner: UIRectCorner = .allCorners |
+| PooToolsSource/Base/PTAppBaseConfig.swift:199 | var | public | public var tabbarCapsule: Bool = false |
+| PooToolsSource/Base/PTAppBaseConfig.swift:200 | var | public | public var tabbarBorderWidth: CGFloat = 0 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:201 | var | public | public var tabbarBorderColor: UIColor = .clear |
+| PooToolsSource/Base/PTAppBaseConfig.swift:202 | var | public | public var tabbarShowValueLabel: Bool = false |
+| PooToolsSource/Base/PTAppBaseConfig.swift:204 | var | public | public var tabbarValueLabelFont: UIFont = .appfont(size: 10) { |
+| PooToolsSource/Base/PTAppBaseConfig.swift:207 | var | public | public var tabbarValueLabelColor: UIColor = .systemBlue |
+| PooToolsSource/Base/PTAppBaseConfig.swift:209 | var | public | public var tabBarAccessoryHeight: CGFloat = 44 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:210 | var | public | public var tabBarAccessoryBottomSpacing: CGFloat = 10 |
+| PooToolsSource/Base/PTAppBaseConfig.swift:215 | var | public | public var adaptiveBarPresentationPolicy: PTAdaptiveBarPresentationPolicy = .automatic |
+| PooToolsSource/Base/PTAppBaseConfig.swift:216 | var | public | public var adaptiveBarMinimumTouchTarget: CGFloat = 44 |
+| PooToolsSource/Base/PTAudioCache.swift:22 | typealias | public | public typealias FileDownloadProgress = @MainActor @Sendable (Int64, Int64, Double) -> Void |
+| PooToolsSource/Base/PTAudioCache.swift:27 | class | public | public final class PTAudioFileLease { |
+| PooToolsSource/Base/PTAudioCache.swift:28 | let | public | public let url: URL |
+| PooToolsSource/Base/PTAudioCache.swift:46 | class | public | public final class PTAudioCacheFileManager { |
+| PooToolsSource/Base/PTAudioCache.swift:83 | func | public | public func cacheFileURL(for url: URL) -> URL { |
+| PooToolsSource/Base/PTAudioCache.swift:100 | func | public | public func leaseLocalFile(_ url: URL) -> PTAudioFileLease? { |
+| PooToolsSource/Base/PTAudioCache.swift:107 | func | public | public func isManagedCacheFile(_ url: URL) -> Bool { |
+| PooToolsSource/Base/PTAudioCache.swift:120 | func | public | public func prepareLocalFile(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor (URL?) -> Void) { |
+| PooToolsSource/Base/PTAudioCache.swift:127 | func | public | public func prepareLeasedLocalFile(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor (PTAudioFileLease?) -> Void) { |
+| PooToolsSource/Base/PTAudioCache.swift:235 | class | public | public final class PTAudioService { |
+| PooToolsSource/Base/PTAudioCache.swift:265 | func | public | public func fetchDuration(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping (Float, URL?) -> Void) { |
+| PooToolsSource/Base/PTAudioCache.swift:272 | func | public | public func fetchLeasedDuration(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor (Float, PTAudioFileLease?) -> Void) { |
+| PooToolsSource/Base/PTAudioCache.swift:299 | func | public | public func playerItem(for url: URL, progress: FileDownloadProgress? = nil, completion: @escaping (AVPlayerItem?) -> Void) { |
+| PooToolsSource/Base/PTAudioCache.swift:310 | enum | public | public enum PTAudioTranscoder { |
 | PooToolsSource/Base/PTBaseButton.swift:16 | class | open | open class PTBaseButton: UIButton { |
 | PooToolsSource/Base/PTBaseButton.swift:35 | var | public | public var isLoading: Bool { loadingCoordinator.isLoading } |
 | PooToolsSource/Base/PTBaseButton.swift:55 | func | public | public func startLoading(indicatorColor: UIColor = .white) { |
@@ -715,17 +720,18 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTBaseTabBarViewController.swift:16 | class | open | open class PTBaseTabBarViewController: UITabBarController { |
 | PooToolsSource/Base/PTBaseTabBarViewController.swift:18 | var | public | public var ptCustomBar = PTTabBarView() |
 | PooToolsSource/Base/PTBaseTabBarViewController.swift:23 | var | public | public var adaptiveBarConfiguration: PTAdaptiveBarConfiguration = .init( |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:33 | var | public | public var adaptiveBarPresentationPolicy: PTAdaptiveBarPresentationPolicy { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:38 | var | public | public var adaptiveBarMinimumTouchTarget: CGFloat { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:50 | var | public | public var showsAdaptiveBarDebugOverlay: Bool = false { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:64 | var | public | public var centerRaisedSet:Bool = false { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:78 | let | public | public let accessoryContainerView = PTAccessoryContainerView() |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:109 | var | public | public var didScrollStateChange: ((_ isScrolled: Bool, _ offsetY: CGFloat) -> Void)? |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:201 | func | public | public func restoreVisibilityState() { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:208 | func | public | public func configViewController(viewController: UIViewController, title: String) -> PTBaseNavControl { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:422 | func | open | open func configure(items: [PTTabBarItemConfig]) { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:704 | func | public | public func setTabBar(hidden: Bool, animated: Bool) { |
-| PooToolsSource/Base/PTBaseTabBarViewController.swift:951 | func | public | public func refreshCurrentAccessoryViewIfNeeded() { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:34 | var | public | public var adaptiveBarPresentationPolicy: PTAdaptiveBarPresentationPolicy { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:39 | var | public | public var adaptiveBarMinimumTouchTarget: CGFloat { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:51 | var | public | public var showsAdaptiveBarDebugOverlay: Bool = false { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:65 | var | public | public var centerRaisedSet:Bool = false { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:74 | let | public | public let accessoryContainerView = PTAccessoryContainerView() |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:107 | var | public | public var didScrollStateChange: ((_ isScrolled: Bool, _ offsetY: CGFloat) -> Void)? |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:200 | func | public | public func restoreVisibilityState() { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:207 | func | public | public func configViewController(viewController: UIViewController, title: String) -> PTBaseNavControl { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:351 | func | public | public func applyTabBarAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool = false) { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:486 | func | open | open func configure(items: [PTTabBarItemConfig]) { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:780 | func | public | public func setTabBar(hidden: Bool, animated: Bool) { |
+| PooToolsSource/Base/PTBaseTabBarViewController.swift:1013 | func | public | public func refreshCurrentAccessoryViewIfNeeded() { |
 | PooToolsSource/Base/PTBaseViewController+Navigation.swift:17 | class | open | open class PTNavTitleContainer: UIView { |
 | PooToolsSource/Base/PTBaseViewController+Navigation.swift:31 | class | open | open class PTNavigationBarContainer: UIView { |
 | PooToolsSource/Base/PTBaseViewController+Navigation.swift:52 | var | public | public var leftContainerWidth: CGFloat = 0 |
@@ -847,12 +853,12 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTCollectionScrollIntegration.swift:33 | func | public | public func stopAutomaticScroll() { |
 | PooToolsSource/Base/PTCollectionScrollIntegration.swift:89 | func | public | public func updateScrollConfiguration(_ configuration: PTCollectionScrollConfiguration, animated: Bool = false) -> Result<Void, PTCollectionScrollError> { |
 | PooToolsSource/Base/PTCollectionScrollIntegration.swift:113 | func | public | public func setScrollStyle(_ style: PTCollectionScrollStyle, animated: Bool = false) -> Result<Void, PTCollectionScrollError> { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:236 | func | public | public func scrollToPage(index: Int, animated: Bool = true) -> Bool { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:277 | func | public | public func scrollToPage(at page: Int, animated: Bool = true) -> Bool { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:282 | func | public | public func nextPage(animated: Bool = true) -> Bool { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:292 | func | public | public func previousPage(animated: Bool = true) -> Bool { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:309 | func | public | public func updateScrollConfiguration( animated: Bool = false, _ mutate: @MainActor (inout PTCollectionScrollConfiguration) -> Void, completion: (@MainActor (Result<Void, PTCollectionScrollError>) -> Void)? = nil ) -> Result<Void, PTCollectionScrollError> { |
-| PooToolsSource/Base/PTCollectionScrollIntegration.swift:322 | func | public | public func setScrollStyle( _ style: PTCollectionScrollStyle, animated: Bool = false, completion: (@MainActor (Result<Void, PTCollectionScrollError>) -> Void)? = nil ) -> Result<Void, PTCollectionScrollError> { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:264 | func | public | public func scrollToPage(index: Int, animated: Bool = true) -> Bool { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:313 | func | public | public func scrollToPage(at page: Int, animated: Bool = true) -> Bool { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:318 | func | public | public func nextPage(animated: Bool = true) -> Bool { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:332 | func | public | public func previousPage(animated: Bool = true) -> Bool { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:353 | func | public | public func updateScrollConfiguration( animated: Bool = false, _ mutate: @MainActor (inout PTCollectionScrollConfiguration) -> Void, completion: (@MainActor (Result<Void, PTCollectionScrollError>) -> Void)? = nil ) -> Result<Void, PTCollectionScrollError> { |
+| PooToolsSource/Base/PTCollectionScrollIntegration.swift:366 | func | public | public func setScrollStyle( _ style: PTCollectionScrollStyle, animated: Bool = false, completion: (@MainActor (Result<Void, PTCollectionScrollError>) -> Void)? = nil ) -> Result<Void, PTCollectionScrollError> { |
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:15 | enum | public | @objc public enum PTCollectionScrollStyle: Int, CaseIterable, Sendable { |
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:44 | enum | public | public enum PTCollectionPageSnapMode: String, Sendable { |
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:49 | enum | public | public enum PTCollectionPageAlignment: String, Sendable { |
@@ -894,15 +900,20 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:158 | init | public | public init(page: Int, pageCount: Int, sectionID: PTSectionIdentifier?, rowID: PTRowIdentifier?, logicalIndexPath: IndexPath?, reason: PTCollectionPageChangeReason) { |
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:168 | enum | public | public enum PTCollectionScrollError: Error, Equatable, LocalizedError, Sendable { |
 | PooToolsSource/Base/PTCollectionScrollStyle.swift:177 | var | public | public var errorDescription: String? { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:14 | func | public | public func showSkeleton(itemCount: Int? = nil) { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:21 | func | public | public func showSkeleton(itemCount: Int? = nil, configuration: PTCollectionSkeletonConfiguration) { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:75 | func | public | public func hideSkeleton() { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:114 | func | public | public func updateSkeleton(configuration: PTCollectionSkeletonConfiguration, animated: Bool = true) { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:132 | func | public | public func invalidateSkeletonLayout() { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:192 | func | public | public func segmentScrolView() -> UIScrollView { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:197 | func | public | public func visibleCells() -> [UICollectionViewCell] { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:204 | func | public | public func scrolToItem(indexPath:IndexPath,position:UICollectionView.ScrollPosition) { |
-| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:210 | func | public | public func mtSelectItem(indexPath:IndexPath,animated:Bool,scrollPosition:UICollectionView.ScrollPosition) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:118 | func | public | public func showSkeleton(itemCount: Int? = nil) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:125 | func | public | public func showSkeleton(itemCount: Int? = nil, configuration: PTCollectionSkeletonConfiguration) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:135 | func | public | public func beginSkeletonSession(itemCount: Int? = nil, configuration: PTCollectionSkeletonConfiguration, requestToken: PTCollectionSkeletonRequestToken? = nil) -> PTCollectionSkeletonRequestToken { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:236 | func | public | public func showSkeleton(itemCount: Int? = nil, configuration: PTCollectionSkeletonConfiguration, requestToken: PTCollectionSkeletonRequestToken) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:243 | func | public | public func hideSkeleton() { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:248 | func | public | public func hideSkeleton(requestToken: PTCollectionSkeletonRequestToken?) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:295 | func | public | public func commitSkeleton(requestToken: PTCollectionSkeletonRequestToken? = nil) -> Bool { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:318 | func | public | public func updateSkeleton(configuration: PTCollectionSkeletonConfiguration, animated: Bool = true) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:326 | func | public | public func updateSkeleton(configuration: PTCollectionSkeletonConfiguration, animated: Bool = true, requestToken: PTCollectionSkeletonRequestToken?) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:349 | func | public | public func invalidateSkeletonLayout() { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:422 | func | public | public func segmentScrolView() -> UIScrollView { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:427 | func | public | public func visibleCells() -> [UICollectionViewCell] { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:434 | func | public | public func scrolToItem(indexPath:IndexPath,position:UICollectionView.ScrollPosition) { |
+| PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift:440 | func | public | public func mtSelectItem(indexPath:IndexPath,animated:Bool,scrollPosition:UICollectionView.ScrollPosition) { |
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:13 | struct | public | public struct PTSkeletonDiagnosticsSnapshot: Sendable { |
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:14 | let | public | public let isRequested: Bool |
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:15 | let | public | public let isVisible: Bool |
@@ -910,218 +921,231 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:17 | let | public | public let sectionCount: Int |
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:18 | let | public | public let animationStyle: String |
 | PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:19 | let | public | public let generation: UInt64 |
-| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:26 | init | public | public init(isRequested: Bool, isVisible: Bool, itemCount: Int, sectionCount: Int, animationStyle: String, generation: UInt64) { |
-| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:37 | var | public | public var skeletonDiagnostics: PTSkeletonDiagnosticsSnapshot { |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:20 | let | public | public let requestToken: PTCollectionSkeletonRequestToken? |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:21 | let | public | public let committedToken: PTCollectionSkeletonRequestToken? |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:22 | let | public | public let realSnapshotApplyCount: Int |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:23 | let | public | public let realSnapshotSectionCount: Int |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:24 | let | public | public let realSnapshotItemCount: Int |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:25 | let | public | public let snapshotCommitted: Bool |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:26 | let | public | public let animationActivityCount: Int |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:27 | let | public | public let animationActivityBudget: Int |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:42 | init | public | public init(isRequested: Bool, isVisible: Bool, itemCount: Int, sectionCount: Int, animationStyle: String, generation: UInt64, requestToken: PTCollectionSkeletonRequestToken? = nil, committedToken: PTCollectionSkeletonRequestToken? = nil, realSnapshotApplyCount: Int = 0, realSnapshotSectionCount: Int = 0, realSnapshotItemCount: Int = 0, snapshotCommitted: Bool = false, animationActivityCount: Int = 0, animationActivityBudget: Int = 1) { |
+| PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift:61 | var | public | public var skeletonDiagnostics: PTSkeletonDiagnosticsSnapshot { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:13 | class | public | public final class PTCollectionSkeletonTemplateRegistry { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:20 | func | public | public func register(_ provider: any PTSkeletonTemplateProviding.Type, forReuseIdentifier identifier: String) { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:26 | func | public | public func unregister(forReuseIdentifier identifier: String) { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:31 | func | public | public func descriptor(forReuseIdentifier identifier: String, context: PTSkeletonTemplateContext) -> PTSkeletonItemDescriptor? { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:35 | func | public | public func removeAll() { |
 | PooToolsSource/Base/PTCollectionSkeletonTemplateRegistry.swift:42 | func | public | public func registerSkeletonTemplate(_ provider: any PTSkeletonTemplateProviding.Type, forReuseIdentifier identifier: String) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:15 | enum | public | public enum PTCollectionSkeletonItemCountMode: Sendable, Equatable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:21 | enum | public | public enum PTCollectionSkeletonDirection: String, Sendable, CaseIterable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:30 | enum | public | public enum PTCollectionSkeletonAnimationStyle: String, Sendable, CaseIterable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:39 | struct | public | public struct PTCollectionSkeletonLayout { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:40 | var | public | public var itemHeight: CGFloat? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:41 | var | public | public var itemWidth: CGFloat? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:42 | var | public | public var horizontalSpacing: CGFloat? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:43 | var | public | public var verticalSpacing: CGFloat? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:44 | var | public | public var columnCount: Int? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:45 | var | public | public var contentInsets: NSDirectionalEdgeInsets? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:46 | var | public | public var cornerRadius: CGFloat? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:47 | var | public | public var itemHeightMultipliers: [CGFloat]? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:48 | var | public | public var geometryProvider: PTSkeletonGeometryProvider? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:58 | init | public | public init(itemHeight: CGFloat? = nil, itemWidth: CGFloat? = nil, horizontalSpacing: CGFloat? = nil, verticalSpacing: CGFloat? = nil, columnCount: Int? = nil, contentInsets: NSDirectionalEdgeInsets? = nil, cornerRadius: CGFloat? = nil, itemHeightMultipliers: [CGFloat]? = nil, geometryProvider: PTSkeletonGeometryProvider? = nil) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:72 | struct | public | public struct PTCollectionSkeletonAppearance { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:73 | var | public | public var baseColor: UIColor |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:74 | var | public | public var highlightColor: UIColor |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:75 | var | public | public var gradientColors: [UIColor]? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:76 | var | public | public var pulseMinimumAlpha: Float |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:77 | var | public | public var pulseMaximumAlpha: Float |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:83 | init | public | public init(baseColor: UIColor = .secondarySystemBackground, highlightColor: UIColor = .tertiarySystemBackground, gradientColors: [UIColor]? = nil, pulseMinimumAlpha: Float = 0.55, pulseMaximumAlpha: Float = 1) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:93 | struct | public | public struct PTCollectionSkeletonAnimation { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:94 | var | public | public var style: PTCollectionSkeletonAnimationStyle |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:95 | var | public | public var direction: PTCollectionSkeletonDirection |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:96 | var | public | public var duration: TimeInterval |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:97 | var | public | public var autoreverses: Bool |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:98 | var | public | public var repeatCount: Float |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:104 | init | public | public init(style: PTCollectionSkeletonAnimationStyle = .shimmer, direction: PTCollectionSkeletonDirection = .leftToRight, duration: TimeInterval = 1.2, autoreverses: Bool = false, repeatCount: Float = .infinity) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:117 | enum | public | public enum PTCollectionSkeletonTransition: Sendable, Equatable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:129 | enum | public | public enum PTCollectionSkeletonInteractionPolicy: String, Sendable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:135 | enum | public | public enum PTSkeletonAuxiliaryViewPolicy: String, Sendable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:141 | enum | public | public enum PTSkeletonFillRole: String, Sendable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:146 | enum | public | public enum PTSkeletonShapeKind: String, Sendable { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:154 | struct | public | public struct PTSkeletonShape { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:155 | var | public | public var kind: PTSkeletonShapeKind |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:156 | var | public | public var localFrame: CGRect |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:157 | var | public | public var isNormalized: Bool |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:158 | var | public | public var cornerRadius: CGFloat |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:159 | var | public | public var fillRole: PTSkeletonFillRole |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:165 | init | public | public init(kind: PTSkeletonShapeKind = .roundedRect, localFrame: CGRect = .zero, isNormalized: Bool = true, cornerRadius: CGFloat = 8, fillRole: PTSkeletonFillRole = .base) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:197 | enum | public | public enum PTSkeletonTextLineCount { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:204 | enum | public | public enum PTSkeletonTextLineHeight { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:211 | struct | public | public struct PTSkeletonTextDescriptor { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:212 | var | public | public var lineCount: PTSkeletonTextLineCount |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:213 | var | public | public var lineHeight: PTSkeletonTextLineHeight |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:214 | var | public | public var lineSpacing: CGFloat |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:215 | var | public | public var lastLineFillRatio: CGFloat |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:216 | var | public | public var lineCornerRadius: CGFloat |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:217 | var | public | public var padding: NSDirectionalEdgeInsets |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:218 | var | public | public var alignment: NSTextAlignment |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:219 | var | public | public var preferredFont: UIFont? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:228 | init | public | public init(lineCount: PTSkeletonTextLineCount = .fixed(2), lineHeight: PTSkeletonTextLineHeight = .relativeToFont(.preferredFont(forTextStyle: .body)), lineSpacing: CGFloat = 6, lastLineFillRatio: CGFloat = 0.7, lineCornerRadius: CGFloat = 4, padding: NSDirectionalEdgeInsets = .zero, alignment: NSTextAlignment = .natural, preferredFont: UIFont? = nil) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:241 | enum | public | public enum PTCollectionSkeletonContent { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:251 | struct | public | public struct PTSkeletonItemDescriptor { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:252 | var | public | public var content: PTCollectionSkeletonContent |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:253 | var | public | public var shapes: [PTSkeletonShape] |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:255 | init | public | public init(content: PTCollectionSkeletonContent = .block, shapes: [PTSkeletonShape] = []) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:266 | struct | public | public struct PTSkeletonTemplateContext { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:267 | let | public | public let reuseIdentifier: String |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:268 | let | public | public let sectionIndex: Int |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:269 | let | public | public let itemIndex: Int |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:270 | let | public | public let itemFrame: CGRect |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:272 | init | public | public init(reuseIdentifier: String = "", sectionIndex: Int, itemIndex: Int, itemFrame: CGRect) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:281 | struct | public | public struct PTSkeletonItemContext { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:282 | let | public | public let skeletonSectionIndex: Int |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:283 | let | public | public let itemIndex: Int |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:284 | let | public | public let itemFrame: CGRect |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:285 | let | public | public let layoutDirection: UIUserInterfaceLayoutDirection |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:290 | init | public | public init(skeletonSectionIndex: Int, itemIndex: Int, itemFrame: CGRect, layoutDirection: UIUserInterfaceLayoutDirection) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:299 | struct | public | public struct PTSkeletonSupplementaryDescriptor { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:300 | var | public | public var height: CGFloat |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:301 | var | public | public var content: PTSkeletonItemDescriptor |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:303 | init | public | public init(height: CGFloat = 28, content: PTSkeletonItemDescriptor = .block) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:309 | typealias | public | public typealias PTSkeletonItemProvider = @MainActor (PTSkeletonItemContext) -> PTSkeletonItemDescriptor |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:310 | typealias | public | public typealias PTSkeletonSupplementaryProvider = @MainActor (_ sectionIndex: Int, _ kind: String, _ frame: CGRect) -> PTSkeletonItemDescriptor? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:311 | typealias | public | public typealias PTSkeletonGeometryProvider = @MainActor (_ sectionIndex: Int, _ itemIndex: Int, _ viewport: CGRect, _ context: PTSkeletonItemContext) -> CGRect? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:314 | struct | public | public struct PTSkeletonSectionDescriptor { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:315 | var | public | public var id: String |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:316 | var | public | public var itemCountMode: PTCollectionSkeletonItemCountMode |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:317 | var | public | public var layoutOverride: PTCollectionSkeletonLayout? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:318 | var | public | public var header: PTSkeletonSupplementaryDescriptor? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:319 | var | public | public var footer: PTSkeletonSupplementaryDescriptor? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:320 | var | public | public var defaultItem: PTSkeletonItemDescriptor |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:321 | var | public | public var itemProvider: PTSkeletonItemProvider? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:322 | var | public | public var supplementaryProvider: PTSkeletonSupplementaryProvider? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:331 | init | public | public init(id: String, itemCountMode: PTCollectionSkeletonItemCountMode = .configured, layoutOverride: PTCollectionSkeletonLayout? = nil, header: PTSkeletonSupplementaryDescriptor? = nil, footer: PTSkeletonSupplementaryDescriptor? = nil, defaultItem: PTSkeletonItemDescriptor = .block, itemProvider: PTSkeletonItemProvider? = nil, supplementaryProvider: PTSkeletonSupplementaryProvider? = nil) { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:344 | struct | public | public struct PTCollectionSkeletonConfiguration { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:345 | var | public | public var layout: PTCollectionSkeletonLayout |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:346 | var | public | public var appearance: PTCollectionSkeletonAppearance |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:347 | var | public | public var animation: PTCollectionSkeletonAnimation |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:348 | var | public | public var transition: PTCollectionSkeletonTransition |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:349 | var | public | public var content: PTCollectionSkeletonContent |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:350 | var | public | public var itemCountMode: PTCollectionSkeletonItemCountMode |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:351 | var | public | public var interactionPolicy: PTCollectionSkeletonInteractionPolicy |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:352 | var | public | public var auxiliaryViewPolicy: PTSkeletonAuxiliaryViewPolicy |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:353 | var | public | public var showDelay: TimeInterval |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:354 | var | public | public var minimumVisibleDuration: TimeInterval |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:355 | var | public | public var sections: [PTSkeletonSectionDescriptor]? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:356 | var | public | public var accessibilityLabel: String? |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:369 | init | public | public init(layout: PTCollectionSkeletonLayout = .init(), appearance: PTCollectionSkeletonAppearance = .init(), animation: PTCollectionSkeletonAnimation = .legacyShimmer, transition: PTCollectionSkeletonTransition = .none, content: PTCollectionSkeletonContent = .block, itemCountMode: PTCollectionSkeletonItemCountMode = .configured, interactionPolicy: PTCollectionSkeletonInteractionPolicy = .blocksTouches, auxiliaryViewPolicy: PTSkeletonAuxiliaryViewPolicy = .unchanged, showDelay: TimeInterval = 0, minimumVisibleDuration: TimeInterval = 0, sections: [PTSkeletonSectionDescriptor]? = nil, accessibilityLabel: String? = "内容加载中") { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:389 | enum | public | public enum PTSkeletonThemeDefaults { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:399 | protocol | public | public protocol PTSkeletonTemplateProviding: AnyObject { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:404 | struct | public | public struct PTCollectionSkeletonConfigurationSnapshot { |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:405 | let | public | public let itemCountMode: PTCollectionSkeletonItemCountMode |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:406 | let | public | public let animationStyle: PTCollectionSkeletonAnimationStyle |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:407 | let | public | public let transition: PTCollectionSkeletonTransition |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:408 | let | public | public let interactionPolicy: PTCollectionSkeletonInteractionPolicy |
-| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:409 | let | public | public let sectionCount: Int |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:17 | struct | public | public struct PTCollectionSkeletonRequestToken: Hashable, Sendable, CustomStringConvertible { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:18 | let | public | public let rawValue: UInt64 |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:20 | init | public | public init(rawValue: UInt64) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:24 | var | public | public var description: String { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:32 | enum | public | public enum PTCollectionSkeletonItemCountMode: Sendable, Equatable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:38 | enum | public | public enum PTCollectionSkeletonDirection: String, Sendable, CaseIterable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:47 | enum | public | public enum PTCollectionSkeletonAnimationStyle: String, Sendable, CaseIterable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:56 | struct | public | public struct PTCollectionSkeletonLayout { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:57 | var | public | public var itemHeight: CGFloat? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:58 | var | public | public var itemWidth: CGFloat? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:59 | var | public | public var horizontalSpacing: CGFloat? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:60 | var | public | public var verticalSpacing: CGFloat? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:61 | var | public | public var columnCount: Int? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:62 | var | public | public var contentInsets: NSDirectionalEdgeInsets? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:63 | var | public | public var cornerRadius: CGFloat? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:64 | var | public | public var itemHeightMultipliers: [CGFloat]? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:65 | var | public | public var geometryProvider: PTSkeletonGeometryProvider? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:75 | init | public | public init(itemHeight: CGFloat? = nil, itemWidth: CGFloat? = nil, horizontalSpacing: CGFloat? = nil, verticalSpacing: CGFloat? = nil, columnCount: Int? = nil, contentInsets: NSDirectionalEdgeInsets? = nil, cornerRadius: CGFloat? = nil, itemHeightMultipliers: [CGFloat]? = nil, geometryProvider: PTSkeletonGeometryProvider? = nil) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:89 | struct | public | public struct PTCollectionSkeletonAppearance { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:90 | var | public | public var baseColor: UIColor |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:91 | var | public | public var highlightColor: UIColor |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:92 | var | public | public var gradientColors: [UIColor]? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:93 | var | public | public var pulseMinimumAlpha: Float |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:94 | var | public | public var pulseMaximumAlpha: Float |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:100 | init | public | public init(baseColor: UIColor = .secondarySystemBackground, highlightColor: UIColor = .tertiarySystemBackground, gradientColors: [UIColor]? = nil, pulseMinimumAlpha: Float = 0.55, pulseMaximumAlpha: Float = 1) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:110 | struct | public | public struct PTCollectionSkeletonAnimation { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:111 | var | public | public var style: PTCollectionSkeletonAnimationStyle |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:112 | var | public | public var direction: PTCollectionSkeletonDirection |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:113 | var | public | public var duration: TimeInterval |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:114 | var | public | public var autoreverses: Bool |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:115 | var | public | public var repeatCount: Float |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:121 | init | public | public init(style: PTCollectionSkeletonAnimationStyle = .shimmer, direction: PTCollectionSkeletonDirection = .leftToRight, duration: TimeInterval = 1.2, autoreverses: Bool = false, repeatCount: Float = .infinity) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:134 | enum | public | public enum PTCollectionSkeletonTransition: Sendable, Equatable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:146 | enum | public | public enum PTCollectionSkeletonInteractionPolicy: String, Sendable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:152 | enum | public | public enum PTSkeletonAuxiliaryViewPolicy: String, Sendable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:158 | enum | public | public enum PTSkeletonFillRole: String, Sendable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:163 | enum | public | public enum PTSkeletonShapeKind: String, Sendable { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:171 | struct | public | public struct PTSkeletonShape { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:172 | var | public | public var kind: PTSkeletonShapeKind |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:173 | var | public | public var localFrame: CGRect |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:174 | var | public | public var isNormalized: Bool |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:175 | var | public | public var cornerRadius: CGFloat |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:176 | var | public | public var fillRole: PTSkeletonFillRole |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:182 | init | public | public init(kind: PTSkeletonShapeKind = .roundedRect, localFrame: CGRect = .zero, isNormalized: Bool = true, cornerRadius: CGFloat = 8, fillRole: PTSkeletonFillRole = .base) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:214 | enum | public | public enum PTSkeletonTextLineCount { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:221 | enum | public | public enum PTSkeletonTextLineHeight { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:228 | struct | public | public struct PTSkeletonTextDescriptor { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:229 | var | public | public var lineCount: PTSkeletonTextLineCount |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:230 | var | public | public var lineHeight: PTSkeletonTextLineHeight |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:231 | var | public | public var lineSpacing: CGFloat |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:232 | var | public | public var lastLineFillRatio: CGFloat |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:233 | var | public | public var lineCornerRadius: CGFloat |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:234 | var | public | public var padding: NSDirectionalEdgeInsets |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:235 | var | public | public var alignment: NSTextAlignment |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:236 | var | public | public var preferredFont: UIFont? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:245 | init | public | public init(lineCount: PTSkeletonTextLineCount = .fixed(2), lineHeight: PTSkeletonTextLineHeight = .relativeToFont(.preferredFont(forTextStyle: .body)), lineSpacing: CGFloat = 6, lastLineFillRatio: CGFloat = 0.7, lineCornerRadius: CGFloat = 4, padding: NSDirectionalEdgeInsets = .zero, alignment: NSTextAlignment = .natural, preferredFont: UIFont? = nil) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:258 | enum | public | public enum PTCollectionSkeletonContent { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:268 | struct | public | public struct PTSkeletonItemDescriptor { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:269 | var | public | public var content: PTCollectionSkeletonContent |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:270 | var | public | public var shapes: [PTSkeletonShape] |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:272 | init | public | public init(content: PTCollectionSkeletonContent = .block, shapes: [PTSkeletonShape] = []) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:283 | struct | public | public struct PTSkeletonTemplateContext { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:284 | let | public | public let reuseIdentifier: String |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:285 | let | public | public let sectionIndex: Int |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:286 | let | public | public let itemIndex: Int |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:287 | let | public | public let itemFrame: CGRect |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:289 | init | public | public init(reuseIdentifier: String = "", sectionIndex: Int, itemIndex: Int, itemFrame: CGRect) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:298 | struct | public | public struct PTSkeletonItemContext { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:299 | let | public | public let skeletonSectionIndex: Int |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:300 | let | public | public let itemIndex: Int |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:301 | let | public | public let itemFrame: CGRect |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:302 | let | public | public let layoutDirection: UIUserInterfaceLayoutDirection |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:307 | init | public | public init(skeletonSectionIndex: Int, itemIndex: Int, itemFrame: CGRect, layoutDirection: UIUserInterfaceLayoutDirection) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:316 | struct | public | public struct PTSkeletonSupplementaryDescriptor { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:317 | var | public | public var height: CGFloat |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:318 | var | public | public var content: PTSkeletonItemDescriptor |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:320 | init | public | public init(height: CGFloat = 28, content: PTSkeletonItemDescriptor = .block) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:326 | typealias | public | public typealias PTSkeletonItemProvider = @MainActor (PTSkeletonItemContext) -> PTSkeletonItemDescriptor |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:327 | typealias | public | public typealias PTSkeletonSupplementaryProvider = @MainActor (_ sectionIndex: Int, _ kind: String, _ frame: CGRect) -> PTSkeletonItemDescriptor? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:328 | typealias | public | public typealias PTSkeletonGeometryProvider = @MainActor (_ sectionIndex: Int, _ itemIndex: Int, _ viewport: CGRect, _ context: PTSkeletonItemContext) -> CGRect? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:331 | struct | public | public struct PTSkeletonSectionDescriptor { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:332 | var | public | public var id: String |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:333 | var | public | public var itemCountMode: PTCollectionSkeletonItemCountMode |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:334 | var | public | public var layoutOverride: PTCollectionSkeletonLayout? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:335 | var | public | public var header: PTSkeletonSupplementaryDescriptor? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:336 | var | public | public var footer: PTSkeletonSupplementaryDescriptor? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:337 | var | public | public var defaultItem: PTSkeletonItemDescriptor |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:338 | var | public | public var itemProvider: PTSkeletonItemProvider? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:339 | var | public | public var supplementaryProvider: PTSkeletonSupplementaryProvider? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:348 | init | public | public init(id: String, itemCountMode: PTCollectionSkeletonItemCountMode = .configured, layoutOverride: PTCollectionSkeletonLayout? = nil, header: PTSkeletonSupplementaryDescriptor? = nil, footer: PTSkeletonSupplementaryDescriptor? = nil, defaultItem: PTSkeletonItemDescriptor = .block, itemProvider: PTSkeletonItemProvider? = nil, supplementaryProvider: PTSkeletonSupplementaryProvider? = nil) { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:361 | struct | public | public struct PTCollectionSkeletonConfiguration { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:362 | var | public | public var layout: PTCollectionSkeletonLayout |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:363 | var | public | public var appearance: PTCollectionSkeletonAppearance |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:364 | var | public | public var animation: PTCollectionSkeletonAnimation |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:365 | var | public | public var transition: PTCollectionSkeletonTransition |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:366 | var | public | public var content: PTCollectionSkeletonContent |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:367 | var | public | public var itemCountMode: PTCollectionSkeletonItemCountMode |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:368 | var | public | public var interactionPolicy: PTCollectionSkeletonInteractionPolicy |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:369 | var | public | public var auxiliaryViewPolicy: PTSkeletonAuxiliaryViewPolicy |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:370 | var | public | public var showDelay: TimeInterval |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:371 | var | public | public var minimumVisibleDuration: TimeInterval |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:372 | var | public | public var sections: [PTSkeletonSectionDescriptor]? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:373 | var | public | public var accessibilityLabel: String? |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:386 | init | public | public init(layout: PTCollectionSkeletonLayout = .init(), appearance: PTCollectionSkeletonAppearance = .init(), animation: PTCollectionSkeletonAnimation = .legacyShimmer, transition: PTCollectionSkeletonTransition = .none, content: PTCollectionSkeletonContent = .block, itemCountMode: PTCollectionSkeletonItemCountMode = .configured, interactionPolicy: PTCollectionSkeletonInteractionPolicy = .blocksTouches, auxiliaryViewPolicy: PTSkeletonAuxiliaryViewPolicy = .unchanged, showDelay: TimeInterval = 0, minimumVisibleDuration: TimeInterval = 0, sections: [PTSkeletonSectionDescriptor]? = nil, accessibilityLabel: String? = "内容加载中") { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:406 | enum | public | public enum PTSkeletonThemeDefaults { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:416 | protocol | public | public protocol PTSkeletonTemplateProviding: AnyObject { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:421 | struct | public | public struct PTCollectionSkeletonConfigurationSnapshot { |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:422 | let | public | public let itemCountMode: PTCollectionSkeletonItemCountMode |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:423 | let | public | public let animationStyle: PTCollectionSkeletonAnimationStyle |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:424 | let | public | public let transition: PTCollectionSkeletonTransition |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:425 | let | public | public let interactionPolicy: PTCollectionSkeletonInteractionPolicy |
+| PooToolsSource/Base/PTCollectionSkeletonTypes.swift:426 | let | public | public let sectionCount: Int |
 | PooToolsSource/Base/PTCollectionView.swift:28 | class | public | public class PTCollectionView: UIView { |
 | PooToolsSource/Base/PTCollectionView.swift:43 | var | public | public var pendingUpdateCount: Int { |
 | PooToolsSource/Base/PTCollectionView.swift:47 | var | public | public var activeUpdateKind: PTCollectionUpdateKind? { |
-| PooToolsSource/Base/PTCollectionView.swift:260 | var | open | open var headerInCollection: PTReusableViewHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:261 | var | open | open var footerInCollection: PTReusableViewHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:262 | var | open | open var cellInCollection: PTCellInCollectionHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:263 | var | open | open var cellInCollectionV2: PTCellInCollectionV2Handler? |
-| PooToolsSource/Base/PTCollectionView.swift:264 | var | open | open var configureCell: PTCellConfigurationHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:267 | var | open | open var collectionDidSelect: PTCellDidSelectedHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:268 | var | open | open var collectionWillDisplay: PTCellDisplayHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:269 | var | open | open var collectionDidEndDisplay: PTCellDisplayHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:272 | var | open | open var collectionWillBeginDecelerating: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:273 | var | open | open var collectionViewDidScroll: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:274 | var | open | open var collectionWillBeginDragging: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:275 | var | open | open var collectionDidEndDragging: ((UICollectionView,Bool) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:276 | var | open | open var collectionDidEndDecelerating: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:277 | var | open | open var collectionDidEndScrollingAnimation: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:278 | var | open | open var collectionDidScrolltoTop: PTCollectionViewScrollHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:279 | var | open | open var collectionWillEndDraging: ((_ scrollView: UIScrollView, _ velocity: CGPoint, _ targetContentOffset: UnsafeMutablePointer<CGPoint>) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:284 | var | public | @nonobjc public var onPageChanged: (@MainActor (PTCollectionPageContext) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:285 | var | public | @nonobjc public var onPageScrollCompleted: (@MainActor (PTCollectionPageContext) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:289 | var | public | @nonobjc public var onLogicalItemSelected: (@MainActor (PTCollectionLogicalSelectionContext) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:290 | var | public | @nonobjc public var onDragLifecycle: (@MainActor (PTCollectionDragContext) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:291 | var | public | @nonobjc public var canBeginDrag: (@MainActor (PTCollectionCellContext) -> Bool)? |
-| PooToolsSource/Base/PTCollectionView.swift:292 | var | public | @nonobjc public var canDropItem: (@MainActor (PTCollectionDragContext) -> Bool)? |
-| PooToolsSource/Base/PTCollectionView.swift:293 | var | public | @nonobjc public var onDragCommit: (@MainActor (PTCollectionDragContext) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:306 | var | open | open var orthogonalDidScroll: ((Int, CGPoint) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:308 | var | open | open var orthogonalPageDidChange: ((Int, Int) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:313 | var | open | open var collectionWillReachBottomTask: PTActionTask? |
-| PooToolsSource/Base/PTCollectionView.swift:316 | var | open | open var headerRefreshTask: PTActionTask? |
-| PooToolsSource/Base/PTCollectionView.swift:318 | var | open | open var footRefreshTask: PTActionTask? |
-| PooToolsSource/Base/PTCollectionView.swift:321 | var | open | open var waterFallLayout: ((Int, AnyObject) -> CGFloat)? |
-| PooToolsSource/Base/PTCollectionView.swift:322 | var | open | open var customerLayout: ((Int,PTSection) -> NSCollectionLayoutGroup)? |
-| PooToolsSource/Base/PTCollectionView.swift:326 | var | open | open var customerLayoutWithEnvironment: ((Int, PTSection, NSCollectionLayoutEnvironment) -> NSCollectionLayoutGroup)? |
-| PooToolsSource/Base/PTCollectionView.swift:327 | var | open | open var customerReuseViews: ((Int,PTSection) -> [NSCollectionLayoutBoundarySupplementaryItem])? |
-| PooToolsSource/Base/PTCollectionView.swift:330 | var | open | open var emptyTap: ((UIView?) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:331 | var | open | open var emptyButtonTap: ((UIView?) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:334 | var | open | open var decorationInCollectionView: PTDecorationInCollectionHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:337 | var | open | open var decorationViewReset: PTViewInDecorationResetHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:340 | var | open | open var decorationCustomLayoutInsetReset: ((Int,PTSection) -> NSDirectionalEdgeInsets)? |
-| PooToolsSource/Base/PTCollectionView.swift:342 | var | public | public var contentCollectionView:UICollectionView { collectionView } |
-| PooToolsSource/Base/PTCollectionView.swift:343 | var | public | public var collectionSectionDatas:[PTSection] { |
-| PooToolsSource/Base/PTCollectionView.swift:348 | var | open | open var indexPathSwipe: PTCollectionViewCanSwipeHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:349 | var | open | open var swipeLeftHandler :PTCollectionViewSwipeHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:350 | var | open | open var swipeRightHandler: PTCollectionViewSwipeHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:352 | var | open | open var itemMoveTo: ((_ cView:UICollectionView,_ move:IndexPath,_ to:IndexPath) -> Void)? |
-| PooToolsSource/Base/PTCollectionView.swift:354 | var | open | open var forceController: ((_ collectionView:UICollectionView,_ indexPath:IndexPath,_ sectionModel:PTSection) -> UIViewController?)? |
-| PooToolsSource/Base/PTCollectionView.swift:355 | var | open | open var forceActions: ((_ collectionView:UICollectionView,_ indexPath:IndexPath,_ sectionModel:PTSection) -> [UIAction]?)? |
-| PooToolsSource/Base/PTCollectionView.swift:357 | var | open | open var collectionUpdateError: PTCollectionViewUpdateErrorHandler? |
-| PooToolsSource/Base/PTCollectionView.swift:359 | var | public | public var viewConfig: PTCollectionViewConfig! { |
-| PooToolsSource/Base/PTCollectionView.swift:378 | init | public | public init(viewConfig: PTCollectionViewConfig!) { |
-| PooToolsSource/Base/PTCollectionView.swift:740 | func | public | public func cornerPosition(row: Int, count: Int) -> CornerPosition { |
-| PooToolsSource/Base/PTCollectionView.swift:747 | func | public | public func hideIndicator() { |
-| PooToolsSource/Base/PTCollectionView.swift:753 | func | public | public func clearLayoutCaches() { |
-| PooToolsSource/Base/PTCollectionView.swift:764 | func | public | public func invalidateRuntimeLayout() { |
-| PooToolsSource/Base/PTCollectionView.swift:866 | func | public | @MainActor public func showCollectionDetail(collectionData:[PTSection], animated: Bool = true, animation: PTDiffAnimation = .default, finishTask:PTCollectionCallback? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:932 | func | public | public func clearAllData(finishTask:PTCollectionCallback? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:968 | func | public | public func replaceRows(in section: Int, with rows: [PTRows], animated: Bool = true, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1025 | func | public | public func insertRows(_ rows: [PTRows], at indexPath: IndexPath, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1079 | func | public | public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1118 | func | public | public func insertSection(_ sections:[PTSection], afterIndex:Int? = nil,completion:PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1174 | func | public | public func deleteRows(_ rows: [PTRows], from section: Int, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1218 | func | public | public func deleteSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1271 | func | public | public func deleteSections(_ sections: [PTSection], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1811 | func | public | public func hideEmptyLoading(task: PTActionTask?) { |
-| PooToolsSource/Base/PTCollectionView.swift:1817 | func | public | public func showEmptyLoading() { |
-| PooToolsSource/Base/PTCollectionView.swift:1869 | func | public | public func reloadEmptyConfig() { |
-| PooToolsSource/Base/PTCollectionView.swift:1879 | func | public | public func endRefresh() { |
-| PooToolsSource/Base/PTCollectionView.swift:1883 | func | public | public func footerRefreshNoMore () { |
-| PooToolsSource/Base/PTCollectionView.swift:1888 | func | public | public func footerRefreshReset() { |
-| PooToolsSource/Base/PTCollectionView.swift:1896 | func | public | public func registerHeaderIdsNClasss(ids:[String],viewClass:AnyClass,kind:String) { |
-| PooToolsSource/Base/PTCollectionView.swift:1900 | func | public | public func registerClassCells(classs:[String:AnyClass]) { |
-| PooToolsSource/Base/PTCollectionView.swift:1904 | func | public | public func registerNibCells(nib:[String:String]) { |
-| PooToolsSource/Base/PTCollectionView.swift:1908 | func | public | public func registerSupplementaryView(classs:[String:AnyClass],kind:String) { |
-| PooToolsSource/Base/PTCollectionView.swift:1916 | func | public | public func reloadSections(at indexes: [Int], animated: Bool = true, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:1967 | func | public | public func reloadRows(_ rows: [PTRows], in section: Int, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2052 | func | public | public func reloadSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2164 | func | public | public func reloadAllData(animated: Bool = true, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2229 | func | public | public func softReloadAllData(animated: Bool = false, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2266 | func | public | public func reloadItemContent(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2279 | func | public | public func reloadSectionContent(at indexes: [Int], invalidateLayout: Bool = false, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2290 | func | public | public func reconfigureSections(at indexes: [Int], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2301 | func | public | public func reloadItemCell(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2330 | func | public | public func reloadSectionCells(at indexes: [Int], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2359 | func | public | public func updateRow(_ row: PTRows, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2370 | func | public | public func updateRows(_ rows: [PTRows], reload: Bool = true, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2385 | func | public | public func updateItemContent(at indexPath: IndexPath, using row: PTRows, invalidateLayout: Bool = false, completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2425 | func | public | public func reloadVisibleContent(completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2432 | func | public | public func invalidateSectionLayout(at indexes: [Int], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2457 | func | public | public func invalidateItemLayout(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
-| PooToolsSource/Base/PTCollectionView.swift:2489 | func | public | public func getRow(at indexPath: IndexPath) -> PTRows? { |
-| PooToolsSource/Base/PTCollectionView.swift:2494 | func | public | public func getRows(at indexPaths: [IndexPath]) -> [PTRows] { |
-| PooToolsSource/Base/PTCollectionView.swift:2498 | func | public | public func getRow(by diffId: String) -> PTRows? { |
-| PooToolsSource/Base/PTCollectionView.swift:2504 | func | public | public func getAllRows(in section: Int) -> [PTRows] { |
-| PooToolsSource/Base/PTCollectionView.swift:2512 | func | public | public func getSectionRowsMap(from indexPaths: [IndexPath]) -> [Int: [PTRows]] { |
-| PooToolsSource/Base/PTCollectionView.swift:2522 | func | public | public func getSectionIndex(byHeaderID headerID: String) -> Int? { |
+| PooToolsSource/Base/PTCollectionView.swift:261 | var | open | open var headerInCollection: PTReusableViewHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:262 | var | open | open var footerInCollection: PTReusableViewHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:263 | var | open | open var cellInCollection: PTCellInCollectionHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:264 | var | open | open var cellInCollectionV2: PTCellInCollectionV2Handler? |
+| PooToolsSource/Base/PTCollectionView.swift:265 | var | open | open var configureCell: PTCellConfigurationHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:268 | var | open | open var collectionDidSelect: PTCellDidSelectedHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:269 | var | open | open var collectionWillDisplay: PTCellDisplayHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:270 | var | open | open var collectionDidEndDisplay: PTCellDisplayHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:273 | var | open | open var collectionWillBeginDecelerating: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:274 | var | open | open var collectionViewDidScroll: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:275 | var | open | open var collectionWillBeginDragging: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:276 | var | open | open var collectionDidEndDragging: ((UICollectionView,Bool) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:277 | var | open | open var collectionDidEndDecelerating: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:278 | var | open | open var collectionDidEndScrollingAnimation: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:279 | var | open | open var collectionDidScrolltoTop: PTCollectionViewScrollHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:280 | var | open | open var collectionWillEndDraging: ((_ scrollView: UIScrollView, _ velocity: CGPoint, _ targetContentOffset: UnsafeMutablePointer<CGPoint>) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:285 | var | public | @nonobjc public var onPageChanged: (@MainActor (PTCollectionPageContext) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:286 | var | public | @nonobjc public var onPageScrollCompleted: (@MainActor (PTCollectionPageContext) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:290 | var | public | @nonobjc public var onLogicalItemSelected: (@MainActor (PTCollectionLogicalSelectionContext) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:291 | var | public | @nonobjc public var onDragLifecycle: (@MainActor (PTCollectionDragContext) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:292 | var | public | @nonobjc public var canBeginDrag: (@MainActor (PTCollectionCellContext) -> Bool)? |
+| PooToolsSource/Base/PTCollectionView.swift:293 | var | public | @nonobjc public var canDropItem: (@MainActor (PTCollectionDragContext) -> Bool)? |
+| PooToolsSource/Base/PTCollectionView.swift:294 | var | public | @nonobjc public var onDragCommit: (@MainActor (PTCollectionDragContext) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:307 | var | open | open var orthogonalDidScroll: ((Int, CGPoint) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:309 | var | open | open var orthogonalPageDidChange: ((Int, Int) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:314 | var | open | open var collectionWillReachBottomTask: PTActionTask? |
+| PooToolsSource/Base/PTCollectionView.swift:317 | var | open | open var headerRefreshTask: PTActionTask? |
+| PooToolsSource/Base/PTCollectionView.swift:319 | var | open | open var footRefreshTask: PTActionTask? |
+| PooToolsSource/Base/PTCollectionView.swift:322 | var | open | open var waterFallLayout: ((Int, AnyObject) -> CGFloat)? |
+| PooToolsSource/Base/PTCollectionView.swift:323 | var | open | open var customerLayout: ((Int,PTSection) -> NSCollectionLayoutGroup)? |
+| PooToolsSource/Base/PTCollectionView.swift:327 | var | open | open var customerLayoutWithEnvironment: ((Int, PTSection, NSCollectionLayoutEnvironment) -> NSCollectionLayoutGroup)? |
+| PooToolsSource/Base/PTCollectionView.swift:328 | var | open | open var customerReuseViews: ((Int,PTSection) -> [NSCollectionLayoutBoundarySupplementaryItem])? |
+| PooToolsSource/Base/PTCollectionView.swift:331 | var | open | open var emptyTap: ((UIView?) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:332 | var | open | open var emptyButtonTap: ((UIView?) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:335 | var | open | open var decorationInCollectionView: PTDecorationInCollectionHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:338 | var | open | open var decorationViewReset: PTViewInDecorationResetHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:341 | var | open | open var decorationCustomLayoutInsetReset: ((Int,PTSection) -> NSDirectionalEdgeInsets)? |
+| PooToolsSource/Base/PTCollectionView.swift:343 | var | public | public var contentCollectionView:UICollectionView { collectionView } |
+| PooToolsSource/Base/PTCollectionView.swift:344 | var | public | public var collectionSectionDatas:[PTSection] { |
+| PooToolsSource/Base/PTCollectionView.swift:349 | var | open | open var indexPathSwipe: PTCollectionViewCanSwipeHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:350 | var | open | open var swipeLeftHandler :PTCollectionViewSwipeHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:351 | var | open | open var swipeRightHandler: PTCollectionViewSwipeHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:353 | var | open | open var itemMoveTo: ((_ cView:UICollectionView,_ move:IndexPath,_ to:IndexPath) -> Void)? |
+| PooToolsSource/Base/PTCollectionView.swift:355 | var | open | open var forceController: ((_ collectionView:UICollectionView,_ indexPath:IndexPath,_ sectionModel:PTSection) -> UIViewController?)? |
+| PooToolsSource/Base/PTCollectionView.swift:356 | var | open | open var forceActions: ((_ collectionView:UICollectionView,_ indexPath:IndexPath,_ sectionModel:PTSection) -> [UIAction]?)? |
+| PooToolsSource/Base/PTCollectionView.swift:358 | var | open | open var collectionUpdateError: PTCollectionViewUpdateErrorHandler? |
+| PooToolsSource/Base/PTCollectionView.swift:360 | var | public | public var viewConfig: PTCollectionViewConfig! { |
+| PooToolsSource/Base/PTCollectionView.swift:379 | init | public | public init(viewConfig: PTCollectionViewConfig!) { |
+| PooToolsSource/Base/PTCollectionView.swift:741 | func | public | public func cornerPosition(row: Int, count: Int) -> CornerPosition { |
+| PooToolsSource/Base/PTCollectionView.swift:748 | func | public | public func hideIndicator() { |
+| PooToolsSource/Base/PTCollectionView.swift:754 | func | public | public func clearLayoutCaches() { |
+| PooToolsSource/Base/PTCollectionView.swift:765 | func | public | public func invalidateRuntimeLayout() { |
+| PooToolsSource/Base/PTCollectionView.swift:867 | func | public | @MainActor public func showCollectionDetail(collectionData:[PTSection], animated: Bool = true, animation: PTDiffAnimation = .default, finishTask:PTCollectionCallback? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:877 | func | public | @MainActor public func showCollectionDetail(collectionData: [PTSection], animated: Bool = true, animation: PTDiffAnimation = .default, reconfigureUnchanged: Bool, finishTask: PTCollectionCallback? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:960 | func | public | public func clearAllData(finishTask:PTCollectionCallback? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:996 | func | public | public func replaceRows(in section: Int, with rows: [PTRows], animated: Bool = true, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1053 | func | public | public func insertRows(_ rows: [PTRows], at indexPath: IndexPath, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1107 | func | public | public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1146 | func | public | public func insertSection(_ sections:[PTSection], afterIndex:Int? = nil,completion:PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1202 | func | public | public func deleteRows(_ rows: [PTRows], from section: Int, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1246 | func | public | public func deleteSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1299 | func | public | public func deleteSections(_ sections: [PTSection], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:1839 | func | public | public func hideEmptyLoading(task: PTActionTask?) { |
+| PooToolsSource/Base/PTCollectionView.swift:1849 | func | public | public func showEmptyLoading() { |
+| PooToolsSource/Base/PTCollectionView.swift:1906 | func | public | public func reloadEmptyConfig() { |
+| PooToolsSource/Base/PTCollectionView.swift:1916 | func | public | public func endRefresh() { |
+| PooToolsSource/Base/PTCollectionView.swift:1920 | func | public | public func footerRefreshNoMore () { |
+| PooToolsSource/Base/PTCollectionView.swift:1925 | func | public | public func footerRefreshReset() { |
+| PooToolsSource/Base/PTCollectionView.swift:1933 | func | public | public func registerHeaderIdsNClasss(ids:[String],viewClass:AnyClass,kind:String) { |
+| PooToolsSource/Base/PTCollectionView.swift:1937 | func | public | public func registerClassCells(classs:[String:AnyClass]) { |
+| PooToolsSource/Base/PTCollectionView.swift:1941 | func | public | public func registerNibCells(nib:[String:String]) { |
+| PooToolsSource/Base/PTCollectionView.swift:1945 | func | public | public func registerSupplementaryView(classs:[String:AnyClass],kind:String) { |
+| PooToolsSource/Base/PTCollectionView.swift:1953 | func | public | public func reloadSections(at indexes: [Int], animated: Bool = true, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2004 | func | public | public func reloadRows(_ rows: [PTRows], in section: Int, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2089 | func | public | public func reloadSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2201 | func | public | public func reloadAllData(animated: Bool = true, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2266 | func | public | public func softReloadAllData(animated: Bool = false, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2303 | func | public | public func reloadItemContent(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2316 | func | public | public func reloadSectionContent(at indexes: [Int], invalidateLayout: Bool = false, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2327 | func | public | public func reconfigureSections(at indexes: [Int], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2338 | func | public | public func reloadItemCell(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2367 | func | public | public func reloadSectionCells(at indexes: [Int], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2396 | func | public | public func updateRow(_ row: PTRows, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2407 | func | public | public func updateRows(_ rows: [PTRows], reload: Bool = true, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2422 | func | public | public func updateItemContent(at indexPath: IndexPath, using row: PTRows, invalidateLayout: Bool = false, completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2462 | func | public | public func reloadVisibleContent(completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2469 | func | public | public func invalidateSectionLayout(at indexes: [Int], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2494 | func | public | public func invalidateItemLayout(at indexPaths: [IndexPath], completion: PTActionTask? = nil) { |
+| PooToolsSource/Base/PTCollectionView.swift:2526 | func | public | public func getRow(at indexPath: IndexPath) -> PTRows? { |
+| PooToolsSource/Base/PTCollectionView.swift:2531 | func | public | public func getRows(at indexPaths: [IndexPath]) -> [PTRows] { |
+| PooToolsSource/Base/PTCollectionView.swift:2535 | func | public | public func getRow(by diffId: String) -> PTRows? { |
+| PooToolsSource/Base/PTCollectionView.swift:2541 | func | public | public func getAllRows(in section: Int) -> [PTRows] { |
+| PooToolsSource/Base/PTCollectionView.swift:2549 | func | public | public func getSectionRowsMap(from indexPaths: [IndexPath]) -> [Int: [PTRows]] { |
+| PooToolsSource/Base/PTCollectionView.swift:2559 | func | public | public func getSectionIndex(byHeaderID headerID: String) -> Int? { |
 | PooToolsSource/Base/PTCollectionViewSkeleton.swift:15 | typealias | public | public typealias PTDataSource = UICollectionViewDiffableDataSource<PTSection, PTRows> |
 | PooToolsSource/Base/PTCollectionViewSkeleton.swift:16 | typealias | public | public typealias PTSnapshot = NSDiffableDataSourceSnapshot<PTSection, PTRows> |
 | PooToolsSource/Base/PTCollectionViewSkeleton.swift:21 | typealias | public | public typealias PTCollectionIDDataSource = UICollectionViewDiffableDataSource<PTSectionIdentifier, PTRowIdentifier> |
@@ -1458,45 +1482,134 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTPlayerViewController.swift:13 | class | open | open class PTPlayerViewController: PTBaseViewController { |
 | PooToolsSource/Base/PTPlayerViewController.swift:35 | var | public | public var videoPlayer: AVPlayer? |
 | PooToolsSource/Base/PTPlayerViewController.swift:36 | var | public | public var onCloseTapped: PTActionTask? // 🔹 你可以拦截返回逻辑 |
-| PooToolsSource/Base/PTTabBarItemView.swift:32 | class | public | public class func itemImageSize() -> CGFloat { |
-| PooToolsSource/Base/PTTabBarItemView.swift:101 | var | public | public var imageContent: UIView { |
-| PooToolsSource/Base/PTTabBarItemView.swift:107 | var | public | public var isSelectedItem = false { |
-| PooToolsSource/Base/PTTabBarItemView.swift:118 | init | public | public init(content: PTTabBarItemContent, title: String) { |
-| PooToolsSource/Base/PTTabBarItemView.swift:134 | init | public | public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil) { |
-| PooToolsSource/Base/PTTabBarItemView.swift:182 | func | public | public func restoreIconLayout() { |
-| PooToolsSource/Base/PTTabBarMediaContent.swift:32 | init | public | public init(normal: Any, selected: Any? = nil, appearance: PTTabBarAppearance = .legacyDefault) { |
-| PooToolsSource/Base/PTTabBarMediaContent.swift:56 | var | public | public var view: UIView { container } |
-| PooToolsSource/Base/PTTabBarMediaContent.swift:61 | var | public | public var systemImage: UIImage? { |
-| PooToolsSource/Base/PTTabBarMediaContent.swift:65 | var | public | public var systemSelectedImage: UIImage? { |
-| PooToolsSource/Base/PTTabBarMediaContent.swift:70 | func | public | @MainActor public func setSelected(_ selected: Bool, animated: Bool) { |
-| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:47 | func | public | public func select(_ index: Int) { |
-| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:51 | func | public | public func select(_ index: Int, userInitiated: Bool = false) { |
-| PooToolsSource/Base/PTTabBarView.swift:17 | enum | public | public enum PTTabBarLayoutStyle { |
-| PooToolsSource/Base/PTTabBarView.swift:23 | protocol | public | public protocol PTTabBarItemContent { |
-| PooToolsSource/Base/PTTabBarView.swift:46 | struct | public | public struct PTTabBarItemConfig { |
-| PooToolsSource/Base/PTTabBarView.swift:47 | let | public | public let title: String |
-| PooToolsSource/Base/PTTabBarView.swift:48 | let | public | public let content: PTTabBarItemContent |
-| PooToolsSource/Base/PTTabBarView.swift:49 | let | public | public let viewController: UIViewController |
-| PooToolsSource/Base/PTTabBarView.swift:53 | let | public | public let contentInsets: UIEdgeInsets? |
-| PooToolsSource/Base/PTTabBarView.swift:57 | let | public | public let contentOffset: UIOffset? |
-| PooToolsSource/Base/PTTabBarView.swift:63 | init | public | public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil) { |
-| PooToolsSource/Base/PTTabBarView.swift:76 | var | public | public var shouldSelectIndex: ((Int) -> Bool)? |
-| PooToolsSource/Base/PTTabBarView.swift:78 | var | public | public var willSelectIndex: ((Int) -> Void)? |
-| PooToolsSource/Base/PTTabBarView.swift:80 | var | public | public var didSelectIndex: ((Int) -> Void)? |
-| PooToolsSource/Base/PTTabBarView.swift:84 | var | public | public var didDoubleTapIndex: ((Int) -> Void)? |
-| PooToolsSource/Base/PTTabBarView.swift:86 | var | public | public var didTapCenter: PTActionTask? |
-| PooToolsSource/Base/PTTabBarView.swift:88 | var | public | public var badgeDragRemoveIndex: ((Int) -> Void)? |
-| PooToolsSource/Base/PTTabBarView.swift:90 | var | public | public var items: [PTTabBarItemView] = [] |
-| PooToolsSource/Base/PTTabBarView.swift:107 | var | public | public var centerTitle:String { |
-| PooToolsSource/Base/PTTabBarView.swift:133 | var | public | public var currentBarLayoutStyle : PTTabBarLayoutStyle { |
-| PooToolsSource/Base/PTTabBarView.swift:144 | var | public | public var hasCenterAction: Bool { |
-| PooToolsSource/Base/PTTabBarView.swift:222 | init | public | public init(frame: CGRect, appearance: PTTabBarAppearance) { |
-| PooToolsSource/Base/PTTabBarView.swift:415 | func | public | public func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) { |
-| PooToolsSource/Base/PTTabBarView.swift:428 | func | public | public func setup(configs: [PTTabBarItemConfig], layoutStyle: PTTabBarLayoutStyle = .normal, centerContent:PTTabBarItemContent? = nil) { |
-| PooToolsSource/Base/PTTabBarView.swift:696 | func | public | public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false) { |
-| PooToolsSource/Base/PTTabBarView.swift:705 | func | public | public func badge(index: Int, content: PTBadgeContent, animationType: PTBadgeAnimType = .none, badgeCanDrag: Bool = false) { |
-| PooToolsSource/Base/PTTabBarView.swift:733 | func | public | public func removeBadge(index:Int) { |
-| PooToolsSource/Base/PTTabBarView.swift:751 | func | public | public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) { |
+| PooToolsSource/Base/PTTabBarItemView.swift:46 | class | public | public class func itemImageSize() -> CGFloat { |
+| PooToolsSource/Base/PTTabBarItemView.swift:177 | var | public | public var imageContent: UIView { |
+| PooToolsSource/Base/PTTabBarItemView.swift:228 | var | public | public var isSelectedItem = false { |
+| PooToolsSource/Base/PTTabBarItemView.swift:284 | init | public | public init(content: PTTabBarItemContent, title: String) { |
+| PooToolsSource/Base/PTTabBarItemView.swift:304 | init | public | public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) { |
+| PooToolsSource/Base/PTTabBarItemView.swift:360 | func | public | public func restoreIconLayout() { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:51 | init | public | public init(normal: Any, selected: Any? = nil, appearance: PTTabBarAppearance = .legacyDefault) { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:78 | var | public | public var view: UIView { container } |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:83 | var | public | public var systemImage: UIImage? { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:87 | var | public | public var systemSelectedImage: UIImage? { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:92 | func | public | @MainActor public func setSelected(_ selected: Bool, animated: Bool) { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:98 | func | public | public func setSelectionPreview(_ selected: Bool?, animated: Bool) { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:104 | func | public | public func setSelectionAnimationStyle(_ style: PTTabBarItemAnimationStyle) { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:109 | func | public | public func setSelectionAnimationConfiguration(_ configuration: PTTabBarSelectionAnimationConfiguration) { |
+| PooToolsSource/Base/PTTabBarMediaContent.swift:114 | func | public | public func applyTabBarAppearance(_ appearance: PTTabBarAppearance) { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:15 | enum | public | public enum PTTabBarSelectionAnimationStyle: String, Sendable, Equatable, Codable, CaseIterable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:18 | init | public | public init(from decoder: Decoder) throws { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:25 | enum | public | public enum PTTabBarInteractionSurfaceStyle: String, Sendable, Equatable, Codable, CaseIterable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:28 | init | public | public init(from decoder: Decoder) throws { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:36 | enum | public | public enum PTTabBarDragPhysicsStyle: String, Sendable, Equatable, Codable, CaseIterable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:39 | init | public | public init(from decoder: Decoder) throws { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:46 | enum | public | public enum PTTabBarItemAnimationStyle: String, Sendable, Equatable, Codable, CaseIterable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:49 | init | public | public init(from decoder: Decoder) throws { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:57 | struct | public | public struct PTTabBarSelectionDebugMetrics: Sendable, Equatable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:63 | init | public | public init() {} |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:81 | struct | public | public struct PTTabBarFluidConfiguration: Sendable, Equatable, Codable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:82 | var | public | public var isEnabled = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:83 | var | public | public var surfaceTension: CGFloat = 0.75 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:84 | var | public | public var viscosity: CGFloat = 0.28 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:85 | var | public | public var adhesion: CGFloat = 0.65 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:86 | var | public | public var bridgeDistanceRatio: CGFloat = 0.45 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:87 | var | public | public var maximumDeformation: CGFloat = 1.20 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:88 | var | public | public var recoilStrength: CGFloat = 0.65 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:89 | var | public | public var preservesVolume = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:90 | var | public | public var allowsResidualDroplet = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:91 | var | public | public var allowsFusion = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:93 | init | public | public init() {} |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:115 | struct | public | public struct PTTabBarSelectionAnimationConfiguration: Sendable, Equatable, Codable { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:116 | var | public | public var style: PTTabBarSelectionAnimationStyle = .automatic |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:117 | var | public | public var duration: TimeInterval = 0.35 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:118 | var | public | public var damping: CGFloat = 0.75 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:121 | var | public | public var allowsInteractiveDragging: Bool = { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:125 | var | public | public var interactionSurfaceStyle: PTTabBarInteractionSurfaceStyle = .automatic |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:126 | var | public | public var allowsTransientSelectionSurface = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:127 | var | public | public var interactionSurfaceFadeDuration: TimeInterval = 0.2 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:128 | var | public | public var allowsMorphing = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:129 | var | public | public var maximumStretchScale: CGFloat = 1.12 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:130 | var | public | public var allowsHapticFeedback = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:131 | var | public | public var allowsBounce = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:132 | var | public | public var allowsPressFeedback = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:133 | var | public | public var allowsGlassFusion = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:134 | var | public | public var glassFusionSpacing: CGFloat = 8 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:135 | var | public | public var pressedScale: CGFloat = 0.96 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:137 | var | public | public var pressElevation: CGFloat = 2 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:138 | var | public | public var velocityForMaximumStretch: CGFloat = 900 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:140 | var | public | public var allowsElasticDragTracking = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:141 | var | public | public var dragTrackingResponse: TimeInterval = 0.105 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:142 | var | public | public var dragVelocitySmoothingDuration: TimeInterval = 0.055 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:143 | var | public | public var dragPredictionDuration: TimeInterval = 0.025 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:144 | var | public | public var dragLiftScale: CGFloat = 1.045 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:146 | var | public | public var dragPhysicsStyle: PTTabBarDragPhysicsStyle = .automatic |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:147 | var | public | public var itemAnimationStyle: PTTabBarItemAnimationStyle = .crossFade |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:148 | var | public | public var allowsMagneticSnap = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:149 | var | public | public var magneticSnapStrength: CGFloat = 0.65 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:150 | var | public | public var magneticCaptureRatio: CGFloat = 0.35 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:151 | var | public | public var magneticReleaseResistance: CGFloat = 0.18 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:152 | var | public | public var magneticVelocityThreshold: CGFloat = 850 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:153 | var | public | public var magneticHysteresisRatio: CGFloat = 0.08 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:154 | var | public | public var allowsMagneticHapticFeedback = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:155 | var | public | public var magneticHapticMinimumInterval: TimeInterval = 0.08 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:156 | var | public | public var fluidConfiguration = PTTabBarFluidConfiguration() |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:157 | var | public | public var itemAnimationDuration: TimeInterval = 0.15 |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:158 | var | public | public var allowsItemAnimationDuringDrag = true |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:160 | init | public | public init() {} |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:258 | init | public | public init(from decoder: Decoder) throws { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:1683 | func | public | public func select(_ index: Int) { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:1687 | func | public | public func select(_ index: Int, userInitiated: Bool = false) { |
+| PooToolsSource/Base/PTTabBarSelectionCoordinator.swift:1956 | func | public | public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool { |
+| PooToolsSource/Base/PTTabBarState.swift:20 | enum | public | public enum PTTabBarOverflowPolicy: Sendable, Equatable { |
+| PooToolsSource/Base/PTTabBarState.swift:26 | enum | public | public enum PTTabBarActionPlacement: Sendable, Equatable { |
+| PooToolsSource/Base/PTTabBarState.swift:31 | enum | public | public enum PTTabBarOverflowPresentation: Sendable, Equatable { |
+| PooToolsSource/Base/PTTabBarState.swift:36 | struct | public | public struct PTTabBarDynamicConfiguration: Sendable, Equatable { |
+| PooToolsSource/Base/PTTabBarState.swift:37 | var | public | public var overflowPolicy: PTTabBarOverflowPolicy = .disabled |
+| PooToolsSource/Base/PTTabBarState.swift:38 | var | public | public var overflowPresentation: PTTabBarOverflowPresentation = .menu |
+| PooToolsSource/Base/PTTabBarState.swift:39 | var | public | public var actionPlacement: PTTabBarActionPlacement = .centerRaised |
+| PooToolsSource/Base/PTTabBarState.swift:40 | init | public | public init() {} |
+| PooToolsSource/Base/PTTabBarView.swift:18 | enum | public | public enum PTTabBarLayoutStyle { |
+| PooToolsSource/Base/PTTabBarView.swift:24 | protocol | public | public protocol PTTabBarItemContent { |
+| PooToolsSource/Base/PTTabBarView.swift:60 | struct | public | public struct PTTabBarItemConfig { |
+| PooToolsSource/Base/PTTabBarView.swift:61 | let | public | public let title: String |
+| PooToolsSource/Base/PTTabBarView.swift:63 | let | public | public let identifier: String? |
+| PooToolsSource/Base/PTTabBarView.swift:64 | let | public | public let content: PTTabBarItemContent |
+| PooToolsSource/Base/PTTabBarView.swift:65 | let | public | public let viewController: UIViewController |
+| PooToolsSource/Base/PTTabBarView.swift:69 | let | public | public let contentInsets: UIEdgeInsets? |
+| PooToolsSource/Base/PTTabBarView.swift:73 | let | public | public let contentOffset: UIOffset? |
+| PooToolsSource/Base/PTTabBarView.swift:75 | let | public | public let itemAnimationOverride: PTTabBarItemAnimationStyle? |
+| PooToolsSource/Base/PTTabBarView.swift:82 | init | public | public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) { |
+| PooToolsSource/Base/PTTabBarView.swift:98 | init | public | public init(identifier: String, title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) { |
+| PooToolsSource/Base/PTTabBarView.swift:118 | struct | public | public struct PTTabBarOverflowIndicatorAppearance { |
+| PooToolsSource/Base/PTTabBarView.swift:120 | var | public | public var collapsedImage: UIImage? |
+| PooToolsSource/Base/PTTabBarView.swift:122 | var | public | public var expandedImage: UIImage? |
+| PooToolsSource/Base/PTTabBarView.swift:123 | var | public | public var size: CGSize |
+| PooToolsSource/Base/PTTabBarView.swift:124 | var | public | public var offsetX: CGFloat |
+| PooToolsSource/Base/PTTabBarView.swift:125 | var | public | public var offsetY: CGFloat |
+| PooToolsSource/Base/PTTabBarView.swift:127 | var | public | public var tintColor: UIColor? |
+| PooToolsSource/Base/PTTabBarView.swift:134 | init | public | public init(collapsedImage: UIImage? = UIImage(systemName: "chevron.up"), expandedImage: UIImage? = UIImage(systemName: "chevron.down"), size: CGSize = CGSize(width: 13, height: 13), offsetX: CGFloat = 0, offsetY: CGFloat = 0, tintColor: UIColor? = .label) { |
+| PooToolsSource/Base/PTTabBarView.swift:160 | var | public | public var shouldSelectIndex: ((Int) -> Bool)? |
+| PooToolsSource/Base/PTTabBarView.swift:162 | var | public | public var willSelectIndex: ((Int) -> Void)? |
+| PooToolsSource/Base/PTTabBarView.swift:164 | var | public | public var didSelectIndex: ((Int) -> Void)? |
+| PooToolsSource/Base/PTTabBarView.swift:168 | var | public | public var didDoubleTapIndex: ((Int) -> Void)? |
+| PooToolsSource/Base/PTTabBarView.swift:170 | var | public | public var didTapCenter: PTActionTask? |
+| PooToolsSource/Base/PTTabBarView.swift:172 | var | public | public var badgeDragRemoveIndex: ((Int) -> Void)? |
+| PooToolsSource/Base/PTTabBarView.swift:174 | var | public | public var items: [PTTabBarItemView] = [] |
+| PooToolsSource/Base/PTTabBarView.swift:182 | var | public | public var dynamicConfiguration = PTTabBarDynamicConfiguration() { |
+| PooToolsSource/Base/PTTabBarView.swift:190 | var | public | public var overflowIndicatorAppearance = PTTabBarOverflowIndicatorAppearance() { |
+| PooToolsSource/Base/PTTabBarView.swift:235 | var | public | public var usesScrollableFallback: Bool { classicScrollView.superview != nil } |
+| PooToolsSource/Base/PTTabBarView.swift:246 | var | public | public var centerTitle:String { |
+| PooToolsSource/Base/PTTabBarView.swift:277 | var | public | public var currentBarLayoutStyle : PTTabBarLayoutStyle { |
+| PooToolsSource/Base/PTTabBarView.swift:288 | var | public | public var hasCenterAction: Bool { |
+| PooToolsSource/Base/PTTabBarView.swift:357 | var | public | public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() { |
+| PooToolsSource/Base/PTTabBarView.swift:531 | init | public | public init(frame: CGRect, appearance: PTTabBarAppearance) { |
+| PooToolsSource/Base/PTTabBarView.swift:623 | func | public | public func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool = false, resetCenterTitleOverride: Bool = false) { |
+| PooToolsSource/Base/PTTabBarView.swift:917 | func | public | public func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) { |
+| PooToolsSource/Base/PTTabBarView.swift:932 | func | public | public func setup(configs: [PTTabBarItemConfig], layoutStyle: PTTabBarLayoutStyle = .normal, centerContent:PTTabBarItemContent? = nil) { |
+| PooToolsSource/Base/PTTabBarView.swift:1464 | func | public | public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false) { |
+| PooToolsSource/Base/PTTabBarView.swift:1473 | func | public | public func badge(index: Int, content: PTBadgeContent, animationType: PTBadgeAnimType = .none, badgeCanDrag: Bool = false) { |
+| PooToolsSource/Base/PTTabBarView.swift:1524 | func | public | public func removeBadge(index:Int) { |
+| PooToolsSource/Base/PTTabBarView.swift:1967 | func | public | public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) { |
 | PooToolsSource/Base/PTTriangleView.swift:11 | enum | public | public enum PTTriangleDirection { |
 | PooToolsSource/Base/PTTriangleView.swift:15 | class | public | public class PTTriangleView: UIView { |
 | PooToolsSource/Base/PTTriangleView.swift:16 | var | public | public var fillColor: UIColor = .systemBlue |
@@ -1528,7 +1641,8 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Base/PTVideoCoverCache.swift:185 | func | public | public func cacheURL(for videoURL: URL) -> URL { |
 | PooToolsSource/Base/PTVideoCoverCache.swift:192 | func | public | public func cachedFileURL(for url: URL) -> URL? { |
 | PooToolsSource/Base/PTVideoCoverCache.swift:215 | func | public | public func prepareVideo(url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor @Sendable (URL?) -> Void) { |
-| PooToolsSource/Base/PTVideoCoverCache.swift:350 | enum | public | public enum PTVideoCoverCache { |
+| PooToolsSource/Base/PTVideoCoverCache.swift:222 | func | public | @discardableResult public func prepareVideoTask(url: URL, progress: FileDownloadProgress? = nil, completion: @escaping @MainActor @Sendable (URL?) -> Void) -> Task<Void, Never> { |
+| PooToolsSource/Base/PTVideoCoverCache.swift:358 | enum | public | public enum PTVideoCoverCache { |
 | PooToolsSource/BioID/PTBiologyID.swift:17 | enum | public | @objc public enum PTBiometryStatus: Int { |
 | PooToolsSource/BioID/PTBiologyID.swift:26 | class | public | public class PTBiometricsManager: NSObject { |
 | PooToolsSource/BioID/PTBiologyID.swift:37 | var | public | public var currentBiometryStatus: PTBiometryStatus { |
@@ -2071,101 +2185,119 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Category/UIRefreshControl+PTEX.swift:10 | typealias | public | public typealias RefreshedBlock = (_ sender:UIRefreshControl) -> Void |
 | PooToolsSource/Category/UIScreen+PTEX.swift:13 | enum | public | public enum UIScreenShotType { |
 | PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:18 | enum | public | public enum PTRefreshState: Sendable { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:26 | struct | public | public struct PTRefreshTextConfig: Sendable { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:27 | var | public | public var idleText: String |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:28 | var | public | public var pullingText: String |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:29 | var | public | public var refreshingText: String |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:30 | var | public | public var noMoreDataText: String |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:31 | var | public | public var font: UIFont |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:32 | var | public | public var textColor: UIColor |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:33 | var | public | public var dimension: CGFloat |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:35 | var | public | public var showLastTime: Bool |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:36 | var | public | public var timeFont: UIFont |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:37 | var | public | public var timeColor: UIColor |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:39 | var | public | public var automaticallyHidden: Bool |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:42 | var | public | public var animationDuration: TimeInterval |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:44 | var | public | public var springDamping: CGFloat |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:46 | var | public | public var isHapticFeedbackEnabled: Bool |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:48 | var | public | public var showText: Bool |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:52 | class | public | public final class PTRefreshConfig { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:60 | var | public | public var header = PTRefreshTextConfig(idleText: "下拉可以刷新", |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:78 | var | public | public var footer = PTRefreshTextConfig(idleText: "上拉可以加载更多", |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:96 | var | public | public var leftHeader = PTRefreshTextConfig(idleText: "向右\n滑动", |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:113 | var | public | public var trailer = PTRefreshTextConfig(idleText: "滑动\n加载", |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:139 | class | open | open class PTRefreshComponent: UIView { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:149 | let | public | public let action: @MainActor () async -> Void |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:150 | var | public | public var currentTask: Task<Void, Never>? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:153 | let | public | public let textLabel = UILabel() |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:154 | let | public | public let activityIndicator = UIActivityIndicatorView(style: .medium) |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:158 | var | public | public var triggerAutomaticallyRefreshPercent: CGFloat = 1.0 |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:161 | var | public | public var pullingPercent: CGFloat = 0.0 { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:170 | var | public | public var pullingPercentHandler: (@MainActor (CGFloat) -> Void)? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:172 | var | public | public var stateChangedHandler: (@MainActor (PTRefreshState) -> Void)? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:175 | var | public | public var customDimension: CGFloat? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:179 | var | public | public var customStateTitles: [PTRefreshState: String] = [:] |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:180 | var | public | public var customFont: UIFont? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:181 | var | public | public var customTextColor: UIColor? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:184 | var | public | public var customView: UIView? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:187 | var | public | public var state: PTRefreshState = .idle { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:198 | let | public | public let timeLabel = UILabel() |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:201 | var | public | public var lastTimeKey: String? { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:206 | var | public | public var customShowLastTime: Bool? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:207 | var | public | public var customTimeFont: UIFont? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:208 | var | public | public var customTimeColor: UIColor? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:210 | var | public | public var customAutomaticallyHidden: Bool? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:213 | var | public | public var customAnimationDuration: TimeInterval? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:214 | var | public | public var customSpringDamping: CGFloat? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:216 | var | public | public var customHapticFeedback: Bool? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:218 | var | public | public var customShowText: Bool? |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:221 | init | public | public init(action: @escaping @MainActor () async -> Void) { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:234 | func | public | public func setTitle(_ title: String, for state: PTRefreshState) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:245 | func | public | public func setTextColor(_ color: UIColor) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:253 | func | public | public func setFont(_ font: UIFont) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:261 | func | public | public func setDimension(_ dimension: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:267 | func | public | public func onPullingPercentChanged(_ handler: @escaping @MainActor (CGFloat) -> Void) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:273 | func | public | public func setShowLastTime(_ show: Bool) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:281 | func | public | public func setTimeColor(_ color: UIColor) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:289 | func | public | public func setTimeFont(_ font: UIFont) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:297 | func | public | public func setLastTimeKey(_ key: String) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:303 | func | public | public func setAutomaticallyHidden(_ hidden: Bool) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:310 | func | open | open func checkAutomaticallyHidden() {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:314 | func | public | public func setCustomView(_ view: UIView) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:330 | func | public | public func setSpringDamping(_ damping: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:337 | func | public | public func setAnimationDuration(_ duration: TimeInterval) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:344 | func | public | public func onStateChanged(_ handler: @escaping @MainActor (PTRefreshState) -> Void) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:350 | func | public | public func setHapticFeedback(_ enabled: Bool) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:356 | func | public | public func setShowText(_ show: Bool) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:363 | var | open | open var isHapticEnabled: Bool { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:367 | var | public | public var ignoredContentInsetTop: CGFloat = 0.0 |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:368 | var | public | public var ignoredContentInsetBottom: CGFloat = 0.0 |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:369 | var | public | public var ignoredContentInsetLeft: CGFloat = 0.0 |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:370 | var | public | public var ignoredContentInsetRight: CGFloat = 0.0 |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:386 | func | public | public func setIgnoredContentInsetTop(_ inset: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:392 | func | public | public func setIgnoredContentInsetBottom(_ inset: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:398 | func | public | public func setIgnoredContentInsetLeft(_ inset: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:404 | func | public | public func setIgnoredContentInsetRight(_ inset: CGFloat) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:410 | func | public | public func resolvedTitle(for state: PTRefreshState, globalConfig: PTRefreshTextConfig) -> String { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:432 | func | open | open func setupUI() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:470 | func | open | open func scrollViewContentSizeDidChange() {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:471 | func | open | open func scrollViewContentOffsetDidChange() {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:472 | func | open | open func scrollViewContentInsetDidChange() {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:473 | func | open | open func stateDidChanged(from oldState: PTRefreshState, to newState: PTRefreshState) {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:475 | func | open | open func pullingPercentDidChange(percent: CGFloat) {} |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:478 | func | open | open func scrollViewPanStateDidChange() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:485 | func | public | public func beginRefreshing() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:490 | func | public | public func endRefreshing() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:497 | func | public | public func endRefreshingWithNoMoreData() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:503 | func | public | public func resetNoMoreData() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:507 | func | public | public func executeAction() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:521 | func | public | public func updateTimeLabel() { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:540 | class | open | open class PTRefreshHeader: PTRefreshComponent { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:697 | class | public | public final class PTRefreshFooter: PTRefreshComponent { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:836 | class | public | public final class PTRefreshTrailer: PTRefreshComponent { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:994 | class | public | public final class PTRefreshLeftHeader: PTRefreshComponent { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1186 | class | public | public final class PTRefreshGifHeader: PTRefreshHeader { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1189 | let | public | public let gifView = UIImageView() |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1233 | func | public | public func setImages(_ images: [UIImage], duration: TimeInterval? = nil, for state: PTRefreshState) -> Self { |
-| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1294 | class | public | public final class PTRefreshAutoFooter: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:29 | enum | public | public enum PTRefreshTransitionPhase: Sendable { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:37 | struct | public | public struct PTRefreshToken: Sendable, Hashable { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:38 | let | public | public let id: UUID |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:39 | let | public | public let generation: UInt64 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:41 | init | public | public init(id: UUID = UUID(), generation: UInt64) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:47 | struct | public | public struct PTRefreshTextConfig: Sendable { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:48 | var | public | public var idleText: String |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:49 | var | public | public var pullingText: String |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:50 | var | public | public var refreshingText: String |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:51 | var | public | public var noMoreDataText: String |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:52 | var | public | public var font: UIFont |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:53 | var | public | public var textColor: UIColor |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:54 | var | public | public var dimension: CGFloat |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:56 | var | public | public var showLastTime: Bool |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:57 | var | public | public var timeFont: UIFont |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:58 | var | public | public var timeColor: UIColor |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:60 | var | public | public var automaticallyHidden: Bool |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:63 | var | public | public var animationDuration: TimeInterval |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:65 | var | public | public var springDamping: CGFloat |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:67 | var | public | public var isHapticFeedbackEnabled: Bool |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:69 | var | public | public var showText: Bool |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:73 | class | public | public final class PTRefreshConfig { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:81 | var | public | public var header = PTRefreshTextConfig(idleText: "下拉可以刷新", |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:99 | var | public | public var footer = PTRefreshTextConfig(idleText: "上拉可以加载更多", |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:117 | var | public | public var leftHeader = PTRefreshTextConfig(idleText: "向右\n滑动", |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:134 | var | public | public var trailer = PTRefreshTextConfig(idleText: "滑动\n加载", |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:160 | class | open | open class PTRefreshComponent: UIView { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:170 | let | public | public let action: @MainActor () async -> Void |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:171 | var | public | public var currentTask: Task<Void, Never>? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:174 | var | public | public var transitionHandler: (@MainActor (PTRefreshState, PTRefreshTransitionPhase) -> Void)? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:186 | let | public | public let textLabel = UILabel() |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:187 | let | public | public let activityIndicator = UIActivityIndicatorView(style: .medium) |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:191 | var | public | public var triggerAutomaticallyRefreshPercent: CGFloat = 1.0 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:194 | var | public | public var pullingPercent: CGFloat = 0.0 { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:203 | var | public | public var pullingPercentHandler: (@MainActor (CGFloat) -> Void)? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:205 | var | public | public var stateChangedHandler: (@MainActor (PTRefreshState) -> Void)? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:208 | var | public | public var customDimension: CGFloat? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:212 | var | public | public var customStateTitles: [PTRefreshState: String] = [:] |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:213 | var | public | public var customFont: UIFont? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:214 | var | public | public var customTextColor: UIColor? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:217 | var | public | public var customView: UIView? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:223 | var | public | public var state: PTRefreshState = .idle { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:242 | let | public | public let timeLabel = UILabel() |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:245 | var | public | public var lastTimeKey: String? { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:250 | var | public | public var customShowLastTime: Bool? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:251 | var | public | public var customTimeFont: UIFont? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:252 | var | public | public var customTimeColor: UIColor? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:254 | var | public | public var customAutomaticallyHidden: Bool? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:257 | var | public | public var customAnimationDuration: TimeInterval? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:258 | var | public | public var customSpringDamping: CGFloat? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:260 | var | public | public var customHapticFeedback: Bool? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:262 | var | public | public var customShowText: Bool? |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:265 | init | public | public init(action: @escaping @MainActor () async -> Void) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:285 | func | public | public func setTitle(_ title: String, for state: PTRefreshState) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:296 | func | public | public func setTextColor(_ color: UIColor) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:304 | func | public | public func setFont(_ font: UIFont) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:312 | func | public | public func setDimension(_ dimension: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:318 | func | public | public func onPullingPercentChanged(_ handler: @escaping @MainActor (CGFloat) -> Void) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:324 | func | public | public func setShowLastTime(_ show: Bool) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:332 | func | public | public func setTimeColor(_ color: UIColor) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:340 | func | public | public func setTimeFont(_ font: UIFont) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:348 | func | public | public func setLastTimeKey(_ key: String) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:354 | func | public | public func setAutomaticallyHidden(_ hidden: Bool) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:361 | func | open | open func checkAutomaticallyHidden() {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:365 | func | public | public func setCustomView(_ view: UIView) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:381 | func | public | public func setSpringDamping(_ damping: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:388 | func | public | public func setAnimationDuration(_ duration: TimeInterval) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:395 | func | public | public func onStateChanged(_ handler: @escaping @MainActor (PTRefreshState) -> Void) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:402 | func | public | public func onTransitionCompleted(_ handler: @escaping @MainActor (PTRefreshState, PTRefreshTransitionPhase) -> Void) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:408 | func | public | public func setHapticFeedback(_ enabled: Bool) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:414 | func | public | public func setShowText(_ show: Bool) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:421 | var | open | open var isHapticEnabled: Bool { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:425 | var | public | public var ignoredContentInsetTop: CGFloat = 0.0 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:426 | var | public | public var ignoredContentInsetBottom: CGFloat = 0.0 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:427 | var | public | public var ignoredContentInsetLeft: CGFloat = 0.0 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:428 | var | public | public var ignoredContentInsetRight: CGFloat = 0.0 |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:444 | func | public | public func setIgnoredContentInsetTop(_ inset: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:450 | func | public | public func setIgnoredContentInsetBottom(_ inset: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:456 | func | public | public func setIgnoredContentInsetLeft(_ inset: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:462 | func | public | public func setIgnoredContentInsetRight(_ inset: CGFloat) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:468 | func | public | public func resolvedTitle(for state: PTRefreshState, globalConfig: PTRefreshTextConfig) -> String { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:500 | func | open | open func setupUI() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:559 | func | open | open func restoreScrollViewForRemoval(_ scrollView: UIScrollView) {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:562 | func | open | open func scrollViewContentSizeDidChange() {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:563 | func | open | open func scrollViewContentOffsetDidChange() {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:564 | func | open | open func scrollViewContentInsetDidChange() {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:565 | func | open | open func stateDidChanged(from oldState: PTRefreshState, to newState: PTRefreshState) {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:567 | func | open | open func pullingPercentDidChange(percent: CGFloat) {} |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:570 | func | open | open func scrollViewPanStateDidChange() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:577 | func | public | public func beginRefreshing() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:584 | func | public | public func beginRefreshTransaction() -> PTRefreshToken { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:589 | func | public | public func beginRefreshing(using token: PTRefreshToken) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:594 | func | public | public func isCurrent(_ token: PTRefreshToken) -> Bool { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:598 | func | public | public func endRefreshing(using token: PTRefreshToken) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:603 | func | public | public func endRefreshing() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:612 | func | public | public func cancelRefreshing() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:617 | func | public | public func endRefreshingWithNoMoreData() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:623 | func | public | public func resetNoMoreData() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:627 | func | public | public func executeAction() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:706 | func | public | public func updateTimeLabel() { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:725 | class | open | open class PTRefreshHeader: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:734 | func | public | public func updateBaseContentInsetTop(_ inset: CGFloat) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:925 | class | public | public final class PTRefreshFooter: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:938 | func | public | public func updateBaseContentInsetBottom(_ inset: CGFloat) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1100 | class | public | public final class PTRefreshTrailer: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1114 | func | public | public func updateBaseContentInsetRight(_ inset: CGFloat) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1294 | class | public | public final class PTRefreshLeftHeader: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1308 | func | public | public func updateBaseContentInsetLeft(_ inset: CGFloat) { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1512 | class | public | public final class PTRefreshGifHeader: PTRefreshHeader { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1515 | let | public | public let gifView = UIImageView() |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1559 | func | public | public func setImages(_ images: [UIImage], duration: TimeInterval? = nil, for state: PTRefreshState) -> Self { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1620 | class | public | public final class PTRefreshAutoFooter: PTRefreshComponent { |
+| PooToolsSource/Category/UIScrollView+PTRefreshEX.swift:1633 | func | public | public func updateBaseContentInsetBottom(_ inset: CGFloat) { |
 | PooToolsSource/Category/UISlider+PTEX.swift:11 | typealias | public | public typealias SliderBlock = (_ sender:UISlider) -> Void |
 | PooToolsSource/Category/UISwitch+PTEX.swift:11 | typealias | public | public typealias SwitchBlock = (_ sender:UISwitch) -> Void |
 | PooToolsSource/Category/UITabBar+PTEX.swift:33 | var | public | @MainActor public var standardAppearance: UITabBarAppearance { |
@@ -2433,7 +2565,7 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Core/PTAppUserdefault.swift:12 | let | public | public let DevNetWorkKey = "UI_test_url" |
 | PooToolsSource/Core/PTAppUserdefault.swift:13 | let | public | public let DevSocketKey = "UI_test_socket_url" |
 | PooToolsSource/Core/PTAppUserdefault.swift:18 | enum | public | public enum PTUserDefaultsStore { |
-| PooToolsSource/Core/PTAppUserdefault.swift:43 | class | public | public final class PTCoreUserDefultsWrapper: Sendable { |
+| PooToolsSource/Core/PTAppUserdefault.swift:43 | class | public | public final class PTCoreUserDefaultsWrapper: Sendable { |
 | PooToolsSource/Core/PTAppUserdefault.swift:62 | var | public | public var AppNoMoreShowUpdate: Bool { |
 | PooToolsSource/Core/PTAppUserdefault.swift:69 | var | public | public var AppServiceIdentifier: String? { |
 | PooToolsSource/Core/PTAppUserdefault.swift:75 | var | public | public var AppSocketServiceIdentifier: String? { |
@@ -2444,7 +2576,7 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Core/PTAppUserdefault.swift:109 | var | public | public var NetworkSpeedTestFunctionHistoria: String { |
 | PooToolsSource/Core/PTAppUserdefault.swift:116 | var | public | public var AppFirstPermissionShowed: Bool { |
 | PooToolsSource/Core/PTAppUserdefault.swift:123 | var | public | public var PTWhatNewsLatestAppVersionPresented: String { |
-| PooToolsSource/Core/PTAppUserdefault.swift:133 | typealias | public | public typealias PTCoreUserDefaultsWrapper = PTCoreUserDefultsWrapper |
+| PooToolsSource/Core/PTAppUserdefault.swift:134 | typealias | public | public typealias PTCoreUserDefultsWrapper = PTCoreUserDefaultsWrapper |
 | PooToolsSource/Core/PTAssociatedObjectStore.swift:15 | protocol | public | public protocol PTAssociatedObjectStore { } |
 | PooToolsSource/Core/PTBaseModel.swift:17 | class | open | open class PTBaseModel { |
 | PooToolsSource/Core/PTBaseModel.swift:23 | var | public | public var diffId: String { |
@@ -2519,6 +2651,8 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Core/PTImageDownsampler.swift:14 | let | public | public let maximumPixelSize: Int |
 | PooToolsSource/Core/PTImageDownsampler.swift:16 | init | public | public init(maximumPixelSize: Int = PTImageDownsampler.defaultMaximumPixelSize) { |
 | PooToolsSource/Core/PTImageDownsampler.swift:26 | enum | public | public enum PTImageDownsampler { |
+| PooToolsSource/Core/PTKeychainError.swift:19 | enum | public | public enum PTKeychainError: Error, LocalizedError, Sendable, Equatable { |
+| PooToolsSource/Core/PTKeychainError.swift:26 | var | public | public var errorDescription: String? { |
 | PooToolsSource/Core/PTLayoutConsoleBridge.swift:10 | enum | public | public enum PTLayoutConsoleBridge { |
 | PooToolsSource/Core/PTLifecycleBag.swift:10 | class | public | public final class PTLifecycleBag { |
 | PooToolsSource/Core/PTLifecycleBag.swift:19 | init | public | public init() {} |
@@ -2609,14 +2743,20 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Core/PTMediaCache.swift:38 | init | public | public init(resourceIdentifier: String, variant: PTMediaCacheVariant, pixelWidth: Int? = nil, pixelHeight: Int? = nil, frameNumber: Int? = nil) { |
 | PooToolsSource/Core/PTMediaCache.swift:61 | actor | public | public actor PTMediaCache { |
 | PooToolsSource/Core/PTMediaCache.swift:64 | let | public | public let policy: PTCachePolicy |
-| PooToolsSource/Core/PTMediaCache.swift:82 | init | public | public init(directory: URL? = nil, maximumDiskSize: Int64 = 150 * 1024 * 1024, targetDiskSize: Int64 = 100 * 1024 * 1024) { |
-| PooToolsSource/Core/PTMediaCache.swift:98 | func | public | public func data(for key: PTMediaCacheKey) -> Data? { |
-| PooToolsSource/Core/PTMediaCache.swift:120 | func | public | public func insert(_ data: Data, for key: PTMediaCacheKey) { |
-| PooToolsSource/Core/PTMediaCache.swift:132 | func | public | public func removeValue(for key: PTMediaCacheKey) { |
-| PooToolsSource/Core/PTMediaCache.swift:136 | func | public | public func metrics() -> PTCacheMetrics { |
-| PooToolsSource/Core/PTMediaCache.swift:147 | func | public | public func handleMemoryWarning() { |
-| PooToolsSource/Core/PTMediaCache.swift:154 | func | public | public func handleLowDisk() { |
-| PooToolsSource/Core/PTMediaCache.swift:168 | func | public | public func removeAll() { |
+| PooToolsSource/Core/PTMediaCache.swift:83 | init | public | public init(directory: URL? = nil, maximumDiskSize: Int64 = 150 * 1024 * 1024, targetDiskSize: Int64 = 100 * 1024 * 1024) { |
+| PooToolsSource/Core/PTMediaCache.swift:99 | func | public | public func data(for key: PTMediaCacheKey) async -> Data? { |
+| PooToolsSource/Core/PTMediaCache.swift:124 | func | public | public func insert(_ data: Data, for key: PTMediaCacheKey) { |
+| PooToolsSource/Core/PTMediaCache.swift:148 | func | public | public func acquireLease(for key: PTMediaCacheKey, ownerID: UUID, ttl: TimeInterval = 10 * 60, now: Date = .now) async -> PTTemporaryResourceLease? { |
+| PooToolsSource/Core/PTMediaCache.swift:157 | func | public | public func renewLease(_ lease: PTTemporaryResourceLease, ttl: TimeInterval = 10 * 60, now: Date = .now) async -> PTTemporaryResourceLease? { |
+| PooToolsSource/Core/PTMediaCache.swift:161 | func | public | public func releaseLease(_ lease: PTTemporaryResourceLease) async { |
+| PooToolsSource/Core/PTMediaCache.swift:166 | func | public | public func reapExpiredLeases(now: Date = .now) async -> [URL] { |
+| PooToolsSource/Core/PTMediaCache.swift:173 | func | public | public func cleanupExpiredLeases(now: Date = .now) async -> [URL] { |
+| PooToolsSource/Core/PTMediaCache.swift:183 | func | public | public func removeValue(for key: PTMediaCacheKey) { |
+| PooToolsSource/Core/PTMediaCache.swift:187 | func | public | public func metrics() -> PTCacheMetrics { |
+| PooToolsSource/Core/PTMediaCache.swift:198 | func | public | public func handleMemoryWarning() { |
+| PooToolsSource/Core/PTMediaCache.swift:207 | func | public | public func handleLowDisk() { |
+| PooToolsSource/Core/PTMediaCache.swift:211 | func | public | public func handleLowDiskAndWait() async { |
+| PooToolsSource/Core/PTMediaCache.swift:225 | func | public | public func removeAll() { |
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:16 | enum | public | public enum PTMediaImageEncoding: String, Sendable { |
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:22 | struct | public | public struct PTMediaImagePreprocessingConfiguration: Sendable, Equatable { |
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:23 | let | public | public let maxPixelDimension: Int |
@@ -2636,7 +2776,33 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:66 | enum | public | public enum PTMediaImagePreprocessorError: Error, LocalizedError, Sendable, Equatable { |
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:72 | var | public | public var errorDescription: String? { |
 | PooToolsSource/Core/PTMediaImagePreprocessor.swift:89 | enum | public | public enum PTMediaImagePreprocessor { |
-| PooToolsSource/Core/PTMediaLifecycle.swift:10 | protocol | public | public protocol PTMediaInvalidating: AnyObject { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:17 | protocol | public | public protocol PTMediaInvalidating: AnyObject { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:26 | enum | public | public enum PTMediaPlaybackOwner: Hashable, Sendable { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:33 | class | public | public final class PTMediaPlaybackOwnershipCoordinator { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:36 | init | public | public init() {} |
+| PooToolsSource/Core/PTMediaLifecycle.swift:40 | func | public | public func claim(resourceID: UUID, owner: PTMediaPlaybackOwner) -> Bool { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:54 | func | public | public func transfer(resourceID: UUID, from oldOwner: PTMediaPlaybackOwner, to newOwner: PTMediaPlaybackOwner) -> Bool { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:64 | func | public | public func release(resourceID: UUID, owner: PTMediaPlaybackOwner) -> Bool { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:70 | func | public | public func owner(of resourceID: UUID) -> PTMediaPlaybackOwner? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:74 | func | public | public func removeAll() { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:87 | class | public | public final class PTMediaResourceScope: PTMediaInvalidating { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:88 | let | public | public let identifier: UUID |
+| PooToolsSource/Core/PTMediaLifecycle.swift:89 | let | public | public let leaseStore: PTTemporaryResourceLeaseStore |
+| PooToolsSource/Core/PTMediaLifecycle.swift:98 | let | public | public let ownership = PTMediaPlaybackOwnershipCoordinator() |
+| PooToolsSource/Core/PTMediaLifecycle.swift:101 | init | public | public init(identifier: UUID = UUID(), leaseStore: PTTemporaryResourceLeaseStore = .init()) { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:107 | func | public | public func register(task: Task<Void, Never>) -> UUID? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:123 | func | public | public func removeTask(_ id: UUID) { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:127 | func | public | public func cancelTask(_ id: UUID) { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:133 | func | public | public func track(player: AVPlayer, owner: PTMediaPlaybackOwner? = nil) -> UUID? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:146 | func | public | public func player(for id: UUID) -> AVPlayer? { players[id] } |
+| PooToolsSource/Core/PTMediaLifecycle.swift:148 | func | public | public func resourceID(for player: AVPlayer) -> UUID? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:154 | func | public | public func releasePlayer(_ id: UUID, owner: PTMediaPlaybackOwner? = nil) -> Bool { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:164 | func | public | public func register(observation: NSKeyValueObservation) -> UUID? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:175 | func | public | public func register(notificationToken: NSObjectProtocol) -> UUID? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:187 | func | public | public func acquireTemporaryFileLease(url: URL, ttl: TimeInterval = 10 * 60, now: Date = .now) async -> PTTemporaryResourceLease? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:204 | func | public | public func renewTemporaryFileLease(_ lease: PTTemporaryResourceLease, ttl: TimeInterval = 10 * 60, now: Date = .now) async -> PTTemporaryResourceLease? { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:209 | func | public | public func releaseTemporaryFileLease(_ lease: PTTemporaryResourceLease) async { |
+| PooToolsSource/Core/PTMediaLifecycle.swift:214 | func | public | public func invalidate() { |
 | PooToolsSource/Core/PTMediaSaveService.swift:34 | enum | public | public enum PTMediaSaveError: Error, LocalizedError, Sendable { |
 | PooToolsSource/Core/PTMediaSaveService.swift:40 | var | public | public var errorDescription: String? { |
 | PooToolsSource/Core/PTMediaSaveService.swift:51 | enum | public | public enum PTMediaSaveResult { |
@@ -2770,137 +2936,157 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/DarkMode/PTThemeProvider.swift:52 | var | public | public var titleFont: UIFont |
 | PooToolsSource/DarkMode/PTThemeProvider.swift:53 | var | public | public var largeTitleFont: UIFont |
 | PooToolsSource/DarkMode/PTThemeProvider.swift:58 | init | public | public init(backgroundColor: UIColor = .clear, titleColor: UIColor = .label, titleFont: UIFont = .preferredFont(forTextStyle: .headline), largeTitleFont: UIFont = .preferredFont(forTextStyle: .largeTitle)) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:67 | struct | public | public struct PTTabBarLayoutAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:68 | let | public | public let loadImageShowValueFont: UIFont |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:69 | let | public | public let tab26BottomSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:70 | let | public | public let tab26Mode: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:71 | let | public | public let tabBottomSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:72 | let | public | public let tabContentSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:73 | let | public | public let tabSelectedFont: UIFont |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:74 | let | public | public let tabSelectedMetail: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:75 | let | public | public let tabSelectedMetailColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:79 | let | public | public let tabSelectedMetailStyle: PTVisualStyle? |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:83 | let | public | public let tabSelectedMetailLRSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:87 | let | public | public let tabSelectedMetailInsets: UIEdgeInsets |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:91 | let | public | public let tabItemContentInsets: UIEdgeInsets |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:95 | let | public | public let tabItemContentOffset: UIOffset |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:96 | let | public | public let tabTopSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:97 | let | public | public let tabbarBar26LRSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:98 | let | public | public let tabbarBorderColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:99 | let | public | public let tabbarBorderWidth: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:100 | let | public | public let tabbarBottomLeft: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:101 | let | public | public let tabbarBottomRight: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:102 | let | public | public let tabbarCapsule: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:103 | let | public | public let tabbarCenterBGColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:104 | let | public | public let tabbarCenterButtonSize: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:105 | let | public | public let tabbarCenterInsideOffset: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:106 | let | public | public let tabbarCenterMetail: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:107 | let | public | public let tabbarCenterName: String |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:108 | let | public | public let tabbarCenterNameColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:109 | let | public | public let tabbarCenterNameContentSpacing: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:110 | let | public | public let tabbarCenterNameFont: UIFont |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:111 | let | public | public let tabbarCorner: UIRectCorner |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:112 | let | public | public let tabbarMetailMode: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:113 | let | public | public let tabbarMiniSize: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:114 | let | public | public let tabbarRadius: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:115 | let | public | public let tabbarShowValueLabel: Bool |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:116 | let | public | public let tabbarTopLeft: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:117 | let | public | public let tabbarTopRight: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:118 | let | public | public let tabbarValueLabelColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:155 | init | public | public init(loadImageShowValueFont: UIFont = .systemFont(ofSize: 16), tab26BottomSpacing: CGFloat = 15, tab26Mode: Bool = false, tabBottomSpacing: CGFloat = 5, tabContentSpacing: CGFloat = 2, tabSelectedFont: UIFont = .systemFont(ofSize: 11), tabSelectedMetail: Bool = false, tabSelectedMetailColor: UIColor = .lightGray, tabSelectedMetailLRSpacing: CGFloat = 5, tabTopSpacing: CGFloat = 5, tabbarBar26LRSpacing: CGFloat = 24, tabbarBorderColor: UIColor = .clear, tabbarBorderWidth: CGFloat = 0, tabbarBottomLeft: CGFloat = 0, tabbarBottomRight: CGFloat = 0, tabbarCapsule: Bool = false, tabbarCenterBGColor: UIColor = .clear, tabbarCenterButtonSize: CGFloat = 64, tabbarCenterInsideOffset: CGFloat = 0, tabbarCenterMetail: Bool = false, tabbarCenterName: String = "", tabbarCenterNameColor: UIColor = .black, tabbarCenterNameContentSpacing: CGFloat = 2, tabbarCenterNameFont: UIFont = .systemFont(ofSize: 10), tabbarCorner: UIRectCorner = .allCorners, tabbarMetailMode: Bool = false, tabbarMiniSize: CGFloat = 56, tabbarRadius: CGFloat = 0, tabbarShowValueLabel: Bool = false, tabbarTopLeft: CGFloat = 0, tabbarTopRight: CGFloat = 0, tabbarValueLabelColor: UIColor = .systemBlue, tabItemContentInsets: UIEdgeInsets = .zero, tabItemContentOffset: UIOffset = .zero, tabSelectedMetailInsets: UIEdgeInsets? = nil, tabSelectedMetailStyle: PTVisualStyle? = nil) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:239 | struct | public | public struct PTTabBarAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:240 | var | public | public var normalColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:241 | var | public | public var selectedColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:242 | var | public | public var normalFont: UIFont |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:243 | var | public | public var selectedFont: UIFont |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:244 | var | public | public var visualStyle: PTTabBarVisualStyle |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:245 | let | public | public let layout: PTTabBarLayoutAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:252 | init | public | public init(normalColor: UIColor = .secondaryLabel, selectedColor: UIColor = .tintColor, normalFont: UIFont = .systemFont(ofSize: 11), selectedFont: UIFont = .systemFont(ofSize: 11, weight: .semibold), visualStyle: PTTabBarVisualStyle = .automatic, layout: PTTabBarLayoutAppearance = .legacyDefault) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:276 | struct | public | public struct PTPermissionAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:277 | var | public | public var titleColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:278 | var | public | public var subtitleColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:279 | var | public | public var deniedColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:283 | init | public | public init(titleColor: UIColor = .label, subtitleColor: UIColor = .secondaryLabel, deniedColor: UIColor = .systemRed) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:291 | struct | public | public struct PTMediaAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:292 | var | public | public var placeholder: UIImage? |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:293 | var | public | public var backgroundColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:295 | init | public | public init(placeholder: UIImage? = nil, backgroundColor: UIColor = .systemBackground) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:302 | struct | public | public struct PTListAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:303 | var | public | public var backgroundColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:304 | var | public | public var cellBackgroundColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:307 | init | public | public init(backgroundColor: UIColor = .systemBackground, cellBackgroundColor: UIColor = .secondarySystemBackground) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:314 | struct | public | public struct PTAlertAppearance { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:315 | var | public | public var backgroundColor: UIColor |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:316 | var | public | public var cornerRadius: CGFloat |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:319 | init | public | public init(backgroundColor: UIColor = .secondarySystemBackground, cornerRadius: CGFloat = 14) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:329 | struct | public | public struct PTTheme { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:330 | var | public | public var navigation: PTNavigationAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:331 | var | public | public var tabBar: PTTabBarAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:332 | var | public | public var permission: PTPermissionAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:333 | var | public | public var media: PTMediaAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:334 | var | public | public var list: PTListAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:335 | var | public | public var alert: PTAlertAppearance |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:342 | init | public | public init(navigation: PTNavigationAppearance = .init(), tabBar: PTTabBarAppearance = .init(), permission: PTPermissionAppearance = .init(), media: PTMediaAppearance = .init(), list: PTListAppearance = .init(), alert: PTAlertAppearance = .init()) { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:382 | protocol | public | public protocol PTThemeProvider: AnyObject { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:388 | protocol | public | public protocol PTThemeable: AnyObject { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:401 | class | public | public class LegacyThemeProvider: @MainActor PTThemeProvider { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:406 | init | public | public init() {} |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:410 | func | public | public func updateTheme() { |
-| PooToolsSource/DarkMode/PTThemeProvider.swift:417 | func | public | public func register<Observer: PTThemeable>(observer: Observer) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:21 | class | public | public class PTDebugFunction: NSObject { |
-| PooToolsSource/Debug/PTDebugFunction.swift:67 | let | public | public let PTDevMaskTouchBubbleKey = "PTDevMaskTouchBubbleKey" |
-| PooToolsSource/Debug/PTDebugFunction.swift:68 | let | public | public let PTDevMaskKey = "PTDevMaskKey" |
-| PooToolsSource/Debug/PTDebugFunction.swift:69 | let | public | public let ConsoleDebug = "UI_debug" |
-| PooToolsSource/Debug/PTDebugFunction.swift:70 | let | public | public let TouchInspectorDebug = "TS_debug" |
-| PooToolsSource/Debug/PTDebugFunction.swift:71 | let | public | public let TouchInspectorHitsDebug = "TS_Hit_debug" |
-| PooToolsSource/Debug/PTDebugFunction.swift:166 | struct | public | public struct PTDebugConfiguration: Equatable, Sendable { |
-| PooToolsSource/Debug/PTDebugFunction.swift:167 | let | public | public let consoleEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:168 | let | public | public let touchBubbleEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:169 | let | public | public let maskEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:170 | let | public | public let touchOverlayEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:171 | let | public | public let hitTestingEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:172 | let | public | public let mockLocationEnabled: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:173 | let | public | public let writesLogToFile: Bool |
-| PooToolsSource/Debug/PTDebugFunction.swift:181 | init | public | public init(consoleEnabled: Bool = false, touchBubbleEnabled: Bool = true, maskEnabled: Bool = true, touchOverlayEnabled: Bool = true, hitTestingEnabled: Bool = true, mockLocationEnabled: Bool = false, writesLogToFile: Bool = false) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:196 | class | public | public final class PTDebugPreferences { |
-| PooToolsSource/Debug/PTDebugFunction.swift:235 | init | public | public init(userDefaults: UserDefaults = .standard) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:241 | var | public | public var configuration: PTDebugConfiguration { |
-| PooToolsSource/Debug/PTDebugFunction.swift:262 | var | public | public var isConsoleEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:267 | var | public | public var isTouchBubbleEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:272 | var | public | public var isMaskEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:277 | var | public | public var isTouchOverlayEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:282 | var | public | public var isHitTestingEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:287 | var | public | public var consoleFontSize: CGFloat { |
-| PooToolsSource/Debug/PTDebugFunction.swift:292 | var | public | public var consoleFontColorHex: String { |
-| PooToolsSource/Debug/PTDebugFunction.swift:297 | var | public | public var consoleWidth: CGFloat? { |
-| PooToolsSource/Debug/PTDebugFunction.swift:302 | var | public | public var consoleHeight: CGFloat? { |
-| PooToolsSource/Debug/PTDebugFunction.swift:307 | var | public | public var consoleX: CGFloat? { |
-| PooToolsSource/Debug/PTDebugFunction.swift:312 | var | public | public var consoleY: CGFloat? { |
-| PooToolsSource/Debug/PTDebugFunction.swift:317 | var | public | public var mockLocationLatitude: CGFloat { |
-| PooToolsSource/Debug/PTDebugFunction.swift:322 | var | public | public var mockLocationLongitude: CGFloat { |
-| PooToolsSource/Debug/PTDebugFunction.swift:327 | var | public | public var isMockLocationEnabled: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:332 | var | public | public var writesLogToFile: Bool { |
-| PooToolsSource/Debug/PTDebugFunction.swift:405 | protocol | public | public protocol PTDebugPlugin: AnyObject { |
-| PooToolsSource/Debug/PTDebugFunction.swift:429 | protocol | public | public protocol PTDebugCollector: AnyObject { |
-| PooToolsSource/Debug/PTDebugFunction.swift:440 | class | public | public final class PTDebugManager { |
-| PooToolsSource/Debug/PTDebugFunction.swift:461 | var | public | public var menuPlugins: [PTDebugPlugin] { |
-| PooToolsSource/Debug/PTDebugFunction.swift:465 | func | public | public func register(plugin: PTDebugPlugin) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:469 | func | public | public func unregister(pluginIdentifier: String) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:473 | func | public | public func clearPlugins() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:478 | func | public | public func register(collector: PTDebugCollector) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:497 | func | public | public func start(identifier: String) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:502 | func | public | public func stop(identifier: String) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:507 | func | public | public func startAll() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:517 | func | public | public func startSession(owner: String) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:526 | func | public | public func stopSession(owner: String) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:532 | func | public | public func stopAll() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:540 | func | public | public func collector(identifier: String) -> PTDebugCollector? { |
-| PooToolsSource/Debug/PTDebugFunction.swift:544 | func | public | public func setLeakHandler(_ handler: (@MainActor @Sendable (PTPerformanceLeak) -> Void)?) { |
-| PooToolsSource/Debug/PTDebugFunction.swift:583 | class | public | public final class PTDebugWindowCoordinator { |
-| PooToolsSource/Debug/PTDebugFunction.swift:588 | func | public | public func hideAuxiliaryWindows() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:595 | func | public | public func restoreAuxiliaryWindows() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:606 | func | public | public func bringConsoleContentToFront() { |
-| PooToolsSource/Debug/PTDebugFunction.swift:624 | enum | public | public enum PTDebugRuntimeAdapter { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:67 | enum | public | public enum PTTabBarAdaptivePolicy: Sendable, Equatable { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:71 | struct | public | public struct PTTabBarAdaptiveConfiguration: Sendable, Equatable { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:72 | var | public | public var policy: PTTabBarAdaptivePolicy = .preserveCustom |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:73 | var | public | public var minimumSurfaceHeight: CGFloat = 49 |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:74 | var | public | public var minimumTouchTarget: CGFloat = 44 |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:75 | var | public | public var allowsHorizontalInsetCompression = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:76 | var | public | public var allowsIconScaling = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:77 | var | public | public var allowsContentOffsetClamping = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:78 | var | public | public var allowsCenterButtonScaling = false |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:79 | var | public | public var allowsFontScaling = false |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:80 | var | public | public var allowsIconOnlyFallback = false |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:81 | var | public | public var allowsSpacingCompression = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:82 | var | public | public var allowsBadgeRepositioning = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:85 | var | public | public var allowsBadgeCompression = false |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:87 | var | public | public var allowsScrollableFallback = true |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:90 | var | public | public var appliesPersistentMediaCorners = false |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:91 | init | public | public init() {} |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:100 | struct | public | public struct PTTabBarLayoutAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:101 | let | public | public let adaptiveConfiguration: PTTabBarAdaptiveConfiguration |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:102 | let | public | public let selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:103 | let | public | public let loadImageShowValueFont: UIFont |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:104 | let | public | public let tab26BottomSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:105 | let | public | public let tab26Mode: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:106 | let | public | public let tabBottomSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:107 | let | public | public let tabContentSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:108 | let | public | public let tabSelectedFont: UIFont |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:109 | let | public | public let tabSelectedMetail: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:110 | let | public | public let tabSelectedMetailColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:114 | let | public | public let tabSelectedMetailStyle: PTVisualStyle? |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:118 | let | public | public let tabSelectedMetailLRSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:122 | let | public | public let tabSelectedMetailInsets: UIEdgeInsets |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:126 | let | public | public let tabItemContentInsets: UIEdgeInsets |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:130 | let | public | public let tabItemContentOffset: UIOffset |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:131 | let | public | public let tabTopSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:132 | let | public | public let tabbarBar26LRSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:133 | let | public | public let tabbarBorderColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:134 | let | public | public let tabbarBorderWidth: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:135 | let | public | public let tabbarBottomLeft: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:136 | let | public | public let tabbarBottomRight: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:137 | let | public | public let tabbarCapsule: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:138 | let | public | public let tabbarCenterBGColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:139 | let | public | public let tabbarCenterButtonSize: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:140 | let | public | public let tabbarCenterInsideOffset: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:141 | let | public | public let tabbarCenterMetail: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:142 | let | public | public let tabbarCenterName: String |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:143 | let | public | public let tabbarCenterNameColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:144 | let | public | public let tabbarCenterNameContentSpacing: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:145 | let | public | public let tabbarCenterNameFont: UIFont |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:146 | let | public | public let tabbarCorner: UIRectCorner |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:147 | let | public | public let tabbarMetailMode: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:148 | let | public | public let tabbarMiniSize: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:149 | let | public | public let tabbarRadius: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:150 | let | public | public let tabbarShowValueLabel: Bool |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:151 | let | public | public let tabbarTopLeft: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:152 | let | public | public let tabbarTopRight: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:153 | let | public | public let tabbarValueLabelColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:155 | let | public | public let tabbarValueLabelFont: UIFont? |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:195 | init | public | public init(loadImageShowValueFont: UIFont = .systemFont(ofSize: 16), tab26BottomSpacing: CGFloat = 15, tab26Mode: Bool = false, tabBottomSpacing: CGFloat = 5, tabContentSpacing: CGFloat = 2, tabSelectedFont: UIFont = .systemFont(ofSize: 11), tabSelectedMetail: Bool = false, tabSelectedMetailColor: UIColor = .lightGray, tabSelectedMetailLRSpacing: CGFloat = 5, tabTopSpacing: CGFloat = 5, tabbarBar26LRSpacing: CGFloat = 24, tabbarBorderColor: UIColor = .clear, tabbarBorderWidth: CGFloat = 0, tabbarBottomLeft: CGFloat = 0, tabbarBottomRight: CGFloat = 0, tabbarCapsule: Bool = false, tabbarCenterBGColor: UIColor = .clear, tabbarCenterButtonSize: CGFloat = 64, tabbarCenterInsideOffset: CGFloat = 0, tabbarCenterMetail: Bool = false, tabbarCenterName: String = "", tabbarCenterNameColor: UIColor = .black, tabbarCenterNameContentSpacing: CGFloat = 2, tabbarCenterNameFont: UIFont = .systemFont(ofSize: 10), tabbarCorner: UIRectCorner = .allCorners, tabbarMetailMode: Bool = false, tabbarMiniSize: CGFloat = 56, tabbarRadius: CGFloat = 0, tabbarShowValueLabel: Bool = false, tabbarTopLeft: CGFloat = 0, tabbarTopRight: CGFloat = 0, tabbarValueLabelColor: UIColor = .systemBlue, tabItemContentInsets: UIEdgeInsets = .zero, tabItemContentOffset: UIOffset = .zero, tabSelectedMetailInsets: UIEdgeInsets? = nil, tabSelectedMetailStyle: PTVisualStyle? = nil, adaptiveConfiguration: PTTabBarAdaptiveConfiguration = .init(), selectionAnimationConfiguration: PTTabBarSelectionAnimationConfiguration = .init(), tabbarValueLabelFont: UIFont? = nil) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:285 | struct | public | public struct PTTabBarAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:286 | var | public | public var normalColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:287 | var | public | public var selectedColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:288 | var | public | public var normalFont: UIFont |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:289 | var | public | public var selectedFont: UIFont |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:290 | var | public | public var visualStyle: PTTabBarVisualStyle |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:291 | let | public | public let layout: PTTabBarLayoutAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:298 | init | public | public init(normalColor: UIColor = .secondaryLabel, selectedColor: UIColor = .tintColor, normalFont: UIFont = .systemFont(ofSize: 11), selectedFont: UIFont = .systemFont(ofSize: 11, weight: .semibold), visualStyle: PTTabBarVisualStyle = .automatic, layout: PTTabBarLayoutAppearance = .legacyDefault) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:322 | struct | public | public struct PTPermissionAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:323 | var | public | public var titleColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:324 | var | public | public var subtitleColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:325 | var | public | public var deniedColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:329 | init | public | public init(titleColor: UIColor = .label, subtitleColor: UIColor = .secondaryLabel, deniedColor: UIColor = .systemRed) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:337 | struct | public | public struct PTMediaAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:338 | var | public | public var placeholder: UIImage? |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:339 | var | public | public var backgroundColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:341 | init | public | public init(placeholder: UIImage? = nil, backgroundColor: UIColor = .systemBackground) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:348 | struct | public | public struct PTListAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:349 | var | public | public var backgroundColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:350 | var | public | public var cellBackgroundColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:353 | init | public | public init(backgroundColor: UIColor = .systemBackground, cellBackgroundColor: UIColor = .secondarySystemBackground) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:360 | struct | public | public struct PTAlertAppearance { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:361 | var | public | public var backgroundColor: UIColor |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:362 | var | public | public var cornerRadius: CGFloat |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:365 | init | public | public init(backgroundColor: UIColor = .secondarySystemBackground, cornerRadius: CGFloat = 14) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:375 | struct | public | public struct PTTheme { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:376 | var | public | public var navigation: PTNavigationAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:377 | var | public | public var tabBar: PTTabBarAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:378 | var | public | public var permission: PTPermissionAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:379 | var | public | public var media: PTMediaAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:380 | var | public | public var list: PTListAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:381 | var | public | public var alert: PTAlertAppearance |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:388 | init | public | public init(navigation: PTNavigationAppearance = .init(), tabBar: PTTabBarAppearance = .init(), permission: PTPermissionAppearance = .init(), media: PTMediaAppearance = .init(), list: PTListAppearance = .init(), alert: PTAlertAppearance = .init()) { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:428 | protocol | public | public protocol PTThemeProvider: AnyObject { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:434 | protocol | public | public protocol PTThemeable: AnyObject { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:447 | class | public | public class LegacyThemeProvider: @MainActor PTThemeProvider { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:452 | init | public | public init() {} |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:456 | func | public | public func updateTheme() { |
+| PooToolsSource/DarkMode/PTThemeProvider.swift:463 | func | public | public func register<Observer: PTThemeable>(observer: Observer) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:23 | class | public | public class PTDebugFunction: NSObject { |
+| PooToolsSource/Debug/PTDebugFunction.swift:69 | let | public | public let PTDevMaskTouchBubbleKey = "PTDevMaskTouchBubbleKey" |
+| PooToolsSource/Debug/PTDebugFunction.swift:70 | let | public | public let PTDevMaskKey = "PTDevMaskKey" |
+| PooToolsSource/Debug/PTDebugFunction.swift:71 | let | public | public let ConsoleDebug = "UI_debug" |
+| PooToolsSource/Debug/PTDebugFunction.swift:72 | let | public | public let TouchInspectorDebug = "TS_debug" |
+| PooToolsSource/Debug/PTDebugFunction.swift:73 | let | public | public let TouchInspectorHitsDebug = "TS_Hit_debug" |
+| PooToolsSource/Debug/PTDebugFunction.swift:168 | struct | public | public struct PTDebugConfiguration: Equatable, Sendable { |
+| PooToolsSource/Debug/PTDebugFunction.swift:169 | let | public | public let consoleEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:170 | let | public | public let touchBubbleEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:171 | let | public | public let maskEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:172 | let | public | public let touchOverlayEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:173 | let | public | public let hitTestingEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:174 | let | public | public let mockLocationEnabled: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:175 | let | public | public let writesLogToFile: Bool |
+| PooToolsSource/Debug/PTDebugFunction.swift:183 | init | public | public init(consoleEnabled: Bool = false, touchBubbleEnabled: Bool = true, maskEnabled: Bool = true, touchOverlayEnabled: Bool = true, hitTestingEnabled: Bool = true, mockLocationEnabled: Bool = false, writesLogToFile: Bool = false) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:198 | class | public | public final class PTDebugPreferences { |
+| PooToolsSource/Debug/PTDebugFunction.swift:237 | init | public | public init(userDefaults: UserDefaults = .standard) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:243 | var | public | public var configuration: PTDebugConfiguration { |
+| PooToolsSource/Debug/PTDebugFunction.swift:264 | var | public | public var isConsoleEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:269 | var | public | public var isTouchBubbleEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:274 | var | public | public var isMaskEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:279 | var | public | public var isTouchOverlayEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:284 | var | public | public var isHitTestingEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:289 | var | public | public var consoleFontSize: CGFloat { |
+| PooToolsSource/Debug/PTDebugFunction.swift:294 | var | public | public var consoleFontColorHex: String { |
+| PooToolsSource/Debug/PTDebugFunction.swift:299 | var | public | public var consoleWidth: CGFloat? { |
+| PooToolsSource/Debug/PTDebugFunction.swift:304 | var | public | public var consoleHeight: CGFloat? { |
+| PooToolsSource/Debug/PTDebugFunction.swift:309 | var | public | public var consoleX: CGFloat? { |
+| PooToolsSource/Debug/PTDebugFunction.swift:314 | var | public | public var consoleY: CGFloat? { |
+| PooToolsSource/Debug/PTDebugFunction.swift:319 | var | public | public var mockLocationLatitude: CGFloat { |
+| PooToolsSource/Debug/PTDebugFunction.swift:324 | var | public | public var mockLocationLongitude: CGFloat { |
+| PooToolsSource/Debug/PTDebugFunction.swift:329 | var | public | public var isMockLocationEnabled: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:334 | var | public | public var writesLogToFile: Bool { |
+| PooToolsSource/Debug/PTDebugFunction.swift:407 | protocol | public | public protocol PTDebugPlugin: AnyObject { |
+| PooToolsSource/Debug/PTDebugFunction.swift:431 | protocol | public | public protocol PTDebugCollector: AnyObject { |
+| PooToolsSource/Debug/PTDebugFunction.swift:442 | class | public | public final class PTDebugManager { |
+| PooToolsSource/Debug/PTDebugFunction.swift:463 | var | public | public var menuPlugins: [PTDebugPlugin] { |
+| PooToolsSource/Debug/PTDebugFunction.swift:467 | func | public | public func register(plugin: PTDebugPlugin) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:471 | func | public | public func unregister(pluginIdentifier: String) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:475 | func | public | public func clearPlugins() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:480 | func | public | public func register(collector: PTDebugCollector) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:499 | func | public | public func start(identifier: String) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:504 | func | public | public func stop(identifier: String) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:509 | func | public | public func startAll() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:519 | func | public | public func startSession(owner: String) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:528 | func | public | public func stopSession(owner: String) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:534 | func | public | public func stopAll() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:542 | func | public | public func collector(identifier: String) -> PTDebugCollector? { |
+| PooToolsSource/Debug/PTDebugFunction.swift:546 | func | public | public func setLeakHandler(_ handler: (@MainActor @Sendable (PTPerformanceLeak) -> Void)?) { |
+| PooToolsSource/Debug/PTDebugFunction.swift:585 | class | public | public final class PTDebugWindowCoordinator { |
+| PooToolsSource/Debug/PTDebugFunction.swift:590 | func | public | public func hideAuxiliaryWindows() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:597 | func | public | public func restoreAuxiliaryWindows() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:608 | func | public | public func bringConsoleContentToFront() { |
+| PooToolsSource/Debug/PTDebugFunction.swift:626 | enum | public | public enum PTDebugRuntimeAdapter { |
 | PooToolsSource/Debug/PTDebugHookRegistry.swift:13 | struct | public | public struct PTDebugHookDescriptor: Sendable, Equatable, Identifiable { |
 | PooToolsSource/Debug/PTDebugHookRegistry.swift:14 | let | public | public let id: String |
 | PooToolsSource/Debug/PTDebugHookRegistry.swift:15 | let | public | public let owner: String |
@@ -4599,6 +4785,16 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/KeyChain/PTKeyChain.swift:84 | class | public | public class func getPassword(service: NSString, |
 | PooToolsSource/KeyChain/PTKeyChain.swift:115 | class | public | public class func getAccountInfo(service: NSString) -> [[String: String]] { |
 | PooToolsSource/KeyChain/PTKeyChain.swift:149 | class | public | public class func deleteAccountInfo(service: NSString, |
+| PooToolsSource/KeyChain/PTKeychainService.swift:20 | struct | public | public struct PTKeychainQuery: Sendable, Hashable { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:21 | let | public | public let service: String |
+| PooToolsSource/KeyChain/PTKeychainService.swift:22 | let | public | public let account: String |
+| PooToolsSource/KeyChain/PTKeychainService.swift:23 | let | public | public let synchronizable: Bool |
+| PooToolsSource/KeyChain/PTKeychainService.swift:27 | init | public | public init(service: String, account: String, synchronizable: Bool = false) { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:37 | class | public | public final class PTKeychainService: Sendable { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:40 | init | public | public init() {} |
+| PooToolsSource/KeyChain/PTKeychainService.swift:43 | func | public | public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:60 | func | public | public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:75 | func | public | public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:19 | enum | public | @objc public enum PTKeyboardType: Int { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:23 | typealias | public | public typealias PTNumberKeyBoardBackSpace = (_ keyboard: PTNumberKeyBoard) -> Void |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:24 | typealias | public | public typealias PTNumberKeyBoardReturnSTH = (_ keyboard: PTNumberKeyBoard, _ result: String) -> Void |
@@ -4877,52 +5073,79 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/MXMetricKitManager/MetricsManager.swift:86 | func | public | public func didReceive(_ payloads: [MXMetricPayload]) { |
 | PooToolsSource/MXMetricKitManager/MetricsManager.swift:108 | func | public | public func didReceive(_ payloads: [MXDiagnosticPayload]) { |
 | PooToolsSource/MXMetricKitManager/MetricsManager.swift:146 | func | public | public func uploadPendingMetrics() { |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:422 | class | open | open class func centerOfScrollVIewContent(scrollView:UIScrollView) -> CGPoint { |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:772 | func | public | public func viewForZooming(in scrollView: UIScrollView) -> UIView? { |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:777 | func | public | public func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) { |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:782 | func | public | public func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) { } |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:784 | func | public | public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { } |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:786 | func | public | public func scrollViewDidZoom(_ scrollView: UIScrollView) { |
-| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:796 | func | public | public func scrollViewDidScroll(_ scrollView: UIScrollView) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:449 | class | open | open class func centerOfScrollVIewContent(scrollView:UIScrollView) -> CGPoint { |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:837 | func | public | public func viewForZooming(in scrollView: UIScrollView) -> UIView? { |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:842 | func | public | public func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:847 | func | public | public func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) { } |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:849 | func | public | public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { } |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:851 | func | public | public func scrollViewDidZoom(_ scrollView: UIScrollView) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserCell.swift:861 | func | public | public func scrollViewDidScroll(_ scrollView: UIScrollView) { |
 | PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:14 | typealias | public | public typealias PTViewerSaveBlock = (_ finish:Bool) -> Void |
 | PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:15 | typealias | public | public typealias PTViewerIndexBlock = (_ dataIndex:Int) -> Void |
 | PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:16 | typealias | public | public typealias PTViewerEXIndexBlock = (_ dataIndex:Int,_ image:UIImage?) -> Void |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:18 | enum | public | @objc public enum PTViewerDataType:Int { |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:28 | enum | public | @objc public enum PTViewerActionType:Int { |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:38 | class | public | public class PTMediaBrowserConfig: NSObject { |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:41 | var | public | public var titleColor:UIColor = UIColor.white |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:43 | var | public | public var titleFont:UIFont = UIFont.systemFont(ofSize: 24) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:45 | var | public | public var viewerFont:UIFont = UIFont.systemFont(ofSize: 13) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:47 | var | public | public var viewerContentBackgroundColor:UIColor = .clear |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:49 | var | public | public var actionType:PTViewerActionType = .All |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:51 | var | public | public var closeViewerImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:53 | var | public | public var moreActionImage:UIImage = "🗃️".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:55 | var | public | public var playButtonImage:UIImage = "▶️".emojiToImage(emojiFont: .appfont(size: 44)) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:56 | var | public | public var playButtonImageSize:CGSize = .init(width: 44, height: 44) |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:59 | var | public | public var moreActionEX:[String] = [] |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:61 | var | public | public var iCloudDocumentName:String = "" |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:63 | var | public | public var dynamicBackground:Bool = false |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:65 | var | public | public var showMore:String = "...\("PT More".localized())" |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:67 | var | public | public var saveDesc:String = "PT Media save".localized() |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:69 | var | public | public var deleteDesc:String = "PT Media delete".localized() |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:71 | var | public | public var actionTitle:String = "PT Media option".localized() |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:73 | var | public | public var actionCancel:String = "PT Button cancel".localized() |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:75 | var | public | public var imageReloadButton:String = "PT Image load fail".localized() |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:77 | var | public | public var pageControlOption:PTMediaPageControlOption = .scrolling |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:79 | var | public | public var pageControlShow:Bool = false |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:81 | var | public | public var imageLongTapAction:Bool = true |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:83 | enum | public | public enum PTMediaPageControlOption:Int { |
-| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:92 | var | public | @PTClampedPropertyWrapper(range: 50...200) public var dismissY:CGFloat = 200 |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:17 | typealias | public | public typealias PTMediaBrowserActionCallback = @MainActor (_ dataIndex: Int, _ image: UIImage?) -> Void |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:19 | enum | public | @objc public enum PTViewerDataType:Int { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:29 | enum | public | @objc public enum PTViewerActionType:Int { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:39 | class | public | public class PTMediaBrowserConfig: NSObject { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:48 | struct | public | public struct Snapshot { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:49 | let | public | public let titleColor: UIColor |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:50 | let | public | public let titleFont: UIFont |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:51 | let | public | public let viewerFont: UIFont |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:52 | let | public | public let viewerContentBackgroundColor: UIColor |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:53 | let | public | public let actionType: PTViewerActionType |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:54 | let | public | public let closeViewerImage: UIImage |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:55 | let | public | public let moreActionImage: UIImage |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:56 | let | public | public let playButtonImage: UIImage |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:57 | let | public | public let playButtonImageSize: CGSize |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:58 | let | public | public let moreActionEX: [String] |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:59 | let | public | public let moreActionCallbacks: [PTMediaBrowserActionCallback] |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:60 | let | public | public let iCloudDocumentName: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:61 | let | public | public let dynamicBackground: Bool |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:62 | let | public | public let showMore: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:63 | let | public | public let saveDesc: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:64 | let | public | public let deleteDesc: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:65 | let | public | public let actionTitle: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:66 | let | public | public let actionCancel: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:67 | let | public | public let imageReloadButton: String |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:68 | let | public | public let pageControlOption: PTMediaPageControlOption |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:69 | let | public | public let pageControlShow: Bool |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:70 | let | public | public let imageLongTapAction: Bool |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:71 | let | public | public let dismissY: CGFloat |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:100 | func | public | @nonobjc public func makeSnapshot() -> Snapshot { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:104 | var | public | public var titleColor:UIColor = UIColor.white |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:106 | var | public | public var titleFont:UIFont = UIFont.systemFont(ofSize: 24) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:108 | var | public | public var viewerFont:UIFont = UIFont.systemFont(ofSize: 13) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:110 | var | public | public var viewerContentBackgroundColor:UIColor = .clear |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:112 | var | public | public var actionType:PTViewerActionType = .All |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:114 | var | public | public var closeViewerImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:116 | var | public | public var moreActionImage:UIImage = "🗃️".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:118 | var | public | public var playButtonImage:UIImage = "▶️".emojiToImage(emojiFont: .appfont(size: 44)) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:119 | var | public | public var playButtonImageSize:CGSize = .init(width: 44, height: 44) |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:122 | var | public | public var moreActionEX:[String] = [] |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:125 | var | public | @nonobjc public var moreActionCallbacks:[PTMediaBrowserActionCallback] = [] |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:127 | var | public | public var iCloudDocumentName:String = "" |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:129 | var | public | public var dynamicBackground:Bool = false |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:131 | var | public | public var showMore:String = "...\("PT More".localized())" |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:133 | var | public | public var saveDesc:String = "PT Media save".localized() |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:135 | var | public | public var deleteDesc:String = "PT Media delete".localized() |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:137 | var | public | public var actionTitle:String = "PT Media option".localized() |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:139 | var | public | public var actionCancel:String = "PT Button cancel".localized() |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:141 | var | public | public var imageReloadButton:String = "PT Image load fail".localized() |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:143 | var | public | public var pageControlOption:PTMediaPageControlOption = .scrolling |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:145 | var | public | public var pageControlShow:Bool = false |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:147 | var | public | public var imageLongTapAction:Bool = true |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:149 | enum | public | public enum PTMediaPageControlOption:Int { |
+| PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift:158 | var | public | @PTClampedPropertyWrapper(range: 50...200) public var dismissY:CGFloat = 200 |
 | PooToolsSource/MediaViewer/PTMediaBrowserController.swift:25 | class | public | public class PTMediaBrowserController: PTBaseViewController { |
 | PooToolsSource/MediaViewer/PTMediaBrowserController.swift:36 | var | public | public var viewDismissBlock:PTActionTask? |
 | PooToolsSource/MediaViewer/PTMediaBrowserController.swift:38 | var | public | public var defaultIndex: Int = 0 |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:44 | var | public | public var viewMoreActionBlock:PTViewerEXIndexBlock? |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:46 | var | public | public var viewSaveImageBlock:PTViewerSaveBlock? |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:48 | var | public | public var viewDeleteImageBlock:PTViewerIndexBlock? |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:51 | var | public | public var browserCurrentDataBlock:((Int)->Void)? |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:289 | init | public | public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int = 0) { |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:541 | func | public | public func mediasShow(completion: PTActionTask? = nil) { |
-| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:555 | func | public | public func reloadConfig(mediaData:[PTMediaBrowserModel]) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:45 | var | public | public var viewMoreActionBlock:PTViewerEXIndexBlock? |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:47 | var | public | public var viewSaveImageBlock:PTViewerSaveBlock? |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:49 | var | public | public var viewDeleteImageBlock:PTViewerIndexBlock? |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:52 | var | public | public var browserCurrentDataBlock:((Int)->Void)? |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:310 | init | public | public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int = 0, configuration: PTMediaBrowserConfig.Snapshot? = nil) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:567 | func | public | public func mediasShow(completion: PTActionTask? = nil) { |
+| PooToolsSource/MediaViewer/PTMediaBrowserController.swift:581 | func | public | public func reloadConfig(mediaData:[PTMediaBrowserModel]) { |
 | PooToolsSource/MediaViewer/PTMediaBrowserModel.swift:15 | class | public | public final class PTMediaBrowserModel: NSObject { |
 | PooToolsSource/MediaViewer/PTMediaBrowserModel.swift:16 | var | public | public var imageInfo: String = "" |
 | PooToolsSource/MediaViewer/PTMediaBrowserModel.swift:20 | var | public | public var imageURL: Any? |
@@ -4934,12 +5157,23 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/MessageKit/PTChatBaseCell.swift:30 | class | public | public class func adaptiveContainerWidth(for view: UIView) -> CGFloat { |
 | PooToolsSource/MessageKit/PTChatBaseCell.swift:36 | var | public | public var sendExp: PTChatBaseCellHandler? |
 | PooToolsSource/MessageKit/PTChatBaseCell.swift:37 | var | public | public var sendMessageError: PTChatBaseCellHandler? |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:43 | var | public | public var outputModel: PTChatListModel! |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:141 | func | open | open func setBaseSubviews(cellModel: PTChatListModel) { |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:146 | func | open | open func resetSubviewsFrame(cellModel: PTChatListModel) { |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:248 | func | open | open func checkCellSendStatus(cellModel: PTChatListModel) { |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:266 | func | open | open func startWaitAnimation() { |
-| PooToolsSource/MessageKit/PTChatBaseCell.swift:273 | func | open | open func stopWaitAnimation() { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:52 | var | public | public var chatConfiguration: PTChatConfig = .share |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:56 | var | public | public var outputModel: PTChatListModel! |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:59 | func | open | open func updateResourceState(_ state: PTChatResourceState) { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:70 | func | open | @discardableResult open func retryResourceLoad() -> Bool { false } |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:81 | func | open | open func didBindMessage(_ model: PTChatListModel) {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:82 | func | open | open func didUpdateMessage(_ model: PTChatListModel) {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:83 | func | open | open func didUnbindMessage(_ model: PTChatListModel) {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:84 | func | open | @nonobjc open func didChangeMessageLayout(_ context: PTChatLayoutContext) {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:85 | func | open | open func didEndMessageDisplay() {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:86 | func | open | open func willDisplayMessage() {} |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:88 | func | public | public func isMessageOnRight(_ model: PTChatListModel) -> Bool { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:226 | func | open | open func setBaseSubviews(cellModel: PTChatListModel) { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:232 | func | open | open func resetSubviewsFrame(cellModel: PTChatListModel) { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:314 | func | open | open func refreshReadStatus(cellModel: PTChatListModel) { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:395 | func | open | open func checkCellSendStatus(cellModel: PTChatListModel) { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:421 | func | open | open func startWaitAnimation() { |
+| PooToolsSource/MessageKit/PTChatBaseCell.swift:430 | func | open | open func stopWaitAnimation() { |
 | PooToolsSource/MessageKit/PTChatBubbleCircle.swift:13 | class | public | public class PTChatBubbleCircle: UIView { |
 | PooToolsSource/MessageKit/PTChatBubbleCircle.swift:19 | func | open | open func roundedMask(corners: UIRectCorner, radius: CGFloat) -> CAShapeLayer { |
 | PooToolsSource/MessageKit/PTChatConfig.swift:32 | class | public | public final class PTMessageTextCustomAttTagModel { |
@@ -4947,122 +5181,388 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/MessageKit/PTChatConfig.swift:35 | var | public | public var tagColor:DynamicColor = .systemGray |
 | PooToolsSource/MessageKit/PTChatConfig.swift:36 | var | public | public var tagSelectedColor:DynamicColor = .systemGray |
 | PooToolsSource/MessageKit/PTChatConfig.swift:37 | init | public | public init() {} |
-| PooToolsSource/MessageKit/PTChatConfig.swift:42 | class | public | public class PTChatConfig: NSObject { |
-| PooToolsSource/MessageKit/PTChatConfig.swift:61 | var | public | public var imOwnerId:String = "" |
-| PooToolsSource/MessageKit/PTChatConfig.swift:62 | var | public | @PTClampedPropertyWrapper(range:10...120) public var messageExpTime: Int = 60 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:76 | var | public | public var chatTopFixel:CGFloat = 0 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:78 | var | public | public var chatBottomFixel:CGFloat = 0 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:81 | var | public | public var chatTimeFont:UIFont = .appfont(size: 13) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:83 | var | public | public var chatTimeColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
-| PooToolsSource/MessageKit/PTChatConfig.swift:85 | var | public | @PTClampedPropertyWrapper(range:5...20) public var chatTimeContentFixel:CGFloat = 5 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:87 | var | public | public var chatTimeBackgroundColor:UIColor = UIColor(hexString: "cacaca") ?? .tertiarySystemFill |
-| PooToolsSource/MessageKit/PTChatConfig.swift:89 | var | public | public var chatSystemMessageFont:UIFont = .appfont(size: 13) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:91 | var | public | public var chatSystemMessageColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
-| PooToolsSource/MessageKit/PTChatConfig.swift:93 | var | public | public var chatSystemTimeLineSpace:NSNumber = 2 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:95 | var | public | public var chatSystemContentLineSpace:NSNumber = 2 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:100 | var | open | @PTClampedPropertyWrapper(range:44...88) open var messageUserIconSize: CGFloat = 44 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:102 | var | public | public var showTimeLabel:Bool = true |
-| PooToolsSource/MessageKit/PTChatConfig.swift:104 | var | public | public var showSenderName:Bool = true |
-| PooToolsSource/MessageKit/PTChatConfig.swift:106 | var | public | public var senderNameFont:UIFont = .appfont(size: 13) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:108 | var | public | public var senderNameColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
-| PooToolsSource/MessageKit/PTChatConfig.swift:109 | var | public | public var senderNameBackgroundColor:UIColor = .clear |
-| PooToolsSource/MessageKit/PTChatConfig.swift:110 | var | public | public var receiverNameColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
-| PooToolsSource/MessageKit/PTChatConfig.swift:111 | var | public | public var receiverNameBackgroundColor:UIColor = .clear |
-| PooToolsSource/MessageKit/PTChatConfig.swift:112 | var | public | public var userIconTopSpacing:CGFloat = 0 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:114 | var | public | public var userIconFixelSpace:CGFloat = 10 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:116 | var | public | public var chatMeBubbleImage:UIImage = UIColor.white.createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:118 | var | public | public var chatMeHighlightedBubbleImage:UIImage = DynamicColor.white.lightened(amount: 0.8).createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:120 | var | public | public var chatOtherBubbleImage:UIImage = UIColor.systemBlue.createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:122 | var | public | public var chatOtherHighlightedBubbleImage:UIImage = DynamicColor.systemBlue.lightened(amount: 0.8).createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:124 | var | public | public var chatWaitImage:UIImage = "📀".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:126 | var | public | public var chatWaitErrorImage:UIImage = "‼️".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:128 | var | public | public var showReadStatus:Bool = true |
-| PooToolsSource/MessageKit/PTChatConfig.swift:130 | var | public | public var readStatusFont:UIFont = .appfont(size: 13) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:132 | var | public | public var readStatusColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
-| PooToolsSource/MessageKit/PTChatConfig.swift:133 | var | public | public var readStatusName:String = "Read" |
-| PooToolsSource/MessageKit/PTChatConfig.swift:134 | var | public | public var unreadStatusName:String = "unread" |
-| PooToolsSource/MessageKit/PTChatConfig.swift:136 | var | open | @PTClampedPropertyWrapper(range:5...100) open var timeTopSpace: CGFloat = 5 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:140 | var | public | public var textMeMessageColor:UIColor = .black |
-| PooToolsSource/MessageKit/PTChatConfig.swift:142 | var | public | public var textMeMessageFont:UIFont = .appfont(size: 15) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:144 | var | public | public var textOtherMessageColor:UIColor = .black |
-| PooToolsSource/MessageKit/PTChatConfig.swift:146 | var | public | public var textOtherMessageFont:UIFont = .appfont(size: 15) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:148 | var | public | public var textOwnerContentEdges:UIEdgeInsets = UIEdgeInsets(top: 20, left: 10, bottom: 20, right: 15) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:150 | var | public | public var textOtherContentEdges:UIEdgeInsets = UIEdgeInsets(top: 20, left: 15, bottom: 20, right: 15) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:152 | var | public | public var textLineSpace:CGFloat = 2 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:154 | var | public | @PTClampedPropertyWrapper(range:38...88) public var contentBaseHeight: CGFloat = 38 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:156 | var | public | public var hashtagColor:DynamicColor = .systemBlue |
-| PooToolsSource/MessageKit/PTChatConfig.swift:157 | var | public | public var hashtagSelectedColor:DynamicColor = .systemBlue |
-| PooToolsSource/MessageKit/PTChatConfig.swift:159 | var | public | public var chinaCellPhoneColor:DynamicColor = .BurntOrangeColor |
-| PooToolsSource/MessageKit/PTChatConfig.swift:160 | var | public | public var chinaCellPhoneSelectedColor:DynamicColor = .BurntOrangeColor |
-| PooToolsSource/MessageKit/PTChatConfig.swift:162 | var | public | public var urlColor:DynamicColor = .SteelBlueColor |
-| PooToolsSource/MessageKit/PTChatConfig.swift:163 | var | public | public var urlSelectedColor:DynamicColor = .SteelBlueColor |
-| PooToolsSource/MessageKit/PTChatConfig.swift:165 | var | public | public var mentionColor:DynamicColor = .systemRed |
-| PooToolsSource/MessageKit/PTChatConfig.swift:166 | var | public | public var mentionSelectedColor:DynamicColor = .systemRed |
-| PooToolsSource/MessageKit/PTChatConfig.swift:168 | var | public | public var customerTagModels:[PTMessageTextCustomAttTagModel] = [] |
-| PooToolsSource/MessageKit/PTChatConfig.swift:172 | var | public | @PTClampedPropertyWrapper(range:88...200) public var imageMessageImageWidth: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:174 | var | public | @PTClampedPropertyWrapper(range:88...200) public var imageMessageImageHeight: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:176 | var | public | @PTClampedPropertyWrapper(range:0...100) public var imageMessageImageCorner: CGFloat = 5 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:178 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mediaMessageVideoWidth: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:180 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mediaMessageVideoHeight: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:181 | var | public | public var mediaPlayButton:UIImage = "▶️".emojiToImage(emojiFont: .appfont(size: 40)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:182 | var | public | public var mediaDownloadImage:UIImage = "⏬️".emojiToImage(emojiFont: .appfont(size: 40)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:183 | var | public | public var mediaDownloadPauseImage:UIImage = "🔁".emojiToImage(emojiFont: .appfont(size: 40)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:184 | var | public | public var mediaPlayButtonSize:CGSize = .init(width: 34, height: 34) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:188 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mapMessageImageWidth: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:190 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mapMessageImageHeight: CGFloat = 200 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:192 | var | public | @PTClampedPropertyWrapper(range:0...100) public var mapMessageImageCorner: CGFloat = 5 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:194 | var | public | public var showBuilding:Bool = true |
-| PooToolsSource/MessageKit/PTChatConfig.swift:196 | var | public | public var span:MKCoordinateSpan = MKCoordinateSpan(latitudeDelta: 0, longitudeDelta: 0) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:198 | var | public | public var showsPointsOfInterest: Bool = false |
-| PooToolsSource/MessageKit/PTChatConfig.swift:200 | var | public | public var mapCellPinImage:UIImage = "🧭".emojiToImage(emojiFont: .appfont(size: 40)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:204 | var | public | @PTClampedPropertyWrapper(range:150...250) public var audioMessageImageWidth: CGFloat = 250 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:206 | var | public | public var playButtonImage:UIImage = UIImage(.play).withTintColor(.systemBlue) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:208 | var | public | public var pauseButtonImage:UIImage = UIImage(.pause).withTintColor(.systemBlue) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:210 | var | public | public var durationFont:UIFont = .appfont(size: 14) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:212 | var | public | public var durationColor:UIColor = .systemBlue |
-| PooToolsSource/MessageKit/PTChatConfig.swift:214 | var | public | public var progressColor:UIColor = .systemBlue |
-| PooToolsSource/MessageKit/PTChatConfig.swift:217 | var | public | public var dotColor:UIColor = .lightGray |
-| PooToolsSource/MessageKit/PTChatConfig.swift:220 | var | public | public var fileNameFont:UIFont = .appfont(size: 18,bold: true) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:221 | var | public | public var fileNameColor:UIColor = .black |
-| PooToolsSource/MessageKit/PTChatConfig.swift:222 | var | public | public var fileSizeFont:UIFont = .appfont(size: 13) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:223 | var | public | public var fileSizeColor:UIColor = .lightGray |
-| PooToolsSource/MessageKit/PTChatConfig.swift:224 | var | public | @PTClampedPropertyWrapper(range:0...15) public var fileContentSpace: CGFloat = 2 |
-| PooToolsSource/MessageKit/PTChatConfig.swift:225 | var | public | public var fileImage:UIImage = "📁".emojiToImage(emojiFont: .appfont(size: 40)) |
-| PooToolsSource/MessageKit/PTChatConfig.swift:226 | var | public | public var yesterDayName:String = "昨天" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:40 | enum | public | @objc public enum PTChatReadStatusVisibility: Int { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:44 | enum | public | @objc public enum PTChatReadStatusDisplayMode: Int { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:48 | struct | public | public struct PTChatTextMetrics { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:49 | let | public | public let width: CGFloat |
+| PooToolsSource/MessageKit/PTChatConfig.swift:50 | let | public | public let height: CGFloat |
+| PooToolsSource/MessageKit/PTChatConfig.swift:51 | let | public | public let lineCount: Int |
+| PooToolsSource/MessageKit/PTChatConfig.swift:55 | struct | public | public struct PTChatReceiptPresentation { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:56 | let | public | public let text: String? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:57 | let | public | public let image: UIImage? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:58 | let | public | public let color: UIColor |
+| PooToolsSource/MessageKit/PTChatConfig.swift:59 | let | public | public let font: UIFont |
+| PooToolsSource/MessageKit/PTChatConfig.swift:60 | let | public | public let height: CGFloat |
+| PooToolsSource/MessageKit/PTChatConfig.swift:61 | let | public | public let spacing: CGFloat |
+| PooToolsSource/MessageKit/PTChatConfig.swift:62 | let | public | public let accessibilityText: String? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:63 | var | public | public var isHidden: Bool { height == 0 } |
+| PooToolsSource/MessageKit/PTChatConfig.swift:66 | init | public | public init(text: String?, image: UIImage?, color: UIColor, font: UIFont, height: CGFloat, spacing: CGFloat = 0, accessibilityText: String? = nil) { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:76 | class | public | public class PTChatConfig: NSObject { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:94 | func | public | public func availableContentWidth(containerWidth: CGFloat) -> CGFloat { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:99 | var | public | public var imOwnerId:String = "" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:100 | var | public | @PTClampedPropertyWrapper(range:10...120) public var messageExpTime: Int = 60 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:114 | var | public | public var chatTopFixel:CGFloat = 0 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:116 | var | public | public var chatBottomFixel:CGFloat = 0 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:119 | var | public | public var chatTimeFont:UIFont = .appfont(size: 13) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:121 | var | public | public var chatTimeColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
+| PooToolsSource/MessageKit/PTChatConfig.swift:123 | var | public | @PTClampedPropertyWrapper(range:5...20) public var chatTimeContentFixel:CGFloat = 5 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:125 | var | public | public var chatTimeBackgroundColor:UIColor = UIColor(hexString: "cacaca") ?? .tertiarySystemFill |
+| PooToolsSource/MessageKit/PTChatConfig.swift:127 | var | public | public var chatSystemMessageFont:UIFont = .appfont(size: 13) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:129 | var | public | public var chatSystemMessageColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
+| PooToolsSource/MessageKit/PTChatConfig.swift:131 | var | public | public var chatSystemTimeLineSpace:NSNumber = 2 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:133 | var | public | public var chatSystemContentLineSpace:NSNumber = 2 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:138 | var | open | @PTClampedPropertyWrapper(range:44...88) open var messageUserIconSize: CGFloat = 44 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:140 | var | public | public var showTimeLabel:Bool = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:142 | var | public | public var showSenderName:Bool = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:144 | var | public | public var senderNameFont:UIFont = .appfont(size: 13) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:146 | var | public | public var senderNameColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
+| PooToolsSource/MessageKit/PTChatConfig.swift:147 | var | public | public var senderNameBackgroundColor:UIColor = .clear |
+| PooToolsSource/MessageKit/PTChatConfig.swift:148 | var | public | public var receiverNameColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
+| PooToolsSource/MessageKit/PTChatConfig.swift:149 | var | public | public var receiverNameBackgroundColor:UIColor = .clear |
+| PooToolsSource/MessageKit/PTChatConfig.swift:150 | var | public | public var userIconTopSpacing:CGFloat = 0 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:152 | var | public | public var userIconFixelSpace:CGFloat = 10 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:154 | var | public | public var chatMeBubbleImage:UIImage = UIColor.white.createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:156 | var | public | public var chatMeHighlightedBubbleImage:UIImage = DynamicColor.white.lightened(amount: 0.8).createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:158 | var | public | public var chatOtherBubbleImage:UIImage = UIColor.systemBlue.createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:160 | var | public | public var chatOtherHighlightedBubbleImage:UIImage = DynamicColor.systemBlue.lightened(amount: 0.8).createImageWithColor().transformImage(size: CGSize(width: 55, height: 55)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:162 | var | public | public var chatWaitImage:UIImage = "📀".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:164 | var | public | public var chatWaitErrorImage:UIImage = "‼️".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:166 | var | public | public var showReadStatus:Bool = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:168 | var | public | public var readStatusFont:UIFont = .appfont(size: 13) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:170 | var | public | public var readStatusColor:UIColor = UIColor(hexString: "919191") ?? .secondaryLabel |
+| PooToolsSource/MessageKit/PTChatConfig.swift:171 | var | public | public var readStatusName:String = "Read" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:172 | var | public | public var unreadStatusName:String = "unread" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:174 | var | public | public var readStatusVisibility: PTChatReadStatusVisibility = .legacyAll |
+| PooToolsSource/MessageKit/PTChatConfig.swift:175 | var | public | public var readStatusDisplayMode: PTChatReadStatusDisplayMode = .text |
+| PooToolsSource/MessageKit/PTChatConfig.swift:176 | var | public | public var readStatusReadColor: UIColor? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:177 | var | public | public var readStatusUnreadColor: UIColor? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:178 | var | public | public var readStatusUnknownColor: UIColor? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:179 | var | public | public var readStatusReadImage: UIImage? = UIImage(systemName: "checkmark.circle.fill") |
+| PooToolsSource/MessageKit/PTChatConfig.swift:180 | var | public | public var readStatusUnreadImage: UIImage? = UIImage(systemName: "checkmark.circle") |
+| PooToolsSource/MessageKit/PTChatConfig.swift:181 | var | public | public var readStatusSpacing: CGFloat = 0 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:182 | var | public | public var readStatusVerticalPadding: CGFloat = 10 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:183 | var | public | public var showReadTime = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:184 | var | public | public var showReadCount = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:185 | var | public | public var showUnknownReadStatus = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:186 | var | public | public var unknownReadStatusName = "Sent" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:187 | var | public | public var hideReadStatusWhenSending = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:188 | var | public | public var hideReadStatusWhenFailed = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:189 | var | public | public var readStatusScalesWithDynamicType = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:191 | var | public | public var readStatusWrapsText = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:193 | var | public | public var managesSendTimeouts = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:194 | var | public | public var retryInPlace = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:195 | var | public | public var stopVoiceOnEndDisplay = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:196 | var | public | public var sendingAccessibilityText = "Sending" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:197 | var | public | public var sendFailedAccessibilityText = "Send failed. Retry" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:198 | var | public | public var resourceLoadingAccessibilityText = "Loading attachment" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:199 | var | public | public var resourceFailedAccessibilityText = "Attachment unavailable" |
+| PooToolsSource/MessageKit/PTChatConfig.swift:200 | var | public | public var readStatusUseSemanticColors = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:201 | var | public | public var skipsUnchangedMessageReconfigure = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:203 | var | public | public var mirrorsMessageDirectionInRTL = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:207 | func | public | public func resetMeasurementDiagnostics() { textMeasurementCount = 0; textMeasurementCacheHits = 0 } |
+| PooToolsSource/MessageKit/PTChatConfig.swift:208 | var | public | @nonobjc public var readStatusTextProvider: ((PTChatReadStatus) -> String)? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:209 | var | public | @nonobjc public var readStatusEligibility: ((PTChatListModel) -> Bool)? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:210 | var | public | @nonobjc public var readStatusPresentationProvider: ((PTChatListModel) -> PTChatReceiptPresentation?)? |
+| PooToolsSource/MessageKit/PTChatConfig.swift:228 | func | public | public func clearMessageLayoutCache() { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:236 | func | public | @nonobjc public func textMetrics(for text: String, outgoing: Bool, containerWidth: CGFloat, contentVersion: UInt64 = 0, locale: Locale = .current) -> PTChatTextMetrics { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:268 | func | public | @nonobjc public func messageHeight(for model: PTChatListModel, contentHeight: CGFloat, isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil, traits: UITraitCollection? = nil) -> CGFloat { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:280 | func | public | @nonobjc public func receiptPresentation(for model: PTChatListModel, isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil, traits: UITraitCollection? = nil) -> PTChatReceiptPresentation { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:341 | func | public | @nonobjc public func readStatusHeight(for model: PTChatListModel, isLastOutgoing: Bool = true, containerWidth: CGFloat? = nil, traits: UITraitCollection? = nil) -> CGFloat { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:345 | func | public | public func receiptMaximumWidth(containerWidth: CGFloat) -> CGFloat { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:350 | func | public | public func useReadStatusLanguage(_ languageCode: String) { |
+| PooToolsSource/MessageKit/PTChatConfig.swift:372 | var | open | @PTClampedPropertyWrapper(range:5...100) open var timeTopSpace: CGFloat = 5 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:376 | var | public | public var textMeMessageColor:UIColor = .black |
+| PooToolsSource/MessageKit/PTChatConfig.swift:378 | var | public | public var textMeMessageFont:UIFont = .appfont(size: 15) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:380 | var | public | public var textOtherMessageColor:UIColor = .black |
+| PooToolsSource/MessageKit/PTChatConfig.swift:382 | var | public | public var textOtherMessageFont:UIFont = .appfont(size: 15) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:384 | var | public | public var textOwnerContentEdges:UIEdgeInsets = UIEdgeInsets(top: 20, left: 10, bottom: 20, right: 15) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:386 | var | public | public var textOtherContentEdges:UIEdgeInsets = UIEdgeInsets(top: 20, left: 15, bottom: 20, right: 15) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:388 | var | public | public var textLineSpace:CGFloat = 2 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:390 | var | public | @PTClampedPropertyWrapper(range:38...88) public var contentBaseHeight: CGFloat = 38 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:392 | var | public | public var hashtagColor:DynamicColor = .systemBlue |
+| PooToolsSource/MessageKit/PTChatConfig.swift:393 | var | public | public var hashtagSelectedColor:DynamicColor = .systemBlue |
+| PooToolsSource/MessageKit/PTChatConfig.swift:395 | var | public | public var chinaCellPhoneColor:DynamicColor = .BurntOrangeColor |
+| PooToolsSource/MessageKit/PTChatConfig.swift:396 | var | public | public var chinaCellPhoneSelectedColor:DynamicColor = .BurntOrangeColor |
+| PooToolsSource/MessageKit/PTChatConfig.swift:398 | var | public | public var urlColor:DynamicColor = .SteelBlueColor |
+| PooToolsSource/MessageKit/PTChatConfig.swift:399 | var | public | public var urlSelectedColor:DynamicColor = .SteelBlueColor |
+| PooToolsSource/MessageKit/PTChatConfig.swift:401 | var | public | public var mentionColor:DynamicColor = .systemRed |
+| PooToolsSource/MessageKit/PTChatConfig.swift:402 | var | public | public var mentionSelectedColor:DynamicColor = .systemRed |
+| PooToolsSource/MessageKit/PTChatConfig.swift:404 | var | public | public var customerTagModels:[PTMessageTextCustomAttTagModel] = [] |
+| PooToolsSource/MessageKit/PTChatConfig.swift:408 | var | public | @PTClampedPropertyWrapper(range:88...200) public var imageMessageImageWidth: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:410 | var | public | @PTClampedPropertyWrapper(range:88...200) public var imageMessageImageHeight: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:412 | var | public | @PTClampedPropertyWrapper(range:0...100) public var imageMessageImageCorner: CGFloat = 5 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:414 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mediaMessageVideoWidth: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:416 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mediaMessageVideoHeight: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:417 | var | public | public var mediaPlayButton:UIImage = "▶️".emojiToImage(emojiFont: .appfont(size: 40)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:418 | var | public | public var mediaDownloadImage:UIImage = "⏬️".emojiToImage(emojiFont: .appfont(size: 40)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:419 | var | public | public var mediaDownloadPauseImage:UIImage = "🔁".emojiToImage(emojiFont: .appfont(size: 40)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:420 | var | public | public var mediaPlayButtonSize:CGSize = .init(width: 34, height: 34) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:424 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mapMessageImageWidth: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:426 | var | public | @PTClampedPropertyWrapper(range:88...200) public var mapMessageImageHeight: CGFloat = 200 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:428 | var | public | @PTClampedPropertyWrapper(range:0...100) public var mapMessageImageCorner: CGFloat = 5 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:430 | var | public | public var showBuilding:Bool = true |
+| PooToolsSource/MessageKit/PTChatConfig.swift:432 | var | public | public var span:MKCoordinateSpan = MKCoordinateSpan(latitudeDelta: 0, longitudeDelta: 0) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:434 | var | public | public var showsPointsOfInterest: Bool = false |
+| PooToolsSource/MessageKit/PTChatConfig.swift:436 | var | public | public var mapCellPinImage:UIImage = "🧭".emojiToImage(emojiFont: .appfont(size: 40)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:440 | var | public | @PTClampedPropertyWrapper(range:150...250) public var audioMessageImageWidth: CGFloat = 250 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:442 | var | public | public var playButtonImage:UIImage = UIImage(.play).withTintColor(.systemBlue) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:444 | var | public | public var pauseButtonImage:UIImage = UIImage(.pause).withTintColor(.systemBlue) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:446 | var | public | public var durationFont:UIFont = .appfont(size: 14) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:448 | var | public | public var durationColor:UIColor = .systemBlue |
+| PooToolsSource/MessageKit/PTChatConfig.swift:450 | var | public | public var progressColor:UIColor = .systemBlue |
+| PooToolsSource/MessageKit/PTChatConfig.swift:453 | var | public | public var dotColor:UIColor = .lightGray |
+| PooToolsSource/MessageKit/PTChatConfig.swift:456 | var | public | public var fileNameFont:UIFont = .appfont(size: 18,bold: true) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:457 | var | public | public var fileNameColor:UIColor = .black |
+| PooToolsSource/MessageKit/PTChatConfig.swift:458 | var | public | public var fileSizeFont:UIFont = .appfont(size: 13) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:459 | var | public | public var fileSizeColor:UIColor = .lightGray |
+| PooToolsSource/MessageKit/PTChatConfig.swift:460 | var | public | @PTClampedPropertyWrapper(range:0...15) public var fileContentSpace: CGFloat = 2 |
+| PooToolsSource/MessageKit/PTChatConfig.swift:461 | var | public | public var fileImage:UIImage = "📁".emojiToImage(emojiFont: .appfont(size: 40)) |
+| PooToolsSource/MessageKit/PTChatConfig.swift:462 | var | public | public var yesterDayName:String = "昨天" |
 | PooToolsSource/MessageKit/PTChatFileCell.swift:18 | class | public | public class PTChatFileCell: PTChatBaseCell { |
-| PooToolsSource/MessageKit/PTChatFileCell.swift:27 | var | public | public var cellModel: PTChatListModel! { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:13 | enum | public | public enum PTChatMessageType: Int { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:24 | enum | public | public enum PTChatMessageStatus: Int { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:34 | class | open | open class PTChatListModel { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:39 | var | public | public var messageTimeStamp:TimeInterval = 0 |
-| PooToolsSource/MessageKit/PTChatListModel.swift:41 | var | public | public var msgId:String = "" |
-| PooToolsSource/MessageKit/PTChatListModel.swift:42 | var | public | public var messageType:PTChatMessageType = .Text |
-| PooToolsSource/MessageKit/PTChatListModel.swift:44 | var | public | public var creatorId:String = "" |
-| PooToolsSource/MessageKit/PTChatListModel.swift:46 | var | public | public var msgContent:Any? |
-| PooToolsSource/MessageKit/PTChatListModel.swift:48 | var | public | public var senderCover:String = "" |
-| PooToolsSource/MessageKit/PTChatListModel.swift:50 | var | public | public var messageStatus:PTChatMessageStatus = .Arrived |
-| PooToolsSource/MessageKit/PTChatListModel.swift:52 | var | public | public var senderName:String = "" |
-| PooToolsSource/MessageKit/PTChatListModel.swift:54 | var | public | public var belongToMe: Bool { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:60 | var | public | public var customerCellId:String = "" |
-| PooToolsSource/MessageKit/PTChatListModel.swift:62 | var | public | public var isRead:Bool = false |
-| PooToolsSource/MessageKit/PTChatListModel.swift:64 | var | public | public var msgExten:Any? |
-| PooToolsSource/MessageKit/PTChatListModel.swift:66 | init | public | public init() { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:70 | init | public | public init(diffIdentifier: String) { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:76 | var | public | public var diffId: String { |
-| PooToolsSource/MessageKit/PTChatListModel.swift:86 | var | public | public var diffHash: Int { |
+| PooToolsSource/MessageKit/PTChatFileCell.swift:68 | var | public | public var cellModel: PTChatListModel! { |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:8 | struct | public | public struct PTChatLayoutCacheKey: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:9 | let | public | public let content: String |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:10 | let | public | public let contentVersion: UInt64 |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:11 | let | public | public let width: CGFloat |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:12 | let | public | public let font: String |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:13 | let | public | public let localeIdentifier: String |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:16 | init | public | public init(content: String, contentVersion: UInt64, width: CGFloat, font: String, localeIdentifier: String) { |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:25 | struct | public | public struct PTChatLayoutContext { |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:26 | let | public | public let containerWidth: CGFloat |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:27 | let | public | public let visibleRect: CGRect |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:28 | let | public | public let layoutDirection: UIUserInterfaceLayoutDirection |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:29 | let | public | public let contentSizeCategory: UIContentSizeCategory |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:30 | let | public | public let configurationRevision: UInt64 |
+| PooToolsSource/MessageKit/PTChatLayoutMetrics.swift:34 | init | public | public init(containerWidth: CGFloat, visibleRect: CGRect, layoutDirection: UIUserInterfaceLayoutDirection, contentSizeCategory: UIContentSizeCategory, configurationRevision: UInt64) { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:13 | enum | public | public enum PTChatMessageType: Int, Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:24 | enum | public | public enum PTChatMessageStatus: Int, Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:31 | enum | public | @objc public enum PTChatReadStatus: Int, Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:38 | struct | public | public struct PTChatReadReceipt: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:39 | var | public | public var status: PTChatReadStatus |
+| PooToolsSource/MessageKit/PTChatListModel.swift:40 | var | public | public var readAt: TimeInterval? |
+| PooToolsSource/MessageKit/PTChatListModel.swift:41 | var | public | public var version: UInt64? |
+| PooToolsSource/MessageKit/PTChatListModel.swift:42 | var | public | public var readCount: Int? |
+| PooToolsSource/MessageKit/PTChatListModel.swift:43 | var | public | public var recipientCount: Int? |
+| PooToolsSource/MessageKit/PTChatListModel.swift:47 | init | public | public init(status: PTChatReadStatus, readAt: TimeInterval? = nil, version: UInt64? = nil, readCount: Int? = nil, recipientCount: Int? = nil) { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:59 | enum | public | @objc public enum PTChatDeliveryStatus: Int, Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:67 | class | open | open class PTChatListModel { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:73 | var | public | public var localIdentity: String { storedDiffIdentifier } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:90 | var | public | public var stateSnapshot: PTChatMessageStateSnapshot { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:110 | func | public | public func invalidateContent() { contentChanged() } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:112 | var | public | public var deliveryStatus: PTChatDeliveryStatus = .unknown { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:116 | var | public | public var readReceipt = PTChatReadReceipt(status: .unknown) { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:124 | var | public | public var readStatus: PTChatReadStatus { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:135 | func | public | public func applyReadReceipt(_ incoming: PTChatReadReceipt, authoritative: Bool = false) -> Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:158 | func | public | public func applyStateChange(_ change: PTChatStateChange) -> Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:177 | func | public | public func isOutgoing(ownerId: String) -> Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:181 | var | public | public var supportsReadReceipt: Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:186 | var | public | public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:188 | var | public | public var conversationID: String = "" { didSet { if oldValue != conversationID { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:190 | var | public | public var msgId:String = "" { didSet { if oldValue != msgId { contentChanged(); externalIdentityChanged(from: oldValue) } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:192 | var | public | public var serverID: String { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:197 | var | public | public var localID: String { localIdentity } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:198 | var | public | public var attempt: UInt64 { sendAttempt } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:199 | var | public | public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:201 | var | public | public var creatorId:String = "" { didSet { if oldValue != creatorId { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:203 | var | public | public var msgContent:Any? { didSet { contentChanged() } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:205 | var | public | public var senderCover:String = "" { didSet { if oldValue != senderCover { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:207 | var | public | public var messageStatus:PTChatMessageStatus = .Arrived { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:218 | func | public | public func beginSendAttempt(at timestamp: TimeInterval = Date().timeIntervalSince1970) -> UInt64 { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:227 | func | public | public func applySendStatus(_ status: PTChatMessageStatus, attempt: UInt64) -> Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:240 | func | public | public func applyRemoteSendStatus(_ status: PTChatMessageStatus, attempt: UInt64, timestamp: TimeInterval? = nil) -> Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:267 | var | public | public var senderName:String = "" { didSet { if oldValue != senderName { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:269 | var | public | public var belongToMe: Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:275 | var | public | public var customerCellId:String = "" { didSet { if oldValue != customerCellId { contentChanged() } } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:277 | var | public | public var isRead:Bool { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:282 | var | public | public var msgExten:Any? { didSet { contentChanged() } } |
+| PooToolsSource/MessageKit/PTChatListModel.swift:284 | var | public | public var customMessageType: String? { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:288 | var | public | public var attachmentValue: PTChatAttachmentValue? { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:292 | init | public | public init() { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:296 | init | public | public init(diffIdentifier: String) { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:321 | func | public | public func valueSnapshot(source: PTChatMessageValueSource = .live, sequence: UInt64 = 0) -> PTChatMessageValue { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:338 | var | public | public var diffId: String { |
+| PooToolsSource/MessageKit/PTChatListModel.swift:348 | var | public | public var diffHash: Int { |
 | PooToolsSource/MessageKit/PTChatMapCell.swift:16 | class | public | public class PTChatMapCell: PTChatBaseCell { |
-| PooToolsSource/MessageKit/PTChatMapCell.swift:22 | var | public | public var cellModel:PTChatListModel! { |
+| PooToolsSource/MessageKit/PTChatMapCell.swift:30 | var | public | public var cellModel:PTChatListModel! { |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:19 | class | public | public class PTChatMediaCell: PTChatBaseCell { |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:22 | var | public | public var videoCacheURL:URL? = nil |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:23 | var | public | public var loadMediaURL:URL? = nil |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:24 | var | public | public var needLoadVideo:Bool = false |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:26 | var | public | public var mediaPlayButtonTapCallback:PTActionTask? |
 | PooToolsSource/MessageKit/PTChatMediaCell.swift:27 | var | public | public var mediaDownloadFinishCallback:PTActionTask? |
-| PooToolsSource/MessageKit/PTChatMediaCell.swift:32 | var | public | public var cellModel: PTChatListModel! { |
-| PooToolsSource/MessageKit/PTChatMediaCell.swift:104 | var | public | public var isImage:Bool { |
-| PooToolsSource/MessageKit/PTChatMediaCell.swift:310 | func | public | public func mediaDownloadFunction(urlReal:URL) { |
+| PooToolsSource/MessageKit/PTChatMediaCell.swift:36 | var | public | public var cellModel: PTChatListModel! { |
+| PooToolsSource/MessageKit/PTChatMediaCell.swift:119 | var | public | public var isImage: Bool { !chatConfiguration.isVideoContent(cellModel?.msgContent) } |
+| PooToolsSource/MessageKit/PTChatMediaCell.swift:302 | func | public | public func mediaDownloadFunction(urlReal:URL) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:5 | struct | public | public struct PTChatMessageIdentity: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:6 | let | public | public let localID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:7 | let | public | public let serverID: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:8 | let | public | public let timestamp: TimeInterval |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:9 | let | public | public let conversationID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:10 | let | public | public let attempt: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:13 | init | public | public init(localID: String, serverID: String? = nil, timestamp: TimeInterval = 0, conversationID: String = "", attempt: UInt64 = 0) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:22 | var | public | public var stableID: String { localID.isEmpty ? (serverID ?? "") : localID } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:23 | var | public | public var isValid: Bool { !stableID.isEmpty } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:26 | enum | public | public enum PTChatMessageValueSource: Int, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:32 | struct | public | public struct PTChatMessageValue: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:33 | let | public | public let identity: PTChatMessageIdentity |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:34 | var | public | public var messageType: PTChatMessageType |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:35 | var | public | public var sendStatus: PTChatMessageStatus |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:36 | var | public | public var deliveryStatus: PTChatDeliveryStatus |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:37 | var | public | public var receipt: PTChatReadReceipt |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:38 | var | public | public var contentFingerprint: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:39 | var | public | public var contentVersion: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:40 | var | public | public var source: PTChatMessageValueSource |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:41 | var | public | public var sequence: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:42 | var | public | public var attachment: PTChatAttachmentValue? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:53 | init | public | public init(identity: PTChatMessageIdentity, messageType: PTChatMessageType = .Text, sendStatus: PTChatMessageStatus = .Arrived, deliveryStatus: PTChatDeliveryStatus = .unknown, receipt: PTChatReadReceipt = .init(status: .unknown), contentFingerprint: String? = nil, contentVersion: UInt64 = 0, source: PTChatMessageValueSource = .history, sequence: UInt64 = 0, attachment: PTChatAttachmentValue? = nil) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:67 | struct | public | public struct PTChatAttachmentValue: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:68 | let | public | public let remoteID: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:69 | let | public | public let remoteURL: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:70 | let | public | public let remoteFileName: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:71 | let | public | public let remoteByteCount: Int64? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:72 | let | public | public let localPath: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:76 | init | public | public init(remoteID: String? = nil, remoteURL: String? = nil, remoteFileName: String? = nil, remoteByteCount: Int64? = nil, localPath: String? = nil) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:92 | func | public | public func merging(remote: PTChatAttachmentValue) -> PTChatAttachmentValue { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:101 | enum | public | public enum PTChatIdentityConflictKind: Int, Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:110 | struct | public | public struct PTChatIdentityConflict: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:111 | let | public | public let kind: PTChatIdentityConflictKind |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:112 | let | public | public let count: Int |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:114 | init | public | public init(kind: PTChatIdentityConflictKind, count: Int = 1) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:120 | struct | public | public struct PTChatIdentityDiagnostics: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:125 | init | public | public init() {} |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:138 | struct | public | public struct PTChatMessageMergeResult: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:139 | let | public | public let messages: [PTChatMessageValue] |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:140 | let | public | public let conflicts: [PTChatIdentityConflict] |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:141 | let | public | public let ignored: Int |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:143 | init | public | public init(messages: [PTChatMessageValue], conflicts: [PTChatIdentityConflict] = [], ignored: Int = 0) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:150 | enum | public | public enum PTChatMessageMergeOrder: Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:157 | enum | public | public enum PTChatMessageMerger { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:289 | struct | public | public struct PTChatPageToken: RawRepresentable, Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:290 | let | public | public let rawValue: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:291 | init | public | public init(rawValue: String) { self.rawValue = rawValue } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:292 | init | public | public init(_ rawValue: String) { self.init(rawValue: rawValue) } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:293 | var | public | public var isEmpty: Bool { rawValue.isEmpty } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:296 | struct | public | public struct PTChatPageRequest: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:297 | let | public | public let conversationID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:298 | let | public | public let pageToken: PTChatPageToken? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:299 | let | public | public let limit: Int? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:301 | init | public | public init(conversationID: String, pageToken: PTChatPageToken? = nil, limit: Int? = nil) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:308 | struct | public | public struct PTChatMessagePage: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:309 | let | public | public let requestToken: PTChatPageToken? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:310 | let | public | public let messages: [PTChatMessageValue] |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:311 | let | public | public let nextToken: PTChatPageToken? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:312 | let | public | public let hasMore: Bool |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:315 | init | public | public init(requestToken: PTChatPageToken? = nil, messages: [PTChatMessageValue], nextToken: PTChatPageToken? = nil, hasMore: Bool) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:323 | enum | public | public enum PTChatMessagePersistenceError: Error, Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:331 | enum | public | public enum PTChatMessageTransactionOperation: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:336 | struct | public | public struct PTChatMessageTransaction: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:337 | let | public | public let operations: [PTChatMessageTransactionOperation] |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:338 | init | public | public init(operations: [PTChatMessageTransactionOperation]) { self.operations = operations } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:341 | struct | public | public struct PTChatMessageTransactionResult: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:342 | let | public | public let changed: Int |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:343 | let | public | public let messages: [PTChatMessageValue] |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:344 | init | public | public init(changed: Int, messages: [PTChatMessageValue]) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:353 | protocol | public | public protocol PTChatMessagePersistence: Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:359 | actor | public | public actor PTInMemoryChatMessagePersistence: PTChatMessagePersistence { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:364 | init | public | public init(messages: [PTChatMessageValue] = []) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:368 | func | public | public func fetchPage(_ request: PTChatPageRequest) async throws -> PTChatMessagePage { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:391 | func | public | public func perform(_ transaction: PTChatMessageTransaction) async throws -> PTChatMessageTransactionResult { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:408 | func | public | public func snapshot() -> [PTChatMessageValue] { messages } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:411 | struct | public | public struct PTChatCustomMessageTypeID: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:412 | let | public | public let rawValue: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:413 | init | public | public init(rawValue: String) { self.rawValue = rawValue } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:414 | init | public | public init(stringLiteral value: String) { self.rawValue = value } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:417 | struct | public | public struct PTChatCustomMessageContext: Hashable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:418 | let | public | public let stableID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:419 | let | public | public let scopeID: UUID |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:420 | let | public | public let bindingGeneration: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:421 | let | public | public let typeID: PTChatCustomMessageTypeID |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:424 | init | public | public init(stableID: String, scopeID: UUID, bindingGeneration: UInt64, typeID: PTChatCustomMessageTypeID) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:432 | enum | public | public enum PTChatCustomMessageRegistrationResult: Int, Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:437 | class | public | public final class PTChatCustomMessageRegistry { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:438 | struct | public | public struct Registration: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:439 | let | public | public let typeID: PTChatCustomMessageTypeID |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:440 | let | public | public let cellIdentifier: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:441 | init | public | public init(typeID: PTChatCustomMessageTypeID, cellIdentifier: String) { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:449 | init | public | public init() {} |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:452 | func | public | public func register(typeID: PTChatCustomMessageTypeID, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:463 | func | public | public func register(typeID: String, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:467 | func | public | public func registration(for typeID: PTChatCustomMessageTypeID) -> Registration? { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:471 | func | public | public func registration(for typeID: String) -> Registration? { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:475 | func | public | public func removeAll() { registrations.removeAll() } |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:479 | struct | public | public struct PTChatMessageStateSnapshot: Equatable, Sendable { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:480 | let | public | public let identity: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:481 | let | public | public let localIdentity: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:482 | let | public | public let messageID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:483 | let | public | public let serverID: String? |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:484 | let | public | public let conversationID: String |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:485 | let | public | public let messageType: PTChatMessageType |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:486 | let | public | public let sendStatus: PTChatMessageStatus |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:487 | let | public | public let deliveryStatus: PTChatDeliveryStatus |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:488 | let | public | public let receipt: PTChatReadReceipt |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:489 | let | public | public let attempt: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:490 | let | public | public let contentRevision: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:491 | let | public | public let stateRevision: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:492 | let | public | public let layoutRevision: UInt64 |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:493 | let | public | public let timestamp: TimeInterval |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:500 | init | public | public init(identity: String, localIdentity: String, messageID: String, messageType: PTChatMessageType, sendStatus: PTChatMessageStatus, deliveryStatus: PTChatDeliveryStatus, receipt: PTChatReadReceipt, attempt: UInt64, contentRevision: UInt64, stateRevision: UInt64, layoutRevision: UInt64, timestamp: TimeInterval, serverID: String? = nil, conversationID: String = "") { |
+| PooToolsSource/MessageKit/PTChatMessageStore.swift:518 | enum | public | @objc public enum PTChatIdentityBindingResult: Int { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:5 | class | public | public final class PTChatResourceBudget { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:7 | let | public | public let maximumCost: Int |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:12 | init | public | public init(maximumCost: Int) { self.maximumCost = max(1, maximumCost) } |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:14 | func | public | public func reserve(cost: Int) -> UUID? { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:25 | func | public | public func release(_ lease: UUID?) -> Bool { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:31 | func | public | public func releaseAll() { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:38 | class | public | public final class PTChatAttachmentResourceRegistry { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:39 | struct | public | public struct Descriptor: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:40 | let | public | public let identifier: String |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:41 | let | public | public let cost: Int |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:42 | init | public | public init(identifier: String, cost: Int) { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:48 | let | public | public let budget: PTChatResourceBudget |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:52 | init | public | public init(budget: PTChatResourceBudget) { self.budget = budget } |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:55 | func | public | public func register(identifier: String, cost: Int) -> Bool { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:63 | func | public | public func descriptor(for identifier: String) -> Descriptor? { descriptors[identifier] } |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:66 | func | public | public func acquire(identifier: String) -> UUID? { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:74 | func | public | public func release(_ handle: UUID?) -> Bool { |
+| PooToolsSource/MessageKit/PTChatResourceBroker.swift:81 | enum | public | @objc public enum PTChatResourceState: Int, Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:3 | enum | public | public enum PTChatMessageWindowPolicy: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:8 | var | public | public var maximum: Int? { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:16 | struct | public | public struct PTChatMessageAnchor: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:17 | let | public | public let stableID: String |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:18 | let | public | public let offset: Double |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:19 | init | public | public init(stableID: String, offset: Double = 0) { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:25 | struct | public | public struct PTChatMessageWindowPlan: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:26 | let | public | public let retained: [PTChatMessageValue] |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:27 | let | public | public let dropped: [PTChatMessageValue] |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:28 | let | public | public let anchor: PTChatMessageAnchor? |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:30 | init | public | public init(retained: [PTChatMessageValue], dropped: [PTChatMessageValue], anchor: PTChatMessageAnchor?) { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:39 | enum | public | public enum PTChatMessageWindowPlanner { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:63 | struct | public | public struct PTChatReconnectEvent: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:64 | let | public | public let identity: PTChatMessageIdentity |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:65 | let | public | public let source: PTChatMessageValueSource |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:66 | let | public | public let terminal: Bool |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:67 | init | public | public init(identity: PTChatMessageIdentity, source: PTChatMessageValueSource, terminal: Bool = false) { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:74 | struct | public | public struct PTChatReconnectAdmission: Sendable, Equatable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:75 | let | public | public let accepted: [PTChatReconnectEvent] |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:76 | let | public | public let requestCatchUp: Bool |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:77 | let | public | public let ignored: Int |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:78 | init | public | public init(accepted: [PTChatReconnectEvent], requestCatchUp: Bool, ignored: Int) { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:87 | enum | public | public enum PTChatReconnectAdmissionPolicy { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:111 | enum | public | public enum PTChatStateChange: Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:117 | struct | public | public struct PTChatStateMutation: Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:118 | let | public | public let identity: String |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:119 | let | public | public let change: PTChatStateChange |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:120 | init | public | public init(identity: String, change: PTChatStateChange) { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:126 | enum | public | public enum PTChatMutationOutcome: Int, Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:130 | struct | public | public struct PTChatStateTransactionResult: Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:131 | let | public | public let outcomes: [PTChatMutationOutcome] |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:132 | let | public | public let changedIdentities: Set<String> |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:133 | let | public | public let layoutChanged: Bool |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:136 | enum | public | public enum PTChatDiagnosticEvent: Sendable { |
+| PooToolsSource/MessageKit/PTChatStateTransaction.swift:149 | struct | public | public struct PTChatDiagnosticsSnapshot: Sendable { |
 | PooToolsSource/MessageKit/PTChatSystemMessageCell.swift:18 | class | public | public class PTChatSystemMessageCell: PTBaseNormalCell { |
-| PooToolsSource/MessageKit/PTChatSystemMessageCell.swift:21 | var | public | public var cellModel:PTChatListModel! { |
+| PooToolsSource/MessageKit/PTChatSystemMessageCell.swift:20 | var | public | public var chatConfiguration: PTChatConfig = .share |
+| PooToolsSource/MessageKit/PTChatSystemMessageCell.swift:22 | var | public | public var cellModel:PTChatListModel! { |
 | PooToolsSource/MessageKit/PTChatTextCell.swift:18 | typealias | public | public typealias PTAttLabelCallBack = (String) -> Void |
 | PooToolsSource/MessageKit/PTChatTextCell.swift:21 | class | public | public class PTChatTextCell: PTChatBaseCell { |
 | PooToolsSource/MessageKit/PTChatTextCell.swift:24 | var | public | public var hashtagCallback: PTAttLabelCallBack? |
@@ -5088,12 +5588,12 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/MessageKit/PTChatTypingIndicator.swift:45 | var | public | public var bounceAnimationLayer: CABasicAnimation { |
 | PooToolsSource/MessageKit/PTChatTypingIndicator.swift:56 | var | public | public var opacityAnimationLayer: CABasicAnimation { |
 | PooToolsSource/MessageKit/PTChatTypingIndicator.swift:73 | func | public | public func startAnimating() { |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:100 | func | public | public func stopAnimating() { |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:113 | var | public | public var bounceOffset: CGFloat = 2.5 |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:116 | var | public | public var isBounceEnabled = false |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:119 | var | public | public var isFadeEnabled = true |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:126 | let | public | public let stackView = UIStackView() |
-| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:128 | let | public | public let dots: [PTChatBubbleCircle] = { |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:101 | func | public | public func stopAnimating() { |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:114 | var | public | public var bounceOffset: CGFloat = 2.5 |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:117 | var | public | public var isBounceEnabled = false |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:120 | var | public | public var isFadeEnabled = true |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:127 | let | public | public let stackView = UIStackView() |
+| PooToolsSource/MessageKit/PTChatTypingIndicator.swift:129 | let | public | public let dots: [PTChatBubbleCircle] = { |
 | PooToolsSource/MessageKit/PTChatTypingIndicatorCell.swift:14 | class | public | public class PTChatTypingIndicatorCell: PTBaseNormalCell { |
 | PooToolsSource/MessageKit/PTChatTypingIndicatorCell.swift:17 | var | public | public var insets = UIEdgeInsets(top: 15, left: 0, bottom: 0, right: 0) |
 | PooToolsSource/MessageKit/PTChatTypingIndicatorCell.swift:19 | let | public | public let typingBubble = PTChatTypingBubble() |
@@ -5104,32 +5604,135 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/MessageKit/PTChatView.swift:19 | typealias | public | public typealias PTAttCellCallBack = (String,IndexPath,PTChatListModel) -> Void |
 | PooToolsSource/MessageKit/PTChatView.swift:20 | typealias | public | public typealias PTCellMenuItemsHandler = (_ cellId:String) -> [String]? |
 | PooToolsSource/MessageKit/PTChatView.swift:21 | typealias | public | public typealias PTCellMenuItemsTapCallBack = (_ indexPath:IndexPath,_ cellModel:PTChatListModel,_ itemName:String,_ itemIndex:Int) -> Void |
-| PooToolsSource/MessageKit/PTChatView.swift:25 | class | public | public class PTChatView: UIView { |
-| PooToolsSource/MessageKit/PTChatView.swift:31 | var | public | public var chatDataArr:[PTChatListModel] = [PTChatListModel]() |
-| PooToolsSource/MessageKit/PTChatView.swift:33 | var | public | public var resendMessageHandler:PTChatHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:35 | var | public | public var headerLoadReadyHandler:PTActionTask? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:39 | var | public | public var tapMessageHandler:PTChatHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:41 | var | public | public var userIconTapHandler:PTChatHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:44 | var | public | public var customerCellHandler:PTChatCellHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:46 | var | public | public var customerCellHeightHandler:PTChatCustomerCellHeightHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:48 | var | public | public var attCellUrlTapCallBack:PTAttCellCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:49 | var | public | public var attCellChinaPhoneTapCallBack:PTAttCellCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:50 | var | public | public var attCellHashtagTapCallBack:PTAttCellCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:51 | var | public | public var attCellMentionTapCallBack:PTAttCellCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:52 | var | public | public var attCellCustomTapCallBack:PTAttCellCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:53 | var | public | public var messageDownloadedHandler:PTChatHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:56 | var | public | public var cellMenuItemsHandler:PTCellMenuItemsHandler? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:57 | var | public | public var cellMenuItemsTapCallBack:PTCellMenuItemsTapCallBack? = nil |
-| PooToolsSource/MessageKit/PTChatView.swift:59 | var | public | public var listTopOffset:CGFloat = 0 { |
-| PooToolsSource/MessageKit/PTChatView.swift:65 | var | public | public var listBottomOffset:CGFloat = 0 { |
-| PooToolsSource/MessageKit/PTChatView.swift:373 | func | public | public func chatRegisterClass(classs:[String:PTChatBaseCell.Type]) { |
-| PooToolsSource/MessageKit/PTChatView.swift:414 | func | public | public func viewReloadData(loadFinish:PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:23 | enum | public | @objc public enum PTChatScrollPolicy: Int { |
+| PooToolsSource/MessageKit/PTChatView.swift:27 | struct | public | public struct PTChatReceiptBatchResult: Sendable { |
+| PooToolsSource/MessageKit/PTChatView.swift:35 | enum | public | @objc public enum PTChatPaginationState: Int { |
+| PooToolsSource/MessageKit/PTChatView.swift:40 | struct | public | public struct PTChatVisibleMessage { |
+| PooToolsSource/MessageKit/PTChatView.swift:41 | let | public | public let identity: String |
+| PooToolsSource/MessageKit/PTChatView.swift:42 | let | public | public let messageId: String |
+| PooToolsSource/MessageKit/PTChatView.swift:43 | let | public | public let visibleFraction: CGFloat |
+| PooToolsSource/MessageKit/PTChatView.swift:48 | class | public | public class PTChatView: UIView { |
+| PooToolsSource/MessageKit/PTChatView.swift:59 | var | public | @nonobjc public var diagnosticHandler: ((PTChatDiagnosticEvent) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:60 | var | public | @nonobjc public var currentStateScope: UUID { stateScope } |
+| PooToolsSource/MessageKit/PTChatView.swift:61 | func | public | public func resetDiagnostics() { diagnostics = PTChatDiagnosticsSnapshot(); configuration.resetMeasurementDiagnostics() } |
+| PooToolsSource/MessageKit/PTChatView.swift:72 | var | public | public var chatDataArr:[PTChatListModel] = [PTChatListModel]() { |
+| PooToolsSource/MessageKit/PTChatView.swift:80 | var | public | public var scrollPolicy: PTChatScrollPolicy = .callerControlled |
+| PooToolsSource/MessageKit/PTChatView.swift:81 | var | public | public var paginationEnabled = false |
+| PooToolsSource/MessageKit/PTChatView.swift:90 | var | public | public var visibilityEnabled = false { didSet { refreshVisibleMessages() } } |
+| PooToolsSource/MessageKit/PTChatView.swift:91 | var | public | public var visibilityActive = true { didSet { refreshVisibleMessages() } } |
+| PooToolsSource/MessageKit/PTChatView.swift:92 | var | public | public var minimumVisibleFraction: CGFloat = 0.5 |
+| PooToolsSource/MessageKit/PTChatView.swift:93 | var | public | public var minimumVisibleDuration: TimeInterval = 0.3 |
+| PooToolsSource/MessageKit/PTChatView.swift:94 | var | public | @nonobjc public var visibilityFilter: ((PTChatListModel) -> Bool)? |
+| PooToolsSource/MessageKit/PTChatView.swift:95 | var | public | @nonobjc public var visibleMessagesHandler: (([PTChatVisibleMessage]) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:96 | var | public | @nonobjc public var visibleMessageSetChanged: ((Set<String>) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:97 | var | public | @nonobjc public var sendTimeoutHandler: ((PTChatListModel) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:98 | var | public | @nonobjc public var duplicateIdentityHandler: ((String) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:100 | let | public | @nonobjc public let customMessageRegistry = PTChatCustomMessageRegistry() |
+| PooToolsSource/MessageKit/PTChatView.swift:102 | var | public | public var messageWindowPolicy: PTChatMessageWindowPolicy = .unbounded |
+| PooToolsSource/MessageKit/PTChatView.swift:103 | var | public | @nonobjc public var messageWindowReadback: ((PTChatMessageWindowPlan) -> Void)? |
+| PooToolsSource/MessageKit/PTChatView.swift:115 | var | public | public var resendMessageHandler:PTChatHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:117 | var | public | public var headerLoadReadyHandler:PTActionTask? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:121 | var | public | public var tapMessageHandler:PTChatHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:123 | var | public | public var userIconTapHandler:PTChatHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:126 | var | public | public var customerCellHandler:PTChatCellHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:128 | var | public | public var customerCellHeightHandler:PTChatCustomerCellHeightHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:130 | var | public | public var customerCellContentHeightHandler: PTChatCustomerCellHeightHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:132 | var | public | public var attCellUrlTapCallBack:PTAttCellCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:133 | var | public | public var attCellChinaPhoneTapCallBack:PTAttCellCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:134 | var | public | public var attCellHashtagTapCallBack:PTAttCellCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:135 | var | public | public var attCellMentionTapCallBack:PTAttCellCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:136 | var | public | public var attCellCustomTapCallBack:PTAttCellCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:137 | var | public | public var messageDownloadedHandler:PTChatHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:140 | var | public | public var cellMenuItemsHandler:PTCellMenuItemsHandler? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:141 | var | public | public var cellMenuItemsTapCallBack:PTCellMenuItemsTapCallBack? = nil |
+| PooToolsSource/MessageKit/PTChatView.swift:143 | var | public | public var listTopOffset:CGFloat = 0 { |
+| PooToolsSource/MessageKit/PTChatView.swift:149 | var | public | public var listBottomOffset:CGFloat = 0 { |
+| PooToolsSource/MessageKit/PTChatView.swift:417 | func | public | public func applyConfiguration(_ configuration: PTChatConfig) { |
+| PooToolsSource/MessageKit/PTChatView.swift:432 | func | public | public func beginPagination() -> NSNumber? { |
+| PooToolsSource/MessageKit/PTChatView.swift:437 | func | public | public func beginPagination(pageToken: PTChatPageToken?) -> NSNumber? { |
+| PooToolsSource/MessageKit/PTChatView.swift:455 | func | public | public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool, nextPageToken: PTChatPageToken? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:488 | func | public | public func cancelPagination() { |
+| PooToolsSource/MessageKit/PTChatView.swift:497 | var | public | public var currentPaginationGeneration: NSNumber { NSNumber(value: paginationGeneration) } |
+| PooToolsSource/MessageKit/PTChatView.swift:498 | var | public | @nonobjc public var currentPaginationPageToken: PTChatPageToken? { paginationPageToken } |
+| PooToolsSource/MessageKit/PTChatView.swift:501 | func | public | @nonobjc @discardableResult public func commitHistoryPage(_ page: PTChatMessagePage, generation: NSNumber, scope: UUID, completion: PTCollectionCallback? = nil) -> Bool { |
+| PooToolsSource/MessageKit/PTChatView.swift:519 | func | public | @nonobjc @discardableResult public func commitHistoryPage(_ messages: [PTChatListModel], generation: NSNumber, scope: UUID, hasMore: Bool, nextPageToken: PTChatPageToken? = nil, preservingPageToken: Bool = false, completion: PTCollectionCallback? = nil) -> Bool { |
+| PooToolsSource/MessageKit/PTChatView.swift:715 | func | public | public func chatRegisterClass(classs:[String:PTChatBaseCell.Type]) { |
+| PooToolsSource/MessageKit/PTChatView.swift:720 | func | public | public func registerCustomMessage(typeID: String, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult { |
+| PooToolsSource/MessageKit/PTChatView.swift:752 | func | public | @nonobjc public func customMessageContext(for identity: String) -> PTChatCustomMessageContext? { |
+| PooToolsSource/MessageKit/PTChatView.swift:836 | func | public | @discardableResult public func retryResource(identity: String) -> Bool { |
+| PooToolsSource/MessageKit/PTChatView.swift:853 | func | public | public func rescheduleSendTimeouts() { |
+| PooToolsSource/MessageKit/PTChatView.swift:892 | func | public | @nonobjc public func updateSendStatus(messageId: String, status: PTChatMessageStatus, attempt: UInt64) -> Bool { |
+| PooToolsSource/MessageKit/PTChatView.swift:915 | func | public | @nonobjc public func currentVisibleMessages() -> [PTChatVisibleMessage] { |
+| PooToolsSource/MessageKit/PTChatView.swift:949 | func | public | public func resetVisibilityTracking() { |
+| PooToolsSource/MessageKit/PTChatView.swift:957 | func | public | public func refreshVisibleMessages() { |
+| PooToolsSource/MessageKit/PTChatView.swift:1011 | func | public | @nonobjc public func appendMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1016 | func | public | @nonobjc public func prependMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1025 | func | public | @nonobjc public func replaceMessages(_ messages: [PTChatListModel], completion: PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1035 | func | public | @nonobjc public func messageWindowPlan(visibleIdentities: Set<String> = [], pendingIdentities: Set<String> = [], anchor: PTChatMessageAnchor? = nil) -> PTChatMessageWindowPlan { |
+| PooToolsSource/MessageKit/PTChatView.swift:1047 | func | public | @nonobjc public func removeMessage(identity: String, completion: PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1086 | func | public | public func message(withID id: String) -> PTChatListModel? { |
+| PooToolsSource/MessageKit/PTChatView.swift:1092 | func | public | public func message(withIdentity identity: String) -> PTChatListModel? { |
+| PooToolsSource/MessageKit/PTChatView.swift:1098 | func | public | public func message(withLocalIdentity identity: String) -> PTChatListModel? { |
+| PooToolsSource/MessageKit/PTChatView.swift:1108 | func | public | public func bindMessageID(identity: String, messageID: String) -> PTChatIdentityBindingResult { |
+| PooToolsSource/MessageKit/PTChatView.swift:1113 | func | public | @nonobjc public func messageStateSnapshots() -> [PTChatMessageStateSnapshot] { |
+| PooToolsSource/MessageKit/PTChatView.swift:1118 | var | public | @nonobjc public var messageIdentityDiagnostics: PTChatIdentityDiagnostics { |
+| PooToolsSource/MessageKit/PTChatView.swift:1125 | func | public | @nonobjc @discardableResult public func resetMessageScope() -> UUID { |
+| PooToolsSource/MessageKit/PTChatView.swift:1158 | func | public | @nonobjc public func applyStateTransaction(_ mutations: [PTChatStateMutation], scope: UUID? = nil) -> PTChatStateTransactionResult { |
+| PooToolsSource/MessageKit/PTChatView.swift:1217 | func | public | @nonobjc public func scheduleStateTransaction(_ mutations: [PTChatStateMutation], scope: UUID, completion: ((PTChatStateTransactionResult) -> Void)? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1261 | func | public | public func scheduleMessageReload(completion: PTCollectionCallback? = nil) { |
+| PooToolsSource/MessageKit/PTChatView.swift:1276 | func | public | @nonobjc public func updateReadStatus(messageId: String, status: PTChatReadStatus, readAt: TimeInterval? = nil) -> Bool { |
+| PooToolsSource/MessageKit/PTChatView.swift:1281 | func | public | @nonobjc public func updateReadStatus(messageIds: [String], status: PTChatReadStatus) -> Set<String> { |
+| PooToolsSource/MessageKit/PTChatView.swift:1290 | func | public | @nonobjc public func updateReadReceipts(_ receipts: [String: PTChatReadReceipt], authoritative: Bool = false) -> Set<String> { |
+| PooToolsSource/MessageKit/PTChatView.swift:1297 | func | public | @nonobjc public func applyReadReceipts(_ receipts: [String: PTChatReadReceipt], authoritative: Bool = false) -> PTChatReceiptBatchResult { |
+| PooToolsSource/MessageKit/PTChatView.swift:1348 | func | public | public func refreshReadStatusConfiguration() { |
+| PooToolsSource/MessageKit/PTChatView.swift:1362 | func | public | public func viewReloadData(loadFinish:PTCollectionCallback? = nil) { |
 | PooToolsSource/MessageKit/PTChatVoiceCell.swift:16 | class | public | public class PTChatVoiceCell: PTChatBaseCell { |
-| PooToolsSource/MessageKit/PTChatVoiceCell.swift:24 | var | public | public var cellModel:PTChatListModel! { |
-| PooToolsSource/MessageKit/PTChatVoiceCell.swift:260 | func | public | public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) { |
-| PooToolsSource/MessageKit/PTChatVoiceCell.swift:264 | func | public | public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?) { |
+| PooToolsSource/MessageKit/PTChatVoiceCell.swift:31 | var | public | public var cellModel:PTChatListModel! { |
+| PooToolsSource/MessageKit/PTChatVoiceCell.swift:340 | func | public | public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) { |
+| PooToolsSource/MessageKit/PTChatVoiceCell.swift:344 | func | public | public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?) { |
 | PooToolsSource/MicPermission/PTPermissionMic.swift:22 | class | public | public class PTPermissionMic: PTPermission { |
 | PooToolsSource/MicPermission/PTPermissionMic.swift:25 | var | open | open var usageDescriptionKey: String? { "NSMicrophoneUsageDescription" } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:7 | struct | public | public struct PTDeviceMotionVector: Codable, Hashable, Sendable { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:8 | let | public | public let x: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:9 | let | public | public let y: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:10 | let | public | public let z: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:11 | init | public | public init(x: Double, y: Double, z: Double) { self.x = x; self.y = y; self.z = z } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:14 | struct | public | public struct PTDeviceMotionQuaternion: Codable, Hashable, Sendable { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:15 | let | public | public let x: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:16 | let | public | public let y: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:17 | let | public | public let z: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:18 | let | public | public let w: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:19 | init | public | public init(x: Double, y: Double, z: Double, w: Double) { self.x = x; self.y = y; self.z = z; self.w = w } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:22 | var | public | public var normalized: Self { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:27 | var | public | public var inverse: Self { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:31 | func | public | public func multiplied(by other: Self) -> Self { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:39 | func | public | public func relative(to reference: Self) -> Self { reference.inverse.multiplied(by: self) } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:41 | var | public | public var eulerDegrees: PTDeviceMotionVector { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:50 | struct | public | public struct PTDeviceMotionConfiguration: Codable, Hashable, Sendable { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:52 | let | public | public let sampleRate: Double |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:53 | let | public | public let calibrateOnFirstSample: Bool |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:54 | let | public | public let stopInBackground: Bool |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:55 | init | public | public init(sampleRate: Double = 60, calibrateOnFirstSample: Bool = true, stopInBackground: Bool = true) { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:60 | var | public | public var isValid: Bool { sampleRate.isFinite && (1...120).contains(sampleRate) } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:63 | struct | public | public struct PTDeviceMotionSample: Codable, Hashable, Sendable { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:65 | let | public | public let timestamp: TimeInterval |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:67 | let | public | public let gravity: PTDeviceMotionVector |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:68 | let | public | public let userAcceleration: PTDeviceMotionVector |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:69 | let | public | public let rotationRate: PTDeviceMotionVector |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:70 | let | public | public let attitude: PTDeviceMotionQuaternion |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:71 | let | public | public let relativeAttitude: PTDeviceMotionQuaternion |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:72 | var | public | public var relativeEulerDegrees: PTDeviceMotionVector { relativeAttitude.eulerDegrees } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:76 | init | public | public init(timestamp: TimeInterval, gravity: PTDeviceMotionVector, userAcceleration: PTDeviceMotionVector, rotationRate: PTDeviceMotionVector, attitude: PTDeviceMotionQuaternion, relativeAttitude: PTDeviceMotionQuaternion) { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:86 | enum | public | public enum PTDeviceMotionSessionError: Error, LocalizedError, Sendable, Equatable { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:88 | var | public | public var errorDescription: String? { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:113 | class | public | public final class PTDeviceMotionSession { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:121 | var | public | public var isRunning: Bool { generation != nil } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:122 | var | public | public var isAvailable: Bool { sensor.manager.isDeviceMotionAvailable } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:124 | init | public | public init() {} |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:132 | func | public | public func start(configuration: PTDeviceMotionConfiguration = .init()) throws -> AsyncThrowingStream<PTDeviceMotionSample, Error> { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:199 | func | public | public func calibrateZeroPoint() { |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:205 | func | public | public func resetCalibration() { if isRunning { reference = .identity } } |
+| PooToolsSource/Motion/PTDeviceMotionSession.swift:207 | func | public | public func stop() { if let generation { finish(token: generation) } } |
 | PooToolsSource/Motion/PTMotion.swift:19 | enum | public | public enum PTMotionDataSource: String, Sendable { |
 | PooToolsSource/Motion/PTMotion.swift:25 | struct | public | public struct PTMotionData: Sendable { |
 | PooToolsSource/Motion/PTMotion.swift:26 | var | public | public var currentDataSource: PTMotionDataSource = .iphone |
@@ -5904,6 +6507,978 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsAppIntents/PTAppIntents.swift:65 | init | public | public init(routeID: String) { |
 | PooToolsSource/PToolsAppIntents/PTAppIntents.swift:69 | func | public | public func perform() async throws -> some IntentResult { |
 | PooToolsSource/PToolsAppIntents/PTAppIntents.swift:78 | struct | public | public struct PTAppShortcuts: AppShortcutsProvider { |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:11 | typealias | public | public typealias ActionType = Applications.AirLaunch.Action |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:13 | let | public | public let scheme = "airlaunch:" |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:14 | let | public | public let fallbackURL = "http://www.iosappdownload.org/download.php?boaID=846864" |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:15 | let | public | public let appStoreId = "993479740" |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/AirLaunch.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:11 | typealias | public | public typealias ActionType = Applications.AliExpress.Action |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:13 | let | public | public let scheme = "aliexpress:" |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:14 | let | public | public let fallbackURL = "http://www.aliexpress.com" |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:15 | let | public | public let appStoreId = "436672029" |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/AliExpress.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:11 | typealias | public | public typealias ActionType = Applications.AllCast.Action |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:13 | let | public | public let scheme = "allCast:" |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:14 | let | public | public let fallbackURL = "http://www.allcast.io" |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:15 | let | public | public let appStoreId = "943763227" |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/AllCast.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:11 | typealias | public | public typealias ActionType = Applications.AppleMaps.Action |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:13 | let | public | public let scheme = "maps:" |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/AppleMaps.swift:35 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:11 | typealias | public | public typealias ActionType = Applications.AppleWatch.Action |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:13 | let | public | public let scheme = "itms-watch:" |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/AppleWatch.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:11 | typealias | public | public typealias ActionType = Applications.Audible.Action |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:13 | let | public | public let scheme = "Audible:" |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:14 | let | public | public let fallbackURL = "http://www.audible.com/" |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:15 | let | public | public let appStoreId = "379693831" |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Audible.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:11 | typealias | public | public typealias ActionType = Applications.Ayah.Action |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:13 | let | public | public let scheme = "ayah:" |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:14 | let | public | public let fallbackURL = "http://ayahapp.com" |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:15 | let | public | public let appStoreId = "706037876" |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ayah.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:11 | typealias | public | public typealias ActionType = Applications.BNR.Action |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:13 | let | public | public let scheme = "bnr:" |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:14 | let | public | public let fallbackURL = "http://www.bnr.nl" |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:15 | let | public | public let appStoreId = "433128088" |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/BNR.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:11 | typealias | public | public typealias ActionType = Applications.Behance.Action |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:13 | let | public | public let scheme = "behance:" |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:14 | let | public | public let fallbackURL = "https://www.behance.net/" |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:15 | let | public | public let appStoreId = "489667151" |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Behance.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:11 | typealias | public | public typealias ActionType = Applications.Box.Action |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:13 | let | public | public let scheme = "box:" |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:14 | let | public | public let fallbackURL = "https://www.box.com/business/secure-enterprise-mobility/" |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:15 | let | public | public let appStoreId = "290853822" |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Box.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:11 | typealias | public | public typealias ActionType = Applications.Buzzfeed.Action |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:13 | let | public | public let scheme = "buzzfeed:" |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:14 | let | public | public let fallbackURL = "http://www.buzzfeed.com" |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:15 | let | public | public let appStoreId = "352969997" |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Buzzfeed.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:11 | typealias | public | public typealias ActionType = Applications.CNN.Action |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:13 | let | public | public let scheme = "cnn:" |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:14 | let | public | public let fallbackURL = "http://edition.cnn.com/specials/mobile-apps" |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:15 | let | public | public let appStoreId = "331786748" |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/CNN.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:11 | typealias | public | public typealias ActionType = Applications.Calendars.Action |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:13 | let | public | public let scheme = "calendarslite:" |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:14 | let | public | public let fallbackURL = "https://readdle.com/products/calendars5" |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:15 | let | public | public let appStoreId = "608834326" |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Calendars.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:11 | typealias | public | public typealias ActionType = Applications.Camera360.Action |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:13 | let | public | public let scheme = "camera360:" |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:14 | let | public | public let fallbackURL = "https://www.camera360.com/production/?production=camera360&platform=ios" |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:15 | let | public | public let appStoreId = "443354861" |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Camera360.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:11 | typealias | public | public typealias ActionType = Applications.Careem.Action |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:13 | let | public | public let scheme = "careem:" |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:14 | let | public | public let fallbackURL = "https://www.careem.com/dubai/node" |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:15 | let | public | public let appStoreId = "592978487" |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Careem.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:11 | typealias | public | public typealias ActionType = Applications.Chromecast.Action |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:13 | let | public | public let scheme = "chromecast:" |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:14 | let | public | public let fallbackURL = "https://www.google.com/intl/en_us/chromecast/" |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:15 | let | public | public let appStoreId = "680819774" |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Chromecast.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:11 | typealias | public | public typealias ActionType = Applications.CirclePay.Action |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:13 | let | public | public let scheme = "circle:" |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:14 | let | public | public let fallbackURL = "https://www.circle.com/" |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:15 | let | public | public let appStoreId = "920164002" |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/CirclePay.swift:33 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:11 | typealias | public | public typealias ActionType = Applications.Clips.Action |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:13 | let | public | public let scheme = "clips:" |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:14 | let | public | public let fallbackURL = "http://www.cleanshavenapps.com/clips/#download" |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:15 | let | public | public let appStoreId = "917638056" |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Clips.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:11 | typealias | public | public typealias ActionType = Applications.Cnet.Action |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:13 | let | public | public let scheme = "cnet:" |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:14 | let | public | public let fallbackURL = "http://www.cnet.com" |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:15 | let | public | public let appStoreId = "383989837" |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Cnet.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:11 | typealias | public | public typealias ActionType = Applications.Currency.Action |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:13 | let | public | public let scheme = "Currency:" |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:14 | let | public | public let fallbackURL = "http://www.xe.com/apps/iphone/" |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:15 | let | public | public let appStoreId = "315241195" |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Currency.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:11 | typealias | public | public typealias ActionType = Applications.DailyMotion.Action |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:13 | let | public | public let scheme = "dailymotion:" |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:14 | let | public | public let fallbackURL = "http://www.dailymotion.com/" |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:15 | let | public | public let appStoreId = "336978041" |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/DailyMotion.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:11 | typealias | public | public typealias ActionType = Applications.DamaKing.Action |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:13 | let | public | public let scheme = "damaking:" |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:14 | let | public | public let fallbackURL = "http://level3.io" |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:15 | let | public | public let appStoreId = "442570707" |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/DamaKing.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:11 | typealias | public | public typealias ActionType = Applications.DayCost.Action |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:13 | let | public | public let scheme = "DayCost:" |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:14 | let | public | public let fallbackURL = "https://www.facebook.com/iDaycost/" |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:15 | let | public | public let appStoreId = "979953415" |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/DayCost.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:11 | typealias | public | public typealias ActionType = Applications.DayOne.Action |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:13 | let | public | public let scheme = "dayone:" |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:14 | let | public | public let fallbackURL = "http://dayoneapp.com/" |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:15 | let | public | public let appStoreId = "421706526" |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/DayOne.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:11 | typealias | public | public typealias ActionType = Applications.Diigo.Action |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:13 | let | public | public let scheme = "diigo:" |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:14 | let | public | public let fallbackURL = "https://www.diigo.com" |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:15 | let | public | public let appStoreId = "933773981" |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Diigo.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:11 | typealias | public | public typealias ActionType = Applications.Documents.Action |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:13 | let | public | public let scheme = "rdocs:" |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:14 | let | public | public let fallbackURL = "https://readdle.com/products/documents/" |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:15 | let | public | public let appStoreId = "364901807" |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Documents.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:11 | typealias | public | public typealias ActionType = Applications.Dropbox.Action |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:13 | let | public | public let scheme = "dbapi-2:" |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:14 | let | public | public let fallbackURL = "https://dropbox.com/" |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:15 | let | public | public let appStoreId = "327630330" |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Dropbox.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:11 | typealias | public | public typealias ActionType = Applications.Duolingo.Action |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:13 | let | public | public let scheme = "duolingo:" |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:14 | let | public | public let fallbackURL = "https://www.duolingo.com" |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:15 | let | public | public let appStoreId = "570060128" |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Duolingo.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:11 | typealias | public | public typealias ActionType = Applications.Ebay.Action |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:13 | let | public | public let scheme = "eBay:" |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:14 | let | public | public let fallbackURL = "http://www.ebay.com/" |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:15 | let | public | public let appStoreId = "282614216" |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ebay.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:11 | typealias | public | public typealias ActionType = Applications.Echofon.Action |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:13 | let | public | public let scheme = "echofon:" |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:14 | let | public | public let fallbackURL = "http://www.echofon.com" |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:15 | let | public | public let appStoreId = "286756410" |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Echofon.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:11 | typealias | public | public typealias ActionType = Applications.Epson.Action |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:13 | let | public | public let scheme = "com.epson.iPrint:" |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:14 | let | public | public let fallbackURL = "https://www.epson.com/cgi-bin/Store/jsp/epson-connect/mobile-printing/iprint-app.do" |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:15 | let | public | public let appStoreId = "326876192" |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Epson.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:11 | typealias | public | public typealias ActionType = Applications.Everypost.Action |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:13 | let | public | public let scheme = "everypost:" |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:14 | let | public | public let fallbackURL = "http://everypost.me" |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:15 | let | public | public let appStoreId = "572530903" |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Everypost.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:11 | typealias | public | public typealias ActionType = Applications.EyeEm.Action |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:13 | let | public | public let scheme = "eyeem:" |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:14 | let | public | public let fallbackURL = "https://www.eyeem.com/community" |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:15 | let | public | public let appStoreId = "445638931" |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/EyeEm.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:11 | typealias | public | public typealias ActionType = Applications.FRIL.Action |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:13 | let | public | public let scheme = "fril:" |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:14 | let | public | public let fallbackURL = "https://fril.jp/" |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:15 | let | public | public let appStoreId = "523497998" |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FRIL.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:11 | typealias | public | public typealias ActionType = Applications.FaceTime.Action |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:13 | let | public | public let scheme = "facetime:" |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FaceTime.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:11 | typealias | public | public typealias ActionType = Applications.FaceTimeAudio.Action |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:13 | let | public | public let scheme = "facetime-audio:" |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FaceTimeAudio.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:11 | typealias | public | public typealias ActionType = Applications.Feedly.Action |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:13 | let | public | public let scheme = "feedly:" |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:14 | let | public | public let fallbackURL = "http://feedly.com/i/welcome" |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:15 | let | public | public let appStoreId = "396069556" |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Feedly.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:11 | typealias | public | public typealias ActionType = Applications.FileApp.Action |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:13 | let | public | public let scheme = "fileapp:" |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:14 | let | public | public let fallbackURL = "http://fileapp.com" |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:15 | let | public | public let appStoreId = "297804694" |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FileApp.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:11 | typealias | public | public typealias ActionType = Applications.FindFriends.Action |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:13 | let | public | public let scheme = "FindMyFriends:" |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:15 | let | public | public let appStoreId = "466122094" |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FindFriends.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:11 | typealias | public | public typealias ActionType = Applications.FindiPhone.Action |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:13 | let | public | public let scheme = "fmip1:" |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:14 | let | public | public let fallbackURL = "https://itunes.apple.com/us/app/find-my-iphone/id376101648?mt=8" |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:15 | let | public | public let appStoreId = "376101648" |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FindiPhone.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:11 | typealias | public | public typealias ActionType = Applications.Fitbit.Action |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:13 | let | public | public let scheme = "fitbit:" |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:14 | let | public | public let fallbackURL = "https://www.fitbit.com/app" |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:15 | let | public | public let appStoreId = "462638897" |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Fitbit.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:11 | typealias | public | public typealias ActionType = Applications.Flickr.Action |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:13 | let | public | public let scheme = "Flickr:" |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:14 | let | public | public let fallbackURL = "https://www.flickr.com/" |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:15 | let | public | public let appStoreId = "328407587" |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Flickr.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:11 | typealias | public | public typealias ActionType = Applications.Flipboard.Action |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:13 | let | public | public let scheme = "Flipboard:" |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:14 | let | public | public let fallbackURL = "https://flipboard.com" |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:15 | let | public | public let appStoreId = "358801284" |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Flipboard.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:11 | typealias | public | public typealias ActionType = Applications.FlippsTV.Action |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:13 | let | public | public let scheme = "flippshd:" |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:14 | let | public | public let fallbackURL = "http://www.flipps.com" |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:15 | let | public | public let appStoreId = "348147113" |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FlippsTV.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:11 | typealias | public | public typealias ActionType = Applications.Forest.Action |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:13 | let | public | public let scheme = "Forest:" |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:14 | let | public | public let fallbackURL = "https://www.forestapp.cc/en/" |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:15 | let | public | public let appStoreId = "866450515" |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Forest.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:11 | typealias | public | public typealias ActionType = Applications.Foursquare.Action |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:13 | let | public | public let scheme = "foursquare:" |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:14 | let | public | public let fallbackURL = "https://foursquare.com/download" |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:15 | let | public | public let appStoreId = "306934924" |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Foursquare.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:11 | typealias | public | public typealias ActionType = Applications.FriendlySocial.Action |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:13 | let | public | public let scheme = "friendly-chrome-x-success:" |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:14 | let | public | public let fallbackURL = "http://friendly.io" |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:15 | let | public | public let appStoreId = "400169658" |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/FriendlySocial.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:11 | typealias | public | public typealias ActionType = Applications.Gallery.Action |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:13 | let | public | public let scheme = "photos-redirect:" |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Gallery.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:11 | typealias | public | public typealias ActionType = Applications.Glympse.Action |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:13 | let | public | public let scheme = "glympse:" |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:14 | let | public | public let fallbackURL = "https://glympse.com/get-glympse" |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:15 | let | public | public let appStoreId = "330316698" |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Glympse.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleCalendar.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:13 | let | public | public let scheme = "com.google.calendar:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:14 | let | public | public let fallbackURL = "https://www.google.com/calendar/about/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:15 | let | public | public let appStoreId = "909319292" |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleCalendar.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleChrome.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:13 | let | public | public let scheme = "googlechrome:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:14 | let | public | public let fallbackURL = "https://www.google.com/chrome/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:15 | let | public | public let appStoreId = "535886823" |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleChrome.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleDocs.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:13 | let | public | public let scheme = "googledocs:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:14 | let | public | public let fallbackURL = "http://www.google.com/docs/about/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:15 | let | public | public let appStoreId = "842842640" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleDocs.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleDrive.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:13 | let | public | public let scheme = "googledrive:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:14 | let | public | public let fallbackURL = "https://www.google.com/drive/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:15 | let | public | public let appStoreId = "507874739" |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleDrive.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleEarth.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:13 | let | public | public let scheme = "kml:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:14 | let | public | public let fallbackURL = "https://www.google.com/earth/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:15 | let | public | public let appStoreId = "293622097" |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleEarth.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleMail.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:13 | let | public | public let scheme = "googlegmail:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:14 | let | public | public let fallbackURL = "https://mail.google.com/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:15 | let | public | public let appStoreId = "422689480" |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleMail.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:11 | typealias | public | public typealias ActionType = Applications.GooglePhotos.Action |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:13 | let | public | public let scheme = "googlephotos:" |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:14 | let | public | public let fallbackURL = "https://www.google.com/photos/about/" |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:15 | let | public | public let appStoreId = "962194608" |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GooglePhotos.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:11 | typealias | public | public typealias ActionType = Applications.GooglePlus.Action |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:13 | let | public | public let scheme = "gplus:" |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:14 | let | public | public let fallbackURL = "https://plus.google.com/" |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:15 | let | public | public let appStoreId = "447119634" |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GooglePlus.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleSheets.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:13 | let | public | public let scheme = "googlesheets:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:14 | let | public | public let fallbackURL = "http://www.google.com/sheets/about/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:15 | let | public | public let appStoreId = "842849113" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleSheets.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleSlides.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:13 | let | public | public let scheme = "googleslides:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:14 | let | public | public let fallbackURL = "http://www.google.com/slides/about/" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:15 | let | public | public let appStoreId = "879478102" |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleSlides.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:11 | typealias | public | public typealias ActionType = Applications.GoogleTranslate.Action |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:13 | let | public | public let scheme = "googletranslate:" |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:14 | let | public | public let fallbackURL = "https://translate.google.com/about/intl/en_ALL/index.html" |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:15 | let | public | public let appStoreId = "414706506" |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GoogleTranslate.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:11 | typealias | public | public typealias ActionType = Applications.GroupeMe.Action |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:13 | let | public | public let scheme = "groupme:" |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:14 | let | public | public let fallbackURL = "https://groupme.com" |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:15 | let | public | public let appStoreId = "392796698" |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/GroupeMe.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:11 | typealias | public | public typealias ActionType = Applications.Heapo.Action |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:13 | let | public | public let scheme = "heap:" |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:14 | let | public | public let fallbackURL = "https://itunes.apple.com/us/app/heapo-clipboard-management-widget-copy-paste-clips/id921961118?mt=8" |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:15 | let | public | public let appStoreId = "921961118" |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Heapo.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:11 | typealias | public | public typealias ActionType = Applications.HootSuite.Action |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:13 | let | public | public let scheme = "hootsuite:" |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:14 | let | public | public let fallbackURL = "https://hootsuite.com/products/mobile-apps/hootsuite-mobile-app" |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:15 | let | public | public let appStoreId = "341249709" |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/HootSuite.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:11 | typealias | public | public typealias ActionType = Applications.IMDb.Action |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:13 | let | public | public let scheme = "imdb:" |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:14 | let | public | public let fallbackURL = "http://www.imdb.com/" |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:15 | let | public | public let appStoreId = "342792525" |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/IMDb.swift:42 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:11 | typealias | public | public typealias ActionType = Applications.IMovie.Action |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:13 | let | public | public let scheme = "iMovie:" |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:15 | let | public | public let appStoreId = "377298193" |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/IMovie.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:11 | typealias | public | public typealias ActionType = Applications.INRIXTraffic.Action |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:13 | let | public | public let scheme = "inrixtraffic:" |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:14 | let | public | public let fallbackURL = "http://inrix.com/inrix-traffic-app/" |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:15 | let | public | public let appStoreId = "324384027" |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/INRIXTraffic.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:11 | typealias | public | public typealias ActionType = Applications.Ibooks.Action |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:13 | let | public | public let scheme = "itms-Books:" |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:14 | let | public | public let fallbackURL = "https://itunes.apple.com/us/app/ibooks/id364709193?mt=8" |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:15 | let | public | public let appStoreId = "364709193" |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ibooks.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:11 | typealias | public | public typealias ActionType = Applications.Instapaper.Action |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:13 | let | public | public let scheme = "instapaper:" |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:14 | let | public | public let fallbackURL = "https://www.instapaper.com/iphone" |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:15 | let | public | public let appStoreId = "288545208" |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Instapaper.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:11 | typealias | public | public typealias ActionType = Applications.Ishows.Action |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:13 | let | public | public let scheme = "ishows:" |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:14 | let | public | public let fallbackURL = "http://ishowsapp.com" |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:15 | let | public | public let appStoreId = "992387872" |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ishows.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:11 | typealias | public | public typealias ActionType = Applications.Itranslate.Action |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:13 | let | public | public let scheme = "itranslate:" |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:14 | let | public | public let fallbackURL = "http://itranslateapp.com/" |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:15 | let | public | public let appStoreId = "288113403" |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Itranslate.swift:34 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:11 | typealias | public | public typealias ActionType = Applications.ItunesU.Action |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:13 | let | public | public let scheme = "itms-itunesu:" |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:14 | let | public | public let fallbackURL = "https://itunes.apple.com/kw/app/itunes-u/id490217893?mt=8" |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:15 | let | public | public let appStoreId = "490217893" |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/ItunesU.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:11 | typealias | public | public typealias ActionType = Applications.KakaoTalk.Action |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:13 | let | public | public let scheme = "kakaotalk:" |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:14 | let | public | public let fallbackURL = "http://www.kakao.com/talk" |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:15 | let | public | public let appStoreId = "362057947" |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/KakaoTalk.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:11 | typealias | public | public typealias ActionType = Applications.Kayak.Action |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:13 | let | public | public let scheme = "kayak:" |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:14 | let | public | public let fallbackURL = "https://www.kayak.ae/" |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:15 | let | public | public let appStoreId = "305204535" |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Kayak.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:11 | typealias | public | public typealias ActionType = Applications.Keeper.Action |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:13 | let | public | public let scheme = "keeper:" |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:14 | let | public | public let fallbackURL = "https://keepersecurity.com/" |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:15 | let | public | public let appStoreId = "287170072" |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Keeper.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:11 | typealias | public | public typealias ActionType = Applications.Kik.Action |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:13 | let | public | public let scheme = "kik:" |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:14 | let | public | public let fallbackURL = "http://www.kik.com" |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:15 | let | public | public let appStoreId = "357218860" |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Kik.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:11 | typealias | public | public typealias ActionType = Applications.LastPass.Action |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:13 | let | public | public let scheme = "lastpass:" |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:14 | let | public | public let fallbackURL = "https://lastpass.com" |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:15 | let | public | public let appStoreId = "324613447" |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/LastPass.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:11 | typealias | public | public typealias ActionType = Applications.Line.Action |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:13 | let | public | public let scheme = "line:" |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:14 | let | public | public let fallbackURL = "http://line.me/" |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:15 | let | public | public let appStoreId = "443904275" |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Line.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:11 | typealias | public | public typealias ActionType = Applications.Linkedin.Action |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:13 | let | public | public let scheme = "linkedin:" |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:14 | let | public | public let fallbackURL = "http://www.linkedin.com/" |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:15 | let | public | public let appStoreId = "288429040" |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Linkedin.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:11 | typealias | public | public typealias ActionType = Applications.Marktplaats.Action |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:13 | let | public | public let scheme = "marktplaats:" |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:14 | let | public | public let fallbackURL = "http://www.marktplaats.nl" |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:15 | let | public | public let appStoreId = "373963365" |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Marktplaats.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:11 | typealias | public | public typealias ActionType = Applications.Marvis.Action |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:13 | let | public | public let scheme = "marvis:" |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:14 | let | public | public let fallbackURL = "http://appaddy.wix.com/marvis" |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:15 | let | public | public let appStoreId = "971737469" |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Marvis.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:11 | typealias | public | public typealias ActionType = Applications.Meerkat.Action |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:13 | let | public | public let scheme = "meerkat:" |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:14 | let | public | public let fallbackURL = "http://meerkatapp.co" |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:15 | let | public | public let appStoreId = "954105918" |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Meerkat.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:11 | typealias | public | public typealias ActionType = Applications.MobileMouse.Action |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:13 | let | public | public let scheme = "mobilemouse:" |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:14 | let | public | public let fallbackURL = "http://www.mobilemouse.com" |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:15 | let | public | public let appStoreId = "356395556" |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/MobileMouse.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:11 | typealias | public | public typealias ActionType = Applications.Mopico.Action |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:13 | let | public | public let scheme = "mopico:" |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:14 | let | public | public let fallbackURL = "http://mo-pi-co.com" |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:15 | let | public | public let appStoreId = "879992496" |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Mopico.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:11 | typealias | public | public typealias ActionType = Applications.Moves.Action |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:13 | let | public | public let scheme = "moves:" |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:14 | let | public | public let fallbackURL = "https://www.moves-app.com" |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:15 | let | public | public let appStoreId = "509204969" |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Moves.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:11 | typealias | public | public typealias ActionType = Applications.Music.Action |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:13 | let | public | public let scheme = "music:" |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Music.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:11 | typealias | public | public typealias ActionType = Applications.MyFitnessPal.Action |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:13 | let | public | public let scheme = "mfp:" |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:14 | let | public | public let fallbackURL = "https://www.myfitnesspal.com" |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:15 | let | public | public let appStoreId = "341232718" |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/MyFitnessPal.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:11 | typealias | public | public typealias ActionType = Applications.NPORadio.Action |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:13 | let | public | public let scheme = "nporadio1:" |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:15 | let | public | public let appStoreId = "356566983" |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/NPORadio.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:11 | typealias | public | public typealias ActionType = Applications.NYTimes.Action |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:13 | let | public | public let scheme = "nytimes:" |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:14 | let | public | public let fallbackURL = "http://www.nytimes.com/services/mobile/index.html" |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:15 | let | public | public let appStoreId = "284862083" |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/NYTimes.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:11 | typealias | public | public typealias ActionType = Applications.NameShark.Action |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:13 | let | public | public let scheme = "nameshark:" |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:14 | let | public | public let fallbackURL = "http://www.namesharkapp.com" |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:15 | let | public | public let appStoreId = "906531062" |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/NameShark.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:11 | typealias | public | public typealias ActionType = Applications.Netflix.Action |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:13 | let | public | public let scheme = "nflx:" |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:14 | let | public | public let fallbackURL = "https://www.netflix.com" |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:15 | let | public | public let appStoreId = "363590051" |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Netflix.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:11 | typealias | public | public typealias ActionType = Applications.Notes.Action |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:13 | let | public | public let scheme = "mobilenotes:" |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Notes.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:11 | typealias | public | public typealias ActionType = Applications.Nunl.Action |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:13 | let | public | public let scheme = "nunl:" |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:14 | let | public | public let fallbackURL = "http://www.nu.nl" |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:15 | let | public | public let appStoreId = "382059927" |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Nunl.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:11 | typealias | public | public typealias ActionType = Applications.OMT.Action |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:13 | let | public | public let scheme = "onemorething:" |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:14 | let | public | public let fallbackURL = "http://www.onemorething.nl" |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:15 | let | public | public let appStoreId = "483523981" |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/OMT.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:11 | typealias | public | public typealias ActionType = Applications.OneDrive.Action |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:13 | let | public | public let scheme = "ms-onedrive:" |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:14 | let | public | public let fallbackURL = "https://onedrive.live.com/" |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:15 | let | public | public let appStoreId = "477537958" |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/OneDrive.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:11 | typealias | public | public typealias ActionType = Applications.OnePassword.Action |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:13 | let | public | public let scheme = "onepassword:" |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:14 | let | public | public let fallbackURL = "https://agilebits.com/onepassword" |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:15 | let | public | public let appStoreId = "568903335" |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/OnePassword.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:11 | typealias | public | public typealias ActionType = Applications.Outlook.Action |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:13 | let | public | public let scheme = "ms-outlook:" |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:14 | let | public | public let fallbackURL = "http://www.outlook.com/" |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:15 | let | public | public let appStoreId = "951937596" |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Outlook.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:11 | typealias | public | public typealias ActionType = Applications.Paypal.Action |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:13 | let | public | public let scheme = "paypal:" |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:14 | let | public | public let fallbackURL = "https://paypal.com/" |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:15 | let | public | public let appStoreId = "283646709" |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Paypal.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:11 | typealias | public | public typealias ActionType = Applications.Periscope.Action |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:13 | let | public | public let scheme = "pscp:" |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:14 | let | public | public let fallbackURL = "https://www.periscope.tv" |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:15 | let | public | public let appStoreId = "972909677" |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Periscope.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:11 | typealias | public | public typealias ActionType = Applications.Phone.Action |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:13 | let | public | public let scheme = "tel:" |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Phone.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:11 | typealias | public | public typealias ActionType = Applications.Photos.Action |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:13 | let | public | public let scheme = "photos-redirect:" |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Photos.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:11 | typealias | public | public typealias ActionType = Applications.PicCollage.Action |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:13 | let | public | public let scheme = "mixiapp-piccollage:" |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:14 | let | public | public let fallbackURL = "http://pic-collage.com" |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:15 | let | public | public let appStoreId = "448639966" |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/PicCollage.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:11 | typealias | public | public typealias ActionType = Applications.Pinterest.Action |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:13 | let | public | public let scheme = "pinterest:" |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:14 | let | public | public let fallbackURL = "https://www.pinterest.com/" |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:15 | let | public | public let appStoreId = "429047995" |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Pinterest.swift:34 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:11 | typealias | public | public typealias ActionType = Applications.Pocket.Action |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:13 | let | public | public let scheme = "pocket:" |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:14 | let | public | public let fallbackURL = "https://getpocket.com/ios/?ep=1" |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:15 | let | public | public let appStoreId = "309601447" |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Pocket.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:11 | typealias | public | public typealias ActionType = Applications.Podcasts.Action |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:13 | let | public | public let scheme = "podcasts:" |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:14 | let | public | public let fallbackURL = "https://itunes.apple.com/us/app/podcasts/id525463029?mt=8" |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:15 | let | public | public let appStoreId = "525463029" |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Podcasts.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:11 | typealias | public | public typealias ActionType = Applications.Quora.Action |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:13 | let | public | public let scheme = "Quora:" |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:14 | let | public | public let fallbackURL = "https://www.quora.com/" |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:15 | let | public | public let appStoreId = "456034437" |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Quora.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:11 | typealias | public | public typealias ActionType = Applications.Radium.Action |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:13 | let | public | public let scheme = "radium:" |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:14 | let | public | public let fallbackURL = "http://catpigstudios.com" |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:15 | let | public | public let appStoreId = "684034823" |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Radium.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:11 | typealias | public | public typealias ActionType = Applications.RemindersApp.Action |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:13 | let | public | public let scheme = "x-apple-reminder:" |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/RemindersApp.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:11 | typealias | public | public typealias ActionType = Applications.Remote.Action |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:13 | let | public | public let scheme = "remote:" |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:15 | let | public | public let appStoreId = "284417350" |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Remote.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:11 | typealias | public | public typealias ActionType = Applications.Rijnmond.Action |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:13 | let | public | public let scheme = "rtvrijnmond:" |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:14 | let | public | public let fallbackURL = "http://www.rijnmond.nl" |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:15 | let | public | public let appStoreId = "421376740" |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Rijnmond.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:11 | typealias | public | public typealias ActionType = Applications.RoboForm.Action |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:13 | let | public | public let scheme = "roboform:" |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:14 | let | public | public let fallbackURL = "http://www.roboform.com/for-iphone-ipad-ios" |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:15 | let | public | public let appStoreId = "331787573" |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/RoboForm.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:11 | typealias | public | public typealias ActionType = Applications.RunKeeper.Action |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:13 | let | public | public let scheme = "RunKeeper:" |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:14 | let | public | public let fallbackURL = "https://runkeeper.com/index" |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:15 | let | public | public let appStoreId = "300235330" |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/RunKeeper.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:11 | typealias | public | public typealias ActionType = Applications.SSG2.Action |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:13 | let | public | public let scheme = "SSG2:" |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:14 | let | public | public let fallbackURL = "http://www.noodlecake.com/games/super-stickman-golf-2/" |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:15 | let | public | public let appStoreId = "585259203" |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/SSG2.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:11 | typealias | public | public typealias ActionType = Applications.ScannerPro.Action |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:13 | let | public | public let scheme = "spprint:" |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:14 | let | public | public let fallbackURL = "https://readdle.com/products/scannerpro/" |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:15 | let | public | public let appStoreId = "333710667" |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/ScannerPro.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:14 | typealias | public | public typealias ActionType = Applications.AppSettings.Action |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:16 | let | public | public let scheme = UIApplication.openSettingsURLString |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:17 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:18 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:20 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Settings.swift:34 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:11 | typealias | public | public typealias ActionType = Applications.Simplenote.Action |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:13 | let | public | public let scheme = "simplenote:" |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:14 | let | public | public let fallbackURL = "http://simplenote.com" |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:15 | let | public | public let appStoreId = "289429962" |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Simplenote.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:11 | typealias | public | public typealias ActionType = Applications.Skitch.Action |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:13 | let | public | public let scheme = "skitch:" |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:14 | let | public | public let fallbackURL = "https://evernote.com/skitch/" |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:15 | let | public | public let appStoreId = "490505997" |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Skitch.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:11 | typealias | public | public typealias ActionType = Applications.Skype.Action |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:13 | let | public | public let scheme = "Skype:" |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:14 | let | public | public let fallbackURL = "http://www.skype.com/" |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:15 | let | public | public let appStoreId = "304878510" |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Skype.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:11 | typealias | public | public typealias ActionType = Applications.Slack.Action |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:13 | let | public | public let scheme = "slack:" |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:14 | let | public | public let fallbackURL = "https://slack.com" |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:15 | let | public | public let appStoreId = "803453959" |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Slack.swift:35 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:11 | typealias | public | public typealias ActionType = Applications.Snapchat.Action |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:13 | let | public | public let scheme = "snapchat:" |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:14 | let | public | public let fallbackURL = "https://www.snapchat.com" |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:15 | let | public | public let appStoreId = "447188370" |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Snapchat.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:11 | typealias | public | public typealias ActionType = Applications.Snapseed.Action |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:13 | let | public | public let scheme = "googlesnapseed:" |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:14 | let | public | public let fallbackURL = "https://support.google.com/snapseed/#topic=6155507" |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:15 | let | public | public let appStoreId = "439438619" |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Snapseed.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:11 | typealias | public | public typealias ActionType = Applications.Songpop2.Action |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:13 | let | public | public let scheme = "songpop:" |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:14 | let | public | public let fallbackURL = "https://www.songpop2.com" |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:15 | let | public | public let appStoreId = "975364678" |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Songpop2.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:11 | typealias | public | public typealias ActionType = Applications.Sonos.Action |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:13 | let | public | public let scheme = "sonos:" |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:14 | let | public | public let fallbackURL = "http://www.sonos.com/" |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:15 | let | public | public let appStoreId = "293523031" |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Sonos.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:11 | typealias | public | public typealias ActionType = Applications.Soundflake.Action |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:13 | let | public | public let scheme = "soundflake:" |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:14 | let | public | public let fallbackURL = "http://soundflakeapp.com" |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:15 | let | public | public let appStoreId = "914459618" |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Soundflake.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:11 | typealias | public | public typealias ActionType = Applications.Spark.Action |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:13 | let | public | public let scheme = "readdle-spark:" |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:14 | let | public | public let fallbackURL = "https://readdle.com/products/spark" |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:15 | let | public | public let appStoreId = "997102246" |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Spark.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:11 | typealias | public | public typealias ActionType = Applications.StitcherRadio.Action |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:13 | let | public | public let scheme = "stitcher:" |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:14 | let | public | public let fallbackURL = "http://www.stitcher.com" |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:15 | let | public | public let appStoreId = "288087905" |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/StitcherRadio.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:11 | typealias | public | public typealias ActionType = Applications.Strava.Action |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:13 | let | public | public let scheme = "strava:" |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:14 | let | public | public let fallbackURL = "http://www.strava.com/mobile" |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:15 | let | public | public let appStoreId = "426826309" |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Strava.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:11 | typealias | public | public typealias ActionType = Applications.SubwayKorea.Action |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:13 | let | public | public let scheme = "subwaykorea:" |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:14 | let | public | public let fallbackURL = "http://blog.malangstudio.com" |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:15 | let | public | public let appStoreId = "325924444" |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/SubwayKorea.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:11 | typealias | public | public typealias ActionType = Applications.SunriseCalendar.Action |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:13 | let | public | public let scheme = "sunrise:" |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:14 | let | public | public let fallbackURL = "https://calendar.sunrise.am" |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:15 | let | public | public let appStoreId = "599114150" |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/SunriseCalendar.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:11 | typealias | public | public typealias ActionType = Applications.Swarm.Action |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:13 | let | public | public let scheme = "swarm:" |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:14 | let | public | public let fallbackURL = "https://www.swarmapp.com" |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:15 | let | public | public let appStoreId = "870161082" |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Swarm.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:11 | typealias | public | public typealias ActionType = Applications.Talabat.Action |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:13 | let | public | public let scheme = "talabat:" |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:14 | let | public | public let fallbackURL = "https://www.talabat.com" |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:15 | let | public | public let appStoreId = "451001072" |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Talabat.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:11 | typealias | public | public typealias ActionType = Applications.Tango.Action |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:13 | let | public | public let scheme = "tango:" |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:14 | let | public | public let fallbackURL = "http://www.tango.me" |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:15 | let | public | public let appStoreId = "372513032" |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Tango.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:11 | typealias | public | public typealias ActionType = Applications.Ted.Action |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:13 | let | public | public let scheme = "ted:" |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:14 | let | public | public let fallbackURL = "https://www.ted.com" |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:15 | let | public | public let appStoreId = "376183339" |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ted.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:11 | typealias | public | public typealias ActionType = Applications.Telegram.Action |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:13 | let | public | public let scheme = "tg:" |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:14 | let | public | public let fallbackURL = "https://t.me/" |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:15 | let | public | public let appStoreId = "686449807" |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Telegram.swift:33 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:11 | typealias | public | public typealias ActionType = Applications.TestFlight.Action |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:13 | let | public | public let scheme = "itms-beta:" |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:15 | let | public | public let appStoreId = "899247664" |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/TestFlight.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:11 | typealias | public | public typealias ActionType = Applications.Tinder.Action |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:13 | let | public | public let scheme = "tinder:" |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:14 | let | public | public let fallbackURL = "https://www.gotinder.com" |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:15 | let | public | public let appStoreId = "547702041" |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Tinder.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:11 | typealias | public | public typealias ActionType = Applications.Trello.Action |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:13 | let | public | public let scheme = "trello:" |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:14 | let | public | public let fallbackURL = "https://trello.com/" |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:15 | let | public | public let appStoreId = "461504587" |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Trello.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:11 | typealias | public | public typealias ActionType = Applications.Tubex.Action |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:13 | let | public | public let scheme = "tubex:" |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:14 | let | public | public let fallbackURL = "https://www.facebook.com/Tubex-744986562245828/" |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:15 | let | public | public let appStoreId = "939906112" |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Tubex.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:11 | typealias | public | public typealias ActionType = Applications.Tumblr.Action |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:13 | let | public | public let scheme = "tumblr:" |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:14 | let | public | public let fallbackURL = "https://www.tumblr.com" |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:15 | let | public | public let appStoreId = "305343404" |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Tumblr.swift:36 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:11 | typealias | public | public typealias ActionType = Applications.Tweetbot.Action |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:13 | let | public | public let scheme = "tweetbot:" |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:14 | let | public | public let fallbackURL = "http://tapbots.com/tweetbot/" |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:15 | let | public | public let appStoreId = "722294701" |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Tweetbot.swift:46 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:11 | typealias | public | public typealias ActionType = Applications.Twitterrific.Action |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:13 | let | public | public let scheme = "twitterrific:" |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:14 | let | public | public let fallbackURL = "http://twitterrific.com/ios" |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:15 | let | public | public let appStoreId = "580311103" |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Twitterrific.swift:40 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:11 | typealias | public | public typealias ActionType = Applications.Uber.Action |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:13 | let | public | public let scheme = "uber:" |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:14 | let | public | public let fallbackURL = "https://www.uber.com" |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:15 | let | public | public let appStoreId = "368677368" |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Uber.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:11 | typealias | public | public typealias ActionType = Applications.Unread.Action |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:13 | let | public | public let scheme = "unread:" |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:14 | let | public | public let fallbackURL = "http://supertop.co/unread/" |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:15 | let | public | public let appStoreId = "911364254" |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Unread.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:11 | typealias | public | public typealias ActionType = Applications.Ustream.Action |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:13 | let | public | public let scheme = "ustream:" |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:14 | let | public | public let fallbackURL = "https://www.ustream.tv/platform/watch-everywhere" |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:15 | let | public | public let appStoreId = "301520250" |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Ustream.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:11 | typealias | public | public typealias ActionType = Applications.VIPAccess.Action |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:13 | let | public | public let scheme = "vipsymantec:" |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:14 | let | public | public let fallbackURL = "https://m.vip.symantec.com" |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:15 | let | public | public let appStoreId = "307658513" |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/VIPAccess.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:11 | typealias | public | public typealias ActionType = Applications.VSCO.Action |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:13 | let | public | public let scheme = "vsco:" |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:14 | let | public | public let fallbackURL = "http://vsco.co/store/app" |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:15 | let | public | public let appStoreId = "588013838" |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/VSCO.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:11 | typealias | public | public typealias ActionType = Applications.Viber.Action |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:13 | let | public | public let scheme = "viber:" |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:14 | let | public | public let fallbackURL = "http://www.viber.com/" |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:15 | let | public | public let appStoreId = "382617920" |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Viber.swift:33 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:11 | typealias | public | public typealias ActionType = Applications.Videos.Action |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:13 | let | public | public let scheme = "videos:" |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Videos.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:11 | typealias | public | public typealias ActionType = Applications.Views.Action |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:13 | let | public | public let scheme = "views:" |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:14 | let | public | public let fallbackURL = "http://www.saikambampati.com/views" |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:15 | let | public | public let appStoreId = "1322754821" |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Views.swift:30 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:11 | typealias | public | public typealias ActionType = Applications.Vimeo.Action |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:13 | let | public | public let scheme = "vimeo:" |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:14 | let | public | public let fallbackURL = "https://vimeo.com/everywhere" |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:15 | let | public | public let appStoreId = "425194759" |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Vimeo.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:11 | typealias | public | public typealias ActionType = Applications.Vine.Action |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:13 | let | public | public let scheme = "vine:" |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:14 | let | public | public let fallbackURL = "https://vine.co" |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:15 | let | public | public let appStoreId = "592447445" |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Vine.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:11 | typealias | public | public typealias ActionType = Applications.Vox.Action |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:13 | let | public | public let scheme = "com.coppertino.vox:" |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:14 | let | public | public let fallbackURL = "http://coppertino.com/vox/iphone" |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:15 | let | public | public let appStoreId = "916215494" |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Vox.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:11 | typealias | public | public typealias ActionType = Applications.Voxer.Action |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:13 | let | public | public let scheme = "voxer:" |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:14 | let | public | public let fallbackURL = "http://www.voxer.com" |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:15 | let | public | public let appStoreId = "377304531" |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Voxer.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:11 | typealias | public | public typealias ActionType = Applications.Wallet.Action |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:13 | let | public | public let scheme = "shoebox:" |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:14 | let | public | public let fallbackURL = "" |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:15 | let | public | public let appStoreId = "" |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Wallet.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:11 | typealias | public | public typealias ActionType = Applications.Waze.Action |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:13 | let | public | public let scheme = "waze:" |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:14 | let | public | public let fallbackURL = "https://www.waze.com" |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:15 | let | public | public let appStoreId = "323229106" |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Waze.swift:32 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:11 | typealias | public | public typealias ActionType = Applications.Weibo.Action |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:13 | let | public | public let scheme = "weibo:" |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:14 | let | public | public let fallbackURL = "http://weibo.com/login.php" |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:15 | let | public | public let appStoreId = "350962117" |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Weibo.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:11 | typealias | public | public typealias ActionType = Applications.Whyd.Action |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:13 | let | public | public let scheme = "whyd:" |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:14 | let | public | public let fallbackURL = "https://whyd.com" |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:15 | let | public | public let appStoreId = "874380201" |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Whyd.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:11 | typealias | public | public typealias ActionType = Applications.Wikipanion.Action |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:13 | let | public | public let scheme = "wikipanion:" |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:14 | let | public | public let fallbackURL = "http://www.wikipanion.com/download.html?iphone" |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:15 | let | public | public let appStoreId = "288349436" |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Wikipanion.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:11 | typealias | public | public typealias ActionType = Applications.WordPress.Action |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:13 | let | public | public let scheme = "wordpress:" |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:14 | let | public | public let fallbackURL = "https://apps.wordpress.org" |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:15 | let | public | public let appStoreId = "335703880" |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/WordPress.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:11 | typealias | public | public typealias ActionType = Applications.Workflow.Action |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:13 | let | public | public let scheme = "workflow:" |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:14 | let | public | public let fallbackURL = "https://workflow.is" |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:15 | let | public | public let appStoreId = "915249334" |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Workflow.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:11 | typealias | public | public typealias ActionType = Applications.YahooWeather.Action |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:13 | let | public | public let scheme = "yweather:" |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:14 | let | public | public let fallbackURL = "https://mobile.yahoo.com/weather/" |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:15 | let | public | public let appStoreId = "628677149" |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/YahooWeather.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:11 | typealias | public | public typealias ActionType = Applications.Yammer.Action |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:13 | let | public | public let scheme = "yammer:" |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:14 | let | public | public let fallbackURL = "https://products.office.com/en-us/yammer/yammer-mobile-app" |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:15 | let | public | public let appStoreId = "289559439" |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Yammer.swift:31 | var | public | public var paths: PTApplicationActionPaths { |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:11 | typealias | public | public typealias ActionType = Applications.Yelp.Action |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:13 | let | public | public let scheme = "yelp4:" |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:14 | let | public | public let fallbackURL = "https://m.yelp.com/" |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:15 | let | public | public let appStoreId = "284910350" |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:17 | init | public | public init() {} |
+| PooToolsSource/PToolsAppz/Apps/Yelp.swift:37 | var | public | public var paths: PTApplicationActionPaths { |
 | PooToolsSource/PToolsAppz/PTApplicationAdapters.swift:19 | class | public | public final class PTWorkspaceApplicationCaller: PTApplicationCaller { |
 | PooToolsSource/PToolsAppz/PTApplicationAdapters.swift:20 | init | public | public init() {} |
 | PooToolsSource/PToolsAppz/PTApplicationAdapters.swift:22 | func | public | public func canOpenURL(_ url: URL) -> Bool { |
@@ -6296,25 +7871,36 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsBluetooth/PTBluetooth.swift:116 | let | public | public let state: PTBluetoothState |
 | PooToolsSource/PToolsBluetooth/PTBluetooth.swift:117 | init | public | public init(identifier: String, state: PTBluetoothState) { self.identifier = identifier; self.state = state } |
 | PooToolsSource/PToolsBluetooth/PTBluetooth.swift:123 | protocol | public | public protocol PTBluetoothProviding: Sendable { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:321 | actor | public | public actor PTBluetoothConnection { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:330 | func | public | public func info(state: PTBluetoothState = .ready) -> PTBluetoothConnectionInfo { .init(identifier: identifier, state: state) } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:333 | func | public | public func read(service: PTBluetoothUUID, characteristic: PTBluetoothUUID, timeout: TimeInterval = 10) async throws -> Data { try await driver.read(identifier: identifier, service: service, characteristic: characteristic, timeout: timeout) } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:334 | func | public | public func write(_ data: Data, service: PTBluetoothUUID, characteristic: PTBluetoothUUID, withResponse: Bool = true, timeout: TimeInterval = 10) async throws { try await driver.write(data, identifier: identifier, service: service, characteristic: characteristic, withResponse: withResponse, timeout: timeout) } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:335 | func | public | public func notifications(service: PTBluetoothUUID, characteristic: PTBluetoothUUID) -> AsyncThrowingStream<Data, Error> { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:344 | func | public | public func disconnect() async { await driver.disconnect(identifier: identifier) } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:353 | func | public | public func read(service: PTBluetoothUUID, characteristic: PTBluetoothUUID, timeout: TimeInterval = 10) async throws -> Data { throw PTBluetoothError.unavailable } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:354 | func | public | public func write(_ data: Data, service: PTBluetoothUUID, characteristic: PTBluetoothUUID, withResponse: Bool = true, timeout: TimeInterval = 10) async throws { throw PTBluetoothError.unavailable } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:355 | func | public | public func notifications(service: PTBluetoothUUID, characteristic: PTBluetoothUUID) -> AsyncThrowingStream<Data, Error> { .init { $0.finish(throwing: PTBluetoothError.unavailable) } } |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:356 | func | public | public func disconnect() {} |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:360 | actor | public | public actor PTBluetoothCentral: PTBluetoothProviding { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:368 | init | public | public init(restorationConfiguration: PTBluetoothRestorationConfiguration? = nil) { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:372 | func | public | public func scan(policy: PTBluetoothScanPolicy = .init()) -> AsyncStream<PTDiscoveredPeripheral> { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:390 | func | public | public func stopScan() async { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:397 | func | public | public func connect(to peripheral: PTDiscoveredPeripheral, timeout: TimeInterval = 15, reconnect: PTBluetoothReconnectPolicy = .none) async throws -> PTBluetoothConnection { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:416 | func | public | public func diagnostics() async -> PTBluetoothDiagnosticsSnapshot { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:424 | func | public | public func restorationSnapshot() async -> PTBluetoothRestorationSnapshot { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:432 | func | public | public func discoveredPeripherals() async -> [PTDiscoveredPeripheral] { |
-| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:440 | func | public | public func isConnected(identifier: String) async -> Bool { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:131 | enum | public | public enum PTBluetoothSystemState: String, Codable, Sendable { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:136 | struct | public | public struct PTBluetoothSubscription: Sendable { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:137 | let | public | public let values: AsyncThrowingStream<Data, Error> |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:143 | func | public | public func cancel() async { await cancellation() } |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:707 | actor | public | public actor PTBluetoothConnection { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:720 | func | public | public func info(state: PTBluetoothState) -> PTBluetoothConnectionInfo { .init(identifier: identifier, state: state) } |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:721 | func | public | public func info() async -> PTBluetoothConnectionInfo { await currentInfo() } |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:722 | func | public | public func currentInfo() async -> PTBluetoothConnectionInfo { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:729 | func | public | public func states() async -> AsyncStream<PTBluetoothState> { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:736 | func | public | public func characteristics() async throws -> [PTBluetoothCharacteristic] { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:743 | func | public | public func maximumWriteValueLength(withResponse: Bool = true) async throws -> Int { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:751 | func | public | public func readRSSI(timeout: TimeInterval = 3) async throws -> Int { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:758 | func | public | public func read(service: PTBluetoothUUID, characteristic: PTBluetoothUUID, timeout: TimeInterval = 10) async throws -> Data { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:765 | func | public | public func write(_ data: Data, service: PTBluetoothUUID, characteristic: PTBluetoothUUID, withResponse: Bool = true, timeout: TimeInterval = 10) async throws { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:772 | func | public | public func subscribe(service: PTBluetoothUUID, characteristic: PTBluetoothUUID, timeout: TimeInterval = 10) async throws -> PTBluetoothSubscription { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:779 | func | public | public func notifications(service: PTBluetoothUUID, characteristic: PTBluetoothUUID) -> AsyncThrowingStream<Data, Error> { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:796 | func | public | public func disconnect() async { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:803 | actor | public | public actor PTBluetoothCentral: PTBluetoothProviding { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:811 | init | public | public init(restorationConfiguration: PTBluetoothRestorationConfiguration? = nil) { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:815 | func | public | public func systemStates() async -> AsyncStream<PTBluetoothSystemState> { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:823 | func | public | public func waitUntilPoweredOn(timeout: TimeInterval = 10) async throws { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:831 | func | public | public func scanResults(policy: PTBluetoothScanPolicy = .init()) async -> AsyncThrowingStream<PTDiscoveredPeripheral, Error> { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:841 | func | public | public func scan(policy: PTBluetoothScanPolicy = .init()) -> AsyncStream<PTDiscoveredPeripheral> { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:851 | func | public | public func stopScan() async { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:857 | func | public | public func connect(to peripheral: PTDiscoveredPeripheral, timeout: TimeInterval = 15, reconnect: PTBluetoothReconnectPolicy = .none) async throws -> PTBluetoothConnection { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:862 | func | public | public func connect(identifier: String, timeout: TimeInterval = 15, reconnect: PTBluetoothReconnectPolicy = .none) async throws -> PTBluetoothConnection { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:894 | func | public | public func diagnostics() async -> PTBluetoothDiagnosticsSnapshot { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:901 | func | public | public func restorationSnapshot() async -> PTBluetoothRestorationSnapshot { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:908 | func | public | public func discoveredPeripherals() async -> [PTDiscoveredPeripheral] { |
+| PooToolsSource/PToolsBluetooth/PTBluetooth.swift:915 | func | public | public func isConnected(identifier: String) async -> Bool { |
 | PooToolsSource/PToolsConfiguration/PTConfiguration.swift:12 | enum | public | public enum PTConfigurationEnvironment: String, Codable, Hashable, Sendable { |
 | PooToolsSource/PToolsConfiguration/PTConfiguration.swift:18 | struct | public | public struct PTConfigKey<Value: Codable & Sendable>: Sendable { |
 | PooToolsSource/PToolsConfiguration/PTConfiguration.swift:19 | let | public | public let name: String |
@@ -6655,6 +8241,104 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsContentState/PTContentState.swift:199 | init | public | public init(provider: any PTConnectivityProviding, controller: PTContentStateController<Content>) { |
 | PooToolsSource/PToolsContentState/PTContentState.swift:204 | func | public | public func start() { |
 | PooToolsSource/PToolsContentState/PTContentState.swift:216 | func | public | public func stop() { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:15 | struct | public | public struct PTAsyncOperationToken: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:16 | let | public | public let id: UUID |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:17 | let | public | public let session: PTSessionToken? |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:18 | let | public | public let generation: PTLoadGenerationToken? |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:30 | class | public | public final class PTAsyncOperationScope: Sendable, PTInvalidating { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:39 | init | public | public init(session: PTSessionCoordinator? = nil, generation: PTLoadGenerationCoordinator? = nil, lifecycle: PTLifecycleToken = PTLifecycleToken()) { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:46 | func | public | public func begin() -> PTAsyncOperationToken { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:50 | func | public | public func isCurrent(_ token: PTAsyncOperationToken) -> Bool { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:64 | func | public | public func replaceTask(_ task: Task<Void, Never>, for token: PTAsyncOperationToken) { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:83 | func | public | public func end(_ token: PTAsyncOperationToken) { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:93 | func | public | public func invalidate() { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:109 | class | public | public final class PTCompletionGate: Sendable { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:112 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:115 | func | public | public func complete(_ action: @escaping @Sendable () -> Void) -> Bool { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:121 | var | public | public var isCompleted: Bool { completed.value } |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:124 | enum | public | public enum PTBoundedTaskFailureStrategy: Sendable { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:132 | enum | public | public enum PTBoundedTaskScheduler { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:180 | struct | public | public struct PTLeaseToken: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:181 | let | public | public let id: UUID |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:182 | let | public | public let owner: String |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:193 | actor | public | public actor PTLeaseCoordinator { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:197 | init | public | public init(limit: Int) { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:201 | func | public | public func acquire(owner: String) -> PTLeaseToken? { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:208 | func | public | public func release(_ token: PTLeaseToken) { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:212 | func | public | public func releaseAll() { |
+| PooToolsSource/PToolsCore/PTAsyncUtilities.swift:216 | var | public | public var activeCount: Int { leases.count } |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:17 | actor | public | public actor PTEventCoalescer<Event: Hashable & Sendable> { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:18 | struct | public | public struct Configuration: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:19 | let | public | public let window: TimeInterval |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:20 | let | public | public let maximumBatchSize: Int |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:22 | init | public | public init(window: TimeInterval = 0.05, maximumBatchSize: Int = 128) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:36 | init | public | public init(configuration: Configuration = .init(), clock: any PTClock = PTSystemClock(), handler: @escaping @Sendable ([Event]) async -> Void) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:42 | func | public | public func submit(_ event: Event) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:59 | func | public | public func flush() -> [Event] { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:67 | func | public | public func cancel(discardPending: Bool = true) -> [Event] { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:75 | var | public | public var pendingCount: Int { pending.count } |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:108 | struct | public | public struct PTResourceUsageRecord: Sendable, Equatable, Hashable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:109 | let | public | public let ownerID: UUID |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:110 | let | public | public let resource: String |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:111 | let | public | public let cost: Int64 |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:112 | let | public | public let activeTaskCount: Int |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:117 | init | public | public init(ownerID: UUID, resource: String, cost: Int64 = 0, activeTaskCount: Int = 0) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:125 | struct | public | public struct PTResourceDiagnosticsSnapshot: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:126 | let | public | public let activeOwners: Int |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:127 | let | public | public let activeResources: Int |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:128 | let | public | public let activeTasks: Int |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:129 | let | public | public let totalCost: Int64 |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:134 | init | public | public init(activeOwners: Int = 0, activeResources: Int = 0, activeTasks: Int = 0, totalCost: Int64 = 0) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:145 | actor | public | public actor PTResourceDiagnostics { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:148 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:151 | func | public | public func register(_ record: PTResourceUsageRecord) -> UUID { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:156 | func | public | public func update(_ record: PTResourceUsageRecord) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:160 | func | public | public func release(ownerID: UUID) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:164 | func | public | public func release(ownerID: UUID, resource: String) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:174 | func | public | public func snapshot() -> PTResourceDiagnosticsSnapshot { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:182 | func | public | public func recordsSnapshot() -> [PTResourceUsageRecord] { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:194 | struct | public | public struct PTAdmissionToken: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:195 | let | public | public let id: UUID |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:196 | let | public | public let issuedAt: Date |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:198 | init | public | public init(id: UUID = UUID(), issuedAt: Date = .now) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:204 | enum | public | public enum PTAdmissionDecision: Sendable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:211 | enum | public | public enum PTAdmissionResult: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:218 | enum | public | public enum PTAdmissionStatus: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:227 | actor | public | public actor PTNonIdempotentAdmission<Key: Hashable & Sendable> { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:235 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:237 | func | public | public func admit(_ key: Key, now: Date = .now) -> PTAdmissionDecision { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:251 | func | public | public func resolve(_ key: Key, token: PTAdmissionToken, result: PTAdmissionResult) -> Bool { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:264 | func | public | public func status(for key: Key) -> PTAdmissionStatus? { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:270 | func | public | public func confirmUnknown(_ key: Key, token: PTAdmissionToken) -> Bool { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:276 | func | public | public func reset(_ key: Key) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:283 | enum | public | public enum PTFieldValue<Value: Sendable>: Sendable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:289 | struct | public | public struct PTFieldCandidate<Value: Sendable>: Sendable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:290 | let | public | public let value: PTFieldValue<Value> |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:291 | let | public | public let version: UInt64 |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:292 | let | public | public let isPending: Bool |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:294 | init | public | public init(value: PTFieldValue<Value>, version: UInt64 = 0, isPending: Bool = false) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:301 | enum | public | public enum PTFieldMergeOrigin: Sendable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:306 | struct | public | public struct PTFieldMergeResult<Value: Sendable>: Sendable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:307 | let | public | public let value: PTFieldValue<Value> |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:308 | let | public | public let origin: PTFieldMergeOrigin |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:310 | init | public | public init(value: PTFieldValue<Value>, origin: PTFieldMergeOrigin) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:316 | struct | public | public struct PTFieldMergePolicy: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:317 | let | public | public let remoteNullClears: Bool |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:318 | let | public | public let preservePendingLocal: Bool |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:319 | let | public | public let remoteWinsOnEqualVersion: Bool |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:323 | init | public | public init(remoteNullClears: Bool = true, preservePendingLocal: Bool = true, remoteWinsOnEqualVersion: Bool = true) { |
+| PooToolsSource/PToolsCore/PTBackflowContracts.swift:330 | func | public | public func resolve<Value: Sendable>(local: PTFieldCandidate<Value>, remote: PTFieldCandidate<Value>) -> PTFieldMergeResult<Value> { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:12 | struct | public | public struct PTBindingToken: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:13 | let | public | public let stableID: String |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:14 | let | public | public let generation: UInt64 |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:31 | class | public | public final class PTBindingCoordinator: Sendable { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:34 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:37 | func | public | public func begin(stableID: String) -> PTBindingToken { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:50 | func | public | public func isCurrent(_ token: PTBindingToken) -> Bool { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:57 | func | public | public func setVisible(_ visible: Bool, for token: PTBindingToken) { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:73 | func | public | public func replaceTask(_ task: Task<Void, Never>, for token: PTBindingToken) { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:87 | func | public | public func end(_ token: PTBindingToken) { |
+| PooToolsSource/PToolsCore/PTBindingCoordinator.swift:95 | func | public | public func invalidateAll() { |
 | PooToolsSource/PToolsCore/PTCoreAssociatedObjectStore.swift:16 | protocol | public | public protocol PTAssociatedObjectStore {} |
 | PooToolsSource/PToolsCore/PTCoreCodable.swift:18 | enum | public | public enum PTCoreJSONValue: Sendable, Equatable, Codable { |
 | PooToolsSource/PToolsCore/PTCoreCodable.swift:27 | init | public | public init(from decoder: Decoder) throws { |
@@ -6766,6 +8450,17 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsCore/PTCoreValueTypes.swift:181 | struct | public | public struct PTSendableTypeBox<T: Sendable>: Sendable { |
 | PooToolsSource/PToolsCore/PTCoreValueTypes.swift:182 | let | public | public let type: T? |
 | PooToolsSource/PToolsCore/PTCoreValueTypes.swift:184 | init | public | public init(_ type: T?) { |
+| PooToolsSource/PToolsCore/PTDecimalSafety.swift:12 | enum | public | public enum PTDecimalError: Error, Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTDecimalSafety.swift:18 | enum | public | public enum PTDecimalSafety { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:12 | struct | public | public struct PTEventDeduplicationPolicy: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:13 | let | public | public let capacity: Int |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:14 | let | public | public let ttl: TimeInterval |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:16 | init | public | public init(capacity: Int = 256, ttl: TimeInterval = 1) { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:25 | actor | public | public actor PTEventDeduplicator<Key: Hashable & Sendable> { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:35 | init | public | public init(policy: PTEventDeduplicationPolicy = .init(), clock: any PTClock = PTSystemClock()) { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:41 | func | public | public func record(_ key: Key) -> Bool { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:56 | func | public | public func contains(_ key: Key) -> Bool { |
+| PooToolsSource/PToolsCore/PTEventDeduplicator.swift:63 | func | public | public func removeAll() { |
 | PooToolsSource/PToolsCore/PTFeedbackCenter.swift:7 | enum | public | public enum PTFeedbackSignal: String, Codable, Hashable, Sendable { |
 | PooToolsSource/PToolsCore/PTFeedbackCenter.swift:25 | class | public | public final class PTFeedbackCenter { |
 | PooToolsSource/PToolsCore/PTFeedbackCenter.swift:28 | var | public | public var handler: (@MainActor @Sendable (PTFeedbackSignal) -> Void)? |
@@ -6786,6 +8481,22 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsCore/PTLoadGenerationCoordinator.swift:95 | func | public | public func cancelCurrent() { |
 | PooToolsSource/PToolsCore/PTLoadGenerationCoordinator.swift:113 | typealias | public | public typealias PTGenerationGate = PTLoadGenerationCoordinator |
 | PooToolsSource/PToolsCore/PTMainActorBridge.swift:12 | enum | public | public enum PTMainActorBridge { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:12 | enum | public | public enum PTThermalState: Int, Sendable, Comparable { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:23 | enum | public | public enum PTMotionOverride: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:29 | struct | public | public struct PTMotionEnvironment: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:30 | let | public | public let reduceMotion: Bool |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:31 | let | public | public let lowPowerMode: Bool |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:32 | let | public | public let thermalState: PTThermalState |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:33 | let | public | public let isVisible: Bool |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:34 | let | public | public let isAppActive: Bool |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:35 | let | public | public let override: PTMotionOverride |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:42 | init | public | public init(reduceMotion: Bool = false, lowPowerMode: Bool = false, thermalState: PTThermalState = .nominal, isVisible: Bool = true, isAppActive: Bool = true, override: PTMotionOverride = .automatic) { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:52 | enum | public | public enum PTMotionDecision: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:61 | struct | public | public struct PTMotionPolicy: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:62 | let | public | public let baseDuration: TimeInterval |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:63 | let | public | public let environment: PTMotionEnvironment |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:66 | init | public | public init(baseDuration: TimeInterval = 0.25, environment: PTMotionEnvironment = .init()) { |
+| PooToolsSource/PToolsCore/PTMotionPolicy.swift:71 | func | public | public func decision(animationEnabled: Bool = true) -> PTMotionDecision { |
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:15 | struct | public | public struct PTPaginationConfiguration: Sendable, Equatable { |
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:16 | let | public | public let firstPage: Int |
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:17 | let | public | public let pageSize: Int |
@@ -6801,6 +8512,124 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:65 | var | public | public var isLoading: Bool { |
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:69 | var | public | public var inFlightPages: Set<Int> { |
 | PooToolsSource/PToolsCore/PTPaginationMachine.swift:97 | func | public | public func isCurrent(_ token: PTPaginationRequestToken) -> Bool { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:12 | enum | public | public enum PTResourcePressureLevel: Int, Sendable, Comparable { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:22 | struct | public | public struct PTResourcePressureSnapshot: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:23 | let | public | public let level: PTResourcePressureLevel |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:24 | let | public | public let availableMemoryBytes: Int64? |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:25 | let | public | public let availableDiskBytes: Int64? |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:26 | let | public | public let activeTaskCount: Int |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:31 | init | public | public init(level: PTResourcePressureLevel = .normal, availableMemoryBytes: Int64? = nil, availableDiskBytes: Int64? = nil, activeTaskCount: Int = 0) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:39 | struct | public | public struct PTResourceBudget: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:40 | let | public | public let maxConcurrentTasks: Int |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:41 | let | public | public let memoryBytes: Int64? |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:42 | let | public | public let diskBytes: Int64? |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:46 | init | public | public init(maxConcurrentTasks: Int = 4, memoryBytes: Int64? = nil, diskBytes: Int64? = nil) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:53 | struct | public | public struct PTResourceBudgetDecision: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:54 | let | public | public let allowed: Bool |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:55 | let | public | public let maxConcurrentTasks: Int |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:56 | let | public | public let shouldEvictCache: Bool |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:60 | init | public | public init(allowed: Bool, maxConcurrentTasks: Int, shouldEvictCache: Bool) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:76 | struct | public | public struct PTTemporaryResourceLease: Sendable, Equatable, Hashable { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:77 | let | public | public let id: UUID |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:78 | let | public | public let url: URL |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:79 | let | public | public let ownerID: UUID |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:80 | let | public | public let expiresAt: Date |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:85 | init | public | public init(id: UUID = UUID(), url: URL, ownerID: UUID, expiresAt: Date) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:100 | actor | public | public actor PTTemporaryResourceLeaseStore { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:103 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:108 | func | public | public func acquire(url: URL, ownerID: UUID, ttl: TimeInterval, now: Date = .now) -> PTTemporaryResourceLease? { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:120 | func | public | public func renew(_ leaseID: UUID, ttl: TimeInterval, now: Date = .now) -> PTTemporaryResourceLease? { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:131 | func | public | public func release(_ leaseID: UUID) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:135 | func | public | public func isLeased(_ url: URL, now: Date = .now) -> Bool { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:139 | func | public | public func activeLeases(now: Date = .now) -> [PTTemporaryResourceLease] { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:147 | func | public | public func reapExpired(now: Date = .now) -> [URL] { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:158 | func | public | public func removeAll() { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:166 | actor | public | public actor PTResourcePressureCoordinator { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:170 | init | public | public init(snapshot: PTResourcePressureSnapshot = .init()) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:174 | func | public | public func update(_ snapshot: PTResourcePressureSnapshot) { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:179 | func | public | public func current() -> PTResourcePressureSnapshot { snapshot } |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:182 | func | public | public func observe(_ handler: @escaping @Sendable (PTResourcePressureSnapshot) -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTResourceBudget.swift:191 | func | public | public func decision(for budget: PTResourceBudget) -> PTResourceBudgetDecision { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:18 | struct | public | public struct PTSessionContext: Codable, Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:19 | let | public | public let accountID: String? |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:20 | let | public | public let conversationID: String? |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:21 | let | public | public let sessionID: String |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:22 | let | public | public let startedAt: Date |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:27 | init | public | public init(sessionID: String = UUID().uuidString, startedAt: Date = .now, accountID: String? = nil, conversationID: String? = nil) { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:41 | struct | public | public struct PTSessionToken: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:42 | let | public | public let sequence: UInt64 |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:43 | let | public | public let id: UUID |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:44 | let | public | public let context: PTSessionContext |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:46 | var | public | public var accountID: String? { context.accountID } |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:47 | var | public | public var conversationID: String? { context.conversationID } |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:68 | class | public | public final class PTSessionCoordinator: Sendable, PTInvalidating { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:71 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:73 | var | public | public var current: PTSessionToken? { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:77 | var | public | public var currentContext: PTSessionContext? { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:86 | func | public | public func begin(accountID: String? = nil, conversationID: String? = nil) -> PTSessionToken { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:92 | func | public | public func advance(accountID: String? = nil, conversationID: String? = nil) -> PTSessionToken { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:105 | func | public | public func isCurrent(_ token: PTSessionToken) -> Bool { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:113 | func | public | public func observe(_ handler: @escaping @Sendable (PTSessionToken?) -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTSessionScope.swift:125 | func | public | public func invalidate() { |
+| PooToolsSource/PToolsCore/PTSingleFlight.swift:20 | actor | public | public actor PTSingleFlight<Key: Hashable & Sendable, Value: Sendable> { |
+| PooToolsSource/PToolsCore/PTSingleFlight.swift:23 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTSingleFlight.swift:26 | func | public | public func value(for key: Key, operation: @escaping @Sendable () async throws -> Value) async throws -> Value { |
+| PooToolsSource/PToolsCore/PTSingleFlight.swift:36 | func | public | public func cancelAll() { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:12 | enum | public | public enum PTStateRestorationAnchor: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:19 | struct | public | public struct PTStateRestorationSnapshot: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:20 | let | public | public let schemaVersion: Int |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:21 | let | public | public let anchor: PTStateRestorationAnchor |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:22 | let | public | public let values: [String: PTCoreJSONValue] |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:26 | init | public | public init(schemaVersion: Int, anchor: PTStateRestorationAnchor, values: [String: PTCoreJSONValue] = [:]) { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:33 | enum | public | public enum PTStateRestorationOutcome: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:43 | class | public | public final class PTStateRestorationCoordinator: Sendable { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:46 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:48 | func | public | public func save(_ snapshot: PTStateRestorationSnapshot, for key: String) { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:55 | func | public | public func restore(for key: String, expectedSchemaVersion: Int, availableAnchors: Set<PTStateRestorationAnchor> = []) -> PTStateRestorationOutcome { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:66 | func | public | public func removeValue(for key: String) { |
+| PooToolsSource/PToolsCore/PTStateRestoration.swift:70 | func | public | public func removeAll() { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:15 | protocol | public | public protocol PTClock: Sendable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:20 | struct | public | public struct PTSystemClock: PTClock { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:21 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:23 | func | public | public func nowNanoseconds() -> UInt64 { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:27 | func | public | public func sleep(nanoseconds: UInt64) async throws { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:35 | struct | public | public struct PTClosureClock: PTClock { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:40 | init | public | public init(now: @escaping @Sendable () -> UInt64, sleeper: @escaping @Sendable (UInt64) async throws -> Void) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:45 | func | public | public func nowNanoseconds() -> UInt64 { now() } |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:47 | func | public | public func sleep(nanoseconds: UInt64) async throws { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:56 | protocol | public | public protocol PTWallClock: Sendable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:60 | struct | public | public struct PTSystemWallClock: PTWallClock { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:61 | init | public | public init() {} |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:63 | func | public | public func nowDate() -> Date { Date() } |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:66 | struct | public | public struct PTClosureWallClock: PTWallClock { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:69 | init | public | public init(now: @escaping @Sendable () -> Date) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:73 | func | public | public func nowDate() -> Date { now() } |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:76 | struct | public | public struct PTWallDeadline: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:77 | let | public | public let date: Date |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:79 | init | public | public init(date: Date) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:86 | func | public | public func remainingNanoseconds(using clock: any PTWallClock = PTSystemWallClock()) -> UInt64 { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:116 | struct | public | public struct PTDeadline: Sendable, Hashable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:117 | let | public | public let nanoseconds: UInt64 |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:120 | init | public | public init(after interval: TimeInterval, clock: PTClock = PTSystemClock()) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:125 | init | public | public init(nanoseconds: UInt64) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:135 | enum | public | public enum PTRepeatingScheduleStrategy: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:140 | struct | public | public struct PTTimeSchedulerDiagnostics: Sendable, Equatable { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:141 | let | public | public let active: Int |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:142 | let | public | public let pending: Int |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:143 | let | public | public let running: Int |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:144 | let | public | public let finished: Int |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:145 | let | public | public let cancelled: Int |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:151 | init | public | public init(active: Int, pending: Int, running: Int, finished: Int, cancelled: Int) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:165 | actor | public | public actor PTSharedTimeScheduler { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:322 | init | public | public init(clock: any PTClock = PTSystemClock()) { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:328 | func | public | public func schedule(after delay: TimeInterval, operation: @escaping @Sendable () async -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:335 | func | public | public func schedule(at deadline: PTDeadline, operation: @escaping @Sendable () async -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:347 | func | public | public func scheduleRepeating(every interval: TimeInterval, immediately: Bool = false, operation: @escaping @Sendable () async -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:358 | func | public | public func scheduleRepeating(every interval: TimeInterval, immediately: Bool = false, strategy: PTRepeatingScheduleStrategy, operation: @escaping @Sendable () async -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:374 | func | public | public func scheduleRepeating(at deadline: PTDeadline, every interval: TimeInterval, strategy: PTRepeatingScheduleStrategy = .fixedDelay, operation: @escaping @Sendable () async -> Void) -> PTCancellationRegistration { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:384 | func | public | public func cancelAll() { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:409 | func | public | public func wake() { |
+| PooToolsSource/PToolsCore/PTTimeScheduler.swift:413 | func | public | public func diagnostics() -> PTTimeSchedulerDiagnostics { |
 | PooToolsSource/PToolsCore/PTURLParser.swift:15 | enum | public | public enum PTURLParser { |
 | PooToolsSource/PToolsDatabase/PTDatabase.swift:11 | protocol | public | public protocol PTDatabaseMigrationStep: Sendable { |
 | PooToolsSource/PToolsDatabase/PTDatabase.swift:22 | struct | public | public struct PTDatabaseMigrationResult: Sendable, Equatable { |
@@ -6820,24 +8649,27 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsDatabase/PTDatabase.swift:105 | func | public | public func queryDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseQuery, as type: Value.Type) throws -> [Value] { |
 | PooToolsSource/PToolsDatabase/PTDatabase.swift:123 | func | public | public func queryModels<Value: Decodable & Sendable>(_ type: Value.Type, sql: String, arguments: [PTDatabaseValue] = []) throws -> [Value] { |
 | PooToolsSource/PToolsDatabase/PTDatabase.swift:132 | func | public | public func page(_ request: PTDatabaseQuery, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<PTDatabaseRow> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:147 | func | public | public func pageDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseQuery, as type: Value.Type, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Value> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:168 | func | public | public func page<Value: Sendable>(_ request: PTDatabaseQuery, decoder: PTDatabaseRowDecoder<Value>, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Value> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:179 | func | public | public func pageModels<Model: Decodable & Sendable>(_ request: PTDatabaseQuery, as type: Model.Type, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Model> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:183 | func | public | public func withTransaction<T: Sendable>(_ queries: [PTDatabaseQuery], returning value: @autoclosure () -> T) throws -> T { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:196 | func | public | public func transaction<T: Sendable>(mode: PTDatabaseTransactionMode = .immediate, _ operation: @Sendable (PTDatabase) async throws -> T) async throws -> T { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:209 | func | public | public func migrate(_ migrations: [PTDatabaseMigration]) throws { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:241 | func | public | public func migrate(_ plan: PTDatabaseMigrationPlan) throws { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:253 | func | public | public func migrate(steps: [any PTDatabaseMigrationStep], destructive: Bool = false, backupTo backupURL: URL? = nil) async throws -> PTDatabaseMigrationResult { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:294 | func | public | public func validateMigrations(_ migrations: [PTDatabaseMigration]) throws { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:298 | func | public | public func schemaVersion() throws -> Int { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:304 | func | public | public func runtimeSnapshot() throws -> PTDatabaseRuntimeSnapshot { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:312 | func | public | public func close() { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:316 | func | public | public func reopen() throws { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:321 | func | public | public func changes() -> AsyncStream<PTDatabaseChange> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:331 | func | public | public func observe(table: String? = nil) -> AsyncStream<PTDatabaseObservation> { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:344 | func | public | public func integrityCheck() throws -> PTDatabaseIntegrityReport { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:358 | func | public | public func backup(to destination: URL) throws -> PTDatabaseBackupDescriptor { |
-| PooToolsSource/PToolsDatabase/PTDatabase.swift:398 | func | public | public func restore(from source: URL, policy: PTDatabaseRestorePolicy = .replaceExisting) throws { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:147 | func | public | public func keysetPage(_ request: PTDatabaseKeysetRequest) throws -> PTDatabaseKeysetPage<PTDatabaseRow> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:196 | func | public | public func keysetPageDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseKeysetRequest, as type: Value.Type) throws -> PTDatabaseKeysetPage<Value> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:218 | func | public | public func keysetPage<Value: Sendable>(_ request: PTDatabaseKeysetRequest, decoder: PTDatabaseRowDecoder<Value>) throws -> PTDatabaseKeysetPage<Value> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:229 | func | public | public func pageDecoded<Value: Decodable & Sendable>(_ request: PTDatabaseQuery, as type: Value.Type, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Value> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:250 | func | public | public func page<Value: Sendable>(_ request: PTDatabaseQuery, decoder: PTDatabaseRowDecoder<Value>, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Value> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:261 | func | public | public func pageModels<Model: Decodable & Sendable>(_ request: PTDatabaseQuery, as type: Model.Type, offset: Int = 0, limit: Int = 50) throws -> PTDatabasePage<Model> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:265 | func | public | public func withTransaction<T: Sendable>(_ queries: [PTDatabaseQuery], returning value: @autoclosure () -> T) throws -> T { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:278 | func | public | public func transaction<T: Sendable>(mode: PTDatabaseTransactionMode = .immediate, _ operation: @Sendable (PTDatabase) async throws -> T) async throws -> T { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:291 | func | public | public func migrate(_ migrations: [PTDatabaseMigration]) throws { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:323 | func | public | public func migrate(_ plan: PTDatabaseMigrationPlan) throws { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:335 | func | public | public func migrate(steps: [any PTDatabaseMigrationStep], destructive: Bool = false, backupTo backupURL: URL? = nil) async throws -> PTDatabaseMigrationResult { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:376 | func | public | public func validateMigrations(_ migrations: [PTDatabaseMigration]) throws { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:380 | func | public | public func schemaVersion() throws -> Int { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:386 | func | public | public func runtimeSnapshot() throws -> PTDatabaseRuntimeSnapshot { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:394 | func | public | public func close() { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:398 | func | public | public func reopen() throws { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:403 | func | public | public func changes() -> AsyncStream<PTDatabaseChange> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:413 | func | public | public func observe(table: String? = nil) -> AsyncStream<PTDatabaseObservation> { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:426 | func | public | public func integrityCheck() throws -> PTDatabaseIntegrityReport { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:440 | func | public | public func backup(to destination: URL) throws -> PTDatabaseBackupDescriptor { |
+| PooToolsSource/PToolsDatabase/PTDatabase.swift:480 | func | public | public func restore(from source: URL, policy: PTDatabaseRestorePolicy = .replaceExisting) throws { |
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:7 | enum | public | public enum PTDatabaseValue: Sendable, Equatable, Codable { |
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:17 | init | public | public init(from decoder: any Decoder) throws { |
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:27 | func | public | public func encode(to encoder: any Encoder) throws { |
@@ -6905,34 +8737,57 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:216 | let | public | public let limit: Int |
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:217 | let | public | public let hasMore: Bool |
 | PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:218 | init | public | public init(values: [Value], offset: Int, limit: Int, hasMore: Bool) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:226 | struct | public | public struct PTDatabaseSort: Sendable, Equatable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:227 | let | public | public let column: String |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:228 | let | public | public let descending: Bool |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:229 | init | public | public init(column: String, descending: Bool = false) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:235 | struct | public | public struct PTDatabasePredicate: Sendable, Equatable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:236 | let | public | public let sql: String |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:237 | let | public | public let arguments: [PTDatabaseValue] |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:238 | init | public | public init(sql: String, arguments: [PTDatabaseValue] = []) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:247 | struct | public | public struct PTDatabaseRowDecoder<Value: Sendable>: Sendable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:250 | init | public | public init(_ decode: @escaping @Sendable (PTDatabaseRow) throws -> Value) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:254 | func | public | public func decode(_ row: PTDatabaseRow) throws -> Value { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:259 | protocol | public | public protocol PTDatabaseBackend: Sendable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:264 | struct | public | public struct PTDatabaseMigration: Sendable, Equatable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:265 | let | public | public let fromVersion: Int |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:266 | let | public | public let toVersion: Int |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:267 | let | public | public let statements: [String] |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:268 | let | public | public let isDestructive: Bool |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:270 | var | public | public var version: Int { toVersion } |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:274 | init | public | public init(version: Int, statements: [String], isDestructive: Bool = false) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:284 | init | public | public init(fromVersion: Int, toVersion: Int, statements: [String], isDestructive: Bool = false) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:292 | struct | public | public struct PTDatabaseMigrationValidation: Sendable, Equatable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:293 | let | public | public let currentVersion: Int |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:294 | let | public | public let targetVersion: Int |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:295 | let | public | public let pendingVersions: [Int] |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:297 | init | public | public init(currentVersion: Int, targetVersion: Int, pendingVersions: [Int]) { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:307 | enum | public | public enum PTDatabaseMigrationValidator { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:340 | enum | public | public enum PTDatabaseChange: Sendable, Equatable { |
-| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:346 | enum | public | public enum PTDatabaseError: Error, Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:229 | struct | public | public struct PTDatabaseKeysetRequest: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:230 | let | public | public let query: PTDatabaseQuery |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:231 | let | public | public let sort: [PTDatabaseSort] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:232 | let | public | public let cursor: [PTDatabaseValue] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:233 | let | public | public let limit: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:238 | init | public | public init(query: PTDatabaseQuery, sort: [PTDatabaseSort], cursor: [PTDatabaseValue] = [], limit: Int = 50) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:246 | struct | public | public struct PTDatabaseKeysetPage<Value: Sendable>: Sendable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:247 | let | public | public let values: [Value] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:248 | let | public | public let nextCursor: [PTDatabaseValue]? |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:249 | let | public | public let limit: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:250 | let | public | public let hasMore: Bool |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:255 | init | public | public init(values: [Value], nextCursor: [PTDatabaseValue]?, limit: Int, hasMore: Bool) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:266 | struct | public | public struct PTDatabaseSnapshotToken: Sendable, Hashable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:267 | let | public | public let generation: UInt64 |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:268 | init | public | public init(generation: UInt64) { self.generation = generation } |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:271 | actor | public | public actor PTDatabaseSnapshotCoordinator<Value: Sendable> { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:276 | init | public | public init(initialValue: Value? = nil) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:281 | func | public | public func beginPublish() -> PTDatabaseSnapshotToken { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:288 | func | public | public func publish(_ value: Value, token: PTDatabaseSnapshotToken) -> Bool { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:295 | func | public | public func markDirty() { dirty = true } |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:296 | func | public | public func isDirty() -> Bool { dirty } |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:297 | func | public | public func value() -> Value? { current } |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:298 | func | public | public func invalidate() { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:304 | struct | public | public struct PTDatabaseSort: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:305 | let | public | public let column: String |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:306 | let | public | public let descending: Bool |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:307 | init | public | public init(column: String, descending: Bool = false) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:313 | struct | public | public struct PTDatabasePredicate: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:314 | let | public | public let sql: String |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:315 | let | public | public let arguments: [PTDatabaseValue] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:316 | init | public | public init(sql: String, arguments: [PTDatabaseValue] = []) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:325 | struct | public | public struct PTDatabaseRowDecoder<Value: Sendable>: Sendable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:328 | init | public | public init(_ decode: @escaping @Sendable (PTDatabaseRow) throws -> Value) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:332 | func | public | public func decode(_ row: PTDatabaseRow) throws -> Value { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:337 | protocol | public | public protocol PTDatabaseBackend: Sendable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:342 | struct | public | public struct PTDatabaseMigration: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:343 | let | public | public let fromVersion: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:344 | let | public | public let toVersion: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:345 | let | public | public let statements: [String] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:346 | let | public | public let isDestructive: Bool |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:348 | var | public | public var version: Int { toVersion } |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:352 | init | public | public init(version: Int, statements: [String], isDestructive: Bool = false) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:362 | init | public | public init(fromVersion: Int, toVersion: Int, statements: [String], isDestructive: Bool = false) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:370 | struct | public | public struct PTDatabaseMigrationValidation: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:371 | let | public | public let currentVersion: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:372 | let | public | public let targetVersion: Int |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:373 | let | public | public let pendingVersions: [Int] |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:375 | init | public | public init(currentVersion: Int, targetVersion: Int, pendingVersions: [Int]) { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:385 | enum | public | public enum PTDatabaseMigrationValidator { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:418 | enum | public | public enum PTDatabaseChange: Sendable, Equatable { |
+| PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift:424 | enum | public | public enum PTDatabaseError: Error, Sendable, Equatable { |
 | PooToolsSource/PToolsDate/PTDateContext.swift:15 | struct | public | public struct PTDateContext: Hashable, Sendable, Codable { |
 | PooToolsSource/PToolsDate/PTDateContext.swift:16 | let | public | public let calendar: Calendar |
 | PooToolsSource/PToolsDate/PTDateContext.swift:17 | let | public | public let timeZone: TimeZone |
@@ -7531,7 +9386,6 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsForm/PTFormRenderers.swift:421 | class | public | public final class PTFormActionButtonRenderer: PTFormRendererBase { |
 | PooToolsSource/PToolsForm/PTFormRenderers.swift:422 | init | public | public init() { super.init(kind: .custom) } |
 | PooToolsSource/PToolsForm/PTFormRenderers.swift:440 | class | public | public final class PTFormSettingsRowRenderer: PTFormRendererBase { |
-| PooToolsSource/PToolsForm/PTFormRenderers.swift:441 | init | public | public init(kind: PTFormFieldKind) { super.init(kind: kind) } |
 | PooToolsSource/PToolsForm/PTFormRenderers.swift:499 | class | public | public final class PTFormMissingRendererView: UILabel { |
 | PooToolsSource/PToolsForm/PTFormRenderers.swift:500 | init | public | public init(kind: PTFormFieldKind) { |
 | PooToolsSource/PToolsForm/PTFormSectionRenderer.swift:13 | struct | public | public struct PTFormSectionRenderContext { |
@@ -7871,21 +9725,23 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:157 | struct | public | public struct PTLogConfiguration: Sendable { |
 | PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:158 | var | public | public var minimumLevel: PTLogLevel |
 | PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:159 | var | public | public var categoryLevels: [PTLogCategory: PTLogLevel] |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:160 | var | public | public var subsystem: String |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:170 | init | public | public init(minimumLevel: PTLogLevel = { #if DEBUG return .debug #else return .info #endif }(), categoryLevels: [PTLogCategory: PTLogLevel] = [:], subsystem: String = Bundle.main.bundleIdentifier ?? "com.crazypoo.PTools") { |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:176 | func | public | public func minimumLevel(for category: PTLogCategory) -> PTLogLevel { |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:184 | struct | public | public struct PTLogFileConfiguration: Sendable { |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:185 | let | public | public let directoryURL: URL |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:186 | let | public | public let maximumFileSize: UInt64 |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:187 | let | public | public let maximumFileAge: TimeInterval |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:188 | let | public | public let maximumFiles: Int |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:189 | let | public | public let retentionDays: TimeInterval |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:190 | let | public | public let maximumTotalSize: UInt64 |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:191 | let | public | public let bufferCapacity: Int |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:192 | let | public | public let bufferSize: Int |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:193 | let | public | public let flushInterval: TimeInterval |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:203 | init | public | public init(directoryURL: URL? = nil, maximumFileSize: UInt64 = 5 * 1024 * 1024, maximumFileAge: TimeInterval = 24 * 60 * 60, maximumFiles: Int = 7, retentionDays: TimeInterval = 7 * 24 * 60 * 60, maximumTotalSize: UInt64 = 30 * 1024 * 1024, bufferCapacity: Int = 5_000, bufferSize: Int = 32 * 1024, flushInterval: TimeInterval = 1) { |
-| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:219 | protocol | public | public protocol PTLogDestination: Sendable { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:160 | var | public | public var samplingPolicies: [PTLogCategory: PTLogSamplingPolicy] |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:161 | var | public | public var subsystem: String |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:172 | init | public | public init(minimumLevel: PTLogLevel = { #if DEBUG return .debug #else return .info #endif }(), categoryLevels: [PTLogCategory: PTLogLevel] = [:], samplingPolicies: [PTLogCategory: PTLogSamplingPolicy] = [:], subsystem: String = Bundle.main.bundleIdentifier ?? "com.crazypoo.PTools") { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:179 | func | public | public func minimumLevel(for category: PTLogCategory) -> PTLogLevel { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:183 | func | public | public func samplingPolicy(for category: PTLogCategory) -> PTLogSamplingPolicy { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:191 | struct | public | public struct PTLogFileConfiguration: Sendable { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:192 | let | public | public let directoryURL: URL |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:193 | let | public | public let maximumFileSize: UInt64 |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:194 | let | public | public let maximumFileAge: TimeInterval |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:195 | let | public | public let maximumFiles: Int |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:196 | let | public | public let retentionDays: TimeInterval |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:197 | let | public | public let maximumTotalSize: UInt64 |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:198 | let | public | public let bufferCapacity: Int |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:199 | let | public | public let bufferSize: Int |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:200 | let | public | public let flushInterval: TimeInterval |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:210 | init | public | public init(directoryURL: URL? = nil, maximumFileSize: UInt64 = 5 * 1024 * 1024, maximumFileAge: TimeInterval = 24 * 60 * 60, maximumFiles: Int = 7, retentionDays: TimeInterval = 7 * 24 * 60 * 60, maximumTotalSize: UInt64 = 30 * 1024 * 1024, bufferCapacity: Int = 5_000, bufferSize: Int = 32 * 1024, flushInterval: TimeInterval = 1) { |
+| PooToolsSource/PToolsLogging/Core/PTLogTypes.swift:226 | protocol | public | public protocol PTLogDestination: Sendable { |
 | PooToolsSource/PToolsLogging/Core/PTLogger.swift:13 | enum | public | public enum PTLogger { |
 | PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift:12 | class | public | public final class PTFileLogDestination: PTLogDestination, Sendable { |
 | PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift:13 | let | public | public let identifier: String |
@@ -8572,89 +10428,85 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsObservability/PTObservability.swift:368 | let | public | public let session: URLSession |
 | PooToolsSource/PToolsObservability/PTObservability.swift:372 | init | public | public init(endpoint: URL, session: URLSession = .shared, identifier: String = "ptools.observability.http") { |
 | PooToolsSource/PToolsObservability/PTObservability.swift:378 | func | public | public func receive(_ record: PTObservabilityRecord) async { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:7 | struct | public | public struct PTTraceID: Codable, Hashable, Sendable, CustomStringConvertible { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:8 | let | public | public let rawValue: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:9 | init | public | public init(rawValue: String = UUID().uuidString.lowercased()) { self.rawValue = rawValue } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:10 | var | public | public var description: String { rawValue } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:13 | struct | public | public struct PTSpanID: Codable, Hashable, Sendable, CustomStringConvertible { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:14 | let | public | public let rawValue: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:15 | init | public | public init(rawValue: String = UUID().uuidString.lowercased()) { self.rawValue = rawValue } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:16 | var | public | public var description: String { rawValue } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:19 | struct | public | public struct PTSpanContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:20 | let | public | public let traceID: PTTraceID |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:21 | let | public | public let spanID: PTSpanID |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:22 | let | public | public let parentSpanID: PTSpanID? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:26 | init | public | public init(traceID: PTTraceID = .init(), spanID: PTSpanID = .init(), parentSpanID: PTSpanID? = nil) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:36 | struct | public | public struct PTObservabilityTrace: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:37 | let | public | public let traceID: PTTraceID |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:38 | let | public | public let sessionID: String? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:39 | init | public | public init(traceID: PTTraceID = .init(), sessionID: String? = nil) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:45 | struct | public | public struct PTUserContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:46 | let | public | public let userID: String? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:47 | init | public | public init(userID: String? = nil) { self.userID = userID } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:50 | struct | public | public struct PTDeviceContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:51 | let | public | public let family: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:52 | let | public | public let osVersion: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:53 | init | public | public init(family: String, osVersion: String) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:59 | struct | public | public struct PTNetworkContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:60 | let | public | public let requestID: String? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:61 | let | public | public let statusCode: Int? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:62 | let | public | public let duration: TimeInterval? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:63 | init | public | public init(requestID: String? = nil, statusCode: Int? = nil, duration: TimeInterval? = nil) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:70 | struct | public | public struct PTSessionContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:71 | let | public | public let sessionID: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:72 | let | public | public let startedAt: Date |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:73 | init | public | public init(sessionID: String = UUID().uuidString, startedAt: Date = .now) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:79 | struct | public | public struct PTObservabilityContext: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:80 | let | public | public let values: [String: String] |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:81 | init | public | public init(values: [String: String] = [:]) { self.values = values } |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:84 | struct | public | public struct PTObservabilityEvent: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:85 | let | public | public let name: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:86 | let | public | public let timestamp: Date |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:87 | let | public | public let attributes: [String: String] |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:88 | let | public | public let context: PTObservabilityContext |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:89 | let | public | public let spanContext: PTSpanContext? |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:95 | init | public | public init(name: String, attributes: [String: String] = [:], context: PTObservabilityContext = .init(), spanContext: PTSpanContext? = nil, timestamp: Date = .now) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:104 | struct | public | public struct PTObservabilityMetric: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:105 | let | public | public let name: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:106 | let | public | public let value: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:107 | let | public | public let unit: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:108 | init | public | public init(name: String, value: Double, unit: String = "") { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:113 | struct | public | public struct PTObservabilityBreadcrumb: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:114 | let | public | public let message: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:115 | let | public | public let category: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:116 | init | public | public init(message: String, category: String = "default") { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:121 | struct | public | public struct PTObservabilitySpan: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:122 | let | public | public let name: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:123 | let | public | public let duration: TimeInterval |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:124 | let | public | public let attributes: [String: String] |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:125 | let | public | public let context: PTSpanContext |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:129 | init | public | public init(name: String, duration: TimeInterval, attributes: [String: String] = [:], context: PTSpanContext = .init()) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:137 | struct | public | public struct PTObservabilityErrorSnapshot: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:138 | let | public | public let domain: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:139 | let | public | public let code: Int |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:140 | let | public | public let message: String |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:141 | let | public | public let context: PTObservabilityContext |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:143 | init | public | public init(domain: String, code: Int = 0, message: String, context: PTObservabilityContext = .init()) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:151 | struct | public | public struct PTObservabilityConfiguration: Sendable, Equatable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:152 | let | public | public let sampleRate: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:153 | let | public | public let samplingPolicy: PTObservabilitySamplingPolicy |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:154 | let | public | public let redactedKeys: Set<String> |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:155 | let | public | public let bufferLimit: Int |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:156 | let | public | public let maximumPayloadBytes: Int |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:161 | init | public | public init(sampleRate: Double = 1, samplingPolicy: PTObservabilitySamplingPolicy = .init(), redactedKeys: Set<String> = ["authorization", "cookie", "token", "password"], bufferLimit: Int = 200, maximumPayloadBytes: Int = 64 * 1024) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:170 | enum | public | public enum PTObservabilityRecordKind: String, Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:178 | struct | public | public struct PTObservabilitySamplingPolicy: Codable, Hashable, Sendable, Equatable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:179 | let | public | public let errorRate: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:180 | let | public | public let traceRate: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:181 | let | public | public let networkRate: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:182 | let | public | public let debugRate: Double |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:183 | let | public | public let deterministic: Bool |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:189 | init | public | public init(errorRate: Double = 1, traceRate: Double = 1, networkRate: Double = 1, debugRate: Double = 1, deterministic: Bool = false) { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:197 | func | public | public func rate(for kind: PTObservabilityRecordKind, fallback: Double) -> Double { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:207 | enum | public | public enum PTObservabilityRecord: Codable, Hashable, Sendable { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:214 | var | public | public var kind: PTObservabilityRecordKind { |
-| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:225 | protocol | public | public protocol PTObservabilitySink: Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:10 | struct | public | public struct PTTraceID: Codable, Hashable, Sendable, CustomStringConvertible { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:11 | let | public | public let rawValue: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:12 | init | public | public init(rawValue: String = UUID().uuidString.lowercased()) { self.rawValue = rawValue } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:13 | var | public | public var description: String { rawValue } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:16 | struct | public | public struct PTSpanID: Codable, Hashable, Sendable, CustomStringConvertible { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:17 | let | public | public let rawValue: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:18 | init | public | public init(rawValue: String = UUID().uuidString.lowercased()) { self.rawValue = rawValue } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:19 | var | public | public var description: String { rawValue } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:22 | struct | public | public struct PTSpanContext: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:23 | let | public | public let traceID: PTTraceID |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:24 | let | public | public let spanID: PTSpanID |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:25 | let | public | public let parentSpanID: PTSpanID? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:29 | init | public | public init(traceID: PTTraceID = .init(), spanID: PTSpanID = .init(), parentSpanID: PTSpanID? = nil) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:39 | struct | public | public struct PTObservabilityTrace: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:40 | let | public | public let traceID: PTTraceID |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:41 | let | public | public let sessionID: String? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:42 | init | public | public init(traceID: PTTraceID = .init(), sessionID: String? = nil) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:48 | struct | public | public struct PTUserContext: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:49 | let | public | public let userID: String? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:50 | init | public | public init(userID: String? = nil) { self.userID = userID } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:53 | struct | public | public struct PTDeviceContext: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:54 | let | public | public let family: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:55 | let | public | public let osVersion: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:56 | init | public | public init(family: String, osVersion: String) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:62 | struct | public | public struct PTNetworkContext: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:63 | let | public | public let requestID: String? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:64 | let | public | public let statusCode: Int? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:65 | let | public | public let duration: TimeInterval? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:66 | init | public | public init(requestID: String? = nil, statusCode: Int? = nil, duration: TimeInterval? = nil) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:73 | struct | public | public struct PTObservabilityContext: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:74 | let | public | public let values: [String: String] |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:75 | init | public | public init(values: [String: String] = [:]) { self.values = values } |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:78 | struct | public | public struct PTObservabilityEvent: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:79 | let | public | public let name: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:80 | let | public | public let timestamp: Date |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:81 | let | public | public let attributes: [String: String] |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:82 | let | public | public let context: PTObservabilityContext |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:83 | let | public | public let spanContext: PTSpanContext? |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:89 | init | public | public init(name: String, attributes: [String: String] = [:], context: PTObservabilityContext = .init(), spanContext: PTSpanContext? = nil, timestamp: Date = .now) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:98 | struct | public | public struct PTObservabilityMetric: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:99 | let | public | public let name: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:100 | let | public | public let value: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:101 | let | public | public let unit: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:102 | init | public | public init(name: String, value: Double, unit: String = "") { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:107 | struct | public | public struct PTObservabilityBreadcrumb: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:108 | let | public | public let message: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:109 | let | public | public let category: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:110 | init | public | public init(message: String, category: String = "default") { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:115 | struct | public | public struct PTObservabilitySpan: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:116 | let | public | public let name: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:117 | let | public | public let duration: TimeInterval |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:118 | let | public | public let attributes: [String: String] |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:119 | let | public | public let context: PTSpanContext |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:123 | init | public | public init(name: String, duration: TimeInterval, attributes: [String: String] = [:], context: PTSpanContext = .init()) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:131 | struct | public | public struct PTObservabilityErrorSnapshot: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:132 | let | public | public let domain: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:133 | let | public | public let code: Int |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:134 | let | public | public let message: String |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:135 | let | public | public let context: PTObservabilityContext |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:137 | init | public | public init(domain: String, code: Int = 0, message: String, context: PTObservabilityContext = .init()) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:145 | struct | public | public struct PTObservabilityConfiguration: Sendable, Equatable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:146 | let | public | public let sampleRate: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:147 | let | public | public let samplingPolicy: PTObservabilitySamplingPolicy |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:148 | let | public | public let redactedKeys: Set<String> |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:149 | let | public | public let bufferLimit: Int |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:150 | let | public | public let maximumPayloadBytes: Int |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:155 | init | public | public init(sampleRate: Double = 1, samplingPolicy: PTObservabilitySamplingPolicy = .init(), redactedKeys: Set<String> = ["authorization", "cookie", "token", "password"], bufferLimit: Int = 200, maximumPayloadBytes: Int = 64 * 1024) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:164 | enum | public | public enum PTObservabilityRecordKind: String, Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:172 | struct | public | public struct PTObservabilitySamplingPolicy: Codable, Hashable, Sendable, Equatable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:173 | let | public | public let errorRate: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:174 | let | public | public let traceRate: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:175 | let | public | public let networkRate: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:176 | let | public | public let debugRate: Double |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:177 | let | public | public let deterministic: Bool |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:183 | init | public | public init(errorRate: Double = 1, traceRate: Double = 1, networkRate: Double = 1, debugRate: Double = 1, deterministic: Bool = false) { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:191 | func | public | public func rate(for kind: PTObservabilityRecordKind, fallback: Double) -> Double { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:201 | enum | public | public enum PTObservabilityRecord: Codable, Hashable, Sendable { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:208 | var | public | public var kind: PTObservabilityRecordKind { |
+| PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift:219 | protocol | public | public protocol PTObservabilitySink: Sendable { |
 | PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift:15 | enum | public | public enum PTPermissionAuthorizationState: String, CaseIterable, Equatable, Sendable { |
 | PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift:25 | var | public | public var isGranted: Bool { |
 | PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift:38 | enum | public | public enum PTBluetoothPermissionState: String, CaseIterable, Equatable, Sendable { |
@@ -9316,23 +11168,24 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsUIFoundation/PTRichText.swift:177 | var | public | public var textFragmentRuns: [PTTextFragmentRun] { |
 | PooToolsSource/PToolsUIFoundation/PTRichText.swift:181 | var | public | public var containsFragmentLayout: Bool { |
 | PooToolsSource/PToolsUIFoundation/PTRichText.swift:185 | var | public | public var plainText: String { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:189 | var | public | public var characters: Foundation.AttributedString.CharacterView { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:193 | var | public | public var length: Int { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:197 | var | public | public var isEmpty: Bool { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:201 | var | public | public var description: String { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:205 | func | public | public func validatedNSRange(_ range: NSRange) -> NSRange? { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:220 | func | public | public func attributedRange(from range: NSRange) -> Range<Foundation.AttributedString.Index>? { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:240 | func | public | public func validatedRange(_ range: NSRange) -> PTTextRange? { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:245 | func | public | public func nsRange(for range: PTTextRange) -> NSRange { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:249 | func | public | public func nsRange(from range: Range<Foundation.AttributedString.Index>) -> NSRange { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:255 | func | public | public func range(of text: String, options: String.CompareOptions = [], locale: Locale? = nil) -> Range<Foundation.AttributedString.Index>? { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:412 | func | public | public func matches(for rule: PTTextMatchRule, conflictPolicy: PTTextMatchConflictPolicy = .priority) -> [PTTextMatch] { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:510 | struct | public | public struct StringInterpolation: StringInterpolationProtocol { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:513 | init | public | public init(literalCapacity: Int, interpolationCount: Int) { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:565 | init | public | public init(stringLiteral value: String) { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:569 | init | public | public init(stringInterpolation: StringInterpolation) { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:577 | init | public | public init(adaptiveImageGlyph glyph: NSAdaptiveImageGlyph) { |
-| PooToolsSource/PToolsUIFoundation/PTRichText.swift:584 | var | public | public var containsAdaptiveImageGlyph: Bool { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:192 | var | public | public var contentHash: String { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:196 | var | public | public var characters: Foundation.AttributedString.CharacterView { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:200 | var | public | public var length: Int { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:204 | var | public | public var isEmpty: Bool { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:208 | var | public | public var description: String { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:212 | func | public | public func validatedNSRange(_ range: NSRange) -> NSRange? { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:227 | func | public | public func attributedRange(from range: NSRange) -> Range<Foundation.AttributedString.Index>? { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:247 | func | public | public func validatedRange(_ range: NSRange) -> PTTextRange? { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:252 | func | public | public func nsRange(for range: PTTextRange) -> NSRange { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:256 | func | public | public func nsRange(from range: Range<Foundation.AttributedString.Index>) -> NSRange { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:262 | func | public | public func range(of text: String, options: String.CompareOptions = [], locale: Locale? = nil) -> Range<Foundation.AttributedString.Index>? { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:419 | func | public | public func matches(for rule: PTTextMatchRule, conflictPolicy: PTTextMatchConflictPolicy = .priority) -> [PTTextMatch] { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:517 | struct | public | public struct StringInterpolation: StringInterpolationProtocol { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:520 | init | public | public init(literalCapacity: Int, interpolationCount: Int) { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:572 | init | public | public init(stringLiteral value: String) { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:576 | init | public | public init(stringInterpolation: StringInterpolation) { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:584 | init | public | public init(adaptiveImageGlyph glyph: NSAdaptiveImageGlyph) { |
+| PooToolsSource/PToolsUIFoundation/PTRichText.swift:591 | var | public | public var containsAdaptiveImageGlyph: Bool { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift:11 | struct | public | public struct PTTextActionAttribute: CodableAttributedStringKey { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift:12 | typealias | public | public typealias Value = String |
 | PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift:15 | init | public | public init() {} |
@@ -9372,6 +11225,47 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift:13 | init | public | public init(_ richText: PTRichText) { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift:25 | enum | public | public enum PTRichTextBuilder { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift:59 | enum | public | public enum PTTextWrapMode { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:49 | struct | public | public struct PTRichTextRenderContext: Hashable, Sendable { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:50 | let | public | public let fontSignature: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:51 | let | public | public let themeIdentifier: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:52 | let | public | public let localeIdentifier: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:53 | let | public | public let constrainedWidth: Int64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:54 | let | public | public let displayScale: Int64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:55 | let | public | public let contentSizeCategory: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:62 | init | public | public init(fontSignature: String = "system", themeIdentifier: String = "default", localeIdentifier: String = Locale.current.identifier, constrainedWidth: CGFloat = 0, displayScale: CGFloat = 1, contentSizeCategory: String = "default") { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:77 | init | public | public init(font: UIFont? = nil, themeIdentifier: String = "default", locale: Locale = .current, constrainedWidth: CGFloat = 0, displayScale: CGFloat = UIScreen.main.scale, contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:93 | struct | public | public struct PTRichTextCacheKey: Hashable, Sendable { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:94 | let | public | public let contentHash: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:95 | let | public | public let fontSignature: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:96 | let | public | public let themeIdentifier: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:97 | let | public | public let localeIdentifier: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:98 | let | public | public let constrainedWidth: Int64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:99 | let | public | public let displayScale: Int64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:100 | let | public | public let contentSizeCategory: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:101 | let | public | public let kind: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:105 | init | public | public init(contentHash: String, context: PTRichTextRenderContext, kind: String = "attributed") { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:123 | struct | public | public struct PTRichTextCacheMetrics: Sendable, Equatable { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:124 | let | public | public let hits: UInt64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:125 | let | public | public let misses: UInt64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:126 | let | public | public let evictions: UInt64 |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:127 | let | public | public let count: Int |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:128 | let | public | public let totalCost: Int |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:134 | init | public | public init(hits: UInt64 = 0, misses: UInt64 = 0, evictions: UInt64 = 0, count: Int = 0, totalCost: Int = 0) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:144 | class | public | public final class PTRichTextCache: NSObject { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:152 | let | public | public let policy: PTCachePolicy |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:165 | init | public | public init(policy: PTCachePolicy = PTCachePolicy(countLimit: 128, costLimit: 8 * 1024 * 1024, expiration: 10 * 60, namespace: "rich-text"), now: @escaping () -> Date = { .now }) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:203 | func | public | public func value(for key: PTRichTextCacheKey) -> NSAttributedString? { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:217 | func | public | public func insert(_ value: NSAttributedString, for key: PTRichTextCacheKey, cost: Int? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:230 | func | public | public func removeAll() { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:239 | func | public | public func invalidate(themeIdentifier: String? = nil, localeIdentifier: String? = nil, contentSizeCategory: String? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:246 | func | public | public func purgeExpired(now: Date? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:255 | func | public | public func metrics() -> PTRichTextCacheMetrics { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:280 | class | public | public final class PTRichTextMeasurementCache { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:298 | init | public | public init(policy: PTCachePolicy = PTCachePolicy(countLimit: 256, costLimit: 256 * 1024, expiration: 5 * 60, namespace: "rich-text-measurement"), now: @escaping () -> Date = { .now }) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:305 | func | public | public func measure(_ richText: PTRichText, constrainedTo size: CGSize, context: PTRichTextRenderContext? = nil) -> CGSize { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:336 | func | public | public func invalidate() { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:341 | func | public | public func purgeExpired(now: Date? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:353 | func | public | public func metrics() -> PTRichTextCacheMetrics { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextFlowLabel.swift:9 | class | public | public final class PTRichTextFlowLabel: UILabel { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextFlowLabel.swift:165 | func | public | public func pt_richTextFlowDiagnosticReport() -> String { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextFlowLayoutEngine.swift:10 | struct | public | public struct PTTextFlowLayoutResult { |
@@ -9400,21 +11294,42 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/PToolsUIFoundation/PTRichTextFragmentLayout.swift:52 | init | public | public init(range: NSRange, layout: PTTextFragmentLayoutSpec) { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextFragmentLayout.swift:58 | init | public | public init(location: Int, length: Int, layout: PTTextFragmentLayoutSpec) { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextFragmentLayout.swift:62 | var | public | public var range: NSRange { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:43 | class | public | public final class PTTextActionRegistry { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:46 | init | public | public init() {} |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:50 | func | public | public func register(_ id: PTTextActionID, handler: @escaping (PTTextActionEvent) -> Void) -> PTTextActionToken { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:58 | func | public | public func register<Owner: AnyObject>(_ id: PTTextActionID, owner: Owner, handler: @escaping (Owner, PTTextActionEvent) -> Void) -> PTTextActionToken { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:66 | func | public | public func remove(_ token: PTTextActionToken) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:70 | func | public | public func removeAll() { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:74 | func | public | public func perform(_ event: PTTextActionEvent) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:80 | class | public | public final class PTRichTextInteractionController: NSObject, UIGestureRecognizerDelegate { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:96 | init | public | public init(richText: PTRichText, label: UILabel, registry: PTTextActionRegistry, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:109 | init | public | public init(richText: PTRichText, label: UILabel, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:123 | init | public | public init(richText: PTRichText, textView: UITextView, registry: PTTextActionRegistry, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:136 | init | public | public init(richText: PTRichText, textView: UITextView, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:146 | func | public | public func update(richText: PTRichText) { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:363 | func | public | public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool { |
-| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:452 | enum | public | public enum PTRichTextRenderer { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:10 | enum | public | public enum PTRichTextHTMLImportState: String, Sendable { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:18 | struct | public | public struct PTRichTextHTMLImportResult: Sendable { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:19 | let | public | public let richText: PTRichText |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:20 | let | public | public let state: PTRichTextHTMLImportState |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:21 | let | public | public let errorDescription: String? |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:25 | init | public | public init(richText: PTRichText, state: PTRichTextHTMLImportState, errorDescription: String? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:33 | struct | public | public struct PTRichTextHTMLImportOptions { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:34 | var | public | public var defaultFont: UIFont? |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:35 | var | public | public var defaultTextColor: UIColor? |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:36 | var | public | public var themeIdentifier: String |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:37 | var | public | public var locale: Locale |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:38 | var | public | public var allowsExternalResources: Bool |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:44 | init | public | public init(defaultFont: UIFont? = nil, defaultTextColor: UIColor? = nil, themeIdentifier: String = "default", locale: Locale = .current, allowsExternalResources: Bool = false) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:55 | enum | public | public enum PTRichTextHTMLParser { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:126 | enum | public | public enum PTRichTextHTMLImporter { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:184 | class | public | public final class PTRichTextHTMLLoadToken { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:191 | func | public | public func cancel() { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:200 | class | public | public final class PTRichTextHTMLLoader { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:204 | init | public | public init() {} |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:209 | func | public | public func load(_ html: String, options: PTRichTextHTMLImportOptions = .init(), completion: @escaping @MainActor @Sendable (PTRichTextHTMLImportResult) -> Void) -> PTRichTextHTMLLoadToken { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift:223 | func | public | public func cancel() { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:50 | class | public | public final class PTTextActionRegistry { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:53 | init | public | public init() {} |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:57 | func | public | public func register(_ id: PTTextActionID, handler: @escaping (PTTextActionEvent) -> Void) -> PTTextActionToken { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:65 | func | public | public func register<Owner: AnyObject>(_ id: PTTextActionID, owner: Owner, handler: @escaping (Owner, PTTextActionEvent) -> Void) -> PTTextActionToken { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:73 | func | public | public func remove(_ token: PTTextActionToken) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:77 | func | public | public func removeAll() { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:81 | func | public | public func perform(_ event: PTTextActionEvent) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:87 | class | public | public final class PTRichTextInteractionController: NSObject, UIGestureRecognizerDelegate { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:103 | init | public | public init(richText: PTRichText, label: UILabel, registry: PTTextActionRegistry, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:116 | init | public | public init(richText: PTRichText, label: UILabel, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:130 | init | public | public init(richText: PTRichText, textView: UITextView, registry: PTTextActionRegistry, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:143 | init | public | public init(richText: PTRichText, textView: UITextView, interactionMode: PTTextInteractionMode = .hybrid, onInteraction: PTRichTextInteractionHandler? = nil) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:153 | func | public | public func update(richText: PTRichText) { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:370 | func | public | public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool { |
+| PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift:459 | enum | public | public enum PTRichTextRenderer { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextMatcher.swift:7 | enum | public | public enum PTTextMatchRule: Sendable, Hashable { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextMatcher.swift:18 | enum | public | public enum PTTextMatchKind: String, Sendable { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextMatcher.swift:29 | enum | public | public enum PTTextMatchConflictPolicy: Sendable { |
@@ -10618,17 +12533,17 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/ScrollBanner/PTBannerView.swift:145 | var | public | public var scrollFromClosure: PTCycleIndexClosure? |
 | PooToolsSource/ScrollBanner/PTBannerView.swift:146 | var | public | public var scrollToClosure: PTCycleIndexClosure? |
 | PooToolsSource/ScrollBanner/PTBannerView.swift:147 | var | public | public var playEndCallback: PTActionTask? |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:294 | init | public | public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration()) { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:620 | func | public | public func reloadData() { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:624 | func | public | public func startAutoScroll() { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:630 | func | public | public func stopAutoScroll() { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:635 | func | public | public func setupTimer() { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:639 | func | public | public func invalidateTimer() { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:643 | func | public | public func currentIndex() -> NSInteger { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:647 | func | public | public func scrollToPage(index: Int, animated: Bool = true) { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:653 | func | public | public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer) { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:869 | func | public | public func playCurrentCellVideo(playCallback: PTBoolTask? = nil) { |
-| PooToolsSource/ScrollBanner/PTBannerView.swift:875 | func | public | public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void)) { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:291 | init | public | public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration()) { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:606 | func | public | public func reloadData() { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:610 | func | public | public func startAutoScroll() { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:616 | func | public | public func stopAutoScroll() { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:621 | func | public | public func setupTimer() { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:625 | func | public | public func invalidateTimer() { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:629 | func | public | public func currentIndex() -> NSInteger { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:633 | func | public | public func scrollToPage(index: Int, animated: Bool = true) { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:639 | func | public | public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer) { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:842 | func | public | public func playCurrentCellVideo(playCallback: PTBoolTask? = nil) { |
+| PooToolsSource/ScrollBanner/PTBannerView.swift:848 | func | public | public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void)) { |
 | PooToolsSource/ScrollBanner/PTCycleScrollView.swift:22 | enum | public | @objc public enum PageControlStyle: Int { |
 | PooToolsSource/ScrollBanner/PTCycleScrollView.swift:29 | enum | public | @objc public enum PageControlPosition: Int { |
 | PooToolsSource/ScrollBanner/PTCycleScrollView.swift:33 | typealias | public | public typealias PTCycleIndexClosure = (_ index: NSInteger) -> Void |
@@ -11992,8 +13907,7 @@ Generated at: 2026-11-12T02:17:28Z
 | PooToolsSource/iCloud/PTiCloudFileManager.swift:104 | var | public | public var localDocumentsURL: URL { |
 | PooToolsSource/iCloud/PTiCloudFileManager.swift:111 | func | public | public func backupDatabaseToICloud(dbName: String) { |
 | PooToolsSource/iCloud/PTiCloudFileManager.swift:143 | func | public | public func restoreDatabaseFromICloud(dbName: String) -> Bool { |
-| PooToolsSource/iCloud/PTiCloudKeychainService.swift:14 | enum | public | public enum PTKeychainError: Error { |
-| PooToolsSource/iCloud/PTiCloudKeychainService.swift:20 | class | public | public class PTiCloudKeychainService { |
+| PooToolsSource/iCloud/PTiCloudKeychainService.swift:17 | class | public | public class PTiCloudKeychainService { |
 | PooToolsSource/iOS17Tips/PTTip.swift:21 | struct | public | public struct TestTip: Tip { |
 | PooToolsSource/iOS17Tips/PTTip.swift:25 | init | public | public init(newId: String, tipTitles: String, messageTitles: String) { |
 | PooToolsSource/iOS17Tips/PTTip.swift:32 | var | public | public var title: Text { |

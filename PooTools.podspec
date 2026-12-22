@@ -691,7 +691,7 @@ Pod::Spec.new do |s|
         subspec.frameworks = 'LocalAuthentication','Security'
         subspec.source_files = 'PooToolsSource/BioID/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_BIOID POOTOOLS_BILOGYID POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_BIOID POOTOOLS_COCOAPODS"
         }
     end
 
@@ -952,7 +952,7 @@ Pod::Spec.new do |s|
         subspec.dependency 'PooTools/Core'
         subspec.dependency 'SSZipArchive'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_ZIPARCHIVE POOTOOLS_ZIPARCHINE POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_ZIPARCHIVE POOTOOLS_COCOAPODS"
         }
     end
     
@@ -1521,7 +1521,7 @@ Pod::Spec.new do |s|
         subspec.dependency 'PooTools/Core'
         subspec.source_files = 'PooToolsSource/MXMetricKitManager/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_MXMETRICMANAGERKIT POOTOOLS_MXMERRICKITMANAGER POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_MXMETRICMANAGERKIT POOTOOLS_COCOAPODS"
         }
     end
     

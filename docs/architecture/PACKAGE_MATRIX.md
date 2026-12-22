@@ -81,7 +81,7 @@ A = CocoaPods + SwiftPM, B = CocoaPods only, C = SwiftPM only, D = deprecated co
 | `ModelCore` | A | `PooTools/ModelCore` | `PToolsModelCore` | Keep; review drift |
 | `Motion` | A | `PooTools/Motion` | `PooToolsMotion` | Keep; review drift |
 | `MotionPermission` | A | `PooTools/MotionPermission` | `PTMotionPermission` | Keep; review drift |
-| `NetWork` | A | `PooTools/NetWork` / `PooTools/Network` | `PooToolsNetWork` | Keep; review drift |
+| `NetWork` | A | `PooTools/NetWork` / `PooTools/Network` | `PooToolsNetwork` | Canonical; `PooToolsNetWork` is a compatibility re-export |
 | `NetworkSpeedTest` | A | `PooTools/NetworkSpeedTest` | `PooToolsNetworkSpeedTest` | Keep; review drift |
 | `NotificationPermission` | A | `PooTools/NotificationPermission` | `PTNotificationPermission` | Keep; review drift |
 | `Notifications` | A | `PooTools/Notifications` | — | Keep; review drift |
@@ -212,7 +212,7 @@ A = CocoaPods + SwiftPM, B = CocoaPods only, C = SwiftPM only, D = deprecated co
 
 | Entry | Status | CocoaPods | SwiftPM | Migration |
 | --- | --- | --- | --- | --- |
-| `Legacy Network spelling` | D | `PooTools/NetWork` | `PooToolsNetWork` | Migrate to Network / PooToolsNetwork |
+| `Legacy Network spelling` | D | `PooTools/NetWork` | `PooToolsNetWork` | Compatibility re-export; migrate consumers to `PooToolsNetwork` |
 | `Legacy BioID spelling` | D | `PooTools/BilogyID` | `—` | Migrate to BioID / PooToolsBioID |
 | `Legacy Media spelling` | D | `PooTools/MeidaPermission` | `—` | Migrate to MediaPermission |
 | `Legacy typo compile flags` | D | `POOTOOLS_BILOGYID / POOTOOLS_ZIPARCHINE / POOTOOLS_MXMERRICKITMANAGER` | `same aliases` | Use canonical flags |

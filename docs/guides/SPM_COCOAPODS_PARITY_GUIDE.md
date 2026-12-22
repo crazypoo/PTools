@@ -7,7 +7,7 @@
 - CocoaPods 的 `PooTools/Core` 是历史聚合 subspec；SwiftPM 的 `ptools`、`PToolsCore`、`PToolsUIFoundation` 等是独立 target。
 - `PooToolsBanner` 中只需清理 UIKit 子视图的路径使用原生 `removeFromSuperview()`，避免为了一个基础操作拉入完整 Core 聚合模块。
 - PageControl、Picker、Input、ImageEditor、VideoEditor、QRCodeScan 和 CheckUpdate 对 Core 或 Category 的使用必须在 SwiftPM 中有直接 `dependencies` 与 `import`。
-- `PooToolsNetwork` / `PooToolsNetWork`、`PooToolsVideoCache` / `ptools` 是冻结的兼容名称映射，不能在业务项目中自行添加同名模块。
+- `PooToolsNetwork` 是 canonical product/module；`PooToolsNetWork` 是只重导出 canonical module 的兼容 product/module。二者不能在业务项目中自行添加同名模块。
 
 ## 条件编译
 

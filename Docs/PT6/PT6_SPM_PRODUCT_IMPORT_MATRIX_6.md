@@ -23,7 +23,7 @@
 | Device | `PToolsDevice` | `PToolsDevice` | 独立 DiskSpace privacy resource；宿主负责权限/能力 |
 | Overlay | `PToolsOverlay` | `PToolsOverlay` | 显式声明 overlay target 依赖 |
 | Banner | `PooToolsBanner` | `PooToolsBanner` | 不依赖 `PooToolsAll` 的传递可见性 |
-| Network | `PooToolsNetWork` | `PooToolsNetWork` | product 名称保留历史拼写，直接 import 实际 module |
+| Network | `PooToolsNetwork` | `PooToolsNetwork` | canonical product/module；旧 `PooToolsNetWork` 仅作兼容重导出 |
 | Debug | `PooToolsDEBUG` | `PooToolsDEBUG` | 可选诊断 product，不进入默认 Core |
 | Compatibility aggregate | `PooToolsAll` | 不可直接 import | 只作为完整聚合 product；新代码按实际模块拆分 |
 
@@ -43,7 +43,7 @@ import PToolsCore
 | CocoaPods subspec | SwiftPM product / target | Import |
 | --- | --- | --- |
 | `Core` | `ptools` / `ptools` | `ptools` |
-| `NetWork` | `PooToolsNetWork` / `PooToolsNetWork` | `PooToolsNetWork` |
+| `NetWork` | `PooToolsNetwork` / `PooToolsNetwork` | `PooToolsNetwork` |
 | `Acknowledgements` | `PToolsAcknowledgements` / `PToolsAcknowledgements` | `PToolsAcknowledgements` |
 | `Date` | `PToolsDate` / `PToolsDate` | `PToolsDate` |
 | `WebBridge` | `PToolsWebBridge` / `PToolsWebBridge` | `PToolsWebBridge` |

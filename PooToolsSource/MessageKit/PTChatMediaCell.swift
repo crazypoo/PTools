@@ -8,7 +8,7 @@
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
-import PooToolsNetWork
+import PooToolsNetwork
 import PooToolsProgressBar
 #endif
 import AVFoundation

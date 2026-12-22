@@ -6,7 +6,7 @@ import Foundation
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
-import PooToolsNetWork
+import PooToolsNetwork
 #endif
 
 public extension Notification.Name {

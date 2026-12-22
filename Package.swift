@@ -225,7 +225,7 @@ let package = Package(
         // English: Keep the corrected Network product name alongside the legacy spelling during the 5.x window.
         // Español: Mantiene el nombre corregido del producto Network junto al nombre heredado durante 5.x.
         // 中文：在 5.x 迁移窗口内同时保留正确的 Network 产品名和旧拼写。
-        .library(name: "PooToolsNetwork", targets: ["PooToolsNetWork"]),
+        .library(name: "PooToolsNetwork", targets: ["PooToolsNetwork"]),
         .library(name: "PooToolsDataEncrypt", targets: ["PooToolsDataEncrypt"]),
         .library(name: "PooToolsSecurity", targets: ["PooToolsSecurity"]),
         .library(name: "PooToolsSearchBar", targets: ["PooToolsSearchBar"]),
@@ -346,7 +346,7 @@ let package = Package(
             "PTTrackingPermission", "PTRemindersPermission", "PTSpeechPermission", "PTHealthPermission",
             "PTFaceIDPermission", "PTContactsPermission", "PTMicPermission", "PTMediaPermission",
             "PTBluetoothPermission", "PTSiriPermission", "PTNotificationPermission",
-            "PooToolsNetWork", "PooToolsDataEncrypt", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
+            "PooToolsNetwork", "PooToolsDataEncrypt", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
             "PooToolsMediaViewer", "PooToolsImagePicker", "PooToolsPhotoPicker", "PooToolsHarbethKit",
             "PooToolsImageEditor", "PooToolsVideoEditor", "PooToolsCheckDirtyWord", "PooToolsStepper",
             "PooToolsBankCard", "PooToolsBioID", "PooToolsCalendar", "PooToolsTelephony", "PooToolsCheckBox",
@@ -1107,7 +1107,7 @@ let package = Package(
             sources: ["NetWork/PTNetworkModelBridge.swift", "NetWork/PTNetworkResponseSelection.swift", "NetWorkModelCore/PTNetworkResponseSnapshot.swift"]
         ),
         .target(
-            name: "PooToolsNetWork",
+            name: "PooToolsNetwork",
             // English: Reuse the Foundation-only file executor instead of keeping a second download engine in Network.
             // Español: Reutiliza el ejecutor de archivos basado solo en Foundation en lugar de mantener otro motor en Network.
             // 中文：复用仅依赖 Foundation 的文件执行器，避免 Network 再维护第二套下载引擎。
@@ -1120,6 +1120,15 @@ let package = Package(
                 "NetworkUploads.swift", "PTNetworkArchitecture.swift"
             ],
             swiftSettings: [.define("POOTOOLS_NETWORK"), .define("POOTOOLS_COCOAPODS")]
+        ),
+        // English: Keep the historical module import as a thin re-export of the canonical Network target.
+        // Español: Mantiene el módulo histórico como una reexportación mínima del target Network canónico.
+        // 中文：历史模块只作为 canonical Network target 的轻量重导出边界保留。
+        .target(
+            name: "PooToolsNetWork",
+            dependencies: ["PooToolsNetwork"],
+            path: "PooToolsSource/NetWorkCompatibility",
+            sources: ["PooToolsNetWork.swift"]
         ),
         .target(name: "PooToolsDataEncrypt", dependencies: ["ptools", "CryptoSwift"], path: "PooToolsSource/AESAndDES", swiftSettings: [.define("POOTOOLS_DATAENCRYPT"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsSecurity", dependencies: [], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY"), .define("POOTOOLS_COCOAPODS")]),
@@ -1147,7 +1156,7 @@ let package = Package(
         // ==========================================
         .target(name: "PooToolsStepper", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Stepper", swiftSettings: [.define("POOTOOLS_STEPPER"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsBankCard", dependencies: ["ptools"], path: "PooToolsSource/BankCard", swiftSettings: [.define("POOTOOLS_BANKCARD"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsKeyChain"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID"), .define("POOTOOLS_BILOGYID"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsKeyChain"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsCalendar", dependencies: ["ptools", "PTCalendarPermission", "PTRemindersPermission"], path: "PooToolsSource/Calendar", swiftSettings: [.define("POOTOOLS_CALENDAR"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsTelephony", dependencies: ["ptools"], path: "PooToolsSource/CallMessageMail", swiftSettings: [.define("POOTOOLS_TELEPHONY"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsCheckBox", dependencies: [], path: "PooToolsSource/CheckBox", swiftSettings: [.define("POOTOOLS_CHECKBOX"), .define("POOTOOLS_COCOAPODS")]),
@@ -1168,7 +1177,7 @@ let package = Package(
         .target(name: "PooToolsSegmented", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Segmented", swiftSettings: [.define("POOTOOLS_SEGMENT"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsHandSign", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/SignView", swiftSettings: [.define("POOTOOLS_HANDSIGN"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsSlider", dependencies: ["SnapKit"], path: "PooToolsSource/Slider", swiftSettings: [.define("POOTOOLS_SLIDER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCheckUpdate", dependencies: ["ptools", "PooToolsNetWork", "PooToolsHud", "PooToolsLoading", .product(name: "SwiftJWT", package: "Swift-JWT")], path: "PooToolsSource/CheckUpdate", swiftSettings: [.define("POOTOOLS_CHECKUPDATE"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsCheckUpdate", dependencies: ["ptools", "PooToolsNetwork", "PooToolsHud", "PooToolsLoading", .product(name: "SwiftJWT", package: "Swift-JWT")], path: "PooToolsSource/CheckUpdate", swiftSettings: [.define("POOTOOLS_CHECKUPDATE"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsLayout", dependencies: ["ptools", "CollectionViewPagingLayout"], path: "PooToolsSource/Layout", swiftSettings: [.define("POOTOOLS_LAYOUT"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsLocation", dependencies: ["ptools", "PToolsStorage", "PToolsStorageCore", "PTLocationPermission"], path: "PooToolsSource/Location", swiftSettings: [.define("POOTOOLS_LOCATION"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsSmartScreenshot", dependencies: ["ptools"], path: "PooToolsSource/ScreenShot", swiftSettings: [.define("POOTOOLS_SMARTSCREENSHOT"), .define("POOTOOLS_COCOAPODS")]),
@@ -1190,8 +1199,8 @@ let package = Package(
         .target(name: "PooToolsHeartRate", dependencies: ["ptools", .product(name: "Lottie", package: "lottie-ios"), "PTCameraPermission", "SnapKit"], path: "PooToolsSource/HeartRate", swiftSettings: [.define("POOTOOLS_HEARTRATE"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsChinesePinyin", dependencies: ["ptools"], path: "PooToolsSource/Pinyin", swiftSettings: [.define("POOTOOLS_CHINESEPINYIN"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsCircle", dependencies: ["ptools"], path: "PooToolsSource/Circle", swiftSettings: [.define("POOTOOLS_CIRCLE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsMessageKit", dependencies: ["ptools", "PToolsSymbols", "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsNetWork", "SnapKit"], path: "PooToolsSource/MessageKit", swiftSettings: [.define("POOTOOLS_MESSAGEKIT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSocketKit", dependencies: ["ptools", "PooToolsNetWork", "PToolsLogging"], path: "PooToolsSource/SocketKit", swiftSettings: [.define("POOTOOLS_SOCKETKIT"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsMessageKit", dependencies: ["ptools", "PToolsSymbols", "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsNetwork", "SnapKit"], path: "PooToolsSource/MessageKit", swiftSettings: [.define("POOTOOLS_MESSAGEKIT"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsSocketKit", dependencies: ["ptools", "PooToolsNetwork", "PToolsLogging"], path: "PooToolsSource/SocketKit", swiftSettings: [.define("POOTOOLS_SOCKETKIT"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsIAP", dependencies: ["ptools"], path: "PooToolsSource/IAP", swiftSettings: [.define("POOTOOLS_IAP"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsTipsView", dependencies: ["ptools", "PToolsOverlay"], path: "PooToolsSource/TipsView", swiftSettings: [.define("POOTOOLS_TIPSVIEW"), .define("POOTOOLS_COCOAPODS")]),
         .target(name: "PooToolsPicker", dependencies: ["ptools", "PToolsCore", "SnapKit"], path: "PooToolsSource/Picker", swiftSettings: [.define("POOTOOLS_PICKER"), .define("POOTOOLS_COCOAPODS")]),
@@ -1201,7 +1210,7 @@ let package = Package(
         // ==========================================
         .target(
             name: "PooToolsDEBUG",
-            dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugStorageCore", "ptools", "PooToolsNetWork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
+            dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugStorageCore", "ptools", "PooToolsNetwork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
             path: "PooToolsSource",
             exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift"],
             sources: [
@@ -1396,7 +1405,7 @@ let package = Package(
         // 中文：将传输和取消测试放入仅 iOS 的产品，避免阻断 Foundation XCTest。
         .testTarget(
             name: "PToolsNetworkRuntimeTests",
-            dependencies: ["PooToolsNetWork", "PToolsModelCore", "PToolsCore", "Alamofire"],
+            dependencies: ["PooToolsNetwork", "PToolsModelCore", "PToolsCore", "Alamofire"],
             path: "Tests/PToolsNetworkTests",
             sources: ["PTNetworkQualityTests.swift"]
         ),

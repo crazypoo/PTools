@@ -22,7 +22,7 @@ import PooToolsInput
 import PooToolsLoading
 import PooToolsMediaViewer
 import PooToolsMessageKit
-import PooToolsNetWork
+import PooToolsNetwork
 import PooToolsOSSKitSpeech
 import PooToolsPagingControl
 import PooToolsPhotoPicker

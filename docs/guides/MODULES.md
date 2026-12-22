@@ -16,7 +16,7 @@
 | Overlay 基础设施 | `PooTools/Overlay` | `PToolsOverlay` | 多 Scene 浮层、Host、Window、命中测试和层级 |
 | Banner 通知条 | `PooTools/Banner` | `PooToolsBanner` | 原生 UIKit 顶部/底部通知条、队列和无障碍 |
 | MediaCore | `PooTools/MediaCore` | `PooToolsMediaCore` | 媒体值类型、来源、元数据和并发契约 |
-| Network | `PooTools/NetWork` | `PooToolsNetWork` | Codable、上传、下载、缓存和取消 |
+| Network | `PooTools/NetWork` | `PooToolsNetwork` | Codable、上传、下载、缓存和取消 |
 | Security | `PooTools/Security` | `PooToolsSecurity` | Keychain、CryptoKit 摘要、HMAC、AES-GCM、签名和验签 |
 | Socket | `PooTools/SocketKit` | `PooToolsSocketKit` | actor WebSocket、心跳、重连和发送队列 |
 | ImagePicker | `PooTools/ImagePicker` | `PooToolsImagePicker` | 单媒体系统选择、相机 |

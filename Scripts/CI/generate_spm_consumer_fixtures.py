@@ -26,7 +26,7 @@ def module_names(product: dict) -> list[str]:
     if name == "PooToolsAll":
         return ["ptools", "PToolsCore", "PooToolsPageControl"]
     if name == "PooToolsNetwork":
-        return ["PooToolsNetWork"]
+        return ["PooToolsNetwork"]
     if name == "PooToolsVideoCache":
         return ["ptools"]
     return list(product.get("targets", []))

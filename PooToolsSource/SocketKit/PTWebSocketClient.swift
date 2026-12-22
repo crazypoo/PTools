@@ -7,7 +7,7 @@ import Security
 
 #if SWIFT_PACKAGE
 import ptools
-import PooToolsNetWork
+import PooToolsNetwork
 import PToolsLogging
 #endif
 

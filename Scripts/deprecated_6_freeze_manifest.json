@@ -436,12 +436,12 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Core/PTAppUserdefault.swift:133:PTCoreUserDefultsWrapper",
+      "id": "PooToolsSource/Core/PTAppUserdefault.swift:133:@available deprecated",
       "path": "PooToolsSource/Core/PTAppUserdefault.swift",
       "line": 133,
-      "symbol": "PTCoreUserDefultsWrapper",
-      "replacement": "PTCoreUserDefaultsWrapper",
-      "classification": "ALIAS",
+      "symbol": "@available deprecated",
+      "replacement": "docs/migration/MIGRATION_6.md",
+      "classification": "DEPRECATED_API",
       "status": "KEEP_UNTIL_6_0",
       "firstDeprecated": "5.x",
       "removeIn": "6.0.0",
@@ -449,22 +449,9 @@
       "migrationEvidence": "docs/migration/MIGRATION_6.md"
     },
     {
-      "id": "PooToolsSource/Core/PTAppUserdefault.swift:43:PTCoreUserDefultsWrapper",
+      "id": "PooToolsSource/Core/PTAppUserdefault.swift:134:PTCoreUserDefultsWrapper",
       "path": "PooToolsSource/Core/PTAppUserdefault.swift",
-      "line": 43,
-      "symbol": "PTCoreUserDefultsWrapper",
-      "replacement": "PTCoreUserDefaultsWrapper",
-      "classification": "ALIAS",
-      "status": "KEEP_UNTIL_6_0",
-      "firstDeprecated": "5.x",
-      "removeIn": "6.0.0",
-      "internalUsage": "tracked_by_source_scan",
-      "migrationEvidence": "docs/migration/MIGRATION_6.md"
-    },
-    {
-      "id": "PooToolsSource/Core/PTAppUserdefault.swift:45:PTCoreUserDefultsWrapper",
-      "path": "PooToolsSource/Core/PTAppUserdefault.swift",
-      "line": 45,
+      "line": 134,
       "symbol": "PTCoreUserDefultsWrapper",
       "replacement": "PTCoreUserDefaultsWrapper",
       "classification": "ALIAS",

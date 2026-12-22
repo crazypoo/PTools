@@ -23,9 +23,9 @@
     },
     {
       "pod_subspec": "NetWork",
-      "spm_product": "PooToolsNetWork",
-      "spm_target": "PooToolsNetWork",
-      "import_module": "PooToolsNetWork"
+      "spm_product": "PooToolsNetwork",
+      "spm_target": "PooToolsNetwork",
+      "import_module": "PooToolsNetwork"
     },
     {
       "pod_subspec": "Acknowledgements",

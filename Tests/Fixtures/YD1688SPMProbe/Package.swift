@@ -18,7 +18,7 @@ let package = Package(
             dependencies: [
                 .product(name: "ptools", package: "ptools"),
                 .product(name: "PooToolsScanQRCode", package: "ptools"),
-                .product(name: "PooToolsNetWork", package: "ptools"),
+                .product(name: "PooToolsNetwork", package: "ptools"),
                 .product(name: "PToolsAcknowledgements", package: "ptools"),
                 .product(name: "PToolsDate", package: "ptools"),
                 .product(name: "PToolsWebBridge", package: "ptools"),

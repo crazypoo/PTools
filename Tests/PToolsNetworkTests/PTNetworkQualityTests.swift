@@ -3,7 +3,7 @@ import XCTest
 import Alamofire
 import PToolsCore
 import PToolsNetworkModelCore
-@testable import PooToolsNetWork
+@testable import PooToolsNetwork
 
 // English: This test-only URLProtocol wrapper crosses GCD's callback boundary and owns no production state.
 // Español: Este wrapper URLProtocol solo de pruebas cruza el límite de callbacks de GCD y no posee estado de producción.

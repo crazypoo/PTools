@@ -40,9 +40,9 @@ public enum PTUserDefaultsStore {
 // UserDefaults is the single source of truth; the wrapper has no mutable instance state.
 // UserDefaults es la única fuente de verdad; el envoltorio no tiene estado mutable de instancia.
 // UserDefaults 是唯一数据源；这个包装器不持有可变实例状态。
-public final class PTCoreUserDefultsWrapper: Sendable {
+public final class PTCoreUserDefaultsWrapper: Sendable {
 
-    public static let shared = PTCoreUserDefultsWrapper()
+    public static let shared = PTCoreUserDefaultsWrapper()
     private init() {}
 
     private static func value<T: Sendable>(_ key: String, default defaultValue: T) -> T {
@@ -127,7 +127,8 @@ public final class PTCoreUserDefultsWrapper: Sendable {
 
 }
 
-// English: Keep the canonical spelling as the internal source-facing alias while preserving the historical public class.
-// Español: Conserva la grafía canónica como alias interno y mantiene la clase pública histórica.
-// 中文：保留规范拼写作为内部源码别名，同时保持历史公开类兼容。
-public typealias PTCoreUserDefaultsWrapper = PTCoreUserDefultsWrapper
+// English: Keep the historical spelling as a deprecated typealias while the canonical class owns the implementation.
+// Español: Mantiene la grafía histórica como typealias obsoleto mientras la clase canónica posee la implementación.
+// 中文：规范类拥有实现，历史拼写仅保留为 deprecated typealias。
+@available(*, deprecated, renamed: "PTCoreUserDefaultsWrapper")
+public typealias PTCoreUserDefultsWrapper = PTCoreUserDefaultsWrapper
