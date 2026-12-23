@@ -1,25 +1,39 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 535f9ab5b3a5d2cda66e846c8d6ac09178ec7bc8
-Generated at: 2026-10-06T12:05:14+08:00 -->
+Source revision: 2a53a9988bb301d106e11c27005a5b6a3c8d6397
+Generated at: 2026-12-22T23:28:32+08:00 -->
 # Data Asset Inventory
 
-- Version: `5.62.2`
-- Records: `245`
+- Version: `5.69.0`
+- Records: `279`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
 | .github/FUNDING.yml | CI | yml | False | False | KEEP |
+| .github/workflows/bluetooth-isolated.yml | CI | yml | False | False | KEEP |
 | .github/workflows/device-catalog-watch.yml | CI | yml | False | False | KEEP |
+| .github/workflows/pt-tabbar-adaptive.yml | CI | yml | False | False | KEEP |
 | .github/workflows/ptools-governance.yml | CI | yml | False | False | KEEP |
 | .github/workflows/quality.yml | CI | yml | False | False | KEEP |
+| .github/workflows/refresh-current-reports-pr46.yml | CI | yml | False | False | KEEP |
 | .github/workflows/release-validation.yml | CI | yml | False | False | KEEP |
+| .github/workflows/spm-full-module-matrix.yml | CI | yml | False | False | KEEP |
 | .swiftlint.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | .vscode/settings.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Benchmarks/PTModel/manifest.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/demo-registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/cleanup.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/data-assets.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/document-policy.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/glossary.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/languages.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/modules.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/provenance.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/scripts.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Docs/_meta/tests.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooTools/Images.xcassets/AppIcon.appiconset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooTools/Images.xcassets/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooTools/Images.xcassets/Day/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
@@ -186,13 +200,16 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | PooToolsSource/Resource/Symbols.xcassets/Panel/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooToolsSource/Resource/Symbols.xcassets/Panel/identityPanel.imageset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooToolsSource/Resource/Symbols.xcassets/empty.imageset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json | FIXTURE | json | False | False | KEEP |
 | Scripts/CI/quality_gates.yml | DEV_TOOL | yml | False | False | KEEP |
+| Scripts/CI/yd1688_spm_products.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/Governance/cache_governance.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/Governance/lifecycle_resource_allowlist.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/concurrency_exception_registry.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/dependency_freeze.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/deprecated_6_freeze_manifest.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/deprecated_6_removal_manifest.json | DEV_TOOL | json | False | False | KEEP |
+| Scripts/duo_geometry_review_registry.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/fatal_error_allowlist.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/module_freeze.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/module_registry.json | DEV_TOOL | json | False | False | KEEP |
@@ -204,19 +221,15 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | Scripts/registry.yml | DEV_TOOL | yml | False | False | KEEP |
 | Scripts/semantic_capability_ownership.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/ui_singleton_ownership.json | DEV_TOOL | json | False | False | KEEP |
+| Tests/SPMConsumerFixtures/Generated/ProductIndex.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Tests/SPMConsumerFixtures/ProductImportMatrix.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Tests/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | _config.yml | CI | yml | False | False | KEEP |
 | api-baseline/5.18.2/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | api-baseline/5.35.0/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
-| docs/_meta/cleanup.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/data-assets.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/document-policy.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/glossary.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/languages.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/modules.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/provenance.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/scripts.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| docs/_meta/tests.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| api-baseline/5.64.4/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| report/architecture/API_COMPATIBILITY_BASELINE.json | REPORT | json | True | False | KEEP |
+| report/architecture/FUNCTION_DUPLICATION_AUDIT.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.10/public_api.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.8/dependency_direction.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.8/file_size.json | REPORT | json | True | False | KEEP |
@@ -235,6 +248,9 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | report/current/cocoapods_subspec_graph.json | REPORT | json | True | False | KEEP |
 | report/current/concurrency.json | REPORT | json | True | False | KEEP |
 | report/current/dependency_direction.json | REPORT | json | True | False | KEEP |
+| report/current/duo_audit_metadata.json | REPORT | json | True | False | KEEP |
+| report/current/duo_finding_evidence.json | REPORT | json | True | False | KEEP |
+| report/current/duo_global_geometry_hits.json | REPORT | json | True | False | KEEP |
 | report/current/governance.json | REPORT | json | True | False | KEEP |
 | report/current/large_files.json | REPORT | json | True | False | KEEP |
 | report/current/mainactor_heavy_work.json | REPORT | json | True | False | KEEP |
@@ -248,9 +264,27 @@ Generated at: 2026-10-06T12:05:14+08:00 -->
 | report/data/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/docs/DOCUMENT_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/example/DEMO_COVERAGE.json | REPORT | json | True | False | KEEP |
+| report/layout/PTLayout_crash_safety.json | REPORT | json | True | False | KEEP |
+| report/layout/PTLayout_diagnostic_coverage.json | REPORT | json | True | False | KEEP |
+| report/layout/PTLayout_performance_comparison.json | REPORT | json | True | False | KEEP |
+| report/layout/iphone26_validation_5.67.1.json | REPORT | json | True | False | KEEP |
+| report/layout/runtime_parity_5.67.1.json | REPORT | json | True | False | KEEP |
+| report/layout/visual_regression_5.67.1.json | REPORT | json | True | False | KEEP |
+| report/pt6/swift6/concurrency.json | REPORT | json | True | False | KEEP |
+| report/pt6/swift6/sendable_exceptions.json | REPORT | json | True | False | KEEP |
+| report/pt6/swift6/swift6_contract.json | REPORT | json | True | False | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.json | REPORT | json | True | False | KEEP |
 | report/repository/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/TEST_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/scripts/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |
+| report/spm/audits/symbol_declarations.json | REPORT | json | True | False | KEEP |
+| report/spm/audits/symbol_references.json | REPORT | json | True | False | KEEP |
+| report/spm/inventory/manifest_products.json | REPORT | json | True | False | KEEP |
+| report/spm/inventory/manifest_targets.json | REPORT | json | True | False | KEEP |
+| report/spm/inventory/source_ownership.json | REPORT | json | True | False | KEEP |
+| report/spm/onepass/api_surface.json | REPORT | json | True | False | KEEP |
+| report/spm/onepass/manifest.json | REPORT | json | True | False | KEEP |
+| report/spm/onepass/package-description.json | REPORT | json | True | False | KEEP |
+| report/spm/onepass/product_import_map.json | REPORT | json | True | False | KEEP |
 | report/tests/TEST_INVENTORY.json | REPORT | json | True | False | KEEP |

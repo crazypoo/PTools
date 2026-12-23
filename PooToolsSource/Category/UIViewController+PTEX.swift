@@ -353,7 +353,7 @@ public extension UIViewController {
     // English: Keep the historical misspelling as a source-compatible forwarding adapter.
     // Español: Mantiene la grafía histórica como adaptador de reenvío compatible con el código existente.
     // 中文：保留历史拼写，并将其作为兼容现有代码的转发适配器。
-    @available(*, deprecated, message: "Use drop(...) instead")
+    @available(*, deprecated, renamed: "drop(title:titleFont:titleColor:subTitle:subTitleFont:subTitleColor:duration:bannerBackgroundColor:notifiTap:notifiDismiss:)", message: "Use drop(...) instead")
     @objc class func gobal_drop(title:String = "",
                                 titleFont:UIFont = UIFont.appfont(size: 16),
                                 titleColor:UIColor = .black,

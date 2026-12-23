@@ -119,17 +119,18 @@ public class C7CameraConfig: NSObject {
     }
     
     var hud:PTHudView?
-    @MainActor private func hudConfig() {
-        let hudConfig = PTHudConfig.share
-        hudConfig.hudColors = [.gray,.gray]
-        hudConfig.lineWidth = 4
+    private let hudConfiguration = PTHudConfig()
+
+    @MainActor private func configureHud() {
+        hudConfiguration.hudColors = [.gray,.gray]
+        hudConfiguration.lineWidth = 4
     }
     
     func hudShow() {
         Task { @MainActor in
-            self.hudConfig()
+            self.configureHud()
             if self.hud == nil {
-                self.hud = PTHudView()
+                self.hud = PTHudView(config: self.hudConfiguration)
                 self.hud!.hudShow()
             }
         }

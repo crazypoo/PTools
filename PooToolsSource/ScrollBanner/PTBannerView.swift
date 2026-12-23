@@ -236,9 +236,6 @@ public class PTBannerView: UIView {
         host.collectionDidEndDecelerating = { [weak self] _ in
             self?.bannerDidEndDecelerating()
         }
-        host.collectionDidEndScrollingAnimation = { [weak self] _ in
-            self?.bannerDidEndScrollingAnimation()
-        }
         host.collectionViewDidScroll = { [weak self] collectionView in
             self?.bannerDidScroll(collectionView)
         }
@@ -443,34 +440,21 @@ public class PTBannerView: UIView {
 
     private func bannerDidEndDragging(willDecelerate: Bool) {
         isDecelerating = willDecelerate
-        if !willDecelerate {
-            resumeAfterScroll()
-            scrollToClosure?(currentIndex())
-        }
     }
 
     private func bannerDidEndDecelerating() {
         isDecelerating = false
-        resumeAfterScroll()
-        scrollToClosure?(currentIndex())
-    }
-
-    private func bannerDidEndScrollingAnimation() {
-        if !isUserDragging, viewConfig.autoPlayMedia {
-            playVisibleVideo()
-        }
-        if !isUserDragging {
-            resumeAutomaticScroll()
-        }
-        scrollToClosure?(currentIndex())
     }
 
     private func bannerDidScroll(_ scrollView: UICollectionView) {
         let index = currentIndex()
         let extent = currentPageExtent
         let offset = effectiveScrollDirection == .vertical ? scrollView.contentOffset.y : scrollView.contentOffset.x
-        let fraction = extent > 0 && offset.isFinite
-            ? max(0, min(1, (offset / extent) - floor(offset / extent)))
+        let adjustedOffset = offset + (effectiveScrollDirection == .vertical
+            ? scrollView.adjustedContentInset.top
+            : scrollView.adjustedContentInset.left)
+        let fraction = extent > 0 && adjustedOffset.isFinite
+            ? max(0, min(1, (adjustedOffset / extent) - floor(adjustedOffset / extent)))
             : 0
         scrollViewDidScrollClosure?(index, fraction)
     }
@@ -483,6 +467,8 @@ public class PTBannerView: UIView {
     }
 
     private func bannerPageScrollCompleted(_ context: PTCollectionPageContext) {
+        isUserDragging = false
+        isDecelerating = false
         scrollToClosure?(context.page)
         if viewConfig.autoPlayMedia {
             playVisibleVideo()
@@ -660,16 +646,6 @@ public class PTBannerView: UIView {
         }
     }
     
-    private func resumeAfterScroll() {
-        isUserDragging = false
-        
-        if viewConfig.autoPlayMedia {
-            // 播放当前可见视频
-            playVisibleVideo()
-        }
-        resumeAutomaticScroll()
-    }
-    
     public override func layoutSubviews() {
         super.layoutSubviews()
         
@@ -800,6 +776,10 @@ extension PTBannerView {
         lastAutoScrollDate = nil
         updateNavigationButtonFrames()
         _ = collectionViewHost.updateScrollConfiguration(makeScrollConfiguration(), animated: false)
+        // English: Keep the timer paused until the queued snapshot has installed its cells and restored the logical page.
+        // Español: Mantiene el temporizador pausado hasta que el snapshot en cola instale las celdas y restaure la página lógica.
+        // 中文：等队列中的快照安装 Cell 并恢复逻辑页后再启动定时器，避免刷新期间抢跑造成跳页。
+        pauseAutomaticScroll()
         if bannerModel.isEmpty {
             collectionViewHost.clearAllData()
             customPageControl.removeFromSuperview()
@@ -813,19 +793,7 @@ extension PTBannerView {
             return
         }
         let section = collectionAdapter.makeSection(models: bannerModel)
-        collectionViewHost.showCollectionDetail(collectionData: [section], animated: false)
-        collectionViewHost.layoutIfNeeded()
-
-        if window != nil, canScheduleAutoScroll, !isAutoScrollManuallyStopped {
-            resumeAutomaticScroll()
-        } else {
-            pauseAutomaticScroll()
-        }
-
-        // English: Defer post-reload work until UIKit has installed the new cells and ignore stale reloads.
-        // Español: Posponemos el trabajo posterior hasta que UIKit instale las celdas nuevas e ignoramos recargas obsoletas.
-        // 中文：等 UIKit 完成新 Cell 刷新后再处理后续工作，并忽略过期的刷新任务。
-        Task { @MainActor [weak self] in
+        collectionViewHost.showCollectionDetail(collectionData: [section], animated: false) { [weak self] _ in
             guard let self, self.reloadGeneration == generation else { return }
             self.setupPageControl()
             let index = self.currentIndex()
@@ -833,6 +801,11 @@ extension PTBannerView {
             self.setDescView(index: index)
             if self.viewConfig.autoPlayMedia {
                 self.playVisibleVideo()
+            }
+            if self.window != nil, self.canScheduleAutoScroll, !self.isAutoScrollManuallyStopped {
+                self.resumeAutomaticScroll()
+            } else {
+                self.pauseAutomaticScroll()
             }
         }
     }

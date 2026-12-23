@@ -1,8 +1,19 @@
 {
-  "generated_at": "2026-10-06T12:05:14+08:00",
+  "generated_at": "2026-12-22T23:28:32+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "535f9ab5b3a5d2cda66e846c8d6ac09178ec7bc8",
+  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
   "tests": [
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsAcknowledgementsCoreTests/PTAcknowledgementsCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsAcknowledgementsCoreTests",
+      "target": "PToolsAcknowledgementsCoreTests"
+    },
     {
       "action": "KEEP",
       "canonical": true,
@@ -41,7 +52,31 @@
       "canonical": true,
       "file_count": 1,
       "files": [
-        "Tests/PooToolsCoreTests/PTCoreContractTests.swift"
+        "Tests/PToolsBluetoothTests/PTBluetoothRequestRegistryTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsBluetoothTests",
+      "target": "PToolsBluetoothTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsCodeViewTests/PTCodeViewTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsCodeViewTests",
+      "target": "PToolsCodeViewTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 3,
+      "files": [
+        "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift",
+        "Tests/PooToolsCoreTests/PTCoreContractTests.swift",
+        "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PooToolsCoreTests",
@@ -61,16 +96,101 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 8,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugConsoleCoreTests/PTDebugConsoleCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugConsoleCoreTests",
+      "target": "PToolsDebugConsoleCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugCoreTests/PTDebugCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugCoreTests",
+      "target": "PToolsDebugCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugInspectorCoreTests/PTDebugInspectorCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugInspectorCoreTests",
+      "target": "PToolsDebugInspectorCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugInventoryCoreTests/PTDebugInventoryCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugInventoryCoreTests",
+      "target": "PToolsDebugInventoryCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugNetworkCoreTests/PTDebugNetworkCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugNetworkCoreTests",
+      "target": "PToolsDebugNetworkCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugStorageCoreTests/PTDebugStorageCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugStorageCoreTests",
+      "target": "PToolsDebugStorageCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsDebugStudioBridgeTests/PTStudioBridgeTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsDebugStudioBridgeTests",
+      "target": "PToolsDebugStudioBridgeTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 16,
       "files": [
         "Tests/PToolsDebugTests/Fixtures/PTDebugNetworkHTTPFixture.swift",
         "Tests/PToolsDebugTests/Fixtures/PTDebugNetworkURLProtocolStub.swift",
+        "Tests/PToolsDebugTests/PTDebugHookOwnerLifecycleTests.swift",
         "Tests/PToolsDebugTests/PTDebugNetworkBodyStoreTests.swift",
         "Tests/PToolsDebugTests/PTDebugNetworkCaptureMatrixTests.swift",
         "Tests/PToolsDebugTests/PTDebugNetworkParityTests.swift",
         "Tests/PToolsDebugTests/PTDebugNetworkPerformanceTests.swift",
+        "Tests/PToolsDebugTests/PTDebugStorageFacadeCompatibilityTests.swift",
+        "Tests/PToolsDebugTests/PTExtractedDebugUIKitLeafTests.swift",
+        "Tests/PToolsDebugTests/PTEyeTrackingCalibrationTests.swift",
+        "Tests/PToolsDebugTests/PTInspectorStandaloneCompatibilityTests.swift",
+        "Tests/PToolsDebugTests/PTInstrumentLatestSampleTests.swift",
+        "Tests/PToolsDebugTests/PTLegacyHTTPProjectionTests.swift",
         "Tests/PToolsDebugTests/PTLoadedLibsTests.swift",
-        "Tests/PToolsDebugTests/PTNetworkCaptureContractTests.swift"
+        "Tests/PToolsDebugTests/PTNetworkCaptureContractTests.swift",
+        "Tests/PToolsDebugTests/PTNetworkCaptureFacadeCompatibilityTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PToolsDebugTests",
@@ -129,8 +249,10 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 1,
+      "file_count": 3,
       "files": [
+        "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift",
+        "Tests/PToolsListTests/PTCollectionScrollContractTests.swift",
         "Tests/PToolsListTests/PTListQualityTests.swift"
       ],
       "level": "CONTRACT",
@@ -152,13 +274,31 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 1,
+      "file_count": 5,
       "files": [
+        "Tests/PToolsMediaTests/PTImageCropInteractionTests.swift",
+        "Tests/PToolsMediaTests/PTImageEditorInteractionRegressionTests.swift",
+        "Tests/PToolsMediaTests/PTMediaBackflowTests.swift",
+        "Tests/PToolsMediaTests/PTMediaBrowserPresentationTests.swift",
         "Tests/PToolsMediaTests/PTMediaQualityTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PToolsMediaTests",
       "target": "PToolsMediaTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 4,
+      "files": [
+        "Tests/PToolsMessageKitTests/PTChatBackflowTests.swift",
+        "Tests/PToolsMessageKitTests/PTChatClosureTests.swift",
+        "Tests/PToolsMessageKitTests/PTChatReceiptTests.swift",
+        "Tests/PToolsMessageKitTests/PTChatUpgradeTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsMessageKitTests",
+      "target": "PToolsMessageKitTests"
     },
     {
       "action": "KEEP",
@@ -176,9 +316,13 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 1,
+      "file_count": 5,
       "files": [
-        "Tests/PToolsNavigationTests/PTNavigationRegressionTests.swift"
+        "Tests/PToolsNavigationTests/PTNavigationContentRowResolverTests.swift",
+        "Tests/PToolsNavigationTests/PTNavigationLargeTitleIntegrationTests.swift",
+        "Tests/PToolsNavigationTests/PTNavigationRegressionTests.swift",
+        "Tests/PToolsNavigationTests/PTNavigationRendererReconciliationTests.swift",
+        "Tests/PToolsNavigationTests/PTNavigationTitleLayoutTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PToolsNavigationTests",
@@ -187,8 +331,9 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 2,
+      "file_count": 3,
       "files": [
+        "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
       ],
@@ -199,8 +344,9 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 2,
+      "file_count": 3,
       "files": [
+        "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
       ],
@@ -234,6 +380,19 @@
     {
       "action": "KEEP",
       "canonical": true,
+      "file_count": 3,
+      "files": [
+        "Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift",
+        "Tests/PToolsPhotoPickerTests/PTMediaSelectionPolicyTests.swift",
+        "Tests/PToolsPhotoPickerTests/PTMediaSelectionProjectionTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsPhotoPickerTests",
+      "target": "PToolsPhotoPickerTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
       "file_count": 1,
       "files": [
         "Tests/PToolsPlatformTests/PTPlatformTests.swift"
@@ -245,13 +404,28 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 1,
+      "file_count": 5,
       "files": [
-        "Tests/PToolsRichTextTests/PTRichTextCoreTests.swift"
+        "Tests/PToolsRichTextTests/PTRichTextBackflowTests.swift",
+        "Tests/PToolsRichTextTests/PTRichTextCoreTests.swift",
+        "Tests/PToolsRichTextTests/PTRichTextFragmentLayoutTests.swift",
+        "Tests/PToolsRichTextTests/PTRichTextRoundedBackgroundTests.swift",
+        "Tests/PToolsRichTextTests/PTRichTextUIKitLayoutTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PToolsRichTextTests",
       "target": "PToolsRichTextTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsScrollBannerTests",
+      "target": "PToolsScrollBannerTests"
     },
     {
       "action": "KEEP",
@@ -267,6 +441,18 @@
     {
       "action": "KEEP",
       "canonical": true,
+      "file_count": 2,
+      "files": [
+        "Tests/PToolsStudioProtocolCoreTests/PTStudioDiagnosticPrivacyTests.swift",
+        "Tests/PToolsStudioProtocolCoreTests/PTStudioProtocolCoreTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsStudioProtocolCoreTests",
+      "target": "PToolsStudioProtocolCoreTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
       "file_count": 1,
       "files": [
         "Tests/PToolsSymbolsTests/PTSymbolTests.swift"
@@ -278,18 +464,38 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 5,
+      "file_count": 14,
       "files": [
+        "Tests/PToolsUIFoundationTests/PTAdaptiveBarLayoutTests.swift",
         "Tests/PToolsUIFoundationTests/PTCategoryCompatibilityTests.swift",
+        "Tests/PToolsUIFoundationTests/PTCollectionSkeletonBackflowTests.swift",
+        "Tests/PToolsUIFoundationTests/PTControlMenuTests.swift",
         "Tests/PToolsUIFoundationTests/PTPagingTests.swift",
         "Tests/PToolsUIFoundationTests/PTSegmentedPagingTests.swift",
         "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarDynamicLifecycleTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarDynamicVisualTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarG4StressTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarPublicCompatibilityTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift",
         "Tests/PToolsUIFoundationTests/PTUIFoundationContractTests.swift"
       ],
       "level": "CONTRACT",
       "path": "Tests/PToolsUIFoundationTests",
       "target": "PToolsUIFoundationTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PooToolsMotionTests/PTDeviceMotionSessionTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PooToolsMotionTests",
+      "target": "PooToolsMotionTests"
     }
   ],
-  "version": "5.62.2"
+  "version": "5.69.0"
 }

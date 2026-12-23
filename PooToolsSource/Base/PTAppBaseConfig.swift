@@ -106,12 +106,12 @@ public class PTAppBaseConfig: NSObject {
         if let provider = PTUIKitRuntimeHooks.webImageOptionsProvider {
             return provider(maxCount, retryInterval)
         }
-        let maxC = maxCount ?? PTAppBaseConfig.share.loadImageRetryMaxCount
-        let retry = retryInterval ?? PTAppBaseConfig.share.loadImageRetryInerval
+        let maxC = maxCount ?? loadImageRetryMaxCount
+        let retry = retryInterval ?? loadImageRetryInerval
         return [KingfisherOptionsInfoItem.cacheOriginalImage,KingfisherOptionsInfoItem.backgroundDecode,KingfisherOptionsInfoItem.retryStrategy(DelayRetryStrategy(maxRetryCount: maxC, retryInterval: .seconds(retry)))]
     }
 
-    @available(*, deprecated, message: "Use webImageLoadOptions(maxCount:retryInterval:) instead")
+    @available(*, deprecated, renamed: "webImageLoadOptions(maxCount:retryInterval:)", message: "Use webImageLoadOptions(maxCount:retryInterval:) instead")
     public func gobalWebImageLoadOption(maxCount:Int? = nil,
                                         retryInterval:TimeInterval? = nil) -> KingfisherOptionsInfo {
         webImageLoadOptions(maxCount: maxCount, retryInterval: retryInterval)

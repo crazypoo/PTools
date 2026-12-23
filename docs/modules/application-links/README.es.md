@@ -1,5 +1,5 @@
 ---
-module: "ApplicationLinks"
+module: "PToolsApplicationLinks"
 module_id: "application-links"
 language: "es"
 status: "stable"
@@ -16,11 +16,11 @@ product_version_source: "repository:VERSION"
 document_schema_version: 1
 ---
 
-# ApplicationLinks
+# PToolsApplicationLinks
 
 ## 1. Descripción
 
-ApplicationLinks es el módulo nativo de enlaces de aplicaciones de PTools. Sustituye el runtime de terceros Appz y describe el límite compatible en iOS 17+ y Swift 6+.
+PToolsApplicationLinks es un módulo PTools de categoría application-integration. Esta guía se genera desde el registro canónico y describe el límite compatible en iOS 17+ y Swift 6+.
 
 ## 2. Requisitos
 
@@ -46,22 +46,20 @@ pod 'PooTools/ApplicationLinks'
 ## 4. Importación
 
 ```swift
-import PooTools
+import PToolsApplicationLinks
 ```
 
 ## 5. Inicio rápido
 
-Usa `PToolsApplicationLinks` en SwiftPM o `PooTools/ApplicationLinks` en CocoaPods. La implementación se basa en Foundation; los adaptadores UIKit y AppKit se compilan de forma condicional.
+Usa el producto o subspec mínimo publicado. El nombre del registro es `PToolsApplicationLinks`; no inventes productos ni dependencias no publicadas.
 
 ## 6. Conceptos principales
 
-La frontera pública prioriza tipos de valor `Sendable`. El módulo no tiene runtime de terceros.
-
-El catálogo integrado contiene los 172 descriptores de aplicaciones absorbidos del directorio original. Usa `PTApplicationCatalog.all` para enumerar o `PTApplicationCatalog.descriptor(identifier:)` para buscar; usa `Applications.<Name>.Action` para acciones de enlaces tipadas.
+La frontera pública prioriza tipos de valor. Dependencias directas registradas: None declared by the registry..
 
 ## 7. API principales
 
-Usa `PTApplicationPath`, `PTApplicationLinkRequest`, `PTApplicationLinkRouter` y los descriptores tipados de `Applications`. El nombre `ApplicationCaller` solo queda como alias de fuente dentro del nuevo módulo PTools; el subspec antiguo `PooTools/Appz` y el módulo de terceros ya no se proporcionan.
+Usa solo símbolos públicos estables. La referencia completa pertenece a los informes de API generados.
 
 ## 8. Casos de uso
 
@@ -109,7 +107,7 @@ Prefiere los servicios y adapters canónicos de PTools en lugar de crear cachés
 
 ## 19. Migración
 
-El subspec antiguo `PooTools/Appz` fue eliminado. El código nuevo debe seleccionar `PooTools/ApplicationLinks` o `PToolsApplicationLinks` y usar la entrada canónica del registro.
+Los wrappers de compatibilidad siguen disponibles durante 5.x. El código nuevo debe usar la entrada canónica del registro.
 
 ## 20. Solución de problemas
 
@@ -122,3 +120,7 @@ Consulta el proyecto Example y el registro de tests para cobertura ejecutable. L
 ## 22. Documentación relacionada
 
 [Índice de documentación](../../index/README.es.md) · [Arquitectura](../../architecture/ARCHITECTURE.md) · [Calidad](../../maintainers/QUALITY.md)
+
+## Contrato específico del módulo
+
+El módulo sustituye el runtime de terceros Appz por una implementación basada en Foundation. El catálogo integrado contiene los 172 descriptores absorbidos; usa `PTApplicationCatalog.all`, `PTApplicationCatalog.descriptor(identifier:)`, `PTApplicationPath`, `PTApplicationLinkRequest`, `PTApplicationLinkRouter` y las acciones tipadas `Applications.<Name>.Action`. `ApplicationCaller` solo queda como alias de fuente y `PooTools/Appz` no se proporciona.

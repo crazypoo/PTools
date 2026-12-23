@@ -1,4 +1,7 @@
-# PTools 5.65.8 SwiftPM Product / Module 矩阵
+# PTools 6.0 SwiftPM Product / Module 矩阵
+
+本文件保留详细的模块消费规则；当前产品和 target 数量以 PT6 one-pass manifest 为准（179 products /
+213 targets）。旧版本号只代表历史变更背景，不是 6.0 主线的产品清单版本。
 
 PTools 的 SwiftPM product 名称不总是等于 Swift `import` 名称。调用方应按实际 product 和 module 组合声明依赖，不要依赖 `PooToolsAll` 的传递可见性。
 
@@ -12,7 +15,8 @@ PTools 的 SwiftPM product 名称不总是等于 Swift `import` 名称。调用�
 | `PToolsNetworkModelCore` | `PToolsNetworkModelCore` | 类型化 Network 响应、快照和模型解码契约 |
 | `PToolsFontCatalogCore` | `PToolsFontCatalogCore` | Foundation-only 字体元数据、目录和 FontName 兼容入口 |
 | `PToolsSymbols` | `PToolsSymbols` | SF Symbols 类型化解析 |
-| `PooToolsNetwork` | `PooToolsNetWork` | 网络请求实现；product 名称保留历史拼写 |
+| `PooToolsNetwork` | `PooToolsNetwork` | 网络请求实现；canonical product/module |
+| `PooToolsNetWork` | `PooToolsNetWork` | 兼容 product/module；仅重导出 `PooToolsNetwork` |
 | `PooToolsVideoCache` | `ptools` | 兼容聚合 product，实际模块由 Core 提供 |
 | `PooToolsAll` | 不可直接 import | 聚合 product；请改为 import 实际使用的模块 |
 

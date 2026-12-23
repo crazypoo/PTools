@@ -1,0 +1,16 @@
+PTools PT6 Swift 6 Foundation audit
+generated_at_utc=2026-12-22T15:06:04Z
+repo=checkout
+head=63f24173345af643b517515ba15ceb6bf874c8b5
+
+-- swiftc --
+Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.4.0
+
+-- xcodebuild --
+Xcode 27.3
+Build version 27C47
+
+-- SDKs --
+27.3
+27.3

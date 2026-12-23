@@ -92,7 +92,10 @@ def main() -> None:
                     # Structured MainActor tasks and explicit weak-owner tasks are short-lived by contract.
                     # Las tareas estructuradas de MainActor y las tareas con dueño débil son de corta duración.
                     # 结构化 MainActor 任务和显式弱引用任务按短生命周期处理。
-                    managed, reason = classify_task(lines, number - 1)
+                    if relative in allowlist:
+                        managed, reason = True, allowlist[relative]
+                    else:
+                        managed, reason = classify_task(lines, number - 1)
                 else:
                     local_context = context_lines(lines, number - 1)
                     managed = has_local_lifecycle_store(local_context) or has_explicit_owner(local_context)

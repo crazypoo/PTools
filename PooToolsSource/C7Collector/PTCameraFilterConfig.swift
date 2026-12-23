@@ -127,6 +127,14 @@ public class PTCameraFilterConfig: NSObject {
         let format = format ?? PTCameraFilterConfig.share.videoExportType.format
         return NSTemporaryDirectory().appendingFormat("%@.%@", UUID().uuidString, format)
     }
+
+    // English: Generate a path from this session's export setting; the class method above remains the legacy shared default.
+    // Español: Genera una ruta usando el ajuste de exportación de esta sesión; el método de clase conserva el valor compartido heredado.
+    // 中文：根据当前会话的导出设置生成路径；上面的类方法继续作为旧版 shared 默认入口。
+    public func makeVideoExportFilePath(format: String? = nil) -> String {
+        let format = format ?? videoExportType.format
+        return NSTemporaryDirectory().appendingFormat("%@.%@", UUID().uuidString, format)
+    }
     
     private var pri_videoCodecType: Any?
     /// The codecs for video capture. Defaults to .h264
@@ -251,6 +259,21 @@ public class PTCameraFilterConfig: NSObject {
     
     /// 没有针对不同分辨率视频做处理，仅用于处理相机拍照的视频
     @objc public class func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void) {
+        mergeVideos(fileUrls: fileUrls,
+                    outputType: PTCameraFilterConfig.share.videoExportType,
+                    completion: completion)
+    }
+
+    // English: Keep video merging on the caller's session configuration; the class method above remains the legacy default.
+    // Español: Mantiene la combinación de vídeos en la configuración de la sesión llamadora; el método de clase conserva el valor heredado.
+    // 中文：视频合并使用调用方会话配置；上面的类方法继续作为旧版默认入口。
+    public func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void) {
+        Self.mergeVideos(fileUrls: fileUrls, outputType: videoExportType, completion: completion)
+    }
+
+    private class func mergeVideos(fileUrls: [URL],
+                                   outputType: VideoExportType,
+                                   completion: @escaping @Sendable (URL?, Error?) -> Void) {
         // 🌟 1. 开启异步任务，把所有耗时操作放进后台执行
         Task {
             do {
@@ -319,10 +342,10 @@ public class PTCameraFilterConfig: NSObject {
                     return
                 }
                 
-                let outputUrl = URL(fileURLWithPath: PTCameraFilterConfig.getVideoExportFilePath())
+                let outputUrl = URL(fileURLWithPath: PTCameraFilterConfig.getVideoExportFilePath(format: outputType.format))
                 exportSession.outputURL = outputUrl
                 exportSession.shouldOptimizeForNetworkUse = true
-                exportSession.outputFileType = PTCameraFilterConfig.share.videoExportType.avFileType
+                exportSession.outputFileType = outputType.avFileType
                 exportSession.videoComposition = videoComposition
                 
                 // 🌟 4. 异步导出

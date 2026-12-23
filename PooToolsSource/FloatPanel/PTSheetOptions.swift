@@ -64,7 +64,7 @@ public struct PTSheetOptions {
     public var pullDismissThreshold: CGFloat = 500.0
 
     /// 兼容旧版本的拼写错误属性。
-    @available(*, deprecated, renamed: "pullDismissThreshold")
+    @available(*, deprecated, renamed: "pullDismissThreshold", message: "Use pullDismissThreshold instead")
     public var pullDismissThreshod: CGFloat {
         get { self.pullDismissThreshold }
         set { self.pullDismissThreshold = newValue }

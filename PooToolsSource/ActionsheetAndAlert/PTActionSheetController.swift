@@ -69,7 +69,7 @@ public class PTActionSheetItem: NSObject {
     public var iCloudDocumentName:String = ""
     public var highlightColor:UIColor = .systemGray4
 
-    @available(*, deprecated, message: "Use highlightColor instead")
+    @available(*, deprecated, renamed: "highlightColor", message: "Use highlightColor instead")
     public var heightlightColor:UIColor {
         get { highlightColor }
         set { highlightColor = newValue }
@@ -84,8 +84,8 @@ public class PTActionSheetItem: NSObject {
                 titleFont: UIFont = .systemFont(ofSize: 20),
                 image: Any? = nil,
                 imageSize:CGSize = CGSizeMake(34, 34),
-                iCloudDocumentName:String = "",
-                heightlightColor: UIColor = .systemGray4,
+                 iCloudDocumentName:String = "",
+                 highlightColor: UIColor = .systemGray4,
                 itemAlignment: UIControl.ContentHorizontalAlignment = .center,
                 itemLayout:PTSheetButtonStyle = .leftImageRightTitle,
                 contentEdgeValue:CGFloat = 20,
@@ -95,12 +95,37 @@ public class PTActionSheetItem: NSObject {
         self.titleFont = titleFont
         self.image = image
         self.imageSize = imageSize
-        self.highlightColor = heightlightColor
+        self.highlightColor = highlightColor
         self.itemAlignment = itemAlignment
         self.itemLayout = itemLayout
         self.iCloudDocumentName = iCloudDocumentName
         self.contentEdgeValue = contentEdgeValue
         self.contentImageSpace = contentImageSpace
+    }
+
+    @available(*, deprecated, message: "Use the highlightColor parameter instead")
+    public convenience init(title: String,
+                            titleColor: UIColor = .systemBlue,
+                            titleFont: UIFont = .systemFont(ofSize: 20),
+                            image: Any? = nil,
+                            imageSize: CGSize = CGSizeMake(34, 34),
+                            iCloudDocumentName: String = "",
+                            heightlightColor: UIColor,
+                            itemAlignment: UIControl.ContentHorizontalAlignment = .center,
+                            itemLayout: PTSheetButtonStyle = .leftImageRightTitle,
+                            contentEdgeValue: CGFloat = 20,
+                            contentImageSpace: CGFloat = 15) {
+        self.init(title: title,
+                  titleColor: titleColor,
+                  titleFont: titleFont,
+                  image: image,
+                  imageSize: imageSize,
+                  iCloudDocumentName: iCloudDocumentName,
+                  highlightColor: heightlightColor,
+                  itemAlignment: itemAlignment,
+                  itemLayout: itemLayout,
+                  contentEdgeValue: contentEdgeValue,
+                  contentImageSpace: contentImageSpace)
     }
 }
 

@@ -194,11 +194,13 @@ final class PTMediaSelectionStore {
     func replaceSelectedModels(_ models: [PTMediaModel]) {
         var seen = Set<String>()
         selectedModels = models.filter { seen.insert($0.ident).inserted }
-        pendingIdentifiers.subtract(selectedModels.map(\.ident))
-        selectedModels.forEach {
-            pendingModels.removeValue(forKey: $0.ident)
-            reservations.removeValue(forKey: $0.ident)
-        }
+        // This setter is a full source-of-truth replacement. Any pending PhotoKit
+        // request belongs to the previous selection transaction and must not survive
+        // into the new array, otherwise a late callback can consume capacity or append
+        // an item the caller explicitly removed.
+        pendingIdentifiers.removeAll(keepingCapacity: true)
+        pendingModels.removeAll(keepingCapacity: true)
+        reservations.removeAll(keepingCapacity: true)
         synchronizeModelFlags()
         notifyChange()
     }

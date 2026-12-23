@@ -13,7 +13,7 @@ import Alamofire
 import ptools
 import PooToolsHud
 import PooToolsLoading
-import PooToolsNetWork
+import PooToolsNetwork
 #endif
 
 struct IpadScreenshotUrls: PTCodableModelProtocol, Sendable {

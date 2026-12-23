@@ -1,5 +1,10 @@
 name: SwiftPM full module matrix
 
+env:
+  DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+  PT6_EXPECTED_XCODE_VERSION: Xcode 27.3
+  PT6_EXPECTED_IOS_SIMULATOR_SDK: "27.3"
+
 on:
   workflow_dispatch:
   push:
@@ -20,22 +25,28 @@ jobs:
         if: always()
         with:
           name: ptools-spm-inventory
-          path: report/spm/onepass
+          path: report
+          if-no-files-found: error
 
   consumer-matrix:
     needs: inventory
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptools-spm-inventory
+          path: report
+      - name: Validate pinned Xcode and iOS Simulator SDK
+        run: bash Scripts/CI/validate_pt6_xcode_toolchain.sh
       - name: Build every iOS consumer product
         run: bash Scripts/CI/run_spm_onepass_audit.sh --build-all --configurations Debug,Release
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ptools-spm-consumer-matrix
-          path: |
-            report/spm/onepass
-            report/spm/spm_product_matrix.csv
+          path: report
+          if-no-files-found: error
 
   gate:
     if: always()
@@ -46,5 +57,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ptools-spm-consumer-matrix
+          path: report
+      - name: Validate pinned Xcode and iOS Simulator SDK
+        run: bash Scripts/CI/validate_pt6_xcode_toolchain.sh
+      - name: Validate report artifact round trip
+        run: bash Scripts/CI/test_spm_report_roundtrip.sh
+      - name: Validate PT6 consumer release contract
+        run: python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+      - name: Validate PT6 API diff contract
+        run: python3 Scripts/CI/validate_pt6_api_diff_contract.py
       - name: Validate SwiftPM release gate
         run: python3 Scripts/CI/validate_spm_release_gate.py

@@ -165,38 +165,67 @@ PToolsBackgroundTasks,PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swi
 PToolsBackgroundTasks,PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift,226,endif,,,structural
 PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,7,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
 PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,9,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,128,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,319,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,323,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,326,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,328,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,332,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,352,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,357,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,363,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,365,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,376,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,383,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,385,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,391,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,393,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,398,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,411,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,413,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,417,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,419,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,421,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,425,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,427,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,429,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,433,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,435,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,437,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,441,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,443,else,,else of canImport(CoreBluetooth),structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,445,endif,,,structural
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,448,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
-PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,455,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,175,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,705,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,709,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,715,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,717,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,723,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,725,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,727,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,730,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,732,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,734,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,737,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,739,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,741,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,744,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,746,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,748,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,752,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,754,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,756,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,759,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,761,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,763,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,766,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,768,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,770,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,773,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,775,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,777,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,797,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,799,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,806,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,808,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,816,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,818,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,820,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,824,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,826,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,828,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,832,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,836,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,838,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,852,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,854,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,863,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,889,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,891,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,895,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,897,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,899,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,902,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,904,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,906,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,909,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,911,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,913,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,916,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,918,else,,else of canImport(CoreBluetooth),structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,920,endif,,,structural
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,922,if,canImport(CoreBluetooth),canImport(CoreBluetooth),review-platform-or-package-branch
+PToolsBluetooth,PooToolsSource/PToolsBluetooth/PTBluetooth.swift,930,endif,,,structural
 PToolsConfiguration,PooToolsSource/PToolsConfiguration/PTConfiguration.swift,7,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PToolsConfiguration,PooToolsSource/PToolsConfiguration/PTConfiguration.swift,10,endif,,,structural
 PToolsConfiguration,PooToolsSource/PToolsConfiguration/PTConfiguration.swift,381,if,DEBUG,DEBUG,review-platform-or-package-branch
@@ -1122,9 +1151,9 @@ PToolsForm,PooToolsSource/PToolsForm/PTFormView.swift,12,endif,,canImport(UIKit)
 PToolsForm,PooToolsSource/PToolsForm/PTFormView.swift,373,endif,,,structural
 PToolsHTTPFilePortal,PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift,6,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PToolsHTTPFilePortal,PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift,8,endif,,,structural
-PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,163,if,DEBUG,DEBUG,review-platform-or-package-branch
-PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,165,else,,else of DEBUG,structural
-PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,167,endif,,,structural
+PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,164,if,DEBUG,DEBUG,review-platform-or-package-branch
+PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,166,else,,else of DEBUG,structural
+PToolsLogging,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,168,endif,,,structural
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,8,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,10,endif,,,structural
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,11,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -1133,6 +1162,14 @@ PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,138,if,canImport(UIKit),canImport
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,154,endif,,,structural
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,198,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
 PToolsMap,PooToolsSource/PToolsMap/PTMap.swift,230,endif,,,structural
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatBackflowTests.swift,1,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatBackflowTests.swift,105,endif,,,structural
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatClosureTests.swift,1,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatClosureTests.swift,145,endif,,,structural
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatReceiptTests.swift,1,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatReceiptTests.swift,175,endif,,,structural
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatUpgradeTests.swift,1,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
+PToolsMessageKitTests,Tests/PToolsMessageKitTests/PTChatUpgradeTests.swift,207,endif,,,structural
 PToolsModel,PooToolsSource/PToolsModel/PTModelExports.swift,9,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PToolsModel,PooToolsSource/PToolsModel/PTModelExports.swift,11,endif,,,structural
 PToolsModel,PooToolsSource/PToolsModel/PTModelExports.swift,13,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -1182,6 +1219,8 @@ PToolsObservability,PooToolsSource/PToolsObservability/PTObservability.swift,13,
 PToolsObservability,PooToolsSource/PToolsObservability/PTObservability.swift,14,endif,,,structural
 PToolsObservability,PooToolsSource/PToolsObservability/PTObservability.swift,307,if,canImport(OSLog),canImport(OSLog),review-platform-or-package-branch
 PToolsObservability,PooToolsSource/PToolsObservability/PTObservability.swift,326,endif,,,structural
+PToolsObservabilityCore,PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift,6,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+PToolsObservabilityCore,PooToolsSource/PToolsObservabilityCore/PTObservabilityCore.swift,8,endif,,,structural
 PToolsPermissionCore,PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift,16,if,canImport(UIKit) && os(iOS),canImport(UIKit) && os(iOS),review-platform-or-package-branch
 PToolsPermissionCore,PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift,18,endif,,,structural
 PToolsPermissionCore,PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift,180,if,canImport(UIKit) && os(iOS),canImport(UIKit) && os(iOS),review-platform-or-package-branch
@@ -1228,6 +1267,8 @@ PToolsTransferCore,PooToolsSource/PToolsTransferCore/PTTransferFileDownloadServi
 PToolsTransferCore,PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift,8,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift,145,if,DEBUG,DEBUG,review-platform-or-package-branch
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift,149,endif,,,structural
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift,11,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift,13,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextFlowLabel.swift,164,if,DEBUG,DEBUG,review-platform-or-package-branch
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextFlowLabel.swift,171,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextFlowLayoutEngine.swift,39,if,DEBUG,DEBUG,review-platform-or-package-branch
@@ -1236,15 +1277,17 @@ PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLabelRendering.sw
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLabelRendering.swift,128,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLabelRendering.swift,155,if,DEBUG,DEBUG,review-platform-or-package-branch
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLabelRendering.swift,165,endif,,,structural
-PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,502,if,DEBUG,DEBUG,review-platform-or-package-branch
-PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,506,endif,,,structural
-PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,566,if,DEBUG,DEBUG,review-platform-or-package-branch
-PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,570,endif,,,structural
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,509,if,DEBUG,DEBUG,review-platform-or-package-branch
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,513,endif,,,structural
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,573,if,DEBUG,DEBUG,review-platform-or-package-branch
+PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift,577,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift,15,endif,,,structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift,15,if,os(iOS) || os(tvOS),os(iOS) || os(tvOS),review-platform-or-package-branch
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift,41,else,,else of os(iOS) || os(tvOS),structural
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift,48,endif,,,structural
+PToolsUIFoundationTests,Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift,785,if,compiler(>=6.2),compiler(>=6.2),review-platform-or-package-branch
+PToolsUIFoundationTests,Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift,789,endif,,,structural
 PToolsWeb,PooToolsSource/PToolsWeb/PTWeb.swift,5,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
 PToolsWeb,PooToolsSource/PToolsWeb/PTWeb.swift,9,if,SWIFT_PACKAGE,canImport(UIKit) > SWIFT_PACKAGE,review-platform-or-package-branch
 PToolsWeb,PooToolsSource/PToolsWeb/PTWeb.swift,11,endif,,canImport(UIKit),structural
@@ -1322,13 +1365,13 @@ PooToolsDEBUG,PooToolsSource/Debug/PTBaseViewController+Debug.swift,33,endif,,,s
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugCoreExports.swift,3,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugCoreExports.swift,5,endif,,,structural
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,10,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,16,endif,,,structural
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,150,if,DEBUG,DEBUG,review-platform-or-package-branch
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,152,else,,else of DEBUG,structural
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,154,endif,,,structural
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,334,if,DEBUG,DEBUG,review-platform-or-package-branch
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,336,else,,else of DEBUG,structural
-PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,338,endif,,,structural
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,18,endif,,,structural
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,152,if,DEBUG,DEBUG,review-platform-or-package-branch
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,154,else,,else of DEBUG,structural
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,156,endif,,,structural
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,336,if,DEBUG,DEBUG,review-platform-or-package-branch
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,338,else,,else of DEBUG,structural
+PooToolsDEBUG,PooToolsSource/Debug/PTDebugFunction.swift,340,endif,,,structural
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugHookRegistry.swift,6,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugHookRegistry.swift,8,endif,,,structural
 PooToolsDEBUG,PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift,4,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -1740,6 +1783,8 @@ PooToolsInstructions,PooToolsSource/Instructions/PTInstructionTargetRegistry.swi
 PooToolsInstructions,PooToolsSource/Instructions/PTInstructionTargetRegistry.swift,8,endif,,,structural
 PooToolsInstructions,PooToolsSource/Instructions/PTInstructionViews.swift,7,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsInstructions,PooToolsSource/Instructions/PTInstructionViews.swift,9,endif,,,structural
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,13,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,18,endif,,,structural
 PooToolsKeyboard,PooToolsSource/Keyboard/PTNumberKeyBoard.swift,15,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsKeyboard,PooToolsSource/Keyboard/PTNumberKeyBoard.swift,17,endif,,,structural
 PooToolsLaunchTimeProfiler,PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift,14,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -1788,6 +1833,8 @@ PooToolsMessageKit,PooToolsSource/MessageKit/PTChatFileCell.swift,9,if,SWIFT_PAC
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatFileCell.swift,11,endif,,,structural
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatFileCell.swift,12,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatFileCell.swift,14,endif,,,structural
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatLayoutMetrics.swift,4,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatLayoutMetrics.swift,6,endif,,,structural
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,9,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,11,endif,,,structural
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatMapCell.swift,9,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -1810,6 +1857,8 @@ PooToolsMessageKit,PooToolsSource/MessageKit/PTChatTypingIndicatorCell.swift,9,i
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatTypingIndicatorCell.swift,11,endif,,,structural
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatView.swift,9,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatView.swift,11,endif,,,structural
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatView.swift,1399,if,DEBUG,DEBUG,review-platform-or-package-branch
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatView.swift,1401,endif,,,structural
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatVoiceCell.swift,9,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatVoiceCell.swift,11,endif,,,structural
 PooToolsMotion,PooToolsSource/Motion/PTMotion.swift,14,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -2242,10 +2291,10 @@ ptools,PooToolsSource/Base/PTAdaptiveBarDebugOverlay.swift,31,if,DEBUG,DEBUG,rev
 ptools,PooToolsSource/Base/PTAdaptiveBarDebugOverlay.swift,55,endif,,,structural
 ptools,PooToolsSource/Base/PTAppBaseConfig.swift,11,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTAppBaseConfig.swift,13,endif,,,structural
-ptools,PooToolsSource/Base/PTAudioCache.swift,11,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTAudioCache.swift,13,endif,,,structural
-ptools,PooToolsSource/Base/PTAudioCache.swift,14,if,canImport(PToolsTransferCore),canImport(PToolsTransferCore),review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTAudioCache.swift,16,endif,,,structural
+ptools,PooToolsSource/Base/PTAudioCache.swift,12,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTAudioCache.swift,14,endif,,,structural
+ptools,PooToolsSource/Base/PTAudioCache.swift,15,if,canImport(PToolsTransferCore),canImport(PToolsTransferCore),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTAudioCache.swift,17,endif,,,structural
 ptools,PooToolsSource/Base/PTBaseNavControl.swift,10,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTBaseNavControl.swift,12,endif,,,structural
 ptools,PooToolsSource/Base/PTBaseTabBarViewController.swift,11,if,canImport(PToolsSymbols),canImport(PToolsSymbols),review-platform-or-package-branch
@@ -2259,8 +2308,8 @@ ptools,PooToolsSource/Base/PTBaseViewController.swift,20,endif,,,structural
 ptools,PooToolsSource/Base/PTBaseWebViewController.swift,56,if,DEBUG,DEBUG,review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTBaseWebViewController.swift,58,else,,else of DEBUG,structural
 ptools,PooToolsSource/Base/PTBaseWebViewController.swift,60,endif,,,structural
-ptools,PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift,191,if,POOTOOLS_PAGINGCONTROL,POOTOOLS_PAGINGCONTROL,review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift,195,endif,,,structural
+ptools,PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift,421,if,POOTOOLS_PAGINGCONTROL,POOTOOLS_PAGINGCONTROL,review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift,425,endif,,,structural
 ptools,PooToolsSource/Base/PTCollectionUpdateCoordinator.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTCollectionUpdateCoordinator.swift,15,endif,,,structural
 ptools,PooToolsSource/Base/PTCollectionUpdateDiagnostics.swift,32,if,DEBUG,DEBUG,review-platform-or-package-branch
@@ -2279,8 +2328,8 @@ ptools,PooToolsSource/Base/PTCollectionView.swift,11,if,SWIFT_PACKAGE,SWIFT_PACK
 ptools,PooToolsSource/Base/PTCollectionView.swift,16,endif,,,structural
 ptools,PooToolsSource/Base/PTCollectionView.swift,17,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTCollectionView.swift,19,endif,,,structural
-ptools,PooToolsSource/Base/PTCollectionView.swift,882,if,DEBUG,DEBUG,review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTCollectionView.swift,893,endif,,,structural
+ptools,PooToolsSource/Base/PTCollectionView.swift,900,if,DEBUG,DEBUG,review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTCollectionView.swift,911,endif,,,structural
 ptools,PooToolsSource/Base/PTFusionCell.swift,11,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTFusionCell.swift,13,endif,,,structural
 ptools,PooToolsSource/Base/PTFusionCellModel.swift,10,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
@@ -2300,14 +2349,24 @@ ptools,PooToolsSource/Base/PTPlayerViewController.swift,157,else,,else of POOTOO
 ptools,PooToolsSource/Base/PTPlayerViewController.swift,159,endif,,,structural
 ptools,PooToolsSource/Base/PTSnapKitEX.swift,5,if,!POOTOOLS_SPLIT_UIFOUNDATION && canImport(PToolsUIFoundation),!POOTOOLS_SPLIT_UIFOUNDATION && canImport(PToolsUIFoundation),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTSnapKitEX.swift,7,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarDynamicLifecycle.swift,2,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarDynamicLifecycle.swift,4,endif,,,structural
 ptools,PooToolsSource/Base/PTTabBarItemView.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTTabBarItemView.swift,15,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarItemView.swift,773,if,compiler(>=6.2),compiler(>=6.2),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarItemView.swift,780,endif,,,structural
 ptools,PooToolsSource/Base/PTTabBarMediaContent.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTTabBarMediaContent.swift,15,endif,,,structural
-ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,10,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,12,endif,,,structural
-ptools,PooToolsSource/Base/PTTabBarView.swift,12,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
-ptools,PooToolsSource/Base/PTTabBarView.swift,14,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,11,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,13,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,934,if,compiler(>=6.2),compiler(>=6.2),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,939,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,952,if,compiler(>=6.2),compiler(>=6.2),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarSelectionCoordinator.swift,972,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarView.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarView.swift,15,endif,,,structural
+ptools,PooToolsSource/Base/PTTabBarView.swift,728,if,compiler(>=6.2),compiler(>=6.2),review-platform-or-package-branch
+ptools,PooToolsSource/Base/PTTabBarView.swift,733,endif,,,structural
 ptools,PooToolsSource/Base/PTUnavailableFunction.swift,10,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
 ptools,PooToolsSource/Base/PTUnavailableFunction.swift,12,endif,,,structural
 ptools,PooToolsSource/Base/PTUnavailableFunction.swift,13,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
@@ -2521,6 +2580,11 @@ ptools,PooToolsSource/Core/PTGifManager.swift,196,else,,else of os(macOS),struct
 ptools,PooToolsSource/Core/PTGifManager.swift,198,endif,,,structural
 ptools,PooToolsSource/Core/PTGroupAvatarComposer.swift,10,if,canImport(UIKit),canImport(UIKit),review-platform-or-package-branch
 ptools,PooToolsSource/Core/PTGroupAvatarComposer.swift,162,endif,,,structural
+ptools,PooToolsSource/Core/PTKeychainError.swift,12,if,canImport(Security),canImport(Security),review-platform-or-package-branch
+ptools,PooToolsSource/Core/PTKeychainError.swift,14,endif,,,structural
+ptools,PooToolsSource/Core/PTKeychainError.swift,35,if,canImport(Security),canImport(Security),review-platform-or-package-branch
+ptools,PooToolsSource/Core/PTKeychainError.swift,38,else,,else of canImport(Security),structural
+ptools,PooToolsSource/Core/PTKeychainError.swift,40,endif,,,structural
 ptools,PooToolsSource/Core/PTLayerExports.swift,13,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
 ptools,PooToolsSource/Core/PTLayerExports.swift,15,endif,,,structural
 ptools,PooToolsSource/Core/PTLayerExports.swift,17,if,canImport(PToolsApplicationLinks),canImport(PToolsApplicationLinks),review-platform-or-package-branch
@@ -2539,6 +2603,8 @@ ptools,PooToolsSource/Core/PTMediaCache.swift,7,if,canImport(PToolsCore),canImpo
 ptools,PooToolsSource/Core/PTMediaCache.swift,9,endif,,,structural
 ptools,PooToolsSource/Core/PTMediaImagePreprocessor.swift,10,if,canImport(UIKit) && canImport(ImageIO),canImport(UIKit) && canImport(ImageIO),review-platform-or-package-branch
 ptools,PooToolsSource/Core/PTMediaImagePreprocessor.swift,256,endif,,,structural
+ptools,PooToolsSource/Core/PTMediaLifecycle.swift,9,if,canImport(PToolsCore),canImport(PToolsCore),review-platform-or-package-branch
+ptools,PooToolsSource/Core/PTMediaLifecycle.swift,11,endif,,,structural
 ptools,PooToolsSource/Core/PTPhoneFeedBackControl.swift,10,if,SWIFT_PACKAGE,SWIFT_PACKAGE,review-platform-or-package-branch
 ptools,PooToolsSource/Core/PTPhoneFeedBackControl.swift,15,endif,,,structural
 ptools,PooToolsSource/Core/PTUpdateTipsViewController.swift,11,if,canImport(PToolsUIFoundation),canImport(PToolsUIFoundation),review-platform-or-package-branch
@@ -2777,110 +2843,110 @@ ptools,PooToolsSource/PermissionCore/PTPermissionViewController.swift,410,if,POO
 ptools,PooToolsSource/PermissionCore/PTPermissionViewController.swift,413,endif,,,structural
 ptools,PooToolsSource/PhotoLibraryPermission/PTPermissionPhotoLibrary.swift,10,if,POOTOOLS_SPLIT_PERMISSION_CORE && !POOTOOLS_EMBED_PERMISSION_CORE,POOTOOLS_SPLIT_PERMISSION_CORE && !POOTOOLS_EMBED_PERMISSION_CORE,review-platform-or-package-branch
 ptools,PooToolsSource/PhotoLibraryPermission/PTPermissionPhotoLibrary.swift,12,endif,,,structural
-Package.swift,Package.swift,415,swift-setting-define,".define(""POOTOOLS_APPLICATION_LINKS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,610,swift-setting-define,".define(""POOTOOLS_OVERLAY""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,611,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,623,swift-setting-define,".define(""POOTOOLS_BANNER""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,624,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,636,swift-setting-define,".define(""POOTOOLS_POPOVER""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,637,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,959,swift-setting-define,".define(""POOTOOLS_WEBKIT""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,960,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1042,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1043,swift-setting-define,".define(""POOTOOLS_TABBAR""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1044,swift-setting-define,".define(""POOTOOLS_PICKER""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1045,swift-setting-define,".define(""POOTOOLS_APPLICATION_LINKS""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1046,swift-setting-define,".define(""POOTOOLS_LAUNCHTIMEPROFILER""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1047,swift-setting-define,".define(""POOTOOLS_VIDEOCACHE""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1048,swift-setting-define,".define(""POOTOOLS_SPLIT_CORE""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1049,swift-setting-define,".define(""POOTOOLS_SPLIT_UIFOUNDATION""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1050,swift-setting-define,".define(""POOTOOLS_SPLIT_PERMISSION_CORE""),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1058,swift-setting-define,".target(name: ""PooToolsCustomerLabel"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Label"", swiftSettings: [.define(""POOTOOLS_CUSTOMERLABEL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1059,swift-setting-define,".target(name: ""PooToolsProgressBar"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/ProgressBar"", swiftSettings: [.define(""POOTOOLS_PROGRESSBAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1060,swift-setting-define,".target(name: ""PooToolsPageControl"", dependencies: [""ptools"", ""PToolsCore""], path: ""PooToolsSource/PageControl"", swiftSettings: [.define(""POOTOOLS_PAGECONTROL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1061,swift-setting-define,".target(name: ""PooToolsLoading"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Loading"", swiftSettings: [.define(""POOTOOLS_LOADING""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1062,swift-setting-define,".target(name: ""PooToolsHud"", dependencies: [""ptools"", ""PooToolsProgressBar"", ""SnapKit""], path: ""PooToolsSource/Hud"", swiftSettings: [.define(""POOTOOLS_HUD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1063,swift-setting-define,".target(name: ""PooToolsLivePhoto"", dependencies: [""ptools""], path: ""PooToolsSource/LivePhoto"", swiftSettings: [.define(""POOTOOLS_LIVEPHOTO""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1064,swift-setting-define,".target(name: ""PooToolsShare"", dependencies: [""ptools"", ""PooToolsCustomerLabel"", ""SnapKit""], path: ""PooToolsSource/Share"", swiftSettings: [.define(""POOTOOLS_SHARE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1065,swift-setting-define,".target(name: ""PooToolsPDF"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/PDF"", swiftSettings: [.define(""POOTOOLS_PDF""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1070,swift-setting-define,".target(name: ""PTCameraPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/CameraPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CAMERA""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1071,swift-setting-define,".target(name: ""PTLocationPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/LocationPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_LOCATION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1072,swift-setting-define,".target(name: ""PTCalendarPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/CalendarPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CALENDAR""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1073,swift-setting-define,".target(name: ""PTMotionPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MotionPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MOTION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1074,swift-setting-define,".target(name: ""PTTrackingPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/TrackingPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_TRACKING""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1075,swift-setting-define,".target(name: ""PTRemindersPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/RemindersPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_REMINDERS""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1076,swift-setting-define,".target(name: ""PTSpeechPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/SpeechPremission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_SPEECH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1077,swift-setting-define,".target(name: ""PTHealthPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/HealthPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_HEALTH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1078,swift-setting-define,".target(name: ""PTFaceIDPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/FaceIDPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_FACEIDPERMISSION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1079,swift-setting-define,".target(name: ""PTContactsPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/ContactsPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CONTACTS""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1080,swift-setting-define,".target(name: ""PTMicPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MicPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MIC""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1081,swift-setting-define,".target(name: ""PTMediaPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MeidaLibraryPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MEDIA""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1082,swift-setting-define,".target(name: ""PTBluetoothPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/BluetoothPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_BLUETOOTH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1083,swift-setting-define,".target(name: ""PTSiriPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/SiriPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_SIRI""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1084,swift-setting-define,".target(name: ""PTNotificationPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/NotificationPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_NOTIFICATION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1111,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_NETWORK""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1113,swift-setting-define,".target(name: ""PooToolsDataEncrypt"", dependencies: [""ptools"", ""CryptoSwift""], path: ""PooToolsSource/AESAndDES"", swiftSettings: [.define(""POOTOOLS_DATAENCRYPT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1114,swift-setting-define,".target(name: ""PooToolsSecurity"", dependencies: [], path: ""PooToolsSource/Security"", swiftSettings: [.define(""POOTOOLS_SECURITY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1115,swift-setting-define,".target(name: ""PooToolsSearchBar"", dependencies: [""ptools""], path: ""PooToolsSource/SearchBar"", swiftSettings: [.define(""POOTOOLS_SEARCHBAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1116,swift-setting-define,".target(name: ""PooToolsSearch"", dependencies: [""ptools"", ""PToolsCore"", ""PooToolsSearchBar"", ""PToolsUIFoundation"", ""SnapKit""], path: ""PooToolsSource/Search"", swiftSettings: [.define(""POOTOOLS_SEARCH""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1117,swift-setting-define,".target(name: ""PooToolsMediaViewer"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""PooToolsMediaCore"", ""PooToolsProgressBar"", ""PooToolsPageControl"", ""PooToolsLivePhoto"", ""SnapKit""], path: ""PooToolsSource/MediaViewer"", swiftSettings: [.define(""POOTOOLS_MEDIAVIEWER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1122,swift-setting-define,".target(name: ""PooToolsImagePicker"", dependencies: [""ptools"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/ImagePicker"", swiftSettings: [.define(""POOTOOLS_IMAGEPICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1123,swift-setting-define,".target(name: ""PooToolsPhotoPicker"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PToolsUIFoundation"", ""PooToolsMediaCore"", ""PooToolsImagePicker"", ""PTCameraPermission"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource"", sources: [""PhotoPicker""], swiftSettings: [.define(""POOTOOLS_PHOTOPICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1124,swift-setting-define,".target(name: ""PooToolsHarbethKit"", dependencies: [""ptools"", ""PToolsSymbols"", ""Harbeth"", ""PTCameraPermission"", ""PooToolsMediaViewer"", ""PooToolsHud"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource/C7Collector"", sources: [""C7CameraConfig.swift"", ""C7Collector.swift"", ""C7CollectorCamera.swift"", ""C7CollectorVideo.swift"", ""PTC7VideoExportService.swift"", ""PTCameraAnimationUtils.swift"", ""PTCameraFilterConfig.swift"", ""PTFilterImageCell.swift"", ""PTHarBethFilter.swift"", ""PTTakePictureReviewer.swift""], swiftSettings: [.define(""POOTOOLS_HARBETHKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1128,swift-setting-define,".target(name: ""PooToolsFilterCamera"", dependencies: [""ptools"", ""PToolsSymbols"", ""PooToolsHarbethKit"", ""PooToolsMediaViewer"", ""PooToolsImageEditor"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource"", sources: [""C7Collector/PTFilterCameraViewController.swift"", ""FilterCamera/PTFilterCameraCompatibility.swift""], swiftSettings: [.define(""POOTOOLS_FILTERCAMERA""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1129,swift-setting-define,".target(name: ""PooToolsImageEditor"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PooToolsMediaCore"", ""Harbeth"", ""PooToolsHarbethKit"", ""PooToolsPhotoPicker"", ""SnapKit""], path: ""PooToolsSource/ImageEditor"", swiftSettings: [.define(""POOTOOLS_IMAGEEDITOR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1130,swift-setting-define,".target(name: ""PooToolsVideoEditor"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PooToolsMediaCore"", ""Harbeth"", ""PooToolsHarbethKit"", ""PooToolsProgressBar"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource/VideoEditor"", swiftSettings: [.define(""POOTOOLS_VIDEOEDITOR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1131,swift-setting-define,".target(name: ""PooToolsSVG"", dependencies: [""ptools"", ""Kingfisher"", ""PocketSVG""], path: ""PooToolsSource/KingfisherSVG"", swiftSettings: [.define(""POOTOOLS_SVG""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1132,swift-setting-define,".target(name: ""PooToolsCheckDirtyWord"", dependencies: [], path: ""PooToolsSource/CheckDirtyWord"", resources: [.process(""Resource"")], swiftSettings: [.define(""POOTOOLS_CHECKDIRTYWORD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1137,swift-setting-define,".target(name: ""PooToolsStepper"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Stepper"", swiftSettings: [.define(""POOTOOLS_STEPPER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1138,swift-setting-define,".target(name: ""PooToolsBankCard"", dependencies: [""ptools""], path: ""PooToolsSource/BankCard"", swiftSettings: [.define(""POOTOOLS_BANKCARD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1139,swift-setting-define,".target(name: ""PooToolsBioID"", dependencies: [""ptools"", ""PTFaceIDPermission"", ""PooToolsKeyChain""], path: ""PooToolsSource/BioID"", swiftSettings: [.define(""POOTOOLS_BIOID""), .define(""POOTOOLS_BILOGYID""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1140,swift-setting-define,".target(name: ""PooToolsCalendar"", dependencies: [""ptools"", ""PTCalendarPermission"", ""PTRemindersPermission""], path: ""PooToolsSource/Calendar"", swiftSettings: [.define(""POOTOOLS_CALENDAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1141,swift-setting-define,".target(name: ""PooToolsTelephony"", dependencies: [""ptools""], path: ""PooToolsSource/CallMessageMail"", swiftSettings: [.define(""POOTOOLS_TELEPHONY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1142,swift-setting-define,".target(name: ""PooToolsCheckBox"", dependencies: [], path: ""PooToolsSource/CheckBox"", swiftSettings: [.define(""POOTOOLS_CHECKBOX""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1143,swift-setting-define,".target(name: ""PooToolsCodeView"", dependencies: [""ptools""], path: ""PooToolsSource/CodeView"", swiftSettings: [.define(""POOTOOLS_CODEVIEW""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1144,swift-setting-define,".target(name: ""PooToolsCountry"", dependencies: [""ptools""], path: ""PooToolsSource/Country"", swiftSettings: [.define(""POOTOOLS_COUNTRY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1145,swift-setting-define,".target(name: ""PooToolsGuide"", dependencies: [""ptools"", ""PooToolsPageControl"", ""SnapKit""], path: ""PooToolsSource/Guide"", swiftSettings: [.define(""POOTOOLS_GUIDE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1149,swift-setting-define,".target(name: ""PooToolsInstructions"", dependencies: [""PToolsOverlay"", ""SnapKit""], path: ""PooToolsSource/Instructions"", swiftSettings: [.define(""POOTOOLS_INSTRUCTIONS""), .define(""POOTOOLS_COCOAPODS""), .enableUpcomingFeature(""StrictConcurrency"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1150,swift-setting-define,".target(name: ""PooToolsInput"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsUIFoundation"", ""PhoneNumberKit"", ""SnapKit""], path: ""PooToolsSource/Input"", swiftSettings: [.define(""POOTOOLS_INPUT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1151,swift-setting-define,".target(name: ""PooToolsKeyboard"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Keyboard"", swiftSettings: [.define(""POOTOOLS_CUSTOMERNUMBERKEYWORD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1152,swift-setting-define,".target(name: ""PooToolsKeyChain"", dependencies: [], path: ""PooToolsSource/KeyChain"", swiftSettings: [.define(""POOTOOLS_KEYCHAIN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1153,swift-setting-define,".target(name: ""PooToolsMotion"", dependencies: [""ptools"", ""PTMotionPermission""], path: ""PooToolsSource/Motion"", swiftSettings: [.define(""POOTOOLS_MOTION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1154,swift-setting-define,".target(name: ""PooToolsPhoneInfo"", dependencies: [], path: ""PooToolsSource/PhoneInfo"", swiftSettings: [.define(""POOTOOLS_PHONEINFO""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1155,swift-setting-define,".target(name: ""PooToolsRateView"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/RateView"", swiftSettings: [.define(""POOTOOLS_RATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1156,swift-setting-define,".target(name: ""PooToolsScrollBanner"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""PooToolsPageControl"", ""SnapKit""], path: ""PooToolsSource/ScrollBanner"", swiftSettings: [.define(""POOTOOLS_SCROLLBANNER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1157,swift-setting-define,".target(name: ""PooToolsSegmented"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Segmented"", swiftSettings: [.define(""POOTOOLS_SEGMENT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1158,swift-setting-define,".target(name: ""PooToolsHandSign"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/SignView"", swiftSettings: [.define(""POOTOOLS_HANDSIGN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1159,swift-setting-define,".target(name: ""PooToolsSlider"", dependencies: [""SnapKit""], path: ""PooToolsSource/Slider"", swiftSettings: [.define(""POOTOOLS_SLIDER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1160,swift-setting-define,".target(name: ""PooToolsCheckUpdate"", dependencies: [""ptools"", ""PooToolsNetWork"", ""PooToolsHud"", ""PooToolsLoading"", .product(name: ""SwiftJWT"", package: ""Swift-JWT"")], path: ""PooToolsSource/CheckUpdate"", swiftSettings: [.define(""POOTOOLS_CHECKUPDATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1161,swift-setting-define,".target(name: ""PooToolsLayout"", dependencies: [""ptools"", ""CollectionViewPagingLayout""], path: ""PooToolsSource/Layout"", swiftSettings: [.define(""POOTOOLS_LAYOUT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1162,swift-setting-define,".target(name: ""PooToolsLocation"", dependencies: [""ptools"", ""PToolsStorage"", ""PToolsStorageCore"", ""PTLocationPermission""], path: ""PooToolsSource/Location"", swiftSettings: [.define(""POOTOOLS_LOCATION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1163,swift-setting-define,".target(name: ""PooToolsSmartScreenshot"", dependencies: [""ptools""], path: ""PooToolsSource/ScreenShot"", swiftSettings: [.define(""POOTOOLS_SMARTSCREENSHOT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1167,swift-setting-define,".target(name: ""PooToolsPagingControl"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/SegmentControl"", swiftSettings: [.define(""POOTOOLS_PAGINGCONTROL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1168,swift-setting-define,".target(name: ""PooToolsScanQRCode"", dependencies: [""ptools"", ""PToolsCore"", ""PooToolsImagePicker"", ""PooToolsPhotoPicker"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/QRCodeScan"", swiftSettings: [.define(""POOTOOLS_SCANQRCODE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1169,swift-setting-define,".target(name: ""PooToolsStepCount"", dependencies: [""ptools"", ""PTHealthPermission""], path: ""PooToolsSource/HealthKit"", swiftSettings: [.define(""POOTOOLS_STEPCOUNT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1170,swift-setting-define,".target(name: ""PooToolsContact"", dependencies: [""ptools"", ""PTContactsPermission""], path: ""PooToolsSource/Contact"", swiftSettings: [.define(""POOTOOLS_CONTACT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1171,swift-setting-define,".target(name: ""PooToolsVision"", dependencies: [""ptools""], path: ""PooToolsSource/Vision"", swiftSettings: [.define(""POOTOOLS_VISION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1172,swift-setting-define,".target(name: ""PooToolsRouter"", dependencies: [""ptools"", ""PToolsRouteCore"", ""PToolsDeepLink""], path: ""PooToolsSource/Router"", swiftSettings: [.define(""POOTOOLS_ROUTER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1173,swift-setting-define,".target(name: ""PooToolsPing"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Ping"", swiftSettings: [.define(""POOTOOLS_PING""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1174,swift-setting-define,".target(name: ""PooToolsSpeedPanel"", dependencies: [""ptools""], path: ""PooToolsSource/SpeedPanel"", swiftSettings: [.define(""POOTOOLS_SPEEDPANEL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1175,swift-setting-define,".target(name: ""PooToolsNetworkSpeedTest"", dependencies: [""ptools""], path: ""PooToolsSource/NetworkSpeedTest"", swiftSettings: [.define(""POOTOOLS_NETWORKSPEEDTEST""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1176,swift-setting-define,".target(name: ""PooToolsOSSKitSpeech"", dependencies: [""ptools"", ""PTSpeechPermission""], path: ""PooToolsSource/OSSKit"", swiftSettings: [.define(""POOTOOLS_OSSKITSPEECH""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1177,swift-setting-define,".target(name: ""PooToolsiOS17Tips"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/iOS17Tips"", swiftSettings: [.define(""POOTOOLS_iOS17TIPS""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1178,swift-setting-define,".target(name: ""PooToolsWhatsNewsKit"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""SnapKit""], path: ""PooToolsSource/WhatsNewsKit"", swiftSettings: [.define(""POOTOOLS_WHATSNEWSKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1179,swift-setting-define,".target(name: ""PooToolsHeartRate"", dependencies: [""ptools"", .product(name: ""Lottie"", package: ""lottie-ios""), ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/HeartRate"", swiftSettings: [.define(""POOTOOLS_HEARTRATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1180,swift-setting-define,".target(name: ""PooToolsChinesePinyin"", dependencies: [""ptools""], path: ""PooToolsSource/Pinyin"", swiftSettings: [.define(""POOTOOLS_CHINESEPINYIN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1181,swift-setting-define,".target(name: ""PooToolsCircle"", dependencies: [""ptools""], path: ""PooToolsSource/Circle"", swiftSettings: [.define(""POOTOOLS_CIRCLE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1182,swift-setting-define,".target(name: ""PooToolsMessageKit"", dependencies: [""ptools"", ""PToolsSymbols"", ""PooToolsCustomerLabel"", ""PooToolsProgressBar"", ""PooToolsNetWork"", ""SnapKit""], path: ""PooToolsSource/MessageKit"", swiftSettings: [.define(""POOTOOLS_MESSAGEKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1183,swift-setting-define,".target(name: ""PooToolsSocketKit"", dependencies: [""ptools"", ""PooToolsNetWork"", ""PToolsLogging""], path: ""PooToolsSource/SocketKit"", swiftSettings: [.define(""POOTOOLS_SOCKETKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1184,swift-setting-define,".target(name: ""PooToolsIAP"", dependencies: [""ptools""], path: ""PooToolsSource/IAP"", swiftSettings: [.define(""POOTOOLS_IAP""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1185,swift-setting-define,".target(name: ""PooToolsTipsView"", dependencies: [""ptools"", ""PToolsOverlay""], path: ""PooToolsSource/TipsView"", swiftSettings: [.define(""POOTOOLS_TIPSVIEW""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1186,swift-setting-define,".target(name: ""PooToolsPicker"", dependencies: [""ptools"", ""PToolsCore"", ""SnapKit""], path: ""PooToolsSource/Picker"", swiftSettings: [.define(""POOTOOLS_PICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1201,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1218,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1236,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1249,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,422,swift-setting-define,".define(""POOTOOLS_APPLICATION_LINKS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,617,swift-setting-define,".define(""POOTOOLS_OVERLAY""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,618,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,630,swift-setting-define,".define(""POOTOOLS_BANNER""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,631,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,643,swift-setting-define,".define(""POOTOOLS_POPOVER""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,644,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,967,swift-setting-define,".define(""POOTOOLS_WEBKIT""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,968,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1050,swift-setting-define,".define(""POOTOOLS_COCOAPODS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1051,swift-setting-define,".define(""POOTOOLS_TABBAR""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1052,swift-setting-define,".define(""POOTOOLS_PICKER""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1053,swift-setting-define,".define(""POOTOOLS_APPLICATION_LINKS""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1054,swift-setting-define,".define(""POOTOOLS_LAUNCHTIMEPROFILER""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1055,swift-setting-define,".define(""POOTOOLS_VIDEOCACHE""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1056,swift-setting-define,".define(""POOTOOLS_SPLIT_CORE""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1057,swift-setting-define,".define(""POOTOOLS_SPLIT_UIFOUNDATION""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1058,swift-setting-define,".define(""POOTOOLS_SPLIT_PERMISSION_CORE""),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1066,swift-setting-define,".target(name: ""PooToolsCustomerLabel"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Label"", swiftSettings: [.define(""POOTOOLS_CUSTOMERLABEL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1067,swift-setting-define,".target(name: ""PooToolsProgressBar"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/ProgressBar"", swiftSettings: [.define(""POOTOOLS_PROGRESSBAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1068,swift-setting-define,".target(name: ""PooToolsPageControl"", dependencies: [""ptools"", ""PToolsCore""], path: ""PooToolsSource/PageControl"", swiftSettings: [.define(""POOTOOLS_PAGECONTROL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1069,swift-setting-define,".target(name: ""PooToolsLoading"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Loading"", swiftSettings: [.define(""POOTOOLS_LOADING""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1070,swift-setting-define,".target(name: ""PooToolsHud"", dependencies: [""ptools"", ""PooToolsProgressBar"", ""SnapKit""], path: ""PooToolsSource/Hud"", swiftSettings: [.define(""POOTOOLS_HUD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1071,swift-setting-define,".target(name: ""PooToolsLivePhoto"", dependencies: [""ptools""], path: ""PooToolsSource/LivePhoto"", swiftSettings: [.define(""POOTOOLS_LIVEPHOTO""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1072,swift-setting-define,".target(name: ""PooToolsShare"", dependencies: [""ptools"", ""PooToolsCustomerLabel"", ""SnapKit""], path: ""PooToolsSource/Share"", swiftSettings: [.define(""POOTOOLS_SHARE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1073,swift-setting-define,".target(name: ""PooToolsPDF"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/PDF"", swiftSettings: [.define(""POOTOOLS_PDF""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1078,swift-setting-define,".target(name: ""PTCameraPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/CameraPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CAMERA""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1079,swift-setting-define,".target(name: ""PTLocationPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/LocationPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_LOCATION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1080,swift-setting-define,".target(name: ""PTCalendarPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/CalendarPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CALENDAR""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1081,swift-setting-define,".target(name: ""PTMotionPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MotionPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MOTION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1082,swift-setting-define,".target(name: ""PTTrackingPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/TrackingPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_TRACKING""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1083,swift-setting-define,".target(name: ""PTRemindersPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/RemindersPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_REMINDERS""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1084,swift-setting-define,".target(name: ""PTSpeechPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/SpeechPremission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_SPEECH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1085,swift-setting-define,".target(name: ""PTHealthPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/HealthPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_HEALTH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1086,swift-setting-define,".target(name: ""PTFaceIDPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/FaceIDPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_FACEIDPERMISSION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1087,swift-setting-define,".target(name: ""PTContactsPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/ContactsPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_CONTACTS""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1088,swift-setting-define,".target(name: ""PTMicPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MicPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MIC""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1089,swift-setting-define,".target(name: ""PTMediaPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/MeidaLibraryPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_MEDIA""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1090,swift-setting-define,".target(name: ""PTBluetoothPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/BluetoothPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_BLUETOOTH""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1091,swift-setting-define,".target(name: ""PTSiriPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/SiriPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_SIRI""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1092,swift-setting-define,".target(name: ""PTNotificationPermission"", dependencies: [""PToolsPermissionCore""], path: ""PooToolsSource/NotificationPermission"", swiftSettings: [.define(""POOTOOLS_PERMISSION_NOTIFICATION""), .define(""POOTOOLS_SPLIT_PERMISSION_CORE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1119,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_NETWORK""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1121,swift-setting-define,".target(name: ""PooToolsDataEncrypt"", dependencies: [""ptools"", ""CryptoSwift""], path: ""PooToolsSource/AESAndDES"", swiftSettings: [.define(""POOTOOLS_DATAENCRYPT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1122,swift-setting-define,".target(name: ""PooToolsSecurity"", dependencies: [], path: ""PooToolsSource/Security"", swiftSettings: [.define(""POOTOOLS_SECURITY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1123,swift-setting-define,".target(name: ""PooToolsSearchBar"", dependencies: [""ptools""], path: ""PooToolsSource/SearchBar"", swiftSettings: [.define(""POOTOOLS_SEARCHBAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1124,swift-setting-define,".target(name: ""PooToolsSearch"", dependencies: [""ptools"", ""PToolsCore"", ""PooToolsSearchBar"", ""PToolsUIFoundation"", ""SnapKit""], path: ""PooToolsSource/Search"", swiftSettings: [.define(""POOTOOLS_SEARCH""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1125,swift-setting-define,".target(name: ""PooToolsMediaViewer"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""PooToolsMediaCore"", ""PooToolsProgressBar"", ""PooToolsPageControl"", ""PooToolsLivePhoto"", ""SnapKit""], path: ""PooToolsSource/MediaViewer"", swiftSettings: [.define(""POOTOOLS_MEDIAVIEWER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1130,swift-setting-define,".target(name: ""PooToolsImagePicker"", dependencies: [""ptools"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/ImagePicker"", swiftSettings: [.define(""POOTOOLS_IMAGEPICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1131,swift-setting-define,".target(name: ""PooToolsPhotoPicker"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PToolsUIFoundation"", ""PooToolsMediaCore"", ""PooToolsImagePicker"", ""PTCameraPermission"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource"", sources: [""PhotoPicker""], swiftSettings: [.define(""POOTOOLS_PHOTOPICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1132,swift-setting-define,".target(name: ""PooToolsHarbethKit"", dependencies: [""ptools"", ""PToolsSymbols"", ""Harbeth"", ""PTCameraPermission"", ""PooToolsMediaViewer"", ""PooToolsHud"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource/C7Collector"", sources: [""C7CameraConfig.swift"", ""C7Collector.swift"", ""C7CollectorCamera.swift"", ""C7CollectorVideo.swift"", ""PTC7VideoExportService.swift"", ""PTCameraAnimationUtils.swift"", ""PTCameraFilterConfig.swift"", ""PTFilterImageCell.swift"", ""PTHarBethFilter.swift"", ""PTTakePictureReviewer.swift""], swiftSettings: [.define(""POOTOOLS_HARBETHKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1136,swift-setting-define,".target(name: ""PooToolsFilterCamera"", dependencies: [""ptools"", ""PToolsSymbols"", ""PooToolsHarbethKit"", ""PooToolsMediaViewer"", ""PooToolsImageEditor"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource"", sources: [""C7Collector/PTFilterCameraViewController.swift"", ""FilterCamera/PTFilterCameraCompatibility.swift""], swiftSettings: [.define(""POOTOOLS_FILTERCAMERA""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1137,swift-setting-define,".target(name: ""PooToolsImageEditor"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PooToolsMediaCore"", ""Harbeth"", ""PooToolsHarbethKit"", ""PooToolsPhotoPicker"", ""SnapKit""], path: ""PooToolsSource/ImageEditor"", swiftSettings: [.define(""POOTOOLS_IMAGEEDITOR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1138,swift-setting-define,".target(name: ""PooToolsVideoEditor"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsSymbols"", ""PooToolsMediaCore"", ""Harbeth"", ""PooToolsHarbethKit"", ""PooToolsProgressBar"", ""PooToolsLoading"", ""SnapKit""], path: ""PooToolsSource/VideoEditor"", swiftSettings: [.define(""POOTOOLS_VIDEOEDITOR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1139,swift-setting-define,".target(name: ""PooToolsSVG"", dependencies: [""ptools"", ""Kingfisher"", ""PocketSVG""], path: ""PooToolsSource/KingfisherSVG"", swiftSettings: [.define(""POOTOOLS_SVG""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1140,swift-setting-define,".target(name: ""PooToolsCheckDirtyWord"", dependencies: [], path: ""PooToolsSource/CheckDirtyWord"", resources: [.process(""Resource"")], swiftSettings: [.define(""POOTOOLS_CHECKDIRTYWORD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1145,swift-setting-define,".target(name: ""PooToolsStepper"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Stepper"", swiftSettings: [.define(""POOTOOLS_STEPPER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1146,swift-setting-define,".target(name: ""PooToolsBankCard"", dependencies: [""ptools""], path: ""PooToolsSource/BankCard"", swiftSettings: [.define(""POOTOOLS_BANKCARD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1147,swift-setting-define,".target(name: ""PooToolsBioID"", dependencies: [""ptools"", ""PTFaceIDPermission"", ""PooToolsKeyChain""], path: ""PooToolsSource/BioID"", swiftSettings: [.define(""POOTOOLS_BIOID""), .define(""POOTOOLS_BILOGYID""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1148,swift-setting-define,".target(name: ""PooToolsCalendar"", dependencies: [""ptools"", ""PTCalendarPermission"", ""PTRemindersPermission""], path: ""PooToolsSource/Calendar"", swiftSettings: [.define(""POOTOOLS_CALENDAR""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1149,swift-setting-define,".target(name: ""PooToolsTelephony"", dependencies: [""ptools""], path: ""PooToolsSource/CallMessageMail"", swiftSettings: [.define(""POOTOOLS_TELEPHONY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1150,swift-setting-define,".target(name: ""PooToolsCheckBox"", dependencies: [], path: ""PooToolsSource/CheckBox"", swiftSettings: [.define(""POOTOOLS_CHECKBOX""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1151,swift-setting-define,".target(name: ""PooToolsCodeView"", dependencies: [""ptools""], path: ""PooToolsSource/CodeView"", swiftSettings: [.define(""POOTOOLS_CODEVIEW""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1152,swift-setting-define,".target(name: ""PooToolsCountry"", dependencies: [""ptools""], path: ""PooToolsSource/Country"", swiftSettings: [.define(""POOTOOLS_COUNTRY""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1153,swift-setting-define,".target(name: ""PooToolsGuide"", dependencies: [""ptools"", ""PooToolsPageControl"", ""SnapKit""], path: ""PooToolsSource/Guide"", swiftSettings: [.define(""POOTOOLS_GUIDE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1157,swift-setting-define,".target(name: ""PooToolsInstructions"", dependencies: [""PToolsOverlay"", ""SnapKit""], path: ""PooToolsSource/Instructions"", swiftSettings: [.define(""POOTOOLS_INSTRUCTIONS""), .define(""POOTOOLS_COCOAPODS""), .enableUpcomingFeature(""StrictConcurrency"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1158,swift-setting-define,".target(name: ""PooToolsInput"", dependencies: [""ptools"", ""PToolsCore"", ""PToolsUIFoundation"", ""PhoneNumberKit"", ""SnapKit""], path: ""PooToolsSource/Input"", swiftSettings: [.define(""POOTOOLS_INPUT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1159,swift-setting-define,".target(name: ""PooToolsKeyboard"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Keyboard"", swiftSettings: [.define(""POOTOOLS_CUSTOMERNUMBERKEYWORD""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1160,swift-setting-define,".target(name: ""PooToolsKeyChain"", dependencies: [""ptools""], path: ""PooToolsSource/KeyChain"", swiftSettings: [.define(""POOTOOLS_KEYCHAIN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1161,swift-setting-define,".target(name: ""PooToolsMotion"", dependencies: [""ptools"", ""PTMotionPermission""], path: ""PooToolsSource/Motion"", swiftSettings: [.define(""POOTOOLS_MOTION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1162,swift-setting-define,".target(name: ""PooToolsPhoneInfo"", dependencies: [], path: ""PooToolsSource/PhoneInfo"", swiftSettings: [.define(""POOTOOLS_PHONEINFO""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1163,swift-setting-define,".target(name: ""PooToolsRateView"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/RateView"", swiftSettings: [.define(""POOTOOLS_RATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1164,swift-setting-define,".target(name: ""PooToolsScrollBanner"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""PooToolsPageControl"", ""SnapKit""], path: ""PooToolsSource/ScrollBanner"", swiftSettings: [.define(""POOTOOLS_SCROLLBANNER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1165,swift-setting-define,".target(name: ""PooToolsSegmented"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Segmented"", swiftSettings: [.define(""POOTOOLS_SEGMENT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1166,swift-setting-define,".target(name: ""PooToolsHandSign"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/SignView"", swiftSettings: [.define(""POOTOOLS_HANDSIGN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1167,swift-setting-define,".target(name: ""PooToolsSlider"", dependencies: [""SnapKit""], path: ""PooToolsSource/Slider"", swiftSettings: [.define(""POOTOOLS_SLIDER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1168,swift-setting-define,".target(name: ""PooToolsCheckUpdate"", dependencies: [""ptools"", ""PooToolsNetWork"", ""PooToolsHud"", ""PooToolsLoading"", .product(name: ""SwiftJWT"", package: ""Swift-JWT"")], path: ""PooToolsSource/CheckUpdate"", swiftSettings: [.define(""POOTOOLS_CHECKUPDATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1169,swift-setting-define,".target(name: ""PooToolsLayout"", dependencies: [""ptools"", ""CollectionViewPagingLayout""], path: ""PooToolsSource/Layout"", swiftSettings: [.define(""POOTOOLS_LAYOUT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1170,swift-setting-define,".target(name: ""PooToolsLocation"", dependencies: [""ptools"", ""PToolsStorage"", ""PToolsStorageCore"", ""PTLocationPermission""], path: ""PooToolsSource/Location"", swiftSettings: [.define(""POOTOOLS_LOCATION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1171,swift-setting-define,".target(name: ""PooToolsSmartScreenshot"", dependencies: [""ptools""], path: ""PooToolsSource/ScreenShot"", swiftSettings: [.define(""POOTOOLS_SMARTSCREENSHOT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1175,swift-setting-define,".target(name: ""PooToolsPagingControl"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/SegmentControl"", swiftSettings: [.define(""POOTOOLS_PAGINGCONTROL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1176,swift-setting-define,".target(name: ""PooToolsScanQRCode"", dependencies: [""ptools"", ""PToolsCore"", ""PooToolsImagePicker"", ""PooToolsPhotoPicker"", ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/QRCodeScan"", swiftSettings: [.define(""POOTOOLS_SCANQRCODE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1177,swift-setting-define,".target(name: ""PooToolsStepCount"", dependencies: [""ptools"", ""PTHealthPermission""], path: ""PooToolsSource/HealthKit"", swiftSettings: [.define(""POOTOOLS_STEPCOUNT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1178,swift-setting-define,".target(name: ""PooToolsContact"", dependencies: [""ptools"", ""PTContactsPermission""], path: ""PooToolsSource/Contact"", swiftSettings: [.define(""POOTOOLS_CONTACT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1179,swift-setting-define,".target(name: ""PooToolsVision"", dependencies: [""ptools""], path: ""PooToolsSource/Vision"", swiftSettings: [.define(""POOTOOLS_VISION""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1180,swift-setting-define,".target(name: ""PooToolsRouter"", dependencies: [""ptools"", ""PToolsRouteCore"", ""PToolsDeepLink""], path: ""PooToolsSource/Router"", swiftSettings: [.define(""POOTOOLS_ROUTER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1181,swift-setting-define,".target(name: ""PooToolsPing"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/Ping"", swiftSettings: [.define(""POOTOOLS_PING""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1182,swift-setting-define,".target(name: ""PooToolsSpeedPanel"", dependencies: [""ptools""], path: ""PooToolsSource/SpeedPanel"", swiftSettings: [.define(""POOTOOLS_SPEEDPANEL""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1183,swift-setting-define,".target(name: ""PooToolsNetworkSpeedTest"", dependencies: [""ptools""], path: ""PooToolsSource/NetworkSpeedTest"", swiftSettings: [.define(""POOTOOLS_NETWORKSPEEDTEST""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1184,swift-setting-define,".target(name: ""PooToolsOSSKitSpeech"", dependencies: [""ptools"", ""PTSpeechPermission""], path: ""PooToolsSource/OSSKit"", swiftSettings: [.define(""POOTOOLS_OSSKITSPEECH""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1185,swift-setting-define,".target(name: ""PooToolsiOS17Tips"", dependencies: [""ptools"", ""SnapKit""], path: ""PooToolsSource/iOS17Tips"", swiftSettings: [.define(""POOTOOLS_iOS17TIPS""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1186,swift-setting-define,".target(name: ""PooToolsWhatsNewsKit"", dependencies: [""ptools"", ""PToolsUIFoundation"", ""SnapKit""], path: ""PooToolsSource/WhatsNewsKit"", swiftSettings: [.define(""POOTOOLS_WHATSNEWSKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1187,swift-setting-define,".target(name: ""PooToolsHeartRate"", dependencies: [""ptools"", .product(name: ""Lottie"", package: ""lottie-ios""), ""PTCameraPermission"", ""SnapKit""], path: ""PooToolsSource/HeartRate"", swiftSettings: [.define(""POOTOOLS_HEARTRATE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1188,swift-setting-define,".target(name: ""PooToolsChinesePinyin"", dependencies: [""ptools""], path: ""PooToolsSource/Pinyin"", swiftSettings: [.define(""POOTOOLS_CHINESEPINYIN""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1189,swift-setting-define,".target(name: ""PooToolsCircle"", dependencies: [""ptools""], path: ""PooToolsSource/Circle"", swiftSettings: [.define(""POOTOOLS_CIRCLE""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1190,swift-setting-define,".target(name: ""PooToolsMessageKit"", dependencies: [""ptools"", ""PToolsSymbols"", ""PooToolsCustomerLabel"", ""PooToolsProgressBar"", ""PooToolsNetWork"", ""SnapKit""], path: ""PooToolsSource/MessageKit"", swiftSettings: [.define(""POOTOOLS_MESSAGEKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1191,swift-setting-define,".target(name: ""PooToolsSocketKit"", dependencies: [""ptools"", ""PooToolsNetWork"", ""PToolsLogging""], path: ""PooToolsSource/SocketKit"", swiftSettings: [.define(""POOTOOLS_SOCKETKIT""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1192,swift-setting-define,".target(name: ""PooToolsIAP"", dependencies: [""ptools""], path: ""PooToolsSource/IAP"", swiftSettings: [.define(""POOTOOLS_IAP""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1193,swift-setting-define,".target(name: ""PooToolsTipsView"", dependencies: [""ptools"", ""PToolsOverlay""], path: ""PooToolsSource/TipsView"", swiftSettings: [.define(""POOTOOLS_TIPSVIEW""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1194,swift-setting-define,".target(name: ""PooToolsPicker"", dependencies: [""ptools"", ""PToolsCore"", ""SnapKit""], path: ""PooToolsSource/Picker"", swiftSettings: [.define(""POOTOOLS_PICKER""), .define(""POOTOOLS_COCOAPODS"")]),",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1209,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1226,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1244,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
 Package.swift,Package.swift,1257,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1295,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG_STUDIO_BRIDGE"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1301,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUGTRACKINGEYES""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
-Package.swift,Package.swift,1307,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_LAUNCHTIMEPROFILER""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1265,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1303,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUG_STUDIO_BRIDGE"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1309,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_DEBUGTRACKINGEYES""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro
+Package.swift,Package.swift,1315,swift-setting-define,"swiftSettings: [.define(""POOTOOLS_LAUNCHTIMEPROFILER""), .define(""POOTOOLS_COCOAPODS"")]",manifest,compare-cocoapods-macro

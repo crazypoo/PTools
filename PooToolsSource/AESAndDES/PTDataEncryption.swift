@@ -40,6 +40,13 @@ public enum PTEncryptionError: LocalizedError {
     }
 }
 
+// English: Legacy CryptoSwift/CommonCrypto entry point. New code should use
+// PTSecurity; the CBC/ECB/DES methods remain only for ciphertext compatibility.
+// Español: Entrada heredada de CryptoSwift/CommonCrypto. El código nuevo debe
+// usar PTSecurity; los métodos CBC/ECB/DES solo se conservan por compatibilidad.
+// 中文：这是 CryptoSwift/CommonCrypto 的历史入口；新代码应使用 PTSecurity，
+// CBC/ECB/DES 方法仅为兼容既有密文而保留。
+@available(*, deprecated, message: "Use PTSecurity for new cryptography; legacy CBC/ECB/DES methods are retained only for ciphertext compatibility")
 @objcMembers
 public class PTDataEncryption {
     

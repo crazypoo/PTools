@@ -7,7 +7,14 @@ from __future__ import annotations
 
 import json
 import re
+import argparse
+import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from pt6_swiftpm import swift_package_command
 
 
 def safe_name(value: str) -> str:
@@ -19,7 +26,7 @@ def module_names(product: dict) -> list[str]:
     if name == "PooToolsAll":
         return ["ptools", "PToolsCore", "PooToolsPageControl"]
     if name == "PooToolsNetwork":
-        return ["PooToolsNetWork"]
+        return ["PooToolsNetwork"]
     if name == "PooToolsVideoCache":
         return ["ptools"]
     return list(product.get("targets", []))
@@ -53,8 +60,24 @@ final class ConsumerApp: UIResponder, UIApplicationDelegate {{
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest-json", type=Path)
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    products = json.loads((root / "report/spm/inventory/manifest_products.json").read_text())
+    if args.manifest_json is not None:
+        products = json.loads(args.manifest_json.read_text())['products']
+    else:
+        result = subprocess.run(
+            swift_package_command(root, "dump-package"),
+            cwd=root,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            print(result.stderr, file=sys.stderr)
+            return result.returncode
+        products = json.loads(result.stdout)['products']
     fixture_root = root / "Tests/SPMConsumerFixtures"
     generated_root = fixture_root / "Generated"
     generated_root.mkdir(parents=True, exist_ok=True)

@@ -24,7 +24,7 @@
 | Core / UIKit Base | `PooTools/Core` | `ptools` | PToolsLogging、PToolsUIFoundation、PToolsDevice、SnapKit、IQKeyboardManager、Kingfisher、SmartCodable、KakaJSON、Lottie | Network、PhotoKit 浏览器、Debug UI |
 | Overlay | `PooTools/Overlay` | `PToolsOverlay` | Core、UIFoundation、Logging | Banner 业务、Network、媒体 |
 | Banner | `PooTools/Banner` | `PooToolsBanner` | Overlay、Symbols、Logging、UIKit | Core 反向依赖、第三方通知条 |
-| Network | `PooTools/NetWork` | `PooToolsNetWork` | Core、Loading、Alamofire | PhotoPicker、MediaViewer、VideoEditor |
+| Network | `PooTools/NetWork` | `PooToolsNetwork` | Core、Loading、Alamofire | PhotoPicker、MediaViewer、VideoEditor |
 | Security | `PooTools/Security` | `PooToolsSecurity` | Foundation、CryptoKit、Security.framework | Network、Debug UI、业务模块 |
 | SocketKit | `PooTools/SocketKit` | `PooToolsSocketKit` | Core、SocketRocket（兼容入口） | PhotoPicker、VideoEditor |
 | MediaCore | `PooTools/MediaCore` | `PooToolsMediaCore` | Foundation-only 值类型和并发契约 | UIKit、PhotoKit、Network、Debug |

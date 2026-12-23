@@ -117,8 +117,17 @@ extension PTCollectionView {
     }
 
     @discardableResult
-    func configurePresentation(for sections: [PTSection]) -> PTCollectionIDSnapshot {
-        let configuration = viewConfig.scrollConfiguration
+    func configurePresentation(for sections: [PTSection],
+                               preservingRowID: PTRowIdentifier? = nil,
+                               fallbackPage: Int? = nil) -> PTCollectionIDSnapshot {
+        var configuration = viewConfig.scrollConfiguration
+        if configuration.paging.preservesVisibleRowOnUpdates,
+           let preservedPage = preservedPage(for: sections,
+                                             configuration: configuration,
+                                             rowID: preservingRowID,
+                                             fallbackPage: fallbackPage) {
+            configuration.paging.initialPage = preservedPage
+        }
         requestedScrollConfiguration = configuration
         let itemCount = sections.count == 1 ? sections.first?.rows?.count ?? 0 : 0
         if let validationError = PTCollectionScrollValidator.validate(configuration, viewConfig: viewConfig) {
@@ -155,6 +164,25 @@ extension PTCollectionView {
             totalPages = pageCount(for: configuration, sections: sections)
             return normalSnapshot(for: sections)
         }
+    }
+
+    // English: Resolve a refresh position by stable row identity first, then by the previous logical page.
+    // Español: Resuelve la posición de refresco primero por identidad estable y después por la página lógica anterior.
+    // 中文：刷新时优先按稳定 Row ID 保留位置，找不到时再按之前的逻辑页兜底。
+    private func preservedPage(for sections: [PTSection],
+                               configuration: PTCollectionScrollConfiguration,
+                               rowID: PTRowIdentifier?,
+                               fallbackPage: Int?) -> Int? {
+        let pageCount = pageCount(for: configuration, sections: sections)
+        guard pageCount > 0 else { return nil }
+
+        let rows = sections.flatMap { $0.rows ?? [] }
+        if let rowID,
+           let index = rows.firstIndex(where: { $0.diffId == rowID.rawValue }) {
+            return min(index, pageCount - 1)
+        }
+        guard let fallbackPage else { return nil }
+        return min(max(fallbackPage, 0), pageCount - 1)
     }
 
     // English: A zero/one-item infinite request keeps its intent but uses a finite presentation until looping is meaningful.
@@ -211,7 +239,7 @@ extension PTCollectionView {
               totalPages > 0 else { return }
         let targetIndex = presentationAdapter.isActive
             ? presentationAdapter.initialPhysicalIndex
-            : max(0, min(viewConfig.scrollConfiguration.paging.initialPage, max(0, totalPages - 1)))
+            : max(0, min(requestedScrollConfiguration.paging.initialPage, max(0, totalPages - 1)))
         if isItemSnap {
             guard let point = itemContentOffset(forPage: targetIndex) else { return }
             collectionView.setContentOffset(point, animated: false)

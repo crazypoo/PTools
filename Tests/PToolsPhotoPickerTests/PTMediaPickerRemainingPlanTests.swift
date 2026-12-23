@@ -1,6 +1,24 @@
 import XCTest
+import Photos
 @testable import PooToolsPhotoPicker
 @testable import ptools
+
+@MainActor
+private final class PTMediaSelectionTestAsset: PHAsset, @unchecked Sendable {
+    let identifier: String
+
+    init(identifier: String) {
+        self.identifier = identifier
+        super.init()
+    }
+
+    override var localIdentifier: String { identifier }
+    override var mediaType: PHAssetMediaType { .image }
+    override var mediaSubtypes: PHAssetMediaSubtype { [] }
+    override var pixelWidth: Int { 100 }
+    override var pixelHeight: Int { 100 }
+    override var duration: TimeInterval { 0 }
+}
 
 @MainActor
 private final class PTMediaFeedbackTestRecorder {
@@ -74,6 +92,28 @@ final class PTMediaPendingCaptureTerminalTests: XCTestCase {
         let operation = PTMediaPickerFeedbackOperation()
         XCTAssertTrue(operation.canEmitTerminal())
         XCTAssertFalse(operation.canEmitTerminal())
+    }
+}
+
+@MainActor
+final class PTMediaSelectionReplacementTests: XCTestCase {
+    func testReplacingSelectionDropsPendingRequestStateFromThePreviousTransaction() {
+        let store = PTMediaSelectionStore()
+        let pending = PTMediaModel(asset: PTMediaSelectionTestAsset(identifier: "pending"))
+        let selected = PTMediaModel(asset: PTMediaSelectionTestAsset(identifier: "selected"))
+        let reservation = store.reserveSelection(for: pending)
+
+        XCTAssertNotNil(reservation)
+        XCTAssertEqual(store.reservedCount, 1)
+
+        store.replaceSelectedModels([selected])
+
+        XCTAssertEqual(store.selectedModels.map(\.ident), [selected.ident])
+        XCTAssertEqual(store.reservedCount, 1)
+        XCTAssertTrue(store.pendingIdentifiers.isEmpty)
+        XCTAssertFalse(store.isReservationActive(reservation!))
+        XCTAssertFalse(store.completeSelection(for: pending, reservation: reservation!))
+        XCTAssertEqual(store.selectedModels.map(\.ident), [selected.ident])
     }
 }
 

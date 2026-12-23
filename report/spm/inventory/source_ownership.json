@@ -385,6 +385,24 @@
     "PooToolsSource/Base/PTSnapKitEX.swift": [
       "ptools"
     ],
+    "PooToolsSource/Base/PTTabBarDynamicBadgeStore.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarDynamicCore.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarDynamicLifecycle.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarDynamicMenuView.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarDynamicPanDriver.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarDynamicSurface.swift": [
+      "ptools"
+    ],
     "PooToolsSource/Base/PTTabBarItemView.swift": [
       "ptools"
     ],
@@ -923,6 +941,9 @@
       "ptools"
     ],
     "PooToolsSource/Core/PTImageDownsampler.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Core/PTKeychainError.swift": [
       "ptools"
     ],
     "PooToolsSource/Core/PTLayerExports.swift": [
@@ -2443,6 +2464,9 @@
     "PooToolsSource/KeyChain/PTKeyChain.swift": [
       "PooToolsKeyChain"
     ],
+    "PooToolsSource/KeyChain/PTKeychainService.swift": [
+      "PooToolsKeyChain"
+    ],
     "PooToolsSource/Keyboard/PTNumberKeyBoard.swift": [
       "PooToolsKeyboard"
     ],
@@ -2572,6 +2596,9 @@
     "PooToolsSource/MessageKit/PTChatFileCell.swift": [
       "PooToolsMessageKit"
     ],
+    "PooToolsSource/MessageKit/PTChatLayoutMetrics.swift": [
+      "PooToolsMessageKit"
+    ],
     "PooToolsSource/MessageKit/PTChatListModel.swift": [
       "PooToolsMessageKit"
     ],
@@ -2579,6 +2606,15 @@
       "PooToolsMessageKit"
     ],
     "PooToolsSource/MessageKit/PTChatMediaCell.swift": [
+      "PooToolsMessageKit"
+    ],
+    "PooToolsSource/MessageKit/PTChatMessageStore.swift": [
+      "PooToolsMessageKit"
+    ],
+    "PooToolsSource/MessageKit/PTChatResourceBroker.swift": [
+      "PooToolsMessageKit"
+    ],
+    "PooToolsSource/MessageKit/PTChatStateTransaction.swift": [
       "PooToolsMessageKit"
     ],
     "PooToolsSource/MessageKit/PTChatSystemMessageCell.swift": [
@@ -2599,11 +2635,17 @@
     "PooToolsSource/MessageKit/PTChatView.swift": [
       "PooToolsMessageKit"
     ],
+    "PooToolsSource/MessageKit/PTChatVisibilityTracker.swift": [
+      "PooToolsMessageKit"
+    ],
     "PooToolsSource/MessageKit/PTChatVoiceCell.swift": [
       "PooToolsMessageKit"
     ],
     "PooToolsSource/MicPermission/PTPermissionMic.swift": [
       "PTMicPermission"
+    ],
+    "PooToolsSource/Motion/PTDeviceMotionSession.swift": [
+      "PooToolsMotion"
     ],
     "PooToolsSource/Motion/PTMotion.swift": [
       "PooToolsMotion"
@@ -3286,6 +3328,15 @@
     "PooToolsSource/PToolsContentState/PTContentState.swift": [
       "PToolsContentState"
     ],
+    "PooToolsSource/PToolsCore/PTAsyncUtilities.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTBackflowContracts.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTBindingCoordinator.swift": [
+      "PToolsCore"
+    ],
     "PooToolsSource/PToolsCore/PTCoreAssociatedObjectStore.swift": [
       "PToolsCore"
     ],
@@ -3301,6 +3352,12 @@
     "PooToolsSource/PToolsCore/PTCoreValueTypes.swift": [
       "PToolsCore"
     ],
+    "PooToolsSource/PToolsCore/PTDecimalSafety.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTEventDeduplicator.swift": [
+      "PToolsCore"
+    ],
     "PooToolsSource/PToolsCore/PTFeedbackCenter.swift": [
       "PToolsCore"
     ],
@@ -3310,7 +3367,25 @@
     "PooToolsSource/PToolsCore/PTMainActorBridge.swift": [
       "PToolsCore"
     ],
+    "PooToolsSource/PToolsCore/PTMotionPolicy.swift": [
+      "PToolsCore"
+    ],
     "PooToolsSource/PToolsCore/PTPaginationMachine.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTResourceBudget.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTSessionScope.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTSingleFlight.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTStateRestoration.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTTimeScheduler.swift": [
       "PToolsCore"
     ],
     "PooToolsSource/PToolsCore/PTURLParser.swift": [
@@ -3683,6 +3758,9 @@
       "PToolsUIFoundation"
     ],
     "PooToolsSource/PToolsUIFoundation/PTRichTextFragmentLayout.swift": [
+      "PToolsUIFoundation"
+    ],
+    "PooToolsSource/PToolsUIFoundation/PTRichTextHTML.swift": [
       "PToolsUIFoundation"
     ],
     "PooToolsSource/PToolsUIFoundation/PTRichTextLabelRendering.swift": [
@@ -4306,6 +4384,9 @@
     "Tests/PToolsBannerTests/PTBannerQueueTests.swift": [
       "PToolsBannerTests"
     ],
+    "Tests/PToolsBluetoothTests/PTBluetoothRequestRegistryTests.swift": [
+      "PToolsBluetoothTests"
+    ],
     "Tests/PToolsCodeViewTests/PTCodeViewTests.swift": [
       "PToolsCodeViewTests"
     ],
@@ -4420,11 +4501,26 @@
     "Tests/PToolsMediaTests/PTImageEditorInteractionRegressionTests.swift": [
       "PToolsMediaTests"
     ],
+    "Tests/PToolsMediaTests/PTMediaBackflowTests.swift": [
+      "PToolsMediaTests"
+    ],
     "Tests/PToolsMediaTests/PTMediaBrowserPresentationTests.swift": [
       "PToolsMediaTests"
     ],
     "Tests/PToolsMediaTests/PTMediaQualityTests.swift": [
       "PToolsMediaTests"
+    ],
+    "Tests/PToolsMessageKitTests/PTChatBackflowTests.swift": [
+      "PToolsMessageKitTests"
+    ],
+    "Tests/PToolsMessageKitTests/PTChatClosureTests.swift": [
+      "PToolsMessageKitTests"
+    ],
+    "Tests/PToolsMessageKitTests/PTChatReceiptTests.swift": [
+      "PToolsMessageKitTests"
+    ],
+    "Tests/PToolsMessageKitTests/PTChatUpgradeTests.swift": [
+      "PToolsMessageKitTests"
     ],
     "Tests/PToolsModelTests/PTModelCoreTests.swift": [
       "PToolsModelTests"
@@ -4477,6 +4573,9 @@
     "Tests/PToolsPlatformTests/PTPlatformTests.swift": [
       "PToolsPlatformTests"
     ],
+    "Tests/PToolsRichTextTests/PTRichTextBackflowTests.swift": [
+      "PToolsRichTextTests"
+    ],
     "Tests/PToolsRichTextTests/PTRichTextCoreTests.swift": [
       "PToolsRichTextTests"
     ],
@@ -4510,6 +4609,9 @@
     "Tests/PToolsUIFoundationTests/PTCategoryCompatibilityTests.swift": [
       "PToolsUIFoundationTests"
     ],
+    "Tests/PToolsUIFoundationTests/PTCollectionSkeletonBackflowTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
     "Tests/PToolsUIFoundationTests/PTControlMenuTests.swift": [
       "PToolsUIFoundationTests"
     ],
@@ -4522,15 +4624,42 @@
     "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift": [
       "PToolsUIFoundationTests"
     ],
+    "Tests/PToolsUIFoundationTests/PTTabBarDynamicLifecycleTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarDynamicVisualTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarG4StressTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarPublicCompatibilityTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
     "Tests/PToolsUIFoundationTests/PTUIFoundationContractTests.swift": [
       "PToolsUIFoundationTests"
     ],
+    "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift": [
+      "PToolsCoreTests"
+    ],
     "Tests/PooToolsCoreTests/PTCoreContractTests.swift": [
       "PToolsCoreTests"
+    ],
+    "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift": [
+      "PToolsCoreTests"
+    ],
+    "Tests/PooToolsMotionTests/PTDeviceMotionSessionTests.swift": [
+      "PooToolsMotionTests"
     ],
     "Tools/PTAcknowledgementsGenerator/main.swift": [
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1510
+  "source_count": 1553
 }

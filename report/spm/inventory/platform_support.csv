@@ -114,6 +114,7 @@ PooToolsDEBUG,PooToolsDEBUG,"{""library"": [""automatic""]}",ios;macos;tvos;watc
 PooToolsDEBUGTrackingEyes,PooToolsDEBUGTrackingEyes,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsDataEncrypt,PooToolsDataEncrypt,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsFilterCamera,PooToolsFilterCamera,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PooToolsFlag,ptools,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsGuide,PooToolsGuide,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsHandSign,PooToolsHandSign,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsHarbethKit,PooToolsHarbethKit,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
@@ -138,6 +139,7 @@ PooToolsMotion,PooToolsMotion,"{""library"": [""automatic""]}",ios;macos;tvos;wa
 PooToolsNetWork,PooToolsNetWork,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsNetwork,PooToolsNetWork,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsNetworkSpeedTest,PooToolsNetworkSpeedTest,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PooToolsNotificationBanner,PooToolsBanner,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsOSSKitSpeech,PooToolsOSSKitSpeech,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsPDF,PooToolsPDF,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsPageControl,PooToolsPageControl,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
@@ -165,6 +167,7 @@ PooToolsSpeedPanel,PooToolsSpeedPanel,"{""library"": [""automatic""]}",ios;macos
 PooToolsSplitView,PooToolsSplitView,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsStepCount,PooToolsStepCount,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsStepper,PooToolsStepper,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PooToolsTabbar,ptools,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsTelephony,PooToolsTelephony,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsTipsView,PooToolsTipsView,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PooToolsVideoCache,ptools,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes

@@ -1,7 +1,7 @@
 import Foundation
 import XCTest
 import PToolsNetworkModelCore
-@testable import PooToolsNetWork
+@testable import PooToolsNetwork
 
 final class PTNetworkHTMLResponseTests: XCTestCase {
     private func snapshot(_ body: String, contentType: String, status: Int = 200) -> PTNetworkResponseSnapshot {

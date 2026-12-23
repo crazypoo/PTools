@@ -11,7 +11,9 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 
 | Module | SwiftPM | CocoaPods |
 | --- | --- | --- |
-| [ApplicationLinks](../modules/application-links/README.en.md) | `PToolsApplicationLinks` | `ApplicationLinks` |
+| [Acknowledgements](../modules/acknowledgements/README.en.md) | `—` | `Acknowledgements` |
+| [AcknowledgementsCore](../modules/acknowledgements-core/README.en.md) | `—` | `AcknowledgementsCore` |
+| [PToolsApplicationLinks](../modules/application-links/README.en.md) | `PToolsApplicationLinks` | `ApplicationLinks` |
 | [BackgroundTasks](../modules/background-tasks/README.en.md) | `—` | `BackgroundTasks` |
 | [BankCard](../modules/bank-card/README.en.md) | `—` | `BankCard` |
 | [BilogyID](../modules/bilogy-id/README.en.md) | `—` | `BilogyID` |
@@ -24,8 +26,8 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [CheckUpdate](../modules/check-update/README.en.md) | `—` | `CheckUpdate` |
 | [ChinesePinyin](../modules/chinese-pinyin/README.en.md) | `—` | `ChinesePinyin` |
 | [Circle](../modules/circle/README.en.md) | `—` | `Circle` |
-| [CodeView](../modules/code-view/README.en.md) | `PooToolsCodeView` | `CodeView` |
 | [Connectivity](../modules/connectivity/README.en.md) | `—` | `Connectivity` |
+| [ConstraintLayout](../modules/constraint-layout/README.en.md) | `—` | `ConstraintLayout` |
 | [Contact](../modules/contact/README.en.md) | `—` | `Contact` |
 | [ContactsPermission](../modules/contacts-permission/README.en.md) | `—` | `ContactsPermission` |
 | [Core](../modules/core/README.en.md) | `—` | `Core` |
@@ -35,6 +37,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [DataEncrypt](../modules/data-encrypt/README.en.md) | `—` | `DataEncrypt` |
 | [Date](../modules/date/README.en.md) | `—` | `Date` |
 | [DEBUG](../modules/debug/README.en.md) | `—` | `DEBUG` |
+| [DEBUG_StudioBridge](../modules/debug-studio-bridge/README.en.md) | `—` | `DEBUG_StudioBridge` |
 | [DEBUG_TrackingEyes](../modules/debug-tracking-eyes/README.en.md) | `—` | `DEBUG_TrackingEyes` |
 | [DeepLink](../modules/deep-link/README.en.md) | `—` | `DeepLink` |
 | [Device](../modules/device/README.en.md) | `—` | `Device` |
@@ -102,6 +105,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PooToolsDataEncrypt](../modules/poo-tools-data-encrypt/README.en.md) | `PooToolsDataEncrypt` | `—` |
 | [PooToolsDEBUG](../modules/poo-tools-debug/README.en.md) | `PooToolsDEBUG` | `—` |
 | [PooToolsDEBUGTrackingEyes](../modules/poo-tools-debugtracking-eyes/README.en.md) | `PooToolsDEBUGTrackingEyes` | `—` |
+| [PooToolsFlag](../modules/poo-tools-flag/README.en.md) | `PooToolsFlag` | `—` |
 | [PooToolsGuide](../modules/poo-tools-guide/README.en.md) | `PooToolsGuide` | `—` |
 | [PooToolsHandSign](../modules/poo-tools-hand-sign/README.en.md) | `PooToolsHandSign` | `—` |
 | [PooToolsHarbethKit](../modules/poo-tools-harbeth-kit/README.en.md) | `PooToolsHarbethKit` | `—` |
@@ -126,6 +130,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PooToolsNetWork](../modules/poo-tools-net-work/README.en.md) | `PooToolsNetWork` | `—` |
 | [PooToolsNetwork](../modules/poo-tools-network/README.en.md) | `PooToolsNetwork` | `Network` |
 | [PooToolsNetworkSpeedTest](../modules/poo-tools-network-speed-test/README.en.md) | `PooToolsNetworkSpeedTest` | `—` |
+| [PooToolsNotificationBanner](../modules/poo-tools-notification-banner/README.en.md) | `PooToolsNotificationBanner` | `—` |
 | [PooToolsOSSKitSpeech](../modules/poo-tools-osskit-speech/README.en.md) | `PooToolsOSSKitSpeech` | `—` |
 | [PooToolsPageControl](../modules/poo-tools-page-control/README.en.md) | `PooToolsPageControl` | `—` |
 | [PooToolsPagingControl](../modules/poo-tools-paging-control/README.en.md) | `PooToolsPagingControl` | `—` |
@@ -175,6 +180,8 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PTNotificationPermission](../modules/ptnotification-permission/README.en.md) | `PTNotificationPermission` | `—` |
 | [ptools](../modules/ptools/README.en.md) | `ptools` | `—` |
 | [PToolsAccessibility](../modules/ptools-accessibility/README.en.md) | `PToolsAccessibility` | `Accessibility` |
+| [PToolsAcknowledgements](../modules/ptools-acknowledgements/README.en.md) | `PToolsAcknowledgements` | `—` |
+| [PToolsAcknowledgementsCore](../modules/ptools-acknowledgements-core/README.en.md) | `PToolsAcknowledgementsCore` | `—` |
 | [PToolsActivities](../modules/ptools-activities/README.en.md) | `PToolsActivities` | `Activities` |
 | [PToolsAppIntegrity](../modules/ptools-app-integrity/README.en.md) | `PToolsAppIntegrity` | `AppIntegrity` |
 | [PToolsAppIntents](../modules/ptools-app-intents/README.en.md) | `PToolsAppIntents` | `AppIntents` |
@@ -185,15 +192,29 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsBluetooth](../modules/ptools-bluetooth/README.en.md) | `PToolsBluetooth` | `Bluetooth` |
 | [PToolsConfiguration](../modules/ptools-configuration/README.en.md) | `PToolsConfiguration` | `Configuration` |
 | [PToolsConnectivity](../modules/ptools-connectivity/README.en.md) | `PToolsConnectivity` | `—` |
+| [PToolsConstraintLayout](../modules/ptools-constraint-layout/README.en.md) | `PToolsConstraintLayout` | `—` |
 | [PToolsContentState](../modules/ptools-content-state/README.en.md) | `PToolsContentState` | `ContentState` |
 | [PToolsCore](../modules/ptools-core/README.en.md) | `PToolsCore` | `PToolsCore` |
 | [PToolsDatabase](../modules/ptools-database/README.en.md) | `PToolsDatabase` | `Database` |
 | [PToolsDatabaseCore](../modules/ptools-database-core/README.en.md) | `PToolsDatabaseCore` | `DatabaseCore` |
 | [PToolsDate](../modules/ptools-date/README.en.md) | `PToolsDate` | `—` |
+| [PToolsDebugConsoleCore](../modules/ptools-debug-console-core/README.en.md) | `PToolsDebugConsoleCore` | `—` |
+| [PToolsDebugConsoleUI](../modules/ptools-debug-console-ui/README.en.md) | `PToolsDebugConsoleUI` | `—` |
+| [PToolsDebugCore](../modules/ptools-debug-core/README.en.md) | `PToolsDebugCore` | `—` |
+| [PToolsDebugInspectorCore](../modules/ptools-debug-inspector-core/README.en.md) | `PToolsDebugInspectorCore` | `—` |
+| [PToolsDebugInspectorLegacyUI](../modules/ptools-debug-inspector-legacy-ui/README.en.md) | `PToolsDebugInspectorLegacyUI` | `—` |
+| [PToolsDebugInspectorUI](../modules/ptools-debug-inspector-ui/README.en.md) | `PToolsDebugInspectorUI` | `—` |
+| [PToolsDebugInventoryCore](../modules/ptools-debug-inventory-core/README.en.md) | `PToolsDebugInventoryCore` | `—` |
+| [PToolsDebugMetricsCore](../modules/ptools-debug-metrics-core/README.en.md) | `PToolsDebugMetricsCore` | `—` |
+| [PToolsDebugMetricsUI](../modules/ptools-debug-metrics-ui/README.en.md) | `PToolsDebugMetricsUI` | `—` |
+| [PToolsDebugNetworkCore](../modules/ptools-debug-network-core/README.en.md) | `PToolsDebugNetworkCore` | `—` |
+| [PToolsDebugStorageCore](../modules/ptools-debug-storage-core/README.en.md) | `PToolsDebugStorageCore` | `—` |
+| [PToolsDebugStudioBridge](../modules/ptools-debug-studio-bridge/README.en.md) | `PToolsDebugStudioBridge` | `—` |
 | [PToolsDeepLink](../modules/ptools-deep-link/README.en.md) | `PToolsDeepLink` | `—` |
 | [PToolsDevice](../modules/ptools-device/README.en.md) | `PToolsDevice` | `—` |
 | [PToolsDocuments](../modules/ptools-documents/README.en.md) | `PToolsDocuments` | `Documents` |
 | [PToolsFeedback](../modules/ptools-feedback/README.en.md) | `PToolsFeedback` | `Feedback` |
+| [PToolsFontCatalogCore](../modules/ptools-font-catalog-core/README.en.md) | `PToolsFontCatalogCore` | `—` |
 | [PToolsForm](../modules/ptools-form/README.en.md) | `PToolsForm` | `Form` |
 | [PToolsHTTPFilePortal](../modules/ptools-httpfile-portal/README.en.md) | `PToolsHTTPFilePortal` | `—` |
 | [PToolsHTTPServer](../modules/ptools-httpserver/README.en.md) | `PToolsHTTPServer` | `—` |
@@ -206,6 +227,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsModelLegacyKakaJSON](../modules/ptools-model-legacy-kaka-json/README.en.md) | `PToolsModelLegacyKakaJSON` | `—` |
 | [PToolsModelLegacySmartCodable](../modules/ptools-model-legacy-smart-codable/README.en.md) | `PToolsModelLegacySmartCodable` | `—` |
 | [PToolsModelUIKit](../modules/ptools-model-uikit/README.en.md) | `PToolsModelUIKit` | `PToolsModelUIKit` |
+| [PToolsNetworkModelCore](../modules/ptools-network-model-core/README.en.md) | `PToolsNetworkModelCore` | `—` |
 | [PToolsNotifications](../modules/ptools-notifications/README.en.md) | `PToolsNotifications` | `—` |
 | [PToolsObservability](../modules/ptools-observability/README.en.md) | `PToolsObservability` | `Observability` |
 | [PToolsObservabilityCore](../modules/ptools-observability-core/README.en.md) | `PToolsObservabilityCore` | `ObservabilityCore` |
@@ -220,6 +242,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsStorage](../modules/ptools-storage/README.en.md) | `PToolsStorage` | `—` |
 | [PToolsStorageCore](../modules/ptools-storage-core/README.en.md) | `PToolsStorageCore` | `—` |
 | [PToolsStoreKit](../modules/ptools-storekit/README.en.md) | `PToolsStoreKit` | `StoreKit` |
+| [PToolsStudioProtocolCore](../modules/ptools-studio-protocol-core/README.en.md) | `PToolsStudioProtocolCore` | `—` |
 | [PToolsSymbols](../modules/ptools-symbols/README.en.md) | `PToolsSymbols` | `Symbols` |
 | [PToolsSync](../modules/ptools-sync/README.en.md) | `PToolsSync` | `Sync` |
 | [PToolsSyncCore](../modules/ptools-sync-core/README.en.md) | `PToolsSyncCore` | `SyncCore` |
@@ -227,6 +250,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsTransfer](../modules/ptools-transfer/README.en.md) | `PToolsTransfer` | `Transfer` |
 | [PToolsTransferCore](../modules/ptools-transfer-core/README.en.md) | `PToolsTransferCore` | `TransferCore` |
 | [PToolsUIFoundation](../modules/ptools-uifoundation/README.en.md) | `PToolsUIFoundation` | `PToolsUIFoundation` |
+| [PToolsVariantCore](../modules/ptools-variant-core/README.en.md) | `PToolsVariantCore` | `—` |
 | [PToolsWeb](../modules/ptools-web/README.en.md) | `PToolsWeb` | `Web` |
 | [PToolsWebBridge](../modules/ptools-web-bridge/README.en.md) | `PToolsWebBridge` | `WebBridge` |
 | [PToolsWebCore](../modules/ptools-web-core/README.en.md) | `PToolsWebCore` | `WebCore` |
@@ -258,10 +282,11 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [StorageCore](../modules/storage-core/README.en.md) | `—` | `StorageCore` |
 | [SVG](../modules/svg/README.en.md) | `—` | `SVG` |
 | [SVGA](../modules/svga/README.en.md) | `—` | `SVGA` |
-| [Tabbar](../modules/tabbar/README.en.md) | `—` | `Tabbar` |
+| [Tabbar](../modules/tabbar/README.en.md) | `PooToolsTabbar` | `Tabbar` |
 | [Telephony](../modules/telephony/README.en.md) | `—` | `Telephony` |
 | [TipsView](../modules/tips-view/README.en.md) | `—` | `TipsView` |
 | [TrackingPermission](../modules/tracking-permission/README.en.md) | `—` | `TrackingPermission` |
+| [VariantCore](../modules/variant-core/README.en.md) | `—` | `VariantCore` |
 | [PooToolsVideoCache](../modules/video-cache/README.en.md) | `PooToolsVideoCache` | `VideoCache` |
 | [Vision](../modules/vision/README.en.md) | `—` | `Vision` |
 | [PooToolsWebKit](../modules/webkit/README.en.md) | `PooToolsWebKit` | `WebKit` |

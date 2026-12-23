@@ -9,7 +9,7 @@ swiftpm_product: "PooToolsCodeView"
 cocoapods_subspec: "CodeView"
 source: "PooToolsSource/CodeView"
 category: "ui-leaf"
-last_reviewed: "2026-10-20"
+last_reviewed: "2026-09-28"
 canonical: false
 canonical_source: "README.en.md"
 product_version_source: "repository:VERSION"
@@ -20,7 +20,7 @@ document_schema_version: 1
 
 ## 1. 概览
 
-PooToolsCodeView 是该稳定 PTools UI-leaf 模块面向 SwiftPM 的 product 名称。本指南由 canonical 模块 registry 生成，说明 iOS 17+ 与 Swift 6+ 下的稳定使用边界。
+PooToolsCodeView 是 PTools 的 ui-leaf 模块。本指南由 canonical 模块 registry 生成，说明 iOS 17+ 与 Swift 6+ 下的稳定使用边界。
 
 ## 2. 要求
 
@@ -28,7 +28,6 @@ PooToolsCodeView 是该稳定 PTools UI-leaf 模块面向 SwiftPM 的 product �
 - Swift：6+
 - 分类：`ui-leaf`
 - 状态：`stable`
-- 平台边界：该 UIKit 视图面向 iOS 提供；模块不暴露 watchOS 或 macOS UIKit target，也不声明 visionOS 支持。
 
 ## 3. 安装
 
@@ -52,31 +51,15 @@ import PooToolsCodeView
 
 ## 5. 快速开始
 
-SwiftPM 使用 `PooToolsCodeView`，CocoaPods 使用 `PooTools/CodeView`。模块支持本地生成、宿主提供文本和宿主提供图片三种显示来源。
+优先选择最小的 product 或 subspec。registry 中的名称是 `PooToolsCodeView`，不要猜测没有发布的 product 或依赖。
 
 ## 6. 核心概念
 
-模块只依赖 PTools Core 边界，不负责下载或解码远程媒体；网络工作由宿主完成，再把文本或图片交给控件显示。
+公开边界优先使用值类型。registry 记录的直接依赖：Core。
 
 ## 7. 主要 API
 
-本地生成使用 `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)`；`changeTimes` 是以秒为单位的自动刷新间隔，传入 `0` 可关闭自动刷新。外部文本使用 `setCode(_:)`，图片使用 `setCodeImage(_:)`，程序化刷新使用 `requestRefresh()`。外部刷新通过 `onRefreshRequested` 回调，本地刷新通过 `codeBlock` 回调。
-
-本地验证码可通过 `characterType` 指定字符类型：`.numeric`（仅数字 0–9）、`.alphabetic`（仅英文字母 A–Z、a–z）、`.alphanumeric`（字母数字混合，默认值）。可以在初始化时指定，也可以随后修改；在本地模式下切换类型会立即重新生成验证码并触发 `codeBlock`。通过 `setCode(_:)` 或 `setCodeImage(_:)` 设置的外部内容不受此配置影响。
-
-```swift
-let localCodeView = PTCodeView(numberOfCodes: 6, numberOfLines: 3, changeTimes: 0, characterType: .numeric)
-localCodeView.characterType = .alphabetic
-localCodeView.characterType = .alphanumeric // 原初始化方式的默认类型
-```
-
-```swift
-let codeView = PTCodeView(numberOfCodes: 4, numberOfLines: 3, changeTimes: 0)
-codeView.setCode("SERVER-001")
-codeView.onRefreshRequested = { view, reason in
-    view.setCode("SERVER-002")
-}
-```
+只使用源码中稳定的公开符号。完整符号数据属于自动生成的 API 报告，不在手写指南中重复维护。
 
 ## 8. 常见场景
 
@@ -88,7 +71,7 @@ codeView.onRefreshRequested = { view, reason in
 
 ## 10. Swift 并发
 
-UI 工作使用 `@MainActor`。`PTCodeRefreshReason` 遵守 `Sendable`，外部回调保持在控件所属 actor。控件离开 window 或应用进入后台时会取消自动刷新。
+UI 工作使用 `@MainActor`；共享值应遵守 `Sendable`；取消必须沿所属 `Task` 传播。
 
 ## 11. 生命周期
 
@@ -108,7 +91,7 @@ UI 工作使用 `@MainActor`。`PTCodeRefreshReason` 遵守 `Sendable`，外部�
 
 ## 15. 无障碍
 
-控件提供名为“刷新验证码”的 VoiceOver 自定义操作，并让图片视图保持不可交互。验证码不适合播报时，宿主应提供合适的无障碍标签。
+UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transparency 和 RTL 行为。
 
 ## 16. 性能
 
@@ -137,3 +120,7 @@ UI 工作使用 `@MainActor`。`PTCodeRefreshReason` 遵守 `Sendable`，外部�
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
+
+## CodeView API 说明
+
+本地生成使用 `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)`，`changeTimes == 0` 可关闭自动刷新。宿主文本/图片分别使用 `setCode(_:)` 和 `setCodeImage(_:)`；程序化刷新使用 `requestRefresh()` 与 `onRefreshRequested`。本地 `characterType` 支持数字、字母和字母数字混合。控件不下载远程媒体，网络工作由宿主完成。

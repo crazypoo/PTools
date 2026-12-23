@@ -4,6 +4,11 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# Keep the manifest compiler cache and SwiftPM scratch space inside the
+# checkout. This gate is also used from restricted local environments where
+# the user-level SwiftPM cache is readable but not writable.
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
+
 # English: Use ripgrep when available and fall back to POSIX grep on minimal runners.
 # Español: Usa ripgrep cuando está disponible y recurre a grep POSIX en runners mínimos.
 # 中文：优先使用 ripgrep，在精简 Runner 上回退到 POSIX grep。
@@ -93,5 +98,5 @@ printf 'PASS: Example source ownership and module identity are valid\n'
 # 中文：此门禁保持无依赖；workspace 解析交给 Xcode 构建门禁验证。
 printf 'PASS: Xcode project statically declares iOS 17 and Swift 6; workspace resolution belongs to the Xcode build gate\n'
 
-swift package dump-package >/dev/null
+pt6_swift_package dump-package >/dev/null
 printf 'PASS: Package.swift manifest resolves\n'

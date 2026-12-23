@@ -60,6 +60,35 @@ final class PTCollectionScrollContractTests: XCTestCase {
         XCTAssertFalse(list.scrollToPage(at: 1, animated: false))
     }
 
+    func testRefreshPreservesVisibleLogicalRowWhenInfiniteDataIsReplaced() async {
+        let list = makeList(style: .horizontalInfinite)
+        let initialRows = ["a", "b", "c"].map { id in
+            PTRows(title: id, ID: "Cell", diffId: id)
+        }
+        let initialLoaded = expectation(description: "initial data loaded")
+        list.showCollectionDetail(collectionData: [PTSection(identifier: "banner-section", rows: initialRows)],
+                                  animated: false) { _ in
+            initialLoaded.fulfill()
+        }
+        await fulfillment(of: [initialLoaded], timeout: 2)
+
+        XCTAssertTrue(list.scrollToPage(at: 2, animated: false))
+        XCTAssertEqual(list.currentPageContext?.rowID?.rawValue, "c")
+
+        let refreshedRows = ["a", "c", "b"].map { id in
+            PTRows(title: "updated-" + id, ID: "Cell", diffId: id)
+        }
+        let refreshed = expectation(description: "refreshed data loaded")
+        list.showCollectionDetail(collectionData: [PTSection(identifier: "banner-section", rows: refreshedRows)],
+                                  animated: false) { _ in
+            refreshed.fulfill()
+        }
+        await fulfillment(of: [refreshed], timeout: 2)
+
+        XCTAssertEqual(list.currentPage, 1)
+        XCTAssertEqual(list.currentPageContext?.rowID?.rawValue, "c")
+    }
+
     func testInfiniteConfigurationRejectsMoveInteractionWithoutChangingEffectiveMode() async {
         let configuration = PTCollectionViewConfig()
         configuration.refreshWithoutAnimation = true

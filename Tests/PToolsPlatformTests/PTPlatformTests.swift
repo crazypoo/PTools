@@ -67,7 +67,7 @@ final class PTPlatformTests: XCTestCase {
     }
 
     func testKeychainAdapterValidatesEmptyKeysBeforeSecurityAccess() async {
-        let storage = PTKeychainStorageAdapter(service: "")
+        let storage = PTKeychainStorage(service: "")
         do {
             _ = try await storage.data(for: "account")
             XCTFail("An empty service must fail before touching Keychain")

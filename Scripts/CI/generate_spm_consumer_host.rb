@@ -54,7 +54,11 @@ products.each do |item|
     config.build_settings["TARGETED_DEVICE_FAMILY"] = "1,2"
     config.build_settings["SUPPORTED_PLATFORMS"] = "iphonesimulator"
   end
-  source = "../SPMConsumerFixtures/Generated/#{item["product"].gsub(/[^A-Za-z0-9_]/, "_")}/ImportSmoke.swift"
+  source = if item["product"] == "PooToolsScrollBanner"
+             "../SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift"
+           else
+             "../SPMConsumerFixtures/Generated/#{item["product"].gsub(/[^A-Za-z0-9_]/, "_")}/ImportSmoke.swift"
+           end
   target.add_file_references([project.new_file(source)])
   dependency = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
   dependency.package = package

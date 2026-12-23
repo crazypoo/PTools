@@ -3,111 +3,219 @@
   "statusMeaning": "not_run is not a pass; each library product requires an independent iOS host build",
   "products": [
     {
-      "product": "PTBluetoothPermission",
+      "product": "ptools",
       "targets": [
-        "PTBluetoothPermission"
+        "ptools"
       ],
       "modules": [
-        "PTBluetoothPermission"
+        "ptools"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTBluetoothPermission",
+      "targetName": "SPMConsumer_ptools",
       "status": "not_run"
     },
     {
-      "product": "PTCalendarPermission",
+      "product": "PooToolsTabbar",
       "targets": [
-        "PTCalendarPermission"
+        "ptools"
       ],
       "modules": [
-        "PTCalendarPermission"
+        "ptools"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTCalendarPermission",
+      "targetName": "SPMConsumer_PooToolsTabbar",
       "status": "not_run"
     },
     {
-      "product": "PTCameraPermission",
+      "product": "PooToolsFlag",
       "targets": [
-        "PTCameraPermission"
+        "ptools"
       ],
       "modules": [
-        "PTCameraPermission"
+        "ptools"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTCameraPermission",
+      "targetName": "SPMConsumer_PooToolsFlag",
       "status": "not_run"
     },
     {
-      "product": "PTContactsPermission",
+      "product": "PToolsLogging",
       "targets": [
-        "PTContactsPermission"
+        "PToolsLogging"
       ],
       "modules": [
-        "PTContactsPermission"
+        "PToolsLogging"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTContactsPermission",
+      "targetName": "SPMConsumer_PToolsLogging",
       "status": "not_run"
     },
     {
-      "product": "PTFaceIDPermission",
+      "product": "PToolsCore",
       "targets": [
-        "PTFaceIDPermission"
+        "PToolsCore"
       ],
       "modules": [
-        "PTFaceIDPermission"
+        "PToolsCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTFaceIDPermission",
+      "targetName": "SPMConsumer_PToolsCore",
       "status": "not_run"
     },
     {
-      "product": "PTHealthPermission",
+      "product": "PToolsApplicationLinks",
       "targets": [
-        "PTHealthPermission"
+        "PToolsApplicationLinks"
       ],
       "modules": [
-        "PTHealthPermission"
+        "PToolsApplicationLinks"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTHealthPermission",
+      "targetName": "SPMConsumer_PToolsApplicationLinks",
       "status": "not_run"
     },
     {
-      "product": "PTLocationPermission",
+      "product": "PToolsVariantCore",
       "targets": [
-        "PTLocationPermission"
+        "PToolsVariantCore"
       ],
       "modules": [
-        "PTLocationPermission"
+        "PToolsVariantCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTLocationPermission",
+      "targetName": "SPMConsumer_PToolsVariantCore",
       "status": "not_run"
     },
     {
-      "product": "PTMediaPermission",
+      "product": "PToolsConstraintLayout",
       "targets": [
-        "PTMediaPermission"
+        "PToolsConstraintLayout"
       ],
       "modules": [
-        "PTMediaPermission"
+        "PToolsConstraintLayout"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTMediaPermission",
+      "targetName": "SPMConsumer_PToolsConstraintLayout",
       "status": "not_run"
     },
     {
-      "product": "PTMicPermission",
+      "product": "PToolsAcknowledgementsCore",
       "targets": [
-        "PTMicPermission"
+        "PToolsAcknowledgementsCore"
       ],
       "modules": [
-        "PTMicPermission"
+        "PToolsAcknowledgementsCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTMicPermission",
+      "targetName": "SPMConsumer_PToolsAcknowledgementsCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsAcknowledgements",
+      "targets": [
+        "PToolsAcknowledgements"
+      ],
+      "modules": [
+        "PToolsAcknowledgements"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsAcknowledgements",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModelCore",
+      "targets": [
+        "PToolsModelCore"
+      ],
+      "modules": [
+        "PToolsModelCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModelCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModel",
+      "targets": [
+        "PToolsModel"
+      ],
+      "modules": [
+        "PToolsModel"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModel",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModelLegacySmartCodable",
+      "targets": [
+        "PToolsModelLegacySmartCodable"
+      ],
+      "modules": [
+        "PToolsModelLegacySmartCodable"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModelLegacySmartCodable",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModelLegacyKakaJSON",
+      "targets": [
+        "PToolsModelLegacyKakaJSON"
+      ],
+      "modules": [
+        "PToolsModelLegacyKakaJSON"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModelLegacyKakaJSON",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsNetworkModelCore",
+      "targets": [
+        "PToolsNetworkModelCore"
+      ],
+      "modules": [
+        "PToolsNetworkModelCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsNetworkModelCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsFontCatalogCore",
+      "targets": [
+        "PToolsFontCatalogCore"
+      ],
+      "modules": [
+        "PToolsFontCatalogCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsFontCatalogCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModelUIKit",
+      "targets": [
+        "PToolsModelUIKit"
+      ],
+      "modules": [
+        "PToolsModelUIKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModelUIKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsModelCombine",
+      "targets": [
+        "PToolsModelCombine"
+      ],
+      "modules": [
+        "PToolsModelCombine"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsModelCombine",
       "status": "not_run"
     },
     {
@@ -121,9 +229,9 @@
       "status": "not_applicable"
     },
     {
-      "product": "PTModelLegacyKakaJSONFixture",
+      "product": "PTModelLegacySmartCodableFixture",
       "targets": [
-        "PTModelLegacyKakaJSONFixture"
+        "PTModelLegacySmartCodableFixture"
       ],
       "modules": [],
       "kind": "executable",
@@ -131,9 +239,9 @@
       "status": "not_applicable"
     },
     {
-      "product": "PTModelLegacySmartCodableFixture",
+      "product": "PTModelLegacyKakaJSONFixture",
       "targets": [
-        "PTModelLegacySmartCodableFixture"
+        "PTModelLegacyKakaJSONFixture"
       ],
       "modules": [],
       "kind": "executable",
@@ -161,231 +269,25 @@
       "status": "not_applicable"
     },
     {
-      "product": "PTMotionPermission",
+      "product": "pt-acknowledgements",
       "targets": [
-        "PTMotionPermission"
+        "PTAcknowledgementsGenerator"
       ],
-      "modules": [
-        "PTMotionPermission"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PTMotionPermission",
-      "status": "not_run"
+      "modules": [],
+      "kind": "executable",
+      "targetName": "",
+      "status": "not_applicable"
     },
     {
-      "product": "PTNotificationPermission",
+      "product": "PToolsDevice",
       "targets": [
-        "PTNotificationPermission"
+        "PToolsDevice"
       ],
       "modules": [
-        "PTNotificationPermission"
+        "PToolsDevice"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PTNotificationPermission",
-      "status": "not_run"
-    },
-    {
-      "product": "PTRemindersPermission",
-      "targets": [
-        "PTRemindersPermission"
-      ],
-      "modules": [
-        "PTRemindersPermission"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PTRemindersPermission",
-      "status": "not_run"
-    },
-    {
-      "product": "PTSiriPermission",
-      "targets": [
-        "PTSiriPermission"
-      ],
-      "modules": [
-        "PTSiriPermission"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PTSiriPermission",
-      "status": "not_run"
-    },
-    {
-      "product": "PTSpeechPermission",
-      "targets": [
-        "PTSpeechPermission"
-      ],
-      "modules": [
-        "PTSpeechPermission"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PTSpeechPermission",
-      "status": "not_run"
-    },
-    {
-      "product": "PTTrackingPermission",
-      "targets": [
-        "PTTrackingPermission"
-      ],
-      "modules": [
-        "PTTrackingPermission"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PTTrackingPermission",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAccessibility",
-      "targets": [
-        "PToolsAccessibility"
-      ],
-      "modules": [
-        "PToolsAccessibility"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAccessibility",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAcknowledgements",
-      "targets": [
-        "PToolsAcknowledgements"
-      ],
-      "modules": [
-        "PToolsAcknowledgements"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAcknowledgements",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAcknowledgementsCore",
-      "targets": [
-        "PToolsAcknowledgementsCore"
-      ],
-      "modules": [
-        "PToolsAcknowledgementsCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAcknowledgementsCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsActivities",
-      "targets": [
-        "PToolsActivities"
-      ],
-      "modules": [
-        "PToolsActivities"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsActivities",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAppIntegrity",
-      "targets": [
-        "PToolsAppIntegrity"
-      ],
-      "modules": [
-        "PToolsAppIntegrity"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAppIntegrity",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAppIntents",
-      "targets": [
-        "PToolsAppIntents"
-      ],
-      "modules": [
-        "PToolsAppIntents"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAppIntents",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsApplicationLinks",
-      "targets": [
-        "PToolsApplicationLinks"
-      ],
-      "modules": [
-        "PToolsApplicationLinks"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsApplicationLinks",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAudio",
-      "targets": [
-        "PToolsAudio"
-      ],
-      "modules": [
-        "PToolsAudio"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAudio",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAuth",
-      "targets": [
-        "PToolsAuth"
-      ],
-      "modules": [
-        "PToolsAuth"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAuth",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsAuthCore",
-      "targets": [
-        "PToolsAuthCore"
-      ],
-      "modules": [
-        "PToolsAuthCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsAuthCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsBackgroundTasks",
-      "targets": [
-        "PToolsBackgroundTasks"
-      ],
-      "modules": [
-        "PToolsBackgroundTasks"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsBackgroundTasks",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsBluetooth",
-      "targets": [
-        "PToolsBluetooth"
-      ],
-      "modules": [
-        "PToolsBluetooth"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsBluetooth",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsConfiguration",
-      "targets": [
-        "PToolsConfiguration"
-      ],
-      "modules": [
-        "PToolsConfiguration"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsConfiguration",
+      "targetName": "SPMConsumer_PToolsDevice",
       "status": "not_run"
     },
     {
@@ -401,219 +303,39 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsConstraintLayout",
+      "product": "PToolsStorageCore",
       "targets": [
-        "PToolsConstraintLayout"
+        "PToolsStorageCore"
       ],
       "modules": [
-        "PToolsConstraintLayout"
+        "PToolsStorageCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsConstraintLayout",
+      "targetName": "SPMConsumer_PToolsStorageCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsContentState",
+      "product": "PToolsStorage",
       "targets": [
-        "PToolsContentState"
+        "PToolsStorage"
       ],
       "modules": [
-        "PToolsContentState"
+        "PToolsStorage"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsContentState",
+      "targetName": "SPMConsumer_PToolsStorage",
       "status": "not_run"
     },
     {
-      "product": "PToolsCore",
+      "product": "PToolsRouteCore",
       "targets": [
-        "PToolsCore"
+        "PToolsRouteCore"
       ],
       "modules": [
-        "PToolsCore"
+        "PToolsRouteCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDatabase",
-      "targets": [
-        "PToolsDatabase"
-      ],
-      "modules": [
-        "PToolsDatabase"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDatabase",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDatabaseCore",
-      "targets": [
-        "PToolsDatabaseCore"
-      ],
-      "modules": [
-        "PToolsDatabaseCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDatabaseCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDate",
-      "targets": [
-        "PToolsDate"
-      ],
-      "modules": [
-        "PToolsDate"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDate",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugConsoleCore",
-      "targets": [
-        "PToolsDebugConsoleCore"
-      ],
-      "modules": [
-        "PToolsDebugConsoleCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugConsoleCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugConsoleUI",
-      "targets": [
-        "PToolsDebugConsoleUI"
-      ],
-      "modules": [
-        "PToolsDebugConsoleUI"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugConsoleUI",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugCore",
-      "targets": [
-        "PToolsDebugCore"
-      ],
-      "modules": [
-        "PToolsDebugCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugInspectorCore",
-      "targets": [
-        "PToolsDebugInspectorCore"
-      ],
-      "modules": [
-        "PToolsDebugInspectorCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugInspectorCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugInspectorLegacyUI",
-      "targets": [
-        "PToolsDebugInspectorLegacyUI"
-      ],
-      "modules": [
-        "PToolsDebugInspectorLegacyUI"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugInspectorLegacyUI",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugInspectorUI",
-      "targets": [
-        "PToolsDebugInspectorUI"
-      ],
-      "modules": [
-        "PToolsDebugInspectorUI"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugInspectorUI",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugInventoryCore",
-      "targets": [
-        "PToolsDebugInventoryCore"
-      ],
-      "modules": [
-        "PToolsDebugInventoryCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugInventoryCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugMetricsCore",
-      "targets": [
-        "PToolsDebugMetricsCore"
-      ],
-      "modules": [
-        "PToolsDebugMetricsCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugMetricsCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugMetricsUI",
-      "targets": [
-        "PToolsDebugMetricsUI"
-      ],
-      "modules": [
-        "PToolsDebugMetricsUI"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugMetricsUI",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugNetworkCore",
-      "targets": [
-        "PToolsDebugNetworkCore"
-      ],
-      "modules": [
-        "PToolsDebugNetworkCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugNetworkCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugStorageCore",
-      "targets": [
-        "PToolsDebugStorageCore"
-      ],
-      "modules": [
-        "PToolsDebugStorageCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugStorageCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsDebugStudioBridge",
-      "targets": [
-        "PToolsDebugStudioBridge"
-      ],
-      "modules": [
-        "PToolsDebugStudioBridge"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsDebugStudioBridge",
+      "targetName": "SPMConsumer_PToolsRouteCore",
       "status": "not_run"
     },
     {
@@ -629,51 +351,63 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsDevice",
+      "product": "PToolsNotifications",
       "targets": [
-        "PToolsDevice"
+        "PToolsNotifications"
       ],
       "modules": [
-        "PToolsDevice"
+        "PToolsNotifications"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsDevice",
+      "targetName": "SPMConsumer_PToolsNotifications",
       "status": "not_run"
     },
     {
-      "product": "PToolsDocuments",
+      "product": "PToolsBackgroundTasks",
       "targets": [
-        "PToolsDocuments"
+        "PToolsBackgroundTasks"
       ],
       "modules": [
-        "PToolsDocuments"
+        "PToolsBackgroundTasks"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsDocuments",
+      "targetName": "SPMConsumer_PToolsBackgroundTasks",
       "status": "not_run"
     },
     {
-      "product": "PToolsFeedback",
+      "product": "PToolsTheme",
       "targets": [
-        "PToolsFeedback"
+        "PToolsTheme"
       ],
       "modules": [
-        "PToolsFeedback"
+        "PToolsTheme"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsFeedback",
+      "targetName": "SPMConsumer_PToolsTheme",
       "status": "not_run"
     },
     {
-      "product": "PToolsFontCatalogCore",
+      "product": "PToolsAccessibility",
       "targets": [
-        "PToolsFontCatalogCore"
+        "PToolsAccessibility"
       ],
       "modules": [
-        "PToolsFontCatalogCore"
+        "PToolsAccessibility"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsFontCatalogCore",
+      "targetName": "SPMConsumer_PToolsAccessibility",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsContentState",
+      "targets": [
+        "PToolsContentState"
+      ],
+      "modules": [
+        "PToolsContentState"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsContentState",
       "status": "not_run"
     },
     {
@@ -689,183 +423,159 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsHTTPFilePortal",
+      "product": "PToolsBluetooth",
       "targets": [
-        "PToolsHTTPFilePortal"
+        "PToolsBluetooth"
       ],
       "modules": [
-        "PToolsHTTPFilePortal"
+        "PToolsBluetooth"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsHTTPFilePortal",
+      "targetName": "SPMConsumer_PToolsBluetooth",
       "status": "not_run"
     },
     {
-      "product": "PToolsHTTPServer",
+      "product": "PToolsDocuments",
       "targets": [
-        "PToolsHTTPServer"
+        "PToolsDocuments"
       ],
       "modules": [
-        "PToolsHTTPServer"
+        "PToolsDocuments"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsHTTPServer",
+      "targetName": "SPMConsumer_PToolsDocuments",
       "status": "not_run"
     },
     {
-      "product": "PToolsLogging",
+      "product": "PToolsSimulationCore",
       "targets": [
-        "PToolsLogging"
+        "PToolsSimulationCore"
       ],
       "modules": [
-        "PToolsLogging"
+        "PToolsSimulationCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsLogging",
+      "targetName": "SPMConsumer_PToolsSimulationCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsMap",
+      "product": "PToolsSimulation",
       "targets": [
-        "PToolsMap"
+        "PToolsSimulation"
       ],
       "modules": [
-        "PToolsMap"
+        "PToolsSimulation"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsMap",
+      "targetName": "SPMConsumer_PToolsSimulation",
       "status": "not_run"
     },
     {
-      "product": "PToolsMapCore",
+      "product": "PToolsConfiguration",
       "targets": [
-        "PToolsMapCore"
+        "PToolsConfiguration"
       ],
       "modules": [
-        "PToolsMapCore"
+        "PToolsConfiguration"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsMapCore",
+      "targetName": "SPMConsumer_PToolsConfiguration",
       "status": "not_run"
     },
     {
-      "product": "PToolsModel",
+      "product": "PToolsFeedback",
       "targets": [
-        "PToolsModel"
+        "PToolsFeedback"
       ],
       "modules": [
-        "PToolsModel"
+        "PToolsFeedback"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModel",
+      "targetName": "SPMConsumer_PToolsFeedback",
       "status": "not_run"
     },
     {
-      "product": "PToolsModelCombine",
+      "product": "PToolsAudio",
       "targets": [
-        "PToolsModelCombine"
+        "PToolsAudio"
       ],
       "modules": [
-        "PToolsModelCombine"
+        "PToolsAudio"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelCombine",
+      "targetName": "SPMConsumer_PToolsAudio",
       "status": "not_run"
     },
     {
-      "product": "PToolsModelCore",
+      "product": "PToolsAppIntents",
       "targets": [
-        "PToolsModelCore"
+        "PToolsAppIntents"
       ],
       "modules": [
-        "PToolsModelCore"
+        "PToolsAppIntents"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelCore",
+      "targetName": "SPMConsumer_PToolsAppIntents",
       "status": "not_run"
     },
     {
-      "product": "PToolsModelLegacyKakaJSON",
+      "product": "PToolsWidgetCore",
       "targets": [
-        "PToolsModelLegacyKakaJSON"
+        "PToolsWidgetCore"
       ],
       "modules": [
-        "PToolsModelLegacyKakaJSON"
+        "PToolsWidgetCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelLegacyKakaJSON",
+      "targetName": "SPMConsumer_PToolsWidgetCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsModelLegacySmartCodable",
+      "product": "PToolsActivities",
       "targets": [
-        "PToolsModelLegacySmartCodable"
+        "PToolsActivities"
       ],
       "modules": [
-        "PToolsModelLegacySmartCodable"
+        "PToolsActivities"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelLegacySmartCodable",
+      "targetName": "SPMConsumer_PToolsActivities",
       "status": "not_run"
     },
     {
-      "product": "PToolsModelUIKit",
+      "product": "PToolsDate",
       "targets": [
-        "PToolsModelUIKit"
+        "PToolsDate"
       ],
       "modules": [
-        "PToolsModelUIKit"
+        "PToolsDate"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelUIKit",
+      "targetName": "SPMConsumer_PToolsDate",
       "status": "not_run"
     },
     {
-      "product": "PToolsNetworkModelCore",
+      "product": "PToolsUIFoundation",
       "targets": [
-        "PToolsNetworkModelCore"
+        "PToolsUIFoundation"
       ],
       "modules": [
-        "PToolsNetworkModelCore"
+        "PToolsUIFoundation"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsNetworkModelCore",
+      "targetName": "SPMConsumer_PToolsUIFoundation",
       "status": "not_run"
     },
     {
-      "product": "PToolsNotifications",
+      "product": "PooToolsSplitView",
       "targets": [
-        "PToolsNotifications"
+        "PooToolsSplitView"
       ],
       "modules": [
-        "PToolsNotifications"
+        "PooToolsSplitView"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsNotifications",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsObservability",
-      "targets": [
-        "PToolsObservability"
-      ],
-      "modules": [
-        "PToolsObservability"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsObservability",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsObservabilityCore",
-      "targets": [
-        "PToolsObservabilityCore"
-      ],
-      "modules": [
-        "PToolsObservabilityCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsObservabilityCore",
+      "targetName": "SPMConsumer_PooToolsSplitView",
       "status": "not_run"
     },
     {
@@ -878,6 +588,54 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsOverlay",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsBanner",
+      "targets": [
+        "PooToolsBanner"
+      ],
+      "modules": [
+        "PooToolsBanner"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsBanner",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsNotificationBanner",
+      "targets": [
+        "PooToolsBanner"
+      ],
+      "modules": [
+        "PooToolsBanner"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsNotificationBanner",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPopover",
+      "targets": [
+        "PooToolsPopover"
+      ],
+      "modules": [
+        "PooToolsPopover"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPopover",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsSymbols",
+      "targets": [
+        "PToolsSymbols"
+      ],
+      "modules": [
+        "PToolsSymbols"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsSymbols",
       "status": "not_run"
     },
     {
@@ -905,135 +663,87 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsRealtime",
+      "product": "PooToolsMediaCore",
       "targets": [
-        "PToolsRealtime"
+        "PooToolsMediaCore"
       ],
       "modules": [
-        "PToolsRealtime"
+        "PooToolsMediaCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsRealtime",
+      "targetName": "SPMConsumer_PooToolsMediaCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsRealtimeCore",
+      "product": "PToolsHTTPServer",
       "targets": [
-        "PToolsRealtimeCore"
+        "PToolsHTTPServer"
       ],
       "modules": [
-        "PToolsRealtimeCore"
+        "PToolsHTTPServer"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsRealtimeCore",
+      "targetName": "SPMConsumer_PToolsHTTPServer",
       "status": "not_run"
     },
     {
-      "product": "PToolsRouteCore",
+      "product": "PToolsHTTPFilePortal",
       "targets": [
-        "PToolsRouteCore"
+        "PToolsHTTPFilePortal"
       ],
       "modules": [
-        "PToolsRouteCore"
+        "PToolsHTTPFilePortal"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsRouteCore",
+      "targetName": "SPMConsumer_PToolsHTTPFilePortal",
       "status": "not_run"
     },
     {
-      "product": "PToolsSimulation",
+      "product": "PToolsDatabaseCore",
       "targets": [
-        "PToolsSimulation"
+        "PToolsDatabaseCore"
       ],
       "modules": [
-        "PToolsSimulation"
+        "PToolsDatabaseCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsSimulation",
+      "targetName": "SPMConsumer_PToolsDatabaseCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsSimulationCore",
+      "product": "PToolsDatabase",
       "targets": [
-        "PToolsSimulationCore"
+        "PToolsDatabase"
       ],
       "modules": [
-        "PToolsSimulationCore"
+        "PToolsDatabase"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsSimulationCore",
+      "targetName": "SPMConsumer_PToolsDatabase",
       "status": "not_run"
     },
     {
-      "product": "PToolsStorage",
+      "product": "PToolsAuthCore",
       "targets": [
-        "PToolsStorage"
+        "PToolsAuthCore"
       ],
       "modules": [
-        "PToolsStorage"
+        "PToolsAuthCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsStorage",
+      "targetName": "SPMConsumer_PToolsAuthCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsStorageCore",
+      "product": "PToolsAuth",
       "targets": [
-        "PToolsStorageCore"
+        "PToolsAuth"
       ],
       "modules": [
-        "PToolsStorageCore"
+        "PToolsAuth"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsStorageCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsStoreKit",
-      "targets": [
-        "PToolsStoreKit"
-      ],
-      "modules": [
-        "PToolsStoreKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsStoreKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsStudioProtocolCore",
-      "targets": [
-        "PToolsStudioProtocolCore"
-      ],
-      "modules": [
-        "PToolsStudioProtocolCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsStudioProtocolCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsSymbols",
-      "targets": [
-        "PToolsSymbols"
-      ],
-      "modules": [
-        "PToolsSymbols"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsSymbols",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsSync",
-      "targets": [
-        "PToolsSync"
-      ],
-      "modules": [
-        "PToolsSync"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsSync",
+      "targetName": "SPMConsumer_PToolsAuth",
       "status": "not_run"
     },
     {
@@ -1049,27 +759,15 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsTheme",
+      "product": "PToolsSync",
       "targets": [
-        "PToolsTheme"
+        "PToolsSync"
       ],
       "modules": [
-        "PToolsTheme"
+        "PToolsSync"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsTheme",
-      "status": "not_run"
-    },
-    {
-      "product": "PToolsTransfer",
-      "targets": [
-        "PToolsTransfer"
-      ],
-      "modules": [
-        "PToolsTransfer"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsTransfer",
+      "targetName": "SPMConsumer_PToolsSync",
       "status": "not_run"
     },
     {
@@ -1085,51 +783,51 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsUIFoundation",
+      "product": "PToolsTransfer",
       "targets": [
-        "PToolsUIFoundation"
+        "PToolsTransfer"
       ],
       "modules": [
-        "PToolsUIFoundation"
+        "PToolsTransfer"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsUIFoundation",
+      "targetName": "SPMConsumer_PToolsTransfer",
       "status": "not_run"
     },
     {
-      "product": "PToolsVariantCore",
+      "product": "PToolsStoreKit",
       "targets": [
-        "PToolsVariantCore"
+        "PToolsStoreKit"
       ],
       "modules": [
-        "PToolsVariantCore"
+        "PToolsStoreKit"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsVariantCore",
+      "targetName": "SPMConsumer_PToolsStoreKit",
       "status": "not_run"
     },
     {
-      "product": "PToolsWeb",
+      "product": "PToolsObservabilityCore",
       "targets": [
-        "PToolsWeb"
+        "PToolsObservabilityCore"
       ],
       "modules": [
-        "PToolsWeb"
+        "PToolsObservabilityCore"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsWeb",
+      "targetName": "SPMConsumer_PToolsObservabilityCore",
       "status": "not_run"
     },
     {
-      "product": "PToolsWebBridge",
+      "product": "PToolsObservability",
       "targets": [
-        "PToolsWebBridge"
+        "PToolsObservability"
       ],
       "modules": [
-        "PToolsWebBridge"
+        "PToolsObservability"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsWebBridge",
+      "targetName": "SPMConsumer_PToolsObservability",
       "status": "not_run"
     },
     {
@@ -1145,15 +843,1287 @@
       "status": "not_run"
     },
     {
-      "product": "PToolsWidgetCore",
+      "product": "PToolsWebBridge",
       "targets": [
-        "PToolsWidgetCore"
+        "PToolsWebBridge"
       ],
       "modules": [
-        "PToolsWidgetCore"
+        "PToolsWebBridge"
       ],
       "kind": "library",
-      "targetName": "SPMConsumer_PToolsWidgetCore",
+      "targetName": "SPMConsumer_PToolsWebBridge",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsWeb",
+      "targets": [
+        "PToolsWeb"
+      ],
+      "modules": [
+        "PToolsWeb"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsWeb",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsMapCore",
+      "targets": [
+        "PToolsMapCore"
+      ],
+      "modules": [
+        "PToolsMapCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsMapCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsMap",
+      "targets": [
+        "PToolsMap"
+      ],
+      "modules": [
+        "PToolsMap"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsMap",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsAppIntegrity",
+      "targets": [
+        "PToolsAppIntegrity"
+      ],
+      "modules": [
+        "PToolsAppIntegrity"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsAppIntegrity",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsRealtimeCore",
+      "targets": [
+        "PToolsRealtimeCore"
+      ],
+      "modules": [
+        "PToolsRealtimeCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsRealtimeCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsRealtime",
+      "targets": [
+        "PToolsRealtime"
+      ],
+      "modules": [
+        "PToolsRealtime"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsRealtime",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCustomerLabel",
+      "targets": [
+        "PooToolsCustomerLabel"
+      ],
+      "modules": [
+        "PooToolsCustomerLabel"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCustomerLabel",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsProgressBar",
+      "targets": [
+        "PooToolsProgressBar"
+      ],
+      "modules": [
+        "PooToolsProgressBar"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsProgressBar",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPageControl",
+      "targets": [
+        "PooToolsPageControl"
+      ],
+      "modules": [
+        "PooToolsPageControl"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPageControl",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsLoading",
+      "targets": [
+        "PooToolsLoading"
+      ],
+      "modules": [
+        "PooToolsLoading"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsLoading",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsHud",
+      "targets": [
+        "PooToolsHud"
+      ],
+      "modules": [
+        "PooToolsHud"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsHud",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsLivePhoto",
+      "targets": [
+        "PooToolsLivePhoto"
+      ],
+      "modules": [
+        "PooToolsLivePhoto"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsLivePhoto",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsShare",
+      "targets": [
+        "PooToolsShare"
+      ],
+      "modules": [
+        "PooToolsShare"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsShare",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPDF",
+      "targets": [
+        "PooToolsPDF"
+      ],
+      "modules": [
+        "PooToolsPDF"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPDF",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSVG",
+      "targets": [
+        "PooToolsSVG"
+      ],
+      "modules": [
+        "PooToolsSVG"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSVG",
+      "status": "not_run"
+    },
+    {
+      "product": "PTCameraPermission",
+      "targets": [
+        "PTCameraPermission"
+      ],
+      "modules": [
+        "PTCameraPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTCameraPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTLocationPermission",
+      "targets": [
+        "PTLocationPermission"
+      ],
+      "modules": [
+        "PTLocationPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTLocationPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTCalendarPermission",
+      "targets": [
+        "PTCalendarPermission"
+      ],
+      "modules": [
+        "PTCalendarPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTCalendarPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTMotionPermission",
+      "targets": [
+        "PTMotionPermission"
+      ],
+      "modules": [
+        "PTMotionPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTMotionPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTTrackingPermission",
+      "targets": [
+        "PTTrackingPermission"
+      ],
+      "modules": [
+        "PTTrackingPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTTrackingPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTRemindersPermission",
+      "targets": [
+        "PTRemindersPermission"
+      ],
+      "modules": [
+        "PTRemindersPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTRemindersPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTSpeechPermission",
+      "targets": [
+        "PTSpeechPermission"
+      ],
+      "modules": [
+        "PTSpeechPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTSpeechPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTHealthPermission",
+      "targets": [
+        "PTHealthPermission"
+      ],
+      "modules": [
+        "PTHealthPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTHealthPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTFaceIDPermission",
+      "targets": [
+        "PTFaceIDPermission"
+      ],
+      "modules": [
+        "PTFaceIDPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTFaceIDPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTContactsPermission",
+      "targets": [
+        "PTContactsPermission"
+      ],
+      "modules": [
+        "PTContactsPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTContactsPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTMicPermission",
+      "targets": [
+        "PTMicPermission"
+      ],
+      "modules": [
+        "PTMicPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTMicPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTMediaPermission",
+      "targets": [
+        "PTMediaPermission"
+      ],
+      "modules": [
+        "PTMediaPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTMediaPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTBluetoothPermission",
+      "targets": [
+        "PTBluetoothPermission"
+      ],
+      "modules": [
+        "PTBluetoothPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTBluetoothPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTSiriPermission",
+      "targets": [
+        "PTSiriPermission"
+      ],
+      "modules": [
+        "PTSiriPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTSiriPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PTNotificationPermission",
+      "targets": [
+        "PTNotificationPermission"
+      ],
+      "modules": [
+        "PTNotificationPermission"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PTNotificationPermission",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsNetWork",
+      "targets": [
+        "PooToolsNetWork"
+      ],
+      "modules": [
+        "PooToolsNetWork"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsNetWork",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsNetwork",
+      "targets": [
+        "PooToolsNetwork"
+      ],
+      "modules": [
+        "PooToolsNetwork"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsNetwork",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsDataEncrypt",
+      "targets": [
+        "PooToolsDataEncrypt"
+      ],
+      "modules": [
+        "PooToolsDataEncrypt"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsDataEncrypt",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSecurity",
+      "targets": [
+        "PooToolsSecurity"
+      ],
+      "modules": [
+        "PooToolsSecurity"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSecurity",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSearchBar",
+      "targets": [
+        "PooToolsSearchBar"
+      ],
+      "modules": [
+        "PooToolsSearchBar"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSearchBar",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSearch",
+      "targets": [
+        "PooToolsSearch"
+      ],
+      "modules": [
+        "PooToolsSearch"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSearch",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsMediaViewer",
+      "targets": [
+        "PooToolsMediaViewer"
+      ],
+      "modules": [
+        "PooToolsMediaViewer"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsMediaViewer",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsVideoCache",
+      "targets": [
+        "ptools"
+      ],
+      "modules": [
+        "ptools"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsVideoCache",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsImagePicker",
+      "targets": [
+        "PooToolsImagePicker"
+      ],
+      "modules": [
+        "PooToolsImagePicker"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsImagePicker",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPhotoPicker",
+      "targets": [
+        "PooToolsPhotoPicker"
+      ],
+      "modules": [
+        "PooToolsPhotoPicker"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPhotoPicker",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsHarbethKit",
+      "targets": [
+        "PooToolsHarbethKit"
+      ],
+      "modules": [
+        "PooToolsHarbethKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsHarbethKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsFilterCamera",
+      "targets": [
+        "PooToolsFilterCamera"
+      ],
+      "modules": [
+        "PooToolsFilterCamera"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsFilterCamera",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsWebKit",
+      "targets": [
+        "PooToolsWebKit"
+      ],
+      "modules": [
+        "PooToolsWebKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsWebKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsImageEditor",
+      "targets": [
+        "PooToolsImageEditor"
+      ],
+      "modules": [
+        "PooToolsImageEditor"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsImageEditor",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsVideoEditor",
+      "targets": [
+        "PooToolsVideoEditor"
+      ],
+      "modules": [
+        "PooToolsVideoEditor"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsVideoEditor",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCheckDirtyWord",
+      "targets": [
+        "PooToolsCheckDirtyWord"
+      ],
+      "modules": [
+        "PooToolsCheckDirtyWord"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCheckDirtyWord",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsStepper",
+      "targets": [
+        "PooToolsStepper"
+      ],
+      "modules": [
+        "PooToolsStepper"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsStepper",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsBankCard",
+      "targets": [
+        "PooToolsBankCard"
+      ],
+      "modules": [
+        "PooToolsBankCard"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsBankCard",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsBioID",
+      "targets": [
+        "PooToolsBioID"
+      ],
+      "modules": [
+        "PooToolsBioID"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsBioID",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCalendar",
+      "targets": [
+        "PooToolsCalendar"
+      ],
+      "modules": [
+        "PooToolsCalendar"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCalendar",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsTelephony",
+      "targets": [
+        "PooToolsTelephony"
+      ],
+      "modules": [
+        "PooToolsTelephony"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsTelephony",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCheckBox",
+      "targets": [
+        "PooToolsCheckBox"
+      ],
+      "modules": [
+        "PooToolsCheckBox"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCheckBox",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCodeView",
+      "targets": [
+        "PooToolsCodeView"
+      ],
+      "modules": [
+        "PooToolsCodeView"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCodeView",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCountry",
+      "targets": [
+        "PooToolsCountry"
+      ],
+      "modules": [
+        "PooToolsCountry"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCountry",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsGuide",
+      "targets": [
+        "PooToolsGuide"
+      ],
+      "modules": [
+        "PooToolsGuide"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsGuide",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsInstructions",
+      "targets": [
+        "PooToolsInstructions"
+      ],
+      "modules": [
+        "PooToolsInstructions"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsInstructions",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsInput",
+      "targets": [
+        "PooToolsInput"
+      ],
+      "modules": [
+        "PooToolsInput"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsInput",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsKeyboard",
+      "targets": [
+        "PooToolsKeyboard"
+      ],
+      "modules": [
+        "PooToolsKeyboard"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsKeyboard",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsKeyChain",
+      "targets": [
+        "PooToolsKeyChain"
+      ],
+      "modules": [
+        "PooToolsKeyChain"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsKeyChain",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsMotion",
+      "targets": [
+        "PooToolsMotion"
+      ],
+      "modules": [
+        "PooToolsMotion"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsMotion",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPhoneInfo",
+      "targets": [
+        "PooToolsPhoneInfo"
+      ],
+      "modules": [
+        "PooToolsPhoneInfo"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPhoneInfo",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsRateView",
+      "targets": [
+        "PooToolsRateView"
+      ],
+      "modules": [
+        "PooToolsRateView"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsRateView",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsScrollBanner",
+      "targets": [
+        "PooToolsScrollBanner"
+      ],
+      "modules": [
+        "PooToolsScrollBanner"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsScrollBanner",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSegmented",
+      "targets": [
+        "PooToolsSegmented"
+      ],
+      "modules": [
+        "PooToolsSegmented"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSegmented",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsHandSign",
+      "targets": [
+        "PooToolsHandSign"
+      ],
+      "modules": [
+        "PooToolsHandSign"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsHandSign",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSlider",
+      "targets": [
+        "PooToolsSlider"
+      ],
+      "modules": [
+        "PooToolsSlider"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSlider",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCheckUpdate",
+      "targets": [
+        "PooToolsCheckUpdate"
+      ],
+      "modules": [
+        "PooToolsCheckUpdate"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCheckUpdate",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsLayout",
+      "targets": [
+        "PooToolsLayout"
+      ],
+      "modules": [
+        "PooToolsLayout"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsLayout",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsLocation",
+      "targets": [
+        "PooToolsLocation"
+      ],
+      "modules": [
+        "PooToolsLocation"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsLocation",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSmartScreenshot",
+      "targets": [
+        "PooToolsSmartScreenshot"
+      ],
+      "modules": [
+        "PooToolsSmartScreenshot"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSmartScreenshot",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPagingControl",
+      "targets": [
+        "PooToolsPagingControl"
+      ],
+      "modules": [
+        "PooToolsPagingControl"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPagingControl",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsScanQRCode",
+      "targets": [
+        "PooToolsScanQRCode"
+      ],
+      "modules": [
+        "PooToolsScanQRCode"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsScanQRCode",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsStepCount",
+      "targets": [
+        "PooToolsStepCount"
+      ],
+      "modules": [
+        "PooToolsStepCount"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsStepCount",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsContact",
+      "targets": [
+        "PooToolsContact"
+      ],
+      "modules": [
+        "PooToolsContact"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsContact",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsVision",
+      "targets": [
+        "PooToolsVision"
+      ],
+      "modules": [
+        "PooToolsVision"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsVision",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsRouter",
+      "targets": [
+        "PooToolsRouter"
+      ],
+      "modules": [
+        "PooToolsRouter"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsRouter",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPing",
+      "targets": [
+        "PooToolsPing"
+      ],
+      "modules": [
+        "PooToolsPing"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPing",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSpeedPanel",
+      "targets": [
+        "PooToolsSpeedPanel"
+      ],
+      "modules": [
+        "PooToolsSpeedPanel"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSpeedPanel",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsNetworkSpeedTest",
+      "targets": [
+        "PooToolsNetworkSpeedTest"
+      ],
+      "modules": [
+        "PooToolsNetworkSpeedTest"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsNetworkSpeedTest",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsOSSKitSpeech",
+      "targets": [
+        "PooToolsOSSKitSpeech"
+      ],
+      "modules": [
+        "PooToolsOSSKitSpeech"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsOSSKitSpeech",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsiOS17Tips",
+      "targets": [
+        "PooToolsiOS17Tips"
+      ],
+      "modules": [
+        "PooToolsiOS17Tips"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsiOS17Tips",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsWhatsNewsKit",
+      "targets": [
+        "PooToolsWhatsNewsKit"
+      ],
+      "modules": [
+        "PooToolsWhatsNewsKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsWhatsNewsKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsHeartRate",
+      "targets": [
+        "PooToolsHeartRate"
+      ],
+      "modules": [
+        "PooToolsHeartRate"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsHeartRate",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsChinesePinyin",
+      "targets": [
+        "PooToolsChinesePinyin"
+      ],
+      "modules": [
+        "PooToolsChinesePinyin"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsChinesePinyin",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsCircle",
+      "targets": [
+        "PooToolsCircle"
+      ],
+      "modules": [
+        "PooToolsCircle"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsCircle",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsMessageKit",
+      "targets": [
+        "PooToolsMessageKit"
+      ],
+      "modules": [
+        "PooToolsMessageKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsMessageKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsSocketKit",
+      "targets": [
+        "PooToolsSocketKit"
+      ],
+      "modules": [
+        "PooToolsSocketKit"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsSocketKit",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsIAP",
+      "targets": [
+        "PooToolsIAP"
+      ],
+      "modules": [
+        "PooToolsIAP"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsIAP",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsTipsView",
+      "targets": [
+        "PooToolsTipsView"
+      ],
+      "modules": [
+        "PooToolsTipsView"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsTipsView",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsPicker",
+      "targets": [
+        "PooToolsPicker"
+      ],
+      "modules": [
+        "PooToolsPicker"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsPicker",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugCore",
+      "targets": [
+        "PToolsDebugCore"
+      ],
+      "modules": [
+        "PToolsDebugCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugConsoleCore",
+      "targets": [
+        "PToolsDebugConsoleCore"
+      ],
+      "modules": [
+        "PToolsDebugConsoleCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugConsoleCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugConsoleUI",
+      "targets": [
+        "PToolsDebugConsoleUI"
+      ],
+      "modules": [
+        "PToolsDebugConsoleUI"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugConsoleUI",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugMetricsCore",
+      "targets": [
+        "PToolsDebugMetricsCore"
+      ],
+      "modules": [
+        "PToolsDebugMetricsCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugMetricsCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugMetricsUI",
+      "targets": [
+        "PToolsDebugMetricsUI"
+      ],
+      "modules": [
+        "PToolsDebugMetricsUI"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugMetricsUI",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugInspectorCore",
+      "targets": [
+        "PToolsDebugInspectorCore"
+      ],
+      "modules": [
+        "PToolsDebugInspectorCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugInspectorCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugInspectorUI",
+      "targets": [
+        "PToolsDebugInspectorUI"
+      ],
+      "modules": [
+        "PToolsDebugInspectorUI"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugInspectorUI",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugInspectorLegacyUI",
+      "targets": [
+        "PToolsDebugInspectorLegacyUI"
+      ],
+      "modules": [
+        "PToolsDebugInspectorLegacyUI"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugInspectorLegacyUI",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugNetworkCore",
+      "targets": [
+        "PToolsDebugNetworkCore"
+      ],
+      "modules": [
+        "PToolsDebugNetworkCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugNetworkCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugInventoryCore",
+      "targets": [
+        "PToolsDebugInventoryCore"
+      ],
+      "modules": [
+        "PToolsDebugInventoryCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugInventoryCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugStorageCore",
+      "targets": [
+        "PToolsDebugStorageCore"
+      ],
+      "modules": [
+        "PToolsDebugStorageCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugStorageCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsDEBUG",
+      "targets": [
+        "PooToolsDEBUG"
+      ],
+      "modules": [
+        "PooToolsDEBUG"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsDEBUG",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsStudioProtocolCore",
+      "targets": [
+        "PToolsStudioProtocolCore"
+      ],
+      "modules": [
+        "PToolsStudioProtocolCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsStudioProtocolCore",
+      "status": "not_run"
+    },
+    {
+      "product": "PToolsDebugStudioBridge",
+      "targets": [
+        "PToolsDebugStudioBridge"
+      ],
+      "modules": [
+        "PToolsDebugStudioBridge"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsDebugStudioBridge",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsDEBUGTrackingEyes",
+      "targets": [
+        "PooToolsDEBUGTrackingEyes"
+      ],
+      "modules": [
+        "PooToolsDEBUGTrackingEyes"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsDEBUGTrackingEyes",
+      "status": "not_run"
+    },
+    {
+      "product": "PooToolsLaunchTimeProfiler",
+      "targets": [
+        "PooToolsLaunchTimeProfiler"
+      ],
+      "modules": [
+        "PooToolsLaunchTimeProfiler"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PooToolsLaunchTimeProfiler",
       "status": "not_run"
     },
     {
@@ -1289,940 +2259,6 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsAll",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsBankCard",
-      "targets": [
-        "PooToolsBankCard"
-      ],
-      "modules": [
-        "PooToolsBankCard"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsBankCard",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsBanner",
-      "targets": [
-        "PooToolsBanner"
-      ],
-      "modules": [
-        "PooToolsBanner"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsBanner",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsBioID",
-      "targets": [
-        "PooToolsBioID"
-      ],
-      "modules": [
-        "PooToolsBioID"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsBioID",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCalendar",
-      "targets": [
-        "PooToolsCalendar"
-      ],
-      "modules": [
-        "PooToolsCalendar"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCalendar",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCheckBox",
-      "targets": [
-        "PooToolsCheckBox"
-      ],
-      "modules": [
-        "PooToolsCheckBox"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCheckBox",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCheckDirtyWord",
-      "targets": [
-        "PooToolsCheckDirtyWord"
-      ],
-      "modules": [
-        "PooToolsCheckDirtyWord"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCheckDirtyWord",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCheckUpdate",
-      "targets": [
-        "PooToolsCheckUpdate"
-      ],
-      "modules": [
-        "PooToolsCheckUpdate"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCheckUpdate",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsChinesePinyin",
-      "targets": [
-        "PooToolsChinesePinyin"
-      ],
-      "modules": [
-        "PooToolsChinesePinyin"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsChinesePinyin",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCircle",
-      "targets": [
-        "PooToolsCircle"
-      ],
-      "modules": [
-        "PooToolsCircle"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCircle",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCodeView",
-      "targets": [
-        "PooToolsCodeView"
-      ],
-      "modules": [
-        "PooToolsCodeView"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCodeView",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsContact",
-      "targets": [
-        "PooToolsContact"
-      ],
-      "modules": [
-        "PooToolsContact"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsContact",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCountry",
-      "targets": [
-        "PooToolsCountry"
-      ],
-      "modules": [
-        "PooToolsCountry"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCountry",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsCustomerLabel",
-      "targets": [
-        "PooToolsCustomerLabel"
-      ],
-      "modules": [
-        "PooToolsCustomerLabel"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsCustomerLabel",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsDEBUG",
-      "targets": [
-        "PooToolsDEBUG"
-      ],
-      "modules": [
-        "PooToolsDEBUG"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsDEBUG",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsDEBUGTrackingEyes",
-      "targets": [
-        "PooToolsDEBUGTrackingEyes"
-      ],
-      "modules": [
-        "PooToolsDEBUGTrackingEyes"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsDEBUGTrackingEyes",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsDataEncrypt",
-      "targets": [
-        "PooToolsDataEncrypt"
-      ],
-      "modules": [
-        "PooToolsDataEncrypt"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsDataEncrypt",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsFilterCamera",
-      "targets": [
-        "PooToolsFilterCamera"
-      ],
-      "modules": [
-        "PooToolsFilterCamera"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsFilterCamera",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsGuide",
-      "targets": [
-        "PooToolsGuide"
-      ],
-      "modules": [
-        "PooToolsGuide"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsGuide",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsHandSign",
-      "targets": [
-        "PooToolsHandSign"
-      ],
-      "modules": [
-        "PooToolsHandSign"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsHandSign",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsHarbethKit",
-      "targets": [
-        "PooToolsHarbethKit"
-      ],
-      "modules": [
-        "PooToolsHarbethKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsHarbethKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsHeartRate",
-      "targets": [
-        "PooToolsHeartRate"
-      ],
-      "modules": [
-        "PooToolsHeartRate"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsHeartRate",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsHud",
-      "targets": [
-        "PooToolsHud"
-      ],
-      "modules": [
-        "PooToolsHud"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsHud",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsIAP",
-      "targets": [
-        "PooToolsIAP"
-      ],
-      "modules": [
-        "PooToolsIAP"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsIAP",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsImageEditor",
-      "targets": [
-        "PooToolsImageEditor"
-      ],
-      "modules": [
-        "PooToolsImageEditor"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsImageEditor",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsImagePicker",
-      "targets": [
-        "PooToolsImagePicker"
-      ],
-      "modules": [
-        "PooToolsImagePicker"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsImagePicker",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsInput",
-      "targets": [
-        "PooToolsInput"
-      ],
-      "modules": [
-        "PooToolsInput"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsInput",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsInstructions",
-      "targets": [
-        "PooToolsInstructions"
-      ],
-      "modules": [
-        "PooToolsInstructions"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsInstructions",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsKeyChain",
-      "targets": [
-        "PooToolsKeyChain"
-      ],
-      "modules": [
-        "PooToolsKeyChain"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsKeyChain",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsKeyboard",
-      "targets": [
-        "PooToolsKeyboard"
-      ],
-      "modules": [
-        "PooToolsKeyboard"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsKeyboard",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsLaunchTimeProfiler",
-      "targets": [
-        "PooToolsLaunchTimeProfiler"
-      ],
-      "modules": [
-        "PooToolsLaunchTimeProfiler"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsLaunchTimeProfiler",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsLayout",
-      "targets": [
-        "PooToolsLayout"
-      ],
-      "modules": [
-        "PooToolsLayout"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsLayout",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsLivePhoto",
-      "targets": [
-        "PooToolsLivePhoto"
-      ],
-      "modules": [
-        "PooToolsLivePhoto"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsLivePhoto",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsLoading",
-      "targets": [
-        "PooToolsLoading"
-      ],
-      "modules": [
-        "PooToolsLoading"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsLoading",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsLocation",
-      "targets": [
-        "PooToolsLocation"
-      ],
-      "modules": [
-        "PooToolsLocation"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsLocation",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsMediaCore",
-      "targets": [
-        "PooToolsMediaCore"
-      ],
-      "modules": [
-        "PooToolsMediaCore"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsMediaCore",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsMediaViewer",
-      "targets": [
-        "PooToolsMediaViewer"
-      ],
-      "modules": [
-        "PooToolsMediaViewer"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsMediaViewer",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsMessageKit",
-      "targets": [
-        "PooToolsMessageKit"
-      ],
-      "modules": [
-        "PooToolsMessageKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsMessageKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsMotion",
-      "targets": [
-        "PooToolsMotion"
-      ],
-      "modules": [
-        "PooToolsMotion"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsMotion",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsNetWork",
-      "targets": [
-        "PooToolsNetWork"
-      ],
-      "modules": [
-        "PooToolsNetWork"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsNetWork",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsNetwork",
-      "targets": [
-        "PooToolsNetWork"
-      ],
-      "modules": [
-        "PooToolsNetWork"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsNetwork",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsNetworkSpeedTest",
-      "targets": [
-        "PooToolsNetworkSpeedTest"
-      ],
-      "modules": [
-        "PooToolsNetworkSpeedTest"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsNetworkSpeedTest",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsOSSKitSpeech",
-      "targets": [
-        "PooToolsOSSKitSpeech"
-      ],
-      "modules": [
-        "PooToolsOSSKitSpeech"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsOSSKitSpeech",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPDF",
-      "targets": [
-        "PooToolsPDF"
-      ],
-      "modules": [
-        "PooToolsPDF"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPDF",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPageControl",
-      "targets": [
-        "PooToolsPageControl"
-      ],
-      "modules": [
-        "PooToolsPageControl"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPageControl",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPagingControl",
-      "targets": [
-        "PooToolsPagingControl"
-      ],
-      "modules": [
-        "PooToolsPagingControl"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPagingControl",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPhoneInfo",
-      "targets": [
-        "PooToolsPhoneInfo"
-      ],
-      "modules": [
-        "PooToolsPhoneInfo"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPhoneInfo",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPhotoPicker",
-      "targets": [
-        "PooToolsPhotoPicker"
-      ],
-      "modules": [
-        "PooToolsPhotoPicker"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPhotoPicker",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPicker",
-      "targets": [
-        "PooToolsPicker"
-      ],
-      "modules": [
-        "PooToolsPicker"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPicker",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPing",
-      "targets": [
-        "PooToolsPing"
-      ],
-      "modules": [
-        "PooToolsPing"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPing",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsPopover",
-      "targets": [
-        "PooToolsPopover"
-      ],
-      "modules": [
-        "PooToolsPopover"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsPopover",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsProgressBar",
-      "targets": [
-        "PooToolsProgressBar"
-      ],
-      "modules": [
-        "PooToolsProgressBar"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsProgressBar",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsRateView",
-      "targets": [
-        "PooToolsRateView"
-      ],
-      "modules": [
-        "PooToolsRateView"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsRateView",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsRouter",
-      "targets": [
-        "PooToolsRouter"
-      ],
-      "modules": [
-        "PooToolsRouter"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsRouter",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSVG",
-      "targets": [
-        "PooToolsSVG"
-      ],
-      "modules": [
-        "PooToolsSVG"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSVG",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsScanQRCode",
-      "targets": [
-        "PooToolsScanQRCode"
-      ],
-      "modules": [
-        "PooToolsScanQRCode"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsScanQRCode",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsScrollBanner",
-      "targets": [
-        "PooToolsScrollBanner"
-      ],
-      "modules": [
-        "PooToolsScrollBanner"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsScrollBanner",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSearch",
-      "targets": [
-        "PooToolsSearch"
-      ],
-      "modules": [
-        "PooToolsSearch"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSearch",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSearchBar",
-      "targets": [
-        "PooToolsSearchBar"
-      ],
-      "modules": [
-        "PooToolsSearchBar"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSearchBar",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSecurity",
-      "targets": [
-        "PooToolsSecurity"
-      ],
-      "modules": [
-        "PooToolsSecurity"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSecurity",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSegmented",
-      "targets": [
-        "PooToolsSegmented"
-      ],
-      "modules": [
-        "PooToolsSegmented"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSegmented",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsShare",
-      "targets": [
-        "PooToolsShare"
-      ],
-      "modules": [
-        "PooToolsShare"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsShare",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSlider",
-      "targets": [
-        "PooToolsSlider"
-      ],
-      "modules": [
-        "PooToolsSlider"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSlider",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSmartScreenshot",
-      "targets": [
-        "PooToolsSmartScreenshot"
-      ],
-      "modules": [
-        "PooToolsSmartScreenshot"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSmartScreenshot",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSocketKit",
-      "targets": [
-        "PooToolsSocketKit"
-      ],
-      "modules": [
-        "PooToolsSocketKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSocketKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSpeedPanel",
-      "targets": [
-        "PooToolsSpeedPanel"
-      ],
-      "modules": [
-        "PooToolsSpeedPanel"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSpeedPanel",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsSplitView",
-      "targets": [
-        "PooToolsSplitView"
-      ],
-      "modules": [
-        "PooToolsSplitView"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsSplitView",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsStepCount",
-      "targets": [
-        "PooToolsStepCount"
-      ],
-      "modules": [
-        "PooToolsStepCount"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsStepCount",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsStepper",
-      "targets": [
-        "PooToolsStepper"
-      ],
-      "modules": [
-        "PooToolsStepper"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsStepper",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsTelephony",
-      "targets": [
-        "PooToolsTelephony"
-      ],
-      "modules": [
-        "PooToolsTelephony"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsTelephony",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsTipsView",
-      "targets": [
-        "PooToolsTipsView"
-      ],
-      "modules": [
-        "PooToolsTipsView"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsTipsView",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsVideoCache",
-      "targets": [
-        "ptools"
-      ],
-      "modules": [
-        "ptools"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsVideoCache",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsVideoEditor",
-      "targets": [
-        "PooToolsVideoEditor"
-      ],
-      "modules": [
-        "PooToolsVideoEditor"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsVideoEditor",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsVision",
-      "targets": [
-        "PooToolsVision"
-      ],
-      "modules": [
-        "PooToolsVision"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsVision",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsWebKit",
-      "targets": [
-        "PooToolsWebKit"
-      ],
-      "modules": [
-        "PooToolsWebKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsWebKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsWhatsNewsKit",
-      "targets": [
-        "PooToolsWhatsNewsKit"
-      ],
-      "modules": [
-        "PooToolsWhatsNewsKit"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsWhatsNewsKit",
-      "status": "not_run"
-    },
-    {
-      "product": "PooToolsiOS17Tips",
-      "targets": [
-        "PooToolsiOS17Tips"
-      ],
-      "modules": [
-        "PooToolsiOS17Tips"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PooToolsiOS17Tips",
-      "status": "not_run"
-    },
-    {
-      "product": "pt-acknowledgements",
-      "targets": [
-        "PTAcknowledgementsGenerator"
-      ],
-      "modules": [],
-      "kind": "executable",
-      "targetName": "",
-      "status": "not_applicable"
-    },
-    {
-      "product": "ptools",
-      "targets": [
-        "ptools"
-      ],
-      "modules": [
-        "ptools"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_ptools",
       "status": "not_run"
     }
   ]

@@ -6,7 +6,7 @@ import Foundation
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
-import PooToolsNetWork
+import PooToolsNetwork
 #endif
 
 public extension Notification.Name {
@@ -28,6 +28,7 @@ public enum SocketConnectionState: Sendable {
     case reconnecting
 }
 
+@available(*, deprecated, message: "Use PTWebSocketClient and its AsyncStream events for new integrations")
 @MainActor
 public protocol PTSocketManagerDelegate: AnyObject, Sendable {
     func socketDidConnect()
@@ -35,6 +36,7 @@ public protocol PTSocketManagerDelegate: AnyObject, Sendable {
     func socketDidReceiveMessage(_ message: Sendable)
 }
 
+@available(*, deprecated, message: "Use PTWebSocketClient actor for new integrations; this facade remains for 5.x source compatibility")
 @MainActor
 public final class PTSocketManager: NSObject {
     public static let share = PTSocketManager()

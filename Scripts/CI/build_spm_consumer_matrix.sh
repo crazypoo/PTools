@@ -6,6 +6,7 @@
 set -uo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 require_build=0
 product_filter=""
 changed_only=0
@@ -45,7 +46,10 @@ sdk_version="$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || pri
 dependency_hash="$(shasum -a 256 Package.swift Package.resolved 2>/dev/null | shasum -a 256 | awk '{print $1}')"
 source_hash="$(git diff --no-ext-diff --binary | shasum -a 256 | awk '{print $1}')"
 
-python3 - "$index_path" "$product_filter" "$changed_only" <<'PY' > /tmp/ptools-spm-products.tsv
+products_file="$(mktemp "${TMPDIR:-/tmp}/ptools-spm-products.XXXXXX")"
+rows_file="$(mktemp "${TMPDIR:-/tmp}/ptools-spm-matrix.XXXXXX")"
+trap 'rm -f "$products_file" "$rows_file"' EXIT
+python3 - "$index_path" "$product_filter" "$changed_only" <<'PY' > "$products_file"
 import json, subprocess, sys
 index = json.load(open(sys.argv[1]))
 name_filter = {item for item in sys.argv[2].split(",") if item}
@@ -62,8 +66,6 @@ for item in index:
     print("\t".join([item["product"], item["targetName"], ";".join(item["modules"])]))
 PY
 
-rows_file="$(mktemp /tmp/ptools-spm-matrix.XXXXXX)"
-trap 'rm -f "$rows_file"' EXIT
 for configuration in "${configurations[@]}"; do
   rm -rf "$matrix_dir/DerivedData-$configuration"
 done
@@ -95,7 +97,7 @@ while IFS=$'\t' read -r product target modules; do
     status="failed"
     if [[ $build_rc -eq 0 && -d "$derived_path/Build/Products/$configuration-iphonesimulator" ]]; then
       status="pass"
-    elif grep -qE 'unable to resolve module dependency|Unable to resolve module dependency|No such module' "$log_path"; then
+    elif grep -qiE 'unable to resolve module dependency|package resolution failed|repository is locked|could not resolve package|no simulator runtime|xcode-select|developer directory' "$log_path"; then
       status="blocked"
     fi
     diagnostics="$(grep -cE ' error: |fatal error:|warning: ' "$log_path" || true)"
@@ -103,7 +105,7 @@ while IFS=$'\t' read -r product target modules; do
       "$sha" "$version" "$xcode_version" "$sdk_version" "iOS Simulator" "$product" "$modules" "library" "$configuration" "$dependency_hash" "$source_hash" "$status" "$diagnostics" "${log_path#$repo_root/}" "${result_path#$repo_root/}" >> "$rows_file"
     printf '%-42s %-7s %s\n' "$product" "$configuration" "$status"
   done
-done < /tmp/ptools-spm-products.tsv
+done < "$products_file"
 
 python3 - "$rows_file" "$repo_root/report/spm/spm_product_matrix.csv" <<'PY'
 import csv, sys

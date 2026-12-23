@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "baseline": "current working-tree scan",
+  "generator": "Scripts/report_concurrency.rb",
+  "source_revision": "63f24173345af643b517515ba15ceb6bf874c8b5",
+  "generated_at": "2026-12-22T15:06:16Z",
+  "counts": {
+    "main_queue_async": 24,
+    "task_detached": 41,
+    "unchecked_sendable": 55
+  },
+  "locations": [
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Animation/PTListAnimation.swift",
+      "line": 296,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + delay) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 28,
+      "text": "async let sdSizeTask = Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 36,
+      "text": "async let kfSizeTask = Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 89,
+      "text": "return await Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 129,
+      "text": "return await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
+      "line": 505,
+      "text": "await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 23,
+      "text": "private struct PTSystemTextureBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 27,
+      "text": "private struct PTSystemImageBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 24,
+      "text": "private struct PTSystemPixelBufferBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 20,
+      "text": "private struct PTC7FilterBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 24,
+      "text": "private final class PTC7VideoCompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 49,
+      "text": "private final class PTC7VideoFilterCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 17,
+      "text": "private struct PTSendableEventStoreBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 21,
+      "text": "public struct PTSendableEventArrayBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 29,
+      "text": "public struct PTSendableReminderArrayBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Category/AVExport+PTEX.swift",
+      "line": 13,
+      "text": "public struct PTAssetExportResult: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 21,
+      "text": "public struct PTSendableAVAsset: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 45,
+      "text": "private struct PTSendableExportSession: @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 147,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 297,
+      "text": "DispatchQueue.main.async { completion(nil) }"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 312,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 37,
+      "text": "private struct PTVideoAssetSendableBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 233,
+      "text": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 280,
+      "text": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Category/UICollectionView+PTEX.swift",
+      "line": 318,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Category/UIControl+PTEX.swift",
+      "line": 84,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + self.clickInterval) { [weak self] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Colors/UIImage+PTColorEX.swift",
+      "line": 157,
+      "text": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Core/OSSVoice.swift",
+      "line": 162,
+      "text": "public class OSSVoice: AVSpeechSynthesisVoice, @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "line": 234,
+      "text": "Task.detached(priority: priority) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "line": 241,
+      "text": "Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 459,
+      "text": "let gifResult = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 473,
+      "text": "let image = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 487,
+      "text": "let image = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 667,
+      "text": "guard let gifResult = await Task.detached(priority: .userInitiated, operation: {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTMediaImagePreprocessor.swift",
+      "line": 96,
+      "text": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "line": 126,
+      "text": "return await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "line": 243,
+      "text": "private struct PTSystemCGImageBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "line": 16,
+      "text": "private struct PTSafeExceptionBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "line": 20,
+      "text": "private struct PTSafeSignalPointerBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/DebugFile/PTFileBrowserViewController.swift",
+      "line": 127,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/DebugFile/PTFileBrowserViewController.swift",
+      "line": 254,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "line": 94,
+      "text": "let result = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "line": 223,
+      "text": "let metadata = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+      "line": 31,
+      "text": "final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "line": 193,
+      "text": "let records = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "line": 205,
+      "text": "let records = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "line": 77,
+      "text": "final class PTStudioCertificatePinDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+      "line": 24,
+      "text": "private struct PTHeartRateSampleBufferBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Hud/PTProgressHUD.swift",
+      "line": 306,
+      "text": "DispatchQueue.main.async { self.updateIndicators() }"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Hud/PTProgressHUD.swift",
+      "line": 488,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift",
+      "line": 934,
+      "text": "let resultData = try? await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 500,
+      "text": "let copiedURL = try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Input/PTGrowingText.swift",
+      "line": 116,
+      "text": "DispatchQueue.main.async { [weak self] in"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Input/PTGrowingText.swift",
+      "line": 166,
+      "text": "DispatchQueue.main.async { [weak self] in"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Input/PTInputBoxView.swift",
+      "line": 189,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Input/PTInputBoxView.swift",
+      "line": 220,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: workItem)"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Inspector/InspectorElementSectionViewController.swift",
+      "line": 146,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(30)) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "line": 15,
+      "text": "final class MainThreadAsyncOperation: MainThreadOperation, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "line": 15,
+      "text": "class MainThreadOperation: Operation, @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Inspector/Manager.swift",
+      "line": 38,
+      "text": "DispatchQueue.main.async(execute: closure)"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 24,
+      "text": "private final class AVContext: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 44,
+      "text": "private struct PTAVSendableBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 51,
+      "text": "private final class ProgressState: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
+      "line": 13,
+      "text": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/MessageKit/PTChatFileCell.swift",
+      "line": 41,
+      "text": "size = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/MessageKit/PTChatMediaCell.swift",
+      "line": 282,
+      "text": "let cached = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "line": 88,
+      "text": "public class PTMotion: NSObject, @unchecked Sendable,CMHeadphoneMotionManagerDelegate {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "line": 237,
+      "text": "DispatchQueue.main.async { [weak self] in"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "line": 379,
+      "text": "DispatchQueue.main.async { [weak self] in"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 14,
+      "text": "private struct PTNFCSessionAndTagSendableBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 19,
+      "text": "private struct PTNFCSessionSendableBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 23,
+      "text": "private struct PTNFCSessionAndNDEFSendableBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
+      "line": 18,
+      "text": "private struct PTLegacyModelTypeBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "line": 153,
+      "text": "public final class Network: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 22,
+      "text": "public final class NetworkReachability: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 61,
+      "text": "public final class PTNetWorkStatus: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 398,
+      "text": "Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 439,
+      "text": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 448,
+      "text": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 457,
+      "text": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 466,
+      "text": "Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 136,
+      "text": "public class OSSSpeech: NSObject, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 392,
+      "text": "final class ConverterState: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/OSSKit/OSSUtterance.swift",
+      "line": 27,
+      "text": "public class OSSUtterance: AVSpeechUtterance, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "line": 88,
+      "text": "private final class PTActivityKitSendableBox<Value>: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "line": 257,
+      "text": "tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 492,
+      "text": "let task = Task.detached { [weak self, operation] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 551,
+      "text": "Task.detached {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 559,
+      "text": "Task.detached {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+      "line": 39,
+      "text": "private final class PTSQLiteHandle: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 68,
+      "text": "private final class PTHTTPNetworkConnectionTransport: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 300,
+      "text": "public struct PTTLSIdentity: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 306,
+      "text": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 65,
+      "text": "self.worker = Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 68,
+      "text": "self.timer = Task.detached(priority: .utility) { [continuation = streamPair.continuation] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 98,
+      "text": "return await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTMemoryLogDestination.swift",
+      "line": 222,
+      "text": "self.worker = Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "line": 13,
+      "text": "final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 15,
+      "text": "final class PTTextMatcherCache: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 19,
+      "text": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 27,
+      "text": "public struct PTSendableDictionaryBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 342,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: workItem)"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/ProgressBar/PTCircularProgressView.swift",
+      "line": 34,
+      "text": "DispatchQueue.main.async { self.setNeedsDisplay() }"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/Router/PTRouter.swift",
+      "line": 766,
+      "text": "DispatchQueue.main.async {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/ScreenShot/UIView+PTSnapShot.swift",
+      "line": 53,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/ScreenShot/UIWindow+PTSnapShot.swift",
+      "line": 34,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 365,
+      "text": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+      "line": 11,
+      "text": "class CompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/Compositor.swift",
+      "line": 15,
+      "text": "public final class Compositor: NSObject, AVVideoCompositing, @unchecked Sendable {"
+    },
+    {
+      "rule": "main_queue_async",
+      "path": "PooToolsSource/VideoEditor/CropPickerView.swift",
+      "line": 574,
+      "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/Exporter.swift",
+      "line": 19,
+      "text": "struct PTSystemAVAssetBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+      "line": 16,
+      "text": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1539,
+      "text": "private struct PTC7SafeBox:@unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 50,
+      "text": "private struct PTSafeAudioExportBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 215,
+      "text": "Task.detached(priority: .background) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 30,
+      "text": "private struct PTObservationBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 62,
+      "text": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 119,
+      "text": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "line": 73,
+      "text": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "line": 175,
+      "text": "private struct PTVisionCGImageBox: @unchecked Sendable {"
+    }
+  ]
+}

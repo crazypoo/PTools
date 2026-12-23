@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "phase": "PT6-DEPRECATED-041-050",
+  "canonicalSceneContext": "PTSceneContext",
+  "canonicalMainActorBridge": "PTMainActorBridge",
+  "sharedCompatibilityPolicy": "shared 保留为 5.x 兼容入口；新代码必须通过实例、Scene 或明确的进程级 owner 使用。",
+  "entries": [
+    {
+      "task": "PT6-DEPRECATED-041",
+      "symbols": ["UIApplication.currentWindow", "UIApplication.currentWindows", "AppWindows", "kKEYWINDOW"],
+      "ownership": "scene-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/Core/PTUtils+SceneConcurrency.swift", "PooToolsSource/Category/UIApplication+PTEX.swift", "PooToolsSource/Core/PTMarcos_swift.swift", "PooTools/PMacros.h"],
+      "compatibility": "旧窗口入口统一经过 PTSceneContext；Objective-C 宏仅保留源码兼容定义，当前源码无 active 调用。"
+    },
+    {
+      "task": "PT6-DEPRECATED-042",
+      "symbols": ["PTGCDManager.delayOnMain", "PTGCDManager.runOnMain", "PTGCDManager.runOnBackground"],
+      "ownership": "process-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/Core/PTGCDManager.swift", "PooToolsSource/Core/PTUtils+SceneConcurrency.swift"],
+      "compatibility": "主线程入口统一转发 PTMainActorBridge；后台入口明确使用 detached，actor 状态仍由 PTGCDManager 持有。"
+    },
+    {
+      "task": "PT6-DEPRECATED-043",
+      "symbols": ["PTAlertConfig.shared", "PTAlertManager.shared"],
+      "ownership": "scene-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift", "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift"],
+      "compatibility": "PTAlertManager 支持 sceneContextProvider、Scene 容器和实例 present/close；shared 只作为旧入口。"
+    },
+    {
+      "task": "PT6-DEPRECATED-044",
+      "symbols": ["PTLaunchAdMonitor.share", "PTAppBaseConfig.share"],
+      "ownership": "instance-capable",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/ApplicationFunction/PTLaunchAdMonitor.swift", "PooToolsSource/Base/PTAppBaseConfig.swift"],
+      "compatibility": "两类对象均开放 public init；PTAppBaseConfig 的实例方法不再回读 share。"
+    },
+    {
+      "task": "PT6-DEPRECATED-045",
+      "symbols": ["PTNavigationBarManager.shared"],
+      "ownership": "scene-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/Base/PTNavigationBarManager.swift"],
+      "compatibility": "导航上下文按 Scene persistentIdentifier 隔离，shared 仍作为默认导航管理器。"
+    },
+    {
+      "task": "PT6-DEPRECATED-046",
+      "symbols": ["C7CameraConfig.share", "PTCameraFilterConfig.share"],
+      "ownership": "instance-capable",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/C7Collector/C7CollectorCamera.swift", "PooToolsSource/C7Collector/PTFilterCameraViewController.swift", "PooToolsSource/C7Collector/C7CameraConfig.swift", "PooToolsSource/C7Collector/PTCameraFilterConfig.swift"],
+      "compatibility": "采集器和滤镜页面改为持有独立配置；shared 只保留给旧调用和静态合并适配器。"
+    },
+    {
+      "task": "PT6-DEPRECATED-047",
+      "symbols": ["LegacyThemeProvider.shared", "PTDarkModeScheduleMonitor.shared"],
+      "ownership": "process-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/DarkMode/PTThemeProvider.swift", "PooToolsSource/DarkMode/PTDrakModeOption.swift", "PooToolsSource/PToolsTheme/PTTheme.swift"],
+      "compatibility": "主题 provider 可显式 init；系统环境/时间边界监听器保持唯一进程级 MainActor owner。"
+    },
+    {
+      "task": "PT6-DEPRECATED-048",
+      "symbols": ["PTColorPickPlugin.share", "PTColorPickWindow.share", "PTViewRulerPlugin.share"],
+      "ownership": "scene-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/DebugColor/PTColorPickPlugin.swift", "PooToolsSource/DebugRuler/PTViewRulerPlugin.swift"],
+      "compatibility": "调试插件提供 show(in:) Scene 入口，内部窗口只由对应插件实例绑定。"
+    },
+    {
+      "task": "PT6-DEPRECATED-049",
+      "symbols": ["PTImageEditorConfig.share", "PTHudConfig.share"],
+      "ownership": "instance-capable",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/ImageEditor/PTImageEditorConfig.swift", "PooToolsSource/Loading/PTHudView.swift", "PooToolsSource/C7Collector/C7CameraConfig.swift"],
+      "compatibility": "HUD 支持 config 注入，采集 HUD 使用会话配置；PTHudView() 仍读取 shared 以保持 5.x 行为。"
+    },
+    {
+      "task": "PT6-DEPRECATED-050",
+      "symbols": ["PTLaunchProfiler.shared", "LaunchVisualizer.shared", "EntryWindow.share"],
+      "ownership": "scene-scoped",
+      "status": "CODE_DONE",
+      "evidence": ["PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift"],
+      "compatibility": "Profiler/Visualizer 均可显式 init；EntryWindow 和看板展示绑定明确 Scene，启动时间线仍保留单进程默认 profiler。"
+    }
+  ]
+}

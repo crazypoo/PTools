@@ -20,7 +20,8 @@ jobs:
         run: python3 Scripts/validate_debug_studio_pr54.py
       - name: Validate SwiftPM manifest and split capture ownership
         run: |
-          swift package dump-package > /tmp/ptools-debug-package.json
+          source Scripts/CI/pt6_swiftpm_env.sh
+          pt6_swift_package dump-package > /tmp/ptools-debug-package.json
           python3 - <<'PY'
           import json
           from pathlib import Path

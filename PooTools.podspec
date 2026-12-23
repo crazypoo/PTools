@@ -242,6 +242,9 @@ Pod::Spec.new do |s|
     # 中文：将仅依赖 Foundation 的设备层作为独立 subspec 发布。
     s.subspec 'Device' do |subspec|
         subspec.source_files = 'PooToolsSource/PToolsDevice/**/*.swift'
+        subspec.resource_bundles = {
+            'PooToolsDeviceResources' => ['PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy']
+        }
         subspec.frameworks = 'Foundation'
     end
 
@@ -688,7 +691,7 @@ Pod::Spec.new do |s|
         subspec.frameworks = 'LocalAuthentication','Security'
         subspec.source_files = 'PooToolsSource/BioID/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_BIOID POOTOOLS_BILOGYID POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_BIOID POOTOOLS_COCOAPODS"
         }
     end
 
@@ -949,7 +952,7 @@ Pod::Spec.new do |s|
         subspec.dependency 'PooTools/Core'
         subspec.dependency 'SSZipArchive'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_ZIPARCHIVE POOTOOLS_ZIPARCHINE POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_ZIPARCHIVE POOTOOLS_COCOAPODS"
         }
     end
     
@@ -1518,7 +1521,7 @@ Pod::Spec.new do |s|
         subspec.dependency 'PooTools/Core'
         subspec.source_files = 'PooToolsSource/MXMetricKitManager/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
-            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_MXMETRICMANAGERKIT POOTOOLS_MXMERRICKITMANAGER POOTOOLS_COCOAPODS"
+            "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_MXMETRICMANAGERKIT POOTOOLS_COCOAPODS"
         }
     end
     
@@ -1533,6 +1536,10 @@ Pod::Spec.new do |s|
     
     s.subspec 'TipsView' do |subspec|
         subspec.dependency 'PooTools/Core'
+        # PT6-005: PTTipsOverlayIntegration returns PTOverlayHandle and uses
+        # PTOverlayHost/PTAnchorResolver; keep CocoaPods' dependency graph in
+        # parity with the SwiftPM PooToolsTipsView target.
+        subspec.dependency 'PooTools/Overlay'
         subspec.source_files = 'PooToolsSource/TipsView/*.{h,m,swift}'
         subspec.pod_target_xcconfig = {
             "SWIFT_ACTIVE_COMPILATION_CONDITIONS"  => "POOTOOLS_TIPSVIEW POOTOOLS_COCOAPODS"

@@ -24,6 +24,7 @@ public typealias PTKeyChainBlock = (_ success: Bool) -> Void
 public typealias PTKeyChainStatusBlock = (_ success: Bool, _ status: PTBiologyVerifyStatus) -> Void
 
 @objcMembers
+@available(*, deprecated, message: "Use PTKeychainService for typed Keychain CRUD; retained for BioID and LAContext compatibility")
 public class PTKeyChain: NSObject {
     
     // MARK: 1. 保存/更新帐号密碼到Keychain中

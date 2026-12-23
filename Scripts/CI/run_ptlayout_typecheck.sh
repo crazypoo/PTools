@@ -6,7 +6,8 @@ set -euo pipefail
 # Español: Comprueba el producto independiente sin llamar a este resultado paridad runtime.
 # 中文：仅对独立产品做类型检查，不把结果称为运行时等价验证。
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-swift package dump-package >/dev/null
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
+pt6_swift_package dump-package >/dev/null
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 xcrun --sdk iphonesimulator swiftc -typecheck -swift-version 6 \
   -target arm64-apple-ios17.0-simulator -sdk "$sdk" \

@@ -15,6 +15,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from pt6_swiftpm import swift_package_command
+
 
 SUBSPEC_RE = re.compile(r"""\bs\.subspec\s+['"]([^'"]+)['"]""")
 POD_RE = re.compile(r"""\bpod\s+['"]PooTools/([^'"]+)['"]""")
@@ -34,7 +38,7 @@ def fail(errors: list[str], description: str) -> None:
 def load_manifest(root: Path, manifest_json: Path | None) -> dict:
     if manifest_json is not None:
         return json.loads(manifest_json.read_text(encoding="utf-8"))
-    command = ["swift", "package", "dump-package"]
+    command = swift_package_command(root, "dump-package")
     try:
         result = subprocess.run(
             command, cwd=root, text=True, capture_output=True, check=False

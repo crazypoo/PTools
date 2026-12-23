@@ -2,6 +2,8 @@
 # TAB-017/018/028/036/039: execute iOS UIKit XCTest, never skip as success.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+repo_root="$PWD"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 report="${QUALITY_REPORT_DIR:-/tmp/ptools-tabbar}"
 mkdir -p "$report"
 report="$(cd "$report" && pwd)"
@@ -10,7 +12,7 @@ git rev-parse HEAD > "$report/tabbar-sha.txt"
 xcodebuild -version > "$report/tabbar-xcode.txt"
 xcodebuild -showsdks > "$report/tabbar-sdks.txt"
 swift --version > "$report/tabbar-swift.txt"
-swift package dump-package > "$report/tabbar-package.json"
+pt6_swift_package dump-package > "$report/tabbar-package.json"
 python3 - "$report/tabbar-package.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1]))
@@ -25,7 +27,6 @@ PY
 # The repository also contains an example Xcode project/workspace. Running
 # xcodebuild in that directory discovers the example schemes instead of the
 # Swift package's XCTest scheme. Use an isolated, exact-commit checkout.
-repo_root="$PWD"
 package_root="$(mktemp -d "${TMPDIR:-/tmp}/pttools-tabbar-package.XXXXXX")"
 package_worktree="$package_root/ptools"
 cleanup_package() {

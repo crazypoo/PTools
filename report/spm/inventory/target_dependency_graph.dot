@@ -62,6 +62,7 @@ digraph PToolsSwiftPM {
   "PToolsBackgroundTasks";
   "PToolsBannerTests" -> "PooToolsBanner";
   "PToolsBluetooth";
+  "PToolsBluetoothTests" -> "PToolsBluetooth";
   "PToolsCodeViewTests" -> "PooToolsCodeView";
   "PToolsConfiguration" -> "PToolsStorage";
   "PToolsConfiguration" -> "PToolsStorageCore";
@@ -143,6 +144,7 @@ digraph PToolsSwiftPM {
   "PToolsMediaTests" -> "PooToolsImageEditor";
   "PToolsMediaTests" -> "PooToolsMediaViewer";
   "PToolsMediaTests" -> "ptools";
+  "PToolsMessageKitTests" -> "PooToolsMessageKit";
   "PToolsModel" -> "PToolsModelCore";
   "PToolsModel" -> "PToolsModelMacroPlugin";
   "PToolsModelCombine";
@@ -169,7 +171,7 @@ digraph PToolsSwiftPM {
   "PToolsNotifications" -> "PToolsRouteCore";
   "PToolsObservability" -> "PToolsLogging";
   "PToolsObservability" -> "PToolsObservabilityCore";
-  "PToolsObservabilityCore";
+  "PToolsObservabilityCore" -> "PToolsCore";
   "PToolsOverlay" -> "PToolsCore";
   "PToolsOverlay" -> "PToolsLogging";
   "PToolsOverlay" -> "PToolsUIFoundation";
@@ -319,7 +321,7 @@ digraph PToolsSwiftPM {
   "PooToolsInput" -> "PToolsUIFoundation";
   "PooToolsInput" -> "ptools";
   "PooToolsInstructions" -> "PToolsOverlay";
-  "PooToolsKeyChain";
+  "PooToolsKeyChain" -> "ptools";
   "PooToolsKeyboard" -> "ptools";
   "PooToolsLaunchTimeProfiler" -> "ptools";
   "PooToolsLayout" -> "ptools";
@@ -343,6 +345,7 @@ digraph PToolsSwiftPM {
   "PooToolsMessageKit" -> "ptools";
   "PooToolsMotion" -> "PTMotionPermission";
   "PooToolsMotion" -> "ptools";
+  "PooToolsMotionTests" -> "PooToolsMotion";
   "PooToolsNetWork" -> "PToolsConnectivity";
   "PooToolsNetWork" -> "PToolsCore";
   "PooToolsNetWork" -> "PToolsModelCore";

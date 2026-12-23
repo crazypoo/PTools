@@ -3,6 +3,86 @@
 # 中文：由仓库治理的 canonical 输入生成，请勿手工修改生成字段。
 # Canonical script inventory generated from Scripts/ and root compatibility scripts.
 -
+  path: "Scripts/CI/audit_layout_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_ptlayout_crash_safety.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_ptlayout_dependencies.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_ptlayout_dsl_coverage.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_ptlayout_migration.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_spm_api_surface.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_spm_conditional_compilation.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_spm_resources.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_spm_symbol_ownership.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/audit_spm_target_graph.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/build_cocoapods_device.sh"
   language: "sh"
   domain: "CI"
@@ -12,6 +92,14 @@
   action: "KEEP"
 -
   path: "Scripts/CI/build_cocoapods_simulator.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/build_spm_consumer_matrix.sh"
   language: "sh"
   domain: "CI"
   status: "ACTIVE"
@@ -115,6 +203,46 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/check_yd1688_spm_products.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_spm_consumer_fixtures.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_spm_consumer_host.rb"
+  language: "rb"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_spm_onepass_reports.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/merge_spm_diagnostics.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/prepare_cocoapods.sh"
   language: "sh"
   domain: "CI"
@@ -131,7 +259,199 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/pt6_swiftpm.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/pt6_swiftpm_env.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/quality_gate.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_ptlayout_differential_tests.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_ptlayout_performance_tests.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_ptlayout_typecheck.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_ptlayout_visual_regression.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_spm_onepass_audit.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_swift6_foundation_audit.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/test_tabbar_dynamic.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_api_contract_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_demo_catalog_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_migration_coverage_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_negative_fixtures_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_no_snapkit_dependency_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_layout_source_ownership_567.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_documentation_gate.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_high_frequency.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_privacy_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_ptlayout_5_67_release.sh"
+  language: "sh"
+  domain: "CI"
+  status: "LEGACY_REVIEW"
+  canonical: false
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_ptlayout_migration_scope.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_ptlayout_runtime_release_gate.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_spm_release_gate.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_swift6_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/verify_studio_native_targets.sh"
   language: "sh"
   domain: "CI"
   status: "ACTIVE"
@@ -467,6 +787,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/MessageKitCoreChecks.swift"
+  language: "swift"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/Migration/cleanup_example_source_membership.rb"
   language: "rb"
   domain: "Migration"
@@ -563,6 +891,22 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/audit_duo_uikit_coverage.py"
+  language: "py"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/check_messagekit_core.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/compare_public_api.rb"
   language: "rb"
   domain: "Scripts"
@@ -581,6 +925,14 @@
 -
   path: "Scripts/generate_package_matrix.rb"
   language: "rb"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/pt_acknowledgements_build.sh"
+  language: "sh"
   domain: "Scripts"
   status: "ACTIVE"
   canonical: true
@@ -803,6 +1155,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/validate_acknowledgements.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/validate_api_baseline.sh"
   language: "sh"
   domain: "Scripts"
@@ -828,6 +1188,22 @@
   action: "KEEP"
 -
   path: "Scripts/validate_auth.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_backflow.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_bluetooth_isolated.sh"
   language: "sh"
   domain: "Scripts"
   status: "ACTIVE"
@@ -899,6 +1275,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/validate_debug_studio_pr54.py"
+  language: "py"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/validate_dependencies_5_9_6.sh"
   language: "sh"
   domain: "Scripts"
@@ -940,6 +1324,14 @@
   action: "KEEP"
 -
   path: "Scripts/validate_document_versions.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_duo_adaptive_bars.sh"
   language: "sh"
   domain: "Scripts"
   status: "ACTIVE"
