@@ -279,7 +279,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
         view.cellInCollection = { collection,sectionModel,indexPath in
             let config = PTImageEditorConfig.share
             if let itemRow = sectionModel.rows?[indexPath.row],let cell = collection.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath) as? PTFilterImageCell,let cellTools = itemRow.dataModel as? UIImage {
-                let cellFilter = cameraConfig.filters[indexPath.row]
+                let cellFilter = self.cameraConfig.filters[indexPath.row]
                 cell.imageView.image = cellTools
                 cell.nameLabel.text = cellFilter.name
                 
@@ -293,7 +293,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
             return nil
         }
         view.collectionDidSelect = { collection,sectionModel,indexPath in
-            let filters = cameraConfig.filters[indexPath.row]
+            let filters = self.cameraConfig.filters[indexPath.row]
             if filters.type == .none {
                 self.camera.filters = []
                 self.currentFilter = PTHarBethFilter.none
@@ -304,7 +304,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
                 }
 
                 PTHarBethFilter.share.texureSize = originImage.size
-                guard let filter = cameraConfig.filters[indexPath.row].type.getFilterResult(texture: PTHarBethFilter.overTexture()).filter else {
+                guard let filter = self.cameraConfig.filters[indexPath.row].type.getFilterResult(texture: PTHarBethFilter.overTexture()).filter else {
                     PTNSLogConsole("❌ 错误：无法生成对应的滤镜")
                     return
                 }
