@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/report_singletons.rb",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "generated_at": "2026-12-23T04:38:49Z",
-  "shared_call_count": 1513,
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T09:47:11Z",
+  "shared_call_count": 1497,
   "declarations": [
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -97,7 +97,16 @@
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 159,
+      "line": 162,
+      "declaration": "static let shared = PTVideoFileDownloadCoordinator()",
+      "name": "shared",
+      "category": "B",
+      "scope": "Thread-safe shared cache or resource",
+      "action": "保留共享入口，但必须有容量、过期和清理策略"
+    },
+    {
+      "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
+      "line": 181,
       "declaration": "public static let shared = PTVideoFileCache()",
       "name": "shared",
       "category": "B",
@@ -232,7 +241,7 @@
     },
     {
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 250,
+      "line": 244,
       "declaration": "public static let shared = PTMemoryWarningCoordinator()",
       "name": "shared",
       "category": "A",
@@ -286,7 +295,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 199,
+      "line": 109,
       "declaration": "public static let shared = PTDebugPreferences()",
       "name": "shared",
       "category": "C",
@@ -295,7 +304,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 443,
+      "line": 353,
       "declaration": "public static let shared = PTDebugManager()",
       "name": "shared",
       "category": "C",
@@ -304,7 +313,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 560,
+      "line": 470,
       "declaration": "static let shared = PTDebugPluginManager()",
       "name": "shared",
       "category": "C",
@@ -313,7 +322,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 586,
+      "line": 496,
       "declaration": "public static let shared = PTDebugWindowCoordinator()",
       "name": "shared",
       "category": "C",
@@ -781,7 +790,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 326,
+      "line": 282,
       "declaration": "public static let shared = RequestDeduplicator()",
       "name": "shared",
       "category": "C",
@@ -1176,15 +1185,6 @@
       "action": "按 Scene 或控制器实例保存；保留兼容入口"
     },
     {
-      "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 42,
-      "declaration": "public static let share = PTSocketManager()",
-      "name": "share",
-      "category": "C",
-      "scope": "Shared mutable service",
-      "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
-    },
-    {
       "path": "PooToolsSource/Speech/PTSpeech.swift",
       "line": 25,
       "declaration": "public static let share = PTSpeech()",
@@ -1247,5 +1247,13 @@
       "scope": "Shared mutable service",
       "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
     }
-  ]
+  ],
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T09:47:11Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_singletons.rb",
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

@@ -1,8 +1,8 @@
 # PTools 发布清单
 
-## 6.0.0-dev
+## 6.0.0
 
-- [x] `VERSION` 已切换到 `6.0.0-dev`，当前主线仅通过 SwiftPM 分发 PTools。
+- [x] `VERSION` 已切换到 `6.0.0`，当前主线仅通过 SwiftPM 分发 PTools。
 - [x] PTools Podspec、PTools Podfile 声明、PTools CocoaPods lint/构建脚本和 CocoaPods 专用宏已从当前交付路径移除。
 - [ ] Demo host 的第三方 Pods、Xcode host build、consumer/真机/Archive 与正式 tag 仍需由 Jax 在对应宿主环境验收。
 

@@ -111,12 +111,6 @@ public class PTAppBaseConfig: NSObject {
         return [KingfisherOptionsInfoItem.cacheOriginalImage,KingfisherOptionsInfoItem.backgroundDecode,KingfisherOptionsInfoItem.retryStrategy(DelayRetryStrategy(maxRetryCount: maxC, retryInterval: .seconds(retry)))]
     }
 
-    @available(*, deprecated, renamed: "webImageLoadOptions(maxCount:retryInterval:)", message: "Use webImageLoadOptions(maxCount:retryInterval:) instead")
-    public func gobalWebImageLoadOption(maxCount:Int? = nil,
-                                        retryInterval:TimeInterval? = nil) -> KingfisherOptionsInfo {
-        webImageLoadOptions(maxCount: maxCount, retryInterval: retryInterval)
-    }
-    
     //MARK: 在AppStore上用来检测更新的AppID
     public var appID:String = ""
     
@@ -165,17 +159,6 @@ public class PTAppBaseConfig: NSObject {
     // Español: Sobrescribe el estilo de la superficie seleccionada; nil conserva la herencia visual heredada del TabBar.
     // 中文：覆盖选中背景的表面样式；nil 保持旧版跟随 TabBar 整体视觉样式的行为。
     public var tabSelectedMetailStyle: PTVisualStyle? = nil
-    // English: Legacy alias for the horizontal selection inset; kept source-compatible during 5.x.
-    // Español: Alias heredado para el inset horizontal de selección; conserva la compatibilidad durante 5.x.
-    // 中文：选中背景水平内缩的旧别名，5.x 期间保持源码兼容。
-    @available(*, deprecated, message: "Use tabSelectedMetailInsets instead.")
-    public var tabSelectedMetailLRSpacing: CGFloat {
-        get { tabSelectedMetailInsets.left }
-        set {
-            tabSelectedMetailInsets.left = newValue
-            tabSelectedMetailInsets.right = newValue
-        }
-    }
     public var tabbarMetailMode:Bool = false
     public var tabbarCenterMetail:Bool = false
     public var tabbarCenterBGColor:UIColor = .clear

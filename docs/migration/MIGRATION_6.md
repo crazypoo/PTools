@@ -3,6 +3,11 @@
 本文只覆盖 `PooTools.podspec` `default_subspec` 声明的 Core 及其直接扩展边界。目标平台为
 iOS 17+，语言模式为 Swift 6+。
 
+> **6.0.0 当前状态**：V3 收口已完成。PTools 自有 deprecated/renamed 公开入口、兼容 wrapper、
+> 旧网络拼写、旧 DataEncrypt 入口和 PTools CocoaPods 分发入口均已移除；新代码必须直接使用
+> 当前 SwiftPM manifest 中的 canonical product/module。本文中描述 5.x 保留入口的段落是历史迁移背景，
+> 不能作为 6.0.0 的可用 API 清单。
+
 ## 0. 5.61.0 Final Closure
 
 5.61.0 是 5.x 的架构收口版本：新代码优先使用 `PTSplitViewController`、`PTNetworkSpeedTester`、
@@ -12,9 +17,8 @@ Breaking Cleanup 统一进入 6.0，不在 5.x 再增加平行实现。
 
 ## 1. Migration Policy
 
-5.x 保留公开符号和模块路径；新能力进入 canonical API，旧入口作为薄兼容包装器并标记迁移方向。
-6.0 只有在仓库、Example 和至少一个真实宿主完成回归后，才删除已批准的入口。删除清单不能仅
-根据静态搜索生成，必须人工确认公开调用方和行为差异。
+5.x 保留公开符号和模块路径；新能力进入 canonical API。6.0.0 已完成本仓库的入口删除、manifest、
+Demo 图和静态 consumer fixture 收口；真实宿主、归档和真机证据仍由发布方单独验收。
 
 ### 1.1 6.0 安装与行为变化
 
@@ -29,7 +33,7 @@ CocoaPods 兼容维护线，旧宿主可在维护分支或正式 tag 上继续�
 | Core 入口 | `PooTools/Core` / `ptools` | `ptools` 或更窄的 Core product |
 | Debug / Inspector | 可选 subspec | 必须显式选择 Debug product，不进入默认 Core |
 | 权限 / entitlement | 宿主逐步迁移 | 始终由 App / extension host 负责 |
-| deprecated API | 保留兼容包装器 | 满足宿主迁移、baseline、回滚和 release gate 后才删除 |
+| deprecated API | 保留兼容包装器 | 6.0.0 已删除；宿主必须迁移到 canonical API |
 
 6.0 主线具体 product、import、YD1688 直接映射和 `not_run` 语义见
 [`PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`](../PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md)。
@@ -68,7 +72,7 @@ CocoaPods 兼容维护线，旧宿主可在维护分支或正式 tag 上继续�
 - 跨 actor 只传 `Data`、`URL`、字符串、数字、枚举和不可变快照。
 - PhotoKit、AVFoundation、CoreNFC 等系统对象只通过窄范围包装器跨边界。
 - `@unchecked Sendable` 必须登记在 `Scripts/unchecked_sendable_allowlist.txt`；业务模型不得新增。
-- Network 的 `Any`、KakaJSON 和 callback 入口留在兼容层，不进入新的并发执行器。
+- 6.0 新代码不得使用 Network 的 `Any`、KakaJSON 或 callback 入口；若旧宿主仍需维持行为，只能显式选择 optional legacy adapter product，不能进入新的并发执行器。
 
 ## 4. Network
 
@@ -79,8 +83,8 @@ retry、dedup、认证刷新和 cancellation 统一走内部请求上下文。�
 ### 4.1 Socket / Security
 
 新 WebSocket 代码使用 `PTWebSocketClient`；新安全代码使用 `PTSecurity`。`PTSocketManager`、
-SocketRocket、DataEncrypt、KeyChain 和 SecuritySuite 入口在 5.x 保留为兼容层，6.0 删除前必须
-完成真实宿主迁移、Keychain 数据迁移和断网/认证回归。
+DataEncrypt 和旧 KeyChain wrapper 已从 6.0 公共 API 移除；宿主直接迁移到 `PooToolsSocketKit`、
+`PooToolsSecurity` 与 `PooToolsKeyChain` 的 canonical API。
 
 ## 5. Navigation
 
@@ -141,7 +145,7 @@ PTCoreUserDefultsWrapper           → PTCoreUserDefaultsWrapper
 // Antes: ventana global y resultado dinámico de la solicitud.
 // 之前：全局窗口和动态请求结果。
 let window = UIApplication.shared.keyWindow
-let value = try await Network.requestApi(...)
+let value = try await Network.requestCodableApi(...)
 
 // After: scene-aware UI and typed request result.
 // Después: interfaz consciente de la escena y resultado tipado.

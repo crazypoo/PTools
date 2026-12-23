@@ -9,9 +9,6 @@ import UIKit
 import ptools
 #endif
 
-@available(*, deprecated, renamed: "InspectorElementProperty")
-public typealias InspectorElementViewModelProperty = InspectorElementProperty
-
 public enum InspectorElementProperty {
     public struct PreviewTarget {
         internal let reference: ViewHierarchyElement
@@ -123,13 +120,6 @@ public enum InspectorElementProperty {
                     insets: UIEdgeInsetsProvider,
                     handler: UIEdgeInsetsHandler? = .none)
 
-    @available(*, deprecated, renamed: "switch(title:isOn:handler:)")
-    public static func toggleControl(title: String,
-                                     isOn: @escaping BoolProvider,
-                                     handler: BoolHandler? = .none) -> Self
-    {
-        .switch(title: title, isOn: isOn, handler: handler)
-    }
 }
 
 extension InspectorElementProperty {

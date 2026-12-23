@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C6768F2E8616D6D4FCA701A3"
+               BlueprintIdentifier = "B814120DACF61263580C9AF7"
                BuildableName = "SPMConsumer_PTNotificationPermission.app"
                BlueprintName = "SPMConsumer_PTNotificationPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C6768F2E8616D6D4FCA701A3"
+            BlueprintIdentifier = "B814120DACF61263580C9AF7"
             BuildableName = "SPMConsumer_PTNotificationPermission.app"
             BlueprintName = "SPMConsumer_PTNotificationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C6768F2E8616D6D4FCA701A3"
+            BlueprintIdentifier = "B814120DACF61263580C9AF7"
             BuildableName = "SPMConsumer_PTNotificationPermission.app"
             BlueprintName = "SPMConsumer_PTNotificationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C6768F2E8616D6D4FCA701A3"
+            BlueprintIdentifier = "B814120DACF61263580C9AF7"
             BuildableName = "SPMConsumer_PTNotificationPermission.app"
             BlueprintName = "SPMConsumer_PTNotificationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

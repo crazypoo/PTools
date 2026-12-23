@@ -45,7 +45,7 @@ let package = Package(
                 .product(name: "PooToolsSmartScreenshot", package: "ptools"),
                 .product(name: "PooToolsRouter", package: "ptools"),
                 .product(name: "PooToolsShare", package: "ptools"),
-                .product(name: "PooToolsDataEncrypt", package: "ptools"),
+                .product(name: "PooToolsSecurity", package: "ptools"),
                 .product(name: "PooToolsWebKit", package: "ptools"),
                 .product(name: "PooToolsOSSKitSpeech", package: "ptools"),
                 .product(name: "PooToolsImageEditor", package: "ptools"),
@@ -54,7 +54,10 @@ let package = Package(
                 .product(name: "PooToolsHud", package: "ptools"),
                 .product(name: "PooToolsFilterCamera", package: "ptools"),
                 .product(name: "PooToolsPopover", package: "ptools"),
-                .product(name: "PToolsAppIntents", package: "ptools")
+                .product(name: "PToolsAppIntents", package: "ptools"),
+                .product(name: "PToolsVariantCore", package: "ptools"),
+                .product(name: "PToolsDatabaseCore", package: "ptools"),
+                .product(name: "PooToolsBanner", package: "ptools")
             ],
             path: "Sources/YD1688SPMProbe"
         )

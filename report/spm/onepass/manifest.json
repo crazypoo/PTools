@@ -1809,20 +1809,6 @@
       }
     },
     {
-      "name" : "PooToolsDataEncrypt",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "PooToolsDataEncrypt"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsSecurity",
       "settings" : [
 
@@ -2900,7 +2886,6 @@
         "PTSiriPermission",
         "PTNotificationPermission",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
         "PooToolsSearch",
@@ -4416,6 +4401,12 @@
         },
         {
           "byName" : [
+            "PToolsSymbols",
+            null
+          ]
+        },
+        {
+          "byName" : [
             "PooToolsPicker",
             null
           ]
@@ -5435,7 +5426,8 @@
 
       ],
       "exclude" : [
-
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PToolsFontCatalogCore",
       "packageAccess" : true,
@@ -5448,10 +5440,8 @@
       ],
       "sources" : [
         "PToolsFontCore/PTFontMetadata.swift",
-        "Font/FontName.swift",
         "Font/PTFontCatalog.swift",
-        "Font/Generated/PTFontCatalog.generated.swift",
-        "Font/Generated/PTFontCompatibility.generated.swift"
+        "Font/Generated/PTFontCatalog.generated.swift"
       ],
       "type" : "regular"
     },
@@ -5553,7 +5543,7 @@
         }
       ],
       "exclude" : [
-
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "ptools",
       "packageAccess" : true,
@@ -6568,7 +6558,8 @@
         }
       ],
       "exclude" : [
-
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PToolsNetworkModelCore",
       "packageAccess" : true,
@@ -6670,7 +6661,6 @@
       ],
       "sources" : [
         "Network+Download.swift",
-        "Network+LegacyCompatibility.swift",
         "Network+Logging.swift",
         "Network+RequestPipeline.swift",
         "Network+TypedRequest.swift",
@@ -6680,42 +6670,6 @@
         "NetworkTypes.swift",
         "NetworkUploads.swift",
         "PTNetworkArchitecture.swift"
-      ],
-      "type" : "regular"
-    },
-    {
-      "dependencies" : [
-        {
-          "byName" : [
-            "ptools",
-            null
-          ]
-        },
-        {
-          "byName" : [
-            "CryptoSwift",
-            null
-          ]
-        }
-      ],
-      "exclude" : [
-
-      ],
-      "name" : "PooToolsDataEncrypt",
-      "packageAccess" : true,
-      "path" : "PooToolsSource/AESAndDES",
-      "resources" : [
-
-      ],
-      "settings" : [
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_DATAENCRYPT"
-            }
-          },
-          "tool" : "swift"
-        }
       ],
       "type" : "regular"
     },
@@ -6994,7 +6948,8 @@
         }
       ],
       "exclude" : [
-
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PooToolsPhotoPicker",
       "packageAccess" : true,
@@ -7147,7 +7102,8 @@
         }
       ],
       "exclude" : [
-
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PooToolsFilterCamera",
       "packageAccess" : true,
@@ -7477,7 +7433,7 @@
         },
         {
           "byName" : [
-            "PooToolsKeyChain",
+            "PooToolsSecurity",
             null
           ]
         }
@@ -9156,7 +9112,9 @@
         "DebugNetwork/PTNetworkCaptureModels.swift",
         "DebugNetwork/PTNetworkCaptureStore.swift",
         "DebugNetwork/PTNetworkRedactor.swift",
-        "Debug/PTDebugInventory.swift"
+        "Debug/PTDebugInventory.swift",
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PooToolsDEBUG",
       "packageAccess" : true,
@@ -9456,7 +9414,8 @@
 
       ],
       "exclude" : [
-
+        "Resource/PrivacyInfo.xcprivacy",
+        "PToolsDevice/PrivacyInfo.xcprivacy"
       ],
       "name" : "PToolsDebugNetworkCore",
       "packageAccess" : true,
@@ -10123,7 +10082,6 @@
       ],
       "sources" : [
         "PTFontCatalogTests.swift",
-        "PTFontCompatibilityTests.swift",
         "PTFontGeneratedConsistencyTests.swift"
       ],
       "type" : "test"

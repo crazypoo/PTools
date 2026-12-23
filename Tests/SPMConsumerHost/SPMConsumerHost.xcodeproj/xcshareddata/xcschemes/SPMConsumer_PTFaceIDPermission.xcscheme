@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "099DFA6ABCC9BD2EEC1D3FC6"
+               BlueprintIdentifier = "C42BBA33AA579CD1E563F792"
                BuildableName = "SPMConsumer_PTFaceIDPermission.app"
                BlueprintName = "SPMConsumer_PTFaceIDPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "099DFA6ABCC9BD2EEC1D3FC6"
+            BlueprintIdentifier = "C42BBA33AA579CD1E563F792"
             BuildableName = "SPMConsumer_PTFaceIDPermission.app"
             BlueprintName = "SPMConsumer_PTFaceIDPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "099DFA6ABCC9BD2EEC1D3FC6"
+            BlueprintIdentifier = "C42BBA33AA579CD1E563F792"
             BuildableName = "SPMConsumer_PTFaceIDPermission.app"
             BlueprintName = "SPMConsumer_PTFaceIDPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "099DFA6ABCC9BD2EEC1D3FC6"
+            BlueprintIdentifier = "C42BBA33AA579CD1E563F792"
             BuildableName = "SPMConsumer_PTFaceIDPermission.app"
             BlueprintName = "SPMConsumer_PTFaceIDPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

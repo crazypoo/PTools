@@ -1,32 +1,14 @@
 PODS:
-  - Alamofire (5.12.2)
   - CocoaAsyncSocket (7.6.5)
-  - CryptoSwift (1.10.0)
   - FlagKit (2.2)
   - FLEX (5.22.10)
   - InAppViewDebugger (1.0.3)
-  - IQKeyboardCore (1.0.9)
-  - IQKeyboardToolbar (1.1.5):
-    - IQKeyboardToolbar/Core (= 1.1.5)
-  - IQKeyboardToolbar/Core (1.1.5):
-    - IQKeyboardCore
-    - IQKeyboardToolbar/Placeholderable
-  - IQKeyboardToolbar/Placeholderable (1.1.5)
-  - IQKeyboardToolbarManager (1.1.6):
-    - IQKeyboardToolbar
-    - IQTextInputViewNotification
-  - IQTextInputViewNotification (1.0.9):
-    - IQKeyboardCore
   - KTVHTTPCache (3.1.0):
     - CocoaAsyncSocket
   - LookinServer (1.2.8):
     - LookinServer/Core (= 1.2.8)
   - LookinServer/Core (1.2.8)
   - Protobuf (3.22.1)
-  - SmartCodable (6.0.8):
-    - SmartCodable/Core (= 6.0.8)
-  - SmartCodable/Core (6.0.8)
-  - SnapKit (5.7.1)
   - SSZipArchive (2.6.0)
   - SVGAPlayer (2.5.7):
     - SVGAPlayer/Core (= 2.5.7)
@@ -40,63 +22,42 @@ PODS:
   - Swinject (2.9.1)
 
 DEPENDENCIES:
-  - Alamofire
-  - CryptoSwift
   - FlagKit
   - FLEX
   - InAppViewDebugger
-  - IQKeyboardToolbarManager
   - KTVHTTPCache
   - LookinServer
-  - SmartCodable
-  - SnapKit
   - SVGAPlayer
   - SwiftLint
   - Swinject
 
 SPEC REPOS:
   trunk:
-    - Alamofire
     - CocoaAsyncSocket
-    - CryptoSwift
     - FlagKit
     - FLEX
     - InAppViewDebugger
-    - IQKeyboardCore
-    - IQKeyboardToolbar
-    - IQKeyboardToolbarManager
-    - IQTextInputViewNotification
     - KTVHTTPCache
     - LookinServer
     - Protobuf
-    - SmartCodable
-    - SnapKit
     - SSZipArchive
     - SVGAPlayer
     - SwiftLint
     - Swinject
 
 SPEC CHECKSUMS:
-  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
-  CryptoSwift: e2e7776512f250e66205955da748e7a4e4abffe0
   FlagKit: eca7dc89064b0c986302ba9acefad1bf80a435b1
   FLEX: f21ee4f498eed3f8a1eded66b21939fd3b7a22ce
   InAppViewDebugger: 5f1cd0189d348679f153502da1343ba513b5cbae
-  IQKeyboardCore: 250a88dfc713b2ecbe1dce250811d054fc016959
-  IQKeyboardToolbar: b0f26e43b9e806e961fde2344fe379ae193236b9
-  IQKeyboardToolbarManager: 242e858cc74e06e00aa989bea1355b24d4397854
-  IQTextInputViewNotification: 3b9fb27a16e7ee8958cc9092cfb07a1a9e1fd559
   KTVHTTPCache: a1f3c9c217be5af6985b240d660db262a0cbc18a
   LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
   Protobuf: d7f7c8329edf5eb8af65547a8ba3e9c1cee927d5
-  SmartCodable: db7f9dc94eb9022ede18adf5052772432c5286c7
-  SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
   SSZipArchive: 8a6ee5677c8e304bebc109e39cf0da91ccef22ea
   SVGAPlayer: 318b85a78b61292d6ae9dfcd651f3f0d1cdadd86
   SwiftLint: 7d51ad56923e88694cee5ca806dbbab30f85eaaa
   Swinject: a827d508c6270da03ec74e558e728917a888fa9b
 
-PODFILE CHECKSUM: de8410f3eb41474f40ca445288bbfe5675bcfc93
+PODFILE CHECKSUM: 75ebd42fff8543069f055d6421f02cde40c1392f
 
 COCOAPODS: 1.15.2

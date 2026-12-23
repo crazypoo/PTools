@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 

@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PToolsBluetooth"
-cocoapods_subspec: "Bluetooth"
+cocoapods_subspec: "null"
 source: "PooToolsSource/PToolsBluetooth"
 category: "system-service"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PToolsBluetooth
 CocoaPods：
 
 ```ruby
-pod 'PooTools/Bluetooth'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. 导入
@@ -107,7 +107,7 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 ## 19. 迁移
 
-5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。
+PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。
 
 ## 20. 问题排查
 
@@ -120,7 +120,3 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
-
-### 已连接设备的 RSSI
-
-`try await connection.readRSSI(timeout: 3)` 获取已连接设备本次 RSSI（dBm），不是扫描缓存。超时或取消不会断开 GATT；旧回调到达或连接结束前，同一连接不会发起第二次 RSSI 读取。距离判断需结合时效与滞回，RSSI 不能证明实际物理距离。

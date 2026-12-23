@@ -8,7 +8,6 @@
 
 import UIKit
 import ptools
-import PooTools
 
 class PTDocumentViewController: PTBaseViewController {
     public var rootDirectoryPath = FileManager.pt.getFileDirectory(type: .Directory)

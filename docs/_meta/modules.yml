@@ -1,42 +1,12 @@
 # English: Generated from the repository's canonical governance inputs.
 # Español: Generado a partir de las entradas canónicas de gobernanza.
 # 中文：由仓库治理的 canonical 输入生成，请勿手工修改生成字段。
-# Canonical module registry; compare against Package.swift and PooTools.podspec.
--
-  id: "acknowledgements"
-  name: "Acknowledgements"
-  swiftpm_product: ""
-  cocoapods_subspec: "Acknowledgements"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "acknowledgements"
-  aliases: []
--
-  id: "acknowledgements-core"
-  name: "AcknowledgementsCore"
-  swiftpm_product: ""
-  cocoapods_subspec: "AcknowledgementsCore"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "acknowledgements-core"
-  aliases: []
+# Canonical module registry generated from Package.swift; CocoaPods fields are historical only.
 -
   id: "application-links"
   name: "PToolsApplicationLinks"
   swiftpm_product: "PToolsApplicationLinks"
-  cocoapods_subspec: "ApplicationLinks"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAppz"
   category: "application-integration"
   status: "stable"
@@ -48,430 +18,10 @@
   canonical_slug: "application-links"
   aliases: []
 -
-  id: "background-tasks"
-  name: "BackgroundTasks"
-  swiftpm_product: ""
-  cocoapods_subspec: "BackgroundTasks"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "background-tasks"
-  aliases: []
--
-  id: "bank-card"
-  name: "BankCard"
-  swiftpm_product: ""
-  cocoapods_subspec: "BankCard"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "bank-card"
-  aliases: []
--
-  id: "bilogy-id"
-  name: "BilogyID"
-  swiftpm_product: ""
-  cocoapods_subspec: "BilogyID"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "bilogy-id"
-  aliases: []
--
-  id: "bio-id"
-  name: "BioID"
-  swiftpm_product: ""
-  cocoapods_subspec: "BioID"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "bio-id"
-  aliases: []
--
-  id: "bluetooth-permission"
-  name: "BluetoothPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "BluetoothPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "bluetooth-permission"
-  aliases: []
--
-  id: "calendar"
-  name: "Calendar"
-  swiftpm_product: ""
-  cocoapods_subspec: "Calendar"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "calendar"
-  aliases: []
--
-  id: "calendar-permission"
-  name: "CalendarPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "CalendarPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "calendar-permission"
-  aliases: []
--
-  id: "camera-permission"
-  name: "CameraPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "CameraPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "camera-permission"
-  aliases: []
--
-  id: "check-dirty-word"
-  name: "CheckDirtyWord"
-  swiftpm_product: ""
-  cocoapods_subspec: "CheckDirtyWord"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "check-dirty-word"
-  aliases: []
--
-  id: "check-update"
-  name: "CheckUpdate"
-  swiftpm_product: ""
-  cocoapods_subspec: "CheckUpdate"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "check-update"
-  aliases: []
--
-  id: "chinese-pinyin"
-  name: "ChinesePinyin"
-  swiftpm_product: ""
-  cocoapods_subspec: "ChinesePinyin"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "chinese-pinyin"
-  aliases: []
--
-  id: "circle"
-  name: "Circle"
-  swiftpm_product: ""
-  cocoapods_subspec: "Circle"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "circle"
-  aliases: []
--
-  id: "connectivity"
-  name: "Connectivity"
-  swiftpm_product: ""
-  cocoapods_subspec: "Connectivity"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "connectivity"
-  aliases: []
--
-  id: "constraint-layout"
-  name: "ConstraintLayout"
-  swiftpm_product: ""
-  cocoapods_subspec: "ConstraintLayout"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "constraint-layout"
-  aliases: []
--
-  id: "contact"
-  name: "Contact"
-  swiftpm_product: ""
-  cocoapods_subspec: "Contact"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "contact"
-  aliases: []
--
-  id: "contacts-permission"
-  name: "ContactsPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "ContactsPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "contacts-permission"
-  aliases: []
--
-  id: "core"
-  name: "Core"
-  swiftpm_product: ""
-  cocoapods_subspec: "Core"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "core"
-  aliases: []
--
-  id: "country"
-  name: "Country"
-  swiftpm_product: ""
-  cocoapods_subspec: "Country"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "country"
-  aliases: []
--
-  id: "customer-label"
-  name: "CustomerLabel"
-  swiftpm_product: ""
-  cocoapods_subspec: "CustomerLabel"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "customer-label"
-  aliases: []
--
-  id: "customer-number-keyboard"
-  name: "CustomerNumberKeyboard"
-  swiftpm_product: ""
-  cocoapods_subspec: "CustomerNumberKeyboard"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "customer-number-keyboard"
-  aliases: []
--
-  id: "data-encrypt"
-  name: "DataEncrypt"
-  swiftpm_product: ""
-  cocoapods_subspec: "DataEncrypt"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "data-encrypt"
-  aliases: []
--
-  id: "date"
-  name: "Date"
-  swiftpm_product: ""
-  cocoapods_subspec: "Date"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "date"
-  aliases: []
--
-  id: "debug"
-  name: "DEBUG"
-  swiftpm_product: ""
-  cocoapods_subspec: "DEBUG"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "debug"
-  aliases: []
--
-  id: "debug-studio-bridge"
-  name: "DEBUG_StudioBridge"
-  swiftpm_product: ""
-  cocoapods_subspec: "DEBUG_StudioBridge"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "debug-studio-bridge"
-  aliases: []
--
-  id: "debug-tracking-eyes"
-  name: "DEBUG_TrackingEyes"
-  swiftpm_product: ""
-  cocoapods_subspec: "DEBUG_TrackingEyes"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "debug-tracking-eyes"
-  aliases: []
--
-  id: "deep-link"
-  name: "DeepLink"
-  swiftpm_product: ""
-  cocoapods_subspec: "DeepLink"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "deep-link"
-  aliases: []
--
-  id: "device"
-  name: "Device"
-  swiftpm_product: ""
-  cocoapods_subspec: "Device"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "device"
-  aliases: []
--
-  id: "face-idpermission"
-  name: "FaceIDPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "FaceIDPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "face-idpermission"
-  aliases: []
--
   id: "filter-camera"
   name: "PooToolsFilterCamera"
   swiftpm_product: "PooToolsFilterCamera"
-  cocoapods_subspec: "FilterCamera"
+  cocoapods_subspec: ""
   source: "PooToolsSource/C7Collector"
   category: "compatibility"
   status: "stable"
@@ -483,681 +33,6 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "filter-camera"
-  aliases: []
--
-  id: "flag"
-  name: "Flag"
-  swiftpm_product: ""
-  cocoapods_subspec: "Flag"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "flag"
-  aliases: []
--
-  id: "gcdweb-server"
-  name: "GCDWebServer"
-  swiftpm_product: ""
-  cocoapods_subspec: "GCDWebServer"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "gcdweb-server"
-  aliases: []
--
-  id: "guide"
-  name: "Guide"
-  swiftpm_product: ""
-  cocoapods_subspec: "Guide"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "guide"
-  aliases: []
--
-  id: "hand-sign"
-  name: "HandSign"
-  swiftpm_product: ""
-  cocoapods_subspec: "HandSign"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "hand-sign"
-  aliases: []
--
-  id: "harbeth-kit"
-  name: "HarbethKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "HarbethKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "harbeth-kit"
-  aliases: []
--
-  id: "health-permission"
-  name: "HealthPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "HealthPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "health-permission"
-  aliases: []
--
-  id: "heart-rate"
-  name: "HeartRate"
-  swiftpm_product: ""
-  cocoapods_subspec: "HeartRate"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "heart-rate"
-  aliases: []
--
-  id: "httpfile-portal"
-  name: "HTTPFilePortal"
-  swiftpm_product: ""
-  cocoapods_subspec: "HTTPFilePortal"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "httpfile-portal"
-  aliases: []
--
-  id: "httpserver"
-  name: "HTTPServer"
-  swiftpm_product: ""
-  cocoapods_subspec: "HTTPServer"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "httpserver"
-  aliases: []
--
-  id: "hud"
-  name: "Hud"
-  swiftpm_product: ""
-  cocoapods_subspec: "Hud"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "hud"
-  aliases: []
--
-  id: "i-os17-tips"
-  name: "iOS17Tips"
-  swiftpm_product: ""
-  cocoapods_subspec: "iOS17Tips"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "i-os17-tips"
-  aliases: []
--
-  id: "iap"
-  name: "IAP"
-  swiftpm_product: ""
-  cocoapods_subspec: "IAP"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "iap"
-  aliases: []
--
-  id: "image-picker"
-  name: "ImagePicker"
-  swiftpm_product: ""
-  cocoapods_subspec: "ImagePicker"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "image-picker"
-  aliases: []
--
-  id: "input"
-  name: "Input"
-  swiftpm_product: ""
-  cocoapods_subspec: "Input"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "input"
-  aliases: []
--
-  id: "input-all"
-  name: "InputAll"
-  swiftpm_product: ""
-  cocoapods_subspec: "InputAll"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "input-all"
-  aliases: []
--
-  id: "launch-time-profiler"
-  name: "LaunchTimeProfiler"
-  swiftpm_product: ""
-  cocoapods_subspec: "LaunchTimeProfiler"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "launch-time-profiler"
-  aliases: []
--
-  id: "layout"
-  name: "Layout"
-  swiftpm_product: ""
-  cocoapods_subspec: "Layout"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "layout"
-  aliases: []
--
-  id: "live-photo"
-  name: "LivePhoto"
-  swiftpm_product: ""
-  cocoapods_subspec: "LivePhoto"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "live-photo"
-  aliases: []
--
-  id: "loading"
-  name: "Loading"
-  swiftpm_product: ""
-  cocoapods_subspec: "Loading"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "loading"
-  aliases: []
--
-  id: "location"
-  name: "Location"
-  swiftpm_product: ""
-  cocoapods_subspec: "Location"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "location"
-  aliases: []
--
-  id: "location-permission"
-  name: "LocationPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "LocationPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "location-permission"
-  aliases: []
--
-  id: "logging"
-  name: "Logging"
-  swiftpm_product: ""
-  cocoapods_subspec: "Logging"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "logging"
-  aliases: []
--
-  id: "media-permission"
-  name: "MediaPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "MediaPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "media-permission"
-  aliases: []
--
-  id: "meida-permission"
-  name: "MeidaPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "MeidaPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "meida-permission"
-  aliases: []
--
-  id: "message-kit"
-  name: "MessageKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "MessageKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "message-kit"
-  aliases: []
--
-  id: "mic-permission"
-  name: "MicPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "MicPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "mic-permission"
-  aliases: []
--
-  id: "model"
-  name: "Model"
-  swiftpm_product: ""
-  cocoapods_subspec: "Model"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "model"
-  aliases: []
--
-  id: "model-core"
-  name: "ModelCore"
-  swiftpm_product: ""
-  cocoapods_subspec: "ModelCore"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "model-core"
-  aliases: []
--
-  id: "model-legacy-kaka-json"
-  name: "ModelLegacyKakaJSON"
-  swiftpm_product: ""
-  cocoapods_subspec: "ModelLegacyKakaJSON"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "model-legacy-kaka-json"
-  aliases: []
--
-  id: "model-legacy-smart-codable"
-  name: "ModelLegacySmartCodable"
-  swiftpm_product: ""
-  cocoapods_subspec: "ModelLegacySmartCodable"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "model-legacy-smart-codable"
-  aliases: []
--
-  id: "motion"
-  name: "Motion"
-  swiftpm_product: ""
-  cocoapods_subspec: "Motion"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "motion"
-  aliases: []
--
-  id: "motion-permission"
-  name: "MotionPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "MotionPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "motion-permission"
-  aliases: []
--
-  id: "mxmetric-manager-kit"
-  name: "MXMetricManagerKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "MXMetricManagerKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "mxmetric-manager-kit"
-  aliases: []
--
-  id: "net-work"
-  name: "NetWork"
-  swiftpm_product: ""
-  cocoapods_subspec: "NetWork"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "net-work"
-  aliases: []
--
-  id: "network-speed-test"
-  name: "NetworkSpeedTest"
-  swiftpm_product: ""
-  cocoapods_subspec: "NetworkSpeedTest"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "network-speed-test"
-  aliases: []
--
-  id: "nfckit"
-  name: "NFCKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "NFCKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "nfckit"
-  aliases: []
--
-  id: "notification-banner"
-  name: "NotificationBanner"
-  swiftpm_product: ""
-  cocoapods_subspec: "NotificationBanner"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "notification-banner"
-  aliases: []
--
-  id: "notification-permission"
-  name: "NotificationPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "NotificationPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "notification-permission"
-  aliases: []
--
-  id: "notifications"
-  name: "Notifications"
-  swiftpm_product: ""
-  cocoapods_subspec: "Notifications"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "notifications"
-  aliases: []
--
-  id: "osskit-speech"
-  name: "OSSKitSpeech"
-  swiftpm_product: ""
-  cocoapods_subspec: "OSSKitSpeech"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "osskit-speech"
-  aliases: []
--
-  id: "page-control"
-  name: "PageControl"
-  swiftpm_product: ""
-  cocoapods_subspec: "PageControl"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "page-control"
-  aliases: []
--
-  id: "paging-control"
-  name: "PagingControl"
-  swiftpm_product: ""
-  cocoapods_subspec: "PagingControl"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "paging-control"
-  aliases: []
--
-  id: "pdf"
-  name: "PDF"
-  swiftpm_product: ""
-  cocoapods_subspec: "PDF"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "pdf"
-  aliases: []
--
-  id: "picker"
-  name: "Picker"
-  swiftpm_product: ""
-  cocoapods_subspec: "Picker"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "picker"
-  aliases: []
--
-  id: "ping"
-  name: "Ping"
-  swiftpm_product: ""
-  cocoapods_subspec: "Ping"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "ping"
   aliases: []
 -
   id: "poo-tools-all"
@@ -1193,7 +68,7 @@
   id: "poo-tools-banner"
   name: "PooToolsBanner"
   swiftpm_product: "PooToolsBanner"
-  cocoapods_subspec: "Banner"
+  cocoapods_subspec: ""
   source: "PooToolsSource/Banner"
   category: "ui-leaf"
   status: "stable"
@@ -1241,7 +116,7 @@
   id: "poo-tools-check-box"
   name: "PooToolsCheckBox"
   swiftpm_product: "PooToolsCheckBox"
-  cocoapods_subspec: "CheckBox"
+  cocoapods_subspec: ""
   source: "PooToolsSource/CheckBox"
   category: "ui-leaf"
   status: "stable"
@@ -1316,7 +191,7 @@
   id: "poo-tools-code-view"
   name: "PooToolsCodeView"
   swiftpm_product: "PooToolsCodeView"
-  cocoapods_subspec: "CodeView"
+  cocoapods_subspec: ""
   source: "PooToolsSource/CodeView"
   category: "ui-leaf"
   status: "stable"
@@ -1374,21 +249,6 @@
   canonical_slug: "poo-tools-customer-label"
   aliases: []
 -
-  id: "poo-tools-data-encrypt"
-  name: "PooToolsDataEncrypt"
-  swiftpm_product: "PooToolsDataEncrypt"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "poo-tools-data-encrypt"
-  aliases: []
--
   id: "poo-tools-debug"
   name: "PooToolsDEBUG"
   swiftpm_product: "PooToolsDEBUG"
@@ -1417,21 +277,6 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "poo-tools-debugtracking-eyes"
-  aliases: []
--
-  id: "poo-tools-flag"
-  name: "PooToolsFlag"
-  swiftpm_product: "PooToolsFlag"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "poo-tools-flag"
   aliases: []
 -
   id: "poo-tools-guide"
@@ -1509,25 +354,10 @@
   canonical_slug: "poo-tools-hud"
   aliases: []
 -
-  id: "poo-tools-iap"
-  name: "PooToolsIAP"
-  swiftpm_product: "PooToolsIAP"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "poo-tools-iap"
-  aliases: []
--
   id: "poo-tools-image-editor"
   name: "PooToolsImageEditor"
   swiftpm_product: "PooToolsImageEditor"
-  cocoapods_subspec: "ImageEditor"
+  cocoapods_subspec: ""
   source: "PooToolsSource/ImageEditor"
   category: "media-ui"
   status: "stable"
@@ -1577,7 +407,7 @@
   id: "poo-tools-instructions"
   name: "PooToolsInstructions"
   swiftpm_product: "PooToolsInstructions"
-  cocoapods_subspec: "Instructions"
+  cocoapods_subspec: ""
   source: "PooToolsSource/Instructions"
   category: "ui-leaf"
   status: "stable"
@@ -1593,7 +423,7 @@
   id: "poo-tools-key-chain"
   name: "PooToolsKeyChain"
   swiftpm_product: "PooToolsKeyChain"
-  cocoapods_subspec: "KeyChain"
+  cocoapods_subspec: ""
   source: "PooToolsSource/KeyChain"
   category: "foundation-adapter"
   status: "stable"
@@ -1698,7 +528,7 @@
   id: "poo-tools-media-core"
   name: "PooToolsMediaCore"
   swiftpm_product: "PooToolsMediaCore"
-  cocoapods_subspec: "MediaCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsMediaCore"
   category: "media-foundation"
   status: "stable"
@@ -1713,7 +543,7 @@
   id: "poo-tools-media-viewer"
   name: "PooToolsMediaViewer"
   swiftpm_product: "PooToolsMediaViewer"
-  cocoapods_subspec: "MediaViewer"
+  cocoapods_subspec: ""
   source: "PooToolsSource/MediaViewer"
   category: "media-ui"
   status: "stable"
@@ -1760,25 +590,10 @@
   canonical_slug: "poo-tools-motion"
   aliases: []
 -
-  id: "poo-tools-net-work"
-  name: "PooToolsNetWork"
-  swiftpm_product: "PooToolsNetWork"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "poo-tools-net-work"
-  aliases: []
--
   id: "poo-tools-network"
   name: "PooToolsNetwork"
   swiftpm_product: "PooToolsNetwork"
-  cocoapods_subspec: "Network"
+  cocoapods_subspec: ""
   source: "PooToolsSource/NetWork"
   category: "network"
   status: "stable"
@@ -1808,21 +623,6 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "poo-tools-network-speed-test"
-  aliases: []
--
-  id: "poo-tools-notification-banner"
-  name: "PooToolsNotificationBanner"
-  swiftpm_product: "PooToolsNotificationBanner"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "poo-tools-notification-banner"
   aliases: []
 -
   id: "poo-tools-osskit-speech"
@@ -1888,7 +688,7 @@
   id: "poo-tools-phone-info"
   name: "PooToolsPhoneInfo"
   swiftpm_product: "PooToolsPhoneInfo"
-  cocoapods_subspec: "PhoneInfo"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PhoneInfo"
   category: "foundation-adapter"
   status: "stable"
@@ -1903,7 +703,7 @@
   id: "poo-tools-photo-picker"
   name: "PooToolsPhotoPicker"
   swiftpm_product: "PooToolsPhotoPicker"
-  cocoapods_subspec: "PhotoPicker"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PhotoPicker"
   category: "media-ui"
   status: "stable"
@@ -1983,7 +783,7 @@
   id: "poo-tools-rate-view"
   name: "PooToolsRateView"
   swiftpm_product: "PooToolsRateView"
-  cocoapods_subspec: "RateView"
+  cocoapods_subspec: ""
   source: "PooToolsSource/RateView"
   category: "ui-leaf"
   status: "stable"
@@ -2120,7 +920,7 @@
   id: "poo-tools-slider"
   name: "PooToolsSlider"
   swiftpm_product: "PooToolsSlider"
-  cocoapods_subspec: "Slider"
+  cocoapods_subspec: ""
   source: "PooToolsSource/Slider"
   category: "ui-leaf"
   status: "stable"
@@ -2272,7 +1072,7 @@
   id: "poo-tools-video-editor"
   name: "PooToolsVideoEditor"
   swiftpm_product: "PooToolsVideoEditor"
-  cocoapods_subspec: "VideoEditor"
+  cocoapods_subspec: ""
   source: "PooToolsSource/VideoEditor"
   category: "media-ui"
   status: "stable"
@@ -2333,51 +1133,6 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "poo-toolsi-os17-tips"
-  aliases: []
--
-  id: "popover"
-  name: "Popover"
-  swiftpm_product: ""
-  cocoapods_subspec: "Popover"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "popover"
-  aliases: []
--
-  id: "popover-kit"
-  name: "PopoverKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "PopoverKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "popover-kit"
-  aliases: []
--
-  id: "progress-bar"
-  name: "ProgressBar"
-  swiftpm_product: ""
-  cocoapods_subspec: "ProgressBar"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "progress-bar"
   aliases: []
 -
   id: "ptbluetooth-permission"
@@ -2563,7 +1318,7 @@
   id: "ptools-accessibility"
   name: "PToolsAccessibility"
   swiftpm_product: "PToolsAccessibility"
-  cocoapods_subspec: "Accessibility"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAccessibility"
   category: "ui-foundation"
   status: "stable"
@@ -2609,7 +1364,7 @@
   id: "ptools-activities"
   name: "PToolsActivities"
   swiftpm_product: "PToolsActivities"
-  cocoapods_subspec: "Activities"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsActivities"
   category: "p2-extension"
   status: "stable"
@@ -2624,7 +1379,7 @@
   id: "ptools-app-integrity"
   name: "PToolsAppIntegrity"
   swiftpm_product: "PToolsAppIntegrity"
-  cocoapods_subspec: "AppIntegrity"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAppIntegrity"
   category: "application-infrastructure"
   status: "stable"
@@ -2639,7 +1394,7 @@
   id: "ptools-app-intents"
   name: "PToolsAppIntents"
   swiftpm_product: "PToolsAppIntents"
-  cocoapods_subspec: "AppIntents"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAppIntents"
   category: "p2-extension"
   status: "stable"
@@ -2655,7 +1410,7 @@
   id: "ptools-audio"
   name: "PToolsAudio"
   swiftpm_product: "PToolsAudio"
-  cocoapods_subspec: "Audio"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAudio"
   category: "p2-audio"
   status: "stable"
@@ -2671,7 +1426,7 @@
   id: "ptools-auth"
   name: "PToolsAuth"
   swiftpm_product: "PToolsAuth"
-  cocoapods_subspec: "Auth"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAuth"
   category: "application-infrastructure"
   status: "stable"
@@ -2688,7 +1443,7 @@
   id: "ptools-auth-core"
   name: "PToolsAuthCore"
   swiftpm_product: "PToolsAuthCore"
-  cocoapods_subspec: "AuthCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsAuthCore"
   category: "application-infrastructure"
   status: "stable"
@@ -2718,7 +1473,7 @@
   id: "ptools-bluetooth"
   name: "PToolsBluetooth"
   swiftpm_product: "PToolsBluetooth"
-  cocoapods_subspec: "Bluetooth"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsBluetooth"
   category: "system-service"
   status: "stable"
@@ -2733,7 +1488,7 @@
   id: "ptools-configuration"
   name: "PToolsConfiguration"
   swiftpm_product: "PToolsConfiguration"
-  cocoapods_subspec: "Configuration"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsConfiguration"
   category: "p2-configuration"
   status: "stable"
@@ -2780,7 +1535,7 @@
   id: "ptools-content-state"
   name: "PToolsContentState"
   swiftpm_product: "PToolsContentState"
-  cocoapods_subspec: "ContentState"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsContentState"
   category: "ui-foundation"
   status: "stable"
@@ -2797,7 +1552,7 @@
   id: "ptools-core"
   name: "PToolsCore"
   swiftpm_product: "PToolsCore"
-  cocoapods_subspec: "PToolsCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsCore"
   category: "foundation"
   status: "stable"
@@ -2812,7 +1567,7 @@
   id: "ptools-database"
   name: "PToolsDatabase"
   swiftpm_product: "PToolsDatabase"
-  cocoapods_subspec: "Database"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsDatabase"
   category: "application-infrastructure"
   status: "stable"
@@ -2828,7 +1583,7 @@
   id: "ptools-database-core"
   name: "PToolsDatabaseCore"
   swiftpm_product: "PToolsDatabaseCore"
-  cocoapods_subspec: "DatabaseCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsDatabaseCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3068,7 +1823,7 @@
   id: "ptools-documents"
   name: "PToolsDocuments"
   swiftpm_product: "PToolsDocuments"
-  cocoapods_subspec: "Documents"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsDocuments"
   category: "system-service"
   status: "stable"
@@ -3083,7 +1838,7 @@
   id: "ptools-feedback"
   name: "PToolsFeedback"
   swiftpm_product: "PToolsFeedback"
-  cocoapods_subspec: "Feedback"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsFeedback"
   category: "p2-feedback"
   status: "stable"
@@ -3113,7 +1868,7 @@
   id: "ptools-form"
   name: "PToolsForm"
   swiftpm_product: "PToolsForm"
-  cocoapods_subspec: "Form"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsForm"
   category: "ui-components"
   status: "stable"
@@ -3177,7 +1932,7 @@
   id: "ptools-map"
   name: "PToolsMap"
   swiftpm_product: "PToolsMap"
-  cocoapods_subspec: "Map"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsMap"
   category: "application-infrastructure"
   status: "stable"
@@ -3193,7 +1948,7 @@
   id: "ptools-map-core"
   name: "PToolsMapCore"
   swiftpm_product: "PToolsMapCore"
-  cocoapods_subspec: "MapCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsMapCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3223,7 +1978,7 @@
   id: "ptools-model-combine"
   name: "PToolsModelCombine"
   swiftpm_product: "PToolsModelCombine"
-  cocoapods_subspec: "PToolsModelCombine"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsModelCombine"
   category: "model-adapter"
   status: "stable"
@@ -3285,7 +2040,7 @@
   id: "ptools-model-uikit"
   name: "PToolsModelUIKit"
   swiftpm_product: "PToolsModelUIKit"
-  cocoapods_subspec: "PToolsModelUIKit"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsModelUIKit"
   category: "model-adapter"
   status: "stable"
@@ -3333,7 +2088,7 @@
   id: "ptools-observability"
   name: "PToolsObservability"
   swiftpm_product: "PToolsObservability"
-  cocoapods_subspec: "Observability"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsObservability"
   category: "application-infrastructure"
   status: "stable"
@@ -3349,7 +2104,7 @@
   id: "ptools-observability-core"
   name: "PToolsObservabilityCore"
   swiftpm_product: "PToolsObservabilityCore"
-  cocoapods_subspec: "ObservabilityCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsObservabilityCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3364,7 +2119,7 @@
   id: "ptools-overlay"
   name: "PToolsOverlay"
   swiftpm_product: "PToolsOverlay"
-  cocoapods_subspec: "Overlay"
+  cocoapods_subspec: ""
   source: "PooToolsSource/Overlay"
   category: "ui-foundation"
   status: "stable"
@@ -3382,7 +2137,7 @@
   id: "ptools-permission-core"
   name: "PToolsPermissionCore"
   swiftpm_product: "PToolsPermissionCore"
-  cocoapods_subspec: "PToolsPermissionCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsPermissionCore"
   category: "permission-foundation"
   status: "stable"
@@ -3397,7 +2152,7 @@
   id: "ptools-permission-ui"
   name: "PToolsPermissionUI"
   swiftpm_product: "PToolsPermissionUI"
-  cocoapods_subspec: "PToolsPermissionUI"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsPermissionUI"
   category: "permission-ui"
   status: "stable"
@@ -3414,7 +2169,7 @@
   id: "ptools-realtime"
   name: "PToolsRealtime"
   swiftpm_product: "PToolsRealtime"
-  cocoapods_subspec: "Realtime"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsRealtime"
   category: "application-infrastructure"
   status: "stable"
@@ -3431,7 +2186,7 @@
   id: "ptools-realtime-core"
   name: "PToolsRealtimeCore"
   swiftpm_product: "PToolsRealtimeCore"
-  cocoapods_subspec: "RealtimeCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsRealtimeCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3461,7 +2216,7 @@
   id: "ptools-simulation"
   name: "PToolsSimulation"
   swiftpm_product: "PToolsSimulation"
-  cocoapods_subspec: "Simulation"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsSimulation"
   category: "simulation"
   status: "stable"
@@ -3477,7 +2232,7 @@
   id: "ptools-simulation-core"
   name: "PToolsSimulationCore"
   swiftpm_product: "PToolsSimulationCore"
-  cocoapods_subspec: "SimulationCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsSimulationCore"
   category: "simulation"
   status: "stable"
@@ -3522,7 +2277,7 @@
   id: "ptools-storekit"
   name: "PToolsStoreKit"
   swiftpm_product: "PToolsStoreKit"
-  cocoapods_subspec: "StoreKit"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsStoreKit"
   category: "application-infrastructure"
   status: "stable"
@@ -3552,7 +2307,7 @@
   id: "ptools-symbols"
   name: "PToolsSymbols"
   swiftpm_product: "PToolsSymbols"
-  cocoapods_subspec: "Symbols"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsSymbols"
   category: "ui-foundation"
   status: "stable"
@@ -3567,7 +2322,7 @@
   id: "ptools-sync"
   name: "PToolsSync"
   swiftpm_product: "PToolsSync"
-  cocoapods_subspec: "Sync"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsSync"
   category: "application-infrastructure"
   status: "stable"
@@ -3583,7 +2338,7 @@
   id: "ptools-sync-core"
   name: "PToolsSyncCore"
   swiftpm_product: "PToolsSyncCore"
-  cocoapods_subspec: "SyncCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsSyncCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3598,7 +2353,7 @@
   id: "ptools-theme"
   name: "PToolsTheme"
   swiftpm_product: "PToolsTheme"
-  cocoapods_subspec: "Theme"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsTheme"
   category: "ui-foundation"
   status: "stable"
@@ -3614,7 +2369,7 @@
   id: "ptools-transfer"
   name: "PToolsTransfer"
   swiftpm_product: "PToolsTransfer"
-  cocoapods_subspec: "Transfer"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsTransfer"
   category: "application-infrastructure"
   status: "stable"
@@ -3630,7 +2385,7 @@
   id: "ptools-transfer-core"
   name: "PToolsTransferCore"
   swiftpm_product: "PToolsTransferCore"
-  cocoapods_subspec: "TransferCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsTransferCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3645,7 +2400,7 @@
   id: "ptools-uifoundation"
   name: "PToolsUIFoundation"
   swiftpm_product: "PToolsUIFoundation"
-  cocoapods_subspec: "PToolsUIFoundation"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsUIFoundation"
   category: "ui-foundation"
   status: "stable"
@@ -3676,7 +2431,7 @@
   id: "ptools-web"
   name: "PToolsWeb"
   swiftpm_product: "PToolsWeb"
-  cocoapods_subspec: "Web"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsWeb"
   category: "application-infrastructure"
   status: "stable"
@@ -3692,7 +2447,7 @@
   id: "ptools-web-bridge"
   name: "PToolsWebBridge"
   swiftpm_product: "PToolsWebBridge"
-  cocoapods_subspec: "WebBridge"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsWebBridge"
   category: "application-infrastructure"
   status: "stable"
@@ -3708,7 +2463,7 @@
   id: "ptools-web-core"
   name: "PToolsWebCore"
   swiftpm_product: "PToolsWebCore"
-  cocoapods_subspec: "WebCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsWebCore"
   category: "application-infrastructure"
   status: "stable"
@@ -3723,7 +2478,7 @@
   id: "ptools-widget-core"
   name: "PToolsWidgetCore"
   swiftpm_product: "PToolsWidgetCore"
-  cocoapods_subspec: "WidgetCore"
+  cocoapods_subspec: ""
   source: "PooToolsSource/PToolsWidgetCore"
   category: "p2-extension"
   status: "stable"
@@ -3799,430 +2554,10 @@
   canonical_slug: "pttracking-permission"
   aliases: []
 -
-  id: "reminders-permission"
-  name: "RemindersPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "RemindersPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "reminders-permission"
-  aliases: []
--
-  id: "route-core"
-  name: "RouteCore"
-  swiftpm_product: ""
-  cocoapods_subspec: "RouteCore"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "route-core"
-  aliases: []
--
-  id: "router"
-  name: "Router"
-  swiftpm_product: ""
-  cocoapods_subspec: "Router"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "router"
-  aliases: []
--
-  id: "scan-qrcode"
-  name: "ScanQRCode"
-  swiftpm_product: ""
-  cocoapods_subspec: "ScanQRCode"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "scan-qrcode"
-  aliases: []
--
-  id: "scroll-banner"
-  name: "ScrollBanner"
-  swiftpm_product: ""
-  cocoapods_subspec: "ScrollBanner"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "scroll-banner"
-  aliases: []
--
-  id: "search"
-  name: "Search"
-  swiftpm_product: ""
-  cocoapods_subspec: "Search"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "search"
-  aliases: []
--
-  id: "search-bar"
-  name: "SearchBar"
-  swiftpm_product: ""
-  cocoapods_subspec: "SearchBar"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "search-bar"
-  aliases: []
--
-  id: "security"
-  name: "Security"
-  swiftpm_product: ""
-  cocoapods_subspec: "Security"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "security"
-  aliases: []
--
-  id: "security-suite"
-  name: "SecuritySuite"
-  swiftpm_product: ""
-  cocoapods_subspec: "SecuritySuite"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "security-suite"
-  aliases: []
--
-  id: "segmented"
-  name: "Segmented"
-  swiftpm_product: ""
-  cocoapods_subspec: "Segmented"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "segmented"
-  aliases: []
--
-  id: "share"
-  name: "Share"
-  swiftpm_product: ""
-  cocoapods_subspec: "Share"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "share"
-  aliases: []
--
-  id: "siri-permission"
-  name: "SiriPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "SiriPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "siri-permission"
-  aliases: []
--
-  id: "smart-screenshot"
-  name: "SmartScreenshot"
-  swiftpm_product: ""
-  cocoapods_subspec: "SmartScreenshot"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "smart-screenshot"
-  aliases: []
--
-  id: "socket-kit"
-  name: "SocketKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "SocketKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "socket-kit"
-  aliases: []
--
-  id: "speech-recognizer-permission"
-  name: "SpeechRecognizerPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "SpeechRecognizerPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "speech-recognizer-permission"
-  aliases: []
--
-  id: "speed-panel"
-  name: "SpeedPanel"
-  swiftpm_product: ""
-  cocoapods_subspec: "SpeedPanel"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "speed-panel"
-  aliases: []
--
-  id: "split-view"
-  name: "SplitView"
-  swiftpm_product: ""
-  cocoapods_subspec: "SplitView"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "split-view"
-  aliases: []
--
-  id: "step-count"
-  name: "StepCount"
-  swiftpm_product: ""
-  cocoapods_subspec: "StepCount"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "step-count"
-  aliases: []
--
-  id: "stepper"
-  name: "Stepper"
-  swiftpm_product: ""
-  cocoapods_subspec: "Stepper"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "stepper"
-  aliases: []
--
-  id: "storage"
-  name: "Storage"
-  swiftpm_product: ""
-  cocoapods_subspec: "Storage"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "storage"
-  aliases: []
--
-  id: "storage-core"
-  name: "StorageCore"
-  swiftpm_product: ""
-  cocoapods_subspec: "StorageCore"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "storage-core"
-  aliases: []
--
-  id: "svg"
-  name: "SVG"
-  swiftpm_product: ""
-  cocoapods_subspec: "SVG"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "svg"
-  aliases: []
--
-  id: "svga"
-  name: "SVGA"
-  swiftpm_product: ""
-  cocoapods_subspec: "SVGA"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "svga"
-  aliases: []
--
-  id: "tabbar"
-  name: "Tabbar"
-  swiftpm_product: "PooToolsTabbar"
-  cocoapods_subspec: "Tabbar"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "tabbar"
-  aliases: []
--
-  id: "telephony"
-  name: "Telephony"
-  swiftpm_product: ""
-  cocoapods_subspec: "Telephony"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "telephony"
-  aliases: []
--
-  id: "tips-view"
-  name: "TipsView"
-  swiftpm_product: ""
-  cocoapods_subspec: "TipsView"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "tips-view"
-  aliases: []
--
-  id: "tracking-permission"
-  name: "TrackingPermission"
-  swiftpm_product: ""
-  cocoapods_subspec: "TrackingPermission"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "tracking-permission"
-  aliases: []
--
-  id: "variant-core"
-  name: "VariantCore"
-  swiftpm_product: ""
-  cocoapods_subspec: "VariantCore"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "variant-core"
-  aliases: []
--
   id: "video-cache"
   name: "PooToolsVideoCache"
   swiftpm_product: "PooToolsVideoCache"
-  cocoapods_subspec: "VideoCache"
+  cocoapods_subspec: ""
   source: "PooToolsSource/Base"
   category: "compatibility"
   status: "stable"
@@ -4235,25 +2570,10 @@
   canonical_slug: "video-cache"
   aliases: []
 -
-  id: "vision"
-  name: "Vision"
-  swiftpm_product: ""
-  cocoapods_subspec: "Vision"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "vision"
-  aliases: []
--
   id: "webkit"
   name: "PooToolsWebKit"
   swiftpm_product: "PooToolsWebKit"
-  cocoapods_subspec: "WebKit"
+  cocoapods_subspec: ""
   source: "PooToolsSource/WebKit"
   category: "compatibility"
   status: "stable"
@@ -4264,34 +2584,4 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "webkit"
-  aliases: []
--
-  id: "whats-news-kit"
-  name: "WhatsNewsKit"
-  swiftpm_product: ""
-  cocoapods_subspec: "WhatsNewsKit"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "whats-news-kit"
-  aliases: []
--
-  id: "zip-archive"
-  name: "ZipArchive"
-  swiftpm_product: ""
-  cocoapods_subspec: "ZipArchive"
-  source: ""
-  category: "compatibility"
-  status: "compatibility"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "zip-archive"
   aliases: []

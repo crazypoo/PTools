@@ -60,24 +60,6 @@ public let allSmallDevices: [PTDeviceModel] = [
     "iphone-12-mini", "iphone-13-mini", "iphone-14", "iphone-15", "iphone-16", "iphone-17", "iphone-16e"
 ].map { PTDeviceModel($0) }
 
-// English: Deprecated aliases preserve the 5.x migration window without duplicating storage.
-// Español: Los alias obsoletos conservan la ventana de migración 5.x sin duplicar el almacenamiento.
-// 中文：弃用别名保留 5.x 迁移窗口，同时不重复存储。
-@available(*, deprecated, renamed: "deviceInfo")
-public let Gobal_device_info = deviceInfo
-@available(*, deprecated, renamed: "deviceIsSimulator")
-public let Gobal_device_isSimulator = deviceIsSimulator
-@available(*, deprecated, renamed: "allIPadDevices")
-public let Gobal_group_of_all_iPad = allIPadDevices
-@available(*, deprecated, renamed: "allPlusDevices")
-public let Gobal_group_of_all_plus_device = allPlusDevices
-@available(*, deprecated, renamed: "allProDevices")
-public let Gobal_group_of_all_pro_device = allProDevices
-@available(*, deprecated, renamed: "allSensorHousingDevices")
-public let Gobal_group_of_all_X_device = allSensorHousingDevices
-@available(*, deprecated, renamed: "allSmallDevices")
-public let Gobal_group_of_all_small_device = allSmallDevices
-
 public var isXModel: Bool {
     return deviceInfo.isFaceIDCapable
 }

@@ -11,7 +11,7 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 基础边界，其他功能按需安装。
 
 PTools 支持中文、粤语、英文和西班牙语资源。当前开发代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION` 和正式 Git tag 为准；当前开发基线为 `6.0.0-dev`，真机/宿主回归与发布证据完成前不创建正式 tag。
+以 `VERSION` 和正式 Git tag 为准；当前迁移目标为 `6.0.0`，真机/宿主回归与发布证据仍由 Jax 验收。
 
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 
@@ -342,7 +342,7 @@ final class ExampleSearchViewController: PTSearchViewController<String> {
 ### Network
 
 新代码使用 `PTNetworkRequest` 与 `PTNetworkExecutor`，普通参数、Body、上传、下载、取消、缓存、
-重试、去重和认证刷新统一由 Network 请求管线处理。动态 `Any` 与 KakaJSON 入口仅作为兼容层保留。
+重试、去重和认证刷新统一由 Network 请求管线处理。新代码必须使用类型化入口；动态 `Any` 与 KakaJSON 只存在于显式 opt-in 的 legacy adapter product，不是 6.0 默认公共入口。
 
 ### SF Symbols
 
@@ -353,9 +353,9 @@ Core 使用 `PToolsSymbols` 提供类型化 SF Symbols、别名、回退和可�
 
 ### Socket / Security
 
-新 WebSocket 代码使用 actor 隔离的 `PTWebSocketClient`；旧 `PTSocketManager` 和 SocketRocket
-入口继续作为 5.x 兼容层。新安全代码使用 `PTSecurity` 的 CryptoKit/Security.framework 入口；
-旧 DataEncrypt、KeyChain 和 SecuritySuite API 保持兼容，不把第三方类型暴露到新入口。
+新 WebSocket 代码使用 actor 隔离的 `PTWebSocketClient`；`PTSocketManager`、旧 DataEncrypt
+和其他已退休的 5.x 入口不再属于 6.0 公共 API。新安全代码使用 `PTSecurity` 的
+CryptoKit/Security.framework 入口，不把第三方类型暴露到新入口。
 
 ### Debug
 

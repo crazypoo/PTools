@@ -186,7 +186,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         updateResourceState(.idle)
         expirationTask?.cancel()
         expirationTask = nil
-        waitImageView.removeTargerAndAction()
+        waitImageView.removeTargetAndAction()
         waitImageView.layer.removeAllAnimations()
         waitImageView.isHidden = true
         waitImageView.isUserInteractionEnabled = false
@@ -233,7 +233,7 @@ open class PTChatBaseCell: PTBaseNormalCell {
         outputModel = cellModel
         bindLifecycle(cellModel)
         setupUIWithModel(cellModel: cellModel)
-        waitImageView.removeTargerAndAction()
+        waitImageView.removeTargetAndAction()
         waitImageView.addActionHandlers { [weak self] sender in
             self?.sendMessageError?(cellModel)
         }

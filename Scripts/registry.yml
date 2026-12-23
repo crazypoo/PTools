@@ -87,8 +87,8 @@ scripts:
     category: gate
     owner: font
     status: active
-  - id: governance.deprecated_freeze
-    path: Scripts/Governance/validate_deprecated_freeze.py
+  - id: governance.pt6_v3_contract
+    path: Scripts/CI/validate_pt6_v3_contract.py
     category: governance
     owner: release
     status: active

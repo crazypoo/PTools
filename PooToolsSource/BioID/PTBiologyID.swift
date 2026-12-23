@@ -10,7 +10,7 @@ import UIKit
 import LocalAuthentication
 import Security
 #if SWIFT_PACKAGE
-import PooToolsKeyChain
+import PooToolsSecurity
 import ptools
 #endif
 
@@ -132,44 +132,57 @@ public class PTBiometricsManager: NSObject {
 
     // MARK: - 🌟 5. 钥匙串操作 (Async / Await + 脱离主线程防卡顿)
     public func saveAccount(_ reason: String = "保存账号密码需要验证", account: String, password: String) async -> Bool {
-        guard let _ = password.data(using: .utf8) else { return false }
-        let context = LAContext()
-        context.localizedReason = reason
-        let accessControl = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, .userPresence, nil)
-        
-        // English: Keep LAContext and its Keychain access on MainActor; they are not Sendable system objects.
-        // Español: Mantiene LAContext y el acceso al Keychain en MainActor; son objetos del sistema no Sendable.
-        // 中文：LAContext 与 Keychain 访问保持在 MainActor，因为它们是不可跨 actor 传递的系统对象。
-        return PTKeyChain.saveAccountInfo(
-            service: kBiometryService.nsString,
-            account: account.nsString,
-            password: password.nsString,
-            context: context,
-            accessControl: accessControl
-        )
+        guard let data = password.data(using: .utf8), !account.isEmpty else { return false }
+        let options = PTKeychainOptions(service: kBiometryService,
+                                        account: account,
+                                        accessibility: .whenPasscodeSetThisDeviceOnly,
+                                        requiresBiometry: true)
+        do {
+            try PTSecurity.save(data, options: options)
+            return true
+        } catch {
+            return false
+        }
     }
 
     public func readPassword(for account: String, reason: String = "需要验证才能读取密码") async -> String? {
-        let context = LAContext()
-        context.localizedReason = reason
-
-        // English: Do not capture LAContext in an unstructured detached task; keep its lifetime actor-bound.
-        // Español: No captura LAContext en una tarea detached no estructurada; conserva su ciclo de vida en el actor.
-        // 中文：不要在非结构化 detached 任务中捕获 LAContext，让它的生命周期保持在 actor 内。
-        return PTKeyChain.getPassword(service: kBiometryService.nsString,
-                                      account: account.nsString,
-                                      context: context)
+        guard !account.isEmpty else { return nil }
+        let options = PTKeychainOptions(service: kBiometryService,
+                                        account: account,
+                                        accessibility: .whenPasscodeSetThisDeviceOnly,
+                                        requiresBiometry: true)
+        do {
+            let data = try PTSecurity.read(options: options)
+            return String(data: data, encoding: .utf8)
+        } catch {
+            return nil
+        }
     }
 
-    // MARK: - 6. 适配基于闭包的旧方法 (withCheckedContinuation)
+    // MARK: - 6. Delete protected credentials
     public func deleteBiometryID(account: String? = nil) async -> PTBiologyVerifyStatus {
-        // English: Bridge the legacy callback without creating an extra global-queue hop.
-        // Español: Puentea el callback heredado sin crear un salto adicional a una cola global.
-        // 中文：桥接旧回调时不再额外跳转到全局队列。
-        return await withCheckedContinuation { continuation in
-            PTKeyChain.deleteAccountInfo(service: kBiometryService.nsString, account: (account ?? "").nsString) { _, status in
-                continuation.resume(returning: status)
+        do {
+            if let account, !account.isEmpty {
+                let options = PTKeychainOptions(service: kBiometryService,
+                                                account: account,
+                                                accessibility: .whenPasscodeSetThisDeviceOnly,
+                                                requiresBiometry: false)
+                try PTSecurity.delete(options: options)
+            } else {
+                try PTSecurity.deleteAll(service: kBiometryService)
             }
+            return .passwordKilled
+        } catch let error as PTSecurityError {
+            switch error {
+            case .itemNotFound:
+                return .itemNotFound
+            case .authenticationRequired:
+                return .keyboardTouchID
+            default:
+                return .unknown
+            }
+        } catch {
+            return .unknown
         }
     }
 }

@@ -107,7 +107,7 @@ Prefiere los servicios y adapters canónicos de PTools en lugar de crear cachés
 
 ## 19. Migración
 
-Los wrappers de compatibilidad siguen disponibles durante 5.x. El código nuevo debe usar la entrada canónica del registro.
+PTools 6.0 no conserva wrappers de compatibilidad deprecated. El código nuevo debe usar la entrada canónica del registro.
 
 ## 20. Solución de problemas
 
@@ -120,7 +120,3 @@ Consulta el proyecto Example y el registro de tests para cobertura ejecutable. L
 ## 22. Documentación relacionada
 
 [Índice de documentación](../../index/README.es.md) · [Arquitectura](../../architecture/ARCHITECTURE.md) · [Calidad](../../maintainers/QUALITY.md)
-
-## API de recibos de lectura y estado de MessageKit
-
-Se mantienen `PTChatConfig.share`, `chatDataArr`, `isRead` y `viewReloadData`. La presentación heredada es predeterminada; `outgoingOnly` y `lastOutgoingOnly` habilitan el modo moderno. Unknown no significa no leído y Arrived es confirmación de envío, no prueba de entrega o lectura. `applyReadReceipts` devuelve identificadores cambiados, sin cambios, ausentes, ambiguos y no elegibles; autenticación, transporte, persistencia y reconciliación pertenecen al host.

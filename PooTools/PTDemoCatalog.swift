@@ -4,8 +4,55 @@
 
 import UIKit
 import ptools
-import PooTools
+import PooToolsBanner
+import PooToolsCheckBox
+import PooToolsCheckDirtyWord
+import PooToolsCountry
+import PooToolsImageEditor
+import PooToolsInput
+import PooToolsKeyChain
+import PooToolsMediaViewer
+import PooToolsPhotoPicker
+import PooToolsNetwork
+import PooToolsNetworkSpeedTest
+import PooToolsPageControl
+import PooToolsPing
+import PooToolsRouter
+import PooToolsSearchBar
+import PooToolsDEBUG
+import PToolsAcknowledgements
+import PToolsAcknowledgementsCore
+import PToolsAppIntegrity
+import PToolsAuth
+import PToolsAuthCore
+import PToolsConfiguration
+import PToolsDatabase
+import PToolsDatabaseCore
+import PToolsDebugInspectorLegacyUI
+import PToolsMap
+import PToolsMapCore
+import PToolsModelCore
+import PToolsObservability
+import PToolsObservabilityCore
+import PToolsRealtimeCore
+import PToolsStoreKit
+import PToolsSync
+import PToolsSyncCore
+import PToolsTransferCore
+import PToolsUIFoundation
+import PToolsWebCore
 import SnapKit
+import PooToolsHeartRate
+import PooToolsCircle
+import PooToolsChinesePinyin
+
+private extension Result where Failure == PTKeychainError {
+    var isSuccessForDemo: Bool {
+        if case .success = self { return true }
+        return false
+    }
+}
+
 #if canImport(PToolsAccessibility)
 import PToolsAccessibility
 #endif
@@ -280,7 +327,7 @@ enum PTDemoRegistry {
         make("duo.picker-permission-system", "PooToolsPhotoPicker", "Duo · Picker / Permission / System", .permissionsDevice, .interactive, .push, .runnable, [.photoLibrary], tags: ["iphone-duo", "picker", "permission", "system"]),
         make("duo.debug-overlay-guide", "PooToolsDEBUG", "Duo · Debug Overlay / Guide", .debugDiagnostics, .interactive, .push, .runnable, tags: ["iphone-duo", "debug", "overlay", "guide"]),
         make("duo.rtl-dynamic-type", "PToolsUIFoundation", "Duo · RTL / Dynamic Type", .themeAccessibility, .interactive, .push, .runnable, tags: ["iphone-duo", "rtl", "dynamic-type", "voiceover"]),
-        make("security.encryption", "PooToolsDataEncrypt", "Encryption", .securityPrivacy, .interactive, .sheet, .runnable, legacy: "Encryption", tags: ["crypto"]),
+        make("security.encryption", "PooToolsSecurity", "Encryption", .securityPrivacy, .interactive, .sheet, .runnable, legacy: "Encryption", tags: ["crypto"]),
         make("network.speed-test", "PooToolsNetworkSpeedTest", "Network Speed Test", .networkConnectivity, .interactive, .push, .runnable, legacy: "NetworkSpeedTest", tags: ["network", "speed", "endpoint"]),
         make("network.ping", "PooToolsPing", "Ping Session", .networkConnectivity, .interactive, .push, .runnable, legacy: "PingSession", tags: ["network", "ping", "state-machine"]),
         make("device.heart-rate", "PooToolsHeartRate", "Heart Rate", .permissionsDevice, .hostRequired, .fullScreen, .physicalDeviceRequired, [.camera, .physicalDevice], legacy: "HeartRate", tags: ["camera", "health", "runtime-safety"]),
@@ -3424,6 +3471,11 @@ final class PTMissingModuleDemoViewController: UIViewController {
     private var monitoringTask: Task<Void, Never>?
     // Keep all demo credentials isolated from application and production KeyChain entries.
     private let demoKeychainService = "com.ptools.example.keychain." + UUID().uuidString
+    private let demoKeychainAccount = "demo-account"
+
+    private var demoKeychainQuery: PTKeychainQuery {
+        PTKeychainQuery(service: demoKeychainService, account: demoKeychainAccount)
+    }
 
     init(demoID: String) {
         self.demoID = demoID
@@ -3504,7 +3556,7 @@ final class PTMissingModuleDemoViewController: UIViewController {
 
     deinit {
         // Delete only this controller instance's temporary service, never user keys.
-        PTKeyChain.deleteAccountInfo(service: demoKeychainService as NSString, account: nil, handle: nil)
+        _ = PTKeychainService.shared.removeAll(service: demoKeychainService)
     }
 
     private func show(_ text: String) {
@@ -3795,23 +3847,25 @@ final class PTMissingModuleDemoViewController: UIViewController {
     }
 
     private func configureKeychain() {
-        let account: NSString = "demo-account"
-        let password: NSString = "example-only-secret"
         addButton("Save temporary entry") { [weak self] in
             guard let self else { return }
-            let saved = PTKeyChain.saveAccountInfo(service: self.demoKeychainService as NSString, account: account, password: password)
-            self.show("Save success: \(saved)")
+            let result = PTKeychainService.shared.set(Data("example-only-secret".utf8), for: self.demoKeychainQuery)
+            self.show("Save success: \(result.isSuccessForDemo)")
         }
         addButton("Read entry (redacted)") { [weak self] in
             guard let self else { return }
-            let stored = PTKeyChain.getPassword(service: self.demoKeychainService as NSString, account: account)
-            self.show(stored == nil ? "No entry" : "Entry found (value redacted)")
+            let result = PTKeychainService.shared.data(for: self.demoKeychainQuery)
+            switch result {
+            case .success(let data):
+                self.show(data == nil ? "No entry" : "Entry found (value redacted)")
+            case .failure(let error):
+                self.show("Read failed: \(error)")
+            }
         }
         addButton("Delete temporary entry") { [weak self] in
             guard let self else { return }
-            PTKeyChain.deleteAccountInfo(service: self.demoKeychainService as NSString, account: account) { [weak self] success, status in
-                self?.show("Delete: \(success) · \(status)")
-            }
+            let result = PTKeychainService.shared.remove(self.demoKeychainQuery)
+            self.show("Delete: \(result.isSuccessForDemo)")
         }
     }
 

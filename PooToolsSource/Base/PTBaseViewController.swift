@@ -228,14 +228,6 @@ open class PTBaseViewController: UIViewController, PTNavigationConfigurable, PTA
 
     open func viewControllerOrientation(_ orientationMask: UIInterfaceOrientationMask) {}
     
-    // English: Keep this deprecated wrapper for source compatibility; URL parsing belongs to the Foundation core.
-    // Español: Conserva este wrapper obsoleto por compatibilidad; el análisis URL pertenece al núcleo Foundation.
-    // 中文：保留此弃用包装器以兼容旧代码；URL 解析统一归属 Foundation 核心。
-    @available(*, deprecated, message: "Use URL.pt_queryParameters or PTURLParser.queryParameters(from:)")
-    public func parseURLParameters(url: URL) -> [String: String]? {
-        PTURLParser.queryParameters(from: url)
-    }
-        
     // MARK: - 公共 API（子类/外部可调用）
     open func setCustomBackButton(image: UIImage?,
                                   backgroundColor: UIColor = .clear,

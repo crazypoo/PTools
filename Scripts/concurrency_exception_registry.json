@@ -228,6 +228,17 @@
       "removeIn": null
     },
     {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "symbol": "PTStudioCertificatePinDelegate",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Reference type with shared transport, cache, socket or speech state",
+      "reason": "The certificate-pinning URLSession delegate owns immutable pin data and synchronizes delegate decisions through its lock.",
+      "protection": "The delegate is retained by URLSession, and all mutable callback state is protected by the instance lock.",
+      "owner": "DebugStudioBridge",
+      "replacementPlan": "Replace the delegate boundary with an actor-aware URLSession authentication adapter when the SDK exposes an equivalent async challenge API.",
+      "removeIn": "6.0.0"
+    },
+    {
       "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
       "symbol": "MainThreadAsyncOperation",
       "category": "SYSTEM_WRAPPER",
@@ -343,17 +354,6 @@
       "category": "LOCK_PROTECTED",
       "systemType": "Reference type with shared transport, cache, socket or speech state",
       "reason": "Audited compatibility boundary for Network; mutable state is not treated as implicitly safe.",
-      "protection": "Every mutable field crossing an isolation boundary is accessed through the type's lock or serial queue.",
-      "owner": "NetWork",
-      "replacementPlan": "Move shared state to an actor or an immutable instance configuration during the 5.x migration window.",
-      "removeIn": "6.0.0"
-    },
-    {
-      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
-      "symbol": "PTLegacyModelTypeBox",
-      "category": "LOCK_PROTECTED",
-      "systemType": "Reference type with shared transport, cache, socket or speech state",
-      "reason": "Audited compatibility boundary for PTLegacyModelTypeBox; mutable state is not treated as implicitly safe.",
       "protection": "Every mutable field crossing an isolation boundary is accessed through the type's lock or serial queue.",
       "owner": "NetWork",
       "replacementPlan": "Move shared state to an actor or an immutable instance configuration during the 5.x migration window.",
@@ -577,6 +577,17 @@
       "protection": "The wrapper owns only the framework object crossing the callback boundary; mutable state stays local to the framework queue or an explicit lock.",
       "owner": "Vision",
       "replacementPlan": "Replace the wrapper with a framework snapshot or actor-backed adapter when the minimum deployment and SDK APIs allow it.",
+      "removeIn": null
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "symbol": "PTVisionCGImageBox",
+      "category": "SYSTEM_WRAPPER",
+      "systemType": "PhotoKit, AVFoundation, Vision, CoreNFC, URLProtocol or Operation framework object",
+      "reason": "The Vision worker receives an immutable CGImage snapshot through a narrow unchecked Sendable box.",
+      "protection": "The box contains only the system-owned image and is consumed inside the Vision worker without mutable shared state.",
+      "owner": "Vision",
+      "replacementPlan": "Remove the box when the Vision request path can accept a native Sendable image snapshot.",
       "removeIn": null
     },
     {

@@ -301,32 +301,6 @@ public class PTNetworkSpeedTestFunction: NSObject {
         }
     }
 
-    // English: Keep the old URLSession delegate-shaped callbacks as inert compatibility hooks.
-    // Español: Conserva las devoluciones con forma de delegado URLSession como hooks de compatibilidad inertes.
-    // 中文：保留旧的 URLSession 委托回调形状，作为不改变新 actor 流程的兼容钩子。
-    @available(*, deprecated, message: "Use PTNetworkSpeedTester and its typed AsyncThrowingStream instead.")
-    public func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {
-        _ = session
-        _ = task
-        _ = metrics
-    }
-
-    @available(*, deprecated, message: "Use PTNetworkSpeedTester and its typed progress snapshots instead.")
-    public func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-        _ = session
-        _ = dataTask
-        _ = data
-    }
-
-    @available(*, deprecated, message: "Use PTNetworkSpeedTester and its typed progress snapshots instead.")
-    public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
-        _ = session
-        _ = task
-        _ = bytesSent
-        _ = totalBytesSent
-        _ = totalBytesExpectedToSend
-    }
-
     private func consume(_ snapshot: PTNetworkSpeedSnapshot) {
         switch snapshot.phase {
         case .latency:

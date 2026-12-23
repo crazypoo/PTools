@@ -173,15 +173,3 @@ public struct PTBaseStructModel<T> {
 extension PTBaseStructModel: Sendable where T: Sendable {}
 
 public typealias PTLegacyStructModel = PTBaseStructModel<Any>
-
-// English: Keep this compatibility box out of the UI and network layers.
-// Español: Mantiene esta caja de compatibilidad fuera de las capas UI y de red.
-// 中文：让这个兼容包装器不进入 UI 和网络层。
-@available(*, deprecated, message: "Use a concrete Sendable value instead of boxing a metatype")
-public struct PTSendableTypeBox<T: Sendable>: Sendable {
-    public let type: T?
-
-    public init(_ type: T?) {
-        self.type = type
-    }
-}

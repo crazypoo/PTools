@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "37D6F55C7252FD5E965B26D2"
+               BlueprintIdentifier = "A45BD49A0E5BC693362BBA71"
                BuildableName = "SPMConsumer_PToolsWebBridge.app"
                BlueprintName = "SPMConsumer_PToolsWebBridge"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "37D6F55C7252FD5E965B26D2"
+            BlueprintIdentifier = "A45BD49A0E5BC693362BBA71"
             BuildableName = "SPMConsumer_PToolsWebBridge.app"
             BlueprintName = "SPMConsumer_PToolsWebBridge"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "37D6F55C7252FD5E965B26D2"
+            BlueprintIdentifier = "A45BD49A0E5BC693362BBA71"
             BuildableName = "SPMConsumer_PToolsWebBridge.app"
             BlueprintName = "SPMConsumer_PToolsWebBridge"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "37D6F55C7252FD5E965B26D2"
+            BlueprintIdentifier = "A45BD49A0E5BC693362BBA71"
             BuildableName = "SPMConsumer_PToolsWebBridge.app"
             BlueprintName = "SPMConsumer_PToolsWebBridge"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

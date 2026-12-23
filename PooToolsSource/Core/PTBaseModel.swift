@@ -41,28 +41,3 @@ public protocol PTCodableModelProtocol: Codable, Sendable {}
 public struct PTDummyModel: PTCodableModelProtocol, Sendable {
     public init() {}
 }
-
-// 🌟 兼容旧版同时承担解析和列表 Diffable 身份的协议。
-// Compatibilidad con el protocolo antiguo que mezclaba解析 y la identidad Diffable de listas.
-// 兼容旧版同时承担解析能力和列表 Diffable 身份的协议。
-@available(*, deprecated, message: "Use PTCodableModelProtocol for network models and PTDiffableModel with a stored diffId for list models")
-public protocol PTModelProtocol: PTCodableModelProtocol, PTDiffableModel {}
-
-@available(*, deprecated, message: "Use PTCodableModelProtocol for network models and PTDiffableModel with a stored diffId for list models")
-public extension PTModelProtocol {
-    var diffId: String {
-        // Class instances have a stable identity; legacy value types use their reflected value.
-        // Las instancias de clase tienen una identidad estable; los valores heredados usan su reflejo.
-        // 类实例使用稳定对象身份；旧值类型使用反射值作为兼容回退。
-        if Mirror(reflecting: self).displayStyle == .class {
-            return "\(type(of: self))-\(ObjectIdentifier(self as AnyObject))"
-        }
-        return "\(type(of: self))-\(String(reflecting: self))"
-    }
-    
-    var diffHash: Int {
-        return 0
-    }
-    
-    func didFinishMapping() {}
-}

@@ -517,34 +517,6 @@ public class PTMainSegmentCell: UICollectionViewCell {
         indicatorContentFrame = contentStack.convert(contentFrame, to: self)
     }
 
-    /// English: Compatibility entry for callers that still build the legacy model.
-    /// Español: Entrada de compatibilidad para llamadas que todavía crean el modelo antiguo.
-    /// 中文：兼容仍然使用旧模型的调用方。
-    @available(*, deprecated, message: "Use configure(item:style:selected:) instead.")
-    public func reloadData(model: PTMainSegmentModel, selected: Bool) {
-        let content: PTSegmentContent
-        switch model.onlyShowTitle ?? .OnlyTitle(type: .Normal) {
-        case .OnlyImage:
-            content = URL(string: model.imageURL).map { .imageSource(.url($0)) } ?? .title(model.title)
-        case .ImageTitle:
-            if let url = URL(string: model.imageURL), !model.imageURL.isEmpty {
-                content = .titleImageSource(title: model.title, source: .url(url), placement: .leading)
-            } else {
-                content = .title(model.title)
-            }
-        case .OnlyTitle:
-            content = .title(model.title)
-        }
-        configure(item: PTSegmentItem(id: model.index, content: content),
-                  style: PTSegmentStyle(normalFont: model.titleNormalFont,
-                                        selectedFont: model.titleSelectedFont,
-                                        normalColor: model.titleNormalColor,
-                                        selectedColor: model.titleSelectedColor,
-                                        itemHeight: 44,
-                                        itemWidths: [model.itemWidth]),
-                  selected: selected)
-    }
-
     open override func prepareForReuse() {
         super.prepareForReuse()
         imageTask?.cancel()

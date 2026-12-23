@@ -159,14 +159,6 @@ public class PTSignView: UIView {
         }
     }
 
-    // English: Preserve the historical no-argument entry point for 5.x callers.
-    // Español: Conserva la entrada histórica sin argumentos para los clientes de 5.x.
-    // 中文：保留 5.x 调用方使用的无参数历史入口。
-    @available(*, deprecated, message: "Use showView(in:) to provide an explicit host view when possible.")
-    public func showView() {
-        showView(in: nil)
-    }
-    
     public func viewDismiss() {
         removeFromSuperview()
         dismissBlock?()

@@ -358,7 +358,7 @@ public class PTChatView: UIView {
             if let tap = gestures.first as? UITapGestureRecognizer { tap.require(toFail: longTap) }
             cell.replaceMessageGestures(gestures)
 
-            cell.userIcon.removeTargerAndAction()
+            cell.userIcon.removeTargetAndAction()
             cell.userIcon.addActionHandlers { [weak self] _ in
                 guard let self, let current = self.currentIndexPath(for: cellModel) else { return }
                 self.userIconTapHandler?(cellModel, current)

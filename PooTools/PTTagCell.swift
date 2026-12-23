@@ -9,7 +9,6 @@
 import UIKit
 import SnapKit
 import ptools
-import PooTools
 
 class PTTagCell: PTBaseNormalCell {
     static let ID = "PTTagCell"

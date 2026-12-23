@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PToolsApplicationLinks"
-cocoapods_subspec: "ApplicationLinks"
+cocoapods_subspec: "null"
 source: "PooToolsSource/PToolsAppz"
 category: "application-integration"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PToolsApplicationLinks
 CocoaPods：
 
 ```ruby
-pod 'PooTools/ApplicationLinks'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. 导入
@@ -107,7 +107,7 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 ## 19. 迁移
 
-5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。
+PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。
 
 ## 20. 问题排查
 
@@ -120,7 +120,3 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
-
-## 模块专属契约
-
-该模块用 Foundation-first 实现替代原第三方 Appz runtime。内置目录包含吸收的 172 个应用描述器；使用 `PTApplicationCatalog.all`、`PTApplicationCatalog.descriptor(identifier:)`、`PTApplicationPath`、`PTApplicationLinkRequest`、`PTApplicationLinkRouter` 和 `Applications.<Name>.Action` 类型化 Action。旧的 `ApplicationCaller` 仅作为源码别名保留，`PooTools/Appz` 不再提供。

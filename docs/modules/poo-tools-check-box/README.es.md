@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsCheckBox"
-cocoapods_subspec: "CheckBox"
+cocoapods_subspec: "null"
 source: "PooToolsSource/CheckBox"
 category: "ui-leaf"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsCheckBox
 CocoaPods:
 
 ```ruby
-pod 'PooTools/CheckBox'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Importación
@@ -107,7 +107,7 @@ Prefiere los servicios y adapters canónicos de PTools en lugar de crear cachés
 
 ## 19. Migración
 
-Los wrappers de compatibilidad siguen disponibles durante 5.x. El código nuevo debe usar la entrada canónica del registro.
+PTools 6.0 no conserva wrappers de compatibilidad deprecated. El código nuevo debe usar la entrada canónica del registro.
 
 ## 20. Solución de problemas
 

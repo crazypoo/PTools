@@ -80,8 +80,8 @@ actor 合并，避免并发 401 产生刷新风暴。
 ## 6.1 Socket / Security Boundary
 
 新 WebSocket 入口是 actor 隔离的 `PTWebSocketClient`，只交换 `PTWebSocketMessage`、状态和配置值；
-`PTSocketManager` 与 SocketRocket 仅作为兼容适配层保留。连接状态、发送队列、心跳、路径变化和前后台
-生命周期由客户端统一管理。
+6.0 已移除 `PTSocketManager` 和 SocketRocket 兼容适配层。连接状态、发送队列、心跳、路径变化和前后台
+生命周期由 `PTWebSocketClient` actor 统一管理。
 
 新安全入口是 `PTSecurity`，只暴露 Foundation、CryptoKit 和 Security.framework 可表达的值类型；
 Keychain accessibility、生物识别项目、AES-GCM、HMAC、摘要、P-256 签名和验签不把 CryptoSwift、

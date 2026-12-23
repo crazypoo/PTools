@@ -20,9 +20,6 @@ import PToolsCore
 #if canImport(PooToolsInput)
 import PooToolsInput
 #endif
-#if canImport(PooTools)
-import PooTools
-#endif
 #if canImport(PooToolsPicker)
 import PooToolsPicker
 #endif
@@ -108,7 +105,7 @@ open class PTFormRendererBase: PTFormFieldRenderer {
     }
 
     internal func makeTextField() -> UITextField {
-#if canImport(PooToolsInput) || canImport(PooTools)
+#if canImport(PooToolsInput)
         PTTextField()
 #else
         UITextField()
@@ -196,13 +193,13 @@ public final class PTFormToggleRenderer: PTFormRendererBase {
     public init() { super.init(kind: .toggle) }
     public override func makeView(for field: PTFormField,
                                   onChange: @escaping @MainActor @Sendable (PTFormValue) -> Void) -> UIView {
-#if SWIFT_PACKAGE || canImport(PooTools)
+#if SWIFT_PACKAGE
         let control = PTSwitch()
 #else
         let control = UISwitch()
 #endif
         if case .boolean(let value) = field.value {
-#if SWIFT_PACKAGE || canImport(PooTools)
+#if SWIFT_PACKAGE
             control.setOn(value, animated: false)
 #else
             control.isOn = value
@@ -210,7 +207,7 @@ public final class PTFormToggleRenderer: PTFormRendererBase {
         }
         control.isEnabled = field.isEnabled && !field.isReadOnly
         control.addAction(UIAction { [weak control] _ in
-#if SWIFT_PACKAGE || canImport(PooTools)
+#if SWIFT_PACKAGE
             onChange(.boolean(control?.isOn ?? false))
 #else
             onChange(.boolean((control as? UISwitch)?.isOn ?? false))

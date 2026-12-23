@@ -2,9 +2,9 @@
   "generator": "Scripts/report_5_61_runtime_safety.sh",
   "schema_version": 1,
   "baseline": "5.61.0",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
   "source_tree_hash": "14d7dcac7921a98379a36cc5a6cc58dfaea8b527bdd231ddf6559a1ca364fa41",
-  "generated_at": "2026-12-23T04:24:44Z",
+  "generated_at": "2026-12-23T09:47:11Z",
   "checks": {
     "kakapos": {
       "count": 0,
@@ -1162,11 +1162,11 @@
     }
   },
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T04:24:44Z",
+  "generatedAt": "2026-12-23T09:47:11Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "sourceVersion": "6.0.0-dev",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_5_61_runtime_safety.sh",
-  "sourceInputsDigest": "51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300"
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

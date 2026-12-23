@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsBanner"
-cocoapods_subspec: "Banner"
+cocoapods_subspec: "null"
 source: "PooToolsSource/Banner"
 category: "ui-leaf"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsBanner
 CocoaPods:
 
 ```ruby
-pod 'PooTools/Banner'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Import
@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 

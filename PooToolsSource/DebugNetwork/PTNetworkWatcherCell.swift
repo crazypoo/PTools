@@ -54,9 +54,6 @@ class PTNetworkWatcherCell: PTBaseNormalCell {
         }
     }
 
-    // English: Render the legacy detail model without routing through the deprecated list property.
-    // Español: Renderiza el modelo heredado de detalle sin pasar por la propiedad obsoleta de la lista.
-    // 中文：详情页使用旧模型时直接渲染，避免经过已弃用的列表属性。
     func configure(legacyModel: PTHttpModel) {
         let successColor: UIColor = legacyModel.isSuccess ? .systemGreen : .systemRed
         codeLabel.textColor = successColor
@@ -70,17 +67,6 @@ class PTNetworkWatcherCell: PTBaseNormalCell {
         infoLabel.attributedText = att.value
     }
 
-    @available(*, deprecated, message: "Use summary so the list does not retain full request and response bodies.")
-    var cellModel: PTHttpModel? {
-        didSet {
-            guard let cellModel else {
-                summary = nil
-                return
-            }
-            configure(legacyModel: cellModel)
-        }
-    }
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         contentView.addSubviews([codeLabel, infoLabel])

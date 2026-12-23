@@ -20,18 +20,6 @@ private struct PTSafeMediaBox<T>: @unchecked Sendable {
     let mediaItem: T
 }
 
-/// Compatibility container for callers that still need the raw PhotoKit info dictionary.
-/// New code should use the typed image request result instead of moving this dictionary
-/// between concurrency domains.
-@available(*, deprecated, message: "Use typed image request results instead of moving raw PhotoKit info dictionaries")
-public struct PTSendableDictionaryBox: @unchecked Sendable {
-    public let info: [AnyHashable: Any]?
-    
-    public init(_ info: [AnyHashable: Any]?) {
-        self.info = info
-    }
-}
-
 private enum PTImageInfoValue: Sendable {
     case bool(Bool)
     case integer(Int)
@@ -440,27 +428,6 @@ func downloadAssetIfNeed(alertTitle: String? = nil,
 }
 
 public class PTMediaLibManager: NSObject {
-    /// Save video to album.
-    @available(*, deprecated, message: "Use PTMediaSaveService.save(videoURL:completion:) instead")
-    public class func saveVideoToAlbum(url: URL, completion: (@Sendable (Bool, PHAsset?) -> Void)?) {
-        Task { @MainActor in
-            PTMediaSaveService.save(videoURL: url) { result in
-                switch result {
-                case .success(let asset):
-                    completion?(true, asset)
-                case .failure:
-                    completion?(false, nil)
-                }
-            }
-        }
-    }
-
-    @discardableResult
-    @available(*, deprecated, message: "Use requestImage(for:targetSize:completion:) instead")
-    public class func fetchImage(for asset: PHAsset, size: CGSize, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @Sendable (UIImage?, Bool) -> Void) -> PHImageRequestID {
-        fetchImage(for: asset, size: size, resizeMode: .fast, progress: progress, completion: completion)
-    }
-
     /// Unified PhotoKit image request boundary. The result is delivered on
     /// MainActor and carries cancellation/degraded/error state in one value.
     @discardableResult
@@ -512,32 +479,6 @@ public class PTMediaLibManager: NSObject {
         }
     }
     
-    /// Fetch image for asset.
-    private class func fetchImage(for asset: PHAsset, size: CGSize, resizeMode: PHImageRequestOptionsResizeMode, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @Sendable (UIImage?, Bool) -> Void) -> PHImageRequestID {
-        requestImage(for: asset, targetSize: size, resizeMode: resizeMode, supportIcloud: true, progress: progress) { result in
-            // 取消和失败也必须结束旧回调，否则依赖 completion 的
-            // Operation/批量加载会永久等待。
-            completion(result.isCancelled || result.error != nil ? nil : result.image,
-                       result.isDegraded)
-        }
-    }
-    
-    @discardableResult
-    @available(*, deprecated, message: "Use requestImage(for:targetSize:completion:) instead")
-    public class func fetchOriginalImage(for asset: PHAsset, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @Sendable (UIImage?, Bool) -> Void) -> PHImageRequestID {
-        fetchImage(for: asset, size: PHImageManagerMaximumSize, resizeMode: .fast, progress: progress, completion: completion)
-    }
-
-    /// Fetch asset data.
-    @discardableResult
-    @available(*, deprecated, message: "Use requestImageData(for:completion:) instead")
-    public class func fetchOriginalImageData(for asset: PHAsset, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @MainActor @Sendable (Data, [AnyHashable: Any]?, Bool) -> Void) -> PHImageRequestID {
-        requestImageData(for: asset, progress: progress) { result in
-            guard !result.isCancelled, let data = result.data else { return }
-            completion(data, result.info, result.isDegraded)
-        }
-    }
-
     /// Unified typed image-data request boundary.
     @discardableResult
     public class func requestImageData(for asset: PHAsset,
@@ -584,27 +525,6 @@ public class PTMediaLibManager: NSObject {
         }
     }
     
-    // English: Build one immutable behavior snapshot for legacy boolean entry points.
-    // Español: Construye una instantánea inmutable de comportamiento para las entradas booleanas heredadas.
-    // 中文：为旧版布尔参数入口构建一次不可变的行为快照。
-    @MainActor
-    private class func legacySelectionOptions(allowSelectImage: Bool,
-                                              allowSelectVideo: Bool,
-                                              allowSelectLivePhotoOnly: Bool,
-                                              allowSelectRegularImageOnly: Bool = false) -> PTMediaLibSelectionOptions {
-        var options = PTMediaLibSelectionOptions.current()
-        options.allowSelectImage = allowSelectImage || allowSelectLivePhotoOnly || allowSelectRegularImageOnly
-        options.allowSelectVideo = allowSelectVideo
-        if allowSelectLivePhotoOnly {
-            options.imageFilter = .livePhotoOnly
-        } else if allowSelectRegularImageOnly {
-            options.imageFilter = .regularImageOnly
-        } else {
-            options.imageFilter = .all
-        }
-        return options
-    }
-
     // English: Configure mutable PhotoKit options on MainActor and make an empty media selection truly empty.
     // Español: Configura las opciones mutables de PhotoKit en MainActor y hace que una selección vacía sea realmente vacía.
     // 中文：在 MainActor 上配置可变的 PhotoKit 选项，并确保不允许任何媒体时结果确实为空。
@@ -725,40 +645,6 @@ public class PTMediaLibManager: NSObject {
     }
 
     @MainActor
-    @available(*, deprecated, message: "Use fetchPhoto(in:ascending:selectionOptions:limitCount:) instead")
-    public class func fetchPhoto(in result: PHFetchResult<PHAsset>,
-                                 ascending: Bool,
-                                 allowSelectImage: Bool,
-                                 allowSelectVideo: Bool,
-                                 limitCount: Int = .max) -> [PTMediaModel] {
-        var options = PTMediaLibSelectionOptions.current()
-        options.allowSelectImage = allowSelectImage
-        options.allowSelectVideo = allowSelectVideo
-        options.imageFilter = .all
-        options.sortAscending = ascending
-        return fetchPhoto(in: result,
-                          ascending: ascending,
-                          selectionOptions: options,
-                          limitCount: limitCount)
-    }
-
-    // English: Convert legacy subtype flags to the canonical value-type predicate builder.
-    // Español: Convierte las banderas heredadas de subtipo al generador canónico de predicados basado en valores.
-    // 中文：将旧版子类型标志转换到统一的值类型谓词构建器。
-    @MainActor
-    class func predicatesGet(allowSelectImage: Bool,
-                             allowSelectVideo: Bool,
-                             allowSelectLivePhotoOnly: Bool,
-                             allowSelectRegularImageOnly: Bool = false) -> [NSPredicate] {
-        predicatesGet(selectionOptions: legacySelectionOptions(
-            allowSelectImage: allowSelectImage,
-            allowSelectVideo: allowSelectVideo,
-            allowSelectLivePhotoOnly: allowSelectLivePhotoOnly,
-            allowSelectRegularImageOnly: allowSelectRegularImageOnly
-        ))
-    }
-
-    @MainActor
     private class func predicatesGet(selectionOptions: PTMediaLibSelectionOptions) -> [NSPredicate] {
         var predicates: [NSPredicate] = []
 
@@ -808,20 +694,6 @@ public class PTMediaLibManager: NSObject {
         }
     }
 
-    @MainActor
-    @available(*, deprecated, message: "Use getCameraRollAlbum(options:handler:) instead")
-    public class func getCameraRollAlbum(allowSelectImage: Bool,
-                                         allowSelectVideo: Bool,
-                                         allowSelectLivePhotoOnly: Bool,
-                                         allowSelectRegularImageOnly: Bool = false,
-                                         handler: @escaping @MainActor @Sendable (PTMediaLibListModel) -> Void) {
-        let options = legacySelectionOptions(allowSelectImage: allowSelectImage,
-                                              allowSelectVideo: allowSelectVideo,
-                                              allowSelectLivePhotoOnly: allowSelectLivePhotoOnly,
-                                              allowSelectRegularImageOnly: allowSelectRegularImageOnly)
-        getCameraRollAlbum(options: options, handler: handler)
-    }
-
     // English: Canonical album lookup retains the same selection snapshot for every album.
     // Español: La búsqueda canónica de álbumes conserva la misma instantánea de selección para cada álbum.
     // 中文：统一的相册查询会让所有相册复用同一份选择快照。
@@ -861,22 +733,6 @@ public class PTMediaLibManager: NSObject {
             }
         }
         completion(albumList)
-    }
-
-    @MainActor
-    @available(*, deprecated, message: "Use getPhotoAlbumList(options:completion:) instead")
-    public class func getPhotoAlbumList(ascending: Bool,
-                                        allowSelectImage: Bool,
-                                        allowSelectVideo: Bool,
-                                        allowSelectLivePhotoOnly: Bool,
-                                        allowSelectRegularImageOnly: Bool = false,
-                                        completion: @escaping @MainActor @Sendable ([PTMediaLibListModel]) -> Void) {
-        var options = legacySelectionOptions(allowSelectImage: allowSelectImage,
-                                              allowSelectVideo: allowSelectVideo,
-                                              allowSelectLivePhotoOnly: allowSelectLivePhotoOnly,
-                                              allowSelectRegularImageOnly: allowSelectRegularImageOnly)
-        options.sortAscending = ascending
-        getPhotoAlbumList(options: options, completion: completion)
     }
 
     public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit? {
@@ -970,8 +826,7 @@ public class PTMediaLibManager: NSObject {
         }
     }
 
-    /// Unified typed video request boundary. Legacy `fetchVideo` remains as a
-    /// compatibility wrapper below.
+    /// Unified typed video request boundary.
     @discardableResult
     public class func requestVideo(for asset: PHAsset,
                                   progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil,
@@ -1032,15 +887,6 @@ public class PTMediaLibManager: NSObject {
             Task { @MainActor in
                 finish(itemBox, infoSnapshot.dictionary(), degraded, cancelled ? .cancelled : error)
             }
-        }
-    }
-
-    @available(*, deprecated, message: "Use requestVideo(for:completion:) instead")
-    public class func fetchVideo(for asset: PHAsset,
-                                 progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil,
-                                 completion: @escaping @Sendable (AVPlayerItem?, [AnyHashable: Any]?, Bool) -> Void) -> PHImageRequestID {
-        requestVideo(for: asset, progress: progress) { result in
-            completion(result.playerItem, result.info, result.isDegraded)
         }
     }
 

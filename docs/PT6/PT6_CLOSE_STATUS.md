@@ -1,7 +1,11 @@
 # PT6-CLOSE-001～100 实施状态
 
+> **历史记录，已被 `PT6-V3-001～060` supersede。** 本文件保留 close 阶段的审计轨迹；其中描述
+> 的旧 Pod、旧兼容入口和“下一阶段”不代表 PTools 6.0.0 当前状态。当前状态以
+> `PT6_V3_001_060_IMPLEMENTATION_STATUS.md` 和 `Data/pt6-v3-status.json` 为准。
+
 基线：`master` / `0d5ce4e08f4aded18204974372897353a710fa3f`  
-当前阶段：A（PT6-CLOSE-001～010）  
+当前阶段：已完成历史阶段 A；后续已由 PT6-V3-001～060 收口
 更新时间：2026-12-23（UTC+8）
 
 ## A 阶段：基线、政策与审计证据
@@ -28,7 +32,7 @@
 - `report/pt6-close/PT6_CLOSE_AUDIT.json`：本阶段生成的机器证据。
 - `Docs/PT6/PT6_RELEASE_POLICY.md`、`Docs/PT6/PT6_RC_READINESS.md`：SwiftPM-only 当前政策。
 
-## 当前事实
+## 历史基线事实
 
 - 本阶段开始时仍发现根 `PooTools.podspec`、Demo 的 PTools Pod 声明、Podfile.lock 中的 PTools 记录，以及 Package.swift 中的 `POOTOOLS_COCOAPODS` 宏。
 - Demo 工程尚未接入本地 Swift Package，现有 scheme 仍引用 Pods aggregate；B/C 阶段会修复，其他第三方 Pods 保留。

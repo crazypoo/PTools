@@ -1,5 +1,7 @@
 # PT6-171～185 Consumer / Archive Static Audit
 
+> **历史审计，已由 `PT6-V3-001～060` supersede。** 当前产品图为 PTools 6.0.0，YD1688 映射为 44/44；旧 `PooToolsTabbar` 示例产品已移除，TabBar consumer 应链接 `ptools`。本文件保留原有 consumer/archive 证据格式。
+
 本文件收口 F 阶段前半段。它把 consumer matrix、artifact、资源、隐私和 API diff 的“怎么证明”固定下来，但不把没有执行的 Xcode 构建标成通过。
 
 ## 已落地的执行入口
@@ -31,7 +33,7 @@ bash Scripts/CI/build_spm_consumer_matrix.sh \
   --product PToolsLogging,PToolsCore,PToolsVariantCore,PToolsAcknowledgementsCore,PToolsModelCore,PToolsDate \
   --configurations Debug,Release
 bash Scripts/CI/build_spm_consumer_matrix.sh \
-  --product PToolsUIFoundation,PooToolsScrollBanner,PooToolsBanner,PooToolsTabbar \
+  --product PToolsUIFoundation,PooToolsScrollBanner,PooToolsBanner,ptools \
   --configurations Debug,Release
 bash Scripts/CI/build_spm_consumer_matrix.sh \
   --configurations Debug,Release \

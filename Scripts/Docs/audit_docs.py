@@ -295,8 +295,7 @@ def module_document(item: dict[str, Any], language: str) -> str:
     canonical = language == "en"
     spm = item["swiftpm_product"]
     pod = item["cocoapods_subspec"]
-    import_line = ("// Select the PooToolsTabbar product in SwiftPM.\nimport ptools" if spm == "PooToolsTabbar"
-                   else f"import {spm}" if spm else "// This entry is CocoaPods-only; import the module exposed by the selected subspec.")
+    import_line = f"import {spm}" if spm else "// This entry is CocoaPods-only; import the module exposed by the selected subspec."
     pod_line = f"pod 'PooTools/{pod}'" if pod else "# No standalone CocoaPods subspec is published for this product."
     dependencies = ", ".join(item["dependencies"]) if item["dependencies"] else "None declared by the registry."
     intro = {
@@ -324,7 +323,7 @@ def module_document(item: dict[str, Any], language: str) -> str:
             "Keep work off the main actor when it is not UI work. Bound memory, cache, media, and network resources according to the module's owning service.",
             "Do not log tokens, cookies, credentials, private payloads, or full user input. Use the module's typed boundary for sensitive data.",
             "Prefer the existing PTools canonical services and adapters instead of creating a parallel cache, router, permission, or scheduler.",
-            "Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.",
+            "PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.",
             "If behavior is unexpected, verify module selection, target membership, scene context, permissions, cancellation, and the generated reports before changing source.",
             "See the repository Example project and the domain test registry for executable coverage. Host-specific entitlements remain the host's responsibility.",
             "[Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)",
@@ -348,7 +347,7 @@ def module_document(item: dict[str, Any], language: str) -> str:
             "非 UI 工作不要放到主 actor。按照所属服务限制内存、缓存、媒体和网络资源。",
             "不要记录 token、Cookie、凭据、隐私 payload 或完整用户输入；敏感数据使用类型化边界。",
             "优先复用已有 PTools canonical service 和 adapter，不要再创建并行缓存、路由、权限或调度器。",
-            "5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。",
+            "PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。",
             "遇到异常时先检查模块选择、target membership、Scene context、权限、取消状态和生成报告，再修改源码。",
             "参见 Example 工程和领域测试 registry 获取可执行覆盖。宿主专属 Entitlement 仍由宿主负责。",
             "[文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)",
@@ -372,7 +371,7 @@ def module_document(item: dict[str, Any], language: str) -> str:
             "Mantén el trabajo fuera del actor principal cuando no sea UI. Limita memoria, caché, medios y red según el servicio propietario.",
             "No registres tokens, cookies, credenciales, payloads privados ni entradas completas; usa la frontera tipada del módulo.",
             "Prefiere los servicios y adapters canónicos de PTools en lugar de crear cachés, routers, permisos o planificadores paralelos.",
-            "Los wrappers de compatibilidad siguen disponibles durante 5.x. El código nuevo debe usar la entrada canónica del registro.",
+            "PTools 6.0 no conserva wrappers de compatibilidad deprecated. El código nuevo debe usar la entrada canónica del registro.",
             "Ante un problema, verifica selección de módulo, target membership, Scene context, permisos, cancelación e informes generados antes de editar código.",
             "Consulta el proyecto Example y el registro de tests para cobertura ejecutable. Los entitlements del host son responsabilidad del host.",
             "[Índice de documentación](../../index/README.es.md) · [Arquitectura](../../architecture/ARCHITECTURE.md) · [Calidad](../../maintainers/QUALITY.md)",

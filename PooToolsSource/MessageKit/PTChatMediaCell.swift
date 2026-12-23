@@ -90,7 +90,7 @@ public class PTChatMediaCell: PTChatBaseCell {
         thumbnailToken = nil
         contentImageView.cancelImageLoad()
         contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
-        mediaPlayImageView.removeTargerAndAction()
+        mediaPlayImageView.removeTargetAndAction()
         mediaPlayImageView.isHidden = true
         mediaPlayImageView.isUserInteractionEnabled = false
         loadingView.removeFromSuperview()
@@ -132,7 +132,7 @@ public class PTChatMediaCell: PTChatBaseCell {
         thumbnailToken = nil
         contentImageView.cancelImageLoad()
         contentImageView.image = PTAppBaseConfig.share.defaultEmptyImage
-        mediaPlayImageView.removeTargerAndAction()
+        mediaPlayImageView.removeTargetAndAction()
         mediaPlayImageView.isHidden = true
         mediaPlayImageView.isUserInteractionEnabled = false
         loadingView.removeFromSuperview()
@@ -288,7 +288,7 @@ public class PTChatMediaCell: PTChatBaseCell {
         }
         mediaPlayButtonImageSet()
 
-        mediaPlayImageView.removeTargerAndAction()
+        mediaPlayImageView.removeTargetAndAction()
         mediaPlayImageView.addActionHandlers { [weak self] sender in
             guard let self else { return }
             if self.videoCacheURL != nil {

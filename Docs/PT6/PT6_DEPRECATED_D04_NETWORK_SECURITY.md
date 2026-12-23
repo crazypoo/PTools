@@ -1,5 +1,9 @@
 # PT6-DEPRECATED D04 Network、Model、Socket、Security 迁移
 
+> **历史记录，已被 `PT6-V3-001～060` supersede。** 本文件中的 retained/deprecated facade 结论
+> 属于 5.x 迁移阶段；6.0.0 已切换到 `PooToolsNetwork`、`PooToolsSecurity`、`PooToolsKeyChain`
+> 和 `PooToolsSocketKit` 的 canonical API。
+
 D04（PT6-DEPRECATED-031～040）完成类型化模型、网络执行、进度/响应元数据、WebSocket 和安全存储边界的代码闭环。已有的旧入口没有被无证据硬删除，而是收敛为明确标注的 compatibility boundary；可无损迁移的存储路径已经切到 `PTSecurity`。
 
 | 任务 | 状态 | 实施结果 |

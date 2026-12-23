@@ -43,12 +43,11 @@ PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,68,dynamic-public-api,re
 PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,96,dynamic-public-api,review,public static func parse(_ info: [UIImagePickerController.InfoKey: Any]) throws -> Self {
 PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,43,dynamic-public-api,review,public var actionNormal: Any?
 PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,44,dynamic-public-api,review,public var actionSelected: Any?
-PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,206,dynamic-public-api,review,"public func updateActionImages(normal: Any?, selected: Any?) {"
+PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,200,dynamic-public-api,review,"public func updateActionImages(normal: Any?, selected: Any?) {"
 PooToolsInput,PooToolsSource/Input/PTTextField.swift,18,dynamic-public-api,review,open var image: Any?
 PooToolsMediaViewer,PooToolsSource/MediaViewer/PTMediaBrowserModel.swift,20,dynamic-public-api,review,public var imageURL: Any?
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,203,dynamic-public-api,review,public var msgContent:Any? { didSet { contentChanged() } }
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,282,dynamic-public-api,review,public var msgExten:Any? { didSet { contentChanged() } }
-PooToolsNetwork,PooToolsSource/NetWork/Network+LegacyCompatibility.swift,64,dynamic-public-api,review,"public class func requestBodyAPI(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post, cachePolicy: PTNetworkCachePolicy? = nil, modelType: Any.Type? = nil) async throws -> PTBaseStructModel<Any> {"
 PooToolsPageControl,PooToolsSource/PageControl/PTImagePageControl.swift,29,dynamic-public-api,review,"public var currentPageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotInActive"") {"
 PooToolsPageControl,PooToolsSource/PageControl/PTImagePageControl.swift,35,dynamic-public-api,review,"public var pageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotActive"") {"
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTNestedScrollCoordinator.swift,23,dynamic-public-api,review,public var activePageID: AnyHashable?
@@ -65,38 +64,29 @@ PooToolsPagingControl,PooToolsSource/SegmentControl/PTPaging.swift,20,dynamic-pu
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTPaging.swift,24,dynamic-public-api,review,"public init(fromID: AnyHashable,"
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTPaging.swift,40,dynamic-public-api,review,public let oldID: AnyHashable?
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTPaging.swift,41,dynamic-public-api,review,public let newID: AnyHashable
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,109,dynamic-public-api,review,public let id: AnyHashable
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,131,dynamic-public-api,review,"public init(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,144,dynamic-public-api,review,"public init(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,188,dynamic-public-api,review,"public static func title(id: AnyHashable, _ title: String) -> Self {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,193,dynamic-public-api,review,"public static func title(id: AnyHashable, _ title: String, badge: PTSegmentBadge? = nil) -> Self {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,197,dynamic-public-api,review,"public static func title(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,204,dynamic-public-api,review,"public static func image(id: AnyHashable, _ image: UIImage, badge: PTSegmentBadge? = nil) -> Self {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,208,dynamic-public-api,review,"public static func image(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,215,dynamic-public-api,review,"public static func titleImage(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,225,dynamic-public-api,review,"public static func titleImage(id: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,494,dynamic-public-api,review,"public init(selectedID: AnyHashable? = nil, selectedIndex: Int? = nil) {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,525,dynamic-public-api,review,public let fromID: AnyHashable
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,526,dynamic-public-api,review,public let toID: AnyHashable
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,530,dynamic-public-api,review,"public init(fromID: AnyHashable,"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,547,dynamic-public-api,review,public let itemFrames: [AnyHashable: CGRect]
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,551,dynamic-public-api,review,public let contentFrames: [AnyHashable: CGRect]
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,552,dynamic-public-api,review,public let selectedID: AnyHashable?
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,587,dynamic-public-api,review,public let id: AnyHashable
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,590,dynamic-public-api,review,"public init(id: AnyHashable, makePage: @escaping @MainActor () -> any PTPage) {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,595,dynamic-public-api,review,"public init(id: AnyHashable, viewController: @escaping @MainActor () -> UIViewController) {"
-PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,600,dynamic-public-api,review,"public init(id: AnyHashable, view: @escaping @MainActor () -> UIView) {"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,68,dynamic-public-api,review,public let id: AnyHashable
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,73,dynamic-public-api,review,"public init(id: AnyHashable,"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,98,dynamic-public-api,review,"public static func title(id: AnyHashable, _ title: String) -> Self {"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,102,dynamic-public-api,review,"public static func title(id: AnyHashable,"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,108,dynamic-public-api,review,"public static func image(id: AnyHashable,"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,114,dynamic-public-api,review,"public static func titleImage(id: AnyHashable,"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,383,dynamic-public-api,review,"public init(selectedID: AnyHashable? = nil, selectedIndex: Int? = nil) {"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,414,dynamic-public-api,review,public let fromID: AnyHashable
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,415,dynamic-public-api,review,public let toID: AnyHashable
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,419,dynamic-public-api,review,"public init(fromID: AnyHashable,"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,436,dynamic-public-api,review,public let itemFrames: [AnyHashable: CGRect]
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,440,dynamic-public-api,review,public let contentFrames: [AnyHashable: CGRect]
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,441,dynamic-public-api,review,public let selectedID: AnyHashable?
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,476,dynamic-public-api,review,public let id: AnyHashable
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,479,dynamic-public-api,review,"public init(id: AnyHashable, makePage: @escaping @MainActor () -> any PTPage) {"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,484,dynamic-public-api,review,"public init(id: AnyHashable, viewController: @escaping @MainActor () -> UIViewController) {"
+PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedTypes.swift,489,dynamic-public-api,review,"public init(id: AnyHashable, view: @escaping @MainActor () -> UIView) {"
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedView.swift,386,dynamic-public-api,review,public var onBadgeRemoved: ((AnyHashable) -> Void)?
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedView.swift,528,dynamic-public-api,review,"public func select(id: AnyHashable,"
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibCameraContainerViewController.swift,121,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,28,dynamic-public-api,review,public let info: [AnyHashable: Any]?
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,30,dynamic-public-api,review,public init(_ info: [AnyHashable: Any]?) {
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,111,dynamic-public-api,review,public let info: [AnyHashable: Any]?
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,134,dynamic-public-api,review,public let info: [AnyHashable: Any]?
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,460,dynamic-public-api,review,"public class func fetchImage(for asset: PHAsset, size: CGSize, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @Sendable (UIImage?, Bool) -> Void) -> PHImageRequestID {"
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,527,dynamic-public-api,review,"public class func fetchOriginalImage(for asset: PHAsset, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @Sendable (UIImage?, Bool) -> Void) -> PHImageRequestID {"
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,534,dynamic-public-api,review,"public class func fetchOriginalImageData(for asset: PHAsset, progress: (@Sendable (CGFloat, Error?, UnsafeMutablePointer<ObjCBool>, [AnyHashable: Any]?) -> Void)? = nil, completion: @escaping @MainActor @Sendable (Data, [AnyHashable: Any]?, Bool) -> Void) -> PHImageRequestID {"
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,949,dynamic-public-api,review,"public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
+PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,99,dynamic-public-api,review,public let info: [AnyHashable: Any]?
+PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,122,dynamic-public-api,review,public let info: [AnyHashable: Any]?
+PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,805,dynamic-public-api,review,"public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibViewController.swift,641,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
 PooToolsPopover,PooToolsSource/Popover/PTContextMenu.swift,26,dynamic-public-api,review,public let id: AnyHashable
 PooToolsPopover,PooToolsSource/Popover/PTContextMenu.swift,33,dynamic-public-api,review,"public init(id: AnyHashable,"
@@ -153,7 +143,7 @@ ptools,PooToolsSource/Base/PTFusionCellModel.swift,144,dynamic-public-api,review
 ptools,PooToolsSource/Base/PTGAnimationImageView.swift,35,dynamic-public-api,review,public var imageSet:Any? {
 ptools,PooToolsSource/Base/PTImageCell.swift,26,dynamic-public-api,review,public var imageData: Any? {
 ptools,PooToolsSource/Base/PTTabBarMediaContent.swift,49,dynamic-public-api,review,"public init(normal: Any,"
-ptools,PooToolsSource/Base/PTTabBarView.swift,1464,dynamic-public-api,review,"public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false) {"
+ptools,PooToolsSource/Base/PTTabBarView.swift,1467,dynamic-public-api,review,"public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false) {"
 ptools,PooToolsSource/Button/PTActionLayoutButton.swift,369,dynamic-public-api,review,public var currentImage: Any? = nil
 ptools,PooToolsSource/Button/PTLayoutButton.swift,778,dynamic-public-api,review,"public func layoutLoadImage(contentData:Any,"
 ptools,PooToolsSource/Button/PTSortButton.swift,81,dynamic-public-api,review,"public var upNormalImage: Any = UIColor.lightGray.createImageWithColor().transformImage(size: CGSize(width: 10, height: 10)) {"

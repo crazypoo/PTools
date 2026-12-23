@@ -1,13 +1,13 @@
 # PTBannerView 与 PTCollectionView 迁移指南
 
-## 兼容策略
+## 6.0 canonical API
 
-`PTBannerView` 和公开的 `PTCycleScrollView` 类型、构造方法、PageControl、标题/描述、媒体播放、箭头和历史回调继续保留。内部滚动宿主统一为 `PTCollectionView`，不再维护第二个 `UICollectionView`、`count × 100` 数据源或第二套 Timer。
+`PTBannerView` 是 6.0 的唯一轮播入口。`PTCycleScrollView` 及其兼容构造/回调已移除；内部滚动宿主统一为 `PTCollectionView`，不再维护第二个 `UICollectionView`、`count × 100` 数据源或第二套 Timer。
 
-旧代码不需要修改：
+新代码使用：
 
 ```swift
-let banner = PTCycleScrollView(frame: .zero)
+let banner = PTBannerView(frame: .zero)
 banner.bannerModel = models
 ```
 

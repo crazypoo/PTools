@@ -8,7 +8,6 @@
 
 import UIKit
 import ptools
-import PooTools
 import PooToolsRouter
 
 public struct PTEmptyParams<VC: UIViewController>: PTRoutableParams {

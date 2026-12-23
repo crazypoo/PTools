@@ -185,9 +185,9 @@
     },
     {
       "pod_subspec": "DataEncrypt",
-      "spm_product": "PooToolsDataEncrypt",
-      "spm_target": "PooToolsDataEncrypt",
-      "import_module": "PooToolsDataEncrypt"
+      "spm_product": "PooToolsSecurity",
+      "spm_target": "PooToolsSecurity",
+      "import_module": "PooToolsSecurity"
     },
     {
       "pod_subspec": "WebKit",
@@ -242,6 +242,36 @@
       "spm_product": "PToolsAppIntents",
       "spm_target": "PToolsAppIntents",
       "import_module": "PToolsAppIntents"
+    },
+    {
+      "pod_subspec": "VariantCore",
+      "spm_product": "PToolsVariantCore",
+      "spm_target": "PToolsVariantCore",
+      "import_module": "PToolsVariantCore"
+    },
+    {
+      "pod_subspec": "DatabaseCore",
+      "spm_product": "PToolsDatabaseCore",
+      "spm_target": "PToolsDatabaseCore",
+      "import_module": "PToolsDatabaseCore"
+    },
+    {
+      "pod_subspec": "Tabbar",
+      "spm_product": "ptools",
+      "spm_target": "ptools",
+      "import_module": "ptools"
+    },
+    {
+      "pod_subspec": "NotificationBanner",
+      "spm_product": "PooToolsBanner",
+      "spm_target": "PooToolsBanner",
+      "import_module": "PooToolsBanner"
+    },
+    {
+      "pod_subspec": "Flag",
+      "spm_product": "ptools",
+      "spm_target": "ptools",
+      "import_module": "ptools"
     }
   ]
 }

@@ -10,7 +10,6 @@
 import UIKit
 import SnapKit
 import ptools
-import PooTools
 
 @MainActor
 private final class PTCollectionLayoutSwitchTagModel: PTTagLayoutModel {

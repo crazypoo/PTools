@@ -148,14 +148,6 @@
       "migrationStatus": "READY"
     },
     {
-      "symbol": "PTConsoleWindow.shared",
-      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
-      "ownership": "scene-scoped",
-      "instanceEntryPoint": "内部窗口，不对外暴露",
-      "sharedCompatibility": "保留内部 shared 作为控制台窗口工厂，具体窗口由 LocalConsole 实例按 Scene 持有。",
-      "migrationStatus": "DOCUMENTED"
-    },
-    {
       "symbol": "ResizeController.shared",
       "path": "PooToolsSource/LocalConsole/ResizeController.swift",
       "ownership": "scene-scoped",

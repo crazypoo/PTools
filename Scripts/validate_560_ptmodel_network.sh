@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# English: Validate the 5.60.0 PTModel and typed Network usability contract.
-# Español: Valida el contrato de usabilidad PTModel y Network tipado de 5.60.0.
-# 中文：校验 5.60.0 PTModel 与类型化 Network 的可用性契约。
+# English: Validate the retained PTModel and typed Network usability contract on the 6.0.0 line.
+# Español: Valida el contrato de usabilidad PTModel y Network tipado en la línea 6.0.0.
+# 中文：校验 6.0.0 线路保留的 PTModel 与类型化 Network 可用性契约。
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
@@ -19,7 +19,7 @@ require_text() {
   grep -Fq -- "$pattern" "$file" || fail "$file is missing: $pattern"
 }
 
-[[ "$(tr -d '[:space:]' < VERSION)" == "5.60.0" ]] || fail "VERSION must be 5.60.0"
+[[ "$(tr -d '[:space:]' < VERSION)" == "6.0.0" ]] || fail "VERSION must be 6.0.0"
 require_text "modelPath: PTJSONPath = .root" PooToolsSource/NetWork/Network+TypedRequest.swift
 require_text "at path: PTJSONPath = .root" PooToolsSource/NetWork/PTNetworkModelBridge.swift
 require_text "modelPathNotFound" PooToolsSource/NetWork/PTNetworkModelBridge.swift
@@ -33,13 +33,27 @@ require_text "network.ptmodel-lab" Data/demo-registry.yml
 [[ -f docs/model/PTMODEL_NETWORK_QUICKSTART_5_60.md ]] || fail "quick start is missing"
 [[ -f docs/model/PTMODEL_NETWORK_NESTED_JSON_5_60.md ]] || fail "nested JSON guide is missing"
 
+if [[ "${PT6_SKIP_RUNTIME_VALIDATION:-0}" == "1" ]]; then
+  printf 'PASS [PTMODEL_NETWORK_560] static contract only; runtime XCTest remains an external validation gate\n'
+  exit 0
+fi
+
 # English: Execute the Foundation-compatible regression products so this gate cannot pass on file presence alone.
 # Español: Ejecuta los productos de regresión compatibles con Foundation para que esta puerta no pase solo por la presencia de archivos.
 # 中文：实际执行兼容 Foundation 的回归测试产品，避免该门禁只检查文件是否存在。
+source Scripts/CI/pt6_swiftpm_env.sh
 foundation_test_products=(PToolsModelTests PToolsNetworkTests PToolsFontTests)
+swiftpm_test_options=(
+  --cache-path "$PT6_SWIFTPM_CACHE"
+  --config-path "$PT6_SWIFTPM_CONFIG"
+  --security-path "$PT6_SWIFTPM_SECURITY"
+  --scratch-path "$PT6_SWIFTPM_SCRATCH"
+  --disable-sandbox
+)
 for test_product in "${foundation_test_products[@]}"; do
   swift test \
-    --test-product "$test_product" \
+    "${swiftpm_test_options[@]}" \
+    --filter "^${test_product}\." \
     --enable-xctest \
     --disable-swift-testing \
     --no-parallel

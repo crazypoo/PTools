@@ -10,7 +10,6 @@ import UIKit
 import TipKit
 import SnapKit
 import ptools
-import PooTools
 import PooToolsiOS17Tips
 
 // MARK: - UIViewController

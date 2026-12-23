@@ -130,5 +130,3 @@ public final class PTCoreUserDefaultsWrapper: Sendable {
 // English: Keep the historical spelling as a deprecated typealias while the canonical class owns the implementation.
 // Español: Mantiene la grafía histórica como typealias obsoleto mientras la clase canónica posee la implementación.
 // 中文：规范类拥有实现，历史拼写仅保留为 deprecated typealias。
-@available(*, deprecated, renamed: "PTCoreUserDefaultsWrapper")
-public typealias PTCoreUserDefultsWrapper = PTCoreUserDefaultsWrapper

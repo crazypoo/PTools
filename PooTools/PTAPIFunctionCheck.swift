@@ -9,7 +9,6 @@
 import UIKit
 import Alamofire
 import ptools
-import PooTools
 import PooToolsNetwork
 
 class PTAPIFunctionCheck: NSObject {

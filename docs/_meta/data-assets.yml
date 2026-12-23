@@ -107,79 +107,15 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Data/pt6-close-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Data/registry.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/cleanup.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/data-assets.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/document-policy.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/glossary.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/languages.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/modules.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/provenance.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/scripts.yml"
-  kind: "SOURCE_OF_TRUTH"
-  format: "yml"
-  generated: false
-  source_of_truth: true
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "Docs/_meta/tests.yml"
   kind: "SOURCE_OF_TRUTH"
   format: "yml"
   generated: false
@@ -1587,6 +1523,22 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Scripts/deprecated_6_audit_baseline.json"
+  kind: "DEV_TOOL"
+  format: "json"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Scripts/deprecated_6_authoritative_ledger.json"
+  kind: "DEV_TOOL"
+  format: "json"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Scripts/deprecated_6_freeze_manifest.json"
   kind: "DEV_TOOL"
   format: "json"
@@ -1596,6 +1548,14 @@
   action: "KEEP"
 -
   path: "Scripts/deprecated_6_removal_manifest.json"
+  kind: "DEV_TOOL"
+  format: "json"
+  generated: false
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Scripts/deprecated_d05_scene_ownership.json"
   kind: "DEV_TOOL"
   format: "json"
   generated: false
@@ -1753,6 +1713,78 @@
   generated: false
   source_of_truth: true
   consumer: "repository"
+  action: "KEEP"
+-
+  path: "docs/_meta/cleanup.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/data-assets.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/document-policy.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/glossary.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/languages.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/modules.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/provenance.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/scripts.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
+  action: "KEEP"
+-
+  path: "docs/_meta/tests.yml"
+  kind: "SOURCE_OF_TRUTH"
+  format: "yml"
+  generated: false
+  source_of_truth: true
+  consumer: "governance-audit"
   action: "KEEP"
 -
   path: "report/architecture/API_COMPATIBILITY_BASELINE.json"
@@ -2108,6 +2140,14 @@
   action: "KEEP"
 -
   path: "report/pt6/swift6/swift6_contract.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-close/PT6_CLOSE_AUDIT.json"
   kind: "REPORT"
   format: "json"
   generated: true

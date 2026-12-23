@@ -12,9 +12,6 @@ import ptools
 #endif
 import UIKit
 
-@available(*, renamed: "Startable")
-public typealias StartProtocol = Startable
-
 public protocol Startable {
     associatedtype StartResult
 

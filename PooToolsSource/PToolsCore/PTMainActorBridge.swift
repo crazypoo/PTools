@@ -39,9 +39,4 @@ public enum PTMainActorBridge {
         }
     }
 
-    @discardableResult
-    public static func cancellableAfter(_ delay: TimeInterval,
-                                        operation: @escaping @MainActor @Sendable () -> Void) -> Task<Void, Never> {
-        after(delay, operation: operation)
-    }
 }

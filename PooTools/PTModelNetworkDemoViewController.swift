@@ -9,7 +9,10 @@
 import Foundation
 import UIKit
 import ptools
-import PooTools
+import PooToolsNetwork
+import PToolsFontCatalogCore
+import PToolsModelCore
+import PToolsNetworkModelCore
 
 // English: Keep the Example screen on the same list infrastructure used by production clients.
 // Español: Mantiene la pantalla Example sobre la misma infraestructura de listas que usan los clientes reales.
@@ -89,7 +92,7 @@ final class PTModelNetworkDemoViewController: PTListViewController {
             ("11. Model → JSON", [DemoItem(id: "encode", title: "Encoding", detail: "jsonData · jsonString · dictionary")]),
             ("12. Font Catalog", [DemoItem(id: "font-catalog", title: "Generated Catalog", detail: "PTFontCatalog · family lookup · PostScript lookup")]),
             ("13. Runtime Fonts", [DemoItem(id: "font-runtime", title: "Simulator Runtime", detail: "当前 Runtime 的真实字体与 Catalog 差异")]),
-            ("14. Legacy FontName", [DemoItem(id: "font-legacy", title: "Compatibility Forwarding", detail: "5.x FontName 继续可用，底层转发到 PTFont")])
+            ("14. Font Metadata", [DemoItem(id: "font-metadata", title: "Canonical Metadata", detail: "PTFont metadata · PostScript lookup · catalog count")])
         ]
 
         actions.removeAll(keepingCapacity: true)
@@ -149,7 +152,7 @@ final class PTModelNetworkDemoViewController: PTListViewController {
         case "encode": runEncoding()
         case "font-catalog": runFontCatalog()
         case "font-runtime": runFontRuntime()
-        case "font-legacy": runLegacyFontName()
+        case "font-metadata": runFontMetadata()
         default: break
         }
     }
@@ -264,9 +267,9 @@ final class PTModelNetworkDemoViewController: PTListViewController {
         publish("Runtime Fonts\ninstalled = \(installed.count)\ncatalog-only = \(missing.count)\nruntime-only = \(added.count)\nRuntime 缺失不代表 Apple 废弃字体。")
     }
 
-    private func runLegacyFontName() {
-        let migratedFont = PTFont.pingFangSCRegular
-        publish("Legacy FontName\n迁移后的字体 = \(migratedFont.postScriptName)\nforwarded catalog count = \(PTFontCatalog.allFonts.count)\n迁移新代码请使用 PTFont.pingFangSCRegular。")
+    private func runFontMetadata() {
+        let font = PTFont.pingFangSCRegular
+        publish("Canonical Font Metadata\nfont = \(font.postScriptName)\ncatalog count = \(PTFontCatalog.allFonts.count)")
     }
 }
 

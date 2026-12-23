@@ -19,11 +19,6 @@
     - "report/docs/DOCUMENT_INVENTORY.json"
     - "report/tests/TEST_INVENTORY.json"
 -
-  source: "PooTools.podspec"
-  consumers:
-    - "docs/_meta/modules.yml"
-    - "report/docs/DOCUMENT_INVENTORY.json"
--
   source: "VERSION"
   consumers:
     - "Scripts/Docs/audit_docs.py"

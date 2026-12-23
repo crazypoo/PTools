@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Generate the reviewed font catalog and its Swift compatibility sources.
+"""Generate the reviewed font catalog and its canonical Swift sources.
 
 English: The catalog is the source of truth; generated Swift must not be edited by hand.
 Español: El catálogo es la fuente de verdad; el Swift generado no debe editarse manualmente.
@@ -18,36 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CATALOG = ROOT / "PooToolsSource/Font/Resources/FontCatalog/FontCatalog.json"
 DEFAULT_OUTPUT = ROOT / "PooToolsSource/Font/Generated"
-
-
-def lower_first(value: str) -> str:
-    return value[:1].lower() + value[1:]
-
-
-def read_legacy(path: Path) -> list[dict[str, object]]:
-    pattern = re.compile(
-        r"public static let (?P<swift>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*"
-        r"FontName\.fontName\(fontName:\s*\"(?P<post>[^\"]+)\""
-    )
-    fonts: list[dict[str, object]] = []
-    seen_postscript: set[str] = set()
-    for match in pattern.finditer(path.read_text(encoding="utf-8")):
-        postscript = match.group("post")
-        if postscript in seen_postscript:
-            continue
-        seen_postscript.add(postscript)
-        family = postscript.rsplit("-", 1)[0]
-        fonts.append(
-            {
-                "swiftName": lower_first(match.group("swift")),
-                "postScriptName": postscript,
-                "familyName": family,
-                "introducedIOS": "17.0",
-                "deprecatedIOS": None,
-                "aliases": [],
-            }
-        )
-    return sorted(fonts, key=lambda item: str(item["postScriptName"]))
 
 
 def load_catalog(path: Path) -> dict[str, object]:
@@ -129,59 +99,12 @@ def write_generated(payload: dict[str, object], output_dir: Path) -> None:
     catalog_lines.extend(["    ]", "}", ""])
     (output_dir / "PTFontCatalog.generated.swift").write_text("\n".join(catalog_lines), encoding="utf-8")
 
-    compatibility_lines = [
-        "// AUTO-GENERATED FILE — DO NOT EDIT.",
-        "// Generator: Scripts/Font/generate-font-catalog.py",
-        "// English: 5.x FontName compatibility forwards to the reviewed PTFont catalog.",
-        "// Español: La compatibilidad FontName de 5.x reenvía al catálogo PTFont revisado.",
-        "// 中文：5.x FontName 兼容入口统一转发到已审核的 PTFont 目录。",
-        "",
-        "import Foundation",
-        "",
-        "public extension FontName {",
-    ]
-    for font in fonts:
-        assert isinstance(font, dict)
-        old_name = str(font["swiftName"])[0].upper() + str(font["swiftName"])[1:]
-        compatibility_lines.extend(
-            [
-                "    @available(*, deprecated, message: \"Use PTFont catalog values instead.\")",
-                f"    static let {old_name} = PTFont.{font['swiftName']}.postScriptName",
-                "",
-            ]
-        )
-    compatibility_lines.extend(
-        [
-            "    @available(*, deprecated, message: \"Use PTFontCatalog.allFonts instead.\")",
-            "    static func fontNames() -> [String] {",
-            "        PTFontCatalog.allFonts.map(\\.postScriptName)",
-            "    }",
-            "}",
-            "",
-        ]
-    )
-    (output_dir / "PTFontCompatibility.generated.swift").write_text("\n".join(compatibility_lines), encoding="utf-8")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--from-legacy", type=Path)
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--generate", action="store_true")
     args = parser.parse_args()
-
-    if args.from_legacy:
-        fonts = read_legacy(args.from_legacy)
-        payload = {
-            "schemaVersion": 1,
-            "catalogVersion": "5.60.0",
-            "source": "PooToolsSource/Font/FontName.swift legacy compatibility inventory",
-            "fonts": fonts,
-        }
-        validate_catalog(payload)
-        args.catalog.parent.mkdir(parents=True, exist_ok=True)
-        args.catalog.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if args.generate:
         write_generated(load_catalog(args.catalog), args.output)

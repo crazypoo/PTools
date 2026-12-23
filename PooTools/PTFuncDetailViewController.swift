@@ -9,11 +9,9 @@
 import UIKit
 import SnapKit
 import Alamofire
-import SnapKit
 import Photos
 import Vision
 import VisionKit
-import CommonCrypto
 #if canImport(PToolsUIFoundation)
 import PToolsUIFoundation
 #endif
@@ -22,7 +20,23 @@ import PToolsSymbols
 #endif
 import PhotosUI
 import ptools
-import PooTools
+import PooToolsCodeView
+import PooToolsCustomerLabel
+import PooToolsSecurity
+import PooToolsInput
+import PooToolsLivePhoto
+import PooToolsPagingControl
+import PooToolsPhotoPicker
+import PooToolsProgressBar
+import PooToolsRateView
+import PooToolsScrollBanner
+import PooToolsSegmented
+import PooToolsSlider
+import PooToolsStepper
+import PooToolsVision
+import PToolsHTTPFilePortal
+import PToolsHTTPServer
+import PooToolsNetwork
 
 private let PTUploadFilePath: String = {
     let libraryURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first
@@ -812,6 +826,28 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             contentLabel.text = "潮州周杰伦是GAY"
             contentLabel.numberOfLines = 0
             contentLabel.textAlignment = .center
+
+            // 6.0 exposes only the native PTSecurity AES-GCM path. The three
+            // controls remain as a demo interaction surface, but all use the
+            // same authenticated transform so an old DES/ECB/CBC API is not
+            // reintroduced through the Demo.
+            let securityKey = PTSecurity.digest(Data("\(testKey):\(testIV)".utf8))
+            func encryptCurrentText() throws -> String {
+                guard let text = contentLabel.text, let data = text.data(using: .utf8) else {
+                    throw PTSecurityError.encodingFailed
+                }
+                return try PTSecurity.encrypt(data, key: securityKey).base64EncodedString()
+            }
+            func decryptCurrentText() throws -> String {
+                guard let text = contentLabel.text, let data = Data(base64Encoded: text) else {
+                    throw PTSecurityError.invalidInput
+                }
+                let decrypted = try PTSecurity.decrypt(data, key: securityKey)
+                guard let value = String(data: decrypted, encoding: .utf8) else {
+                    throw PTSecurityError.encodingFailed
+                }
+                return value
+            }
             view.addSubviews([returnButton,contentLabel,switchDES,switchAESECB,switchAESCBC])
             returnButton.snp.makeConstraints { make in
                 make.size.equalTo(34)
@@ -841,22 +877,10 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             
             switchDES.addSwitchAction { sender in
                 if !(contentLabel.text ?? "").stringIsEmpty() {
-                    if sender.isOn {
-                        Task.init {
-                            do {
-                                contentLabel.text = try PTDataEncryption.desCrypt(operation: CCOperation(kCCEncrypt), key: testKey, dataString: contentLabel.text!)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
-                    } else {
-                        Task.init {
-                            do {
-                                contentLabel.text = try PTDataEncryption.desCrypt(operation: CCOperation(kCCDecrypt), key: testKey, dataString: contentLabel.text!)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
+                    do {
+                        contentLabel.text = sender.isOn ? try encryptCurrentText() : try decryptCurrentText()
+                    } catch {
+                        PTNSLogConsole(error.localizedDescription)
                     }
                 } else {
                     PTNSLogConsole("nill value")
@@ -865,23 +889,10 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             
             switchAESECB.addSwitchAction { sender in
                 if !(contentLabel.text ?? "").stringIsEmpty() {
-                    if sender.isOn {
-                        Task.init {
-                            do {
-                                contentLabel.text = try PTDataEncryption.aesECBEncryption(data: contentLabel.text!.data(using: .utf8)!, key: testKey)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
-                    } else {
-                        Task.init {
-                            do {
-                                let datas = try PTDataEncryption.aesECBDecrypt(data: Data(base64Encoded: contentLabel.text!)!, key: testKey)
-                                contentLabel.text = String(data: datas, encoding: .utf8)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
+                    do {
+                        contentLabel.text = sender.isOn ? try encryptCurrentText() : try decryptCurrentText()
+                    } catch {
+                        PTNSLogConsole(error.localizedDescription)
                     }
                 } else {
                     PTNSLogConsole("nill value")
@@ -890,23 +901,10 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             
             switchAESCBC.addSwitchAction { sender in
                 if !(contentLabel.text ?? "").stringIsEmpty() {
-                    if sender.isOn {
-                        Task.init {
-                            do {
-                                contentLabel.text = try PTDataEncryption.aesEncryption(data: contentLabel.text!.data(using: .utf8)!, key: testKey, iv: testIV)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
-                    } else {
-                        Task.init {
-                            do {
-                                let datas = try PTDataEncryption.aesDecrypt(data: Data(base64Encoded: contentLabel.text!)!, key: testKey, iv: testIV)
-                                contentLabel.text = String(data: datas, encoding: .utf8)
-                            } catch {
-                                PTNSLogConsole(error.localizedDescription)
-                            }
-                        }
+                    do {
+                        contentLabel.text = sender.isOn ? try encryptCurrentText() : try decryptCurrentText()
+                    } catch {
+                        PTNSLogConsole(error.localizedDescription)
                     }
                 } else {
                     PTNSLogConsole("nill value")

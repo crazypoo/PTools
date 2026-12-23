@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source version: 6.0.0
+Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Generator version: 1
 Generator: Scripts/report_mainactor_heavy_work.rb
-Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
-Generated at: 2026-12-23T04:41:51Z
+Generated at: 2026-12-23T09:47:11Z
 -->
 
 # MainActor 重活盘点
@@ -40,8 +44,8 @@ Generated at: 2026-12-23T04:41:51Z
 | `PooToolsSource/Core/PTLoadImageFunction.swift` | 784 | `CGImageSourceCreate` | INTENTIONAL | `guard let source = CGImageSourceCreateWithData(data as CFData, nil),` |
 | `PooToolsSource/Core/PTLoadImageFunction.swift` | 785 | `CGImageSourceCreate` | INTENTIONAL | `let cgImage = CGImageSourceCreateImageAtIndex(source, 0, [` |
 | `PooToolsSource/Core/PTLoadImageFunction.swift` | 789 | `UIImage\(data:` | INTENTIONAL | `return UIImage(data: data)` |
-| `PooToolsSource/NetWork/Network.swift` | 448 | `JSONDecoder` | INTENTIONAL | `if let statusModel = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) {` |
-| `PooToolsSource/NetWork/Network.swift` | 635 | `JSONDecoder` | INTENTIONAL | `let status = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) else {` |
+| `PooToolsSource/NetWork/Network.swift` | 406 | `JSONDecoder` | INTENTIONAL | `if let statusModel = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) {` |
+| `PooToolsSource/NetWork/Network.swift` | 593 | `JSONDecoder` | INTENTIONAL | `let status = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) else {` |
 | `PooToolsSource/NetWork/NetworkSupport.swift` | 266 | `FileManager.default` | MIGRATED | `?? FileManager.default.temporaryDirectory.path` |
 | `PooToolsSource/NetWork/NetworkSupport.swift` | 268 | `FileManager.default` | MIGRATED | `try? FileManager.default.createDirectory(atPath: diskPath, withIntermediateDirectories: true)` |
 | `PooToolsSource/NetWork/NetworkSupport.swift` | 370 | `FileManager.default` | INTENTIONAL | `try? FileManager.default.removeItem(atPath: path)` |

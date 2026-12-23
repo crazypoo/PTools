@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source version: 6.0.0
+Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Generator version: 1
 Generator: Scripts/report_spm_dependency_graph.rb
-Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
-Generated at: 2026-12-23T04:39:34Z
+Generated at: 2026-12-23T09:47:11Z
 -->
 
 # SwiftPM Dependency Graph
@@ -13,7 +17,7 @@ Generated at: 2026-12-23T04:39:34Z
 - Package: `ptools`
 - Swift tools: `6.0.0`
 - Swift language versions: `6`
-- Target count: `212`
+- Target count: `211`
 - Core direct third-party dependencies: `4` (baseline `18`)
 
 ## Products
@@ -117,7 +121,7 @@ Generated at: 2026-12-23T04:39:34Z
 | `PToolsWebBridge` | `PToolsWebBridge` |
 | `PToolsWebCore` | `PToolsWebCore` |
 | `PToolsWidgetCore` | `PToolsWidgetCore` |
-| `PooToolsAll` | `PTBluetoothPermission`, `PTCalendarPermission`, `PTCameraPermission`, `PTContactsPermission`, `PTFaceIDPermission`, `PTHealthPermission`, `PTLocationPermission`, `PTMediaPermission`, `PTMicPermission`, `PTMotionPermission`, `PTNotificationPermission`, `PTRemindersPermission`, `PTSiriPermission`, `PTSpeechPermission`, `PTTrackingPermission`, `PToolsAccessibility`, `PToolsActivities`, `PToolsAppIntents`, `PToolsAudio`, `PToolsBackgroundTasks`, `PToolsBluetooth`, `PToolsConfiguration`, `PToolsConnectivity`, `PToolsConstraintLayout`, `PToolsContentState`, `PToolsDate`, `PToolsDeepLink`, `PToolsDocuments`, `PToolsFeedback`, `PToolsForm`, `PToolsHTTPFilePortal`, `PToolsHTTPServer`, `PToolsLogging`, `PToolsModel`, `PToolsModelCombine`, `PToolsModelCore`, `PToolsModelUIKit`, `PToolsNotifications`, `PToolsOverlay`, `PToolsPermissionCore`, `PToolsPermissionUI`, `PToolsRouteCore`, `PToolsSimulation`, `PToolsSimulationCore`, `PToolsStorage`, `PToolsStorageCore`, `PToolsSymbols`, `PToolsTheme`, `PToolsWidgetCore`, `PooToolsBankCard`, `PooToolsBanner`, `PooToolsBioID`, `PooToolsCalendar`, `PooToolsCheckBox`, `PooToolsCheckDirtyWord`, `PooToolsCheckUpdate`, `PooToolsChinesePinyin`, `PooToolsCircle`, `PooToolsCodeView`, `PooToolsContact`, `PooToolsCountry`, `PooToolsCustomerLabel`, `PooToolsDEBUG`, `PooToolsDEBUGTrackingEyes`, `PooToolsDataEncrypt`, `PooToolsGuide`, `PooToolsHandSign`, `PooToolsHarbethKit`, `PooToolsHeartRate`, `PooToolsHud`, `PooToolsImageEditor`, `PooToolsImagePicker`, `PooToolsInput`, `PooToolsInstructions`, `PooToolsKeyChain`, `PooToolsKeyboard`, `PooToolsLaunchTimeProfiler`, `PooToolsLayout`, `PooToolsLivePhoto`, `PooToolsLoading`, `PooToolsLocation`, `PooToolsMediaCore`, `PooToolsMediaViewer`, `PooToolsMessageKit`, `PooToolsMotion`, `PooToolsNetwork`, `PooToolsNetworkSpeedTest`, `PooToolsOSSKitSpeech`, `PooToolsPDF`, `PooToolsPageControl`, `PooToolsPagingControl`, `PooToolsPhoneInfo`, `PooToolsPhotoPicker`, `PooToolsPicker`, `PooToolsPing`, `PooToolsPopover`, `PooToolsProgressBar`, `PooToolsRateView`, `PooToolsRouter`, `PooToolsSVG`, `PooToolsScanQRCode`, `PooToolsScrollBanner`, `PooToolsSearch`, `PooToolsSearchBar`, `PooToolsSecurity`, `PooToolsSegmented`, `PooToolsShare`, `PooToolsSlider`, `PooToolsSmartScreenshot`, `PooToolsSocketKit`, `PooToolsSpeedPanel`, `PooToolsSplitView`, `PooToolsStepCount`, `PooToolsStepper`, `PooToolsTelephony`, `PooToolsTipsView`, `PooToolsVideoEditor`, `PooToolsVision`, `PooToolsWhatsNewsKit`, `PooToolsiOS17Tips`, `ptools` |
+| `PooToolsAll` | `PTBluetoothPermission`, `PTCalendarPermission`, `PTCameraPermission`, `PTContactsPermission`, `PTFaceIDPermission`, `PTHealthPermission`, `PTLocationPermission`, `PTMediaPermission`, `PTMicPermission`, `PTMotionPermission`, `PTNotificationPermission`, `PTRemindersPermission`, `PTSiriPermission`, `PTSpeechPermission`, `PTTrackingPermission`, `PToolsAccessibility`, `PToolsActivities`, `PToolsAppIntents`, `PToolsAudio`, `PToolsBackgroundTasks`, `PToolsBluetooth`, `PToolsConfiguration`, `PToolsConnectivity`, `PToolsConstraintLayout`, `PToolsContentState`, `PToolsDate`, `PToolsDeepLink`, `PToolsDocuments`, `PToolsFeedback`, `PToolsForm`, `PToolsHTTPFilePortal`, `PToolsHTTPServer`, `PToolsLogging`, `PToolsModel`, `PToolsModelCombine`, `PToolsModelCore`, `PToolsModelUIKit`, `PToolsNotifications`, `PToolsOverlay`, `PToolsPermissionCore`, `PToolsPermissionUI`, `PToolsRouteCore`, `PToolsSimulation`, `PToolsSimulationCore`, `PToolsStorage`, `PToolsStorageCore`, `PToolsSymbols`, `PToolsTheme`, `PToolsWidgetCore`, `PooToolsBankCard`, `PooToolsBanner`, `PooToolsBioID`, `PooToolsCalendar`, `PooToolsCheckBox`, `PooToolsCheckDirtyWord`, `PooToolsCheckUpdate`, `PooToolsChinesePinyin`, `PooToolsCircle`, `PooToolsCodeView`, `PooToolsContact`, `PooToolsCountry`, `PooToolsCustomerLabel`, `PooToolsDEBUG`, `PooToolsDEBUGTrackingEyes`, `PooToolsGuide`, `PooToolsHandSign`, `PooToolsHarbethKit`, `PooToolsHeartRate`, `PooToolsHud`, `PooToolsImageEditor`, `PooToolsImagePicker`, `PooToolsInput`, `PooToolsInstructions`, `PooToolsKeyChain`, `PooToolsKeyboard`, `PooToolsLaunchTimeProfiler`, `PooToolsLayout`, `PooToolsLivePhoto`, `PooToolsLoading`, `PooToolsLocation`, `PooToolsMediaCore`, `PooToolsMediaViewer`, `PooToolsMessageKit`, `PooToolsMotion`, `PooToolsNetwork`, `PooToolsNetworkSpeedTest`, `PooToolsOSSKitSpeech`, `PooToolsPDF`, `PooToolsPageControl`, `PooToolsPagingControl`, `PooToolsPhoneInfo`, `PooToolsPhotoPicker`, `PooToolsPicker`, `PooToolsPing`, `PooToolsPopover`, `PooToolsProgressBar`, `PooToolsRateView`, `PooToolsRouter`, `PooToolsSVG`, `PooToolsScanQRCode`, `PooToolsScrollBanner`, `PooToolsSearch`, `PooToolsSearchBar`, `PooToolsSecurity`, `PooToolsSegmented`, `PooToolsShare`, `PooToolsSlider`, `PooToolsSmartScreenshot`, `PooToolsSocketKit`, `PooToolsSpeedPanel`, `PooToolsSplitView`, `PooToolsStepCount`, `PooToolsStepper`, `PooToolsTelephony`, `PooToolsTipsView`, `PooToolsVideoEditor`, `PooToolsVision`, `PooToolsWhatsNewsKit`, `PooToolsiOS17Tips`, `ptools` |
 | `PooToolsBankCard` | `PooToolsBankCard` |
 | `PooToolsBanner` | `PooToolsBanner` |
 | `PooToolsBioID` | `PooToolsBioID` |
@@ -133,7 +137,6 @@ Generated at: 2026-12-23T04:39:34Z
 | `PooToolsCustomerLabel` | `PooToolsCustomerLabel` |
 | `PooToolsDEBUG` | `PooToolsDEBUG` |
 | `PooToolsDEBUGTrackingEyes` | `PooToolsDEBUGTrackingEyes` |
-| `PooToolsDataEncrypt` | `PooToolsDataEncrypt` |
 | `PooToolsFilterCamera` | `PooToolsFilterCamera` |
 | `PooToolsGuide` | `PooToolsGuide` |
 | `PooToolsHandSign` | `PooToolsHandSign` |
@@ -273,9 +276,9 @@ Generated at: 2026-12-23T04:39:34Z
 | `PToolsDeviceTests` | `Tests/PToolsDeviceTests` | PToolsDevice | — | 0 source entries / 0 resources |
 | `PToolsDocuments` | `PooToolsSource/PToolsDocuments` | PooToolsPDF | SnapKit | 0 source entries / 0 resources |
 | `PToolsFeedback` | `PooToolsSource/PToolsFeedback` | PToolsCore | — | 0 source entries / 0 resources |
-| `PToolsFontCatalogCore` | `PooToolsSource` | — | — | 5 source entries / 0 resources |
+| `PToolsFontCatalogCore` | `PooToolsSource` | — | — | 3 source entries / 0 resources |
 | `PToolsFontRuntimeTests` | `Tests/PToolsFontTests` | PToolsFontCatalogCore, ptools | — | 1 source entries / 0 resources |
-| `PToolsFontTests` | `Tests/PToolsFontTests` | PToolsFontCatalogCore | — | 3 source entries / 0 resources |
+| `PToolsFontTests` | `Tests/PToolsFontTests` | PToolsFontCatalogCore | — | 2 source entries / 0 resources |
 | `PToolsForm` | `PooToolsSource/PToolsForm` | PToolsAccessibility, PToolsContentState, PToolsCore, PToolsSymbols, PToolsTheme, PooToolsCheckBox, PooToolsInput, PooToolsPicker, PooToolsSlider, PooToolsStepper, ptools | SnapKit | 0 source entries / 0 resources |
 | `PToolsHTTPFilePortal` | `PooToolsSource/PToolsHTTPFilePortal` | PToolsHTTPServer | — | 0 source entries / 1 resources |
 | `PToolsHTTPServer` | `PooToolsSource/PToolsHTTPServer` | — | — | 0 source entries / 0 resources |
@@ -338,7 +341,7 @@ Generated at: 2026-12-23T04:39:34Z
 | `PToolsWidgetCore` | `PooToolsSource/PToolsWidgetCore` | PToolsDeepLink, PToolsRouteCore, PToolsStorage, PToolsStorageCore | — | 0 source entries / 0 resources |
 | `PooToolsBankCard` | `PooToolsSource/BankCard` | ptools | — | 0 source entries / 0 resources |
 | `PooToolsBanner` | `PooToolsSource/Banner` | PToolsCore, PToolsLogging, PToolsOverlay, PToolsSymbols | SnapKit | 0 source entries / 0 resources |
-| `PooToolsBioID` | `PooToolsSource/BioID` | PTFaceIDPermission, PooToolsKeyChain, ptools | — | 0 source entries / 0 resources |
+| `PooToolsBioID` | `PooToolsSource/BioID` | PTFaceIDPermission, PooToolsSecurity, ptools | — | 0 source entries / 0 resources |
 | `PooToolsCalendar` | `PooToolsSource/Calendar` | PTCalendarPermission, PTRemindersPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsCheckBox` | `PooToolsSource/CheckBox` | — | — | 0 source entries / 0 resources |
 | `PooToolsCheckDirtyWord` | `PooToolsSource/CheckDirtyWord` | — | — | 0 source entries / 1 resources |
@@ -351,7 +354,6 @@ Generated at: 2026-12-23T04:39:34Z
 | `PooToolsCustomerLabel` | `PooToolsSource/Label` | ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsDEBUG` | `PooToolsSource` | PToolsBackgroundTasks, PToolsConnectivity, PToolsDebugConsoleUI, PToolsDebugCore, PToolsDebugInspectorLegacyUI, PToolsDebugInventoryCore, PToolsDebugMetricsCore, PToolsDebugMetricsUI, PToolsDebugNetworkCore, PToolsDebugStorageCore, PToolsDeepLink, PToolsNotifications, PToolsOverlay, PToolsRouteCore, PToolsStorage, PToolsSymbols, PooToolsNetwork, PooToolsPDF, PooToolsSearchBar, PooToolsShare, ptools | SnapKit | 14 source entries / 0 resources |
 | `PooToolsDEBUGTrackingEyes` | `PooToolsSource/WhereIsMyEye` | PTCameraPermission, PooToolsDEBUG, ptools | — | 0 source entries / 0 resources |
-| `PooToolsDataEncrypt` | `PooToolsSource/AESAndDES` | ptools | CryptoSwift | 0 source entries / 0 resources |
 | `PooToolsFilterCamera` | `PooToolsSource` | PTCameraPermission, PToolsSymbols, PooToolsHarbethKit, PooToolsImageEditor, PooToolsMediaViewer, ptools | SnapKit | 2 source entries / 0 resources |
 | `PooToolsGuide` | `PooToolsSource/Guide` | PooToolsPageControl, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsHandSign` | `PooToolsSource/SignView` | ptools | SnapKit | 0 source entries / 0 resources |
@@ -374,7 +376,7 @@ Generated at: 2026-12-23T04:39:34Z
 | `PooToolsMessageKit` | `PooToolsSource/MessageKit` | PToolsSymbols, PooToolsCustomerLabel, PooToolsNetwork, PooToolsProgressBar, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsMotion` | `PooToolsSource/Motion` | PTMotionPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsMotionTests` | `Tests/PooToolsMotionTests` | PooToolsMotion | — | 0 source entries / 0 resources |
-| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 11 source entries / 0 resources |
+| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 10 source entries / 0 resources |
 | `PooToolsNetworkSpeedTest` | `PooToolsSource/NetworkSpeedTest` | ptools | — | 0 source entries / 0 resources |
 | `PooToolsOSSKitSpeech` | `PooToolsSource/OSSKit` | PTSpeechPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsPDF` | `PooToolsSource/PDF` | ptools | SnapKit | 0 source entries / 0 resources |

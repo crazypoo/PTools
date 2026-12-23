@@ -29,13 +29,6 @@ final class PTHttpModel: NSObject {
     // 🌟 修正为标准术语 mimeType
     var mimeType: String?
     
-    // 🌟 过渡期无缝兼容方案：保留 mineType 供现有业务代码访问，底层映射至 mimeType
-    @available(*, deprecated, renamed: "mimeType", message: "请使用标准的 mimeType 命名")
-    var mineType: String? {
-        get { mimeType }
-        set { mimeType = newValue }
-    }
-    
     var startTime: String?
     var endTime: String?
     var totalDuration: String?

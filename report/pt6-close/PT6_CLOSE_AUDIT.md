@@ -1,8 +1,8 @@
 # PT6-CLOSE audit evidence
 
-- Source revision: `0d5ce4e08f4aded18204974372897353a710fa3f`
-- Generated at: `2026-12-23T04:17:47+00:00`
-- VERSION: `6.0.0-dev`
+- Source revision: `e5059d67b1b2ee2b646e8657d717669835aa1d77`
+- Generated at: `2026-12-23T09:38:03+00:00`
+- VERSION: `6.0.0`
 - Package dump: `PASS`
 - Active PTools Podfile declarations: `0`
 - PTools entries in Podfile.lock: `0`

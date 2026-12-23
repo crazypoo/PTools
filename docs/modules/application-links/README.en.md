@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PToolsApplicationLinks"
-cocoapods_subspec: "ApplicationLinks"
+cocoapods_subspec: "null"
 source: "PooToolsSource/PToolsAppz"
 category: "application-integration"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PToolsApplicationLinks
 CocoaPods:
 
 ```ruby
-pod 'PooTools/ApplicationLinks'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Import
@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 
@@ -120,7 +120,3 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
-
-## Module-specific contract
-
-The module replaces the former third-party Appz runtime with a Foundation-first implementation. The built-in catalog contains the 172 absorbed application descriptors; use `PTApplicationCatalog.all`, `PTApplicationCatalog.descriptor(identifier:)`, `PTApplicationPath`, `PTApplicationLinkRequest`, `PTApplicationLinkRouter`, and the typed `Applications.<Name>.Action` descriptors. The old `ApplicationCaller` spelling is only a source-level alias, and `PooTools/Appz` is not provided.

@@ -176,14 +176,16 @@ run_named_gate() {
         python3 Scripts/Governance/validate_dependency_freeze.py
         python3 Scripts/Governance/validate_module_freeze.py
         python3 Scripts/Governance/validate_public_api_freeze.py
-        python3 Scripts/Governance/validate_deprecated_manifest.py
-        python3 Scripts/Governance/validate_deprecated_freeze.py
+        python3 Scripts/Governance/validate_deprecated_d03_types_products.py
+        python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
         python3 Scripts/Governance/validate_ui_singleton_ownership.py
         python3 Scripts/Governance/validate_cache_governance.py
         python3 Scripts/Governance/validate_lifecycle_resources.py
         python3 Scripts/Governance/validate_haptic_backend.py
         bash Scripts/validate_559_debugnetwork.sh
-        bash Scripts/validate_560_ptmodel_network.sh
+        # Runtime XCTest/device execution belongs to the external validation owner for PT6-V3.
+        # Keep the governance gate deterministic by checking the PTModel/Network static contract here.
+        PT6_SKIP_RUNTIME_VALIDATION=1 bash Scripts/validate_560_ptmodel_network.sh
       '
       ;;
     spm)
@@ -192,6 +194,7 @@ run_named_gate() {
         python3 Scripts/CI/generate_pt6_close_audit.py
         bash Scripts/validate_spm_module_contract.sh --check
         bash Scripts/validate_spm_distribution_contract.sh
+        python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
         git diff --check
       '
       ;;

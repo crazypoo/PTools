@@ -9,7 +9,6 @@
 import UIKit
 import SnapKit
 import ptools
-import PooTools
 
 class PTTestHeader: PTBaseCollectionReusableView,@MainActor PTSupplementaryRegisterable {
     static let ID = "PTTestHeader"

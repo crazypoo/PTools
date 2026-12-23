@@ -247,7 +247,7 @@ digraph PToolsSwiftPM {
   "PooToolsBanner" -> "PToolsOverlay";
   "PooToolsBanner" -> "PToolsSymbols";
   "PooToolsBioID" -> "PTFaceIDPermission";
-  "PooToolsBioID" -> "PooToolsKeyChain";
+  "PooToolsBioID" -> "PooToolsSecurity";
   "PooToolsBioID" -> "ptools";
   "PooToolsCalendar" -> "PTCalendarPermission";
   "PooToolsCalendar" -> "PTRemindersPermission";
@@ -289,7 +289,6 @@ digraph PToolsSwiftPM {
   "PooToolsDEBUGTrackingEyes" -> "PTCameraPermission";
   "PooToolsDEBUGTrackingEyes" -> "PooToolsDEBUG";
   "PooToolsDEBUGTrackingEyes" -> "ptools";
-  "PooToolsDataEncrypt" -> "ptools";
   "PooToolsFilterCamera" -> "PTCameraPermission";
   "PooToolsFilterCamera" -> "PToolsSymbols";
   "PooToolsFilterCamera" -> "PooToolsHarbethKit";

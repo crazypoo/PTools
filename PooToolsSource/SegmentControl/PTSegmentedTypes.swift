@@ -19,47 +19,6 @@ public enum PTImagePlacement {
     case bottom
 }
 
-/// English: Legacy badge configuration kept as a source-compatible bridge.
-/// Español: Configuración de insignia heredada conservada como puente compatible.
-/// 中文：保留旧版角标配置，作为源码兼容桥接。
-@MainActor
-@available(*, deprecated, message: "Use PTSegmentBadgeDescriptor with PTBadgeContent and PTBadgeConfiguration.")
-public struct PTSegmentBadge {
-    public var text: String?
-    public var backgroundColor: UIColor
-    public var textColor: UIColor
-    public var font: UIFont
-    public var showsDotWhenEmpty: Bool
-
-    public init(text: String? = nil,
-                backgroundColor: UIColor = .systemRed,
-                textColor: UIColor = .white,
-                font: UIFont = .systemFont(ofSize: 11, weight: .semibold),
-                showsDotWhenEmpty: Bool = true) {
-        self.text = text
-        self.backgroundColor = backgroundColor
-        self.textColor = textColor
-        self.font = font
-        self.showsDotWhenEmpty = showsDotWhenEmpty
-    }
-
-    /// English: Converts the legacy badge without guessing numeric content.
-    /// Español: Convierte la insignia heredada sin adivinar contenido numérico.
-    /// 中文：转换旧版角标，不猜测数字内容。
-    public var descriptor: PTSegmentBadgeDescriptor? {
-        var configuration = PTBadgeConfiguration()
-        configuration.bgColor = backgroundColor
-        configuration.textColor = textColor
-        configuration.font = font
-        if let text, !text.isEmpty {
-            return PTSegmentBadgeDescriptor(content: .text(text), configuration: configuration)
-        }
-        return showsDotWhenEmpty
-            ? PTSegmentBadgeDescriptor(content: .redDot, configuration: configuration)
-            : nil
-    }
-}
-
 /// English: Typed inline badge content and optional visual configuration.
 /// Español: Contenido tipado de insignia integrada y configuración visual opcional.
 /// 中文：类型化的内嵌角标内容及可选视觉配置。
@@ -108,70 +67,21 @@ public enum PTSegmentContent {
 public struct PTSegmentItem: @MainActor Identifiable, @MainActor Hashable {
     public let id: AnyHashable
     public var content: PTSegmentContent
-    /// English: Legacy badge property retained until the next major release.
-    /// Español: Propiedad heredada conservada hasta la próxima versión principal.
-    /// 中文：保留旧角标属性至下一个大版本。
-    @available(*, deprecated, message: "Use badgeDescriptor instead.")
-    public var badge: PTSegmentBadge? {
-        get { legacyBadgeStorage as? PTSegmentBadge }
-        set {
-            legacyBadgeStorage = newValue
-            legacyBadgeDescriptor = newValue?.descriptor
-        }
-    }
     public var badgeDescriptor: PTSegmentBadgeDescriptor?
     public var accessibilityLabel: String?
-    // English: Stores the legacy value without making the canonical renderer reference a deprecated symbol.
-    // Español: Almacena el valor heredado sin hacer que el renderizador canónico use un símbolo obsoleto.
-    // 中文：保存旧值，避免规范渲染器内部直接引用已弃用符号。
-    private var legacyBadgeStorage: Any?
-    private var legacyBadgeDescriptor: PTSegmentBadgeDescriptor?
-
-    @available(*, deprecated, message: "Use the badgeDescriptor initializer instead.")
-    public init(id: AnyHashable,
-                content: PTSegmentContent,
-                badge: PTSegmentBadge? = nil,
-                accessibilityLabel: String? = nil,
-                badgeDescriptor: PTSegmentBadgeDescriptor? = nil) {
-        self.init(storageID: id,
-                  content: content,
-                  legacyBadgeStorage: badge,
-                  legacyBadgeDescriptor: badge?.descriptor,
-                  badgeDescriptor: badgeDescriptor,
-                  accessibilityLabel: accessibilityLabel)
-    }
 
     public init(id: AnyHashable,
                 content: PTSegmentContent,
-                badgeDescriptor: PTSegmentBadgeDescriptor?,
+                badgeDescriptor: PTSegmentBadgeDescriptor? = nil,
                 accessibilityLabel: String? = nil) {
-        self.init(storageID: id,
-                  content: content,
-                  legacyBadgeStorage: nil,
-                  legacyBadgeDescriptor: nil,
-                  badgeDescriptor: badgeDescriptor,
-                  accessibilityLabel: accessibilityLabel)
-    }
-
-    private init(storageID: AnyHashable,
-                 content: PTSegmentContent,
-                 legacyBadgeStorage: Any?,
-                 legacyBadgeDescriptor: PTSegmentBadgeDescriptor?,
-                 badgeDescriptor: PTSegmentBadgeDescriptor?,
-                 accessibilityLabel: String?) {
-        self.id = storageID
+        self.id = id
         self.content = content
-        self.legacyBadgeStorage = legacyBadgeStorage
-        self.legacyBadgeDescriptor = legacyBadgeDescriptor
         self.badgeDescriptor = badgeDescriptor
         self.accessibilityLabel = accessibilityLabel
     }
 
-    /// English: The canonical badge descriptor, with legacy bridging as fallback.
-    /// Español: Descriptor canónico de insignia, con puente heredado como respaldo.
-    /// 中文：角标的规范描述，旧版配置作为回退。
     public var resolvedBadgeDescriptor: PTSegmentBadgeDescriptor? {
-        badgeDescriptor ?? legacyBadgeDescriptor
+        badgeDescriptor
     }
 
     public static func == (lhs: PTSegmentItem, rhs: PTSegmentItem) -> Bool {
@@ -189,37 +99,16 @@ public struct PTSegmentItem: @MainActor Identifiable, @MainActor Hashable {
         Self(id: id, content: .title(title), badgeDescriptor: nil)
     }
 
-    @available(*, deprecated, message: "Use title(id:_:badgeDescriptor:) instead.")
-    public static func title(id: AnyHashable, _ title: String, badge: PTSegmentBadge? = nil) -> Self {
-        Self(id: id, content: .title(title), badgeDescriptor: badge?.descriptor)
-    }
-
     public static func title(id: AnyHashable,
                              _ title: String,
                              badgeDescriptor: PTSegmentBadgeDescriptor?) -> Self {
         Self(id: id, content: .title(title), badgeDescriptor: badgeDescriptor)
     }
 
-    @available(*, deprecated, message: "Use image(id:_:badgeDescriptor:) instead.")
-    public static func image(id: AnyHashable, _ image: UIImage, badge: PTSegmentBadge? = nil) -> Self {
-        Self(id: id, content: .image(image), badgeDescriptor: badge?.descriptor)
-    }
-
     public static func image(id: AnyHashable,
                              _ image: UIImage,
                              badgeDescriptor: PTSegmentBadgeDescriptor?) -> Self {
         Self(id: id, content: .image(image), badgeDescriptor: badgeDescriptor)
-    }
-
-    @available(*, deprecated, message: "Use titleImage(id:title:image:placement:badgeDescriptor:) instead.")
-    public static func titleImage(id: AnyHashable,
-                                  title: String,
-                                  image: UIImage,
-                                  placement: PTImagePlacement = .leading,
-                                  badge: PTSegmentBadge? = nil) -> Self {
-        Self(id: id,
-             content: .titleImage(title: title, image: image, placement: placement),
-             badgeDescriptor: badge?.descriptor)
     }
 
     public static func titleImage(id: AnyHashable,

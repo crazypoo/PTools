@@ -170,8 +170,6 @@ public actor PTKeychainStorage: PTStorageBackend {
 // English: Expose the canonical adapter spelling without creating a second Security implementation.
 // Español: Expone el nombre canónico del adaptador sin crear una segunda implementación de Security.
 // 中文：暴露规范的适配器名称，但不创建第二套 Security 实现。
-@available(*, deprecated, renamed: "PTKeychainStorage")
-public typealias PTKeychainStorageAdapter = PTKeychainStorage
 
 public actor PTCompositeStorage: PTStorageBackend {
     private let primary: any PTStorageBackend

@@ -128,7 +128,7 @@ This matrix records direct dependencies from the current SwiftPM target graph on
 | `PooToolsCustomerLabel` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PooToolsDEBUG` | `PToolsBackgroundTasks`, `PToolsConnectivity`, `PToolsDebugConsoleUI`, `PToolsDebugCore`, `PToolsDebugInspectorLegacyUI`, `PToolsDebugInventoryCore`, `PToolsDebugMetricsCore`, `PToolsDebugMetricsUI`, `PToolsDebugNetworkCore`, `PToolsDebugStorageCore`, `PToolsDeepLink`, `PToolsNotifications`, `PToolsOverlay`, `PToolsRouteCore`, `PToolsStorage`, `PToolsSymbols`, `PooToolsNetwork`, `PooToolsPDF`, `PooToolsSearchBar`, `PooToolsShare`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PooToolsDEBUGTrackingEyes` | `PTCameraPermission`, `PooToolsDEBUG`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `PooToolsDataEncrypt` | `ptools` | `CryptoSwift` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsSecurity` | — | CryptoKit / Security.framework | Canonical 6.0 security product | Use `PTSecurity`; CryptoSwift is Demo-only SwiftPM |
 | `PooToolsFilterCamera` | `PTCameraPermission`, `PToolsSymbols`, `PooToolsHarbethKit`, `PooToolsImageEditor`, `PooToolsMediaViewer`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PooToolsGuide` | `PooToolsPageControl`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PooToolsHandSign` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |

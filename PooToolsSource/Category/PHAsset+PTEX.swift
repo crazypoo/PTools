@@ -247,41 +247,6 @@ public extension PHAsset {
         }
     }
     
-    // MARK: - PHAsset 转换为图片
-    @available(*, deprecated, message: "Use the PhotoPicker request API when that optional module is installed")
-    func fetchImage(targetSize: CGSize = PHImageManagerMaximumSize,
-                    contentMode: PHImageContentMode = .aspectFit,
-                    deliveryMode: PHImageRequestOptionsDeliveryMode = .highQualityFormat,
-                    version: PHImageRequestOptionsVersion = .current,
-                    supportIcloud: Bool  = true,
-                    completion: @escaping @Sendable (UIImage?) -> Void) {
-        let options = PHImageRequestOptions()
-        options.deliveryMode = deliveryMode
-        options.version = version
-        options.isNetworkAccessAllowed = supportIcloud
-        options.resizeMode = .fast
-        PHImageManager.default().requestImage(for: self,
-                                              targetSize: targetSize,
-                                              contentMode: contentMode,
-                                              options: options) { image, _ in
-            completion(image)
-        }
-    }
-    
-    // MARK: - 获取 PHAsset 的视频第一帧
-    @available(*, deprecated, message: "Use PTVideoThumbnailService.image(for:frameNumber:maximumSize:) after obtaining the AVAsset")
-    func fetchVideoFirstFrame(targetSize: CGSize = CGSize(width: 300, height: 300),
-                              version: PHVideoRequestOptionsVersion = .current,
-                              supportIcloud: Bool  = true,
-                              deliveryMode: PHVideoRequestOptionsDeliveryMode = .highQualityFormat,
-                              completion: @escaping @MainActor @Sendable (UIImage?) -> Void) {
-        self.converPHAssetToAVURLAsset(version: version, supportIcloud: supportIcloud, deliveryMode: deliveryMode) { asset in
-            asset?.getVideoFirstImage(maximumSize: targetSize) { image in
-                completion(image)
-            }
-        }
-    }
-    
     /// 导出 PHAsset 视频为临时文件
     func exportVideo(version: PHVideoRequestOptionsVersion = .current,
                      supportIcloud: Bool = true,

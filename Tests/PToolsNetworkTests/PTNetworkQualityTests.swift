@@ -298,7 +298,7 @@ final class PTNetworkQualityTests: XCTestCase {
         }
     }
 
-    func testLegacyParameterEncodingAndNilModelTypeUseTheSameWireRequest() async throws {
+    func testParameterEncodingAndNilModelTypeUseTheSameWireRequest() async throws {
         let url = "https://example.com/ptmodel-legacy-\(UUID().uuidString)"
         let parameters: Parameters = ["id": 17, "query": "PTools"]
         var seeded = try URLRequest(url: url, method: .get,
@@ -316,7 +316,7 @@ final class PTNetworkQualityTests: XCTestCase {
                                        headers: ["Content-Type": "application/json"],
                                        statusCode: 200)
 
-        let result: PTBaseStructModel<Any> = try await Network.requestApi(
+        let result = try await Network.requestCodableApi(
             needGobal: false,
             urlStr: url,
             method: .get,
@@ -338,26 +338,22 @@ final class PTNetworkQualityTests: XCTestCase {
         let typed = try Network.parseCodableResponse(snapshot, modelType: PTNetworkFixtureModel.self)
         XCTAssertEqual(typed.customerModel?.value, 7)
 
-        let legacy = try Network.parseResponse(snapshot, modelType: nil)
-        XCTAssertEqual(legacy.resultData, payload)
-        XCTAssertNil(legacy.customerModel)
-
         let network = Network(configuration: PTNetworkConfig(),
                               plugins: [],
                               protocolClasses: [PTNetworkFixtureURLProtocol.self])
         var request = URLRequest(url: URL(string: "ptfixture://upload")!)
         request.httpMethod = "POST"
         let body = Data("body".utf8)
-        let transport = try await network.executeLegacyRequest(url: request.url!.absoluteString,
-                                                                request: request,
-                                                                uploadBody: body)
+        let transport = try await network.executeRequest(url: request.url!.absoluteString,
+                                                         request: request,
+                                                         uploadBody: body)
         XCTAssertEqual(transport.data, payload)
     }
 
-    // English: Exercise the typed executor and legacy transport against the same host fixture.
-    // Español: Ejecuta el executor tipado y el transporte heredado contra el mismo fixture de host.
-    // 中文：让类型化执行器和旧版传输同时经过同一个宿主夹具，冻结两条入口的响应契约。
-    func testTypedAndLegacyHostEndpointsShareTransportContract() async throws {
+    // English: Exercise the typed executor and canonical transport against the same host fixture.
+    // Español: Ejecuta el executor tipado y el transporte canónico contra el mismo fixture de host.
+    // 中文：让类型化执行器和规范传输同时经过同一个宿主夹具，冻结统一的响应契约。
+    func testTypedAndCanonicalHostEndpointsShareTransportContract() async throws {
         let network = Network(configuration: PTNetworkConfig(),
                               plugins: [],
                               protocolClasses: [PTNetworkFixtureURLProtocol.self])
@@ -371,28 +367,28 @@ final class PTNetworkQualityTests: XCTestCase {
             request,
             decoder: .ptModel(PTNetworkFixtureModel.self))
 
-        var legacyRequest = URLRequest(url: request.url)
-        legacyRequest.httpMethod = request.method
-        legacyRequest.httpBody = request.body
-        legacyRequest.cachePolicyType = .none
-        legacyRequest.dedupPolicy = .none
-        let legacyResponse = try await network.executeLegacyRequest(
+        var canonicalRequest = URLRequest(url: request.url)
+        canonicalRequest.httpMethod = request.method
+        canonicalRequest.httpBody = request.body
+        canonicalRequest.cachePolicyType = .none
+        canonicalRequest.dedupPolicy = .none
+        let canonicalResponse = try await network.executeRequest(
             url: request.url.absoluteString,
-            request: legacyRequest)
+            request: canonicalRequest)
 
         XCTAssertEqual(typedModel.value, 7)
         XCTAssertEqual(typedResponse.statusCode, 200)
-        XCTAssertEqual(typedResponse.data, legacyResponse.data)
+        XCTAssertEqual(typedResponse.data, canonicalResponse.data)
     }
 
-    func testLegacyTransportCancellationPropagatesToTheUnderlyingRequest() async throws {
+    func testCanonicalTransportCancellationPropagatesToTheUnderlyingRequest() async throws {
         let network = Network(configuration: PTNetworkConfig(),
                               plugins: [],
                               protocolClasses: [PTNetworkFixtureURLProtocol.self])
         let request = URLRequest(url: URL(string: "ptfixture://cancel/cancel")!)
         let task = Task {
-            try await network.executeLegacyRequest(url: request.url!.absoluteString,
-                                                    request: request)
+            try await network.executeRequest(url: request.url!.absoluteString,
+                                             request: request)
         }
         try await Task.sleep(for: .milliseconds(20))
         task.cancel()
@@ -400,9 +396,9 @@ final class PTNetworkQualityTests: XCTestCase {
             _ = try await task.value
             XCTFail("Expected transport cancellation")
         } catch is CancellationError {
-            // English: Expected cancellation reaches the legacy transport boundary.
-            // Español: La cancelación esperada llega al límite de transporte heredado.
-            // 中文：预期的取消已传递到旧版传输边界。
+            // English: Expected cancellation reaches the canonical transport boundary.
+            // Español: La cancelación esperada llega al límite de transporte canónico.
+            // 中文：预期的取消已传递到规范传输边界。
         }
     }
 }

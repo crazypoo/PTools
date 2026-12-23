@@ -8,7 +8,6 @@
 
 import UIKit
 import ptools
-import PooTools
 
 class PTTabBarTestOneViewController: PTBaseViewController {
 

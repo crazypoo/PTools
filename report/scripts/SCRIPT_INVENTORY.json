@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:28:32+08:00",
+  "generated_at": "2026-12-23T14:03:27+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
   "scripts": [
     {
@@ -90,24 +90,6 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/audit_spm_target_graph.py",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "CI",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/CI/build_cocoapods_device.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "CI",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/CI/build_cocoapods_simulator.sh",
       "status": "ACTIVE"
     },
     {
@@ -242,6 +224,15 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/generate_pt6_close_audit.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/generate_spm_consumer_fixtures.py",
       "status": "ACTIVE"
     },
@@ -277,8 +268,17 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "rb",
+      "path": "Scripts/CI/migrate_example_to_local_spm.rb",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/CI/prepare_cocoapods.sh",
+      "path": "Scripts/CI/prepare_demo_host_dependencies.sh",
       "status": "ACTIVE"
     },
     {
@@ -377,6 +377,15 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/CI/test_spm_report_roundtrip.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/CI/test_tabbar_dynamic.sh",
       "status": "ACTIVE"
     },
@@ -440,6 +449,24 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/validate_pt6_api_diff_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_consumer_release_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/validate_pt6_documentation_gate.py",
       "status": "ACTIVE"
     },
@@ -458,7 +485,43 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/validate_pt6_host_migration_packet.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/validate_pt6_privacy_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_rc_readiness.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_v3_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/validate_pt6_xcode_toolchain.sh",
       "status": "ACTIVE"
     },
     {
@@ -755,6 +818,15 @@
       "domain": "Governance",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/Governance/generate_deprecated_audit.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/Governance/generate_deprecated_freeze_manifest.py",
       "status": "ACTIVE"
     },
@@ -819,6 +891,51 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/Governance/validate_dependency_freeze.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Governance/validate_deprecated_audit.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Governance/validate_deprecated_d02_naming.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Governance/validate_deprecated_d03_types_products.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Governance/validate_deprecated_d04_network_security.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Governance",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Governance/validate_deprecated_d05_scene_ownership.py",
       "status": "ACTIVE"
     },
     {
@@ -1098,15 +1215,6 @@
       "entrypoint": false,
       "language": "rb",
       "path": "Scripts/report_cache_inventory.rb",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "rb",
-      "path": "Scripts/report_cocoapods_subspec_graph.rb",
       "status": "ACTIVE"
     },
     {
@@ -1475,15 +1583,6 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_distribution_parity.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
       "path": "Scripts/validate_docs.sh",
       "status": "ACTIVE"
     },
@@ -1603,15 +1702,6 @@
       "language": "sh",
       "path": "Scripts/validate_migration_5_9_7.sh",
       "status": "LEGACY_REVIEW"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_module_parity.sh",
-      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1763,6 +1853,24 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/validate_spm_distribution_contract.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_spm_module_contract.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/validate_storekit.sh",
       "status": "ACTIVE"
     },
@@ -1857,6 +1965,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
-  "version": "5.69.0"
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "version": "6.0.0"
 }

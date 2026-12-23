@@ -8,7 +8,7 @@
 
 import UIKit
 import ptools
-import PooTools
+import PooToolsDEBUG
 import PooToolsGuide
 
 class SceneDelegate: PTWindowSceneDelegate {

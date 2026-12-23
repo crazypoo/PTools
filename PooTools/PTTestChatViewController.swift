@@ -9,7 +9,8 @@
 import UIKit
 import MapKit
 import ptools
-import PooTools
+import PooToolsMediaViewer
+import PooToolsMessageKit
 
 @MainActor
 private final class PTChatDemoCardCell: PTChatBaseCell {

@@ -1,6 +1,6 @@
-// English: Verify the generated font catalog and its 5.x compatibility surface.
-// Español: Verifica el catálogo de fuentes generado y su superficie compatible de 5.x.
-// 中文：验证生成字体目录及其 5.x 兼容入口。
+// English: Verify the generated canonical font catalog.
+// Español: Verifica el catálogo canónico de fuentes generado.
+// 中文：验证生成的规范字体目录。
 
 import XCTest
 @testable import PToolsFontCatalogCore

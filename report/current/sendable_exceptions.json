@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_sendable_exceptions.rb",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "generated_at": "2026-12-23T04:38:49Z",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T09:47:11Z",
   "generated_from": "PooToolsSource/**/*.swift",
   "allowlist": [
     "PooToolsSource/Category/AVExport+PTEX.swift",
@@ -16,7 +16,6 @@
     "PooToolsSource/Motion/PTMotion.swift",
     "PooToolsSource/NFC/PTNFCToolKit.swift",
     "PooToolsSource/NetWork/Network.swift",
-    "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
     "PooToolsSource/NetWork/NetworkSupport.swift",
     "PooToolsSource/Core/PTMediaSaveService.swift",
     "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
@@ -228,12 +227,6 @@
       "allowlisted": true
     },
     {
-      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
-      "line": 18,
-      "declaration": "private struct PTLegacyModelTypeBox: @unchecked Sendable {",
-      "allowlisted": true
-    },
-    {
       "path": "PooToolsSource/NetWork/Network.swift",
       "line": 153,
       "declaration": "public final class Network: @unchecked Sendable {",
@@ -318,12 +311,6 @@
       "allowlisted": true
     },
     {
-      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 27,
-      "declaration": "public struct PTSendableDictionaryBox: @unchecked Sendable {",
-      "allowlisted": true
-    },
-    {
       "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
       "line": 365,
       "declaration": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {",
@@ -377,5 +364,13 @@
       "declaration": "private struct PTVisionCGImageBox: @unchecked Sendable {",
       "allowlisted": true
     }
-  ]
+  ],
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T09:47:11Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_sendable_exceptions.rb",
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

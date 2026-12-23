@@ -103,6 +103,23 @@ public final class PTKeychainService: Sendable {
         return .success(())
     }
 
+    @discardableResult
+    public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> {
+        guard !service.isEmpty else { return .failure(.invalidQuery) }
+        var query: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service as NSString
+        ]
+        if let accessGroup, !accessGroup.isEmpty {
+            query[kSecAttrAccessGroup] = accessGroup as NSString
+        }
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            return .failure(.osStatus(status))
+        }
+        return .success(())
+    }
+
     private func isValid(_ query: PTKeychainQuery) -> Bool {
         !query.service.isEmpty && !query.account.isEmpty
     }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_mainactor_heavy_work.rb",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "generated_at": "2026-12-23T04:41:51Z",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T09:47:11Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
@@ -167,14 +167,14 @@
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 448,
+      "line": 406,
       "operation": "JSONDecoder",
       "classification": "INTENTIONAL",
       "text": "if let statusModel = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) {"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 635,
+      "line": 593,
       "operation": "JSONDecoder",
       "classification": "INTENTIONAL",
       "text": "let status = try? JSONDecoder().decode(PTNetworkStatusModel.self, from: data) else {"
@@ -251,5 +251,13 @@
     }
   ],
   "review_required_count": 0,
-  "background_or_actor_count": 11
+  "background_or_actor_count": 11,
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T09:47:11Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_mainactor_heavy_work.rb",
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

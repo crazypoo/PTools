@@ -9,7 +9,6 @@
 import UIKit
 import SmartCodable
 import ptools
-import PooTools
 
 class LXSiwftBaseModel: SmartCodable {
     var code:String = ""

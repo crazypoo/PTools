@@ -1,10 +1,10 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 2a53a9988bb301d106e11c27005a5b6a3c8d6397
-Generated at: 2026-12-22T23:28:32+08:00 -->
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Generated at: 2026-12-23T14:03:27+08:00 -->
 # Test Inventory
 
-- Version: `5.69.0`
+- Version: `6.0.0`
 - Records: `39`
 
 | target | path | level | file_count | canonical | action |
@@ -26,8 +26,8 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 | PToolsDebugStudioBridgeTests | Tests/PToolsDebugStudioBridgeTests | CONTRACT | 1 | True | KEEP |
 | PToolsDebugTests | Tests/PToolsDebugTests | CONTRACT | 16 | True | KEEP |
 | PToolsDeviceTests | Tests/PToolsDeviceTests | CONTRACT | 1 | True | KEEP |
-| PToolsFontRuntimeTests | Tests/PToolsFontTests | CONTRACT | 4 | True | KEEP |
-| PToolsFontTests | Tests/PToolsFontTests | CONTRACT | 4 | True | KEEP |
+| PToolsFontRuntimeTests | Tests/PToolsFontTests | CONTRACT | 3 | True | KEEP |
+| PToolsFontTests | Tests/PToolsFontTests | CONTRACT | 3 | True | KEEP |
 | PToolsHTTPServerTests | Tests/PToolsHTTPServerTests | CONTRACT | 1 | True | KEEP |
 | PToolsListTests | Tests/PToolsListTests | CONTRACT | 3 | True | KEEP |
 | PToolsLoggingTests | Tests/PToolsLoggingTests | CONTRACT | 2 | True | KEEP |

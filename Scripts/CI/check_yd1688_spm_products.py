@@ -24,7 +24,7 @@ POD_RE = re.compile(r"""\bpod\s+['"]PooTools/([^'"]+)['"]""")
 EXPECTED_ALIAS_TARGETS = {
     "VideoCache": ("PooToolsVideoCache", "ptools"),
 }
-EXPECTED_COUNT = 39
+EXPECTED_COUNT = 44
 
 
 def fail(errors: list[str], description: str) -> None:
@@ -69,8 +69,12 @@ def check(
 
     if len(set(subspecs)) != EXPECTED_COUNT:
         fail(errors, "Subspec snapshot contains duplicates")
-    if len(set(mapped_products)) != EXPECTED_COUNT:
-        fail(errors, "SPM product mapping contains duplicates")
+    duplicate_products = {
+        product for product, count in Counter(mapped_products).items()
+        if count > 1 and product != "ptools"
+    }
+    if duplicate_products:
+        fail(errors, f"SPM product mapping contains unexpected duplicates: {sorted(duplicate_products)}")
     for name, count in product_names.items():
         if count != 1:
             fail(errors, f"Duplicate manifest product: {name}")
@@ -129,8 +133,8 @@ def check(
             r"""\.product\(name:\s*"([^"]+)",\s*package:\s*"ptools"\)""",
             fixture_manifest.read_text(encoding="utf-8"),
         )
-        if Counter(dependency_names) != Counter(mapped_products):
-            fail(errors, "Consumer fixture 42-product dependencies drift from mapping")
+        if set(dependency_names) != set(mapped_products):
+            fail(errors, "Consumer fixture dependencies drift from the 44-row mapping")
         import_names = set(re.findall(
             r"(?m)^import\s+([A-Za-z_][A-Za-z_0-9]*)\s*$",
             fixture_source.read_text(encoding="utf-8"),

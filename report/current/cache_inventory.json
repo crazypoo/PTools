@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_cache_inventory.rb",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "generated_at": "2026-12-23T04:41:51Z",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T09:47:11Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
@@ -720,19 +720,19 @@
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 487,
+      "line": 445,
       "kind": "disk or custom cache",
       "text": "// Configure cache/dedup identity at the execution boundary, not in API headers."
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 523,
+      "line": 481,
       "kind": "disk or custom cache",
       "text": "throw PTNetworkError.cache(\"cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable\")"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 583,
+      "line": 541,
       "kind": "disk or custom cache",
       "text": "// Identity metadata affects local cache/dedup keys only. Never send it to a server."
     },
@@ -846,7 +846,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 240,
+      "line": 229,
       "kind": "disk or custom cache",
       "text": "/// Header names excluded from cache and in-flight request identity, not from the wire."
     },
@@ -1157,12 +1157,6 @@
       "text": "// MARK: - Service Clean Cache"
     },
     {
-      "path": "PooToolsSource/SegmentControl/PTMainSegmentDataSource.swift",
-      "line": 66,
-      "kind": "disk or custom cache",
-      "text": "/// English: Refreshes the native item cache; old callers can then call apply(to:)."
-    },
-    {
       "path": "PooToolsSource/SegmentControl/PTPageContainer.swift",
       "line": 1,
       "kind": "disk or custom cache",
@@ -1182,7 +1176,7 @@
     },
     {
       "path": "PooToolsSource/SegmentControl/PTSegmentedTypes.swift",
-      "line": 606,
+      "line": 495,
       "kind": "disk or custom cache",
       "text": "/// English: Cache policy for lazy pages."
     },
@@ -1199,5 +1193,13 @@
       "text": "open func cache(viewController: UIViewController, with identifier: String) {"
     }
   ],
-  "bounded_memory_caches": 27
+  "bounded_memory_caches": 27,
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T09:47:11Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_cache_inventory.rb",
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

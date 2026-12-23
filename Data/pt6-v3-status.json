@@ -1,0 +1,567 @@
+{
+  "plan": "PT6-V3-001..060",
+  "version": "6.0.0",
+  "generatedOn": "2026-12-23",
+  "baseRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "workingRevision": "working-tree@e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "implementation": {
+    "codeDone": 60,
+    "total": 60
+  },
+  "verification": {
+    "staticPass": 50,
+    "externalPending": 10,
+    "buildVerified": 0,
+    "deviceVerified": 0
+  },
+  "artifacts": {
+    "manifestProducts": 173,
+    "manifestTargets": 211,
+    "libraryConsumerFixtures": 167,
+    "yd1688Mappings": 44,
+    "spmPodOverlap": 0,
+    "retiredActiveSymbols": 0
+  },
+  "tasks": [
+    {
+      "id": "PT6-V3-001",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-002",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-003",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-004",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-005",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-006",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-007",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-008",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-009",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-010",
+      "group": "A",
+      "groupTitle": "Audit and 6.0 contract",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-011",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-012",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-013",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-014",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-015",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-016",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-017",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-018",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-019",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-020",
+      "group": "B",
+      "groupTitle": "Canonical API and compatibility-entry removal",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-021",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-022",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-023",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-024",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-025",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-026",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-027",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-028",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-029",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-030",
+      "group": "C",
+      "groupTitle": "Network, security, media, debug and generated-source cleanup",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-031",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-032",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-033",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-034",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-035",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-036",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-037",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-038",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-039",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-040",
+      "group": "D",
+      "groupTitle": "Demo product graph and SwiftPM/CocoaPods dependency closure",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-041",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-042",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-043",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-044",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-045",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-046",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-047",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-048",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-049",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-050",
+      "group": "E",
+      "groupTitle": "Manifest, registry, fixture and governance gates",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "STATIC_PASS",
+      "verificationOwner": "Codex static gates",
+      "note": "Covered by the current source, manifest, fixture and governance gates."
+    },
+    {
+      "id": "PT6-V3-051",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-052",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-053",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-054",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-055",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-056",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-057",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-058",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-059",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    },
+    {
+      "id": "PT6-V3-060",
+      "group": "F",
+      "groupTitle": "Consumer, build, release and validation handoff",
+      "implementationStatus": "CODE_DONE",
+      "verificationStatus": "PENDING_JAX",
+      "verificationOwner": "Jax",
+      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+    }
+  ]
+}

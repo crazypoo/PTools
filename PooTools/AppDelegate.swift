@@ -8,7 +8,15 @@
 
 import Foundation
 import ptools
-import PooTools
+import PooToolsDEBUG
+import PooToolsLaunchTimeProfiler
+import PooToolsNetwork
+import PooToolsRouter
+import PToolsDebugStudioBridge
+import PToolsPermissionCore
+import PTMediaPermission
+import PooToolsCheckDirtyWord
+import PooToolsiOS17Tips
 import IQKeyboardToolbarManager
 import OSLog
 #if DEBUG && canImport(YCSymbolTracker)
@@ -320,10 +328,9 @@ class AppDelegate: PTAppWindowsDelegate {
 //        let mc_id = ""
 //        let postDic = ["mc_id":mc_id,"tran_id":"ACO97461025","refund_amount":"0.01"].toJSON()?.jsonToTrueJsonString() ?? ""
 //        
-//        let reaKey = PTDataEncryption.publicKeyFromString(publicKeyString)
+//        let merchantAuth = try? PTSecurity.encrypt(Data(postDic.utf8), key: Data("demo-key".utf8))
 //        PTNSLogConsole("reaKey>>>>>>>>>>>>>>>>>>>>>>>\(String(describing: reaKey))")
-//        let rsa = PTDataEncryption.encryptWithRSA(plainText: postDic, publicKey: reaKey!)
-//        let merchant_auth = rsa?.base64EncodedString() ?? ""
+//        let merchant_auth = merchantAuth?.base64EncodedString() ?? ""
 //        
 //        let requestTime = Date(timeIntervalSince1970: Date()!.timeIntervalSince1970).getTimeStr(dateFormat: "yyyyMMddHHmmss")
 //        PTNSLogConsole("Time>>>>>>>>>>>>>>>>>>>>>>>\(requestTime)")
@@ -335,7 +342,7 @@ class AppDelegate: PTAppWindowsDelegate {
 //        PTNSLogConsole("RSA>>>>>>>>>>>>>>>>>>>>>>>\(String(describing: merchant_auth))")
 //        Task.init {
 //            do {
-//                let model = try await Network.requestApi(needGobal: false, urlStr: "https://checkout.payway.com.kh/api/merchant-portal/merchant-access/online-transaction/refund",method: .post,parameters:abaPostDic)
+//                let model = try await Network.requestCodableApi(needGlobal: false, urlStr: "https://checkout.payway.com.kh/api/merchant-portal/merchant-access/online-transaction/refund",method: .post,parameters:abaPostDic)
 //                PTNSLogConsole("成功\(model)")
 //            } catch {
 //                PTNSLogConsole("請求報錯\(error.localizedDescription)")
@@ -489,7 +496,7 @@ class AppDelegate: PTAppWindowsDelegate {
 //            
 //            Task.init {
 //                do {
-//                    let model = try await Network.requestApi(needGobal: false, urlStr: urlString,method: .get,header: headers)
+//                    let model = try await Network.requestCodableApi(needGlobal: false, urlStr: urlString,method: .get,header: headers)
 //                    PTNSLogConsole("成功\(model)")
 //                } catch {
 //                    PTNSLogConsole("請求報錯\(error.localizedDescription)")

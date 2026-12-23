@@ -236,11 +236,6 @@ public enum PTLossyCollectionStrategy: String, Sendable, Codable {
     case replaceWithDefault
     case preserveIndexAsNil
 
-    // English: Keep the shorter 5.58 spelling as a source-compatible alias.
-    // Español: Conserva la forma corta de 5.58 como alias compatible a nivel de código fuente.
-    // 中文：保留 5.58 的短名称作为源码兼容别名。
-    @available(*, deprecated, renamed: "replaceWithDefault")
-    public static var replaceDefault: Self { .replaceWithDefault }
 }
 
 public enum PTEmptyObjectStrategy: String, Sendable, Codable {

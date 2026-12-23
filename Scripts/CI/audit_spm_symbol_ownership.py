@@ -107,10 +107,12 @@ KNOWN_SYMBOLS = {
     "PTLoadImageFunction": "ptools",
     "PTDarkModeOption": "ptools",
     "PTAppBaseConfig": "ptools",
-    # English: Keep the biometric status owned by the KeyChain target in SwiftPM.
-    # Español: Mantén el estado biométrico propiedad del target KeyChain en SwiftPM.
-    # 中文：在 SwiftPM 中保持生物识别状态由 KeyChain target 负责。
-    "PTBiologyVerifyStatus": "PooToolsKeyChain",
+    # English: The canonical biometric status now belongs to the BioID target;
+    # KeyChain owns storage primitives only.
+    # Español: El estado biométrico canónico pertenece ahora a BioID; KeyChain
+    # solo posee las primitivas de almacenamiento.
+    # 中文：规范生物识别状态现在由 BioID target 负责；KeyChain 只负责存储原语。
+    "PTBiologyVerifyStatus": "PooToolsBioID",
     # English: Keep ScrollBanner's page-control contracts on their owning target.
     # Español: Mantén los contratos de control de páginas de ScrollBanner en su target propietario.
     # 中文：保持 ScrollBanner 的分页控制协议归属于其唯一 target。

@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE — DO NOT EDIT.
 // Generator: Scripts/Font/generate-font-catalog.py
-// Catalog version: 5.60.0
+// Catalog version: 6.0.0
 // English: Generated immutable metadata for the PTFont catalog.
 // Español: Metadatos inmutables generados para el catálogo PTFont.
 // 中文：PTFont 目录的不可变元数据生成文件。

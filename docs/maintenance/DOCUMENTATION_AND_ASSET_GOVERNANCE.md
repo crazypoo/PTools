@@ -41,6 +41,6 @@ English es la fuente técnica canónica; las guías en chino y español mantiene
 
 ## Version and review
 
-The current documentation version comes from `VERSION`. The generator records the source revision and a deterministic commit timestamp. Formal module names come from `Package.swift` and `PooTools.podspec`; registry drift fails CI. Example coverage comes from `Data/demo-registry.yml`, while UIKit factories stay in `PooTools/PTDemoCatalog.swift`.
+The current documentation version comes from `VERSION`. The generator records the source revision and a deterministic commit timestamp. Formal module names come from `Package.swift`; registry drift fails CI. Example coverage comes from `Data/demo-registry.yml`, while UIKit factories stay in `PooTools/PTDemoCatalog.swift`.
 
 The applied repository cleanup is recorded in `report/repository/REPOSITORY_CLEANUP_MANIFEST.md`; duplicate candidates remain review-only until their semantic ownership is confirmed.

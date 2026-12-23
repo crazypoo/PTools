@@ -26,7 +26,7 @@
 | Banner | `PooTools/Banner` | `PooToolsBanner` | Overlay、Symbols、Logging、UIKit | Core 反向依赖、第三方通知条 |
 | Network | `PooTools/NetWork` | `PooToolsNetwork` | Core、Loading、Alamofire | PhotoPicker、MediaViewer、VideoEditor |
 | Security | `PooTools/Security` | `PooToolsSecurity` | Foundation、CryptoKit、Security.framework | Network、Debug UI、业务模块 |
-| SocketKit | `PooTools/SocketKit` | `PooToolsSocketKit` | Core、SocketRocket（兼容入口） | PhotoPicker、VideoEditor |
+| SocketKit | `PooTools/SocketKit` | `PooToolsSocketKit` | Core、PooToolsNetwork | PhotoPicker、VideoEditor |
 | MediaCore | `PooTools/MediaCore` | `PooToolsMediaCore` | Foundation-only 值类型和并发契约 | UIKit、PhotoKit、Network、Debug |
 | ImagePicker | `PooTools/ImagePicker` | `PooToolsImagePicker` | Core、CameraPermission | PhotoKit 多选浏览器 |
 | PhotoPicker | `PooTools/PhotoPicker` | `PooToolsPhotoPicker` | Core、ImagePicker、Network、Loading、Kakapos | VideoEditor、MediaViewer |
@@ -69,21 +69,21 @@ Feature 模块只能使用这些入口，不应重新创建 `CGImageSource`、�
 | IQKeyboardManager | Core / UI | 键盘避让兼容 | 中 | `keyboardLayoutGuide` 和通知 |
 | Kingfisher | Core / Image | 图片缓存和加载 | 中 | `PTLoadImageFunction` + URLSession/cache |
 | SmartCodable | Core / Network | 类型化模型解析 | 中 | Foundation Codable 或独立 Serialization |
-| KakaJSON | 兼容层 | 历史动态模型解析 | 高 | 只保留兼容包装器，6.0 评估移出 Core |
+| KakaJSON | optional legacy adapter | 历史动态模型解析 | 高 | 新代码使用 Codable/PTModel；不得进入默认并发核心 |
 | Lottie | UI / Debug | 动画资源播放 | 中 | UIKit / Core Animation |
 | Alamofire | Network | 上传、下载和请求适配 | 中 | URLSession 统一执行器 |
-| CryptoSwift | DataEncrypt 兼容层 | 历史 AES/DES API | 高 | `PTSecurity` 的 CryptoKit/Security.framework 入口 |
+| CryptoSwift | Demo-only SPM | Demo 历史加密示例 | 高 | PTools 使用 `PTSecurity` 的 CryptoKit/Security.framework 入口 |
 | PToolsOverlay / PooToolsBanner | UI | Scene-aware 浮层基础设施和原生通知条 | 低 | PTools 自有 UIKit 实现 |
 | Swift-JWT | CheckUpdate | Apple API JWT 签名 | 高 | CryptoKit/Security 窄适配器 |
-| SocketRocket | SocketKit | WebSocket 兼容 | 中 | URLSessionWebSocketTask |
+| SocketRocket | — | 6.0 已移除 | — | `PTWebSocketClient` / URLSessionWebSocketTask |
 
 ## Fixed revisions
 
-当前已固定的外部 revision：
+6.0 已移除 SocketRocket，因此不再维护其外部 revision：
 
-| 依赖 | URL | Revision |
-| --- | --- | --- |
-| SocketRocket | `https://github.com/robnadin/SocketRocket.git` | `fe86ec01176ea3365ffa2d04a2bb6dd7a9e6c01e` |
+| 依赖 | 状态 |
+| --- | --- |
+| SocketRocket | removed from Package.swift, Podfile.lock and active source |
 
 固定 revision 只保证可复现，不等价于上游 release 稳定；升级必须经过构建、API 和运行时回归。
 
@@ -96,8 +96,8 @@ BlueECC、LoggerAPI 和 KituraContracts 是传递依赖，不在 PTools Core 重
 
 ## Codable dual stack
 
-SmartCodable 是当前类型化入口；KakaJSON 只留在 `PTBaseModel` 和 Network 的历史兼容边界。新
-代码不得让 `Any` 或 KakaJSON 动态结果进入 Swift 6 并发核心执行器。后续可在独立 Serialization
+SmartCodable 是可选的历史 adapter；PTools 6.0 默认类型化入口是 Codable/PTModel，KakaJSON 只
+能通过显式 legacy adapter product 使用。新代码不得让 `Any` 或 KakaJSON 动态结果进入 Swift 6 并发核心执行器。后续可在独立 Serialization
 feature 中完成迁移，不能在兼容版本中直接删除公开模型。
 
 ## Rich text boundary

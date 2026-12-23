@@ -33,8 +33,4 @@ public class PTDevFunction: NSObject {
 //        #endif
     }
 
-    @available(*, deprecated, renamed: "webImageLoadOptions()", message: "Use webImageLoadOptions() instead")
-    public class func gobalWebImageLoadOption() -> KingfisherOptionsInfo {
-        webImageLoadOptions()
-    }
 }

@@ -741,36 +741,6 @@ public extension PTPOP where Base: UIImage {
         return tintedImage
     }
     
-    //MARK: 保存图片到相册
-    ///保存图片到相册
-    @available(*, deprecated, message: "Use PTMediaSaveService.save(image:completion:) instead")
-    func savePhotosImageToAlbum(completion: @escaping @Sendable (Bool, Error?) -> Void) {
-        Task { @MainActor in
-            PTMediaSaveService.save(image: base) { result in
-                switch result {
-                case .success:
-                    completion(true, nil)
-                case .failure(let error):
-                    completion(false, error)
-                }
-            }
-        }
-    }
-    
-    @available(*, deprecated, message: "Use PTMediaSaveService.save(image:completion:) instead")
-    func saveImageToAlbum(completion: @escaping @Sendable (String?) -> Void) {
-        Task { @MainActor in
-            PTMediaSaveService.save(image: base) { result in
-                switch result {
-                case .success(let asset):
-                    completion(asset.localIdentifier)
-                case .failure:
-                    completion(nil)
-                }
-            }
-        }
-    }
-    
     static func getAssetURL(from localIdentifier: String, completion: @escaping (URL?) -> Void) {
         let result = PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil)
         guard let asset = result.firstObject else {
@@ -786,21 +756,6 @@ public extension PTPOP where Base: UIImage {
         }
     }
     
-    /// 保存圖片到相簿，並回傳 `PHAsset`
-    @available(*, deprecated, message: "Use PTMediaSaveService.save(image:completion:) instead")
-    func saveImageToAlbum(completion: @escaping @Sendable (PHAsset?) -> Void) {
-        Task { @MainActor in
-            PTMediaSaveService.save(image: base) { result in
-                switch result {
-                case .success(let asset):
-                    completion(asset)
-                case .failure:
-                    completion(nil)
-                }
-            }
-        }
-    }
-
     
     /// 加马赛克
     @MainActor func mosaicImage(targetDisplayWidth: CGFloat? = nil) -> UIImage? {

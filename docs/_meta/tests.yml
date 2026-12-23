@@ -176,10 +176,9 @@
   target: "PToolsFontRuntimeTests"
   path: "Tests/PToolsFontTests"
   level: "CONTRACT"
-  file_count: 4
+  file_count: 3
   files:
     - "Tests/PToolsFontTests/PTFontCatalogTests.swift"
-    - "Tests/PToolsFontTests/PTFontCompatibilityTests.swift"
     - "Tests/PToolsFontTests/PTFontGeneratedConsistencyTests.swift"
     - "Tests/PToolsFontTests/PTFontRuntimeTests.swift"
   canonical: true
@@ -188,10 +187,9 @@
   target: "PToolsFontTests"
   path: "Tests/PToolsFontTests"
   level: "CONTRACT"
-  file_count: 4
+  file_count: 3
   files:
     - "Tests/PToolsFontTests/PTFontCatalogTests.swift"
-    - "Tests/PToolsFontTests/PTFontCompatibilityTests.swift"
     - "Tests/PToolsFontTests/PTFontGeneratedConsistencyTests.swift"
     - "Tests/PToolsFontTests/PTFontRuntimeTests.swift"
   canonical: true

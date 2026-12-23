@@ -9,7 +9,6 @@
 import UIKit
 import CoreLocation
 import ptools
-import PooTools
 
 @MainActor
 class PTLocationManager: NSObject,@MainActor CLLocationManagerDelegate {

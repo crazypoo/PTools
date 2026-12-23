@@ -1084,20 +1084,6 @@ public final class PTFormViewController: PTBaseViewController {
         super.init(nibName: nil, bundle: nil)
     }
 
-    @available(*, deprecated, message: "Use init(form:configuration:rendererRegistry:sectionRendererRegistry:themeAdapter:).")
-    public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry) {
-        formView = PTFormView(form: form, rendererRegistry: rendererRegistry)
-        super.init(nibName: nil, bundle: nil)
-    }
-
-    @available(*, deprecated, message: "Use init(form:configuration:rendererRegistry:sectionRendererRegistry:themeAdapter:).")
-    public init(form: PTFormEngine,
-                rendererRegistry: PTFormFieldRendererRegistry,
-                themeAdapter: PTFormThemeAdapter) {
-        formView = PTFormView(form: form, rendererRegistry: rendererRegistry, themeAdapter: themeAdapter)
-        super.init(nibName: nil, bundle: nil)
-    }
-
     public required init?(coder: NSCoder) {
         formView = PTFormView(form: PTFormEngine(fields: []))
         super.init(coder: coder)

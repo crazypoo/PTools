@@ -8,12 +8,14 @@ import PTNotificationPermission
 import PToolsAcknowledgements
 import PToolsAppIntents
 import PToolsDate
+import PToolsDatabaseCore
+import PToolsVariantCore
 import PToolsWebBridge
+import PooToolsBanner
 import PooToolsBioID
 import PooToolsCircle
 import PooToolsCodeView
 import PooToolsCustomerLabel
-import PooToolsDataEncrypt
 import PooToolsFilterCamera
 import PooToolsHud
 import PooToolsImageEditor
@@ -31,6 +33,7 @@ import PooToolsProgressBar
 import PooToolsRateView
 import PooToolsRouter
 import PooToolsScanQRCode
+import PooToolsSecurity
 import PooToolsScrollBanner
 import PooToolsShare
 import PooToolsSmartScreenshot
@@ -42,5 +45,5 @@ import PooToolsWhatsNewsKit
 import ptools
 
 public enum YD1688SPMProbe {
-    public static let referencedPooToolsProducts = 39
+    public static let referencedPooToolsProducts = 44
 }

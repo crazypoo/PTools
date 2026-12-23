@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PToolsBluetooth"
-cocoapods_subspec: "Bluetooth"
+cocoapods_subspec: "null"
 source: "PooToolsSource/PToolsBluetooth"
 category: "system-service"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PToolsBluetooth
 CocoaPods:
 
 ```ruby
-pod 'PooTools/Bluetooth'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Importación
@@ -107,7 +107,7 @@ Prefiere los servicios y adapters canónicos de PTools en lugar de crear cachés
 
 ## 19. Migración
 
-Los wrappers de compatibilidad siguen disponibles durante 5.x. El código nuevo debe usar la entrada canónica del registro.
+PTools 6.0 no conserva wrappers de compatibilidad deprecated. El código nuevo debe usar la entrada canónica del registro.
 
 ## 20. Solución de problemas
 
@@ -120,7 +120,3 @@ Consulta el proyecto Example y el registro de tests para cobertura ejecutable. L
 ## 22. Documentación relacionada
 
 [Índice de documentación](../../index/README.es.md) · [Arquitectura](../../architecture/ARCHITECTURE.md) · [Calidad](../../maintainers/QUALITY.md)
-
-### RSSI de una conexión activa
-
-`try await connection.readRSSI(timeout: 3)` devuelve el RSSI actual del periférico conectado en dBm, no un valor de escaneo. Una cancelación o un tiempo de espera no desconectan GATT; se rechaza otra lectura hasta recibir la devolución pendiente o terminar la conexión. RSSI no demuestra distancia física.

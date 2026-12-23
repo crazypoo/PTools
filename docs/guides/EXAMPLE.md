@@ -35,7 +35,7 @@ Demo 身份由 `PooTools/PTDemoCatalog.swift` 中的 `PTDemoID` 和 `PTDemoDescr
 | TabBar | `PTTestTabbarViewController`、`PTTabBarTestOneViewController` | 外观快照、徽标、Accessory 和选择 | `PTBaseTabBarViewController` |
 | Collection | `PTFuncNameViewController`、`PTImageListViewController`、`PTTestVC`、`Collection Layout Switch Lab` | Diffable、预取、骨架、空状态、分页和运行时布局切换 | `PTCollectionView`、`PTListViewController` |
 | Search | 暂无固定展厅页面 | debounce、竞态取消、History、Suggestion、分页、刷新和导航栏恢复 | `PTSearchViewController`、`PooTools/Search` |
-| Network | 网络和局域网传送示例 | 状态、请求日志、上传/下载和取消 | `PooToolsNetWork` |
+| Network | 网络和局域网传送示例 | 状态、请求日志、上传/下载和取消 | `PooToolsNetwork` |
 | Media | 图片、视频、签名、识字和媒体选择示例 | 图片加载、视频缩略图、保存和权限 | `PTLoadImageFunction`、`PTVideoThumbnailService`、`PTMediaSaveService` |
 | Rich Text Media | `PTRichText` 媒体示例（见下方代码） | URL/String/UIImage/Data 图片、视频封面、时长、点击和取消 | `PTRichText.image(source:)`、`PTRichText.video(source:)` |
 | Rich Text · Attachment Multiline Regression | `PTDemoCatalog` → `Rich Text · Attachment Multiline Regression` | 24×24 内嵌图片、-7/0/+7 基线、40/64/80/120pt 高度、多行 Action 和真实 bounds | `PTRichTextRenderer`、`UILabel.pt_apply(richText:)` |

@@ -11,9 +11,6 @@ import UIKit
 import ptools
 #endif
 
-@available(*, deprecated, renamed: "RootViewControllerProtocol")
-typealias ContainerViewControllerProtocol = RootViewControllerProtocol
-
 /// Navigation controllers, split view controller, and tab bar controllers conform to this protocol by defauilt.
 public protocol RootViewControllerProtocol: UIViewController {}
 

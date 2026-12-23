@@ -28,5 +28,6 @@ jobs:
         run: |
           python3 Scripts/CI/validate_pt6_consumer_release_contract.py
           python3 Scripts/CI/validate_pt6_api_diff_contract.py
+          python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
           python3 Scripts/CI/validate_pt6_host_migration_packet.py
           python3 Scripts/CI/validate_pt6_rc_readiness.py

@@ -3,16 +3,16 @@
 ## 分层
 
 ```text
-PTSocketManager（MainActor 兼容门面）
+PooToolsSocketKit / PTWebSocketClient（actor canonical API）
         ↓ 值类型事件
-PTWebSocketClient（actor 核心）
+宿主业务（显式持有 client）
         ↓ transport 协议
 PTURLSessionWebSocketTransport（URLSession actor）
         ↓ 委托回调
 URLSessionWebSocketTask
 ```
 
-`PTWebSocketClient` 持有状态、代际令牌、缓冲、重连、心跳和指标。系统委托回调只
+6.0 不再提供 `PTSocketManager` 兼容门面，也不再携带 SocketRocket。新业务代码直接持有 `PTWebSocketClient`，由 actor 管理连接状态、发送队列、心跳、重连和指标。系统委托回调只
 通过一个窄范围 `@unchecked Sendable` proxy 进入 actor，并且只发送不可变事件快照。
 
 ## 生命周期

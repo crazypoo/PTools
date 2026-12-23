@@ -83,22 +83,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/build_cocoapods_device.sh"
-  language: "sh"
-  domain: "CI"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/CI/build_cocoapods_simulator.sh"
-  language: "sh"
-  domain: "CI"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/CI/build_spm_consumer_matrix.sh"
   language: "sh"
   domain: "CI"
@@ -211,6 +195,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/generate_pt6_close_audit.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/generate_spm_consumer_fixtures.py"
   language: "py"
   domain: "CI"
@@ -243,7 +235,15 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/prepare_cocoapods.sh"
+  path: "Scripts/CI/migrate_example_to_local_spm.rb"
+  language: "rb"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/prepare_demo_host_dependencies.sh"
   language: "sh"
   domain: "CI"
   status: "ACTIVE"
@@ -331,6 +331,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/test_spm_report_roundtrip.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/test_tabbar_dynamic.sh"
   language: "sh"
   domain: "CI"
@@ -387,6 +395,22 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/validate_pt6_api_diff_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_consumer_release_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/validate_pt6_documentation_gate.py"
   language: "py"
   domain: "CI"
@@ -403,8 +427,40 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/validate_pt6_host_migration_packet.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/validate_pt6_privacy_contract.py"
   language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_rc_readiness.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_v3_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_xcode_toolchain.sh"
+  language: "sh"
   domain: "CI"
   status: "ACTIVE"
   canonical: true
@@ -667,6 +723,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/Governance/generate_deprecated_audit.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/Governance/generate_deprecated_freeze_manifest.py"
   language: "py"
   domain: "Governance"
@@ -724,6 +788,46 @@
   action: "KEEP"
 -
   path: "Scripts/Governance/validate_dependency_freeze.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/Governance/validate_deprecated_audit.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/Governance/validate_deprecated_d02_naming.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/Governance/validate_deprecated_d03_types_products.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/Governance/validate_deprecated_d04_network_security.py"
+  language: "py"
+  domain: "Governance"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/Governance/validate_deprecated_d05_scene_ownership.py"
   language: "py"
   domain: "Governance"
   status: "ACTIVE"
@@ -972,14 +1076,6 @@
   action: "KEEP"
 -
   path: "Scripts/report_cache_inventory.rb"
-  language: "rb"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/report_cocoapods_subspec_graph.rb"
   language: "rb"
   domain: "Scripts"
   status: "ACTIVE"
@@ -1307,14 +1403,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_distribution_parity.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/validate_docs.sh"
   language: "sh"
   domain: "Scripts"
@@ -1424,14 +1512,6 @@
   domain: "Scripts"
   status: "LEGACY_REVIEW"
   canonical: false
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_module_parity.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1560,6 +1640,22 @@
   domain: "Scripts"
   status: "LEGACY_REVIEW"
   canonical: false
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_spm_distribution_contract.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_spm_module_contract.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -

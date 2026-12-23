@@ -719,8 +719,4 @@ public extension PTActionLayoutButton {
         removeTarget(nil, action: nil, for: .allEvents)
     }
 
-    @available(*, deprecated, renamed: "removeTargetAndAction")
-    @objc func removeTargerAndAction() {
-        removeTargetAndAction()
-    }
 }

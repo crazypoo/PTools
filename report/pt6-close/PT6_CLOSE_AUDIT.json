@@ -9,6 +9,15 @@
         "InAppViewDebugger",
         "MediaPlayer",
         "OSLog",
+        "PTMediaPermission",
+        "PToolsDebugStudioBridge",
+        "PToolsPermissionCore",
+        "PooToolsCheckDirtyWord",
+        "PooToolsDEBUG",
+        "PooToolsLaunchTimeProfiler",
+        "PooToolsNetwork",
+        "PooToolsRouter",
+        "PooToolsiOS17Tips",
         "SwiftUI",
         "TipKit",
         "YCSymbolTracker",
@@ -16,6 +25,7 @@
       ],
       "PooTools/PTAPIFunctionCheck.swift": [
         "Alamofire",
+        "PooToolsNetwork",
         "UIKit",
         "ptools"
       ],
@@ -31,18 +41,54 @@
       ],
       "PooTools/PTDemoCatalog.swift": [
         "PToolsAccessibility",
+        "PToolsAcknowledgements",
+        "PToolsAcknowledgementsCore",
+        "PToolsAppIntegrity",
+        "PToolsAuth",
+        "PToolsAuthCore",
+        "PToolsConfiguration",
         "PToolsConnectivity",
         "PToolsContentState",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
         "PToolsDate",
+        "PToolsDebugInspectorLegacyUI",
         "PToolsDeepLink",
         "PToolsFeedback",
         "PToolsForm",
         "PToolsLogging",
+        "PToolsMap",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsObservability",
+        "PToolsObservabilityCore",
+        "PToolsRealtimeCore",
         "PToolsRouteCore",
         "PToolsSimulationCore",
         "PToolsStorageCore",
+        "PToolsStoreKit",
         "PToolsSymbols",
+        "PToolsSync",
+        "PToolsSyncCore",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
         "PToolsWeb",
+        "PToolsWebCore",
+        "PooToolsBanner",
+        "PooToolsCheckBox",
+        "PooToolsCheckDirtyWord",
+        "PooToolsCountry",
+        "PooToolsDEBUG",
+        "PooToolsImageEditor",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsNetworkSpeedTest",
+        "PooToolsPageControl",
+        "PooToolsPing",
+        "PooToolsRouter",
+        "PooToolsSearchBar",
         "SnapKit",
         "UIKit",
         "ptools"
@@ -51,6 +97,20 @@
         "Combine",
         "PToolsUIFoundation",
         "Photos",
+        "PooToolsBioID",
+        "PooToolsCheckUpdate",
+        "PooToolsFilterCamera",
+        "PooToolsHandSign",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsPhotoPicker",
+        "PooToolsScanQRCode",
+        "PooToolsShare",
+        "PooToolsTelephony",
+        "PooToolsVideoEditor",
         "SnapKit",
         "UIKit",
         "ptools"
@@ -61,10 +121,26 @@
       ],
       "PooTools/PTFuncDetailViewController.swift": [
         "Alamofire",
-        "CommonCrypto",
+        "PToolsHTTPFilePortal",
+        "PToolsHTTPServer",
+        "PToolsSymbols",
         "PToolsUIFoundation",
         "Photos",
         "PhotosUI",
+        "PooToolsCodeView",
+        "PooToolsCustomerLabel",
+        "PooToolsInput",
+        "PooToolsLivePhoto",
+        "PooToolsPagingControl",
+        "PooToolsPhotoPicker",
+        "PooToolsProgressBar",
+        "PooToolsRateView",
+        "PooToolsScrollBanner",
+        "PooToolsSecurity",
+        "PooToolsSegmented",
+        "PooToolsSlider",
+        "PooToolsStepper",
+        "PooToolsVision",
         "SnapKit",
         "UIKit",
         "Vision",
@@ -73,10 +149,19 @@
       ],
       "PooTools/PTFuncNameViewController.swift": [
         "Combine",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStudioBridge",
         "PToolsDevice",
         "PToolsSymbols",
         "PToolsUIFoundation",
         "Photos",
+        "PooToolsDEBUG",
+        "PooToolsHud",
+        "PooToolsLaunchTimeProfiler",
+        "PooToolsPicker",
+        "PooToolsRouter",
+        "PooToolsSearchBar",
+        "PooToolsWhatsNewsKit",
         "SnapKit",
         "UIKit",
         "ptools"
@@ -98,15 +183,21 @@
         "ptools"
       ],
       "PooTools/PTLoginInterceptor.swift": [
+        "PooToolsRouter",
         "UIKit",
         "ptools"
       ],
       "PooTools/PTModelNetworkDemoViewController.swift": [
         "Foundation",
+        "PToolsFontCatalogCore",
+        "PToolsModelCore",
+        "PToolsNetworkModelCore",
+        "PooToolsNetwork",
         "UIKit",
         "ptools"
       ],
       "PooTools/PTRouteViewController.swift": [
+        "PooToolsRouter",
         "UIKit",
         "ptools"
       ],
@@ -117,12 +208,16 @@
         "UIKit"
       ],
       "PooTools/PTSideController.swift": [
+        "PToolsDebugInspectorLegacyUI",
+        "PooToolsCheckBox",
+        "PooToolsDEBUG",
         "SnapKit",
         "UIKit",
         "ptools"
       ],
       "PooTools/PTSoundRecorder.swift": [
         "AVFoundation",
+        "PooToolsOSSKitSpeech",
         "UIKit",
         "ptools"
       ],
@@ -130,11 +225,18 @@
         "UIKit"
       ],
       "PooTools/PTSpeechViewController.swift": [
+        "PTSpeechPermission",
+        "PToolsPermissionCore",
+        "PooToolsOSSKitSpeech",
         "SnapKit",
         "UIKit",
         "ptools"
       ],
       "PooTools/PTSplitViewDemo.swift": [
+        "PToolsDebugInspectorLegacyUI",
+        "PooToolsNetwork",
+        "PooToolsRouter",
+        "PooToolsSplitView",
         "SnapKit",
         "UIKit",
         "ptools"
@@ -145,6 +247,7 @@
         "CryptoSwift",
         "PToolsUIFoundation",
         "Photos",
+        "PooToolsRouter",
         "SnapKit",
         "TipKit",
         "UIKit",
@@ -161,6 +264,8 @@
       ],
       "PooTools/PTTestChatViewController.swift": [
         "MapKit",
+        "PooToolsMediaViewer",
+        "PooToolsMessageKit",
         "UIKit",
         "ptools"
       ],
@@ -170,6 +275,7 @@
         "ptools"
       ],
       "PooTools/PTTestLoginViewController.swift": [
+        "PooToolsRouter",
         "UIKit",
         "ptools"
       ],
@@ -180,6 +286,7 @@
       ],
       "PooTools/PTTestTabbarViewController.swift": [
         "PToolsSymbols",
+        "PooToolsRouter",
         "UIKit",
         "ptools"
       ],
@@ -187,11 +294,13 @@
         "Foundation",
         "Network",
         "ObjectiveC",
+        "PooToolsNetwork",
         "SnapKit",
         "UIKit",
         "ptools"
       ],
       "PooTools/PTTipsDemoController.swift": [
+        "PooToolsiOS17Tips",
         "SnapKit",
         "TipKit",
         "UIKit",
@@ -207,6 +316,8 @@
         "UIKit"
       ],
       "PooTools/SceneDelegate.swift": [
+        "PooToolsDEBUG",
+        "PooToolsGuide",
         "UIKit",
         "ptools"
       ]
@@ -239,7 +350,7 @@
     "projectHasPackageProductDependency": true,
     "sourceCocoaPodsMacroOccurrences": 0
   },
-  "generatedAt": "2026-12-23T04:17:47+00:00",
+  "generatedAt": "2026-12-23T09:38:03+00:00",
   "generator": "Scripts/CI/generate_pt6_close_audit.py",
   "schemaVersion": 1,
   "scripts": {
@@ -264,6 +375,10 @@
         "podfile",
         "pod_commands"
       ],
+      "Scripts/CI/validate_pt6_v3_contract.py": [
+        "podfile",
+        "legacy_macro"
+      ],
       "Scripts/CI/yd1688_spm_products.json": [
         "podfile"
       ],
@@ -275,6 +390,9 @@
       ],
       "Scripts/dependency_freeze.json": [
         "podfile"
+      ],
+      "Scripts/generate_package_matrix.rb": [
+        "legacy_macro"
       ],
       "Scripts/pt_acknowledgements_build.sh": [
         "podfile"
@@ -322,7 +440,7 @@
     },
     "workflowHits": []
   },
-  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
   "toolchain": {
     "packageManifest": {
       "dependencies": [
@@ -826,7 +944,6 @@
         "PTSiriPermission",
         "PTNotificationPermission",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
         "PooToolsSearch",
@@ -1004,7 +1121,6 @@
         "PTNotificationPermission",
         "PToolsNetworkModelCore",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
         "PooToolsSearch",
@@ -1120,5 +1236,5 @@
     "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0",
     "xcode": "Xcode 27.3\nBuild version 27C47"
   },
-  "version": "6.0.0-dev"
+  "version": "6.0.0"
 }

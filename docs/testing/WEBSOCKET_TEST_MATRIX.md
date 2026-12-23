@@ -10,7 +10,7 @@
 | 重连 | 多次失败、抖动、稳定后恢复 | 单 flight、上限生效、稳定后计数归零 |
 | 心跳 | ping 成功、超时、取消 | 发布 pong 或触发失败/重连 |
 | TLS | 系统信任、证书 pin、公钥 pin、错误 pin | 成功或取消 challenge，不允许 trust-all |
-| 兼容 | `PTSocketManager` 通知、delegate、String/Data | 旧入口行为保持可用 |
+| canonical client | `PTWebSocketClient` 状态、事件、String/Data | actor 状态、发送/接收和取消语义稳定；6.0 不再验证旧 facade |
 | 日志 | 发送/接收与错误 | 只记录元数据，不输出完整 payload |
 
 SwiftPM 单元覆盖优先测试消息值、缓冲策略、重连 delay 和状态快照；真实 TLS、

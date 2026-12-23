@@ -237,10 +237,4 @@ extension PTBaseNavControl {
         nav.toolbar.isTranslucent = false
     }
 
-    @available(*, deprecated, renamed: "globalNavControl(nav:textColor:navColor:)", message: "Use globalNavControl(nav:textColor:navColor:) instead")
-    public class func GobalNavControl(nav:UINavigationController,
-                                      textColor:UIColor? = nil,
-                                      navColor:UIColor = .clear) {
-        globalNavControl(nav: nav, textColor: textColor, navColor: navColor)
-    }
 }

@@ -131,8 +131,8 @@ def main() -> int:
         failures.append("default ptools product must target canonical ptools, not a Debug target")
 
     alias_entries = aliases.get("entries", []) if isinstance(aliases, dict) else []
-    if len(alias_entries) != 42:
-        failures.append(f"YD1688 mapping snapshot must contain 42 entries, found {len(alias_entries)}")
+    if len(alias_entries) != 44:
+        failures.append(f"YD1688 mapping snapshot must contain 44 entries, found {len(alias_entries)}")
     package_products = {item.get("name") for item in products}
     for entry in alias_entries:
         product = entry.get("spm_product")

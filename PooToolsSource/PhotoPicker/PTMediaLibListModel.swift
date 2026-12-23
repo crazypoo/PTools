@@ -506,17 +506,6 @@ public final class PTMediaModel: NSObject {
         return CGSize(width: baseLength, height: baseLength / whRatio)
     }
 
-    /// English: Legacy request-size access remains available, using the active scene only as a fallback.
-    /// Español: El acceso heredado sigue disponible y usa la escena activa únicamente como respaldo.
-    /// 中文：保留旧的尺寸属性，仅在没有显式容器时使用活动场景作为兜底。
-    @available(*, deprecated, message: "Use previewSize(in:scale:) with the consuming view bounds.")
-    @MainActor public var previewSize: CGSize {
-        let fallbackBounds = PTSceneContext.activeWindow()?.bounds ??
-            CGRect(x: 0, y: 0, width: PTMaxImageWidth, height: PTMaxImageWidth)
-        return previewSize(in: fallbackBounds,
-                           scale: PTSceneContext.activeWindow()?.screen.scale)
-    }
-    
 #if POOTOOLS_IMAGEEDITOR
     // Content of the last edit.
     public var editImageModel: PTEditModel?

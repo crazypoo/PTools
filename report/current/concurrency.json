@@ -2,12 +2,12 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
-  "generated_at": "2026-12-23T04:38:47Z",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T09:47:11Z",
   "counts": {
     "main_queue_async": 24,
     "task_detached": 41,
-    "unchecked_sendable": 55
+    "unchecked_sendable": 53
   },
   "locations": [
     {
@@ -43,7 +43,7 @@
     {
       "rule": "task_detached",
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 505,
+      "line": 526,
       "text": "await Task.detached(priority: .userInitiated) {"
     },
     {
@@ -127,13 +127,13 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 297,
+      "line": 262,
       "text": "DispatchQueue.main.async { completion(nil) }"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 312,
+      "line": 277,
       "text": "DispatchQueue.main.async {"
     },
     {
@@ -444,12 +444,6 @@
     },
     {
       "rule": "unchecked_sendable",
-      "path": "PooToolsSource/NetWork/Network+LegacyCompatibility.swift",
-      "line": 18,
-      "text": "private struct PTLegacyModelTypeBox: @unchecked Sendable {"
-    },
-    {
-      "rule": "unchecked_sendable",
       "path": "PooToolsSource/NetWork/Network.swift",
       "line": 153,
       "text": "public final class Network: @unchecked Sendable {"
@@ -611,12 +605,6 @@
       "text": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
     },
     {
-      "rule": "unchecked_sendable",
-      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 27,
-      "text": "public struct PTSendableDictionaryBox: @unchecked Sendable {"
-    },
-    {
       "rule": "main_queue_async",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
       "line": 342,
@@ -730,5 +718,13 @@
       "line": 175,
       "text": "private struct PTVisionCGImageBox: @unchecked Sendable {"
     }
-  ]
+  ],
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T09:47:11Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_concurrency.rb",
+  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
 }

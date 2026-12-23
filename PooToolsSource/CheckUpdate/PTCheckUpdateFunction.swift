@@ -746,28 +746,4 @@ public class PTCheckUpdateFunction: NSObject {
         }
     }
 
-    // English: Preserve the 5.x reference-model callback as a thin MainActor adapter.
-    // Español: Conserva el callback con modelo de referencia de 5.x como un adaptador fino de MainActor.
-    // 中文：保留 5.x 引用模型回调，并将其限制为 MainActor 兼容适配层。
-    @available(*, deprecated, message: "Use fetchTestFlightBuildSnapshots(issuerID:keyID:privateKey:expTime:updateModelCallback:)")
-    public static func fetchTestFlightBuilds(issuerID: String,
-                                             keyID: String,
-                                             privateKey: String,
-                                             expTime: TimeInterval = 1200,
-                                             updateModelCallback: @escaping @MainActor @Sendable (PTTFUpdateCustomModel?) -> Void) {
-        fetchTestFlightBuildSnapshots(issuerID: issuerID,
-                                      keyID: keyID,
-                                      privateKey: privateKey,
-                                      expTime: expTime) { snapshot in
-            guard let snapshot else {
-                updateModelCallback(nil)
-                return
-            }
-            let model = PTTFUpdateCustomModel()
-            model.version = snapshot.version
-            model.desc = snapshot.desc
-            model.downloadURL = snapshot.downloadURL
-            updateModelCallback(model)
-        }
-    }
 }

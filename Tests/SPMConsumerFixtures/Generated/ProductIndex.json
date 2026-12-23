@@ -1188,18 +1188,6 @@
     "status": "not_run"
   },
   {
-    "product": "PooToolsDataEncrypt",
-    "targets": [
-      "PooToolsDataEncrypt"
-    ],
-    "modules": [
-      "PooToolsDataEncrypt"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsDataEncrypt",
-    "status": "not_run"
-  },
-  {
     "product": "PooToolsSecurity",
     "targets": [
       "PooToolsSecurity"
@@ -2130,7 +2118,6 @@
       "PTSiriPermission",
       "PTNotificationPermission",
       "PooToolsNetwork",
-      "PooToolsDataEncrypt",
       "PooToolsSecurity",
       "PooToolsSearchBar",
       "PooToolsSearch",

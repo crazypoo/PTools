@@ -20,14 +20,6 @@ let package = Package(
         // 核心基座
         // ==========================================
         .library(name: "ptools", targets: ["ptools"]),
-        // English: Keep the Example application's historical umbrella import available
-        // after the SwiftPM product split. This is a compatibility facade only; the
-        // feature products remain independently consumable.
-        // Español: Mantiene disponible el import umbrella histórico del Example
-        // después de separar los productos SwiftPM. Solo es una fachada de compatibilidad.
-        // 中文：SwiftPM 产品拆分后保留 Example 旧的 umbrella import；它只是兼容门面，
-        // 各功能产品仍然可以独立接入。
-        .library(name: "PooTools", targets: ["PooTools"]),
         // English: Publish the Foundation and OSLog-ready logging contract independently.
         // Español: Publica de forma independiente el contrato de logging basado en Foundation y preparado para OSLog.
         // 中文：独立公开基于 Foundation、可逐步接入 OSLog 的日志契约。
@@ -223,7 +215,6 @@ let package = Package(
         // 核心中上层依赖模块
         // ==========================================
         .library(name: "PooToolsNetwork", targets: ["PooToolsNetwork"]),
-        .library(name: "PooToolsDataEncrypt", targets: ["PooToolsDataEncrypt"]),
         .library(name: "PooToolsSecurity", targets: ["PooToolsSecurity"]),
         .library(name: "PooToolsSearchBar", targets: ["PooToolsSearchBar"]),
         .library(name: "PooToolsSearch", targets: ["PooToolsSearch"]),
@@ -342,7 +333,7 @@ let package = Package(
             "PTTrackingPermission", "PTRemindersPermission", "PTSpeechPermission", "PTHealthPermission",
             "PTFaceIDPermission", "PTContactsPermission", "PTMicPermission", "PTMediaPermission",
             "PTBluetoothPermission", "PTSiriPermission", "PTNotificationPermission",
-            "PooToolsNetwork", "PooToolsDataEncrypt", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
+            "PooToolsNetwork", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
             "PooToolsMediaViewer", "PooToolsImagePicker", "PooToolsPhotoPicker", "PooToolsHarbethKit",
             "PooToolsImageEditor", "PooToolsVideoEditor", "PooToolsCheckDirtyWord", "PooToolsStepper",
             "PooToolsBankCard", "PooToolsBioID", "PooToolsCalendar", "PooToolsTelephony", "PooToolsCheckBox",
@@ -993,9 +984,9 @@ let package = Package(
         // ==========================================
         // 核心基座模块 (Core)
         // ==========================================
-        // English: Keep the catalog, generated compatibility names, and immutable metadata Foundation-only.
-        // Español: Mantiene el catálogo, los nombres de compatibilidad generados y los metadatos inmutables basados solo en Foundation.
-        // 中文：将字体目录、生成的兼容名称和不可变元数据保持在 Foundation-only target 中。
+        // English: Keep the canonical catalog and immutable metadata Foundation-only.
+        // Español: Mantiene el catálogo canónico y los metadatos inmutables basados solo en Foundation.
+        // 中文：将规范字体目录和不可变元数据保持在 Foundation-only target 中。
         .target(
             name: "PToolsFontCatalogCore",
             path: "PooToolsSource",
@@ -1005,64 +996,9 @@ let package = Package(
             exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "PToolsFontCore/PTFontMetadata.swift",
-                "Font/FontName.swift",
                 "Font/PTFontCatalog.swift",
-                "Font/Generated/PTFontCatalog.generated.swift",
-                "Font/Generated/PTFontCompatibility.generated.swift"
+                "Font/Generated/PTFontCatalog.generated.swift"
             ]
-        ),
-        // English: Re-export the public PTools feature products for the legacy Example
-        // target. CocoaPods exposed these symbols through `import PooTools`; the
-        // compatibility target preserves that source-level contract without merging
-        // the implementation targets back together.
-        // Español: Reexporta los productos públicos de PTools para el target Example
-        // heredado. CocoaPods exponía estos símbolos mediante `import PooTools`.
-        // 中文：为旧 Demo 重新导出公开的 PTools 功能产品。CocoaPods 以前通过
-        // `import PooTools` 暴露这些符号；这里保留源码契约，但不合并实现 target。
-        .target(
-            name: "PooTools",
-            dependencies: [
-                "ptools", "PToolsLogging", "PToolsDate", "PToolsSymbols", "PToolsModelCore", "PToolsModel",
-                "PToolsAcknowledgementsCore", "PToolsAcknowledgements", "PToolsAuthCore", "PToolsAuth",
-                "PToolsSyncCore", "PToolsSync", "PToolsDatabaseCore", "PToolsDatabase",
-                "PToolsTransferCore", "PToolsTransfer", "PToolsStoreKit",
-                "PToolsObservabilityCore", "PToolsObservability",
-                "PToolsWebCore", "PToolsWebBridge", "PToolsWeb",
-                "PToolsMapCore", "PToolsMap", "PToolsAppIntegrity",
-                "PToolsRealtimeCore", "PToolsRealtime",
-                "PToolsNetworkModelCore", "PToolsFontCatalogCore",
-                "PToolsModelUIKit", "PToolsModelCombine", "PToolsConstraintLayout",
-                "PToolsConnectivity", "PToolsStorageCore", "PToolsStorage", "PToolsRouteCore",
-                "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks",
-                "PToolsTheme", "PToolsAccessibility", "PToolsContentState", "PToolsForm", "PooToolsSplitView",
-                "PToolsBluetooth", "PToolsDocuments", "PToolsSimulationCore", "PToolsSimulation",
-                "PToolsConfiguration", "PToolsFeedback", "PToolsAudio", "PToolsAppIntents",
-                "PToolsWidgetCore", "PToolsActivities", "PToolsPermissionCore", "PToolsPermissionUI",
-                "PToolsOverlay", "PooToolsBanner", "PooToolsPopover", "PooToolsMediaCore",
-                "PToolsHTTPServer", "PToolsHTTPFilePortal",
-                "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsPageControl", "PooToolsLoading",
-                "PooToolsHud", "PooToolsLivePhoto", "PooToolsShare", "PooToolsPDF", "PooToolsSVG",
-                "PTCameraPermission", "PTLocationPermission", "PTCalendarPermission", "PTMotionPermission",
-                "PTTrackingPermission", "PTRemindersPermission", "PTSpeechPermission", "PTHealthPermission",
-                "PTFaceIDPermission", "PTContactsPermission", "PTMicPermission", "PTMediaPermission",
-                "PTBluetoothPermission", "PTSiriPermission", "PTNotificationPermission",
-                "PooToolsNetwork", "PooToolsDataEncrypt", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
-                "PooToolsMediaViewer", "PooToolsImagePicker", "PooToolsPhotoPicker", "PooToolsHarbethKit", "PooToolsFilterCamera",
-                "PooToolsImageEditor", "PooToolsVideoEditor", "PooToolsCheckDirtyWord", "PooToolsStepper",
-                "PooToolsBankCard", "PooToolsBioID", "PooToolsCalendar", "PooToolsTelephony", "PooToolsCheckBox",
-                "PooToolsCodeView", "PooToolsCountry", "PooToolsGuide", "PooToolsInstructions", "PooToolsInput",
-                "PooToolsKeyboard", "PooToolsKeyChain", "PooToolsMotion", "PooToolsPhoneInfo", "PooToolsRateView",
-                "PooToolsScrollBanner", "PooToolsSegmented", "PooToolsHandSign", "PooToolsSlider", "PooToolsCheckUpdate",
-                "PooToolsLayout", "PooToolsLocation", "PooToolsSmartScreenshot", "PooToolsPagingControl",
-                "PooToolsScanQRCode", "PooToolsStepCount", "PooToolsContact", "PooToolsVision", "PooToolsRouter",
-                "PooToolsPing", "PooToolsSpeedPanel", "PooToolsNetworkSpeedTest", "PooToolsOSSKitSpeech",
-                "PooToolsiOS17Tips", "PooToolsWhatsNewsKit", "PooToolsHeartRate", "PooToolsChinesePinyin",
-                "PooToolsCircle", "PooToolsMessageKit", "PooToolsSocketKit", "PooToolsTipsView", "PooToolsPicker",
-                "PooToolsDEBUG", "PooToolsDEBUGTrackingEyes", "PooToolsLaunchTimeProfiler", "PToolsDebugStudioBridge"
-            ],
-            path: "PooToolsSource",
-            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
-            sources: ["PooToolsCompat.swift"]
         ),
         .target(
             name: "ptools",
@@ -1163,14 +1099,13 @@ let package = Package(
             dependencies: ["ptools", "PToolsCore", "PToolsTransferCore", "PToolsModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON", "PToolsNetworkModelCore", "PToolsConnectivity", "PooToolsLoading", "Alamofire"],
             path: "PooToolsSource/NetWork",
             sources: [
-                "Network+Download.swift", "Network+LegacyCompatibility.swift", "Network+Logging.swift",
+                "Network+Download.swift", "Network+Logging.swift",
                 "Network+RequestPipeline.swift", "Network+TypedRequest.swift", "Network.swift",
                 "NetworkMetrics.swift", "NetworkSupport.swift", "NetworkTypes.swift",
                 "NetworkUploads.swift", "PTNetworkArchitecture.swift"
             ],
             swiftSettings: [.define("POOTOOLS_NETWORK")]
         ),
-        .target(name: "PooToolsDataEncrypt", dependencies: ["ptools", "CryptoSwift"], path: "PooToolsSource/AESAndDES", swiftSettings: [.define("POOTOOLS_DATAENCRYPT")]),
         .target(name: "PooToolsSecurity", dependencies: [], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY")]),
         .target(name: "PooToolsSearchBar", dependencies: ["ptools"], path: "PooToolsSource/SearchBar", swiftSettings: [.define("POOTOOLS_SEARCHBAR")]),
         .target(name: "PooToolsSearch", dependencies: ["ptools", "PToolsCore", "PooToolsSearchBar", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/Search", swiftSettings: [.define("POOTOOLS_SEARCH")]),
@@ -1196,7 +1131,7 @@ let package = Package(
         // ==========================================
         .target(name: "PooToolsStepper", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Stepper", swiftSettings: [.define("POOTOOLS_STEPPER")]),
         .target(name: "PooToolsBankCard", dependencies: ["ptools"], path: "PooToolsSource/BankCard", swiftSettings: [.define("POOTOOLS_BANKCARD")]),
-        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsKeyChain"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID")]),
+        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsSecurity"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID")]),
         .target(name: "PooToolsCalendar", dependencies: ["ptools", "PTCalendarPermission", "PTRemindersPermission"], path: "PooToolsSource/Calendar", swiftSettings: [.define("POOTOOLS_CALENDAR")]),
         .target(name: "PooToolsTelephony", dependencies: ["ptools"], path: "PooToolsSource/CallMessageMail", swiftSettings: [.define("POOTOOLS_TELEPHONY")]),
         .target(name: "PooToolsCheckBox", dependencies: [], path: "PooToolsSource/CheckBox", swiftSettings: [.define("POOTOOLS_CHECKBOX")]),
@@ -1459,14 +1394,14 @@ let package = Package(
             dependencies: ["ptools"],
             path: "Tests/PToolsListTests"
         ),
-        // English: Verify generated font metadata, runtime discovery, and FontName forwarding on iOS hosts.
-        // Español: Verifica los metadatos de fuentes generados, el descubrimiento en runtime y el reenvío FontName en hosts iOS.
-        // 中文：在 iOS 宿主中验证生成字体元数据、Runtime 发现和 FontName 转发。
+        // English: Verify generated font metadata and runtime discovery on iOS hosts.
+        // Español: Verifica los metadatos de fuentes generados y el descubrimiento en runtime en hosts iOS.
+        // 中文：在 iOS 宿主中验证生成字体元数据和 Runtime 发现。
         .testTarget(
             name: "PToolsFontTests",
             dependencies: ["PToolsFontCatalogCore"],
             path: "Tests/PToolsFontTests",
-            sources: ["PTFontCatalogTests.swift", "PTFontCompatibilityTests.swift", "PTFontGeneratedConsistencyTests.swift"]
+            sources: ["PTFontCatalogTests.swift", "PTFontGeneratedConsistencyTests.swift"]
         ),
         // English: Keep UIKit runtime font discovery in an iOS-only XCTest product.
         // Español: Mantiene el descubrimiento de fuentes en runtime UIKit dentro de un producto XCTest exclusivo de iOS.

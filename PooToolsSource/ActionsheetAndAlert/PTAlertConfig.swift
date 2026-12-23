@@ -107,17 +107,4 @@ public class PTAlertConfig: NSObject {
     public var showAlertDuration: TimeInterval = 0.35
     public var hideAlertDuration: TimeInterval = 0.35
 
-    /// 兼容旧拼写，新的代码请使用 showAlertDuration。
-    @available(*, deprecated, renamed: "showAlertDuration")
-    public var showALertDuration: TimeInterval {
-        get { showAlertDuration }
-        set { showAlertDuration = newValue }
-    }
-
-    /// 兼容旧拼写，新的代码请使用 hideAlertDuration。
-    @available(*, deprecated, renamed: "hideAlertDuration")
-    public var hideALertDuration: TimeInterval {
-        get { hideAlertDuration }
-        set { hideAlertDuration = newValue }
-    }
 }

@@ -150,12 +150,6 @@ open class TextFieldEffects: UITextField {
     }
 
     /// 兼容旧拼写，内部与正确拼写共用同一份值。
-    @available(*, deprecated, message: "Use textAndPlaceholderSpace instead")
-    open var textAndPlceholderSpace: CGFloat {
-        get { textAndPlaceholderSpace }
-        set { textAndPlaceholderSpace = newValue }
-    }
-
     open var leadingSpace: CGFloat {
         get { inputAppearance.leadingSpace }
         set {

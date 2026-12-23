@@ -70,11 +70,6 @@ target 'PooTools_Example' do
   # English: Keep modules imported directly by the example target explicit.
   # Español: Mantén explícitos los módulos que el target de ejemplo importa directamente.
   # 中文：示例 Target 直接导入的模块必须显式声明，不能依赖传递依赖可见性。
-  pod 'Alamofire'
-  pod 'CryptoSwift'
-  pod 'IQKeyboardToolbarManager'
-  pod 'SmartCodable'
-  pod 'SnapKit'
   pod 'SVGAPlayer'
 
 #  pod 'MetaCodable'

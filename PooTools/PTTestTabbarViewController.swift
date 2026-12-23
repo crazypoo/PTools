@@ -11,7 +11,6 @@ import UIKit
 import PToolsSymbols
 #endif
 import ptools
-import PooTools
 import PooToolsRouter
 
 class PTTestTabbarViewController: PTBaseTabBarViewController {

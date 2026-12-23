@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "5.60.0",
-  "source": "PooToolsSource/Font/FontName.swift legacy compatibility inventory",
+  "catalogVersion": "6.0.0",
+  "source": "PooToolsSource/Font/Resources/FontCatalog/FontCatalog.json",
   "fonts": [
     {
       "swiftName": "academyEngravedLetPlain",

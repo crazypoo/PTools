@@ -8,7 +8,9 @@
 
 import UIKit
 import ptools
-import PooTools
+import PToolsPermissionCore
+import PTSpeechPermission
+import PooToolsOSSKitSpeech
 import SnapKit
 
 @MainActor

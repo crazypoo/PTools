@@ -107,7 +107,7 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 ## 19. 迁移
 
-5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。
+PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。
 
 ## 20. 问题排查
 
@@ -120,7 +120,3 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
-
-## MessageKit 已读回执与状态 API
-
-继续兼容 `PTChatConfig.share`、`chatDataArr`、`isRead` 和 `viewReloadData`。默认保持旧展示，可选择 `outgoingOnly` 或 `lastOutgoingOnly`。Unknown 不等于未读，Arrived 只是发送确认，不代表投递或已读；`applyReadReceipts` 会返回 changed、unchanged、missing、ambiguous 和 ineligible 标识，认证、传输、持久化和回执协调由宿主负责。

@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 2a53a9988bb301d106e11c27005a5b6a3c8d6397
-Generated at: 2026-12-22T23:28:32+08:00 -->
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Generated at: 2026-12-23T14:03:27+08:00 -->
 # Data Asset Inventory
 
-- Version: `5.69.0`
-- Records: `279`
+- Version: `6.0.0`
+- Records: `284`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
@@ -22,16 +22,8 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 | .vscode/settings.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Benchmarks/PTModel/manifest.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/demo-registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| Data/pt6-close-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/cleanup.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/data-assets.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/document-policy.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/glossary.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/languages.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/modules.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/provenance.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/scripts.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
-| Docs/_meta/tests.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooTools/Images.xcassets/AppIcon.appiconset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
@@ -207,8 +199,11 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 | Scripts/Governance/lifecycle_resource_allowlist.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/concurrency_exception_registry.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/dependency_freeze.json | DEV_TOOL | json | False | False | KEEP |
+| Scripts/deprecated_6_audit_baseline.json | DEV_TOOL | json | False | False | KEEP |
+| Scripts/deprecated_6_authoritative_ledger.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/deprecated_6_freeze_manifest.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/deprecated_6_removal_manifest.json | DEV_TOOL | json | False | False | KEEP |
+| Scripts/deprecated_d05_scene_ownership.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/duo_geometry_review_registry.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/fatal_error_allowlist.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/module_freeze.json | DEV_TOOL | json | False | False | KEEP |
@@ -228,6 +223,15 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 | api-baseline/5.18.2/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | api-baseline/5.35.0/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | api-baseline/5.64.4/public_api.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| docs/_meta/cleanup.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/data-assets.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/document-policy.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/glossary.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/languages.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/modules.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/provenance.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/scripts.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
+| docs/_meta/tests.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | report/architecture/API_COMPATIBILITY_BASELINE.json | REPORT | json | True | False | KEEP |
 | report/architecture/FUNCTION_DUPLICATION_AUDIT.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.10/public_api.json | REPORT | json | True | False | KEEP |
@@ -273,6 +277,7 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 | report/pt6/swift6/concurrency.json | REPORT | json | True | False | KEEP |
 | report/pt6/swift6/sendable_exceptions.json | REPORT | json | True | False | KEEP |
 | report/pt6/swift6/swift6_contract.json | REPORT | json | True | False | KEEP |
+| report/pt6-close/PT6_CLOSE_AUDIT.json | REPORT | json | True | False | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.json | REPORT | json | True | False | KEEP |
 | report/repository/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |

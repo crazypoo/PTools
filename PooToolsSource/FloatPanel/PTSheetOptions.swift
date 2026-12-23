@@ -63,13 +63,6 @@ public struct PTSheetOptions {
     /// 下拉消失的阈值。默认值 500，值越大需要越大的速度才能滑动取消，反之亦然。
     public var pullDismissThreshold: CGFloat = 500.0
 
-    /// 兼容旧版本的拼写错误属性。
-    @available(*, deprecated, renamed: "pullDismissThreshold", message: "Use pullDismissThreshold instead")
-    public var pullDismissThreshod: CGFloat {
-        get { self.pullDismissThreshold }
-        set { self.pullDismissThreshold = newValue }
-    }
-    
     // MARK: - Experimental (实验性功能)
     
     /// [实验性标志] 每次呈现新的 sheet 时，尝试进一步缩小嵌套的呈现视图。必须在呈现任何 sheet 之前设置。

@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsCodeView"
-cocoapods_subspec: "CodeView"
+cocoapods_subspec: "null"
 source: "PooToolsSource/CodeView"
 category: "ui-leaf"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsCodeView
 CocoaPods:
 
 ```ruby
-pod 'PooTools/CodeView'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Import
@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 
@@ -120,7 +120,3 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
-
-## CodeView API notes
-
-Use `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)` for local generation; `changeTimes == 0` disables automatic refresh. Host-supplied text and image use `setCode(_:)` and `setCodeImage(_:)`; programmatic refresh uses `requestRefresh()` and `onRefreshRequested`. `characterType` supports numeric, alphabetic and alphanumeric local generation. The view does not download remote media; the host owns network work and supplies the result.

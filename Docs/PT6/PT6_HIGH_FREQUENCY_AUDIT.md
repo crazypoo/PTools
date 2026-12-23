@@ -27,7 +27,7 @@ python3 Scripts/CI/validate_pt6_high_frequency.py
 | PT6-101 | Banner 拖动方向、循环边界、完成回调 | `PTBannerView`、`PTCollectionScrollIntegration` | `PTCollectionScrollContractTests`、`PTBannerCollectionAdapterTests` | CODE_DONE |
 | PT6-102 | Banner 刷新保留稳定行与逻辑页 | `PTCollectionView`、`PTCollectionScrollIntegration`、`PTBannerView` | `testRefreshPreservesVisibleLogicalRowWhenInfiniteDataIsReplaced` | CODE_DONE |
 | PT6-103 | Banner 前后台与自动轮播计时器 | `PTCollectionAutoScrollCoordinator`、`PTBannerView` | `PTBannerQueueTests` | CODE_DONE |
-| PT6-104 | 小数页、旋转与 RTL 页面计算 | `PTCollectionScrollIntegration`、`PTCycleScrollView` | `PTBannerCollectionAdapterTests` | CODE_DONE |
+| PT6-104 | 小数页、旋转与 RTL 页面计算 | `PTCollectionScrollIntegration`、`PTBannerView` | `PTBannerCollectionAdapterTests` | CODE_DONE |
 | PT6-105 | TabBar 自适应尺寸与小屏滚动兜底 | `PTTabBarLayoutEngine`、`PTTabBarView` | `PTTabBarG4StressTests`、`PTTabBarSelectionIntegrationTests` | CODE_DONE |
 | PT6-106 | TabBar 拖动预览、提交与取消 | `PTTabBarSelectionCoordinator`、`PTTabBarItemView`、`PTTabBarDynamicPanDriver` | `PTTabBarSelectionIntegrationTests` | CODE_DONE |
 | PT6-107 | water/Viscous 分离与回退策略 | `PTTabBarSelectionCoordinator`、`PTTabBarView` | `PTTabBarAndGradientTests` | CODE_DONE |

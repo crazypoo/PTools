@@ -16,7 +16,7 @@ python3 "$repo_root/Scripts/Font/generate-font-catalog.py" \
   --output "$tmp_dir" \
   --generate
 
-for generated in PTFontCatalog.generated.swift PTFontCompatibility.generated.swift; do
+for generated in PTFontCatalog.generated.swift; do
   if ! cmp -s "$tmp_dir/$generated" "$repo_root/PooToolsSource/Font/Generated/$generated"; then
     printf 'FAIL [FONT_GENERATED_STALE] %s\n' "$generated" >&2
     exit 1

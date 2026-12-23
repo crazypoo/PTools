@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T23:28:32+08:00",
+  "generated_at": "2026-12-23T14:03:27+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
   "tests": [
     {
       "action": "KEEP",
@@ -210,10 +210,9 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 4,
+      "file_count": 3,
       "files": [
         "Tests/PToolsFontTests/PTFontCatalogTests.swift",
-        "Tests/PToolsFontTests/PTFontCompatibilityTests.swift",
         "Tests/PToolsFontTests/PTFontGeneratedConsistencyTests.swift",
         "Tests/PToolsFontTests/PTFontRuntimeTests.swift"
       ],
@@ -224,10 +223,9 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 4,
+      "file_count": 3,
       "files": [
         "Tests/PToolsFontTests/PTFontCatalogTests.swift",
-        "Tests/PToolsFontTests/PTFontCompatibilityTests.swift",
         "Tests/PToolsFontTests/PTFontGeneratedConsistencyTests.swift",
         "Tests/PToolsFontTests/PTFontRuntimeTests.swift"
       ],
@@ -497,5 +495,5 @@
       "target": "PooToolsMotionTests"
     }
   ],
-  "version": "5.69.0"
+  "version": "6.0.0"
 }

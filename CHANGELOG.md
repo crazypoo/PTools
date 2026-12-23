@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `6.0.0`：PT6-V3-001～060 正在收口 canonical SwiftPM 产品、Demo 直连模块和 6.0 旧入口移除；真机/宿主验证仍由 Jax 执行。
+
 - `6.0.0-dev`：PT6-CLOSE 正在收口 SwiftPM-only 主线；PTools Podspec、PTools CocoaPods 声明和 CocoaPods 专用构建门禁不再作为当前交付入口。Demo 仍可使用其余第三方 Pods。
 
 - PT6-141～170 已建立 SwiftPM 6.0 的隐私 manifest ownership、Required Reason API 证据、Debug/Web 脱敏边界、product/import/migration matrix、Example host boundary、Demo registry 和完整文档静态 gate。`PToolsDevice` 现在携带 target-local `PrivacyInfo.xcprivacy`；DiskSpace 统一使用实际源码对应的 `85F4.1`。iOS consumer build、Archive、真机和正式 tag 仍需在 F 阶段完成，未提前标记为通过。

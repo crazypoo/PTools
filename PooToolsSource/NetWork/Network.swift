@@ -298,38 +298,6 @@ public final class Network: @unchecked Sendable {
         return newSession
     }
     
-    @available(*, deprecated, message: "Use PTNetworkHUDPlugin in the UI integration layer")
-    public var hud:PTHudView?
-    @MainActor public var hudConfig : PTHudConfig {
-        let hudConfig = PTHudConfig.share
-        hudConfig.hudColors = [.gray,.gray]
-        hudConfig.lineWidth = 4
-        return hudConfig
-    }
-    
-    @available(*, deprecated, message: "Use PTNetworkHUDPlugin in the UI integration layer")
-    public func hudShow()  {
-        Task { @MainActor in
-            let _ = Network.share.hudConfig
-            if self.hud == nil {
-                self.hud = PTHudView()
-                self.hud?.hudShow()
-            }
-        }
-    }
-    
-    @available(*, deprecated, message: "Use PTNetworkHUDPlugin in the UI integration layer")
-    @MainActor public func hudHide(completion:PTActionTask? = nil) {
-        if let hud = self.hud {
-            hud.hide { [weak self] in
-                self?.hud = nil
-                completion?()
-            }
-        } else {
-            completion?()
-        }
-    }
-    
     // English: Resolve the request base URL from the active environment and configuration.
     // Español: Resuelve la URL base de las solicitudes a partir del entorno y la configuración activos.
     // 中文：根据当前环境和配置解析请求基础 URL。
@@ -368,16 +336,6 @@ public final class Network: @unchecked Sendable {
         }
     }
     
-    @available(*, deprecated, renamed: "globalURL", message: "Use globalURL() instead")
-    @MainActor public class func gobalUrl() async -> String {
-        await globalURL()
-    }
-
-    @available(*, deprecated, renamed: "socketGlobalURL", message: "Use socketGlobalURL() instead")
-    @MainActor public class func socketGobalUrl() async -> String {
-        await socketGlobalURL()
-    }
-
     class public func getIpAddress(url:String = "https://api.ipify.org") async throws -> String {
         let urlStr1 = try await createURLRequest(urlStr: url, needGobal: false)
         let apiHeader = prepareRequestHeaders(header: nil, jsonRequest: true)
@@ -640,66 +598,6 @@ public final class Network: @unchecked Sendable {
 
     private func updateUserToken(_ token: String) {
         configLock.withLock { _config.userToken = token }
-    }
-
-    /// Compatibility executor for the old KakaJSON/Any APIs. It deliberately
-    /// does not enter the Sendable deduplication pool; raw `Any` stays inside
-    /// this legacy boundary and cannot leak into the modern executor.
-    internal class func executeLegacy(url: String,
-                                      request: URLRequest,
-                                      uploadBody: Data? = nil) async throws -> PTNetworkResponseSnapshot {
-        try await Network.share.executeLegacyRequest(url: url, request: request, uploadBody: uploadBody)
-    }
-
-    // English: Keep the legacy transport seam internal so iOS compatibility fixtures can verify the real URLSession path.
-    // Español: Mantiene interna la costura de transporte heredada para que los fixtures iOS verifiquen la ruta real de URLSession.
-    // 中文：保留旧传输边界为 internal，让 iOS 兼容夹具可以验证真实 URLSession 路径。
-    internal func executeLegacyRequest(url: String,
-                                       request: URLRequest,
-                                       uploadBody: Data? = nil) async throws -> PTNetworkResponseSnapshot {
-        var request = request
-        let pluginSnapshot = plugins
-        let configurationSnapshot = config
-        Self.applyRequestIdentityConfiguration(&request, configuration: configurationSnapshot)
-        for plugin in pluginSnapshot {
-            await plugin.willSend(&request)
-        }
-
-        if request.isMock,
-           let mockData = await NetworkCache.shared.read(request: request) {
-            let snapshot = Network.responseSnapshot(url: url, response: nil, data: mockData)
-            Network.logResponseSnapshot(snapshot)
-            return snapshot
-        }
-
-        let finalRequest = request
-        var wireRequest = finalRequest
-        wireRequest.setValue(nil, forHTTPHeaderField: PTRequestIdentityPolicy.metadataHeader)
-        let session = self.session
-        let dataTask = uploadBody.map {
-            session.upload($0, with: wireRequest).serializingData()
-        } ?? session.request(wireRequest).serializingData()
-        let response = await withTaskCancellationHandler(operation: {
-            await dataTask.response
-        }, onCancel: {
-            dataTask.cancel()
-        })
-        try Task.checkCancellation()
-
-        for plugin in pluginSnapshot {
-            await plugin.didReceive(response.result, request: finalRequest, response: response.response)
-        }
-        await NetworkCache.shared.cleanIfNeeded(configuration: configurationSnapshot)
-
-        switch response.result {
-        case .success(let data):
-            let snapshot = Network.responseSnapshot(url: url, response: response.response, data: data)
-            Network.logResponseSnapshot(snapshot)
-            return snapshot
-        case .failure(let error):
-            Network.logRequestFailure(url: url, error: error)
-            throw error
-        }
     }
 
 }

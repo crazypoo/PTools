@@ -1278,17 +1278,6 @@
       }
     },
     {
-      "name" : "PooToolsDataEncrypt",
-      "targets" : [
-        "PooToolsDataEncrypt"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsSecurity",
       "targets" : [
         "PooToolsSecurity"
@@ -2147,7 +2136,6 @@
         "PTSiriPermission",
         "PTNotificationPermission",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
         "PooToolsSearch",
@@ -2258,7 +2246,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -2876,7 +2863,6 @@
         "Core/PTMediaImagePreprocessor.swift",
         "Core/PTMediaLifecycle.swift",
         "Core/PTMediaSaveService.swift",
-        "Core/PTPhoneFeedBackControl.swift",
         "Core/PTPropertyWrapperFunction.swift",
         "Core/PTTimeUtils.swift",
         "Core/PTUpdateTipsViewController.swift",
@@ -3206,7 +3192,6 @@
         "PooToolsAll"
       ],
       "sources" : [
-        "PTSocketManager.swift",
         "PTWebSocketClient.swift"
       ],
       "target_dependencies" : [
@@ -3309,6 +3294,7 @@
       "path" : "PooToolsSource/Security",
       "product_memberships" : [
         "PooToolsSecurity",
+        "PooToolsBioID",
         "PooToolsAll"
       ],
       "sources" : [
@@ -3725,15 +3711,12 @@
       "sources" : [
         "PTInlineBadgeView.swift",
         "PTMainSegmentCell.swift",
-        "PTMainSegmentDataSource.swift",
-        "PTMainSegmentModel.swift",
         "PTNestedScrollCoordinator.swift",
         "PTPageContainer.swift",
         "PTPaging.swift",
         "PTPagingLayoutEngine.swift",
         "PTPagingTypes.swift",
         "PTScrollDelegateProxy.swift",
-        "PTSegmentControlBaseModel.swift",
         "PTSegmentedTypes.swift",
         "PTSegmentedView.swift"
       ],
@@ -3857,7 +3840,6 @@
       ],
       "sources" : [
         "Network+Download.swift",
-        "Network+LegacyCompatibility.swift",
         "Network+Logging.swift",
         "Network+RequestPipeline.swift",
         "Network+TypedRequest.swift",
@@ -4155,7 +4137,6 @@
         "PToolsConfiguration",
         "PToolsWidgetCore",
         "PToolsAuth",
-        "PooToolsBioID",
         "PooToolsKeyChain",
         "PooToolsLocation",
         "PooToolsDEBUG",
@@ -4164,7 +4145,6 @@
         "PooToolsAll"
       ],
       "sources" : [
-        "PTKeyChain.swift",
         "PTKeychainService.swift"
       ],
       "target_dependencies" : [
@@ -4514,26 +4494,6 @@
       "type" : "library"
     },
     {
-      "c99name" : "PooToolsDataEncrypt",
-      "module_type" : "SwiftTarget",
-      "name" : "PooToolsDataEncrypt",
-      "path" : "PooToolsSource/AESAndDES",
-      "product_dependencies" : [
-        "CryptoSwift"
-      ],
-      "product_memberships" : [
-        "PooToolsDataEncrypt",
-        "PooToolsAll"
-      ],
-      "sources" : [
-        "PTDataEncryption.swift"
-      ],
-      "target_dependencies" : [
-        "ptools"
-      ],
-      "type" : "library"
-    },
-    {
       "c99name" : "PooToolsDEBUGTrackingEyes",
       "module_type" : "SwiftTarget",
       "name" : "PooToolsDEBUGTrackingEyes",
@@ -4675,7 +4635,6 @@
         "DebugLibs/PTLoadedLibraryClassifier.swift",
         "DebugLibs/PTLoadedLibraryInspectionCache.swift",
         "DebugLibs/PTLoadedLibraryInspector.swift",
-        "DebugLibs/PTLoadedLibsFunction.swift",
         "DebugLibs/PTLoadedLibsViewController.swift",
         "DebugLibs/PTMachOImageInspector.swift",
         "DebugLibs/PTObjCRuntimeImageInspector.swift",
@@ -4958,12 +4917,13 @@
         "PooToolsAll"
       ],
       "sources" : [
-        "PTBiologyID.swift"
+        "PTBiologyID.swift",
+        "PTBiologyVerifyStatus.swift"
       ],
       "target_dependencies" : [
         "ptools",
         "PTFaceIDPermission",
-        "PooToolsKeyChain"
+        "PooToolsSecurity"
       ],
       "type" : "library"
     },
@@ -5159,7 +5119,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -5271,7 +5230,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -5448,7 +5406,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -5864,7 +5821,6 @@
         "PTSiriPermission",
         "PTNotificationPermission",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -6475,7 +6431,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -6648,6 +6603,7 @@
         "PToolsTheme",
         "PToolsContentState",
         "PToolsAccessibility",
+        "PToolsSymbols",
         "PooToolsPicker",
         "PooToolsCheckBox",
         "PooToolsSlider",
@@ -6663,7 +6619,6 @@
       "path" : "Tests/PToolsFontTests",
       "sources" : [
         "PTFontCatalogTests.swift",
-        "PTFontCompatibilityTests.swift",
         "PTFontGeneratedConsistencyTests.swift"
       ],
       "target_dependencies" : [
@@ -6713,7 +6668,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -6822,9 +6776,7 @@
         }
       ],
       "sources" : [
-        "Font/FontName.swift",
         "Font/Generated/PTFontCatalog.generated.swift",
-        "Font/Generated/PTFontCompatibility.generated.swift",
         "Font/PTFontCatalog.swift",
         "PToolsFontCore/PTFontMetadata.swift"
       ],
@@ -6911,7 +6863,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -7779,7 +7730,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -7932,7 +7882,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -8070,7 +8019,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",
@@ -8328,7 +8276,6 @@
         "PooToolsPDF",
         "PooToolsSVG",
         "PooToolsNetwork",
-        "PooToolsDataEncrypt",
         "PooToolsSearchBar",
         "PooToolsSearch",
         "PooToolsMediaViewer",

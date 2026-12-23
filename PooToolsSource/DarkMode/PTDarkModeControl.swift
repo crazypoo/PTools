@@ -94,7 +94,7 @@ public class PTDarkModeControl: PTListViewController {
                 case let footer as PTDarkSmartFooter:
                     footer.themeTimeButton.normalTitle = self?.darkTime ?? PTDarkModeOption.smartPeelingTimeIntervalValue
                     // Supplementary View 会复用，先移除旧回调，避免一次点击创建多个选择器。
-                    footer.themeTimeButton.removeTargerAndAction()
+                                footer.themeTimeButton.removeTargetAndAction()
                     footer.themeTimeButton.addActionHandlers { [weak self] _ in
                         let timeIntervalValue = PTDarkModeOption.smartPeelingTimeIntervalValue.components(separatedBy: "~")
                         guard timeIntervalValue.count == 2 else { return }

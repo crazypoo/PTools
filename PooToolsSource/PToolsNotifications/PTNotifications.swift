@@ -367,11 +367,6 @@ public final class PTNotificationCenter: NSObject {
         return value
     }
 
-    @available(*, deprecated, renamed: "updateDeviceToken")
-    public func setDeviceToken(_ token: Data) -> String {
-        updateDeviceToken(token)
-    }
-
     private func makeAction(_ action: PTNotificationAction) -> UNNotificationAction {
         var options: UNNotificationActionOptions = []
         if action.options.contains(.authenticationRequired) { options.insert(.authenticationRequired) }

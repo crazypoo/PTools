@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsCodeView"
-cocoapods_subspec: "CodeView"
+cocoapods_subspec: "null"
 source: "PooToolsSource/CodeView"
 category: "ui-leaf"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsCodeView
 CocoaPods：
 
 ```ruby
-pod 'PooTools/CodeView'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. 导入
@@ -107,7 +107,7 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 ## 19. 迁移
 
-5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。
+PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。
 
 ## 20. 问题排查
 
@@ -120,7 +120,3 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 ## 22. 相关文档
 
 [文档索引](../../index/README.zh-Hans.md) · [架构](../../architecture/ARCHITECTURE.md) · [质量](../../maintainers/QUALITY.md)
-
-## CodeView API 说明
-
-本地生成使用 `PTCodeView(numberOfCodes:numberOfLines:changeTimes:)`，`changeTimes == 0` 可关闭自动刷新。宿主文本/图片分别使用 `setCode(_:)` 和 `setCodeImage(_:)`；程序化刷新使用 `requestRefresh()` 与 `onRefreshRequested`。本地 `characterType` 支持数字、字母和字母数字混合。控件不下载远程媒体，网络工作由宿主完成。

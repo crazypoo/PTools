@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
-Source version: 6.0.0-dev
-Source inputs digest: 51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source version: 6.0.0
+Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
 Generator version: 1
 Generator: current-report-normalizer
-Generated at: 2026-12-23T04:24:44Z
+Generated at: 2026-12-23T09:47:11Z
 -->
 Source revision: be6cf4b34b62ce2c36f7639993c3eac176fd9ecb
 Source manifest hash: 94c1e59b766ece9262682fde24122d12c890cba2c87e2cf367c113fc1db6bb39

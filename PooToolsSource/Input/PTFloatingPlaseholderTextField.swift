@@ -86,12 +86,6 @@ public class PTFloatingPlaseholderTextField: UIView {
         }
     }
 
-    @available(*, deprecated, message: "Use textAndPlaceholderSpace instead")
-    public var textAndPlceholderSpace: CGFloat {
-        get { textAndPlaceholderSpace }
-        set { textAndPlaceholderSpace = newValue }
-    }
-
     public var leadingSpace: CGFloat {
         get { inputAppearance.leadingSpace }
         set {

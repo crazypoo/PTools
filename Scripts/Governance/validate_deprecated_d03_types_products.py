@@ -27,24 +27,29 @@ def main() -> int:
 
     if "public final class PTCoreUserDefaultsWrapper" not in user_defaults:
         failures.append("canonical PTCoreUserDefaultsWrapper class is missing")
-    if '@available(*, deprecated, renamed: "PTCoreUserDefaultsWrapper")' not in user_defaults or "typealias PTCoreUserDefultsWrapper" not in user_defaults:
-        failures.append("PTCoreUserDefultsWrapper compatibility typealias is not deprecated/renamed")
-    if "func drop(" not in text("PooToolsSource/Category/UIViewController+PTEX.swift") or "func gobal_drop(" not in text("PooToolsSource/Category/UIViewController+PTEX.swift"):
-        failures.append("drop/gobal_drop canonical and compatibility entries are incomplete")
-    if "renamed: \"drop(" not in text("PooToolsSource/Category/UIViewController+PTEX.swift"):
-        failures.append("gobal_drop is missing a compiler rename fix-it")
-    if "pullDismissThreshold" not in sheet_options or "pullDismissThreshod" not in sheet_options:
-        failures.append("pullDismissThreshold compatibility pair is incomplete")
+    # PT6-V3 removes the compatibility declarations instead of preserving
+    # deprecated aliases. Keep the canonical declarations and fail if an old
+    # declaration is reintroduced.
+    legacy_declarations = {
+        "PTCoreUserDefultsWrapper": user_defaults,
+        "gobal_drop": text("PooToolsSource/Category/UIViewController+PTEX.swift"),
+        "pullDismissThreshod": sheet_options,
+        "NetWorkStatus": network_types,
+        "NetWorkEnvironment": network_types,
+        "NetWorkStatusBlock": network_types,
+    }
+    for legacy, source in legacy_declarations.items():
+        declaration = re.compile(
+            rf"(?m)^\s*(?:public\s+|open\s+|internal\s+|private\s+)?"
+            rf"(?:typealias|func|var|let|class|struct|enum|protocol)\s+{re.escape(legacy)}\b"
+        )
+        if declaration.search(source):
+            failures.append(f"removed compatibility declaration remains: {legacy}")
 
-    for legacy, canonical in {
-        "NetWorkStatus": "NetworkStatus",
-        "NetWorkEnvironment": "NetworkEnvironment",
-        "NetWorkStatusBlock": "NetworkStatusBlock",
-    }.items():
-        if f"typealias {legacy} = {canonical}" not in network_types:
-            failures.append(f"{legacy} does not forward to {canonical}")
-        if f'renamed: "{canonical}"' not in network_types:
-            failures.append(f"{legacy} is missing the {canonical} rename fix-it")
+    if "func drop(" not in text("PooToolsSource/Category/UIViewController+PTEX.swift"):
+        failures.append("canonical drop() entry is missing")
+    if "pullDismissThreshold" not in sheet_options:
+        failures.append("canonical pullDismissThreshold entry is missing")
 
     if '.library(name: "PooToolsNetwork", targets: ["PooToolsNetwork"])' not in package:
         failures.append("canonical PooToolsNetwork product must target PooToolsNetwork")
@@ -84,8 +89,8 @@ def main() -> int:
             print(f"FAIL [DEPRECATED_D03_TYPES_PRODUCTS] {failure}")
         return 1
 
-    print("PASS [DEPRECATED_D03_TYPES_PRODUCTS] canonical_types=true canonical_products=true legacy_flags_removed=true")
-    print("NOTE: legacy picker object and retired product aliases are removed; API wrappers are tracked separately")
+    print("PASS [DEPRECATED_D03_TYPES_PRODUCTS] canonical_types=true canonical_products=true compatibility_entries_removed=true")
+    print("NOTE: V3 treats retired type/property/function aliases as absent, not as supported API")
     return 0
 
 

@@ -249,13 +249,6 @@ open class PTHoshiTextField: UITextField {
         didSet { setNeedsLayout() }
     }
 
-    /// 兼容旧拼写，内部与正确拼写共用同一份值。
-    @available(*, deprecated, message: "Use textAndPlaceholderSpace instead")
-    open var textAndPlceholderSpace: CGFloat {
-        get { textAndPlaceholderSpace }
-        set { textAndPlaceholderSpace = newValue }
-    }
-
     open var leadingSpace: CGFloat {
         get { leftSpace ?? 0 }
         set { leftSpace = newValue }

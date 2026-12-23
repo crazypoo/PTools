@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsFilterCamera"
-cocoapods_subspec: "FilterCamera"
+cocoapods_subspec: "null"
 source: "PooToolsSource/C7Collector"
 category: "compatibility"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsFilterCamera
 CocoaPods:
 
 ```ruby
-pod 'PooTools/FilterCamera'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. Import
@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 

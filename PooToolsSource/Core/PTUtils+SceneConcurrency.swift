@@ -233,12 +233,6 @@ public enum PTMainActorBridge {
         }
     }
 
-    @discardableResult
-    @available(*, deprecated, message: "请使用 PTMainActorBridge.after(_:operation:)")
-    public static func cancellableAfter(_ delay: TimeInterval,
-                                        operation: @escaping @MainActor @Sendable () -> Void) -> Task<Void, Never> {
-        after(delay, operation: operation)
-    }
 }
 #endif
 

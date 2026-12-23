@@ -1,4 +1,4 @@
-# SwiftPM one-pass audit 6.0.0-dev
+# SwiftPM one-pass audit 6.0.0
 
 - manifest: 0
 - package description: 0

@@ -797,41 +797,4 @@ extension PTRouter {
         )
     }
     
-    /// ⚠️ 改造点 1：返回值从 Unmanaged<AnyObject>? 强制改为了 Any?
-    /// 这个修改极其重要！Swift 的闭包会自动管理内存，不再需要手动处理引用计数。
-    @available(*, deprecated, message: "请优先使用 PTRouterServiceManager 直接调用协议。如果必须通过 URL 动态调用，请确保已在 PTServiceActionMapper 中注册")
-    @MainActor
-    public class func performTarget(protocolName: String,
-                                    actionName: String,
-                                    param: Any? = nil,
-                                    otherParam: Any? = nil,
-                                    classMethod: Bool = false) -> Any? {
-        
-        // 核心改造：不再使用 class_getInstanceMethod 和 performSelector
-        // 而是直接把调用请求转发给我们的 ActionMapper
-        return PTServiceActionMapper.shared.execute(
-            protocolName: protocolName,
-            methodName: actionName,
-            param: param,
-            otherParam: otherParam
-        )
-    }
-    
-    /// ⚠️ 改造点 2：无返回值的调用
-    @available(*, deprecated, message: "请优先使用 PTRouterServiceManager 直接调用协议。")
-    @MainActor
-    public class func performTargetVoidType(protocolName: String,
-                                            actionName: String,
-                                            param: Any? = nil,
-                                            otherParam: Any? = nil,
-                                            classMethod: Bool = false) {
-        
-        // 同样转发给 ActionMapper，并丢弃可能的返回值
-        _ = PTServiceActionMapper.shared.execute(
-            protocolName: protocolName,
-            methodName: actionName,
-            param: param,
-            otherParam: otherParam
-        )
-    }
 }

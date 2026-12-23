@@ -1,5 +1,9 @@
 # PT6-DEPRECATED-001～100 实施状态
 
+> **历史记录，已被 `PT6-V3-001～060` supersede。** 下面关于兼容 façade、deprecated wrapper
+> 或保留旧入口的表述是 5.x/D03 阶段证据，不是 6.0.0 可用 API。当前代码和验证状态以
+> `PT6_V3_001_060_IMPLEMENTATION_STATUS.md` 为准。
+
 目标版本：PTools 6.0.0  
 原始版本：5.69.0  
 原始基线：`13b576ad62c9d5cd5ff165ce54f0b8387cbb2ad3`  

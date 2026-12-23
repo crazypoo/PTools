@@ -6,7 +6,7 @@ status: "stable"
 minimum_ios: "17.0"
 swift: "6+"
 swiftpm_product: "PooToolsMediaViewer"
-cocoapods_subspec: "MediaViewer"
+cocoapods_subspec: "null"
 source: "PooToolsSource/MediaViewer"
 category: "media-ui"
 last_reviewed: "2026-09-28"
@@ -40,7 +40,7 @@ import PooToolsMediaViewer
 CocoaPods：
 
 ```ruby
-pod 'PooTools/MediaViewer'
+# No standalone CocoaPods subspec is published for this product.
 ```
 
 ## 4. 导入
@@ -107,7 +107,7 @@ UI 集成必须保留 Dynamic Type、VoiceOver、Reduce Motion、Reduce Transpar
 
 ## 19. 迁移
 
-5.x 期间保留兼容包装器；新代码应使用当前 registry 文档中的 canonical 入口。
+PTools 6.0 不再保留 deprecated 兼容包装器；新代码必须使用当前 registry 文档中的 canonical 入口。
 
 ## 20. 问题排查
 

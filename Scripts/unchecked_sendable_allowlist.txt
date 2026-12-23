@@ -19,7 +19,6 @@ PooToolsSource/LivePhoto/PTLivePhoto.swift
 PooToolsSource/Motion/PTMotion.swift
 PooToolsSource/NFC/PTNFCToolKit.swift
 PooToolsSource/NetWork/Network.swift
-PooToolsSource/NetWork/Network+LegacyCompatibility.swift
 PooToolsSource/NetWork/NetworkSupport.swift
 # Core Graphics system wrapper only: the captured CGImage is immutable and read-only during ImageIO encoding.
 # Solo para el wrapper del sistema Core Graphics: el CGImage capturado es inmutable y se lee únicamente al codificar con ImageIO.

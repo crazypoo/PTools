@@ -10,7 +10,20 @@ import Combine
 import PToolsUIFoundation
 #endif
 import ptools
-import PooTools
+import PooToolsBioID
+import PooToolsCheckUpdate
+import PooToolsFilterCamera
+import PooToolsHandSign
+import PooToolsHarbethKit
+import PooToolsHud
+import PooToolsImageEditor
+import PooToolsLoading
+import PooToolsMediaViewer
+import PooToolsPhotoPicker
+import PooToolsScanQRCode
+import PooToolsShare
+import PooToolsTelephony
+import PooToolsVideoEditor
 
 @MainActor
 enum PTDemoSelectionCoordinator {

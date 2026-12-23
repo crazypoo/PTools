@@ -34,7 +34,7 @@ public extension UIButton {
         self.addActionHandler(for: .touchUpInside, handler: handler)
     }
         
-    @objc func removeTargerAndAction() {
+    @objc func removeTargetAndAction() {
         removeTarget(nil, action: nil, for: .allEvents)
     }
     

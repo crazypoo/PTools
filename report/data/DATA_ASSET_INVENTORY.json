@@ -120,91 +120,19 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-close-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
       "path": "Data/registry.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/cleanup.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/data-assets.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/document-policy.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/glossary.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/languages.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/modules.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/provenance.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/scripts.yml",
-      "source_of_truth": true
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "yml",
-      "generated": false,
-      "kind": "SOURCE_OF_TRUTH",
-      "path": "Docs/_meta/tests.yml",
       "source_of_truth": true
     },
     {
@@ -1788,6 +1716,24 @@
       "format": "json",
       "generated": false,
       "kind": "DEV_TOOL",
+      "path": "Scripts/deprecated_6_audit_baseline.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "DEV_TOOL",
+      "path": "Scripts/deprecated_6_authoritative_ledger.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "DEV_TOOL",
       "path": "Scripts/deprecated_6_freeze_manifest.json",
       "source_of_truth": false
     },
@@ -1798,6 +1744,15 @@
       "generated": false,
       "kind": "DEV_TOOL",
       "path": "Scripts/deprecated_6_removal_manifest.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "DEV_TOOL",
+      "path": "Scripts/deprecated_d05_scene_ownership.json",
       "source_of_truth": false
     },
     {
@@ -1969,6 +1924,87 @@
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
       "path": "api-baseline/5.64.4/public_api.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/cleanup.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/data-assets.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/document-policy.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/glossary.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/languages.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/modules.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/provenance.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/scripts.yml",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "governance-audit",
+      "format": "yml",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "docs/_meta/tests.yml",
       "source_of_truth": true
     },
     {
@@ -2382,6 +2418,15 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/pt6-close/PT6_CLOSE_AUDIT.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/repository/DATA_ASSET_INVENTORY.json",
       "source_of_truth": false
     },
@@ -2512,8 +2557,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-22T23:28:32+08:00",
+  "generated_at": "2026-12-23T14:03:27+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "2a53a9988bb301d106e11c27005a5b6a3c8d6397",
-  "version": "5.69.0"
+  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "version": "6.0.0"
 }

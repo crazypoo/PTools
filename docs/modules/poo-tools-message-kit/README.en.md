@@ -107,7 +107,7 @@ Prefer the existing PTools canonical services and adapters instead of creating a
 
 ## 19. Migration
 
-Compatibility wrappers remain available during 5.x. New code should use the canonical entry documented by the current registry.
+PTools 6.0 has no deprecated compatibility wrappers. New code must use the canonical entry documented by the current registry.
 
 ## 20. Troubleshooting
 
@@ -120,7 +120,3 @@ See the repository Example project and the domain test registry for executable c
 ## 22. Related Documentation
 
 [Documentation index](../../index/README.en.md) · [Architecture](../../architecture/ARCHITECTURE.md) · [Quality](../../maintainers/QUALITY.md)
-
-## MessageKit receipt and state APIs
-
-Existing `PTChatConfig.share`, `chatDataArr`, `isRead` and `viewReloadData` remain compatible. Legacy display remains the default; opt into `outgoingOnly` or `lastOutgoingOnly`. Unknown is not unread, and Arrived is send acknowledgement rather than proof of delivery or reading. `applyReadReceipts` returns changed, unchanged, missing, ambiguous and ineligible IDs; host authentication, transport, persistence and reconciliation remain host responsibilities.

@@ -1,4 +1,4 @@
-// Compile in an iOS consumer linked to the PooToolsTabbar product.
+// Compile in an iOS consumer linked to the canonical ptools product for TabBar APIs.
 import UIKit
 import ptools
 

@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source version: 6.0.0
+Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Generator version: 1
 Generator: Scripts/report_cache_inventory.rb
-Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
-Generated at: 2026-12-23T04:41:51Z
+Generated at: 2026-12-23T09:47:11Z
 -->
 
 # PTools 当前缓存盘点
@@ -132,9 +136,9 @@ Generated at: 2026-12-23T04:41:51Z
 | PooToolsSource/NetWork/Network.swift:93 | disk or custom cache | case .cache(let message): return "PT Network cache failed: \(message)" |
 | PooToolsSource/NetWork/Network.swift:120 | disk or custom cache | case .cache: return 9999999912 |
 | PooToolsSource/NetWork/Network.swift:283 | URLCache | urlConfiguration.urlCache = URLCache(memoryCapacity: configurationSnapshot.memoryCapacity, |
-| PooToolsSource/NetWork/Network.swift:487 | disk or custom cache | // Configure cache/dedup identity at the execution boundary, not in API headers. |
-| PooToolsSource/NetWork/Network.swift:523 | disk or custom cache | throw PTNetworkError.cache("cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable") |
-| PooToolsSource/NetWork/Network.swift:583 | disk or custom cache | // Identity metadata affects local cache/dedup keys only. Never send it to a server. |
+| PooToolsSource/NetWork/Network.swift:445 | disk or custom cache | // Configure cache/dedup identity at the execution boundary, not in API headers. |
+| PooToolsSource/NetWork/Network.swift:481 | disk or custom cache | throw PTNetworkError.cache("cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable") |
+| PooToolsSource/NetWork/Network.swift:541 | disk or custom cache | // Identity metadata affects local cache/dedup keys only. Never send it to a server. |
 | PooToolsSource/NetWork/NetworkSupport.swift:1 | disk or custom cache | // English: Keep retry, cache, reachability, and upload support outside the Network facade. |
 | PooToolsSource/NetWork/NetworkSupport.swift:240 | disk or custom cache | // English: A cache entry carries validators and freshness without exposing URLSession objects. |
 | PooToolsSource/NetWork/NetworkSupport.swift:260 | NSCache | private let memoryCache = NSCache<NSString, NSData>() |
@@ -153,7 +157,7 @@ Generated at: 2026-12-23T04:41:51Z
 | PooToolsSource/NetWork/NetworkSupport.swift:546 | disk or custom cache | NotificationCenter.default.post(name: NSNotification.Name("PTNetworkCacheFallback"), object: cache) |
 | PooToolsSource/NetWork/NetworkSupport.swift:552 | disk or custom cache | if response?.value(forHTTPHeaderField: "Cache-Control")?.lowercased().contains("no-store") == true { return } |
 | PooToolsSource/NetWork/NetworkSupport.swift:578 | disk or custom cache | guard let cacheControl = response?.value(forHTTPHeaderField: "Cache-Control") else { return fallback } |
-| PooToolsSource/NetWork/NetworkTypes.swift:240 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
+| PooToolsSource/NetWork/NetworkTypes.swift:229 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:158 | disk or custom cache | // MARK: - Cache Public |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:164 | disk or custom cache | // English: PDF rendering cache limits follow the repository cache contract. |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:216 | disk or custom cache | // MARK: - Cache Private |
@@ -205,10 +209,9 @@ Generated at: 2026-12-23T04:41:51Z
 | PooToolsSource/PhotoPicker/PTMediaLibView.swift:1260 | disk or custom cache | // MARK: - Cache Helper |
 | PooToolsSource/PhotoPicker/PTMediaLibView.swift:1274 | disk or custom cache | PTNSLogConsole("Video cache export failed: \(String(describing: error))") |
 | PooToolsSource/Router/PTRouterServiceManager.swift:159 | disk or custom cache | // MARK: - Service Clean Cache |
-| PooToolsSource/SegmentControl/PTMainSegmentDataSource.swift:66 | disk or custom cache | /// English: Refreshes the native item cache; old callers can then call apply(to:). |
 | PooToolsSource/SegmentControl/PTPageContainer.swift:1 | disk or custom cache | // English: Owns loaded page views, lifecycle callbacks and stable-ID cache policy. |
 | PooToolsSource/SegmentControl/PTPageContainer.swift:19 | disk or custom cache | /// English: A lazy, stable-ID horizontal page container that owns page lifecycle and cache policy. |
 | PooToolsSource/SegmentControl/PTPageContainer.swift:219 | disk or custom cache | /// English: Returns whether a page is currently held by the container cache. |
-| PooToolsSource/SegmentControl/PTSegmentedTypes.swift:606 | disk or custom cache | /// English: Cache policy for lazy pages. |
+| PooToolsSource/SegmentControl/PTSegmentedTypes.swift:495 | disk or custom cache | /// English: Cache policy for lazy pages. |
 | PooToolsSource/SideMenuControl/PTSideMenuControl.swift:758 | disk or custom cache | open func cache(viewControllerGenerator: @escaping () -> UIViewController?, with identifier: String) { |
 | PooToolsSource/SideMenuControl/PTSideMenuControl.swift:762 | disk or custom cache | open func cache(viewController: UIViewController, with identifier: String) { |

@@ -68,17 +68,6 @@ public enum NetworkEnvironment: Int, Sendable {
 
 public typealias NetworkStatusBlock = @Sendable (NetworkStatus, NetworkEnvironment) -> Void
 
-// English: Deprecated aliases preserve source compatibility while directing new code to the corrected names.
-// Español: Los alias obsoletos conservan la compatibilidad de código y dirigen el código nuevo a los nombres corregidos.
-// 中文：旧别名保留源码兼容性，同时引导新代码使用正确命名。
-@available(*, deprecated, renamed: "NetworkStatus")
-public typealias NetWorkStatus = NetworkStatus
-
-@available(*, deprecated, renamed: "NetworkEnvironment")
-public typealias NetWorkEnvironment = NetworkEnvironment
-
-@available(*, deprecated, renamed: "NetworkStatusBlock")
-public typealias NetWorkStatusBlock = NetworkStatusBlock
 public typealias UploadProgress = @MainActor @Sendable (Progress) -> Void
 public typealias FileDownloadSuccess = @MainActor @Sendable (AFDownloadResponse<URL?>) -> Void
 public typealias FileDownloadFail = @MainActor @Sendable (Error?) -> Void
@@ -246,39 +235,6 @@ public struct PTNetworkConfig: Sendable {
     public var cleanThreshold: Double = 0.7
     public var cleanCachePreSec: TimeInterval = 60
     public var logMaxCount: Double = 3000
-
-    // English: Deprecated spellings remain as computed adapters while canonical names own the storage.
-    // Español: Las grafías obsoletas permanecen como adaptadores calculados y los nombres canónicos poseen el almacenamiento.
-    // 中文：旧拼写保留为计算属性适配器，存储统一由正确命名的属性持有。
-    @available(*, deprecated, renamed: "requestTimeout")
-    public var netRequsetTime: TimeInterval {
-        get { requestTimeout }
-        set { requestTimeout = newValue }
-    }
-
-    @available(*, deprecated, renamed: "downloadRequestTimeout")
-    public var downloadRequsetTime: TimeInterval {
-        get { downloadRequestTimeout }
-        set { downloadRequestTimeout = newValue }
-    }
-
-    @available(*, deprecated, renamed: "resourceTimeout")
-    public var downloadEndTime: TimeInterval {
-        get { resourceTimeout }
-        set { resourceTimeout = newValue }
-    }
-
-    @available(*, deprecated, renamed: "networkCacheExpiration")
-    public var networkCacheEXPTime: String {
-        get { networkCacheExpiration }
-        set { networkCacheExpiration = newValue }
-    }
-
-    @available(*, deprecated, renamed: "networkDedupOption")
-    public var networkDudupOption: PTNetworkDedupPolicy {
-        get { networkDedupOption }
-        set { networkDedupOption = newValue }
-    }
 
     public var waitsForConnectivity: Bool = true
 

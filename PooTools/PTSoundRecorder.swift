@@ -9,7 +9,7 @@
 import UIKit
 import AVFoundation
 import ptools
-import PooTools
+import PooToolsOSSKitSpeech
 
 @MainActor
 final class PTSoundRecorder: NSObject, AVAudioRecorderDelegate {

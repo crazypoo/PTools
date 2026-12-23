@@ -1123,7 +1123,6 @@
       "PTSiriPermission",
       "PTNotificationPermission",
       "PooToolsNetwork",
-      "PooToolsDataEncrypt",
       "PooToolsSecurity",
       "PooToolsSearchBar",
       "PooToolsSearch",
@@ -1345,17 +1344,6 @@
     "name": "PooToolsDEBUGTrackingEyes",
     "targets": [
       "PooToolsDEBUGTrackingEyes"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PooToolsDataEncrypt",
-    "targets": [
-      "PooToolsDataEncrypt"
     ],
     "type": {
       "library": [

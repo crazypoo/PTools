@@ -45,12 +45,12 @@ Runtime absence is not proof that Apple removed a font. It must first enter the 
 
 The formal catalog is never overwritten by the collector or the pending step. Generated Swift files are not hand-edited.
 
-## FontName migration
+## FontName migration (5.x historical)
 
-5.x source compatibility remains available:
+The following snippet is historical 5.x source only; `FontName` is not part of the 6.0 source tree:
 
 ```swift
-let oldName = FontName.PingFangSCRegular
+// 5.x only: let oldName = FontName.PingFangSCRegular
 ```
 
 New code should use:
@@ -59,7 +59,7 @@ New code should use:
 let name = PTFont.pingFangSCRegular.postScriptName
 ```
 
-`FontName` and `fontNames()` are generated compatibility forwards and are deprecated until the 6.0 removal window. The old `osVersion` helper no longer pretends to enforce runtime availability.
+`FontName` and its generated compatibility forwards were removed in 6.0.0. Use `PTFont` and the canonical catalog APIs; the old `osVersion` helper is not a runtime availability gate.
 
 ## Inspector and Simulator
 

@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | Core / UIKit Base | `PooTools/Core` | `ptools` | Base、Category、Theme、列表和基础权限 |
 | Network model contracts | — | `PToolsNetworkModelCore` | `PTModelNetworkResponse`、响应快照和类型化解码契约 |
-| Font catalog contracts | — | `PToolsFontCatalogCore` | `PTFont`、`PTFontCatalog` 和 5.x `FontName` 兼容目录 |
+| Font catalog contracts | — | `PToolsFontCatalogCore` | `PTFont`、`PTFontCatalog` 规范字体目录 |
 | Overlay 基础设施 | `PooTools/Overlay` | `PToolsOverlay` | 多 Scene 浮层、Host、Window、命中测试和层级 |
 | Banner 通知条 | `PooTools/Banner` | `PooToolsBanner` | 原生 UIKit 顶部/底部通知条、队列和无障碍 |
 | MediaCore | `PooTools/MediaCore` | `PooToolsMediaCore` | 媒体值类型、来源、元数据和并发契约 |
@@ -34,14 +34,9 @@
 
 ## CocoaPods
 
-```ruby
-pod 'PooTools/Core'
-pod 'PooTools/NetWork'
-pod 'PooTools/PhotoPicker'
-```
-
-不在文档中固定未发布 Git tag。正式版本从 CocoaPods 或对应正式 tag 安装；当前开发线请先确认
-`PooTools.podspec` 与 `Podfile.lock` 的版本事实。
+PTools 6.0.0 主线不再发布 PTools CocoaPods 产品；CocoaPods 只允许作为 Demo 的第三方宿主依赖。
+5.69.x 的 PTools Pod 说明仅属于维护线，不应和 6.0 SwiftPM 图混用，也不应把旧 Pod 名称加入
+`Podfile.lock` 作为 6.0 的依赖证据。
 
 ## SwiftPM
 
@@ -88,18 +83,17 @@ Pagination、Refresh 和 NavigationBar 展示恢复。只需要输入框时不�
 WebKit、ZipArchive 和 GCDWebServer 的生命周期与外部依赖边界由 `Scripts/validate_517_ui.sh`
 统一检查；清单中的真实宿主回归不能由静态门禁代替。
 
-数据、设备和网络 products 包括 `PooToolsDataEncrypt`、`PooToolsKeyChain`、`PooToolsPhoneInfo`、
+数据、设备和网络 products 包括 `PooToolsSecurity`、`PooToolsKeyChain`、`PooToolsPhoneInfo`、
 `PooToolsTelephony`、`PooToolsVision`、`PooToolsScanQRCode`、`PooToolsSocketKit`、
 `PooToolsNetworkSpeedTest`、`PooToolsSpeedPanel`、`PooToolsPDF`、`PooToolsSVG`、
 `PooToolsZipArchive` 和 `PooToolsWebKit`。
 
-完整 CocoaPods subspec 名称以 `PooTools.podspec` 为准，完整 SwiftPM product/target 以
-`swift package dump-package` 和 `report/current` 为准。新增模块应先更新 podspec/manifest，
-再更新本文件，不在这里复制依赖实现。
+完整 SwiftPM product/target 以 `swift package dump-package` 和 `report/current` 为准。新增模块应
+先更新 manifest，再更新本文件，不在这里复制依赖实现。
 
 Network 新代码从 `PTNetworkExecutor` 开始；Socket 新代码从 `PTWebSocketClient` 开始；安全存储和
-密码学新代码从 `PTSecurity` 开始。旧入口只用于兼容既有宿主，迁移时不要同时维护第二套请求、重连
-或密钥存储逻辑。
+密码学新代码从 `PTSecurity` 开始。6.0 不再提供旧入口 wrapper；迁移宿主应直接使用 canonical
+product/module，不要重新维护第二套请求、重连或密钥存储逻辑。
 
 Media 新代码从 `PTMediaCore` 的值类型、`PTLoadImageFunction.loadImage(source:)`、
 `PTVideoThumbnailService`、`PTMediaSaveService` 和 `PTMediaCache` 开始。单媒体选择使用

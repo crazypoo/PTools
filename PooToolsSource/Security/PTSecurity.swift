@@ -132,6 +132,18 @@ public enum PTSecurity {
         }
     }
 
+    public static func deleteAll(service: String) throws {
+        guard !service.isEmpty else { throw PTSecurityError.invalidInput }
+        let query: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service
+        ]
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw PTSecurityError.keychain(status)
+        }
+    }
+
     public static func digest(_ data: Data, algorithm: PTSecurityHashAlgorithm = .sha256) -> Data {
         switch algorithm {
         case .sha256: return Data(SHA256.hash(data: data))
