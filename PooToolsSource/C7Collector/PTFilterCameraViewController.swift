@@ -785,19 +785,19 @@ class PTFlashImageReviewView:UIView {
     
     lazy var backButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(cameraConfig.reviewImageBack, for: .normal)
+        view.setImage(config.reviewImageBack, for: .normal)
         return view
     }()
     
     lazy var editButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(cameraConfig.reviewImageEdit, for: .normal)
+        view.setImage(config.reviewImageEdit, for: .normal)
         return view
     }()
     
     lazy var justThisButton:UIButton = {
         let view = UIButton(type: .custom)
-        view.setImage(cameraConfig.reviewImageUse, for: .normal)
+        view.setImage(config.reviewImageUse, for: .normal)
         return view
     }()
     
