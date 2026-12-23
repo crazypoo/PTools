@@ -7,7 +7,9 @@
 //
 
 import UIKit
+import ptools
 import PooTools
+import PooToolsRouter
 
 @MainActor
 class PTTestGlobalFunction:NSObject {

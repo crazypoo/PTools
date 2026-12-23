@@ -1,14 +1,14 @@
 # PTools 路线图
 
-> 当前代码基线：`5.69.0`（来自 `VERSION`，由 `PooTools.podspec` 读取）
+> 当前代码基线：`6.0.0-dev`（来自 `VERSION`，SwiftPM-only 开发线）
 >
-> 当前最新正式 Git tag：`5.67.3`；`5.69.0` 为当前开发基线，真机/宿主回归与发布证据完成前尚未创建正式 tag。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0-dev` 为当前开发基线，真机/宿主回归与发布证据完成前尚未创建正式 tag。
 
 ## PTools 6.0 PT6-001～200 主线
 
 - ✅ A～E（PT6-001～170）已完成源码、静态审计、隐私资源、迁移矩阵、Demo registry 和完整文档治理；consumer/宿主/Archive 证据仍留在 F 阶段。
 - ⬜ F（PT6-171～200）待完成 iOS Xcode consumer、宿主、Archive、最终隐私报告和发布前证据；真机验证由 Jax 负责。
-- 6.0 推荐 SwiftPM-only；5.69.x 继续维护 CocoaPods 兼容入口。正式 tag 需要 release policy、consumer build、宿主回归和隐私证据全部闭环。
+- 6.0 主线只维护 SwiftPM；5.69.x 仅作为既有消费者的历史回滚资料。正式 tag 需要 release policy、consumer build、宿主回归和隐私证据全部闭环。
 
 ## 5.68.0 PTCollectionView / PTBannerView 滚动统一
 

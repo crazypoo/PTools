@@ -86,11 +86,11 @@ def build_file_index() -> dict[str, list[tuple[Path, str]]]:
         "source": [ROOT / "PooToolsSource"],
         "example": [ROOT / "PooTools"],
         "tests": [ROOT / "Tests"],
-        "macros_and_manifests": [ROOT / "Package.swift", ROOT / "PooTools.podspec", ROOT / "Scripts"],
+        "macros_and_manifests": [ROOT / "Package.swift", ROOT / "Scripts"],
         "documentation": [ROOT / "Docs", ROOT / "README.md", ROOT / "CHANGELOG.md", ROOT / "ROADMAP.md"],
     }
     index: dict[str, list[tuple[Path, str]]] = {}
-    allowed_suffixes = {".swift", ".json", ".md", ".podspec", ".rb", ".py", ".yml", ".yaml", ".txt"}
+    allowed_suffixes = {".swift", ".json", ".md", ".rb", ".py", ".yml", ".yaml", ".txt"}
     for area, area_roots in roots.items():
         files_by_path: dict[Path, str] = {}
         for area_root in area_roots:
@@ -104,7 +104,7 @@ def build_file_index() -> dict[str, list[tuple[Path, str]]]:
                     "Scripts/Governance/validate_deprecated_audit.py",
                 }:
                     continue
-                if not candidate.is_file() or (candidate.suffix not in allowed_suffixes and candidate.name not in {"Package.swift", "PooTools.podspec", "README.md", "CHANGELOG.md", "ROADMAP.md"}):
+                if not candidate.is_file() or (candidate.suffix not in allowed_suffixes and candidate.name not in {"Package.swift", "README.md", "CHANGELOG.md", "ROADMAP.md"}):
                     continue
                 try:
                     files_by_path[candidate] = candidate.read_text(errors="ignore")
@@ -254,7 +254,7 @@ def scan_compile_flag_aliases(naming: dict) -> list[dict]:
         legacy = alias["legacy"]
         canonical = alias["canonical"]
         locations: list[str] = []
-        for path in [ROOT / "Package.swift", ROOT / "PooTools.podspec", ROOT / "Scripts"]:
+        for path in [ROOT / "Package.swift", ROOT / "Scripts"]:
             files = [path] if path.is_file() else sorted(path.rglob("*")) if path.exists() else []
             for candidate in files:
                 if candidate.is_file() and candidate.suffix in {".swift", ".json", ".rb", ".py", ".podspec", ".md"}:
@@ -355,7 +355,7 @@ def main() -> None:
         "targetVersion": "6.0.0",
         "phase": "D01",
         "baseRevision": git_head(),
-        "sourceTreeDigest": source_digest(source_files + [REMOVAL, FREEZE, NAMING, ROOT / "Package.swift", ROOT / "PooTools.podspec"]),
+        "sourceTreeDigest": source_digest(source_files + [REMOVAL, FREEZE, NAMING, ROOT / "Package.swift"]),
         "baseline": baseline,
         "currentCounts": current_counts,
         "drift": {key: current_counts[key] - value for key, value in baseline["counts"].items()},

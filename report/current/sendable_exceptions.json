@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_sendable_exceptions.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:38:49Z",
   "generated_from": "PooToolsSource/**/*.swift",
   "allowlist": [
     "PooToolsSource/Category/AVExport+PTEX.swift",
@@ -32,10 +32,12 @@
     "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
     "PooToolsSource/VideoEditor/VideoConverter.swift",
     "PooToolsSource/Vision/PTVision.swift",
+    "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
     "PooToolsSource/Calendar/PTEventOnCalendar.swift",
     "PooToolsSource/Core/OSSVoice.swift",
     "PooToolsSource/DebugCrash/PTCrashHandler.swift",
     "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+    "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
     "PooToolsSource/Inspector/MainThreadOperation.swift",
     "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
     "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
@@ -157,7 +159,7 @@
       "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
       "line": 77,
       "declaration": "final class PTStudioCertificatePinDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {",
-      "allowlisted": false
+      "allowlisted": true
     },
     {
       "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
@@ -305,7 +307,7 @@
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
-      "line": 7,
+      "line": 15,
       "declaration": "final class PTTextMatcherCache: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -373,15 +375,7 @@
       "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
       "line": 175,
       "declaration": "private struct PTVisionCGImageBox: @unchecked Sendable {",
-      "allowlisted": false
+      "allowlisted": true
     }
-  ],
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_sendable_exceptions.rb",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  ]
 }

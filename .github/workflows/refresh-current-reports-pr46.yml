@@ -24,8 +24,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true
-      - name: Install required report tools
-        run: sudo gem install cocoapods -v 1.16.2 --no-document
       - name: Regenerate from canonical generators
         run: |
           set -euo pipefail

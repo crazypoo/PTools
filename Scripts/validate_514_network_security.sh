@@ -28,7 +28,6 @@ version="$(tr -d '[:space:]' < VERSION)"
 require_text README.md '当前开发基线为 `'$version'`' "README version matches VERSION"
 require_text ROADMAP.md '当前代码基线：`'$version'`' "roadmap version matches VERSION"
 require_text CHANGELOG.md "## $version" "changelog contains current version"
-require_text Podfile.lock "PooTools/Security \\($version\\)" "Podfile.lock contains current Security version"
 
 require_text PooToolsSource/NetWork/PTNetworkArchitecture.swift "public struct PTNetworkRequest" "typed Network request contract"
 require_text PooToolsSource/NetWork/PTNetworkArchitecture.swift "public actor PTNetworkExecutor" "canonical Network executor"
@@ -62,7 +61,7 @@ fi
 # English: SocketKit is native in 5.27; CryptoSwift remains only behind its legacy adapter.
 # Español: SocketKit es nativo en 5.27; CryptoSwift solo permanece detrás de su adaptador heredado.
 # 中文：5.27 的 SocketKit 已原生化，CryptoSwift 仅保留在旧适配器之后。
-if rg -n "SocketRocket|SRWebSocket|SRReadyState" Package.swift Package.resolved PooTools.podspec Podfile.lock PooToolsSource Tests >/dev/null; then
+if rg -n "SocketRocket|SRWebSocket|SRReadyState" Package.swift Package.resolved Podfile.lock PooToolsSource Tests >/dev/null; then
     fail "SocketRocket remains in an active delivery path"
 fi
 require_text PooToolsSource/SocketKit/PTWebSocketClient.swift "public actor PTWebSocketClient" "native WebSocket client"

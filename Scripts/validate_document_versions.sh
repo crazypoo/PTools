@@ -6,8 +6,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 version="$(tr -d '[:space:]' < VERSION)"
-if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  printf 'FAIL [VERSION_SOURCE_INVALID]\nFile: VERSION\nExpected: semantic version X.Y.Z\nActual: %s\nRule: VERSION is the canonical development version\n' "$version" >&2
+if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+  printf 'FAIL [VERSION_SOURCE_INVALID]\nFile: VERSION\nExpected: semantic version X.Y.Z or prerelease X.Y.Z-label\nActual: %s\nRule: VERSION is the canonical development version\n' "$version" >&2
   exit 1
 fi
 contains_fixed() {
@@ -30,13 +30,8 @@ contains_regex() {
   fi
 }
 
-contains_fixed "version_path = File.join(__dir__, 'VERSION')" PooTools.podspec \
-  || { printf 'FAIL [VERSION_PODSPEC_SOURCE]\nFile: PooTools.podspec\nExpected: VERSION-backed podspec\nActual: no VERSION source\nRule: podspec must read the canonical version source\n' >&2; exit 1; }
-contains_fixed 's.version     = version' PooTools.podspec \
-  || { printf 'FAIL [VERSION_PODSPEC_ASSIGNMENT]\nFile: PooTools.podspec\nExpected: s.version = version\nActual: assignment not found\nRule: podspec must use VERSION without a second product-version source\n' >&2; exit 1; }
-pod_version="$(pod ipc spec PooTools.podspec | ruby -rjson -e 'puts JSON.parse(STDIN.read).fetch("version")')"
-[[ "$pod_version" == "$version" ]] || {
-  printf 'FAIL [VERSION_PODSPEC_MISMATCH]\nFile: PooTools.podspec\nExpected: %s\nActual: %s\nRule: CocoaPods must resolve the canonical VERSION\n' "$version" "$pod_version" >&2
+[[ ! -e PooTools.podspec ]] || {
+  printf 'FAIL [VERSION_LEGACY_PODSPEC_PRESENT]\nFile: PooTools.podspec\nExpected: file absent\nActual: file exists\nRule: the 6.0 line is SwiftPM-only\n' >&2
   exit 1
 }
 
@@ -49,8 +44,10 @@ latest_tag="$(ruby Scripts/CI/version_facts.rb latest-formal-tag)"
   exit 1
 }
 
-contains_fixed "PooTools/Core ($version)" Podfile.lock \
-  || { printf 'FAIL [VERSION_LOCK_MISMATCH]\nFile: Podfile.lock\nExpected: PooTools/Core (%s)\nActual: missing or different resolved version\nRule: lockfile must follow VERSION\n' "$version" >&2; exit 1; }
+if rg -n --fixed-strings 'PooTools' Podfile.lock >/dev/null 2>&1; then
+  printf 'FAIL [VERSION_LOCK_LEGACY_PTOOLS]\nFile: Podfile.lock\nExpected: no PTools CocoaPods entry\nActual: PTools entry found\nRule: the 6.0 line is SwiftPM-only\n' >&2
+  exit 1
+fi
 contains_fixed "当前代码基线：\`$version\`" ROADMAP.md \
   || { printf 'FAIL [VERSION_ROADMAP_MISMATCH]\nFile: ROADMAP.md\nExpected: %s\nActual: current baseline is different\nRule: ROADMAP current development version must match VERSION\n' "$version" >&2; exit 1; }
 contains_fixed "## $latest_tag" CHANGELOG.md \

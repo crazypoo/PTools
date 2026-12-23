@@ -20,7 +20,7 @@ for required in 'Swift-JWT.git", exact:' 'KakaJSON.git", exact:'; do
   }
 done
 
-if rg -n -i 'SocketRocket|SRWebSocket|SRReadyState' Package.swift Package.resolved PooTools.podspec Podfile.lock PooToolsSource Tests >/dev/null; then
+if rg -n -i 'SocketRocket|SRWebSocket|SRReadyState' Package.swift Package.resolved Podfile.lock PooToolsSource Tests >/dev/null; then
   printf 'FAIL: SocketRocket remains in an active manifest or shipped source path\n' >&2
   exit 1
 fi

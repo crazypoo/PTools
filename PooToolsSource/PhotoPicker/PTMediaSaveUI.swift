@@ -12,17 +12,6 @@ import UIKit
 
 #if SWIFT_PACKAGE
 import ptools
-import PooToolsImagePicker
-#endif
-
-#if SWIFT_PACKAGE
-// English: Preserve legacy picker symbols for clients that only import PhotoPicker.
-// Español: Conserva los símbolos heredados del selector para clientes que solo importan PhotoPicker.
-// 中文：为只导入 PhotoPicker 的旧客户端保留选择器符号。
-public typealias PTImagePicker = PooToolsImagePicker.PTImagePicker
-public typealias PTImagePickerObject = PooToolsImagePicker.PTImagePickerObject
-public typealias PTAlbumObject = PooToolsImagePicker.PTAlbumObject
-public typealias PTPhotoObject = PooToolsImagePicker.PTPhotoObject
 #endif
 
 @MainActor

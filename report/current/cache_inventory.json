@@ -1,56 +1,56 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_cache_inventory.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:41:51Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 141,
+      "line": 25,
+      "kind": "disk or custom cache",
+      "text": "/// lifetime, not a wall-clock TTL, protects the published cache file."
+    },
+    {
+      "path": "PooToolsSource/Base/PTAudioCache.swift",
+      "line": 99,
+      "kind": "disk or custom cache",
+      "text": "/// are never deleted by this cache; their owner remains responsible for them."
+    },
+    {
+      "path": "PooToolsSource/Base/PTAudioCache.swift",
+      "line": 239,
       "kind": "disk or custom cache",
       "text": "// English: Derived durations use an explicit bounded cache policy."
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 147,
+      "line": 245,
       "kind": "NSCache",
       "text": "private let durationCache: NSCache<NSString, NSNumber> = {"
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 148,
+      "line": 246,
       "kind": "NSCache",
       "text": "let cache = NSCache<NSString, NSNumber>()"
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 149,
+      "line": 247,
       "kind": "disk or custom cache",
       "text": "cache.countLimit = 256"
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 150,
+      "line": 248,
       "kind": "disk or custom cache",
       "text": "cache.totalCostLimit = 256 * MemoryLayout<Float>.size"
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 151,
+      "line": 249,
       "kind": "disk or custom cache",
       "text": "return cache"
-    },
-    {
-      "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 165,
-      "kind": "disk or custom cache",
-      "text": "/// 获取音频时长（一定基于 cache 文件）"
-    },
-    {
-      "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 205,
-      "kind": "disk or custom cache",
-      "text": "/// 创建播放用 PlayerItem（只用 cache 文件）"
     },
     {
       "path": "PooToolsSource/Base/PTBaseDecorationFunction.swift",
@@ -72,49 +72,49 @@
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 131,
+      "line": 132,
       "kind": "disk or custom cache",
       "text": "// English: Invalidate every geometry cache when a runtime layout contract changes."
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 844,
+      "line": 845,
       "kind": "disk or custom cache",
       "text": "if let cache = heightCache.get(forKey: key) {"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 845,
+      "line": 846,
       "kind": "disk or custom cache",
       "text": "return cache.doubleValue"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 1616,
+      "line": 1644,
       "kind": "disk or custom cache",
       "text": "if let cache = layoutCache.get(forKey: key) {"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 1617,
+      "line": 1645,
       "kind": "disk or custom cache",
       "text": "return cache"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 1727,
+      "line": 1755,
       "kind": "disk or custom cache",
       "text": "if let cache = waterfallCache[key] {"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 1728,
+      "line": 1756,
       "kind": "disk or custom cache",
       "text": "return (cache.items, cache.contentHeight)"
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "line": 2454,
+      "line": 2491,
       "kind": "disk or custom cache",
       "text": "// English: Invalidate only the geometry cache for the requested rows."
     },
@@ -192,79 +192,79 @@
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 154,
+      "line": 176,
       "kind": "disk or custom cache",
       "text": "/// Video file cache manager."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 249,
+      "line": 278,
       "kind": "disk or custom cache",
       "text": "/// Video cover cache and thumbnail request coordinator."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 351,
+      "line": 380,
       "kind": "disk or custom cache",
       "text": "// English: Keep thumbnail limits aligned with the shared cache contract."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 358,
+      "line": 387,
       "kind": "NSCache",
       "text": "@MainActor private static let memoryCache: NSCache<NSString, UIImage> = {"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 359,
+      "line": 388,
       "kind": "NSCache",
       "text": "let cache = NSCache<NSString, UIImage>()"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 360,
+      "line": 389,
       "kind": "disk or custom cache",
       "text": "cache.countLimit = cachePolicy.countLimit"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 361,
+      "line": 390,
       "kind": "disk or custom cache",
       "text": "cache.totalCostLimit = cachePolicy.costLimit"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 362,
+      "line": 391,
       "kind": "disk or custom cache",
       "text": "return cache"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 471,
+      "line": 500,
       "kind": "disk or custom cache",
       "text": "/// Preserves the URL-only key used by the video file cache."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 480,
+      "line": 509,
       "kind": "disk or custom cache",
       "text": "/// Writes a JPEG cache entry atomically on a utility task."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 502,
+      "line": 531,
       "kind": "disk or custom cache",
       "text": "// English: Encode generated thumbnails away from UI work before writing the disk cache."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 517,
+      "line": 546,
       "kind": "disk or custom cache",
       "text": "// Keep invalid dimensions out of integer conversion and make the cache key deterministic."
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 531,
+      "line": 560,
       "kind": "disk or custom cache",
       "text": "// English: Version the key because this cache now stores pixel-bounded covers."
     },
@@ -509,6 +509,12 @@
       "text": "// English: A stable cache key is derived from media identity and rendering intent, not Swift's randomized hashValue."
     },
     {
+      "path": "PooToolsSource/Core/PTMediaCache.swift",
+      "line": 140,
+      "kind": "disk or custom cache",
+      "text": "// English: Callers holding a decoded/playing media file can pin its cache"
+    },
+    {
       "path": "PooToolsSource/Debug/CwlDemangle.swift",
       "line": 3484,
       "kind": "disk or custom cache",
@@ -657,6 +663,36 @@
       "line": 24,
       "kind": "disk or custom cache",
       "text": "// It will be used when storing and retrieving the image to/from cache."
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMapCell.swift",
+      "line": 18,
+      "kind": "NSCache",
+      "text": "private static let snapshotCache: NSCache<NSString, UIImage> = {"
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMapCell.swift",
+      "line": 19,
+      "kind": "NSCache",
+      "text": "let cache = NSCache<NSString, UIImage>()"
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMapCell.swift",
+      "line": 20,
+      "kind": "disk or custom cache",
+      "text": "cache.countLimit = 48"
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMapCell.swift",
+      "line": 21,
+      "kind": "disk or custom cache",
+      "text": "cache.totalCostLimit = 16 * 1024 * 1024"
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMapCell.swift",
+      "line": 22,
+      "kind": "disk or custom cache",
+      "text": "return cache"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
@@ -923,6 +959,12 @@
       "text": "// English: Shared cache values stay in the Foundation-only Core product so every target uses one contract."
     },
     {
+      "path": "PooToolsSource/PToolsCore/PTResourceBudget.swift",
+      "line": 67,
+      "kind": "disk or custom cache",
+      "text": "// English: A temporary-file lease is the only permission a cache maintainer"
+    },
+    {
       "path": "PooToolsSource/PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift",
       "line": 13,
       "kind": "disk or custom cache",
@@ -960,7 +1002,7 @@
     },
     {
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 187,
+      "line": 182,
       "kind": "disk or custom cache",
       "text": "// English: Cache access is asynchronous and value-based, preventing feature modules from sharing mutable caches."
     },
@@ -972,21 +1014,33 @@
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
-      "line": 1,
+      "line": 3,
       "kind": "disk or custom cache",
-      "text": "// English: Lock-protected Foundation matcher cache shared by rich-text value operations."
+      "text": "// Foundation matcher cache remains lock protected for value operations."
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
-      "line": 9,
+      "line": 17,
       "kind": "NSCache",
       "text": "private let regexCache = NSCache<NSString, NSRegularExpression>()"
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
-      "line": 10,
+      "line": 18,
       "kind": "NSCache",
       "text": "private let detectorCache = NSCache<NSNumber, NSDataDetector>()"
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 186,
+      "kind": "disk or custom cache",
+      "text": "// English: UIKit may post notifications outside the actor; hop back before touching either cache."
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 370,
+      "kind": "disk or custom cache",
+      "text": "// Stable enough for cache identity within and across process launches; it is"
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextMatcher.swift",
@@ -1145,13 +1199,5 @@
       "text": "open func cache(viewController: UIViewController, with identifier: String) {"
     }
   ],
-  "bounded_memory_caches": 25,
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_cache_inventory.rb",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "bounded_memory_caches": 27
 }

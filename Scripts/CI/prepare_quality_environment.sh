@@ -7,11 +7,8 @@ set -euo pipefail
 # 中文：只准备仓库质量门禁实际使用的命令行工具。
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-need_cocoapods=0
-if [[ "${1:-}" == "--cocoapods" ]]; then
-  need_cocoapods=1
-elif [[ "${1:-}" != "" ]]; then
-  printf 'Usage: %s [--cocoapods]\n' "$0" >&2
+if [[ "${1:-}" != "" ]]; then
+  printf 'Usage: %s\n' "$0" >&2
   exit 64
 fi
 
@@ -48,22 +45,6 @@ require_command ruby "Ruby governance and package checks"
 require_command python3 "Python governance and catalog checks"
 require_command swift "SwiftPM and Swift source checks"
 require_command xcodebuild "Xcode workspace checks"
-
-if [[ "$need_cocoapods" -eq 1 ]]; then
-  if ! command -v pod >/dev/null 2>&1; then
-    if command -v brew >/dev/null 2>&1; then
-      printf 'INFO [QUALITY_TOOL_INSTALL] installing CocoaPods with Homebrew\n'
-      brew install cocoapods
-    elif command -v gem >/dev/null 2>&1; then
-      printf 'INFO [QUALITY_TOOL_INSTALL] installing CocoaPods with RubyGems\n'
-      gem install cocoapods --no-document
-    else
-      printf 'FAIL [QUALITY_TOOL_MISSING] CocoaPods is unavailable and neither Homebrew nor RubyGems is available\n' >&2
-      exit 1
-    fi
-  fi
-  require_command pod "workspace Pods generation and CocoaPods validation"
-fi
 
 # English: Keep the dependency scan explicit so a new shell tool cannot silently become a CI assumption.
 # Español: Mantiene explícito el escaneo de dependencias para que una nueva herramienta no se convierta silenciosamente en un supuesto de CI.

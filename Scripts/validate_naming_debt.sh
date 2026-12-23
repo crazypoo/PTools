@@ -25,30 +25,14 @@ entries.each do |entry|
   abort "FAIL: naming registry removal must target 6.0.0: #{entry.inspect}" unless entry["remove_in"] == "6.0.0"
 end
 
-data.fetch("compile_flag_aliases").each do |entry|
-  %w[legacy canonical].each do |key|
-    abort "FAIL: compile flag alias is incomplete: #{entry.inspect}" if entry[key].to_s.strip.empty?
-  end
-end
+abort "FAIL: CocoaPods-era compile flag aliases remain" unless data.fetch("compile_flag_aliases").empty?
 RUBY
-
-required_pairs=(
-  'POOTOOLS_BIOID|POOTOOLS_BILOGYID'
-  'POOTOOLS_ZIPARCHIVE|POOTOOLS_ZIPARCHINE'
-  'POOTOOLS_MXMETRICMANAGERKIT|POOTOOLS_MXMERRICKITMANAGER'
-)
-for pair in "${required_pairs[@]}"; do
-  canonical="${pair%%|*}"
-  legacy="${pair##*|}"
-  rg -q --fixed-strings "$canonical" PooTools.podspec || { printf 'FAIL: canonical flag missing from podspec: %s\n' "$canonical" >&2; exit 1; }
-  rg -q --fixed-strings "$legacy" PooTools.podspec || { printf 'FAIL: legacy flag missing from podspec: %s\n' "$legacy" >&2; exit 1; }
-done
 
 rg -q --fixed-strings 'class func drop(' PooToolsSource/Category/UIViewController+PTEX.swift \
   || { printf 'FAIL: canonical drop API is missing\n' >&2; exit 1; }
 rg -q --fixed-strings 'class func gobal_drop(' PooToolsSource/Category/UIViewController+PTEX.swift \
   || { printf 'FAIL: legacy gobal_drop wrapper is missing\n' >&2; exit 1; }
-rg -q --fixed-strings 'typealias PTCoreUserDefaultsWrapper' PooToolsSource/Core/PTAppUserdefault.swift \
-  || { printf 'FAIL: canonical user defaults typealias is missing\n' >&2; exit 1; }
+rg -q --fixed-strings 'public final class PTCoreUserDefaultsWrapper' PooToolsSource/Core/PTAppUserdefault.swift \
+  || { printf 'FAIL: canonical user defaults wrapper is missing\n' >&2; exit 1; }
 
 printf 'PASS: naming debt registry and compile aliases\n'

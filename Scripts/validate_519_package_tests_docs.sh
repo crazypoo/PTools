@@ -8,9 +8,10 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 
 version="$(tr -d '[:space:]' < VERSION)"
-[[ "$version" =~ ^5\.[0-9]+\.[0-9]+$ ]] || { printf 'FAIL: package/docs gate requires a 5.x VERSION, got %s\n' "$version" >&2; exit 1; }
+[[ "$version" =~ ^6\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { printf 'FAIL: package/docs gate requires a 6.x SwiftPM VERSION, got %s\n' "$version" >&2; exit 1; }
 
 required_files=(
   docs/architecture/PACKAGE_MATRIX.md
@@ -39,21 +40,19 @@ abort "FAIL: package matrix has no module rows" if rows.empty?
 invalid = rows.reject { |status| ("A".."F").include?(status) }
 abort "FAIL: package matrix contains an invalid status: #{invalid.inspect}" unless invalid.empty?
 abort "FAIL: package matrix does not include a deprecated compatibility status D" unless rows.include?("D")
-puts "PASS: package matrix module statuses=#{rows.tally.inspect}"
+status_counts = rows.each_with_object(Hash.new(0)) { |status, counts| counts[status] += 1 }
+puts "PASS: package matrix module statuses=#{status_counts.inspect}"
 RUBY
-rg -q --fixed-strings '| Module | Direct internal dependencies | Direct third-party dependencies | Can remove | 6.0 decision |' \
+rg -q --fixed-strings '| Target | Direct internal dependencies | Direct third-party dependencies | Can remove | 6.0 decision |' \
   docs/architecture/DEPENDENCY_MATRIX.md \
   || { printf 'FAIL: dependency matrix header is incomplete\n' >&2; exit 1; }
-
-pod_version="$(pod ipc spec PooTools.podspec | ruby -rjson -e 'puts JSON.parse(STDIN.read).fetch("version")')"
-[[ "$pod_version" == "$version" ]] || { printf 'FAIL: podspec version %s != VERSION %s\n' "$pod_version" "$version" >&2; exit 1; }
 
 bash Scripts/validate_test_matrix.sh
 bash Scripts/validate_naming_debt.sh
 bash Scripts/validate_api_baseline.sh
 bash Scripts/validate_deprecated_inventory.sh
-swift package dump-package >/dev/null
-bash Scripts/validate_module_parity.sh --check
+pt6_swift_package dump-package >/dev/null
+bash Scripts/validate_spm_module_contract.sh --check
 bash Scripts/CI/check_p2_modern_modules.sh
 git diff --check
 

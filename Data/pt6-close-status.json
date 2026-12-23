@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "plan": "PTools_6.0_PostMerge_SWIFTPM_ONLY_Demo_Closure_Master_Plan_V2.md",
+  "baseRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "currentPhase": "A",
+  "updatedAt": "2026-12-23T11:30:00+08:00",
+  "tasks": {
+    "PT6-CLOSE-001": {"code_status": "CODE_DONE", "verification_status": "BLOCKED", "note": "Remote fetch was attempted but the managed workspace denied .git/FETCH_HEAD writes; local master and origin/master refs were inspected."},
+    "PT6-CLOSE-002": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "Release policy and RC readiness now make SwiftPM-only the active policy; CocoaPods is history-only."},
+    "PT6-CLOSE-003": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "This status file separates code and verification state; original ledgers remain evidence, not proof of runtime verification."},
+    "PT6-CLOSE-004": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "Base revision, package, lock, Podfile, project and deprecated ledgers are captured by the close audit generator."},
+    "PT6-CLOSE-005": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "The close audit generator classifies active PTools Pod declarations, macros, scripts and workflows."},
+    "PT6-CLOSE-006": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "The authoritative deprecated ledger and freeze counts are carried into the close audit without treating entries as an allowlist."},
+    "PT6-CLOSE-007": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "The close audit runs swift package dump-package and records products, targets and dependencies."},
+    "PT6-CLOSE-008": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "The close audit records Demo imports, direct PTools Pod declarations and project package ownership."},
+    "PT6-CLOSE-009": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "Xcode 27.3 / Swift 6.4.4 and the existing iOS 17 package floor were recorded."},
+    "PT6-CLOSE-010": {"code_status": "CODE_DONE", "verification_status": "STATIC_PASS", "note": "The implementation scope is limited to PTools distribution, Demo PTools migration and related gates."}
+  },
+  "pendingRanges": ["PT6-CLOSE-011..100"],
+  "externalGates": ["real-device", "signing", "host-regression", "formal-release"]
+}

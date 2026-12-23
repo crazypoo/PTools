@@ -1,8 +1,8 @@
 {
   "generator": "Scripts/audit_duo_uikit_coverage.py",
   "generated_by": "Scripts/audit_duo_uikit_coverage.py",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:24:44Z",
   "rule_version": "5.69.0-duo-2026-10-24-r4",
   "source_manifest_hash": "94c1e59b766ece9262682fde24122d12c890cba2c87e2cf367c113fc1db6bb39",
   "source_manifest": [
@@ -5204,121 +5204,211 @@
       "path": "PooToolsSource/Core/PTMarcos_swift.swift",
       "decision": "display-only-allowed",
       "reason": "历史兼容全局值，仅允许展示、像素或兼容读取",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-A02": {
       "path": "PooToolsSource/Category/AutoScale+PTEX.swift",
       "decision": "fixed",
       "reason": "新版缩放支持 View-local overload，旧入口保留兼容",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-A03": {
       "path": "PooToolsSource/Inspector/ElementInspectorConfiguration.swift",
       "decision": "fixed",
       "reason": "面板宽度从宿主 bounds 解析",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-A04": {
       "path": "PooToolsSource/WhereIsMyEye/PTEyeTrackingDataManager.swift",
       "decision": "fixed",
       "reason": "物理标定与 View 坐标映射分离，并对不可信状态降级",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-A05": {
       "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
       "decision": "display-only-allowed",
       "reason": "UIScreen.size 仅作为显示器元数据",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-A06": {
       "path": "PooToolsSource/Category/CGFloat+PTEX.swift",
       "decision": "fixed",
       "reason": "旧安全区符号保留兼容，新布局提供局部 View 入口",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N01": {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
       "decision": "fixed",
       "reason": "同一 Window 坐标系和可视 pane 判断",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N02": {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
       "decision": "fixed",
       "reason": "fakeNav 使用真实 pullbar frame、本地 safe area 和幂等 inset 更新",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N03": {
       "path": "PooToolsSource/Base/PTBaseWebViewController.swift",
       "decision": "fixed",
       "reason": "WebView top constraint 使用实测局部导航边界",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N04": {
       "path": "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
       "decision": "fixed",
       "reason": "零尺寸时延后解码而不是读取主屏",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N05": {
       "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
       "decision": "fixed",
       "reason": "控制台方向和起始位置使用宿主 bounds",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N06": {
       "path": "PooToolsSource/Inspector/ViewHierarchyRoot.swift",
       "decision": "fixed",
       "reason": "Inspector 根节点跟随被检查 Window",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N07": {
       "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
       "decision": "fixed",
       "reason": "扫码控件使用宿主 safe area",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N08": {
       "path": "PooToolsSource/DebugNetwork/PTNetworkWatcherViewController.swift",
       "decision": "fixed",
       "reason": "Debug overlay 使用当前控制器宿主",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     },
     "DUO-N09": {
       "path": "PooToolsSource/Category/UIImage+PTEX.swift",
       "decision": "fixed",
       "reason": "像素化尺度脱离主屏幕宽度",
-      "missing": [],
-      "forbidden": [],
-      "external_risks": []
+      "missing": [
+
+      ],
+      "forbidden": [
+
+      ],
+      "external_risks": [
+
+      ]
     }
   },
   "hits": [
@@ -32542,11 +32632,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
+  "generatedAt": "2026-12-23T04:24:44Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
+  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "sourceVersion": "6.0.0-dev",
   "generatorVersion": "Scripts/audit_duo_uikit_coverage.py",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "sourceInputsDigest": "51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300"
 }

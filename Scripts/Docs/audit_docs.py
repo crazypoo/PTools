@@ -151,11 +151,6 @@ def parse_package() -> tuple[list[str], list[dict[str, Any]]]:
     return products, targets
 
 
-def parse_podspec() -> list[str]:
-    text = (ROOT / "PooTools.podspec").read_text(encoding="utf-8")
-    return sorted(set(re.findall(r"s\.subspec\s+['\"]([^'\"]+)['\"]", text)))
-
-
 def legacy_module_metadata() -> dict[str, dict[str, Any]]:
     path = ROOT / "Scripts/module_registry.json"
     if not path.is_file():
@@ -177,7 +172,7 @@ def slug(value: str) -> str:
 
 def modules_registry() -> list[dict[str, Any]]:
     products, _ = parse_package()
-    subspecs = parse_podspec()
+    subspecs: list[str] = []
     old = legacy_module_metadata()
     entries: list[dict[str, Any]] = []
     used_ids: set[str] = set()
@@ -695,7 +690,7 @@ def write_report(path: Path, payload: dict[str, Any], title: str, rows: list[dic
 
 def write_meta(modules: list[dict[str, Any]], scripts: list[dict[str, Any]], assets: list[dict[str, Any]], tests: list[dict[str, Any]]) -> None:
     meta = ROOT / "docs/_meta"
-    write_yaml(meta / "modules.yml", registry_records(modules), "Canonical module registry; compare against Package.swift and PooTools.podspec.")
+    write_yaml(meta / "modules.yml", registry_records(modules), "Canonical module registry generated from Package.swift; CocoaPods fields are historical only.")
     write_yaml(meta / "scripts.yml", scripts, "Canonical script inventory generated from Scripts/ and root compatibility scripts.")
     write_yaml(meta / "data-assets.yml", assets, "Repository data asset inventory generated from JSON/YAML assets.")
     write_yaml(meta / "tests.yml", tests, "Canonical test target registry generated from Package.swift.")
@@ -745,7 +740,6 @@ lifecycle:
     write_yaml(meta / "provenance.yml", [
         {"generator": "Scripts/Docs/audit_docs.py", "outputs": ["docs/_meta", "docs/index", "docs/modules", "report/docs", "report/scripts", "report/data", "report/tests"]},
         {"source": "Package.swift", "consumers": ["docs/_meta/modules.yml", "report/docs/DOCUMENT_INVENTORY.json", "report/tests/TEST_INVENTORY.json"]},
-        {"source": "PooTools.podspec", "consumers": ["docs/_meta/modules.yml", "report/docs/DOCUMENT_INVENTORY.json"]},
         {"source": "VERSION", "consumers": ["Scripts/Docs/audit_docs.py", "report/docs/DOCUMENT_INVENTORY.json", "docs/modules/**/README.*.md", "docs/index/*.md"]},
     ], "Generated asset provenance and stable command contract.")
 
@@ -796,7 +790,7 @@ English es la fuente técnica canónica; las guías en chino y español mantiene
 
 ## Version and review
 
-The current documentation version comes from `VERSION`. The generator records the source revision and a deterministic commit timestamp. Formal module names come from `Package.swift` and `PooTools.podspec`; registry drift fails CI. Example coverage comes from `Data/demo-registry.yml`, while UIKit factories stay in `PooTools/PTDemoCatalog.swift`.
+The current documentation version comes from `VERSION`. The generator records the source revision and a deterministic commit timestamp. Formal module names come from `Package.swift`; registry drift fails CI. Example coverage comes from `Data/demo-registry.yml`, while UIKit factories stay in `PooTools/PTDemoCatalog.swift`.
 
 The applied repository cleanup is recorded in `report/repository/REPOSITORY_CLEANUP_MANIFEST.md`; duplicate candidates remain review-only until their semantic ownership is confirmed.
 """,

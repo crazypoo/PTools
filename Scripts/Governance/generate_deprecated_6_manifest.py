@@ -57,7 +57,7 @@ def occurrences(pattern: str, roots: list[Path], *, declarations: bool | None = 
 
 
 def alias_evidence(replacement: str) -> list[str]:
-    candidates = [ROOT / "Package.swift", ROOT / "PooTools.podspec", ROOT / "Scripts/module_registry.json"]
+    candidates = [ROOT / "Package.swift", ROOT / "Scripts/module_registry.json"]
     evidence: list[str] = []
     for root in candidates:
         if not root.exists():

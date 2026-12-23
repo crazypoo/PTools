@@ -4,8 +4,8 @@
   "abi_claim": false,
   "generated_from": "PooToolsSource/**/*.swift",
   "generator": "Scripts/report_public_api.rb",
-  "source_revision": "6d5dc15ebd01a75a767c7eb47bc5ca0f5d024a7d",
-  "generated_at": "2026-12-22T16:48:49Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:38:48Z",
   "declarations": [
     {
       "key": "PooToolsSource/AESAndDES/PTDataEncryption.swift|public|enum|public enum PTEncryptionError: LocalizedError",
@@ -570,7 +570,7 @@
     {
       "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|class|public final class PTAlertManager: NSObject",
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
-      "line": 147,
+      "line": 157,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTAlertManager: NSObject {"
@@ -578,15 +578,39 @@
     {
       "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|init|public init(sceneContextProvider: any PTSceneContextProviding = PTDefaultSceneContextProvider())",
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
-      "line": 156,
+      "line": 166,
       "access": "public",
       "kind": "init",
       "declaration": "public init(sceneContextProvider: any PTSceneContextProviding = PTDefaultSceneContextProvider()) {"
     },
     {
+      "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|func|public func present(_ controller: PTAlertProtocol, completion: PTActionTask? = nil)",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
+      "line": 232,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func present(_ controller: PTAlertProtocol, completion: PTActionTask? = nil) {"
+    },
+    {
+      "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|func|public func close(_ key: String?, completion: PTActionTask? = nil)",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
+      "line": 236,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func close(_ key: String?, completion: PTActionTask? = nil) {"
+    },
+    {
+      "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|func|public func closeAll(completion: PTActionTask? = nil)",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
+      "line": 244,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func closeAll(completion: PTActionTask? = nil) {"
+    },
+    {
       "key": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift|public|func|public func debugSnapshot() -> PTAlertDebugSnapshot",
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
-      "line": 218,
+      "line": 248,
       "access": "public",
       "kind": "func",
       "declaration": "public func debugSnapshot() -> PTAlertDebugSnapshot {"
@@ -11762,7 +11786,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|class|public class func itemImageSize() -> CGFloat",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 46,
+      "line": 49,
       "access": "public",
       "kind": "class",
       "declaration": "public class func itemImageSize() -> CGFloat {"
@@ -11770,7 +11794,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|var|public var imageContent: UIView",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 177,
+      "line": 180,
       "access": "public",
       "kind": "var",
       "declaration": "public var imageContent: UIView {"
@@ -11778,7 +11802,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|var|public var isSelectedItem = false",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 228,
+      "line": 231,
       "access": "public",
       "kind": "var",
       "declaration": "public var isSelectedItem = false {"
@@ -11786,7 +11810,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|init|public init(content: PTTabBarItemContent, title: String)",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 284,
+      "line": 287,
       "access": "public",
       "kind": "init",
       "declaration": "public init(content: PTTabBarItemContent, title: String) {"
@@ -11794,7 +11818,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|init|public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil)",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 304,
+      "line": 307,
       "access": "public",
       "kind": "init",
       "declaration": "public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {"
@@ -11802,7 +11826,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarItemView.swift|public|func|public func restoreIconLayout()",
       "path": "PooToolsSource/Base/PTTabBarItemView.swift",
-      "line": 360,
+      "line": 363,
       "access": "public",
       "kind": "func",
       "declaration": "public func restoreIconLayout() {"
@@ -12450,7 +12474,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|enum|public enum PTTabBarLayoutStyle",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 18,
+      "line": 21,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTTabBarLayoutStyle {"
@@ -12458,7 +12482,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|protocol|public protocol PTTabBarItemContent",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 24,
+      "line": 27,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTTabBarItemContent {"
@@ -12466,7 +12490,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|struct|public struct PTTabBarItemConfig",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 60,
+      "line": 63,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTTabBarItemConfig {"
@@ -12474,7 +12498,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let title: String",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 61,
+      "line": 64,
       "access": "public",
       "kind": "let",
       "declaration": "public let title: String"
@@ -12482,7 +12506,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let identifier: String?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 63,
+      "line": 66,
       "access": "public",
       "kind": "let",
       "declaration": "public let identifier: String?"
@@ -12490,7 +12514,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let content: PTTabBarItemContent",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 64,
+      "line": 67,
       "access": "public",
       "kind": "let",
       "declaration": "public let content: PTTabBarItemContent"
@@ -12498,7 +12522,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let viewController: UIViewController",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 65,
+      "line": 68,
       "access": "public",
       "kind": "let",
       "declaration": "public let viewController: UIViewController"
@@ -12506,7 +12530,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let contentInsets: UIEdgeInsets?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 69,
+      "line": 72,
       "access": "public",
       "kind": "let",
       "declaration": "public let contentInsets: UIEdgeInsets?"
@@ -12514,7 +12538,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let contentOffset: UIOffset?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 73,
+      "line": 76,
       "access": "public",
       "kind": "let",
       "declaration": "public let contentOffset: UIOffset?"
@@ -12522,7 +12546,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|let|public let itemAnimationOverride: PTTabBarItemAnimationStyle?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 75,
+      "line": 78,
       "access": "public",
       "kind": "let",
       "declaration": "public let itemAnimationOverride: PTTabBarItemAnimationStyle?"
@@ -12530,7 +12554,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|init|public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 82,
+      "line": 85,
       "access": "public",
       "kind": "init",
       "declaration": "public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {"
@@ -12538,7 +12562,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|init|public init(identifier: String, title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 98,
+      "line": 101,
       "access": "public",
       "kind": "init",
       "declaration": "public init(identifier: String, title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets? = nil, contentOffset: UIOffset? = nil, itemAnimationOverride: PTTabBarItemAnimationStyle? = nil) {"
@@ -12546,7 +12570,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|struct|public struct PTTabBarOverflowIndicatorAppearance",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 118,
+      "line": 121,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTTabBarOverflowIndicatorAppearance {"
@@ -12554,7 +12578,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var collapsedImage: UIImage?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 120,
+      "line": 123,
       "access": "public",
       "kind": "var",
       "declaration": "public var collapsedImage: UIImage?"
@@ -12562,7 +12586,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var expandedImage: UIImage?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 122,
+      "line": 125,
       "access": "public",
       "kind": "var",
       "declaration": "public var expandedImage: UIImage?"
@@ -12570,7 +12594,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var size: CGSize",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 123,
+      "line": 126,
       "access": "public",
       "kind": "var",
       "declaration": "public var size: CGSize"
@@ -12578,7 +12602,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var offsetX: CGFloat",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 124,
+      "line": 127,
       "access": "public",
       "kind": "var",
       "declaration": "public var offsetX: CGFloat"
@@ -12586,7 +12610,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var offsetY: CGFloat",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 125,
+      "line": 128,
       "access": "public",
       "kind": "var",
       "declaration": "public var offsetY: CGFloat"
@@ -12594,23 +12618,23 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var tintColor: UIColor?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 127,
+      "line": 130,
       "access": "public",
       "kind": "var",
       "declaration": "public var tintColor: UIColor?"
     },
     {
-      "key": "PooToolsSource/Base/PTTabBarView.swift|public|init|public init(collapsedImage: UIImage? = UIImage(systemName: \"chevron.up\"), expandedImage: UIImage? = UIImage(systemName: \"chevron.down\"), size: CGSize = CGSize(width: 13, height: 13), offsetX: CGFloat = 0, offsetY: CGFloat = 0, tintColor: UIColor? = .label)",
+      "key": "PooToolsSource/Base/PTTabBarView.swift|public|init|public init(collapsedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: \"chevron.up\")), expandedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: \"chevron.down\")), size: CGSize = CGSize(width: 13, height: 13), offsetX: CGFloat = 0, offsetY: CGFloat = 0, tintColor: UIColor? = .label)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 134,
+      "line": 137,
       "access": "public",
       "kind": "init",
-      "declaration": "public init(collapsedImage: UIImage? = UIImage(systemName: \"chevron.up\"), expandedImage: UIImage? = UIImage(systemName: \"chevron.down\"), size: CGSize = CGSize(width: 13, height: 13), offsetX: CGFloat = 0, offsetY: CGFloat = 0, tintColor: UIColor? = .label) {"
+      "declaration": "public init(collapsedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: \"chevron.up\")), expandedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: \"chevron.down\")), size: CGSize = CGSize(width: 13, height: 13), offsetX: CGFloat = 0, offsetY: CGFloat = 0, tintColor: UIColor? = .label) {"
     },
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var shouldSelectIndex: ((Int) -> Bool)?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 160,
+      "line": 163,
       "access": "public",
       "kind": "var",
       "declaration": "public var shouldSelectIndex: ((Int) -> Bool)?"
@@ -12618,7 +12642,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var willSelectIndex: ((Int) -> Void)?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 162,
+      "line": 165,
       "access": "public",
       "kind": "var",
       "declaration": "public var willSelectIndex: ((Int) -> Void)?"
@@ -12626,7 +12650,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var didSelectIndex: ((Int) -> Void)?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 164,
+      "line": 167,
       "access": "public",
       "kind": "var",
       "declaration": "public var didSelectIndex: ((Int) -> Void)?"
@@ -12634,7 +12658,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var didDoubleTapIndex: ((Int) -> Void)?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 168,
+      "line": 171,
       "access": "public",
       "kind": "var",
       "declaration": "public var didDoubleTapIndex: ((Int) -> Void)?"
@@ -12642,7 +12666,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var didTapCenter: PTActionTask?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 170,
+      "line": 173,
       "access": "public",
       "kind": "var",
       "declaration": "public var didTapCenter: PTActionTask?"
@@ -12650,7 +12674,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var badgeDragRemoveIndex: ((Int) -> Void)?",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 172,
+      "line": 175,
       "access": "public",
       "kind": "var",
       "declaration": "public var badgeDragRemoveIndex: ((Int) -> Void)?"
@@ -12658,7 +12682,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var items: [PTTabBarItemView] = []",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 174,
+      "line": 177,
       "access": "public",
       "kind": "var",
       "declaration": "public var items: [PTTabBarItemView] = []"
@@ -12666,7 +12690,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var dynamicConfiguration = PTTabBarDynamicConfiguration()",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 182,
+      "line": 185,
       "access": "public",
       "kind": "var",
       "declaration": "public var dynamicConfiguration = PTTabBarDynamicConfiguration() {"
@@ -12674,7 +12698,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var overflowIndicatorAppearance = PTTabBarOverflowIndicatorAppearance()",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 190,
+      "line": 193,
       "access": "public",
       "kind": "var",
       "declaration": "public var overflowIndicatorAppearance = PTTabBarOverflowIndicatorAppearance() {"
@@ -12682,7 +12706,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var usesScrollableFallback: Bool",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 235,
+      "line": 238,
       "access": "public",
       "kind": "var",
       "declaration": "public var usesScrollableFallback: Bool { classicScrollView.superview != nil }"
@@ -12690,7 +12714,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var centerTitle:String",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 246,
+      "line": 249,
       "access": "public",
       "kind": "var",
       "declaration": "public var centerTitle:String {"
@@ -12698,7 +12722,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var currentBarLayoutStyle : PTTabBarLayoutStyle",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 277,
+      "line": 280,
       "access": "public",
       "kind": "var",
       "declaration": "public var currentBarLayoutStyle : PTTabBarLayoutStyle {"
@@ -12706,7 +12730,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var hasCenterAction: Bool",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 288,
+      "line": 291,
       "access": "public",
       "kind": "var",
       "declaration": "public var hasCenterAction: Bool {"
@@ -12714,7 +12738,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|var|public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration()",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 357,
+      "line": 360,
       "access": "public",
       "kind": "var",
       "declaration": "public var selectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration() {"
@@ -12722,7 +12746,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|init|public init(frame: CGRect, appearance: PTTabBarAppearance)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 531,
+      "line": 534,
       "access": "public",
       "kind": "init",
       "declaration": "public init(frame: CGRect, appearance: PTTabBarAppearance) {"
@@ -12730,7 +12754,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool = false, resetCenterTitleOverride: Bool = false)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 623,
+      "line": 626,
       "access": "public",
       "kind": "func",
       "declaration": "public func applyAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool = false, resetCenterTitleOverride: Bool = false) {"
@@ -12738,7 +12762,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 917,
+      "line": 920,
       "access": "public",
       "kind": "func",
       "declaration": "public func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {"
@@ -12746,7 +12770,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func setup(configs: [PTTabBarItemConfig], layoutStyle: PTTabBarLayoutStyle = .normal, centerContent:PTTabBarItemContent? = nil)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 932,
+      "line": 935,
       "access": "public",
       "kind": "func",
       "declaration": "public func setup(configs: [PTTabBarItemConfig], layoutStyle: PTTabBarLayoutStyle = .normal, centerContent:PTTabBarItemContent? = nil) {"
@@ -12754,7 +12778,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1464,
+      "line": 1467,
       "access": "public",
       "kind": "func",
       "declaration": "public func badge(index:Int,badgeValue:Any,badgeStyle:PTBadgeStyle = .number,anumationType:PTBadgeAnimType = .none,badgeCanDrag:Bool = false) {"
@@ -12762,7 +12786,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func badge(index: Int, content: PTBadgeContent, animationType: PTBadgeAnimType = .none, badgeCanDrag: Bool = false)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1473,
+      "line": 1476,
       "access": "public",
       "kind": "func",
       "declaration": "public func badge(index: Int, content: PTBadgeContent, animationType: PTBadgeAnimType = .none, badgeCanDrag: Bool = false) {"
@@ -12770,7 +12794,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func removeBadge(index:Int)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1524,
+      "line": 1527,
       "access": "public",
       "kind": "func",
       "declaration": "public func removeBadge(index:Int) {"
@@ -12778,7 +12802,7 @@
     {
       "key": "PooToolsSource/Base/PTTabBarView.swift|public|func|public func toggleMinimize(isMinimized: Bool, selectedIndex: Int)",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1967,
+      "line": 1970,
       "access": "public",
       "kind": "func",
       "declaration": "public func toggleMinimize(isMinimized: Bool, selectedIndex: Int) {"
@@ -15136,9 +15160,25 @@
       "declaration": "public var shotImageCallback: ((UIImage) -> Void)!"
     },
     {
+      "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|let|public let cameraConfig: C7CameraConfig",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 39,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let cameraConfig: C7CameraConfig"
+    },
+    {
+      "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|let|public let filterConfig: PTCameraFilterConfig",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 40,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let filterConfig: PTCameraFilterConfig"
+    },
+    {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var largeCircleView: UIView!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 38,
+      "line": 42,
       "access": "public",
       "kind": "var",
       "declaration": "public var largeCircleView: UIView!"
@@ -15146,7 +15186,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var smallCircleView: UIView!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 40,
+      "line": 44,
       "access": "public",
       "kind": "var",
       "declaration": "public var smallCircleView: UIView!"
@@ -15154,7 +15194,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var borderLayer: CAShapeLayer!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 42,
+      "line": 46,
       "access": "public",
       "kind": "var",
       "declaration": "public var borderLayer: CAShapeLayer!"
@@ -15162,7 +15202,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var focusCursorView: UIImageView!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 43,
+      "line": 47,
       "access": "public",
       "kind": "var",
       "declaration": "public var focusCursorView: UIImageView!"
@@ -15170,7 +15210,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var isAdjustingFocusPoint = false",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 44,
+      "line": 48,
       "access": "public",
       "kind": "var",
       "declaration": "public var isAdjustingFocusPoint = false"
@@ -15178,7 +15218,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var recordLongGes: UILongPressGestureRecognizer?",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 46,
+      "line": 50,
       "access": "public",
       "kind": "var",
       "declaration": "public var recordLongGes: UILongPressGestureRecognizer?"
@@ -15186,7 +15226,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var isTakingPicture = false",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 49,
+      "line": 53,
       "access": "public",
       "kind": "var",
       "declaration": "public var isTakingPicture = false"
@@ -15194,7 +15234,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var animateLayer: CAShapeLayer!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 56,
+      "line": 60,
       "access": "public",
       "kind": "var",
       "declaration": "public var animateLayer: CAShapeLayer!"
@@ -15202,7 +15242,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|let|public let sessionQueue = DispatchQueue(label: \"camera.session.collector.metal\")",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 61,
+      "line": 65,
       "access": "public",
       "kind": "let",
       "declaration": "public let sessionQueue = DispatchQueue(label: \"camera.session.collector.metal\")"
@@ -15210,7 +15250,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var deviceInput: AVCaptureDeviceInput?",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 64,
+      "line": 68,
       "access": "public",
       "kind": "var",
       "declaration": "public var deviceInput: AVCaptureDeviceInput?"
@@ -15218,7 +15258,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var movieFileOutput: AVCaptureMovieFileOutput?",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 66,
+      "line": 70,
       "access": "public",
       "kind": "var",
       "declaration": "public var movieFileOutput: AVCaptureMovieFileOutput?"
@@ -15226,7 +15266,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var showedImageView:UIImageView!",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 96,
+      "line": 100,
       "access": "public",
       "kind": "var",
       "declaration": "public var showedImageView:UIImageView!"
@@ -15234,7 +15274,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var haveRecordVideo:PTActionTask? = nil",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 97,
+      "line": 101,
       "access": "public",
       "kind": "var",
       "declaration": "public var haveRecordVideo:PTActionTask? = nil"
@@ -15242,7 +15282,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var avPlayer:C7CollectorVideo?",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 98,
+      "line": 102,
       "access": "public",
       "kind": "var",
       "declaration": "public var avPlayer:C7CollectorVideo?"
@@ -15250,15 +15290,23 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|var|public var savedVideo:PTActionTask? = nil",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 99,
+      "line": 103,
       "access": "public",
       "kind": "var",
       "declaration": "public var savedVideo:PTActionTask? = nil"
     },
     {
+      "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|init|public init(delegate: C7CollectorImageDelegate, cameraConfig: C7CameraConfig = C7CameraConfig(), filterConfig: PTCameraFilterConfig = PTCameraFilterConfig())",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 113,
+      "access": "public",
+      "kind": "init",
+      "declaration": "public init(delegate: C7CollectorImageDelegate, cameraConfig: C7CameraConfig = C7CameraConfig(), filterConfig: PTCameraFilterConfig = PTCameraFilterConfig()) {"
+    },
+    {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func takePicture(flashBtn:UIButton)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 205,
+      "line": 223,
       "access": "public",
       "kind": "func",
       "declaration": "public func takePicture(flashBtn:UIButton) {"
@@ -15266,7 +15314,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func changeCamera(handle:PTActionTask?)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 242,
+      "line": 260,
       "access": "public",
       "kind": "func",
       "declaration": "public func changeCamera(handle:PTActionTask?) {"
@@ -15274,7 +15322,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func startRecord()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 327,
+      "line": 345,
       "access": "public",
       "kind": "func",
       "declaration": "public func startRecord() {"
@@ -15282,7 +15330,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func setVideoZoomFactor(_ zoomFactor: CGFloat)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 394,
+      "line": 412,
       "access": "public",
       "kind": "func",
       "declaration": "public func setVideoZoomFactor(_ zoomFactor: CGFloat) {"
@@ -15290,7 +15338,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func finishRecord()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 407,
+      "line": 425,
       "access": "public",
       "kind": "func",
       "declaration": "public func finishRecord() {"
@@ -15298,7 +15346,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func startRunning()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 425,
+      "line": 443,
       "access": "public",
       "kind": "func",
       "declaration": "public func startRunning() {"
@@ -15306,7 +15354,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func stopRunning()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 434,
+      "line": 452,
       "access": "public",
       "kind": "func",
       "declaration": "public func stopRunning() {"
@@ -15314,7 +15362,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 457,
+      "line": 475,
       "access": "public",
       "kind": "func",
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings) {"
@@ -15322,7 +15370,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?, previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?, resolvedSettings: AVCaptureResolvedPhotoSettings, bracketSettings: AVCaptureBracketedStillImageSettings?, error: Error?)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 460,
+      "line": 478,
       "access": "public",
       "kind": "func",
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?, previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?, resolvedSettings: AVCaptureResolvedPhotoSettings, bracketSettings: AVCaptureBracketedStillImageSettings?, error: Error?) {"
@@ -15330,7 +15378,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 463,
+      "line": 481,
       "access": "public",
       "kind": "func",
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {"
@@ -15338,7 +15386,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection])",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 476,
+      "line": 494,
       "access": "public",
       "kind": "func",
       "declaration": "public func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection]) {"
@@ -15346,7 +15394,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 500,
+      "line": 518,
       "access": "public",
       "kind": "func",
       "declaration": "public func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {"
@@ -15354,7 +15402,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func saveVideoToAlbum()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 609,
+      "line": 627,
       "access": "public",
       "kind": "func",
       "declaration": "public func saveVideoToAlbum() {"
@@ -15362,7 +15410,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func resetCameraView()",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 643,
+      "line": 661,
       "access": "public",
       "kind": "func",
       "declaration": "public func resetCameraView() {"
@@ -15370,7 +15418,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func animationDidStop(_ anim: CAAnimation, finished flag: Bool)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 724,
+      "line": 742,
       "access": "public",
       "kind": "func",
       "declaration": "public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
@@ -15378,7 +15426,7 @@
     {
       "key": "PooToolsSource/C7Collector/C7CollectorCamera.swift|public|func|public func preview(_ collector: C7Collector, fliter image: C7Image)",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 736,
+      "line": 754,
       "access": "public",
       "kind": "func",
       "declaration": "public func preview(_ collector: C7Collector, fliter image: C7Image) {"
@@ -15488,9 +15536,17 @@
       "declaration": "@objc public enum VideoExportType: Int {"
     },
     {
+      "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|func|public func makeVideoExportFilePath(format: String? = nil) -> String",
+      "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
+      "line": 134,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func makeVideoExportFilePath(format: String? = nil) -> String {"
+    },
+    {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var videoCodecType: AVVideoCodecType",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 133,
+      "line": 141,
       "access": "public",
       "kind": "var",
       "declaration": "public var videoCodecType: AVVideoCodecType {"
@@ -15498,7 +15554,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var selectBtnAnimationDuration: CFTimeInterval = 0.5",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 143,
+      "line": 151,
       "access": "public",
       "kind": "var",
       "declaration": "public var selectBtnAnimationDuration: CFTimeInterval = 0.5"
@@ -15506,7 +15562,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var focusMode: PTCameraFilterConfig.FocusMode = .continuousAutoFocus",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 146,
+      "line": 154,
       "access": "public",
       "kind": "var",
       "declaration": "public var focusMode: PTCameraFilterConfig.FocusMode = .continuousAutoFocus"
@@ -15514,7 +15570,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|enum|@objc public enum FocusMode: Int",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 147,
+      "line": 155,
       "access": "public",
       "kind": "enum",
       "declaration": "@objc public enum FocusMode: Int {"
@@ -15522,7 +15578,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var avFocusMode: AVCaptureDevice.FocusMode",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 148,
+      "line": 156,
       "access": "public",
       "kind": "var",
       "declaration": "public var avFocusMode: AVCaptureDevice.FocusMode {"
@@ -15530,7 +15586,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var exposureMode: PTCameraFilterConfig.ExposureMode = .continuousAutoExposure",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 162,
+      "line": 170,
       "access": "public",
       "kind": "var",
       "declaration": "public var exposureMode: PTCameraFilterConfig.ExposureMode = .continuousAutoExposure"
@@ -15538,7 +15594,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|enum|@objc public enum ExposureMode: Int",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 163,
+      "line": 171,
       "access": "public",
       "kind": "enum",
       "declaration": "@objc public enum ExposureMode: Int {"
@@ -15546,7 +15602,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var avFocusMode: AVCaptureDevice.ExposureMode",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 164,
+      "line": 172,
       "access": "public",
       "kind": "var",
       "declaration": "public var avFocusMode: AVCaptureDevice.ExposureMode {"
@@ -15554,7 +15610,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var onlyCamera:Bool = false",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 189,
+      "line": 197,
       "access": "open",
       "kind": "var",
       "declaration": "open var onlyCamera:Bool = false"
@@ -15562,7 +15618,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var focusImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 192,
+      "line": 200,
       "access": "open",
       "kind": "var",
       "declaration": "open var focusImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
@@ -15570,7 +15626,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var switchCameraImage:UIImage = UIImage(.camera)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 195,
+      "line": 203,
       "access": "open",
       "kind": "var",
       "declaration": "open var switchCameraImage:UIImage = UIImage(.camera)"
@@ -15578,7 +15634,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var switchCameraImageSelected:UIImage = UIImage(.camera.fill)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 196,
+      "line": 204,
       "access": "open",
       "kind": "var",
       "declaration": "open var switchCameraImageSelected:UIImage = UIImage(.camera.fill)"
@@ -15586,7 +15642,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var flashImage:UIImage = UIImage(.flashlight.offFill)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 199,
+      "line": 207,
       "access": "open",
       "kind": "var",
       "declaration": "open var flashImage:UIImage = UIImage(.flashlight.offFill)"
@@ -15594,7 +15650,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var flashImageSelected:UIImage = UIImage(.flashlight.onFill)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 200,
+      "line": 208,
       "access": "open",
       "kind": "var",
       "declaration": "open var flashImageSelected:UIImage = UIImage(.flashlight.onFill)"
@@ -15602,7 +15658,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var backImage:UIImage = \"❌\".emojiToImage(emojiFont: .appfont(size: 20))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 202,
+      "line": 210,
       "access": "open",
       "kind": "var",
       "declaration": "open var backImage:UIImage = \"❌\".emojiToImage(emojiFont: .appfont(size: 20))"
@@ -15610,7 +15666,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var filtersImage:UIImage = UIImage(.square.andArrowUp)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 204,
+      "line": 212,
       "access": "open",
       "kind": "var",
       "declaration": "open var filtersImage:UIImage = UIImage(.square.andArrowUp)"
@@ -15618,7 +15674,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var filtersImageSelected:UIImage = UIImage(.square.andArrowUpFill)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 205,
+      "line": 213,
       "access": "open",
       "kind": "var",
       "declaration": "open var filtersImageSelected:UIImage = UIImage(.square.andArrowUpFill)"
@@ -15626,7 +15682,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var reloadCameraImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 207,
+      "line": 215,
       "access": "open",
       "kind": "var",
       "declaration": "open var reloadCameraImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
@@ -15634,7 +15690,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var outputVideImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 208,
+      "line": 216,
       "access": "open",
       "kind": "var",
       "declaration": "open var outputVideImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
@@ -15642,7 +15698,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var recordingLineColor:DynamicColor = .randomColor",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 209,
+      "line": 217,
       "access": "open",
       "kind": "var",
       "declaration": "open var recordingLineColor:DynamicColor = .randomColor"
@@ -15650,7 +15706,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var reviewImageBack:UIImage = \"❌\".emojiToImage(emojiFont: .appfont(size: 20))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 211,
+      "line": 219,
       "access": "open",
       "kind": "var",
       "declaration": "open var reviewImageBack:UIImage = \"❌\".emojiToImage(emojiFont: .appfont(size: 20))"
@@ -15658,7 +15714,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var reviewImageUse:UIImage = \"✅\".emojiToImage(emojiFont: .appfont(size: 20))",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 212,
+      "line": 220,
       "access": "open",
       "kind": "var",
       "declaration": "open var reviewImageUse:UIImage = \"✅\".emojiToImage(emojiFont: .appfont(size: 20))"
@@ -15666,7 +15722,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|open|var|open var reviewImageEdit:UIImage = UIImage(.pencil)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 213,
+      "line": 221,
       "access": "open",
       "kind": "var",
       "declaration": "open var reviewImageEdit:UIImage = UIImage(.pencil)"
@@ -15674,7 +15730,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var filters: [PTHarBethFilter]",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 217,
+      "line": 225,
       "access": "public",
       "kind": "var",
       "declaration": "public var filters: [PTHarBethFilter] {"
@@ -15682,7 +15738,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var allowTakePhoto: Bool",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 232,
+      "line": 240,
       "access": "public",
       "kind": "var",
       "declaration": "public var allowTakePhoto: Bool {"
@@ -15690,7 +15746,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|var|public var allowRecordVideo: Bool",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 243,
+      "line": 251,
       "access": "public",
       "kind": "var",
       "declaration": "public var allowRecordVideo: Bool {"
@@ -15698,10 +15754,18 @@
     {
       "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|class|@objc public class func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void)",
       "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
-      "line": 253,
+      "line": 261,
       "access": "public",
       "kind": "class",
       "declaration": "@objc public class func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void) {"
+    },
+    {
+      "key": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift|public|func|public func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void)",
+      "path": "PooToolsSource/C7Collector/PTCameraFilterConfig.swift",
+      "line": 270,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void) {"
     },
     {
       "key": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift|public|class|public class PTFilterCameraViewController: PTBaseViewController",
@@ -15738,7 +15802,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift|public|func|public func preview(_ collector: C7Collector, fliter image: C7Image)",
       "path": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
-      "line": 743,
+      "line": 746,
       "access": "public",
       "kind": "func",
       "declaration": "public func preview(_ collector: C7Collector, fliter image: C7Image) {"
@@ -15746,7 +15810,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift|public|func|public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool",
       "path": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
-      "line": 749,
+      "line": 752,
       "access": "public",
       "kind": "func",
       "declaration": "public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {"
@@ -15754,7 +15818,7 @@
     {
       "key": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift|public|func|public func animationDidStop(_ anim: CAAnimation, finished flag: Bool)",
       "path": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
-      "line": 762,
+      "line": 765,
       "access": "public",
       "kind": "func",
       "declaration": "public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
@@ -31344,166 +31408,6 @@
       "declaration": "public func hide(animated: Bool) {"
     },
     {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|typealias|public typealias ProductsCompletionBlock = ([SKProduct]) -> Void",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 20,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias ProductsCompletionBlock = ([SKProduct]) -> Void"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|typealias|public typealias PurchaseCompletionBlock = (SKPaymentTransaction?) -> Void",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 21,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PurchaseCompletionBlock = (SKPaymentTransaction?) -> Void"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|typealias|public typealias IAPErrorBlock = (Error) -> Void",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 22,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias IAPErrorBlock = (Error) -> Void"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|class|public class PTIAPManager: NSObject, @MainActor SKProductsRequestDelegate, @MainActor SKPaymentTransactionObserver",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 29,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class PTIAPManager: NSObject, @MainActor SKProductsRequestDelegate, @MainActor SKPaymentTransactionObserver {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func start()",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 66,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func start() {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func stop()",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 73,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func stop() {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func invalidate()",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 85,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func invalidate() {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func hasPurchased(_ productID: String) -> Bool",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 111,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func hasPurchased(_ productID: String) -> Bool {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func getProducts(forIds productIds: [String], completion: @escaping ProductsCompletionBlock)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 125,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func getProducts(forIds productIds: [String], completion: @escaping ProductsCompletionBlock) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 158,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func restorePurchases()",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 170,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func restorePurchases() {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func restorePurchases(completion: PTActionTask?, error: IAPErrorBlock?)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 174,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func restorePurchases(completion: PTActionTask?, error: IAPErrorBlock?) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func purchase(product: SKProduct, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 180,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func purchase(product: SKProduct, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func purchase(productId: String, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 191,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func purchase(productId: String, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|@MainActor public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction])",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 201,
-      "access": "public",
-      "kind": "func",
-      "declaration": "@MainActor public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func canPurchase() -> Bool",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 246,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func canPurchase() -> Bool {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func addPurchasesChangedCallback(_ callback: @escaping PTActionTask, withContext context: AnyObject)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 252,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func addPurchasesChangedCallback(_ callback: @escaping PTActionTask, withContext context: AnyObject) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func removePurchasesChangedCallback(withContext context: AnyObject)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 256,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func removePurchasesChangedCallback(withContext context: AnyObject) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|@MainActor public func paymentQueueRestoreCompletedTransactionsFinished(_ queue: SKPaymentQueue)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 260,
-      "access": "public",
-      "kind": "func",
-      "declaration": "@MainActor public func paymentQueueRestoreCompletedTransactionsFinished(_ queue: SKPaymentQueue) {"
-    },
-    {
-      "key": "PooToolsSource/IAP/PTIAPManager.swift|public|func|public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Error)",
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 266,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Error) {"
-    },
-    {
       "key": "PooToolsSource/ImageEditor/PTAdjustSliderView.swift|public|struct|public struct PTAdjustStatus",
       "path": "PooToolsSource/ImageEditor/PTAdjustSliderView.swift",
       "line": 22,
@@ -33846,134 +33750,6 @@
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTMediaTemporaryFile {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|enum|public enum PTImagePicker",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 514,
-      "access": "public",
-      "kind": "enum",
-      "declaration": "public enum PTImagePicker {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|enum|public enum PickerType: Sendable",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 516,
-      "access": "public",
-      "kind": "enum",
-      "declaration": "public enum PickerType: Sendable {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|var|public var types:[String]",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 524,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var types:[String]{"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|enum|public enum PickerError:Error",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 537,
-      "access": "public",
-      "kind": "enum",
-      "declaration": "public enum PickerError:Error{"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|func|public func outPutLog()",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 549,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func outPutLog(){"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|typealias|public typealias Completion<T: PTImagePickerObject> = @MainActor @Sendable (_ result: Result<T, PTImagePicker.PickerError>) -> Void",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 566,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias Completion<T: PTImagePickerObject> = @MainActor @Sendable (_ result: Result<T, PTImagePicker.PickerError>) -> Void"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|class|public class Controller<T:PTImagePickerObject>:UIImagePickerController,UIImagePickerControllerDelegate,UINavigationControllerDelegate",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 576,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class Controller<T:PTImagePickerObject>:UIImagePickerController,UIImagePickerControllerDelegate,UINavigationControllerDelegate {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 584,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePicker.swift|public|func|public func imagePickerControllerDidCancel(_ picker: UIImagePickerController)",
-      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 597,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|protocol|public protocol PTImagePickerObject",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 12,
-      "access": "public",
-      "kind": "protocol",
-      "declaration": "public protocol PTImagePickerObject {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|struct|public struct PTAlbumObject",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 68,
-      "access": "public",
-      "kind": "struct",
-      "declaration": "public struct PTAlbumObject {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|let|public let imageData:Data?",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 70,
-      "access": "public",
-      "kind": "let",
-      "declaration": "public let imageData:Data?"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|let|public let videoURL:URL?",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 72,
-      "access": "public",
-      "kind": "let",
-      "declaration": "public let videoURL:URL?"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|struct|public struct PTPhotoObject",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 75,
-      "access": "public",
-      "kind": "struct",
-      "declaration": "public struct PTPhotoObject {"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|let|public let image:UIImage?",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 77,
-      "access": "public",
-      "kind": "let",
-      "declaration": "public let image:UIImage?"
-    },
-    {
-      "key": "PooToolsSource/ImagePicker/PTImagePickerObject.swift|public|let|public let url:URL?",
-      "path": "PooToolsSource/ImagePicker/PTImagePickerObject.swift",
-      "line": 79,
-      "access": "public",
-      "kind": "let",
-      "declaration": "public let url:URL?"
     },
     {
       "key": "PooToolsSource/Input/AkiraTextField.swift|open|class|@IBDesignable open class AkiraTextField: TextFieldEffects",
@@ -39504,9 +39280,17 @@
       "declaration": "public class PTHudView: UIView {"
     },
     {
+      "key": "PooToolsSource/Loading/PTHudView.swift|public|func|public func configure(with config: PTHudConfig)",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 114,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func configure(with config: PTHudConfig) {"
+    },
+    {
       "key": "PooToolsSource/Loading/PTHudView.swift|public|func|public func hudShow()",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 107,
+      "line": 128,
       "access": "public",
       "kind": "func",
       "declaration": "public func hudShow() {"
@@ -39514,7 +39298,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|public|func|public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?)",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 148,
+      "line": 169,
       "access": "public",
       "kind": "func",
       "declaration": "public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?) {"
@@ -39522,7 +39306,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|public|class|public class PTLoadingHud: UIView",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 179,
+      "line": 200,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTLoadingHud: UIView {"
@@ -39530,7 +39314,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var hudConfig = PTHudConfig.share",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 180,
+      "line": 201,
       "access": "open",
       "kind": "var",
       "declaration": "open var hudConfig = PTHudConfig.share"
@@ -39538,7 +39322,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var length: CGFloat = maxLength",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 181,
+      "line": 202,
       "access": "open",
       "kind": "var",
       "declaration": "open var length: CGFloat = maxLength"
@@ -39546,7 +39330,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var gradualColor: UIColor = .randomColor",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 182,
+      "line": 203,
       "access": "open",
       "kind": "var",
       "declaration": "open var gradualColor: UIColor = .randomColor"
@@ -39554,7 +39338,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var finalColor: UIColor = .randomColor",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 183,
+      "line": 204,
       "access": "open",
       "kind": "var",
       "declaration": "open var finalColor: UIColor = .randomColor"
@@ -39562,7 +39346,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var prevColor: UIColor = .randomColor",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 184,
+      "line": 205,
       "access": "open",
       "kind": "var",
       "declaration": "open var prevColor: UIColor = .randomColor"
@@ -39570,7 +39354,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var rotateAngle: NSInteger = NSInteger(arc4random() % 360)",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 185,
+      "line": 206,
       "access": "open",
       "kind": "var",
       "declaration": "open var rotateAngle: NSInteger = NSInteger(arc4random() % 360)"
@@ -39578,7 +39362,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var colorIndex: NSInteger = 0",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 186,
+      "line": 207,
       "access": "open",
       "kind": "var",
       "declaration": "open var colorIndex: NSInteger = 0"
@@ -39586,7 +39370,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var waitingFrameCount: NSInteger = 0",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 187,
+      "line": 208,
       "access": "open",
       "kind": "var",
       "declaration": "open var waitingFrameCount: NSInteger = 0"
@@ -39594,7 +39378,7 @@
     {
       "key": "PooToolsSource/Loading/PTHudView.swift|open|var|open var status: PTHudStatus = .Decrease",
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 188,
+      "line": 209,
       "access": "open",
       "kind": "var",
       "declaration": "open var status: PTHudStatus = .Decrease"
@@ -41808,20 +41592,20 @@
       "declaration": "public var readStatusUnknownColor: UIColor?"
     },
     {
-      "key": "PooToolsSource/MessageKit/PTChatConfig.swift|public|var|public var readStatusReadImage: UIImage? = UIImage(systemName: \"checkmark.circle.fill\")",
+      "key": "PooToolsSource/MessageKit/PTChatConfig.swift|public|var|public var readStatusReadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircleFill)",
       "path": "PooToolsSource/MessageKit/PTChatConfig.swift",
       "line": 179,
       "access": "public",
       "kind": "var",
-      "declaration": "public var readStatusReadImage: UIImage? = UIImage(systemName: \"checkmark.circle.fill\")"
+      "declaration": "public var readStatusReadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircleFill)"
     },
     {
-      "key": "PooToolsSource/MessageKit/PTChatConfig.swift|public|var|public var readStatusUnreadImage: UIImage? = UIImage(systemName: \"checkmark.circle\")",
+      "key": "PooToolsSource/MessageKit/PTChatConfig.swift|public|var|public var readStatusUnreadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircle)",
       "path": "PooToolsSource/MessageKit/PTChatConfig.swift",
       "line": 180,
       "access": "public",
       "kind": "var",
-      "declaration": "public var readStatusUnreadImage: UIImage? = UIImage(systemName: \"checkmark.circle\")"
+      "declaration": "public var readStatusUnreadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircle)"
     },
     {
       "key": "PooToolsSource/MessageKit/PTChatConfig.swift|public|var|public var readStatusSpacing: CGFloat = 0",
@@ -74730,7 +74514,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|open|class|open class PTFormRendererBase: PTFormFieldRenderer",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 40,
+      "line": 41,
       "access": "open",
       "kind": "class",
       "declaration": "open class PTFormRendererBase: PTFormFieldRenderer {"
@@ -74738,7 +74522,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|let|public let kind: PTFormFieldKind",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 41,
+      "line": 42,
       "access": "public",
       "kind": "let",
       "declaration": "public let kind: PTFormFieldKind"
@@ -74746,7 +74530,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|open|var|open var focusBehavior: PTFormFocusBehavior",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 44,
+      "line": 45,
       "access": "open",
       "kind": "var",
       "declaration": "open var focusBehavior: PTFormFocusBehavior {"
@@ -74754,7 +74538,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init(kind: PTFormFieldKind)",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 53,
+      "line": 54,
       "access": "public",
       "kind": "init",
       "declaration": "public init(kind: PTFormFieldKind) { self.kind = kind }"
@@ -74762,7 +74546,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|open|func|open func makeView(for field: PTFormField, onChange: @escaping @MainActor @Sendable (PTFormValue) -> Void) -> UIView",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 56,
+      "line": 57,
       "access": "open",
       "kind": "func",
       "declaration": "open func makeView(for field: PTFormField, onChange: @escaping @MainActor @Sendable (PTFormValue) -> Void) -> UIView {"
@@ -74770,7 +74554,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|func|public func apply(theme: PTFormThemeAdapter)",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 60,
+      "line": 61,
       "access": "public",
       "kind": "func",
       "declaration": "public func apply(theme: PTFormThemeAdapter) {"
@@ -74778,7 +74562,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormTextFieldRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 119,
+      "line": 120,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormTextFieldRenderer: PTFormRendererBase {"
@@ -74786,7 +74570,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 120,
+      "line": 121,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .text) }"
@@ -74794,7 +74578,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormSecureTextFieldRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 128,
+      "line": 129,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormSecureTextFieldRenderer: PTFormRendererBase {"
@@ -74802,7 +74586,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 129,
+      "line": 130,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .secureText) }"
@@ -74810,7 +74594,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormNumberRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 137,
+      "line": 138,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormNumberRenderer: PTFormRendererBase {"
@@ -74818,7 +74602,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 138,
+      "line": 139,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .number) }"
@@ -74826,7 +74610,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormPhoneRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 146,
+      "line": 147,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormPhoneRenderer: PTFormRendererBase {"
@@ -74834,7 +74618,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 147,
+      "line": 148,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .phone) }"
@@ -74842,7 +74626,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormBankCardRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 155,
+      "line": 156,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormBankCardRenderer: PTFormRendererBase {"
@@ -74850,7 +74634,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 156,
+      "line": 157,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .bankCard) }"
@@ -74858,7 +74642,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormMultilineRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 164,
+      "line": 165,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormMultilineRenderer: PTFormRendererBase {"
@@ -74866,7 +74650,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 165,
+      "line": 166,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .multilineText) }"
@@ -74874,7 +74658,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormToggleRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 194,
+      "line": 195,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormToggleRenderer: PTFormRendererBase {"
@@ -74882,7 +74666,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 195,
+      "line": 196,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .toggle) }"
@@ -74890,7 +74674,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormCheckboxRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 228,
+      "line": 229,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormCheckboxRenderer: PTFormRendererBase {"
@@ -74898,7 +74682,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 229,
+      "line": 230,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .checkbox) }"
@@ -74906,7 +74690,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormSliderRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 250,
+      "line": 251,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormSliderRenderer: PTFormRendererBase {"
@@ -74914,7 +74698,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 251,
+      "line": 252,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .slider) }"
@@ -74922,7 +74706,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormStepperRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 275,
+      "line": 276,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormStepperRenderer: PTFormRendererBase {"
@@ -74930,7 +74714,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 276,
+      "line": 277,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .stepper) }"
@@ -74938,7 +74722,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormDateRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 306,
+      "line": 307,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormDateRenderer: PTFormRendererBase {"
@@ -74946,7 +74730,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 307,
+      "line": 308,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .date) }"
@@ -74954,7 +74738,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormPickerRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 342,
+      "line": 343,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormPickerRenderer: PTFormRendererBase {"
@@ -74962,7 +74746,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 343,
+      "line": 344,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .picker) }"
@@ -74970,7 +74754,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|var|public var pickerDisplayText: String",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 381,
+      "line": 382,
       "access": "public",
       "kind": "var",
       "declaration": "public var pickerDisplayText: String { title }"
@@ -74978,7 +74762,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormActionButtonRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 421,
+      "line": 422,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormActionButtonRenderer: PTFormRendererBase {"
@@ -74986,7 +74770,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init()",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 422,
+      "line": 423,
       "access": "public",
       "kind": "init",
       "declaration": "public init() { super.init(kind: .custom) }"
@@ -74994,7 +74778,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormSettingsRowRenderer: PTFormRendererBase",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 440,
+      "line": 441,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormSettingsRowRenderer: PTFormRendererBase {"
@@ -75002,7 +74786,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|class|public final class PTFormMissingRendererView: UILabel",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 499,
+      "line": 500,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTFormMissingRendererView: UILabel {"
@@ -75010,7 +74794,7 @@
     {
       "key": "PooToolsSource/PToolsForm/PTFormRenderers.swift|public|init|public init(kind: PTFormFieldKind)",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 500,
+      "line": 501,
       "access": "public",
       "kind": "init",
       "declaration": "public init(kind: PTFormFieldKind) {"
@@ -78738,7 +78522,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|enum|public enum PTImageSource: Hashable, Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 92,
+      "line": 87,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTImageSource: Hashable, Sendable {"
@@ -78746,7 +78530,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|enum|public enum PTVideoSource: Hashable, Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 100,
+      "line": 95,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTVideoSource: Hashable, Sendable {"
@@ -78754,7 +78538,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|struct|public struct PTMediaProgressSnapshot: Hashable, Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 107,
+      "line": 102,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTMediaProgressSnapshot: Hashable, Sendable {"
@@ -78762,7 +78546,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let completedUnitCount: Int64",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 108,
+      "line": 103,
       "access": "public",
       "kind": "let",
       "declaration": "public let completedUnitCount: Int64"
@@ -78770,7 +78554,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let totalUnitCount: Int64",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 109,
+      "line": 104,
       "access": "public",
       "kind": "let",
       "declaration": "public let totalUnitCount: Int64"
@@ -78778,7 +78562,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let fractionCompleted: Double",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 110,
+      "line": 105,
       "access": "public",
       "kind": "let",
       "declaration": "public let fractionCompleted: Double"
@@ -78786,7 +78570,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|init|public init(completedUnitCount: Int64 = 0, totalUnitCount: Int64 = 0, fractionCompleted: Double = 0)",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 114,
+      "line": 109,
       "access": "public",
       "kind": "init",
       "declaration": "public init(completedUnitCount: Int64 = 0, totalUnitCount: Int64 = 0, fractionCompleted: Double = 0) {"
@@ -78794,7 +78578,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|struct|public struct PTImageLoadingOptions: Hashable, Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 124,
+      "line": 119,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTImageLoadingOptions: Hashable, Sendable {"
@@ -78802,7 +78586,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let maximumPixelSize: Int?",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 125,
+      "line": 120,
       "access": "public",
       "kind": "let",
       "declaration": "public let maximumPixelSize: Int?"
@@ -78810,7 +78594,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let scale: Double",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 126,
+      "line": 121,
       "access": "public",
       "kind": "let",
       "declaration": "public let scale: Double"
@@ -78818,7 +78602,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let allowsNetworkAccess: Bool",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 127,
+      "line": 122,
       "access": "public",
       "kind": "let",
       "declaration": "public let allowsNetworkAccess: Bool"
@@ -78826,7 +78610,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|init|public init(maximumPixelSize: Int? = nil, scale: Double = 1, allowsNetworkAccess: Bool = true)",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 131,
+      "line": 126,
       "access": "public",
       "kind": "init",
       "declaration": "public init(maximumPixelSize: Int? = nil, scale: Double = 1, allowsNetworkAccess: Bool = true) {"
@@ -78834,7 +78618,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|struct|public struct PTImageLoadResult: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 141,
+      "line": 136,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTImageLoadResult: Sendable {"
@@ -78842,7 +78626,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let data: Data",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 142,
+      "line": 137,
       "access": "public",
       "kind": "let",
       "declaration": "public let data: Data"
@@ -78850,7 +78634,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let isDegraded: Bool",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 143,
+      "line": 138,
       "access": "public",
       "kind": "let",
       "declaration": "public let isDegraded: Bool"
@@ -78858,7 +78642,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|let|public let source: PTImageSource",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 144,
+      "line": 139,
       "access": "public",
       "kind": "let",
       "declaration": "public let source: PTImageSource"
@@ -78866,7 +78650,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|init|public init(data: Data, isDegraded: Bool = false, source: PTImageSource)",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 146,
+      "line": 141,
       "access": "public",
       "kind": "init",
       "declaration": "public init(data: Data, isDegraded: Bool = false, source: PTImageSource) {"
@@ -78874,7 +78658,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|enum|public enum PTMediaCoreError: Error, Equatable, Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 156,
+      "line": 151,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTMediaCoreError: Error, Equatable, Sendable {"
@@ -78882,7 +78666,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|protocol|public protocol PTImageLoading: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 166,
+      "line": 161,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTImageLoading: Sendable {"
@@ -78890,7 +78674,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|protocol|public protocol PTVideoResourceProviding: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 174,
+      "line": 169,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTVideoResourceProviding: Sendable {"
@@ -78898,7 +78682,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|protocol|public protocol PTThumbnailProviding: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 181,
+      "line": 176,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTThumbnailProviding: Sendable {"
@@ -78906,7 +78690,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|protocol|public protocol PTMediaCaching: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 190,
+      "line": 185,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTMediaCaching: Sendable {"
@@ -78914,7 +78698,7 @@
     {
       "key": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift|public|protocol|public protocol PTMediaCancellationToken: Sendable",
       "path": "PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift",
-      "line": 199,
+      "line": 194,
       "access": "public",
       "kind": "protocol",
       "declaration": "public protocol PTMediaCancellationToken: Sendable {"
@@ -95304,38 +95088,6 @@
       "declaration": "public typealias PTMediaPickerFeedbackHandler = @MainActor @Sendable (PTMediaPickerFeedback) -> Void"
     },
     {
-      "key": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift|public|typealias|public typealias PTImagePicker = PooToolsImagePicker.PTImagePicker",
-      "path": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift",
-      "line": 22,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTImagePicker = PooToolsImagePicker.PTImagePicker"
-    },
-    {
-      "key": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift|public|typealias|public typealias PTImagePickerObject = PooToolsImagePicker.PTImagePickerObject",
-      "path": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift",
-      "line": 23,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTImagePickerObject = PooToolsImagePicker.PTImagePickerObject"
-    },
-    {
-      "key": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift|public|typealias|public typealias PTAlbumObject = PooToolsImagePicker.PTAlbumObject",
-      "path": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift",
-      "line": 24,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTAlbumObject = PooToolsImagePicker.PTAlbumObject"
-    },
-    {
-      "key": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift|public|typealias|public typealias PTPhotoObject = PooToolsImagePicker.PTPhotoObject",
-      "path": "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift",
-      "line": 25,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTPhotoObject = PooToolsImagePicker.PTPhotoObject"
-    },
-    {
       "key": "PooToolsSource/Picker/PTBasePickerView.swift|public|protocol|public protocol PTPickerStringModel: Sendable",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 19,
@@ -99816,9 +99568,41 @@
       "declaration": "public var cachedDescHeight: CGFloat?"
     },
     {
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|enum|@objc public enum PTBannerPageControlStyle: Int",
+      "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
+      "line": 27,
+      "access": "public",
+      "kind": "enum",
+      "declaration": "@objc public enum PTBannerPageControlStyle: Int {"
+    },
+    {
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|enum|@objc public enum PTBannerPageControlPosition: Int",
+      "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
+      "line": 31,
+      "access": "public",
+      "kind": "enum",
+      "declaration": "@objc public enum PTBannerPageControlPosition: Int {"
+    },
+    {
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|typealias|public typealias PTBannerIndexClosure = (_ index: NSInteger) -> Void",
+      "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
+      "line": 35,
+      "access": "public",
+      "kind": "typealias",
+      "declaration": "public typealias PTBannerIndexClosure = (_ index: NSInteger) -> Void"
+    },
+    {
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|typealias|public typealias PTBannerScrollClosure = (_ index: NSInteger, _ offset: CGFloat) -> Void",
+      "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
+      "line": 36,
+      "access": "public",
+      "kind": "typealias",
+      "declaration": "public typealias PTBannerScrollClosure = (_ index: NSInteger, _ offset: CGFloat) -> Void"
+    },
+    {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|class|public final class PTBannerScheduler",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 23,
+      "line": 39,
       "access": "public",
       "kind": "class",
       "declaration": "public final class PTBannerScheduler {"
@@ -99826,7 +99610,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|init|public init()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 30,
+      "line": 46,
       "access": "public",
       "kind": "init",
       "declaration": "public init() {}"
@@ -99834,7 +99618,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var autoScrollInterval: TimeInterval = 2",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 31,
+      "line": 47,
       "access": "public",
       "kind": "var",
       "declaration": "public var autoScrollInterval: TimeInterval = 2 {"
@@ -99842,7 +99626,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|class|public class PTBannerConfiguration:NSObject",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 68,
+      "line": 84,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTBannerConfiguration:NSObject {"
@@ -99850,7 +99634,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var playButtonImage:UIImage = \"▶️\".emojiToImage(emojiFont: .appfont(size: 44))",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 69,
+      "line": 85,
       "access": "public",
       "kind": "var",
       "declaration": "public var playButtonImage:UIImage = \"▶️\".emojiToImage(emojiFont: .appfont(size: 44))"
@@ -99858,7 +99642,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pauseButtonImage:UIImage = \"⏬️\".emojiToImage(emojiFont: .appfont(size: 44))",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 70,
+      "line": 86,
       "access": "public",
       "kind": "var",
       "declaration": "public var pauseButtonImage:UIImage = \"⏬️\".emojiToImage(emojiFont: .appfont(size: 44))"
@@ -99866,7 +99650,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var numberOfLines: Int = 0",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 72,
+      "line": 88,
       "access": "public",
       "kind": "var",
       "declaration": "public var numberOfLines: Int = 0"
@@ -99874,7 +99658,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var titleLeading: CGFloat = 15",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 74,
+      "line": 90,
       "access": "public",
       "kind": "var",
       "declaration": "public var titleLeading: CGFloat = 15"
@@ -99882,7 +99666,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var titleNPageControlSpacing: CGFloat = 4",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 76,
+      "line": 92,
       "access": "public",
       "kind": "var",
       "declaration": "public var titleNPageControlSpacing: CGFloat = 4"
@@ -99890,7 +99674,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3)",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 78,
+      "line": 94,
       "access": "public",
       "kind": "var",
       "declaration": "public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3)"
@@ -99898,7 +99682,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlBottom: CGFloat = 5",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 80,
+      "line": 96,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlBottom: CGFloat = 5"
@@ -99906,7 +99690,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlTintColor: UIColor = UIColor.lightGray",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 81,
+      "line": 97,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlTintColor: UIColor = UIColor.lightGray"
@@ -99914,7 +99698,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlCurrentPageColor: UIColor = UIColor.white",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 83,
+      "line": 99,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlCurrentPageColor: UIColor = UIColor.white"
@@ -99922,7 +99706,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var fillPageControlIndicatorRadius: CGFloat = 4",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 85,
+      "line": 101,
       "access": "public",
       "kind": "var",
       "declaration": "public var fillPageControlIndicatorRadius: CGFloat = 4"
@@ -99930,7 +99714,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3)",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 87,
+      "line": 103,
       "access": "public",
       "kind": "var",
       "declaration": "public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3)"
@@ -99938,7 +99722,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlActiveImage: UIImage? = nil",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 89,
+      "line": 105,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlActiveImage: UIImage? = nil"
@@ -99946,7 +99730,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlInActiveImage: UIImage? = nil",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 91,
+      "line": 107,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlInActiveImage: UIImage? = nil"
@@ -99954,23 +99738,23 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var dotSpacing:CGFloat = 8",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 92,
+      "line": 108,
       "access": "public",
       "kind": "var",
       "declaration": "public var dotSpacing:CGFloat = 8"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var customPageControlStyle: PageControlStyle = .system",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var customPageControlStyle: PTBannerPageControlStyle = .system",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 94,
+      "line": 110,
       "access": "public",
       "kind": "var",
-      "declaration": "public var customPageControlStyle: PageControlStyle = .system"
+      "declaration": "public var customPageControlStyle: PTBannerPageControlStyle = .system"
     },
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var customPageControlTintColor: UIColor = UIColor.white",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 96,
+      "line": 112,
       "access": "public",
       "kind": "var",
       "declaration": "public var customPageControlTintColor: UIColor = UIColor.white"
@@ -99978,23 +99762,23 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var customPageControlIndicatorPadding: CGFloat = 8",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 98,
+      "line": 114,
       "access": "public",
       "kind": "var",
       "declaration": "public var customPageControlIndicatorPadding: CGFloat = 8"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlPosition: PageControlPosition = .center",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlPosition: PTBannerPageControlPosition = .center",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 100,
+      "line": 116,
       "access": "public",
       "kind": "var",
-      "declaration": "public var pageControlPosition: PageControlPosition = .center"
+      "declaration": "public var pageControlPosition: PTBannerPageControlPosition = .center"
     },
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 101,
+      "line": 117,
       "access": "public",
       "kind": "var",
       "declaration": "public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal"
@@ -100002,7 +99786,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var autoScroll = true",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 102,
+      "line": 118,
       "access": "public",
       "kind": "var",
       "declaration": "public var autoScroll = true"
@@ -100010,7 +99794,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var infiniteLoop = true",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 103,
+      "line": 119,
       "access": "public",
       "kind": "var",
       "declaration": "public var infiniteLoop = true"
@@ -100018,7 +99802,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var autoPlayMedia: Bool = false",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 104,
+      "line": 120,
       "access": "public",
       "kind": "var",
       "declaration": "public var autoPlayMedia: Bool = false"
@@ -100026,7 +99810,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var autoScrollInterval: TimeInterval?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 108,
+      "line": 124,
       "access": "public",
       "kind": "var",
       "declaration": "public var autoScrollInterval: TimeInterval?"
@@ -100034,7 +99818,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var placeholderImage: UIImage?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 112,
+      "line": 128,
       "access": "public",
       "kind": "var",
       "declaration": "public var placeholderImage: UIImage?"
@@ -100042,7 +99826,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var showsNavigationButtons = false",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 116,
+      "line": 132,
       "access": "public",
       "kind": "var",
       "declaration": "public var showsNavigationButtons = false"
@@ -100050,7 +99834,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var previousButtonImage: UIImage?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 117,
+      "line": 133,
       "access": "public",
       "kind": "var",
       "declaration": "public var previousButtonImage: UIImage?"
@@ -100058,7 +99842,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var nextButtonImage: UIImage?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 118,
+      "line": 134,
       "access": "public",
       "kind": "var",
       "declaration": "public var nextButtonImage: UIImage?"
@@ -100066,7 +99850,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var iCloudDocumentName = \"\"",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 122,
+      "line": 138,
       "access": "public",
       "kind": "var",
       "declaration": "public var iCloudDocumentName = \"\""
@@ -100074,7 +99858,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var loadingProgressWidth: CGFloat = 1.5",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 123,
+      "line": 139,
       "access": "public",
       "kind": "var",
       "declaration": "public var loadingProgressWidth: CGFloat = 1.5"
@@ -100082,7 +99866,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var loadingProgressColor: DynamicColor = .purple",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 124,
+      "line": 140,
       "access": "public",
       "kind": "var",
       "declaration": "public var loadingProgressColor: DynamicColor = .purple"
@@ -100090,7 +99874,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var backgroundImage: UIImage?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 128,
+      "line": 144,
       "access": "public",
       "kind": "var",
       "declaration": "public var backgroundImage: UIImage?"
@@ -100098,7 +99882,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var showPlayButton = true",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 129,
+      "line": 145,
       "access": "public",
       "kind": "var",
       "declaration": "public var showPlayButton = true"
@@ -100106,7 +99890,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var collectionViewBackgroundColor: UIColor = .clear",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 130,
+      "line": 146,
       "access": "public",
       "kind": "var",
       "declaration": "public var collectionViewBackgroundColor: UIColor = .clear"
@@ -100114,7 +99898,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var pageControlLeadingOrTrialingContact: CGFloat = 28",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 132,
+      "line": 148,
       "access": "public",
       "kind": "var",
       "declaration": "public var pageControlLeadingOrTrialingContact: CGFloat = 28"
@@ -100122,7 +99906,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|class|public class PTBannerView: UIView",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 136,
+      "line": 152,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTBannerView: UIView {"
@@ -100130,47 +99914,47 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var bannerModel: [PTBannerModel] = []",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 138,
+      "line": 154,
       "access": "public",
       "kind": "var",
       "declaration": "public var bannerModel: [PTBannerModel] = [] {"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var didSelectIndex:PTCycleIndexClosure? = nil",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var didSelectIndex: PTBannerIndexClosure? = nil",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 143,
+      "line": 159,
       "access": "public",
       "kind": "var",
-      "declaration": "public var didSelectIndex:PTCycleIndexClosure? = nil"
+      "declaration": "public var didSelectIndex: PTBannerIndexClosure? = nil"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollViewDidScrollClosure: PTScrollViewDidScrollClosure?",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollViewDidScrollClosure: PTBannerScrollClosure?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 144,
+      "line": 160,
       "access": "public",
       "kind": "var",
-      "declaration": "public var scrollViewDidScrollClosure: PTScrollViewDidScrollClosure?"
+      "declaration": "public var scrollViewDidScrollClosure: PTBannerScrollClosure?"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollFromClosure: PTCycleIndexClosure?",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollFromClosure: PTBannerIndexClosure?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 145,
+      "line": 161,
       "access": "public",
       "kind": "var",
-      "declaration": "public var scrollFromClosure: PTCycleIndexClosure?"
+      "declaration": "public var scrollFromClosure: PTBannerIndexClosure?"
     },
     {
-      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollToClosure: PTCycleIndexClosure?",
+      "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var scrollToClosure: PTBannerIndexClosure?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 146,
+      "line": 162,
       "access": "public",
       "kind": "var",
-      "declaration": "public var scrollToClosure: PTCycleIndexClosure?"
+      "declaration": "public var scrollToClosure: PTBannerIndexClosure?"
     },
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|var|public var playEndCallback: PTActionTask?",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 147,
+      "line": 163,
       "access": "public",
       "kind": "var",
       "declaration": "public var playEndCallback: PTActionTask?"
@@ -100178,7 +99962,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|init|public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration())",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 291,
+      "line": 307,
       "access": "public",
       "kind": "init",
       "declaration": "public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration()) {"
@@ -100186,7 +99970,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func reloadData()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 606,
+      "line": 622,
       "access": "public",
       "kind": "func",
       "declaration": "public func reloadData() {"
@@ -100194,7 +99978,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func startAutoScroll()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 610,
+      "line": 626,
       "access": "public",
       "kind": "func",
       "declaration": "public func startAutoScroll() {"
@@ -100202,7 +99986,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func stopAutoScroll()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 616,
+      "line": 632,
       "access": "public",
       "kind": "func",
       "declaration": "public func stopAutoScroll() {"
@@ -100210,7 +99994,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func setupTimer()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 621,
+      "line": 637,
       "access": "public",
       "kind": "func",
       "declaration": "public func setupTimer() {"
@@ -100218,7 +100002,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func invalidateTimer()",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 625,
+      "line": 641,
       "access": "public",
       "kind": "func",
       "declaration": "public func invalidateTimer() {"
@@ -100226,7 +100010,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func currentIndex() -> NSInteger",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 629,
+      "line": 645,
       "access": "public",
       "kind": "func",
       "declaration": "public func currentIndex() -> NSInteger {"
@@ -100234,7 +100018,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func scrollToPage(index: Int, animated: Bool = true)",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 633,
+      "line": 649,
       "access": "public",
       "kind": "func",
       "declaration": "public func scrollToPage(index: Int, animated: Bool = true) {"
@@ -100242,7 +100026,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer)",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 639,
+      "line": 655,
       "access": "public",
       "kind": "func",
       "declaration": "public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer) {"
@@ -100250,7 +100034,7 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func playCurrentCellVideo(playCallback: PTBoolTask? = nil)",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 842,
+      "line": 858,
       "access": "public",
       "kind": "func",
       "declaration": "public func playCurrentCellVideo(playCallback: PTBoolTask? = nil) {"
@@ -100258,386 +100042,10 @@
     {
       "key": "PooToolsSource/ScrollBanner/PTBannerView.swift|public|func|public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void))",
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 848,
+      "line": 864,
       "access": "public",
       "kind": "func",
       "declaration": "public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void)) {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|enum|@objc public enum PageControlStyle: Int",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 22,
-      "access": "public",
-      "kind": "enum",
-      "declaration": "@objc public enum PageControlStyle: Int {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|enum|@objc public enum PageControlPosition: Int",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 29,
-      "access": "public",
-      "kind": "enum",
-      "declaration": "@objc public enum PageControlPosition: Int {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|typealias|public typealias PTCycleIndexClosure = (_ index: NSInteger) -> Void",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 33,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTCycleIndexClosure = (_ index: NSInteger) -> Void"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|typealias|public typealias PTScrollViewDidScrollClosure = (_ index: NSInteger, _ offSet: CGFloat) -> Void",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 34,
-      "access": "public",
-      "kind": "typealias",
-      "declaration": "public typealias PTScrollViewDidScrollClosure = (_ index: NSInteger, _ offSet: CGFloat) -> Void"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|class|public class PTCycleScrollView: PTBannerView",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 42,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class PTCycleScrollView: PTBannerView {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var imagePaths: [Any] = []",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 54,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var imagePaths: [Any] = [] {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var titles: [Any] = []",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 61,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var titles: [Any] = [] {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var didSelectItemAtIndexClosure: PTCycleIndexClosure?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 70,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var didSelectItemAtIndexClosure: PTCycleIndexClosure? {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var autoScroll: Bool = true",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 76,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var autoScroll: Bool = true { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var infiniteLoop: Bool = true",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 77,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var infiniteLoop: Bool = true { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 78,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var autoScrollTimeInterval: Double = 2",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 79,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var autoScrollTimeInterval: Double = 2 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var collectionViewBackgroundColor: UIColor = .clear",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 80,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var collectionViewBackgroundColor: UIColor = .clear { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var imageViewContentMode: UIView.ContentMode?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 81,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var imageViewContentMode: UIView.ContentMode? { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var textColor: UIColor = .white",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 82,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var textColor: UIColor = .white { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var numberOfLines: NSInteger = 2",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 83,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var numberOfLines: NSInteger = 2 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var titleLeading: CGFloat = 15",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 84,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var titleLeading: CGFloat = 15 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var font: UIFont = .systemFont(ofSize: 15)",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 85,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var font: UIFont = .systemFont(ofSize: 15) { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3)",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 86,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3) { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var arrowLRIcon: [Any]?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 87,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var arrowLRIcon: [Any]? { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var arrowLRFrame: [CGRect]?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 88,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var arrowLRFrame: [CGRect]? {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlTintColor: UIColor = .lightGray",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 96,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlTintColor: UIColor = .lightGray { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlCurrentPageColor: UIColor = .white",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 97,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlCurrentPageColor: UIColor = .white { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var fillPageControlIndicatorRadius: CGFloat = 4",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 98,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var fillPageControlIndicatorRadius: CGFloat = 4 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3)",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 99,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3) { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlActiveImage: UIImage?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 100,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlActiveImage: UIImage? { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlInActiveImage: UIImage?",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 101,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlInActiveImage: UIImage? { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var dotSpacing: CGFloat = 8",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 102,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var dotSpacing: CGFloat = 8 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var customPageControlStyle: PageControlStyle = .system",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 103,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var customPageControlStyle: PageControlStyle = .system { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var customPageControlTintColor: UIColor = .white",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 104,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var customPageControlTintColor: UIColor = .white { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var customPageControlIndicatorPadding: CGFloat = 8",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 105,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var customPageControlIndicatorPadding: CGFloat = 8 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlPosition: PageControlPosition = .center",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 106,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlPosition: PageControlPosition = .center { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlLeadingOrTrialingContact: CGFloat = 28",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 107,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlLeadingOrTrialingContact: CGFloat = 28 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var pageControlBottom: CGFloat = 5",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 108,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var pageControlBottom: CGFloat = 5 { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var iCloudDocument: String = \"\"",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 110,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var iCloudDocument: String = \"\""
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var defaultPlaceholderImage: UIImage = PTAppBaseConfig.share.defaultPlaceholderImage",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 111,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var defaultPlaceholderImage: UIImage = PTAppBaseConfig.share.defaultPlaceholderImage { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var loadingProgressWidth: CGFloat = 1.5",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 112,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var loadingProgressWidth: CGFloat = 1.5"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var loadingProgressColor: DynamicColor = .purple",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 113,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var loadingProgressColor: DynamicColor = .purple"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var autoPlayVideo: Bool = false",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 114,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var autoPlayVideo: Bool = false { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|var|public var showPlayButton: Bool = true",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 115,
-      "access": "public",
-      "kind": "var",
-      "declaration": "public var showPlayButton: Bool = true { didSet { synchronizeLegacyState() } }"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|class|public class func cycleScrollViewCreate(imageURLPaths: [Any]? = [],",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 140,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class func cycleScrollViewCreate(imageURLPaths: [Any]? = [],"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|class|public class func cycleScrollViewWithTitles(backImage: UIImage? = nil,",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 150,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class func cycleScrollViewWithTitles(backImage: UIImage? = nil,"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|class|public class func cycleScrollViewWithArrow(arrowLRImages: [Any],",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 162,
-      "access": "public",
-      "kind": "class",
-      "declaration": "public class func cycleScrollViewWithArrow(arrowLRImages: [Any],"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|func|public func setupArrowIcon()",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 178,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func setupArrowIcon() {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|func|public func automaticScroll()",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 182,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func automaticScroll() {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|func|public func scollToIndex(targetIndex: Int)",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 194,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func scollToIndex(targetIndex: Int) {"
-    },
-    {
-      "key": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift|public|func|public func pageControlIndexWithCurrentCellIndex(index: NSInteger) -> Int",
-      "path": "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
-      "line": 201,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func pageControlIndexWithCurrentCellIndex(index: NSInteger) -> Int {"
     },
     {
       "key": "PooToolsSource/Search/PTSearchConfiguration.swift|public|struct|public struct PTSearchConfiguration: Sendable, Equatable",

@@ -82,15 +82,13 @@ require_fragment "$ownership_core" "public struct PTDebugSessionOwnerLedger" "Fo
 require_fragment "PooToolsSource/Debug/PTDebugFunction.swift" "sessionOwners.acquire(owner)" "DebugManager lifecycle adapter"
 require_fragment "Package.swift" 'name: "PToolsDebugCore"' "SwiftPM Debug Core"
 require_fragment "Package.swift" 'name: "PToolsDebugMetricsCore"' "SwiftPM Debug Metrics Core"
-require_fragment "PooTools.podspec" 'PooToolsSource/PToolsDebugCore/**/*.swift' "CocoaPods Debug Core source parity"
-require_fragment "PooTools.podspec" 'PooToolsSource/PToolsDebugMetricsCore/**/*.swift' "CocoaPods Debug Metrics Core source parity"
 if rg -n '^import (UIKit|AppKit|SwiftUI)' "$metrics_core" "$ownership_core"; then
   printf 'FAIL: shared Debug Core and Metrics Core must be platform-neutral\n' >&2
   exit 1
 fi
 require_fragment "$inventory_core" "public enum PTDebugInventoryCore" "Foundation-only Debug inventory owner"
 
-if rg -n 'CADisplayLink|mach_task_basic_info|task_threads|task_info\\(' "$studio_agent"; then
+if rg -n 'CADisplayLink|mach_task_basic_info|task_threads|task_info\(' "$studio_agent"; then
   printf 'FAIL: Studio reintroduces a duplicate performance collector\n' >&2
   exit 1
 fi
@@ -103,12 +101,10 @@ inspector_core="PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshot
 require_fragment "$inspector_core" "public enum PTDebugInspectorSnapshotSignature" "UIKit-free Inspector fingerprint owner"
 require_fragment "$studio_agent" "PTDebugInspectorSnapshotSignature.fingerprint(entries:" "Studio reuses canonical fingerprint"
 require_fragment "Package.swift" 'name: "PToolsDebugInspectorCore"' "SwiftPM inspector target"
-require_fragment "PooTools.podspec" 'PooToolsSource/PToolsDebugInspectorCore/**/*.swift' "CocoaPods inspector source parity"
 if rg -n '^import (UIKit|AppKit|SwiftUI)' "$inspector_core"; then
   printf 'FAIL: DebugInspectorCore must remain platform-neutral\n' >&2
   exit 1
 fi
-require_fragment "PooTools.podspec" 'PooToolsSource/PToolsDebugInventoryCore/**/*.swift' "CocoaPods inventory parity"
 
 # PR23–PR25: Network capture's canonical types, Actor Store and privacy
 # live outside the UIKit Debug target in SwiftPM. CocoaPods DEBUG intentionally
@@ -119,11 +115,10 @@ network_core_files=(
   PooToolsSource/DebugNetwork/PTNetworkRedactor.swift
 )
 require_fragment "Package.swift" 'name: "PToolsDebugNetworkCore"' "standalone SwiftPM capture core"
-require_fragment "Package.swift" 'exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift"]' "no duplicated SwiftPM capture sources"
+require_fragment "Package.swift" 'exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift"]' "no duplicated SwiftPM capture sources"
 require_fragment "Package.swift" '"PToolsDebugNetworkCore", "PToolsDebugCore"' "Debug facade consumes capture core"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift" '@_exported import PToolsDebugNetworkCore' "legacy import surface preserved"
 require_fragment "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift" 'import PToolsDebugNetworkCore' "Studio bridge uses canonical capture data types"
-require_fragment "PooTools.podspec" 'PooToolsSource/DebugNetwork/*.{h,m,swift}' "CocoaPods aggregated capture and DebugNetwork UI"
 for file in "${network_core_files[@]}"; do
   if rg -n '^import (UIKit|AppKit|SwiftUI|ptools)' "$file"; then
     printf 'FAIL: Network capture core must not depend on UI or app Core: %s\n' "$file" >&2
@@ -139,7 +134,6 @@ require_fragment "Package.swift" '"Debug/PTDebugInventory.swift"' "Storage adapt
 require_fragment "PooToolsSource/Debug/PTDebugStorageCoreExports.swift" '@_exported import PToolsDebugStorageCore' "legacy Storage facade import"
 require_fragment "PooToolsSource/Debug/PTDebugCoreExports.swift" '@_exported import PToolsDebugCore' "legacy Console event import"
 require_fragment "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift" 'PTDebugInspectorHighlight.show(view)' "single Inspector overlay owner"
-require_fragment "PooTools.podspec" 'PooToolsSource/PToolsDebugInspectorUI/**/*.swift' "CocoaPods Inspector overlay parity"
 require_fragment "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift" 'public final class PTDebugEventCenter' "Console event center in Foundation Core"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkDebugSupport.swift" 'import PToolsDebugNetworkCore' "presentation imports canonical Network models"
 if rg -n '^public (struct PTDebugEvent|final class PTDebugEventCenter)' PooToolsSource/Debug/PTDebugFunction.swift; then

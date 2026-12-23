@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import ptools
 import PooTools
 import IQKeyboardToolbarManager
 import OSLog
@@ -29,7 +30,6 @@ import TipKit
 import MediaPlayer
 //import Alamofire
 import FamilyControls
-import PooTools
 
 //find . -type f | grep -e ".a" -e ".framework" | xargs grep -s UIWebView
 enum RequestManager {
@@ -267,7 +267,7 @@ class AppDelegate: PTAppWindowsDelegate {
         switch PTPermission.mediaLibrary.status {
         case .notDetermined:
             PTPermission.mediaLibrary.request { [weak self] in
-                Task { @MainActor [weak self] in
+                DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
                     switch PTPermission.mediaLibrary.status {
                     case .authorized:

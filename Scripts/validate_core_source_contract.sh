@@ -67,10 +67,6 @@ actual_paths = core_dirs.flat_map do |directory|
 end
 actual_paths = relative_paths(actual_paths, repo_root)
 
-podspec = File.read(File.join(repo_root, "PooTools.podspec"))
-pod_source_line = podspec.lines.find { |line| line.include?("PooToolsSource/Core/*") }
-pod_dirs = pod_source_line ? pod_source_line.scan(%r{PooToolsSource/([^/]+)/(?:\*\*/)?\*\.}).flatten.to_set : Set.new
-
 package = File.read(File.join(repo_root, "Package.swift"))
 # English: Match the real multiline target declaration, not a conditional dependency named `ptools`.
 # Español: Coincide con la declaración multilinea real del target, no con una dependencia condicional llamada `ptools`.
@@ -85,9 +81,9 @@ else
   Set.new
 end
 
-# English: Verify the new SwiftPM layer targets without forcing legacy Xcode/CocoaPods sources to import them.
-# Español: Verifica los nuevos targets de capa SwiftPM sin obligar a las fuentes heredadas de Xcode/CocoaPods a importarlos.
-# 中文：校验新的 SwiftPM 分层 target，同时不强制旧版 Xcode/CocoaPods 源码导入这些模块。
+# English: Verify the SwiftPM layer targets without reintroducing a second source graph.
+# Español: Verifica los targets de capa SwiftPM sin reintroducir un segundo grafo de fuentes.
+# 中文：校验 SwiftPM 分层 target，同时不重新引入第二套源代码图。
 foundation_targets = {
   "PToolsCore" => [
     'path: "PooToolsSource/PToolsCore"'
@@ -144,19 +140,6 @@ end
 end
 
 expected_dirs = core_dirs.to_set
-# English: CocoaPods keeps split Foundation-only contracts beside the monolithic Core sources so the 5.x pod can compile the shared runtime files.
-# Español: CocoaPods conserva los contratos Foundation-only divididos junto al Core monolítico para que el pod 5.x compile los archivos de runtime compartidos.
-# 中文：CocoaPods 将拆分后的 Foundation-only 契约放在单体 Core 源码旁，保证 5.x pod 能编译共享运行时文件。
-pod_compatibility_split_dirs = Set.new(%w[PToolsFontCore PToolsPermissionCore PToolsTransferCore])
-missing = (expected_dirs - pod_dirs).to_a.sort
-missing_compatibility = (pod_compatibility_split_dirs - pod_dirs).to_a.sort
-extra = ((pod_dirs - expected_dirs) - pod_compatibility_split_dirs).to_a.sort
-unless missing.empty? && missing_compatibility.empty? && extra.empty?
-  failures << "CocoaPods Core directories drifted; missing=#{missing.join(",")} missing_compatibility=#{missing_compatibility.join(",")} extra=#{extra.join(",")}"
-else
-  puts "PASS: CocoaPods Core directories"
-end
-
 unless package_dirs == expected_dirs
   missing = (expected_dirs - package_dirs).to_a.sort
   extra = (package_dirs - expected_dirs).to_a.sort
@@ -176,9 +159,9 @@ unless target
 else
   xcode_paths = target.source_build_phase.files_references.compact.map(&:real_path)
   xcode_paths = relative_paths(xcode_paths, repo_root)
-	# English: The example consumes the library through Pods/SwiftPM; it must not compile library sources directly.
-	# Español: El ejemplo consume la biblioteca mediante Pods/SwiftPM; no debe compilar directamente sus fuentes.
-	# 中文：示例工程通过 Pods/SwiftPM 使用库，不能再直接编译库源码。
+	# English: The example consumes the library through the local SwiftPM package; it must not compile library sources directly.
+	# Español: El ejemplo consume la biblioteca mediante el paquete SwiftPM local; no debe compilar directamente sus fuentes.
+	# 中文：示例工程通过本地 SwiftPM 包使用库，不能再直接编译库源码。
 	xcode_core_paths = xcode_paths.select do |path|
 		path.start_with?("PooToolsSource/") && core_dirs.any? do |directory|
 			path.start_with?("PooToolsSource/#{directory}/")

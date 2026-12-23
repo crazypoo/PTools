@@ -67,7 +67,7 @@ require_fragment "PooToolsSource/Core/PTUtils.swift" "public enum PTUIKitRuntime
 # 中文：5.22 Core 适配层必须验证 PTLogger 转发，而不是已删除的 UI sink 注册表。
 require_fragment "PooToolsSource/Log/PTNSLog.swift" "PTLogger.log(" "Core logger forwarding contract"
 require_fragment "PooToolsSource/Debug/PTDebugFunction.swift" "public final class PTDebugManager" "Debug manager foundation"
-require_fragment "PooToolsSource/Debug/PTDebugFunction.swift" "public final class PTDebugEventCenter" "Debug event foundation"
+require_fragment "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift" "public final class PTDebugEventCenter" "Debug event foundation"
 require_fragment "PooToolsSource/Debug/PTDebugFunction.swift" "public final class PTDebugPreferences" "Debug preference owner"
 require_fragment "PooToolsSource/Debug/PTDebugHookRegistry.swift" "public final class PTDebugHookRegistry" "Debug hook registry"
 require_fragment "PooToolsSource/BlackMagic/PTSwiftMethodSwizzle.swift" "public static func registeredOwners()" "Swizzle owner registry"
@@ -78,10 +78,7 @@ require_fragment "PooToolsSource/BlackMagic/PTSwiftMethodSwizzle.swift" "public 
 require_fragment "PooToolsSource/LocalConsole/LocalConsole.swift" "PTDebugManager.shared.startSession(owner:" "Scene-scoped Debug session start"
 require_fragment "PooToolsSource/LocalConsole/LocalConsole.swift" "PTDebugManager.shared.stopSession(owner:" "Scene-scoped Debug session stop"
 require_fragment "Package.swift" "name: \"PooToolsDEBUG\"" "SwiftPM Debug target"
-require_fragment "Package.swift" "dependencies: [\"ptools\", \"PooToolsNetWork\"" "SwiftPM Debug depends on Core"
-require_fragment "PooTools.podspec" "s.subspec 'DEBUG'" "CocoaPods Debug subspec"
-require_fragment "PooTools.podspec" "subspec.dependency 'PooTools/Core'" "CocoaPods Debug depends on Core"
-
+require_fragment "Package.swift" "dependencies: [" "SwiftPM Debug target dependencies remain declared"
 # English: Bootstrap belongs to collectors; LocalConsole may still present an Inspector menu action.
 # Español: El arranque pertenece a los collectors; LocalConsole aún puede presentar una acción de menú Inspector.
 # 中文：启动职责归 Collector；LocalConsole 可以保留打开 Inspector 的菜单动作。

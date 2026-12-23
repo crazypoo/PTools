@@ -74,7 +74,6 @@ if options[:report]
                     .uniq
                     .sort
 
-  podspec = File.read(repo_root.join("PooTools.podspec"))
   package = File.read(repo_root.join("Package.swift"))
   report_path = repo_root.join(options[:report])
   FileUtils.mkdir_p(report_path.dirname)
@@ -86,16 +85,15 @@ if options[:report]
     file.puts "- Library source membership to remove: `#{removable_paths.length}`"
     file.puts "- Allowlisted library sources: `#{library_paths.length - removable_paths.length}`"
     file.puts
-    file.puts "| File | Physical Path | Example Compile Sources? | Podspec Source? | SwiftPM Target? | Classification | Action |"
-    file.puts "| --- | --- | --- | --- | --- | --- | --- |"
+    file.puts "| File | Physical Path | Example Compile Sources? | SwiftPM Target? | Classification | Action |"
+    file.puts "| --- | --- | --- | --- | --- | --- |"
     all_paths.each do |relative_path|
       is_library = relative_path.start_with?("PooToolsSource/")
-      podspec_source = is_library && podspec.include?(relative_path.split("/")[0, 2].join("/"))
       swiftpm_target = is_library && package.include?(relative_path.split("/")[0, 2].join("/"))
       in_example = source_membership.key?(relative_path)
       classification = is_library ? "Library" : "Example"
       action = is_library && in_example && !is_allowed.call(relative_path) ? "remove_from_example_target" : "keep"
-      file.puts "| `#{File.basename(relative_path)}` | `#{relative_path}` | #{in_example ? "yes" : "no"} | #{podspec_source ? "yes" : "no"} | #{swiftpm_target ? "yes" : "no"} | #{classification} | #{action} |"
+      file.puts "| `#{File.basename(relative_path)}` | `#{relative_path}` | #{in_example ? "yes" : "no"} | #{swiftpm_target ? "yes" : "no"} | #{classification} | #{action} |"
     end
   end
 end

@@ -41,15 +41,27 @@ fi
 [[ -n "$version" ]] || fail RELEASE_VERSION_MISSING VERSION 'semantic version' 'empty' 'release version must be readable'
 [[ "$version" == "$(tr -d '[:space:]' < VERSION)" ]] \
   || fail RELEASE_VERSION_MISMATCH VERSION "$(tr -d '[:space:]' < VERSION)" "$version" 'release input must match VERSION'
-contains_fixed_string "version_path = File.join(__dir__, 'VERSION')" PooTools.podspec \
-  || fail RELEASE_PODSPEC_SOURCE PooTools.podspec 'VERSION-backed podspec' 'no VERSION source' 'podspec must use the canonical version source'
-if [[ "$metadata_only" == false ]]; then
-  pod_version="$(pod ipc spec PooTools.podspec | ruby -rjson -e 'puts JSON.parse(STDIN.read).fetch("version")')"
-  [[ "$pod_version" == "$version" ]] \
-    || fail RELEASE_PODSPEC_MISMATCH PooTools.podspec "$version" "$pod_version" 'resolved podspec version must match VERSION'
+[[ -f Package.swift ]] \
+  || fail RELEASE_PACKAGE_MISSING Package.swift 'SwiftPM manifest' 'missing' 'the 6.0 line must be distributed through SwiftPM'
+[[ ! -e PooTools.podspec ]] \
+  || fail RELEASE_LEGACY_PODSPEC_PRESENT PooTools.podspec 'file absent' 'file exists' 'the 6.0 line is SwiftPM-only'
+if rg -n --pcre2 "^[[:space:]]*pod[[:space:]]+[\"'](PooTools|PTools)" Podfile >/dev/null 2>&1; then
+  fail RELEASE_PODFILE_PTOOLS Podfile 'no PTools pod declaration' 'PTools declaration found' 'Demo keeps only third-party CocoaPods'
 fi
-contains_fixed_string "PooTools/Core ($version)" Podfile.lock \
-  || fail RELEASE_LOCK_MISMATCH Podfile.lock "PooTools/Core ($version)" 'missing or different resolved version' 'lockfile must match VERSION'
+if rg -n --fixed-strings 'PooTools' Podfile.lock >/dev/null 2>&1; then
+  fail RELEASE_LOCK_PTOOLS Podfile.lock 'no PTools lock entry' 'PTools entry found' 'Demo keeps only third-party CocoaPods'
+fi
+module_cache="${TMPDIR:-/tmp}/pt6-release-module-cache"
+mkdir -p "$module_cache/module" "$module_cache/clang"
+SWIFTPM_MODULECACHE_OVERRIDE="$module_cache/module" \
+CLANG_MODULE_CACHE_PATH="$module_cache/clang" \
+SWIFT_MODULECACHE_PATH="$module_cache/module" \
+swift package --disable-sandbox dump-package >/dev/null \
+  || fail RELEASE_SWIFTPM_MANIFEST Package.swift 'valid SwiftPM manifest' 'dump-package failed' 'SwiftPM manifest must be resolvable'
+bash Scripts/validate_spm_module_contract.sh --check \
+  || fail RELEASE_SWIFTPM_MODULES Package.swift 'canonical SwiftPM products' 'module contract failed' 'release products must be SwiftPM-only'
+bash Scripts/validate_spm_distribution_contract.sh \
+  || fail RELEASE_SWIFTPM_DISTRIBUTION Package.swift 'SwiftPM-only distribution boundary' 'distribution contract failed' 'release must not expose a PTools Podspec or CocoaPods declaration'
 contains_fixed_string "当前代码基线：\`$version\`" ROADMAP.md \
   || fail RELEASE_ROADMAP_MISMATCH ROADMAP.md "$version" 'current baseline is different' 'ROADMAP must match VERSION'
 

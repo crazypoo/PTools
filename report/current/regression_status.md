@@ -1,23 +1,19 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Source version: 5.69.0
-Source inputs digest: ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_current_summaries.rb
-Generated at: 2026-11-12T02:17:28Z
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Generated at: 2026-12-23T04:39:42Z
 -->
 
 # PTools 当前回归状态
 
 本报告只记录当前基线和验证边界；静态通过不等于真机或真实宿主通过。
 
-- 当前 podspec 版本：`5.69.0`
+- 当前 podspec 版本：`6.0.0-dev`
 - 最新正式 Git tag：`5.67.3`
-- 当前提交：`3f9f7d5b604877bdb4a48d32a53944734c9c5072`
+- 当前提交：`0d5ce4e08f4aded18204974372897353a710fa3f`
 - 当前状态：`static_and_build_evidence_required`
 
 ## 发布前仍需人工确认

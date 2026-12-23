@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_mainactor_heavy_work.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:41:51Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
@@ -20,56 +20,56 @@
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 174,
+      "line": 196,
       "operation": "FileManager.default",
       "classification": "MIGRATED",
       "text": "let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 177,
+      "line": 199,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "if !FileManager.default.fileExists(atPath: dir.path) {"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 178,
+      "line": 200,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 194,
+      "line": 216,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "return FileManager.default.fileExists(atPath: url.path) ? url : nil"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 199,
+      "line": 221,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "guard FileManager.default.fileExists(atPath: localURL.path) else {"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 204,
+      "line": 226,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "if let attr = try? FileManager.default.attributesOfItem(atPath: localURL.path),"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 509,
+      "line": 538,
       "operation": "jpegData\\(",
       "classification": "MIGRATED",
       "text": "image.jpegData(compressionQuality: 0.8)"
     },
     {
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 523,
+      "line": 552,
       "operation": "FileManager.default",
       "classification": "INTENTIONAL",
       "text": "let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) {"
@@ -251,13 +251,5 @@
     }
   ],
   "review_required_count": 0,
-  "background_or_actor_count": 11,
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_mainactor_heavy_work.rb",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "background_or_actor_count": 11
 }

@@ -20,11 +20,14 @@ let package = Package(
         // 核心基座
         // ==========================================
         .library(name: "ptools", targets: ["ptools"]),
-        // Historical dependency-only CocoaPods subspecs expose Core-owned APIs.
-        // Reuse the existing target; product aliases do not create duplicate Swift modules.
-        .library(name: "PooToolsTabbar", targets: ["ptools"]),
-        // FlagKit remains an explicit host dependency, not a PTools runtime dependency.
-        .library(name: "PooToolsFlag", targets: ["ptools"]),
+        // English: Keep the Example application's historical umbrella import available
+        // after the SwiftPM product split. This is a compatibility facade only; the
+        // feature products remain independently consumable.
+        // Español: Mantiene disponible el import umbrella histórico del Example
+        // después de separar los productos SwiftPM. Solo es una fachada de compatibilidad.
+        // 中文：SwiftPM 产品拆分后保留 Example 旧的 umbrella import；它只是兼容门面，
+        // 各功能产品仍然可以独立接入。
+        .library(name: "PooTools", targets: ["PooTools"]),
         // English: Publish the Foundation and OSLog-ready logging contract independently.
         // Español: Publica de forma independiente el contrato de logging basado en Foundation y preparado para OSLog.
         // 中文：独立公开基于 Foundation、可逐步接入 OSLog 的日志契约。
@@ -139,8 +142,6 @@ let package = Package(
         // 中文：独立公开与 Banner 内容解耦的多 Scene 浮层基础设施。
         .library(name: "PToolsOverlay", targets: ["PToolsOverlay"]),
         .library(name: "PooToolsBanner", targets: ["PooToolsBanner"]),
-        // CocoaPods PooTools/NotificationBanner is a compatibility alias of Banner.
-        .library(name: "PooToolsNotificationBanner", targets: ["PooToolsBanner"]),
         // English: Publish the native UIKit popover product on top of OverlayCore.
         // Español: Publica el producto popover nativo de UIKit sobre OverlayCore.
         // 中文：在 OverlayCore 之上公开 UIKit 原生 Popover 产品层。
@@ -221,10 +222,6 @@ let package = Package(
         // ==========================================
         // 核心中上层依赖模块
         // ==========================================
-        .library(name: "PooToolsNetWork", targets: ["PooToolsNetWork"]),
-        // English: Keep the corrected Network product name alongside the legacy spelling during the 5.x window.
-        // Español: Mantiene el nombre corregido del producto Network junto al nombre heredado durante 5.x.
-        // 中文：在 5.x 迁移窗口内同时保留正确的 Network 产品名和旧拼写。
         .library(name: "PooToolsNetwork", targets: ["PooToolsNetwork"]),
         .library(name: "PooToolsDataEncrypt", targets: ["PooToolsDataEncrypt"]),
         .library(name: "PooToolsSecurity", targets: ["PooToolsSecurity"]),
@@ -298,7 +295,6 @@ let package = Package(
         .library(name: "PooToolsCircle", targets: ["PooToolsCircle"]),
         .library(name: "PooToolsMessageKit", targets: ["PooToolsMessageKit"]),
         .library(name: "PooToolsSocketKit", targets: ["PooToolsSocketKit"]),
-        .library(name: "PooToolsIAP", targets: ["PooToolsIAP"]),
         .library(name: "PooToolsTipsView", targets: ["PooToolsTipsView"]),
         .library(name: "PooToolsPicker", targets: ["PooToolsPicker"]),
 
@@ -357,7 +353,7 @@ let package = Package(
             "PooToolsStepCount", "PooToolsContact", "PooToolsVision", "PooToolsRouter", "PooToolsPing",
             "PooToolsSpeedPanel", "PooToolsNetworkSpeedTest", "PooToolsOSSKitSpeech", "PooToolsiOS17Tips",
             "PooToolsWhatsNewsKit", "PooToolsHeartRate", "PooToolsChinesePinyin", "PooToolsCircle",
-            "PooToolsMessageKit", "PooToolsSocketKit", "PooToolsIAP", "PooToolsTipsView",
+            "PooToolsMessageKit", "PooToolsSocketKit", "PooToolsTipsView",
             "PooToolsDEBUG", "PooToolsDEBUGTrackingEyes","PooToolsLaunchTimeProfiler","PooToolsPicker"
         ])
     ],
@@ -379,7 +375,6 @@ let package = Package(
         // 中文：Swift-JWT 通过传递依赖维护 Kitura 加密组件，PTools 不再重复声明它们。
         
         .package(url: "https://github.com/krzyzanowskim/CryptoSwift.git", from: "1.8.0"),
-        .package(url: "https://github.com/amirdew/CollectionViewPagingLayout.git", exact: "1.1.0"),
         .package(url: "https://github.com/PhoneNumberKit/PhoneNumberKit.git", from: "5.0.0"),
         .package(url: "https://github.com/yangKJ/Harbeth.git", exact: "3.0.0"),
         .package(url: "https://github.com/pocketsvg/PocketSVG.git", from: "2.7.0"),
@@ -618,7 +613,6 @@ let package = Package(
             path: "PooToolsSource/Overlay",
             swiftSettings: [
                 .define("POOTOOLS_OVERLAY"),
-                .define("POOTOOLS_COCOAPODS"),
                 .enableUpcomingFeature("StrictConcurrency")
             ]
         ),
@@ -631,7 +625,6 @@ let package = Package(
             path: "PooToolsSource/Banner",
             swiftSettings: [
                 .define("POOTOOLS_BANNER"),
-                .define("POOTOOLS_COCOAPODS"),
                 .enableUpcomingFeature("StrictConcurrency")
             ]
         ),
@@ -644,7 +637,6 @@ let package = Package(
             path: "PooToolsSource/Popover",
             swiftSettings: [
                 .define("POOTOOLS_POPOVER"),
-                .define("POOTOOLS_COCOAPODS"),
                 .enableUpcomingFeature("StrictConcurrency")
             ]
         ),
@@ -798,7 +790,7 @@ let package = Package(
             // English: Declare every PTools control used by the form renderer explicitly for SwiftPM consumers.
             // Español: Declara explícitamente cada control PTools usado por el renderer de formularios para consumidores SwiftPM.
             // 中文：为 SwiftPM Consumer 显式声明表单渲染器使用的全部 PTools 控件。
-            dependencies: ["ptools", "PToolsCore", "PToolsTheme", "PToolsContentState", "PToolsAccessibility", "PooToolsPicker", "PooToolsCheckBox", "PooToolsSlider", "PooToolsInput", "PooToolsStepper", "SnapKit"],
+            dependencies: ["ptools", "PToolsCore", "PToolsTheme", "PToolsContentState", "PToolsAccessibility", "PToolsSymbols", "PooToolsPicker", "PooToolsCheckBox", "PooToolsSlider", "PooToolsInput", "PooToolsStepper", "SnapKit"],
             path: "PooToolsSource/PToolsForm",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
@@ -968,7 +960,6 @@ let package = Package(
             path: "PooToolsSource/WebKit",
             swiftSettings: [
                 .define("POOTOOLS_WEBKIT"),
-                .define("POOTOOLS_COCOAPODS"),
                 .enableUpcomingFeature("StrictConcurrency")
             ]
         ),
@@ -1008,6 +999,10 @@ let package = Package(
         .target(
             name: "PToolsFontCatalogCore",
             path: "PooToolsSource",
+            // The shared source root also contains privacy manifests owned by
+            // PToolsDevice and the umbrella ptools target. Keep them out of
+            // this Foundation-only catalog target.
+            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "PToolsFontCore/PTFontMetadata.swift",
                 "Font/FontName.swift",
@@ -1015,6 +1010,59 @@ let package = Package(
                 "Font/Generated/PTFontCatalog.generated.swift",
                 "Font/Generated/PTFontCompatibility.generated.swift"
             ]
+        ),
+        // English: Re-export the public PTools feature products for the legacy Example
+        // target. CocoaPods exposed these symbols through `import PooTools`; the
+        // compatibility target preserves that source-level contract without merging
+        // the implementation targets back together.
+        // Español: Reexporta los productos públicos de PTools para el target Example
+        // heredado. CocoaPods exponía estos símbolos mediante `import PooTools`.
+        // 中文：为旧 Demo 重新导出公开的 PTools 功能产品。CocoaPods 以前通过
+        // `import PooTools` 暴露这些符号；这里保留源码契约，但不合并实现 target。
+        .target(
+            name: "PooTools",
+            dependencies: [
+                "ptools", "PToolsLogging", "PToolsDate", "PToolsSymbols", "PToolsModelCore", "PToolsModel",
+                "PToolsAcknowledgementsCore", "PToolsAcknowledgements", "PToolsAuthCore", "PToolsAuth",
+                "PToolsSyncCore", "PToolsSync", "PToolsDatabaseCore", "PToolsDatabase",
+                "PToolsTransferCore", "PToolsTransfer", "PToolsStoreKit",
+                "PToolsObservabilityCore", "PToolsObservability",
+                "PToolsWebCore", "PToolsWebBridge", "PToolsWeb",
+                "PToolsMapCore", "PToolsMap", "PToolsAppIntegrity",
+                "PToolsRealtimeCore", "PToolsRealtime",
+                "PToolsNetworkModelCore", "PToolsFontCatalogCore",
+                "PToolsModelUIKit", "PToolsModelCombine", "PToolsConstraintLayout",
+                "PToolsConnectivity", "PToolsStorageCore", "PToolsStorage", "PToolsRouteCore",
+                "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks",
+                "PToolsTheme", "PToolsAccessibility", "PToolsContentState", "PToolsForm", "PooToolsSplitView",
+                "PToolsBluetooth", "PToolsDocuments", "PToolsSimulationCore", "PToolsSimulation",
+                "PToolsConfiguration", "PToolsFeedback", "PToolsAudio", "PToolsAppIntents",
+                "PToolsWidgetCore", "PToolsActivities", "PToolsPermissionCore", "PToolsPermissionUI",
+                "PToolsOverlay", "PooToolsBanner", "PooToolsPopover", "PooToolsMediaCore",
+                "PToolsHTTPServer", "PToolsHTTPFilePortal",
+                "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsPageControl", "PooToolsLoading",
+                "PooToolsHud", "PooToolsLivePhoto", "PooToolsShare", "PooToolsPDF", "PooToolsSVG",
+                "PTCameraPermission", "PTLocationPermission", "PTCalendarPermission", "PTMotionPermission",
+                "PTTrackingPermission", "PTRemindersPermission", "PTSpeechPermission", "PTHealthPermission",
+                "PTFaceIDPermission", "PTContactsPermission", "PTMicPermission", "PTMediaPermission",
+                "PTBluetoothPermission", "PTSiriPermission", "PTNotificationPermission",
+                "PooToolsNetwork", "PooToolsDataEncrypt", "PooToolsSecurity", "PooToolsSearchBar", "PooToolsSearch",
+                "PooToolsMediaViewer", "PooToolsImagePicker", "PooToolsPhotoPicker", "PooToolsHarbethKit", "PooToolsFilterCamera",
+                "PooToolsImageEditor", "PooToolsVideoEditor", "PooToolsCheckDirtyWord", "PooToolsStepper",
+                "PooToolsBankCard", "PooToolsBioID", "PooToolsCalendar", "PooToolsTelephony", "PooToolsCheckBox",
+                "PooToolsCodeView", "PooToolsCountry", "PooToolsGuide", "PooToolsInstructions", "PooToolsInput",
+                "PooToolsKeyboard", "PooToolsKeyChain", "PooToolsMotion", "PooToolsPhoneInfo", "PooToolsRateView",
+                "PooToolsScrollBanner", "PooToolsSegmented", "PooToolsHandSign", "PooToolsSlider", "PooToolsCheckUpdate",
+                "PooToolsLayout", "PooToolsLocation", "PooToolsSmartScreenshot", "PooToolsPagingControl",
+                "PooToolsScanQRCode", "PooToolsStepCount", "PooToolsContact", "PooToolsVision", "PooToolsRouter",
+                "PooToolsPing", "PooToolsSpeedPanel", "PooToolsNetworkSpeedTest", "PooToolsOSSKitSpeech",
+                "PooToolsiOS17Tips", "PooToolsWhatsNewsKit", "PooToolsHeartRate", "PooToolsChinesePinyin",
+                "PooToolsCircle", "PooToolsMessageKit", "PooToolsSocketKit", "PooToolsTipsView", "PooToolsPicker",
+                "PooToolsDEBUG", "PooToolsDEBUGTrackingEyes", "PooToolsLaunchTimeProfiler", "PToolsDebugStudioBridge"
+            ],
+            path: "PooToolsSource",
+            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            sources: ["PooToolsCompat.swift"]
         ),
         .target(
             name: "ptools",
@@ -1037,6 +1085,7 @@ let package = Package(
                 
             ],
             path: "PooToolsSource",
+            exclude: ["PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "Core", "Blur", "ActionsheetAndAlert", "Base", "AppStore",
                 "ApplicationFunction", "BlackMagic", "Button", "Category",
@@ -1050,7 +1099,6 @@ let package = Package(
                 .process("Resource")
             ],
             swiftSettings: [
-                .define("POOTOOLS_COCOAPODS"),
                 .define("POOTOOLS_TABBAR"),
                 .define("POOTOOLS_PICKER"),
                 .define("POOTOOLS_APPLICATION_LINKS"),
@@ -1066,33 +1114,33 @@ let package = Package(
         // ==========================================
         // 基础 UI 与细分组件模块
         // ==========================================
-        .target(name: "PooToolsCustomerLabel", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Label", swiftSettings: [.define("POOTOOLS_CUSTOMERLABEL"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsProgressBar", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/ProgressBar", swiftSettings: [.define("POOTOOLS_PROGRESSBAR"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPageControl", dependencies: ["ptools", "PToolsCore"], path: "PooToolsSource/PageControl", swiftSettings: [.define("POOTOOLS_PAGECONTROL"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsLoading", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Loading", swiftSettings: [.define("POOTOOLS_LOADING"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsHud", dependencies: ["ptools", "PooToolsProgressBar", "SnapKit"], path: "PooToolsSource/Hud", swiftSettings: [.define("POOTOOLS_HUD"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsLivePhoto", dependencies: ["ptools"], path: "PooToolsSource/LivePhoto", swiftSettings: [.define("POOTOOLS_LIVEPHOTO"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsShare", dependencies: ["ptools", "PooToolsCustomerLabel", "SnapKit"], path: "PooToolsSource/Share", swiftSettings: [.define("POOTOOLS_SHARE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPDF", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/PDF", swiftSettings: [.define("POOTOOLS_PDF"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsCustomerLabel", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Label", swiftSettings: [.define("POOTOOLS_CUSTOMERLABEL")]),
+        .target(name: "PooToolsProgressBar", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/ProgressBar", swiftSettings: [.define("POOTOOLS_PROGRESSBAR")]),
+        .target(name: "PooToolsPageControl", dependencies: ["ptools", "PToolsCore"], path: "PooToolsSource/PageControl", swiftSettings: [.define("POOTOOLS_PAGECONTROL")]),
+        .target(name: "PooToolsLoading", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Loading", swiftSettings: [.define("POOTOOLS_LOADING")]),
+        .target(name: "PooToolsHud", dependencies: ["ptools", "PooToolsProgressBar", "SnapKit"], path: "PooToolsSource/Hud", swiftSettings: [.define("POOTOOLS_HUD")]),
+        .target(name: "PooToolsLivePhoto", dependencies: ["ptools"], path: "PooToolsSource/LivePhoto", swiftSettings: [.define("POOTOOLS_LIVEPHOTO")]),
+        .target(name: "PooToolsShare", dependencies: ["ptools", "PooToolsCustomerLabel", "SnapKit"], path: "PooToolsSource/Share", swiftSettings: [.define("POOTOOLS_SHARE")]),
+        .target(name: "PooToolsPDF", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/PDF", swiftSettings: [.define("POOTOOLS_PDF")]),
 
         // ==========================================
         // 权限模块 (Permissions)
         // ==========================================
-        .target(name: "PTCameraPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/CameraPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CAMERA"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTLocationPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/LocationPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_LOCATION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTCalendarPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/CalendarPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CALENDAR"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTMotionPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MotionPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MOTION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTTrackingPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/TrackingPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_TRACKING"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTRemindersPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/RemindersPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_REMINDERS"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTSpeechPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/SpeechPremission", swiftSettings: [.define("POOTOOLS_PERMISSION_SPEECH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTHealthPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/HealthPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_HEALTH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTFaceIDPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/FaceIDPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_FACEIDPERMISSION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTContactsPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/ContactsPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CONTACTS"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTMicPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MicPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MIC"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTMediaPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MeidaLibraryPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MEDIA"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTBluetoothPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/BluetoothPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_BLUETOOTH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTSiriPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/SiriPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_SIRI"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PTNotificationPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/NotificationPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_NOTIFICATION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PTCameraPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/CameraPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CAMERA"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTLocationPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/LocationPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_LOCATION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTCalendarPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/CalendarPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CALENDAR"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTMotionPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MotionPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MOTION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTTrackingPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/TrackingPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_TRACKING"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTRemindersPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/RemindersPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_REMINDERS"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTSpeechPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/SpeechPremission", swiftSettings: [.define("POOTOOLS_PERMISSION_SPEECH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTHealthPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/HealthPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_HEALTH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTFaceIDPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/FaceIDPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_FACEIDPERMISSION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTContactsPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/ContactsPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_CONTACTS"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTMicPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MicPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MIC"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTMediaPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/MeidaLibraryPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_MEDIA"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTBluetoothPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/BluetoothPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_BLUETOOTH"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTSiriPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/SiriPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_SIRI"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
+        .target(name: "PTNotificationPermission", dependencies: ["PToolsPermissionCore"], path: "PooToolsSource/NotificationPermission", swiftSettings: [.define("POOTOOLS_PERMISSION_NOTIFICATION"), .define("POOTOOLS_SPLIT_PERMISSION_CORE")]),
 
         // ==========================================
         // 核心中上层依赖模块
@@ -1104,6 +1152,7 @@ let package = Package(
             name: "PToolsNetworkModelCore",
             dependencies: ["PToolsCore", "PToolsModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON"],
             path: "PooToolsSource",
+            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: ["NetWork/PTNetworkModelBridge.swift", "NetWork/PTNetworkResponseSelection.swift", "NetWorkModelCore/PTNetworkResponseSnapshot.swift"]
         ),
         .target(
@@ -1119,91 +1168,81 @@ let package = Package(
                 "NetworkMetrics.swift", "NetworkSupport.swift", "NetworkTypes.swift",
                 "NetworkUploads.swift", "PTNetworkArchitecture.swift"
             ],
-            swiftSettings: [.define("POOTOOLS_NETWORK"), .define("POOTOOLS_COCOAPODS")]
+            swiftSettings: [.define("POOTOOLS_NETWORK")]
         ),
-        // English: Keep the historical module import as a thin re-export of the canonical Network target.
-        // Español: Mantiene el módulo histórico como una reexportación mínima del target Network canónico.
-        // 中文：历史模块只作为 canonical Network target 的轻量重导出边界保留。
-        .target(
-            name: "PooToolsNetWork",
-            dependencies: ["PooToolsNetwork"],
-            path: "PooToolsSource/NetWorkCompatibility",
-            sources: ["PooToolsNetWork.swift"]
-        ),
-        .target(name: "PooToolsDataEncrypt", dependencies: ["ptools", "CryptoSwift"], path: "PooToolsSource/AESAndDES", swiftSettings: [.define("POOTOOLS_DATAENCRYPT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSecurity", dependencies: [], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSearchBar", dependencies: ["ptools"], path: "PooToolsSource/SearchBar", swiftSettings: [.define("POOTOOLS_SEARCHBAR"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSearch", dependencies: ["ptools", "PToolsCore", "PooToolsSearchBar", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/Search", swiftSettings: [.define("POOTOOLS_SEARCH"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsMediaViewer", dependencies: ["ptools", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsProgressBar", "PooToolsPageControl", "PooToolsLivePhoto", "SnapKit"], path: "PooToolsSource/MediaViewer", swiftSettings: [.define("POOTOOLS_MEDIAVIEWER"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsDataEncrypt", dependencies: ["ptools", "CryptoSwift"], path: "PooToolsSource/AESAndDES", swiftSettings: [.define("POOTOOLS_DATAENCRYPT")]),
+        .target(name: "PooToolsSecurity", dependencies: [], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY")]),
+        .target(name: "PooToolsSearchBar", dependencies: ["ptools"], path: "PooToolsSource/SearchBar", swiftSettings: [.define("POOTOOLS_SEARCHBAR")]),
+        .target(name: "PooToolsSearch", dependencies: ["ptools", "PToolsCore", "PooToolsSearchBar", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/Search", swiftSettings: [.define("POOTOOLS_SEARCH")]),
+        .target(name: "PooToolsMediaViewer", dependencies: ["ptools", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsProgressBar", "PooToolsPageControl", "PooToolsLivePhoto", "SnapKit"], path: "PooToolsSource/MediaViewer", swiftSettings: [.define("POOTOOLS_MEDIAVIEWER")]),
 
         // ==========================================
         // 高级业务模块
         // ==========================================
-        .target(name: "PooToolsImagePicker", dependencies: ["ptools", "PTCameraPermission", "SnapKit"], path: "PooToolsSource/ImagePicker", swiftSettings: [.define("POOTOOLS_IMAGEPICKER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPhotoPicker", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsImagePicker", "PTCameraPermission", "PooToolsLoading", "SnapKit"], path: "PooToolsSource", sources: ["PhotoPicker"], swiftSettings: [.define("POOTOOLS_PHOTOPICKER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsHarbethKit", dependencies: ["ptools", "PToolsSymbols", "Harbeth", "PTCameraPermission", "PooToolsMediaViewer", "PooToolsHud", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/C7Collector", sources: ["C7CameraConfig.swift", "C7Collector.swift", "C7CollectorCamera.swift", "C7CollectorVideo.swift", "PTC7VideoExportService.swift", "PTCameraAnimationUtils.swift", "PTCameraFilterConfig.swift", "PTFilterImageCell.swift", "PTHarBethFilter.swift", "PTTakePictureReviewer.swift"], swiftSettings: [.define("POOTOOLS_HARBETHKIT"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsImagePicker", dependencies: ["ptools", "PTCameraPermission", "SnapKit"], path: "PooToolsSource/ImagePicker", swiftSettings: [.define("POOTOOLS_IMAGEPICKER")]),
+        .target(name: "PooToolsPhotoPicker", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsImagePicker", "PTCameraPermission", "PooToolsLoading", "SnapKit"], path: "PooToolsSource", exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["PhotoPicker"], swiftSettings: [.define("POOTOOLS_PHOTOPICKER")]),
+        .target(name: "PooToolsHarbethKit", dependencies: ["ptools", "PToolsSymbols", "Harbeth", "PTCameraPermission", "PooToolsMediaViewer", "PooToolsHud", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/C7Collector", sources: ["C7CameraConfig.swift", "C7Collector.swift", "C7CollectorCamera.swift", "C7CollectorVideo.swift", "PTC7VideoExportService.swift", "PTCameraAnimationUtils.swift", "PTCameraFilterConfig.swift", "PTFilterImageCell.swift", "PTHarBethFilter.swift", "PTTakePictureReviewer.swift"], swiftSettings: [.define("POOTOOLS_HARBETHKIT")]),
         // English: Re-export the existing implementation targets without compiling FilterCamera source a second time.
         // Español: Reexporta los targets de implementación existentes sin compilar dos veces el código de FilterCamera.
         // 中文：重新导出已有实现 target，不重复编译 FilterCamera 源码。
-        .target(name: "PooToolsFilterCamera", dependencies: ["ptools", "PToolsSymbols", "PooToolsHarbethKit", "PooToolsMediaViewer", "PooToolsImageEditor", "PTCameraPermission", "SnapKit"], path: "PooToolsSource", sources: ["C7Collector/PTFilterCameraViewController.swift", "FilterCamera/PTFilterCameraCompatibility.swift"], swiftSettings: [.define("POOTOOLS_FILTERCAMERA"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsImageEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsPhotoPicker", "SnapKit"], path: "PooToolsSource/ImageEditor", swiftSettings: [.define("POOTOOLS_IMAGEEDITOR"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsVideoEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsProgressBar", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/VideoEditor", swiftSettings: [.define("POOTOOLS_VIDEOEDITOR"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSVG", dependencies: ["ptools", "Kingfisher", "PocketSVG"], path: "PooToolsSource/KingfisherSVG", swiftSettings: [.define("POOTOOLS_SVG"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCheckDirtyWord", dependencies: [], path: "PooToolsSource/CheckDirtyWord", resources: [.process("Resource")], swiftSettings: [.define("POOTOOLS_CHECKDIRTYWORD"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsFilterCamera", dependencies: ["ptools", "PToolsSymbols", "PooToolsHarbethKit", "PooToolsMediaViewer", "PooToolsImageEditor", "PTCameraPermission", "SnapKit"], path: "PooToolsSource", exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["C7Collector/PTFilterCameraViewController.swift", "FilterCamera/PTFilterCameraCompatibility.swift"], swiftSettings: [.define("POOTOOLS_FILTERCAMERA")]),
+        .target(name: "PooToolsImageEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsPhotoPicker", "SnapKit"], path: "PooToolsSource/ImageEditor", swiftSettings: [.define("POOTOOLS_IMAGEEDITOR")]),
+        .target(name: "PooToolsVideoEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsProgressBar", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/VideoEditor", swiftSettings: [.define("POOTOOLS_VIDEOEDITOR")]),
+        .target(name: "PooToolsSVG", dependencies: ["ptools", "Kingfisher", "PocketSVG"], path: "PooToolsSource/KingfisherSVG", swiftSettings: [.define("POOTOOLS_SVG")]),
+        .target(name: "PooToolsCheckDirtyWord", dependencies: [], path: "PooToolsSource/CheckDirtyWord", resources: [.process("Resource")], swiftSettings: [.define("POOTOOLS_CHECKDIRTYWORD")]),
 
         // ==========================================
         // 其他基础功能 Target 映射
         // ==========================================
-        .target(name: "PooToolsStepper", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Stepper", swiftSettings: [.define("POOTOOLS_STEPPER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsBankCard", dependencies: ["ptools"], path: "PooToolsSource/BankCard", swiftSettings: [.define("POOTOOLS_BANKCARD"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsKeyChain"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCalendar", dependencies: ["ptools", "PTCalendarPermission", "PTRemindersPermission"], path: "PooToolsSource/Calendar", swiftSettings: [.define("POOTOOLS_CALENDAR"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsTelephony", dependencies: ["ptools"], path: "PooToolsSource/CallMessageMail", swiftSettings: [.define("POOTOOLS_TELEPHONY"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCheckBox", dependencies: [], path: "PooToolsSource/CheckBox", swiftSettings: [.define("POOTOOLS_CHECKBOX"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCodeView", dependencies: ["ptools"], path: "PooToolsSource/CodeView", swiftSettings: [.define("POOTOOLS_CODEVIEW"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCountry", dependencies: ["ptools"], path: "PooToolsSource/Country", swiftSettings: [.define("POOTOOLS_COUNTRY"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsGuide", dependencies: ["ptools", "PooToolsPageControl", "SnapKit"], path: "PooToolsSource/Guide", swiftSettings: [.define("POOTOOLS_GUIDE"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsStepper", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Stepper", swiftSettings: [.define("POOTOOLS_STEPPER")]),
+        .target(name: "PooToolsBankCard", dependencies: ["ptools"], path: "PooToolsSource/BankCard", swiftSettings: [.define("POOTOOLS_BANKCARD")]),
+        .target(name: "PooToolsBioID", dependencies: ["ptools", "PTFaceIDPermission", "PooToolsKeyChain"], path: "PooToolsSource/BioID", swiftSettings: [.define("POOTOOLS_BIOID")]),
+        .target(name: "PooToolsCalendar", dependencies: ["ptools", "PTCalendarPermission", "PTRemindersPermission"], path: "PooToolsSource/Calendar", swiftSettings: [.define("POOTOOLS_CALENDAR")]),
+        .target(name: "PooToolsTelephony", dependencies: ["ptools"], path: "PooToolsSource/CallMessageMail", swiftSettings: [.define("POOTOOLS_TELEPHONY")]),
+        .target(name: "PooToolsCheckBox", dependencies: [], path: "PooToolsSource/CheckBox", swiftSettings: [.define("POOTOOLS_CHECKBOX")]),
+        .target(name: "PooToolsCodeView", dependencies: ["ptools"], path: "PooToolsSource/CodeView", swiftSettings: [.define("POOTOOLS_CODEVIEW")]),
+        .target(name: "PooToolsCountry", dependencies: ["ptools"], path: "PooToolsSource/Country", swiftSettings: [.define("POOTOOLS_COUNTRY")]),
+        .target(name: "PooToolsGuide", dependencies: ["ptools", "PooToolsPageControl", "SnapKit"], path: "PooToolsSource/Guide", swiftSettings: [.define("POOTOOLS_GUIDE")]),
         // English: Instructions uses the shared overlay host instead of a third-party coach-mark window.
         // Español: Instructions usa el host de overlay compartido en lugar de una ventana de terceros.
         // 中文：Instructions 使用共享 Overlay 容器，不再创建第三方引导窗口。
-        .target(name: "PooToolsInstructions", dependencies: ["PToolsOverlay", "SnapKit"], path: "PooToolsSource/Instructions", swiftSettings: [.define("POOTOOLS_INSTRUCTIONS"), .define("POOTOOLS_COCOAPODS"), .enableUpcomingFeature("StrictConcurrency")]),
-        .target(name: "PooToolsInput", dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PhoneNumberKit", "SnapKit"], path: "PooToolsSource/Input", swiftSettings: [.define("POOTOOLS_INPUT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsKeyboard", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Keyboard", swiftSettings: [.define("POOTOOLS_CUSTOMERNUMBERKEYWORD"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsKeyChain", dependencies: ["ptools"], path: "PooToolsSource/KeyChain", swiftSettings: [.define("POOTOOLS_KEYCHAIN"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsMotion", dependencies: ["ptools", "PTMotionPermission"], path: "PooToolsSource/Motion", swiftSettings: [.define("POOTOOLS_MOTION"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPhoneInfo", dependencies: [], path: "PooToolsSource/PhoneInfo", swiftSettings: [.define("POOTOOLS_PHONEINFO"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsRateView", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/RateView", swiftSettings: [.define("POOTOOLS_RATE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsScrollBanner", dependencies: ["ptools", "PToolsUIFoundation", "PooToolsPageControl", "SnapKit"], path: "PooToolsSource/ScrollBanner", swiftSettings: [.define("POOTOOLS_SCROLLBANNER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSegmented", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Segmented", swiftSettings: [.define("POOTOOLS_SEGMENT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsHandSign", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/SignView", swiftSettings: [.define("POOTOOLS_HANDSIGN"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSlider", dependencies: ["SnapKit"], path: "PooToolsSource/Slider", swiftSettings: [.define("POOTOOLS_SLIDER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCheckUpdate", dependencies: ["ptools", "PooToolsNetwork", "PooToolsHud", "PooToolsLoading", .product(name: "SwiftJWT", package: "Swift-JWT")], path: "PooToolsSource/CheckUpdate", swiftSettings: [.define("POOTOOLS_CHECKUPDATE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsLayout", dependencies: ["ptools", "CollectionViewPagingLayout"], path: "PooToolsSource/Layout", swiftSettings: [.define("POOTOOLS_LAYOUT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsLocation", dependencies: ["ptools", "PToolsStorage", "PToolsStorageCore", "PTLocationPermission"], path: "PooToolsSource/Location", swiftSettings: [.define("POOTOOLS_LOCATION"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSmartScreenshot", dependencies: ["ptools"], path: "PooToolsSource/ScreenShot", swiftSettings: [.define("POOTOOLS_SMARTSCREENSHOT"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsInstructions", dependencies: ["PToolsOverlay", "SnapKit"], path: "PooToolsSource/Instructions", swiftSettings: [.define("POOTOOLS_INSTRUCTIONS"), .enableUpcomingFeature("StrictConcurrency")]),
+        .target(name: "PooToolsInput", dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PhoneNumberKit", "SnapKit"], path: "PooToolsSource/Input", swiftSettings: [.define("POOTOOLS_INPUT")]),
+        .target(name: "PooToolsKeyboard", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Keyboard", swiftSettings: [.define("POOTOOLS_CUSTOMERNUMBERKEYWORD")]),
+        .target(name: "PooToolsKeyChain", dependencies: ["ptools"], path: "PooToolsSource/KeyChain", swiftSettings: [.define("POOTOOLS_KEYCHAIN")]),
+        .target(name: "PooToolsMotion", dependencies: ["ptools", "PTMotionPermission"], path: "PooToolsSource/Motion", swiftSettings: [.define("POOTOOLS_MOTION")]),
+        .target(name: "PooToolsPhoneInfo", dependencies: [], path: "PooToolsSource/PhoneInfo", swiftSettings: [.define("POOTOOLS_PHONEINFO")]),
+        .target(name: "PooToolsRateView", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/RateView", swiftSettings: [.define("POOTOOLS_RATE")]),
+        .target(name: "PooToolsScrollBanner", dependencies: ["ptools", "PToolsUIFoundation", "PooToolsPageControl", "SnapKit"], path: "PooToolsSource/ScrollBanner", swiftSettings: [.define("POOTOOLS_SCROLLBANNER")]),
+        .target(name: "PooToolsSegmented", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Segmented", swiftSettings: [.define("POOTOOLS_SEGMENT")]),
+        .target(name: "PooToolsHandSign", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/SignView", swiftSettings: [.define("POOTOOLS_HANDSIGN")]),
+        .target(name: "PooToolsSlider", dependencies: ["SnapKit"], path: "PooToolsSource/Slider", swiftSettings: [.define("POOTOOLS_SLIDER")]),
+        .target(name: "PooToolsCheckUpdate", dependencies: ["ptools", "PooToolsNetwork", "PooToolsHud", "PooToolsLoading", .product(name: "SwiftJWT", package: "Swift-JWT")], path: "PooToolsSource/CheckUpdate", swiftSettings: [.define("POOTOOLS_CHECKUPDATE")]),
+        .target(name: "PooToolsLayout", dependencies: ["ptools"], path: "PooToolsSource/Layout", swiftSettings: [.define("POOTOOLS_LAYOUT")]),
+        .target(name: "PooToolsLocation", dependencies: ["ptools", "PToolsStorage", "PToolsStorageCore", "PTLocationPermission"], path: "PooToolsSource/Location", swiftSettings: [.define("POOTOOLS_LOCATION")]),
+        .target(name: "PooToolsSmartScreenshot", dependencies: ["ptools"], path: "PooToolsSource/ScreenShot", swiftSettings: [.define("POOTOOLS_SMARTSCREENSHOT")]),
         // English: PagingControl is now entirely native and depends only on the PTools Core contract.
         // Español: PagingControl ahora es completamente nativo y depende solo del contrato Core de PTools.
         // 中文：PagingControl 现在完全使用原生实现，只依赖 PTools Core 契约。
-        .target(name: "PooToolsPagingControl", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/SegmentControl", swiftSettings: [.define("POOTOOLS_PAGINGCONTROL"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsScanQRCode", dependencies: ["ptools", "PToolsCore", "PooToolsImagePicker", "PooToolsPhotoPicker", "PTCameraPermission", "SnapKit"], path: "PooToolsSource/QRCodeScan", swiftSettings: [.define("POOTOOLS_SCANQRCODE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsStepCount", dependencies: ["ptools", "PTHealthPermission"], path: "PooToolsSource/HealthKit", swiftSettings: [.define("POOTOOLS_STEPCOUNT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsContact", dependencies: ["ptools", "PTContactsPermission"], path: "PooToolsSource/Contact", swiftSettings: [.define("POOTOOLS_CONTACT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsVision", dependencies: ["ptools"], path: "PooToolsSource/Vision", swiftSettings: [.define("POOTOOLS_VISION"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsRouter", dependencies: ["ptools", "PToolsRouteCore", "PToolsDeepLink"], path: "PooToolsSource/Router", swiftSettings: [.define("POOTOOLS_ROUTER"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPing", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Ping", swiftSettings: [.define("POOTOOLS_PING"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSpeedPanel", dependencies: ["ptools"], path: "PooToolsSource/SpeedPanel", swiftSettings: [.define("POOTOOLS_SPEEDPANEL"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsNetworkSpeedTest", dependencies: ["ptools"], path: "PooToolsSource/NetworkSpeedTest", swiftSettings: [.define("POOTOOLS_NETWORKSPEEDTEST"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsOSSKitSpeech", dependencies: ["ptools", "PTSpeechPermission"], path: "PooToolsSource/OSSKit", swiftSettings: [.define("POOTOOLS_OSSKITSPEECH"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsiOS17Tips", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/iOS17Tips", swiftSettings: [.define("POOTOOLS_iOS17TIPS"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsWhatsNewsKit", dependencies: ["ptools", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/WhatsNewsKit", swiftSettings: [.define("POOTOOLS_WHATSNEWSKIT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsHeartRate", dependencies: ["ptools", .product(name: "Lottie", package: "lottie-ios"), "PTCameraPermission", "SnapKit"], path: "PooToolsSource/HeartRate", swiftSettings: [.define("POOTOOLS_HEARTRATE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsChinesePinyin", dependencies: ["ptools"], path: "PooToolsSource/Pinyin", swiftSettings: [.define("POOTOOLS_CHINESEPINYIN"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsCircle", dependencies: ["ptools"], path: "PooToolsSource/Circle", swiftSettings: [.define("POOTOOLS_CIRCLE"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsMessageKit", dependencies: ["ptools", "PToolsSymbols", "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsNetwork", "SnapKit"], path: "PooToolsSource/MessageKit", swiftSettings: [.define("POOTOOLS_MESSAGEKIT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsSocketKit", dependencies: ["ptools", "PooToolsNetwork", "PToolsLogging"], path: "PooToolsSource/SocketKit", swiftSettings: [.define("POOTOOLS_SOCKETKIT"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsIAP", dependencies: ["ptools"], path: "PooToolsSource/IAP", swiftSettings: [.define("POOTOOLS_IAP"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsTipsView", dependencies: ["ptools", "PToolsOverlay"], path: "PooToolsSource/TipsView", swiftSettings: [.define("POOTOOLS_TIPSVIEW"), .define("POOTOOLS_COCOAPODS")]),
-        .target(name: "PooToolsPicker", dependencies: ["ptools", "PToolsCore", "SnapKit"], path: "PooToolsSource/Picker", swiftSettings: [.define("POOTOOLS_PICKER"), .define("POOTOOLS_COCOAPODS")]),
+        .target(name: "PooToolsPagingControl", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/SegmentControl", swiftSettings: [.define("POOTOOLS_PAGINGCONTROL")]),
+        .target(name: "PooToolsScanQRCode", dependencies: ["ptools", "PToolsCore", "PooToolsImagePicker", "PooToolsPhotoPicker", "PTCameraPermission", "SnapKit"], path: "PooToolsSource/QRCodeScan", swiftSettings: [.define("POOTOOLS_SCANQRCODE")]),
+        .target(name: "PooToolsStepCount", dependencies: ["ptools", "PTHealthPermission"], path: "PooToolsSource/HealthKit", swiftSettings: [.define("POOTOOLS_STEPCOUNT")]),
+        .target(name: "PooToolsContact", dependencies: ["ptools", "PTContactsPermission"], path: "PooToolsSource/Contact", swiftSettings: [.define("POOTOOLS_CONTACT")]),
+        .target(name: "PooToolsVision", dependencies: ["ptools"], path: "PooToolsSource/Vision", swiftSettings: [.define("POOTOOLS_VISION")]),
+        .target(name: "PooToolsRouter", dependencies: ["ptools", "PToolsRouteCore", "PToolsDeepLink"], path: "PooToolsSource/Router", swiftSettings: [.define("POOTOOLS_ROUTER")]),
+        .target(name: "PooToolsPing", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Ping", swiftSettings: [.define("POOTOOLS_PING")]),
+        .target(name: "PooToolsSpeedPanel", dependencies: ["ptools"], path: "PooToolsSource/SpeedPanel", swiftSettings: [.define("POOTOOLS_SPEEDPANEL")]),
+        .target(name: "PooToolsNetworkSpeedTest", dependencies: ["ptools"], path: "PooToolsSource/NetworkSpeedTest", swiftSettings: [.define("POOTOOLS_NETWORKSPEEDTEST")]),
+        .target(name: "PooToolsOSSKitSpeech", dependencies: ["ptools", "PTSpeechPermission"], path: "PooToolsSource/OSSKit", swiftSettings: [.define("POOTOOLS_OSSKITSPEECH")]),
+        .target(name: "PooToolsiOS17Tips", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/iOS17Tips", swiftSettings: [.define("POOTOOLS_iOS17TIPS")]),
+        .target(name: "PooToolsWhatsNewsKit", dependencies: ["ptools", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/WhatsNewsKit", swiftSettings: [.define("POOTOOLS_WHATSNEWSKIT")]),
+        .target(name: "PooToolsHeartRate", dependencies: ["ptools", .product(name: "Lottie", package: "lottie-ios"), "PTCameraPermission", "SnapKit"], path: "PooToolsSource/HeartRate", swiftSettings: [.define("POOTOOLS_HEARTRATE")]),
+        .target(name: "PooToolsChinesePinyin", dependencies: ["ptools"], path: "PooToolsSource/Pinyin", swiftSettings: [.define("POOTOOLS_CHINESEPINYIN")]),
+        .target(name: "PooToolsCircle", dependencies: ["ptools"], path: "PooToolsSource/Circle", swiftSettings: [.define("POOTOOLS_CIRCLE")]),
+        .target(name: "PooToolsMessageKit", dependencies: ["ptools", "PToolsSymbols", "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsNetwork", "SnapKit"], path: "PooToolsSource/MessageKit", swiftSettings: [.define("POOTOOLS_MESSAGEKIT")]),
+        .target(name: "PooToolsSocketKit", dependencies: ["ptools", "PooToolsNetwork", "PToolsLogging"], path: "PooToolsSource/SocketKit", swiftSettings: [.define("POOTOOLS_SOCKETKIT")]),
+        .target(name: "PooToolsTipsView", dependencies: ["ptools", "PToolsOverlay"], path: "PooToolsSource/TipsView", swiftSettings: [.define("POOTOOLS_TIPSVIEW")]),
+        .target(name: "PooToolsPicker", dependencies: ["ptools", "PToolsCore", "SnapKit"], path: "PooToolsSource/Picker", swiftSettings: [.define("POOTOOLS_PICKER")]),
 
         // ==========================================
         // 调试工具模块 (DEBUG)
@@ -1212,13 +1251,13 @@ let package = Package(
             name: "PooToolsDEBUG",
             dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugStorageCore", "ptools", "PooToolsNetwork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
             path: "PooToolsSource",
-            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift"],
+            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift", "Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "Debug", "LocalConsole", "DevMask", "TouchInspector", "DEBUGLocation",
                 "DebugLibs", "DebugCrash", "DebugFile", "DebugColor",
                 "DebugRuler", "DebugPerformance", "DebugCategory", "DebugUserDefault", "DebugNetwork"
             ],
-            swiftSettings: [.define("POOTOOLS_DEBUG"), .define("POOTOOLS_COCOAPODS")]
+            swiftSettings: [.define("POOTOOLS_DEBUG")]
         ),
         // Runtime-neutral ownership and bounded metrics: independently buildable.
         // Console event delivery is a standalone Foundation-only target.
@@ -1282,6 +1321,7 @@ let package = Package(
         .target(
             name: "PToolsDebugNetworkCore",
             path: "PooToolsSource",
+            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "DebugNetwork/PTNetworkCaptureModels.swift",
                 "DebugNetwork/PTNetworkCaptureStore.swift",
@@ -1318,13 +1358,13 @@ let package = Package(
             name: "PooToolsDEBUGTrackingEyes",
             dependencies: ["ptools", "PooToolsDEBUG", "PTCameraPermission"],
             path: "PooToolsSource/WhereIsMyEye",
-            swiftSettings: [.define("POOTOOLS_DEBUGTRACKINGEYES"), .define("POOTOOLS_COCOAPODS")]
+            swiftSettings: [.define("POOTOOLS_DEBUGTRACKINGEYES")]
         ),
         .target(
             name: "PooToolsLaunchTimeProfiler",
             dependencies: ["ptools", "SnapKit"],
             path: "PooToolsSource/LaunchTimeProfiler",
-            swiftSettings: [.define("POOTOOLS_LAUNCHTIMEPROFILER"), .define("POOTOOLS_COCOAPODS")]
+            swiftSettings: [.define("POOTOOLS_LAUNCHTIMEPROFILER")]
         ),
 
         // English: Keep iOS-only quality targets for Core, UI, Network, list, navigation, media, and permission regression checks.

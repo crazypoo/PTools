@@ -25,7 +25,6 @@ REQUIRED_FILES = [
     "ROADMAP.md",
     "Package.swift",
     "Package.resolved",
-    "PooTools.podspec",
     "LICENSE",
     "Scripts/module_registry.json",
     "Scripts/dependency_freeze.json",
@@ -102,9 +101,9 @@ def main() -> int:
         if needle not in migration:
             failures.append(f"MIGRATION_6 missing {label}")
     for needle, label in [
-        ("179", "product snapshot"),
-        ("213", "target snapshot"),
-        ("42 / 42", "YD1688 mapping snapshot"),
+        ("174", "product snapshot"),
+        ("212", "target snapshot"),
+        ("39 / 39", "YD1688 mapping snapshot"),
         ("not_run", "consumer not-run semantics"),
     ]:
         if needle not in matrix:
@@ -143,12 +142,12 @@ def main() -> int:
             failures.append("dependency freeze has no decisions")
         if public_api_freeze.get("baseline") != "report/current/public_api.json":
             failures.append("public API freeze does not point to current report")
-        if len(manifest.get("products", [])) != 179 or len(manifest.get("targets", [])) != 213:
-            failures.append("one-pass SwiftPM manifest snapshot is not 179 products / 213 targets")
-        if len(product_imports) != 179 or len(fixture.get("products", [])) != 179:
-            failures.append("product/import fixture snapshot is not 179 entries")
-        if len(yd1688.get("entries", [])) != 42:
-            failures.append("YD1688 mapping snapshot is not 42 entries")
+        if len(manifest.get("products", [])) != 174 or len(manifest.get("targets", [])) != 212:
+            failures.append("one-pass SwiftPM manifest snapshot is not 174 products / 212 targets")
+        if len(product_imports) != 174 or len(fixture.get("products", [])) != 174:
+            failures.append("product/import fixture snapshot is not 174 entries")
+        if len(yd1688.get("entries", [])) != 39:
+            failures.append("YD1688 mapping snapshot is not 39 entries")
         if demo.get("failures") or demo.get("missing"):
             failures.append("Demo coverage report contains failures or missing modules")
 

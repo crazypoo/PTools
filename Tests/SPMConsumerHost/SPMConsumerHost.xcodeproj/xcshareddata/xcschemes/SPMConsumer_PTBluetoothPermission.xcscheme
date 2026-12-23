@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "70556F98C4C73B665FD2C35B"
+               BlueprintIdentifier = "8CEB6B1606B453C91B31B67B"
                BuildableName = "SPMConsumer_PTBluetoothPermission.app"
                BlueprintName = "SPMConsumer_PTBluetoothPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "70556F98C4C73B665FD2C35B"
+            BlueprintIdentifier = "8CEB6B1606B453C91B31B67B"
             BuildableName = "SPMConsumer_PTBluetoothPermission.app"
             BlueprintName = "SPMConsumer_PTBluetoothPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "70556F98C4C73B665FD2C35B"
+            BlueprintIdentifier = "8CEB6B1606B453C91B31B67B"
             BuildableName = "SPMConsumer_PTBluetoothPermission.app"
             BlueprintName = "SPMConsumer_PTBluetoothPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "70556F98C4C73B665FD2C35B"
+            BlueprintIdentifier = "8CEB6B1606B453C91B31B67B"
             BuildableName = "SPMConsumer_PTBluetoothPermission.app"
             BlueprintName = "SPMConsumer_PTBluetoothPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

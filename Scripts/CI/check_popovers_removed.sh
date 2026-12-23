@@ -8,7 +8,6 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 scan_paths=(
   "$repo_root/Package.swift"
-  "$repo_root/PooTools.podspec"
   "$repo_root/PooToolsSource"
   "$repo_root/Sources"
   "$repo_root/Tests"

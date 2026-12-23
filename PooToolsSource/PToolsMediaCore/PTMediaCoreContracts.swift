@@ -81,11 +81,6 @@ public struct PTMediaAsset: Hashable, Sendable {
     }
 }
 
-// English: Legacy image and video contracts stay SPM-only because CocoaPods already exposes same-module compatibility names from Core.
-// Español: Los contratos heredados de imagen y vídeo permanecen solo en SPM porque CocoaPods ya expone nombres compatibles del mismo módulo desde Core.
-// 中文：旧的图片和视频契约仅在 SPM 中保留，因为 CocoaPods 的 Core 已经暴露同模块兼容名称。
-#if !POOTOOLS_COCOAPODS
-
 // English: Image sources are transport-neutral and do not require UIKit or a concrete loader.
 // Español: Las fuentes de imagen son neutrales al transporte y no requieren UIKit ni un cargador concreto.
 // 中文：图片来源与传输实现无关，不依赖 UIKit 或具体加载器。
@@ -200,4 +195,3 @@ public protocol PTMediaCancellationToken: Sendable {
     var isCancelled: Bool { get }
     func cancel()
 }
-#endif

@@ -1122,7 +1122,7 @@
       "PTBluetoothPermission",
       "PTSiriPermission",
       "PTNotificationPermission",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSecurity",
       "PooToolsSearchBar",
@@ -1175,7 +1175,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsDEBUG",
       "PooToolsDEBUGTrackingEyes",
@@ -1376,17 +1375,6 @@
     }
   },
   {
-    "name": "PooToolsFlag",
-    "targets": [
-      "ptools"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
     "name": "PooToolsGuide",
     "targets": [
       "PooToolsGuide"
@@ -1434,17 +1422,6 @@
     "name": "PooToolsHud",
     "targets": [
       "PooToolsHud"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PooToolsIAP",
-    "targets": [
-      "PooToolsIAP"
     ],
     "type": {
       "library": [
@@ -1618,20 +1595,9 @@
     }
   },
   {
-    "name": "PooToolsNetWork",
-    "targets": [
-      "PooToolsNetWork"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
     "name": "PooToolsNetwork",
     "targets": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "type": {
       "library": [
@@ -1643,17 +1609,6 @@
     "name": "PooToolsNetworkSpeedTest",
     "targets": [
       "PooToolsNetworkSpeedTest"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PooToolsNotificationBanner",
-    "targets": [
-      "PooToolsBanner"
     ],
     "type": {
       "library": [
@@ -1951,17 +1906,6 @@
     "name": "PooToolsStepper",
     "targets": [
       "PooToolsStepper"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PooToolsTabbar",
-    "targets": [
-      "ptools"
     ],
     "type": {
       "library": [

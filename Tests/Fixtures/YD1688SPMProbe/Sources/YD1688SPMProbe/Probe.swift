@@ -1,5 +1,5 @@
-// This consumer imports every unique Swift module behind the 42 CocoaPods subspecs.
-// Product aliases share a module, so 42 products currently yield 39 module imports.
+// This consumer imports every unique Swift module behind the maintained product map.
+// Retired CocoaPods-only aliases are intentionally absent from the fixture.
 // Successful compilation checks public module visibility, not runtime behavior.
 import Foundation
 import PTCameraPermission
@@ -9,7 +9,6 @@ import PToolsAcknowledgements
 import PToolsAppIntents
 import PToolsDate
 import PToolsWebBridge
-import PooToolsBanner
 import PooToolsBioID
 import PooToolsCircle
 import PooToolsCodeView
@@ -43,5 +42,5 @@ import PooToolsWhatsNewsKit
 import ptools
 
 public enum YD1688SPMProbe {
-    public static let referencedPooToolsProducts = 42
+    public static let referencedPooToolsProducts = 39
 }

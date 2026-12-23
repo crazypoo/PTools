@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_spm_dependency_graph.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T03:02:04Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:39:34Z",
   "package": "ptools",
   "tools_version": {
     "_version": "6.0.0"
@@ -12,27 +12,37 @@
   ],
   "platforms": [
     {
-      "options": [],
+      "options": [
+
+      ],
       "platformName": "ios",
       "version": "17.0"
     },
     {
-      "options": [],
+      "options": [
+
+      ],
       "platformName": "macos",
       "version": "14.0"
     },
     {
-      "options": [],
+      "options": [
+
+      ],
       "platformName": "tvos",
       "version": "17.0"
     },
     {
-      "options": [],
+      "options": [
+
+      ],
       "platformName": "visionos",
       "version": "1.0"
     },
     {
-      "options": [],
+      "options": [
+
+      ],
       "platformName": "watchos",
       "version": "10.0"
     }
@@ -1173,7 +1183,6 @@
         "PooToolsHarbethKit",
         "PooToolsHeartRate",
         "PooToolsHud",
-        "PooToolsIAP",
         "PooToolsImageEditor",
         "PooToolsImagePicker",
         "PooToolsInput",
@@ -1189,7 +1198,7 @@
         "PooToolsMediaViewer",
         "PooToolsMessageKit",
         "PooToolsMotion",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PooToolsNetworkSpeedTest",
         "PooToolsOSSKitSpeech",
         "PooToolsPDF",
@@ -1470,17 +1479,6 @@
       ]
     },
     {
-      "name": "PooToolsIAP",
-      "type": {
-        "library": [
-          "automatic"
-        ]
-      },
-      "targets": [
-        "PooToolsIAP"
-      ]
-    },
-    {
       "name": "PooToolsImageEditor",
       "type": {
         "library": [
@@ -1646,17 +1644,6 @@
       ]
     },
     {
-      "name": "PooToolsNetWork",
-      "type": {
-        "library": [
-          "automatic"
-        ]
-      },
-      "targets": [
-        "PooToolsNetWork"
-      ]
-    },
-    {
       "name": "PooToolsNetwork",
       "type": {
         "library": [
@@ -1664,7 +1651,7 @@
         ]
       },
       "targets": [
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ]
     },
     {
@@ -2116,31 +2103,6 @@
     {
       "sourceControl": [
         {
-          "identity": "collectionviewpaginglayout",
-          "location": {
-            "remote": [
-              {
-                "urlString": "https://github.com/amirdew/CollectionViewPagingLayout.git"
-              }
-            ]
-          },
-          "productFilter": null,
-          "requirement": {
-            "exact": [
-              "1.1.0"
-            ]
-          },
-          "traits": [
-            {
-              "name": "default"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "sourceControl": [
-        {
           "identity": "cryptoswift",
           "location": {
             "remote": [
@@ -2495,8 +2457,12 @@
       "name": "PTAcknowledgementsGenerator",
       "type": "executable",
       "path": "Tools/PTAcknowledgementsGenerator",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAcknowledgementsCore",
@@ -2510,8 +2476,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -2527,8 +2497,12 @@
       "name": "PTBluetoothPermission",
       "type": "regular",
       "path": "PooToolsSource/BluetoothPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2542,17 +2516,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2575,8 +2545,12 @@
       "name": "PTCalendarPermission",
       "type": "regular",
       "path": "PooToolsSource/CalendarPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2590,17 +2564,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2623,8 +2593,12 @@
       "name": "PTCameraPermission",
       "type": "regular",
       "path": "PooToolsSource/CameraPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2638,17 +2612,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2671,8 +2641,12 @@
       "name": "PTContactsPermission",
       "type": "regular",
       "path": "PooToolsSource/ContactsPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2686,17 +2660,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2719,8 +2689,12 @@
       "name": "PTFaceIDPermission",
       "type": "regular",
       "path": "PooToolsSource/FaceIDPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2734,17 +2708,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2767,8 +2737,12 @@
       "name": "PTHealthPermission",
       "type": "regular",
       "path": "PooToolsSource/HealthPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2782,17 +2756,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2815,8 +2785,12 @@
       "name": "PTLocationPermission",
       "type": "regular",
       "path": "PooToolsSource/LocationPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2830,17 +2804,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2863,8 +2833,12 @@
       "name": "PTMediaPermission",
       "type": "regular",
       "path": "PooToolsSource/MeidaLibraryPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2878,17 +2852,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2911,8 +2881,12 @@
       "name": "PTMicPermission",
       "type": "regular",
       "path": "PooToolsSource/MicPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -2926,17 +2900,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -2959,8 +2929,12 @@
       "name": "PTModelBenchmark",
       "type": "executable",
       "path": "Benchmarks/PTModel/Runner",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModel",
@@ -2974,8 +2948,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -2991,8 +2969,12 @@
       "name": "PTModelLegacyKakaJSONFixture",
       "type": "executable",
       "path": "Fixtures/PTModelConsumers/KakaJSONLegacyApp",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelLegacyKakaJSON",
@@ -3021,15 +3003,23 @@
           }
         }
       ],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PTModelLegacySmartCodableFixture",
       "type": "executable",
       "path": "Fixtures/PTModelConsumers/SmartCodableLegacyApp",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelLegacySmartCodable",
@@ -3058,15 +3048,23 @@
           }
         }
       ],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PTModelMixedLegacyFixture",
       "type": "executable",
       "path": "Fixtures/PTModelConsumers/MixedLegacyApp",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelLegacyKakaJSON",
@@ -3091,16 +3089,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PTModelOnlyFixture",
       "type": "executable",
       "path": "Fixtures/PTModelConsumers/PTModelOnlyApp",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModel",
@@ -3114,16 +3122,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PTMotionPermission",
       "type": "regular",
       "path": "PooToolsSource/MotionPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3137,17 +3155,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3170,8 +3184,12 @@
       "name": "PTNotificationPermission",
       "type": "regular",
       "path": "PooToolsSource/NotificationPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3185,17 +3203,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3218,8 +3232,12 @@
       "name": "PTRemindersPermission",
       "type": "regular",
       "path": "PooToolsSource/RemindersPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3233,17 +3251,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3266,8 +3280,12 @@
       "name": "PTSiriPermission",
       "type": "regular",
       "path": "PooToolsSource/SiriPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3281,17 +3299,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3314,8 +3328,12 @@
       "name": "PTSpeechPermission",
       "type": "regular",
       "path": "PooToolsSource/SpeechPremission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3329,17 +3347,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3362,8 +3376,12 @@
       "name": "PTTrackingPermission",
       "type": "regular",
       "path": "PooToolsSource/TrackingPermission",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -3377,17 +3395,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -3410,8 +3424,12 @@
       "name": "PToolsAccessibility",
       "type": "regular",
       "path": "PooToolsSource/PToolsAccessibility",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -3425,8 +3443,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3442,8 +3464,12 @@
       "name": "PToolsAcknowledgements",
       "type": "regular",
       "path": "PooToolsSource/PToolsAcknowledgements",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAcknowledgementsCore",
@@ -3521,11 +3547,21 @@
       "name": "PToolsAcknowledgementsCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsAcknowledgementsCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3541,8 +3577,12 @@
       "name": "PToolsAcknowledgementsCoreTests",
       "type": "test",
       "path": "Tests/PToolsAcknowledgementsCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAcknowledgementsCore",
@@ -3556,8 +3596,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3573,11 +3617,21 @@
       "name": "PToolsActivities",
       "type": "regular",
       "path": "PooToolsSource/PToolsActivities",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3593,8 +3647,12 @@
       "name": "PToolsAdvancedTests",
       "type": "test",
       "path": "Tests/PToolsAdvancedTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsBluetooth",
@@ -3663,8 +3721,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3680,11 +3742,21 @@
       "name": "PToolsAppIntegrity",
       "type": "regular",
       "path": "PooToolsSource/PToolsAppIntegrity",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3700,8 +3772,12 @@
       "name": "PToolsAppIntents",
       "type": "regular",
       "path": "PooToolsSource/PToolsAppIntents",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsRouteCore",
@@ -3715,8 +3791,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3732,8 +3812,12 @@
       "name": "PToolsApplicationInfrastructureTests",
       "type": "test",
       "path": "Tests/PToolsApplicationInfrastructureTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAppIntegrity",
@@ -3923,8 +4007,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3940,11 +4028,21 @@
       "name": "PToolsApplicationLinks",
       "type": "regular",
       "path": "PooToolsSource/PToolsAppz",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -3968,8 +4066,12 @@
       "name": "PToolsAudio",
       "type": "regular",
       "path": "PooToolsSource/PToolsAudio",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTMicPermission",
@@ -3983,8 +4085,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4000,8 +4106,12 @@
       "name": "PToolsAuth",
       "type": "regular",
       "path": "PooToolsSource/PToolsAuth",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAuthCore",
@@ -4037,8 +4147,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4054,11 +4168,21 @@
       "name": "PToolsAuthCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsAuthCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4074,11 +4198,21 @@
       "name": "PToolsBackgroundTasks",
       "type": "regular",
       "path": "PooToolsSource/PToolsBackgroundTasks",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4094,8 +4228,12 @@
       "name": "PToolsBannerTests",
       "type": "test",
       "path": "Tests/PToolsBannerTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsBanner",
@@ -4109,19 +4247,35 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsBluetooth",
       "type": "regular",
       "path": "PooToolsSource/PToolsBluetooth",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4134,11 +4288,48 @@
       ]
     },
     {
+      "name": "PToolsBluetoothTests",
+      "type": "test",
+      "path": "Tests/PToolsBluetoothTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PToolsBluetooth",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsBluetooth",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
+    },
+    {
       "name": "PToolsCodeViewTests",
       "type": "test",
       "path": "Tests/PToolsCodeViewTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsCodeView",
@@ -4152,8 +4343,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4169,8 +4364,12 @@
       "name": "PToolsConfiguration",
       "type": "regular",
       "path": "PooToolsSource/PToolsConfiguration",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsStorage",
@@ -4195,8 +4394,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4212,11 +4415,21 @@
       "name": "PToolsConnectivity",
       "type": "regular",
       "path": "PooToolsSource/PToolsConnectivity",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4232,11 +4445,21 @@
       "name": "PToolsConstraintLayout",
       "type": "regular",
       "path": "PooToolsSource/PToolsConstraintLayout",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4252,8 +4475,12 @@
       "name": "PToolsContentState",
       "type": "regular",
       "path": "PooToolsSource/PToolsContentState",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAccessibility",
@@ -4313,7 +4540,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4329,11 +4558,21 @@
       "name": "PToolsCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4349,8 +4588,12 @@
       "name": "PToolsCoreTests",
       "type": "test",
       "path": "Tests/PooToolsCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -4375,16 +4618,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsDatabase",
       "type": "regular",
       "path": "PooToolsSource/PToolsDatabase",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDatabaseCore",
@@ -4398,8 +4651,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4423,11 +4680,21 @@
       "name": "PToolsDatabaseCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsDatabaseCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4443,11 +4710,21 @@
       "name": "PToolsDate",
       "type": "regular",
       "path": "PooToolsSource/PToolsDate",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4463,8 +4740,12 @@
       "name": "PToolsDateTests",
       "type": "test",
       "path": "Tests/PToolsDateTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDate",
@@ -4478,9 +4759,15 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsDebugConsoleCore",
@@ -4489,10 +4776,18 @@
       "sources": [
         "PTDebugEvents.swift"
       ],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4508,8 +4803,12 @@
       "name": "PToolsDebugConsoleCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugConsoleCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugConsoleCore",
@@ -4523,8 +4822,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4540,8 +4843,12 @@
       "name": "PToolsDebugConsoleUI",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugConsoleUI",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsOverlay",
@@ -4568,7 +4875,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4584,8 +4893,12 @@
       "name": "PToolsDebugCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugCore",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugConsoleCore",
@@ -4599,8 +4912,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4616,8 +4933,12 @@
       "name": "PToolsDebugCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugCore",
@@ -4642,8 +4963,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4659,8 +4984,12 @@
       "name": "PToolsDebugInspectorCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugInspectorCore",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsStudioProtocolCore",
@@ -4674,8 +5003,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4691,8 +5024,12 @@
       "name": "PToolsDebugInspectorCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugInspectorCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugInspectorCore",
@@ -4717,8 +5054,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4734,8 +5075,12 @@
       "name": "PToolsDebugInspectorLegacyUI",
       "type": "regular",
       "path": "PooToolsSource/Inspector",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -4806,7 +5151,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4822,11 +5169,21 @@
       "name": "PToolsDebugInspectorUI",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugInspectorUI",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4842,11 +5199,21 @@
       "name": "PToolsDebugInventoryCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugInventoryCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4862,8 +5229,12 @@
       "name": "PToolsDebugInventoryCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugInventoryCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugInventoryCore",
@@ -4877,8 +5248,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4894,11 +5269,21 @@
       "name": "PToolsDebugMetricsCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugMetricsCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4914,11 +5299,21 @@
       "name": "PToolsDebugMetricsUI",
       "type": "regular",
       "path": "PooToolsSource/PToolsDebugMetricsUI",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4939,10 +5334,18 @@
         "DebugNetwork/PTNetworkCaptureStore.swift",
         "DebugNetwork/PTNetworkRedactor.swift"
       ],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4958,8 +5361,12 @@
       "name": "PToolsDebugNetworkCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugNetworkCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugNetworkCore",
@@ -4973,8 +5380,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -4993,7 +5404,9 @@
       "sources": [
         "PTDebugInventory.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugInventoryCore",
@@ -5007,8 +5420,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5024,8 +5441,12 @@
       "name": "PToolsDebugStorageCoreTests",
       "type": "test",
       "path": "Tests/PToolsDebugStorageCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugStorageCore",
@@ -5039,8 +5460,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5056,8 +5481,12 @@
       "name": "PToolsDebugStudioBridge",
       "type": "regular",
       "path": "PooToolsSource/DebugStudioBridge",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugInspectorCore",
@@ -5126,8 +5555,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5143,8 +5576,12 @@
       "name": "PToolsDebugStudioBridgeTests",
       "type": "test",
       "path": "Tests/PToolsDebugStudioBridgeTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugStudioBridge",
@@ -5169,8 +5606,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5186,8 +5627,12 @@
       "name": "PToolsDebugTests",
       "type": "test",
       "path": "Tests/PToolsDebugTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDebugConsoleUI",
@@ -5234,8 +5679,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5251,8 +5700,12 @@
       "name": "PToolsDeepLink",
       "type": "regular",
       "path": "PooToolsSource/PToolsDeepLink",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsRouteCore",
@@ -5266,8 +5719,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5283,11 +5740,27 @@
       "name": "PToolsDevice",
       "type": "regular",
       "path": "PooToolsSource/PToolsDevice",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+        {
+          "path": "PrivacyInfo.xcprivacy",
+          "rule": {
+            "process": {
+            }
+          }
+        }
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5303,8 +5776,12 @@
       "name": "PToolsDeviceTests",
       "type": "test",
       "path": "Tests/PToolsDeviceTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDevice",
@@ -5318,16 +5795,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsDocuments",
       "type": "regular",
       "path": "PooToolsSource/PToolsDocuments",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsPDF",
@@ -5354,7 +5841,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5370,8 +5859,12 @@
       "name": "PToolsFeedback",
       "type": "regular",
       "path": "PooToolsSource/PToolsFeedback",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -5385,8 +5878,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5409,11 +5906,21 @@
         "Font/PTFontCatalog.swift",
         "PToolsFontCore/PTFontMetadata.swift"
       ],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsFontRuntimeTests",
@@ -5422,7 +5929,9 @@
       "sources": [
         "PTFontRuntimeTests.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsFontCatalogCore",
@@ -5447,9 +5956,15 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsFontTests",
@@ -5460,7 +5975,9 @@
         "PTFontCompatibilityTests.swift",
         "PTFontGeneratedConsistencyTests.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsFontCatalogCore",
@@ -5474,16 +5991,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsForm",
       "type": "regular",
       "path": "PooToolsSource/PToolsForm",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsAccessibility",
@@ -5514,6 +6041,17 @@
           "declaration": {
             "byName": [
               "PToolsCore",
+              null
+            ]
+          }
+        },
+        {
+          "name": "PToolsSymbols",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsSymbols",
               null
             ]
           }
@@ -5609,7 +6147,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5625,12 +6165,15 @@
       "name": "PToolsHTTPFilePortal",
       "type": "regular",
       "path": "PooToolsSource/PToolsHTTPFilePortal",
-      "sources": [],
+      "sources": [
+
+      ],
       "resources": [
         {
           "path": "Resources",
           "rule": {
-            "process": {}
+            "process": {
+            }
           }
         }
       ],
@@ -5647,8 +6190,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5664,11 +6211,21 @@
       "name": "PToolsHTTPServer",
       "type": "regular",
       "path": "PooToolsSource/PToolsHTTPServer",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5692,8 +6249,12 @@
       "name": "PToolsHTTPServerTests",
       "type": "test",
       "path": "Tests/PToolsHTTPServerTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsHTTPServer",
@@ -5707,8 +6268,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5724,8 +6289,12 @@
       "name": "PToolsListTests",
       "type": "test",
       "path": "Tests/PToolsListTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -5739,19 +6308,35 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsLogging",
       "type": "regular",
       "path": "PooToolsSource/PToolsLogging",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5767,8 +6352,12 @@
       "name": "PToolsLoggingTests",
       "type": "test",
       "path": "Tests/PToolsLoggingTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsLogging",
@@ -5782,16 +6371,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsMap",
       "type": "regular",
       "path": "PooToolsSource/PToolsMap",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsMapCore",
@@ -5805,8 +6404,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5822,11 +6425,21 @@
       "name": "PToolsMapCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsMapCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5842,8 +6455,12 @@
       "name": "PToolsMediaTests",
       "type": "test",
       "path": "Tests/PToolsMediaTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsImageEditor",
@@ -5879,16 +6496,59 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
+    },
+    {
+      "name": "PToolsMessageKitTests",
+      "type": "test",
+      "path": "Tests/PToolsMessageKitTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PooToolsMessageKit",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PooToolsMessageKit",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsModel",
       "type": "regular",
       "path": "PooToolsSource/PToolsModel",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelCore",
@@ -5913,8 +6573,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5930,11 +6594,21 @@
       "name": "PToolsModelCombine",
       "type": "regular",
       "path": "PooToolsSource/PToolsModelCombine",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5950,11 +6624,21 @@
       "name": "PToolsModelCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsModelCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -5973,8 +6657,12 @@
       "sources": [
         "PTLegacyKakaJSONAdapter.swift"
       ],
-      "resources": [],
-      "internal_dependencies": [],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
       "third_party_dependencies": [
         {
           "name": "KakaJSON",
@@ -5988,7 +6676,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6004,9 +6694,15 @@
       "name": "PToolsModelLegacySmartCodable",
       "type": "regular",
       "path": "PooToolsSource/PToolsModelLegacySmartCodable",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
       "third_party_dependencies": [
         {
           "name": "SmartCodable",
@@ -6020,7 +6716,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6039,8 +6737,12 @@
       "sources": [
         "PTModelMacros.swift"
       ],
-      "resources": [],
-      "internal_dependencies": [],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
       "third_party_dependencies": [
         {
           "name": "SwiftCompilerPlugin",
@@ -6095,15 +6797,23 @@
           }
         }
       ],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsModelTests",
       "type": "test",
       "path": "Tests/PToolsModelTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModel",
@@ -6154,7 +6864,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6170,8 +6882,12 @@
       "name": "PToolsModelUIKit",
       "type": "regular",
       "path": "PooToolsSource/PToolsModelUIKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelCore",
@@ -6185,8 +6901,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6202,8 +6922,12 @@
       "name": "PToolsNavigationTests",
       "type": "test",
       "path": "Tests/PToolsNavigationTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsSplitView",
@@ -6228,9 +6952,15 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsNetworkModelCore",
@@ -6241,7 +6971,9 @@
         "NetWork/PTNetworkResponseSelection.swift",
         "NetWorkModelCore/PTNetworkResponseSnapshot.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -6288,9 +7020,15 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsNetworkRuntimeTests",
@@ -6299,7 +7037,9 @@
       "sources": [
         "PTNetworkQualityTests.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -6324,12 +7064,12 @@
           }
         },
         {
-          "name": "PooToolsNetWork",
+          "name": "PooToolsNetwork",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PooToolsNetWork",
+              "PooToolsNetwork",
               null
             ]
           }
@@ -6348,8 +7088,12 @@
           }
         }
       ],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsNetworkTests",
@@ -6358,7 +7102,9 @@
       "sources": [
         "PTNetworkModelPathTests.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsModelCore",
@@ -6383,16 +7129,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsNotifications",
       "type": "regular",
       "path": "PooToolsSource/PToolsNotifications",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTNotificationPermission",
@@ -6417,8 +7173,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6434,8 +7194,12 @@
       "name": "PToolsObservability",
       "type": "regular",
       "path": "PooToolsSource/PToolsObservability",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsLogging",
@@ -6460,8 +7224,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6477,11 +7245,31 @@
       "name": "PToolsObservabilityCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsObservabilityCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PToolsCore",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsCore",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6497,8 +7285,12 @@
       "name": "PToolsOverlay",
       "type": "regular",
       "path": "PooToolsSource/Overlay",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -6534,17 +7326,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -6567,8 +7355,12 @@
       "name": "PToolsP2Tests",
       "type": "test",
       "path": "Tests/PToolsP2Tests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsActivities",
@@ -6692,8 +7484,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6709,11 +7505,21 @@
       "name": "PToolsPermissionCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsPermissionCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6729,8 +7535,12 @@
       "name": "PToolsPermissionTests",
       "type": "test",
       "path": "Tests/PToolsPermissionTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -6755,16 +7565,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsPermissionUI",
       "type": "regular",
       "path": "PooToolsSource/PToolsPermissionUI",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsPermissionCore",
@@ -6789,8 +7609,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6806,8 +7630,12 @@
       "name": "PToolsPhotoPickerTests",
       "type": "test",
       "path": "Tests/PToolsPhotoPickerTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsPhotoPicker",
@@ -6832,16 +7660,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsPlatformTests",
       "type": "test",
       "path": "Tests/PToolsPlatformTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsBackgroundTasks",
@@ -6921,8 +7759,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6938,8 +7780,12 @@
       "name": "PToolsRealtime",
       "type": "regular",
       "path": "PooToolsSource/PToolsRealtime",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsRealtimeCore",
@@ -6964,8 +7810,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -6981,11 +7831,21 @@
       "name": "PToolsRealtimeCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsRealtimeCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7001,8 +7861,12 @@
       "name": "PToolsRichTextTests",
       "type": "test",
       "path": "Tests/PToolsRichTextTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -7016,19 +7880,35 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsRouteCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsRouteCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7044,8 +7924,12 @@
       "name": "PToolsScrollBannerTests",
       "type": "test",
       "path": "Tests/PToolsScrollBannerTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsScrollBanner",
@@ -7059,16 +7943,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsSimulation",
       "type": "regular",
       "path": "PooToolsSource/PToolsSimulation",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsBluetooth",
@@ -7126,8 +8020,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7143,11 +8041,21 @@
       "name": "PToolsSimulationCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsSimulationCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7163,8 +8071,12 @@
       "name": "PToolsSocketKitTests",
       "type": "test",
       "path": "Tests/PToolsSocketKitTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsSocketKit",
@@ -7178,16 +8090,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsStorage",
       "type": "regular",
       "path": "PooToolsSource/PToolsStorage",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsStorageCore",
@@ -7212,8 +8134,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7229,11 +8155,21 @@
       "name": "PToolsStorageCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsStorageCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7249,11 +8185,21 @@
       "name": "PToolsStoreKit",
       "type": "regular",
       "path": "PooToolsSource/PToolsStoreKit",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7269,11 +8215,21 @@
       "name": "PToolsStudioProtocolCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsStudioProtocolCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7289,8 +8245,12 @@
       "name": "PToolsStudioProtocolCoreTests",
       "type": "test",
       "path": "Tests/PToolsStudioProtocolCoreTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsStudioProtocolCore",
@@ -7304,26 +8264,41 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsSymbols",
       "type": "regular",
       "path": "PooToolsSource/PToolsSymbols",
-      "sources": [],
+      "sources": [
+
+      ],
       "resources": [
         {
           "path": "Resources",
           "rule": {
-            "process": {}
+            "process": {
+            }
           }
         }
       ],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7339,8 +8314,12 @@
       "name": "PToolsSymbolsTests",
       "type": "test",
       "path": "Tests/PToolsSymbolsTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsSymbols",
@@ -7354,16 +8333,26 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsSync",
       "type": "regular",
       "path": "PooToolsSource/PToolsSync",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsConnectivity",
@@ -7410,8 +8399,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7427,11 +8420,21 @@
       "name": "PToolsSyncCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsSyncCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7447,8 +8450,12 @@
       "name": "PToolsTheme",
       "type": "regular",
       "path": "PooToolsSource/PToolsTheme",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -7462,8 +8469,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7479,8 +8490,12 @@
       "name": "PToolsTransfer",
       "type": "regular",
       "path": "PooToolsSource/PToolsTransfer",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsTransferCore",
@@ -7494,8 +8509,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7511,11 +8530,21 @@
       "name": "PToolsTransferCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsTransferCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7531,8 +8560,12 @@
       "name": "PToolsUIFoundation",
       "type": "regular",
       "path": "PooToolsSource/PToolsUIFoundation",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -7559,7 +8592,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7575,8 +8610,12 @@
       "name": "PToolsUIFoundationTests",
       "type": "test",
       "path": "Tests/PToolsUIFoundationTests",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsPagingControl",
@@ -7601,19 +8640,35 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": []
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
     },
     {
       "name": "PToolsVariantCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsVariantCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7629,8 +8684,12 @@
       "name": "PToolsWeb",
       "type": "regular",
       "path": "PooToolsSource/PToolsWeb",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsWebBridge",
@@ -7657,7 +8716,9 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7673,8 +8734,12 @@
       "name": "PToolsWebBridge",
       "type": "regular",
       "path": "PooToolsSource/PToolsWebBridge",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsWebCore",
@@ -7688,8 +8753,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7705,11 +8774,21 @@
       "name": "PToolsWebCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsWebCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7725,8 +8804,12 @@
       "name": "PToolsWidgetCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsWidgetCore",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDeepLink",
@@ -7773,8 +8856,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -7790,8 +8877,12 @@
       "name": "PooToolsBankCard",
       "type": "regular",
       "path": "PooToolsSource/BankCard",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -7805,21 +8896,17 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_BANKCARD"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -7830,8 +8917,12 @@
       "name": "PooToolsBanner",
       "type": "regular",
       "path": "PooToolsSource/Banner",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -7891,20 +8982,14 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_BANNER"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -7923,8 +9008,12 @@
       "name": "PooToolsBioID",
       "type": "regular",
       "path": "PooToolsSource/BioID",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTFaceIDPermission",
@@ -7960,29 +9049,17 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
-              "_0": "POOTOOLS_BILOGYID"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
               "_0": "POOTOOLS_BIOID"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -7993,8 +9070,12 @@
       "name": "PooToolsCalendar",
       "type": "regular",
       "path": "PooToolsSource/Calendar",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCalendarPermission",
@@ -8030,21 +9111,17 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CALENDAR"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8055,24 +9132,26 @@
       "name": "PooToolsCheckBox",
       "type": "regular",
       "path": "PooToolsSource/CheckBox",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CHECKBOX"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8083,31 +9162,32 @@
       "name": "PooToolsCheckDirtyWord",
       "type": "regular",
       "path": "PooToolsSource/CheckDirtyWord",
-      "sources": [],
+      "sources": [
+
+      ],
       "resources": [
         {
           "path": "Resource",
           "rule": {
-            "process": {}
+            "process": {
+            }
           }
         }
       ],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CHECKDIRTYWORD"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8118,8 +9198,12 @@
       "name": "PooToolsCheckUpdate",
       "type": "regular",
       "path": "PooToolsSource/CheckUpdate",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsHud",
@@ -8144,12 +9228,12 @@
           }
         },
         {
-          "name": "PooToolsNetWork",
+          "name": "PooToolsNetwork",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PooToolsNetWork",
+              "PooToolsNetwork",
               null
             ]
           }
@@ -8181,20 +9265,14 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CHECKUPDATE"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8205,8 +9283,12 @@
       "name": "PooToolsChinesePinyin",
       "type": "regular",
       "path": "PooToolsSource/Pinyin",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8220,21 +9302,17 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CHINESEPINYIN"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8245,8 +9323,12 @@
       "name": "PooToolsCircle",
       "type": "regular",
       "path": "PooToolsSource/Circle",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8260,21 +9342,17 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_CIRCLE"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"
@@ -8285,8 +9363,12 @@
       "name": "PooToolsCodeView",
       "type": "regular",
       "path": "PooToolsSource/CodeView",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8300,17 +9382,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8325,8 +9403,12 @@
       "name": "PooToolsContact",
       "type": "regular",
       "path": "PooToolsSource/Contact",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTContactsPermission",
@@ -8351,17 +9433,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8376,8 +9454,12 @@
       "name": "PooToolsCountry",
       "type": "regular",
       "path": "PooToolsSource/Country",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8391,17 +9473,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8416,8 +9494,12 @@
       "name": "PooToolsCustomerLabel",
       "type": "regular",
       "path": "PooToolsSource/Label",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8444,16 +9526,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8484,7 +9560,9 @@
         "LocalConsole",
         "TouchInspector"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsBackgroundTasks",
@@ -8663,12 +9741,12 @@
           }
         },
         {
-          "name": "PooToolsNetWork",
+          "name": "PooToolsNetwork",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PooToolsNetWork",
+              "PooToolsNetwork",
               null
             ]
           }
@@ -8731,16 +9809,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8755,8 +9827,12 @@
       "name": "PooToolsDEBUGTrackingEyes",
       "type": "regular",
       "path": "PooToolsSource/WhereIsMyEye",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -8792,17 +9868,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8817,8 +9889,12 @@
       "name": "PooToolsDataEncrypt",
       "type": "regular",
       "path": "PooToolsSource/AESAndDES",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -8845,16 +9921,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8873,7 +9943,9 @@
         "C7Collector/PTFilterCameraViewController.swift",
         "FilterCamera/PTFilterCameraCompatibility.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -8955,16 +10027,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -8979,8 +10045,12 @@
       "name": "PooToolsGuide",
       "type": "regular",
       "path": "PooToolsSource/Guide",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsPageControl",
@@ -9018,16 +10088,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9042,8 +10106,12 @@
       "name": "PooToolsHandSign",
       "type": "regular",
       "path": "PooToolsSource/SignView",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9070,16 +10138,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9106,7 +10168,9 @@
         "PTHarBethFilter.swift",
         "PTTakePictureReviewer.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -9199,16 +10263,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9223,8 +10281,12 @@
       "name": "PooToolsHeartRate",
       "type": "regular",
       "path": "PooToolsSource/HeartRate",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -9275,16 +10337,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9299,8 +10355,12 @@
       "name": "PooToolsHud",
       "type": "regular",
       "path": "PooToolsSource/Hud",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsProgressBar",
@@ -9338,16 +10398,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9359,51 +10413,15 @@
       ]
     },
     {
-      "name": "PooToolsIAP",
-      "type": "regular",
-      "path": "PooToolsSource/IAP",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [
-        {
-          "name": "ptools",
-          "kind": "internal",
-          "package": null,
-          "declaration": {
-            "byName": [
-              "ptools",
-              null
-            ]
-          }
-        }
-      ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_IAP"
-            }
-          },
-          "tool": "swift"
-        }
-      ]
-    },
-    {
       "name": "PooToolsImageEditor",
       "type": "regular",
       "path": "PooToolsSource/ImageEditor",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -9496,16 +10514,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9520,8 +10532,12 @@
       "name": "PooToolsImagePicker",
       "type": "regular",
       "path": "PooToolsSource/ImagePicker",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -9559,16 +10575,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9583,8 +10593,12 @@
       "name": "PooToolsInput",
       "type": "regular",
       "path": "PooToolsSource/Input",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -9644,16 +10658,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9668,8 +10676,12 @@
       "name": "PooToolsInstructions",
       "type": "regular",
       "path": "PooToolsSource/Instructions",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsOverlay",
@@ -9696,16 +10708,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9728,20 +10734,32 @@
       "name": "PooToolsKeyChain",
       "type": "regular",
       "path": "PooToolsSource/KeyChain",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
-      "swift_settings": [
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
         {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
+          "name": "ptools",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "ptools",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
         {
           "kind": {
             "define": {
@@ -9756,8 +10774,12 @@
       "name": "PooToolsKeyboard",
       "type": "regular",
       "path": "PooToolsSource/Keyboard",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9784,16 +10806,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9808,8 +10824,12 @@
       "name": "PooToolsLaunchTimeProfiler",
       "type": "regular",
       "path": "PooToolsSource/LaunchTimeProfiler",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9836,16 +10856,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9860,8 +10874,12 @@
       "name": "PooToolsLayout",
       "type": "regular",
       "path": "PooToolsSource/Layout",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9876,28 +10894,12 @@
         }
       ],
       "third_party_dependencies": [
-        {
-          "name": "CollectionViewPagingLayout",
-          "kind": "third_party",
-          "package": null,
-          "declaration": {
-            "byName": [
-              "CollectionViewPagingLayout",
-              null
-            ]
-          }
-        }
+
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9912,8 +10914,12 @@
       "name": "PooToolsLivePhoto",
       "type": "regular",
       "path": "PooToolsSource/LivePhoto",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9927,17 +10933,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -9952,8 +10954,12 @@
       "name": "PooToolsLoading",
       "type": "regular",
       "path": "PooToolsSource/Loading",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -9980,16 +10986,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10004,8 +11004,12 @@
       "name": "PooToolsLocation",
       "type": "regular",
       "path": "PooToolsSource/Location",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTLocationPermission",
@@ -10052,17 +11056,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10077,11 +11077,21 @@
       "name": "PooToolsMediaCore",
       "type": "regular",
       "path": "PooToolsSource/PToolsMediaCore",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -10097,8 +11107,12 @@
       "name": "PooToolsMediaViewer",
       "type": "regular",
       "path": "PooToolsSource/MediaViewer",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -10180,16 +11194,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10204,8 +11212,12 @@
       "name": "PooToolsMessageKit",
       "type": "regular",
       "path": "PooToolsSource/MessageKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsSymbols",
@@ -10230,12 +11242,12 @@
           }
         },
         {
-          "name": "PooToolsNetWork",
+          "name": "PooToolsNetwork",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PooToolsNetWork",
+              "PooToolsNetwork",
               null
             ]
           }
@@ -10276,16 +11288,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10300,8 +11306,12 @@
       "name": "PooToolsMotion",
       "type": "regular",
       "path": "PooToolsSource/Motion",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTMotionPermission",
@@ -10326,17 +11336,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10348,7 +11354,40 @@
       ]
     },
     {
-      "name": "PooToolsNetWork",
+      "name": "PooToolsMotionTests",
+      "type": "test",
+      "path": "Tests/PooToolsMotionTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PooToolsMotion",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PooToolsMotion",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
+    },
+    {
+      "name": "PooToolsNetwork",
       "type": "regular",
       "path": "PooToolsSource/NetWork",
       "sources": [
@@ -10364,7 +11403,9 @@
         "NetworkUploads.swift",
         "PTNetworkArchitecture.swift"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsConnectivity",
@@ -10479,16 +11520,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10503,8 +11538,12 @@
       "name": "PooToolsNetworkSpeedTest",
       "type": "regular",
       "path": "PooToolsSource/NetworkSpeedTest",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -10518,17 +11557,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10543,8 +11578,12 @@
       "name": "PooToolsOSSKitSpeech",
       "type": "regular",
       "path": "PooToolsSource/OSSKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTSpeechPermission",
@@ -10569,17 +11608,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10594,8 +11629,12 @@
       "name": "PooToolsPDF",
       "type": "regular",
       "path": "PooToolsSource/PDF",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -10622,16 +11661,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10646,8 +11679,12 @@
       "name": "PooToolsPageControl",
       "type": "regular",
       "path": "PooToolsSource/PageControl",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -10672,17 +11709,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10697,8 +11730,12 @@
       "name": "PooToolsPagingControl",
       "type": "regular",
       "path": "PooToolsSource/SegmentControl",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -10725,16 +11762,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10749,20 +11780,22 @@
       "name": "PooToolsPhoneInfo",
       "type": "regular",
       "path": "PooToolsSource/PhoneInfo",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10780,7 +11813,9 @@
       "sources": [
         "PhotoPicker"
       ],
-      "resources": [],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -10884,16 +11919,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10908,8 +11937,12 @@
       "name": "PooToolsPicker",
       "type": "regular",
       "path": "PooToolsSource/Picker",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -10947,16 +11980,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -10971,8 +11998,12 @@
       "name": "PooToolsPing",
       "type": "regular",
       "path": "PooToolsSource/Ping",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -10999,16 +12030,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11023,8 +12048,12 @@
       "name": "PooToolsPopover",
       "type": "regular",
       "path": "PooToolsSource/Popover",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -11060,17 +12089,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11093,8 +12118,12 @@
       "name": "PooToolsProgressBar",
       "type": "regular",
       "path": "PooToolsSource/ProgressBar",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11121,16 +12150,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11145,8 +12168,12 @@
       "name": "PooToolsRateView",
       "type": "regular",
       "path": "PooToolsSource/RateView",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11173,16 +12200,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11197,8 +12218,12 @@
       "name": "PooToolsRouter",
       "type": "regular",
       "path": "PooToolsSource/Router",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsDeepLink",
@@ -11234,17 +12259,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11259,8 +12280,12 @@
       "name": "PooToolsSVG",
       "type": "regular",
       "path": "PooToolsSource/KingfisherSVG",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11298,16 +12323,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11322,8 +12341,12 @@
       "name": "PooToolsScanQRCode",
       "type": "regular",
       "path": "PooToolsSource/QRCodeScan",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTCameraPermission",
@@ -11394,16 +12417,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11418,8 +12435,12 @@
       "name": "PooToolsScrollBanner",
       "type": "regular",
       "path": "PooToolsSource/ScrollBanner",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -11468,16 +12489,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11492,8 +12507,12 @@
       "name": "PooToolsSearch",
       "type": "regular",
       "path": "PooToolsSource/Search",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -11553,16 +12572,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11577,8 +12590,12 @@
       "name": "PooToolsSearchBar",
       "type": "regular",
       "path": "PooToolsSource/SearchBar",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11592,17 +12609,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11617,20 +12630,22 @@
       "name": "PooToolsSecurity",
       "type": "regular",
       "path": "PooToolsSource/Security",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11645,8 +12660,12 @@
       "name": "PooToolsSegmented",
       "type": "regular",
       "path": "PooToolsSource/Segmented",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11673,16 +12692,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11697,8 +12710,12 @@
       "name": "PooToolsShare",
       "type": "regular",
       "path": "PooToolsSource/Share",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PooToolsCustomerLabel",
@@ -11736,16 +12753,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11760,9 +12771,15 @@
       "name": "PooToolsSlider",
       "type": "regular",
       "path": "PooToolsSource/Slider",
-      "sources": [],
-      "resources": [],
-      "internal_dependencies": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
       "third_party_dependencies": [
         {
           "name": "SnapKit",
@@ -11776,16 +12793,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11800,8 +12811,12 @@
       "name": "PooToolsSmartScreenshot",
       "type": "regular",
       "path": "PooToolsSource/ScreenShot",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11815,17 +12830,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11840,8 +12851,12 @@
       "name": "PooToolsSocketKit",
       "type": "regular",
       "path": "PooToolsSource/SocketKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsLogging",
@@ -11855,12 +12870,12 @@
           }
         },
         {
-          "name": "PooToolsNetWork",
+          "name": "PooToolsNetwork",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PooToolsNetWork",
+              "PooToolsNetwork",
               null
             ]
           }
@@ -11877,17 +12892,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11902,8 +12913,12 @@
       "name": "PooToolsSpeedPanel",
       "type": "regular",
       "path": "PooToolsSource/SpeedPanel",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11917,17 +12932,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -11942,8 +12953,12 @@
       "name": "PooToolsSplitView",
       "type": "regular",
       "path": "PooToolsSource/SplitView",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -11957,8 +12972,12 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
@@ -11974,8 +12993,12 @@
       "name": "PooToolsStepCount",
       "type": "regular",
       "path": "PooToolsSource/HealthKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PTHealthPermission",
@@ -12000,17 +13023,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12025,8 +13044,12 @@
       "name": "PooToolsStepper",
       "type": "regular",
       "path": "PooToolsSource/Stepper",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -12053,16 +13076,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12077,8 +13094,12 @@
       "name": "PooToolsTelephony",
       "type": "regular",
       "path": "PooToolsSource/CallMessageMail",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -12092,17 +13113,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12117,8 +13134,12 @@
       "name": "PooToolsTipsView",
       "type": "regular",
       "path": "PooToolsSource/TipsView",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsOverlay",
@@ -12143,17 +13164,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12168,8 +13185,12 @@
       "name": "PooToolsVideoEditor",
       "type": "regular",
       "path": "PooToolsSource/VideoEditor",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsCore",
@@ -12273,16 +13294,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12297,8 +13312,12 @@
       "name": "PooToolsVision",
       "type": "regular",
       "path": "PooToolsSource/Vision",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -12312,17 +13331,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12337,8 +13352,12 @@
       "name": "PooToolsWebKit",
       "type": "regular",
       "path": "PooToolsSource/WebKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -12352,17 +13371,13 @@
           }
         }
       ],
-      "third_party_dependencies": [],
-      "unknown_dependencies": [],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12385,8 +13400,12 @@
       "name": "PooToolsWhatsNewsKit",
       "type": "regular",
       "path": "PooToolsSource/WhatsNewsKit",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "PToolsUIFoundation",
@@ -12424,16 +13443,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12448,8 +13461,12 @@
       "name": "PooToolsiOS17Tips",
       "type": "regular",
       "path": "PooToolsSource/iOS17Tips",
-      "sources": [],
-      "resources": [],
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
       "internal_dependencies": [
         {
           "name": "ptools",
@@ -12476,16 +13493,10 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool": "swift"
-        },
         {
           "kind": {
             "define": {
@@ -12536,7 +13547,8 @@
         {
           "path": "Resource",
           "rule": {
-            "process": {}
+            "process": {
+            }
           }
         }
       ],
@@ -12713,20 +13725,14 @@
           }
         }
       ],
-      "unknown_dependencies": [],
+      "unknown_dependencies": [
+
+      ],
       "swift_settings": [
         {
           "kind": {
             "define": {
               "_0": "POOTOOLS_APPLICATION_LINKS"
-            }
-          },
-          "tool": "swift"
-        },
-        {
-          "kind": {
-            "define": {
-              "_0": "POOTOOLS_COCOAPODS"
             }
           },
           "tool": "swift"

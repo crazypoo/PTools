@@ -5768,28 +5768,28 @@ PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,60,public init(direct
 PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,64,public func data(for key: String) async throws -> Data? {
 PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,74,"public func set(_ data: Data, for key: String) async throws {"
 PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,87,public func removeValue(for key: String) async throws {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,122,public actor PTKeychainStorage: PTStorageBackend {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,125,public init(service: String) {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,129,public func data(for key: String) async throws -> Data? {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,136,"public func set(_ data: Data, for key: String) async throws {"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,146,public func removeValue(for key: String) async throws {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,160,public typealias PTKeychainStorageAdapter = PTKeychainStorage
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,162,public actor PTCompositeStorage: PTStorageBackend {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,166,"public init(primary: any PTStorageBackend,"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,172,public func data(for key: String) async throws -> Data? {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,177,"public func set(_ data: Data, for key: String) async throws {"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,181,public func removeValue(for key: String) async throws {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,187,public actor PTStorage {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,189,public let namespace: PTStorageNamespace
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,192,"public init(namespace: PTStorageNamespace,"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,198,public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,207,"public func set<Value: Codable & Sendable>(_ value: Value,"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,218,public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,222,public func data(for key: String) async throws -> Data? {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,226,"public func set(_ data: Data, for key: String) async throws {"
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,231,public func remove(for key: String) async throws {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,236,public func values(for key: String) async throws -> AsyncStream<Data?> {
-PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,248,"public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,121,public actor PTKeychainStorage: PTStorageBackend {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,125,"public init(service: String, accessGroup: String? = nil) {"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,130,public func data(for key: String) async throws -> Data? {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,148,"public func set(_ data: Data, for key: String) async throws {"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,156,public func removeValue(for key: String) async throws {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,174,public typealias PTKeychainStorageAdapter = PTKeychainStorage
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,176,public actor PTCompositeStorage: PTStorageBackend {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,180,"public init(primary: any PTStorageBackend,"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,186,public func data(for key: String) async throws -> Data? {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,191,"public func set(_ data: Data, for key: String) async throws {"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,195,public func removeValue(for key: String) async throws {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,201,public actor PTStorage {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,203,public let namespace: PTStorageNamespace
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,206,"public init(namespace: PTStorageNamespace,"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,212,public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,221,"public func set<Value: Codable & Sendable>(_ value: Value,"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,232,public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,236,public func data(for key: String) async throws -> Data? {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,240,"public func set(_ data: Data, for key: String) async throws {"
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,245,public func remove(for key: String) async throws {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,250,public func values(for key: String) async throws -> AsyncStream<Data?> {
+PToolsStorage,PooToolsSource/PToolsStorage/PTStorage.swift,262,"public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {"
 PToolsStorageCore,PooToolsSource/PToolsStorageCore/PTStorageCore.swift,7,"public struct PTStorageKey<Value: Codable & Sendable>: Hashable, Sendable {"
 PToolsStorageCore,PooToolsSource/PToolsStorageCore/PTStorageCore.swift,8,public let rawValue: String
 PToolsStorageCore,PooToolsSource/PToolsStorageCore/PTStorageCore.swift,10,public init(_ rawValue: String) {
@@ -7656,28 +7656,28 @@ PooToolsDEBUGTrackingEyes,PooToolsSource/WhereIsMyEye/PTFaceEye.swift,74,public 
 PooToolsDEBUGTrackingEyes,PooToolsSource/WhereIsMyEye/PTFaceEye.swift,78,public func didChange(lookAtPoint: CGPoint) {
 PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,23,public enum PTEncryptionError: LocalizedError {
 PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,31,public var errorDescription: String? {
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,44,public class PTDataEncryption {
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,52,"public static func rsaPrivateAndPublicKey(groupIdentifier: String = ""com.pt.rsa.private"","
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,105,"public static func aesEncryption(data: Data, key: String, iv: String) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,118,"public static func aesDecrypt(data: Data, key: String, iv: String) throws -> Data {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,130,"public static func aesECBEncryption(data: Data, key: String) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,141,"public static func aesECBDecrypt(data: Data, key: String) throws -> Data {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,153,"public static func aesGCMEncrypt(data: Data, keyString: String) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,162,"public static func aesGCMDecrypt(base64String: String, keyString: String) throws -> Data {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,172,"public static func desCrypt(operation: CCOperation, key: String, dataString: String) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,197,public static func stripPEMHeaders(pemString: String) -> String {
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,207,public static func publicKeyFromString(_ publicKeyString: String) -> SecKey? {
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,224,"public static func encryptWithRSA(plainText: String, publicKey: SecKey) throws -> Data {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,241,"public static func decryptWithRSA(encryptedData: Data, privateKey: SecKey) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,271,"public static func aesGCMEncryptForJava(data: Data, keyString: String, ivString: String) throws -> String {"
-PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,296,"public static func aesGCMDecryptFromJava(base64String: String, keyString: String, ivString: String) throws -> Data {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,51,public class PTDataEncryption {
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,59,"public static func rsaPrivateAndPublicKey(groupIdentifier: String = ""com.pt.rsa.private"","
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,112,"public static func aesEncryption(data: Data, key: String, iv: String) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,125,"public static func aesDecrypt(data: Data, key: String, iv: String) throws -> Data {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,137,"public static func aesECBEncryption(data: Data, key: String) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,148,"public static func aesECBDecrypt(data: Data, key: String) throws -> Data {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,160,"public static func aesGCMEncrypt(data: Data, keyString: String) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,169,"public static func aesGCMDecrypt(base64String: String, keyString: String) throws -> Data {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,179,"public static func desCrypt(operation: CCOperation, key: String, dataString: String) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,204,public static func stripPEMHeaders(pemString: String) -> String {
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,214,public static func publicKeyFromString(_ publicKeyString: String) -> SecKey? {
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,231,"public static func encryptWithRSA(plainText: String, publicKey: SecKey) throws -> Data {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,248,"public static func decryptWithRSA(encryptedData: Data, privateKey: SecKey) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,278,"public static func aesGCMEncryptForJava(data: Data, keyString: String, ivString: String) throws -> String {"
+PooToolsDataEncrypt,PooToolsSource/AESAndDES/PTDataEncryption.swift,303,"public static func aesGCMDecryptFromJava(base64String: String, keyString: String, ivString: String) throws -> Data {"
 PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,31,public class PTFilterCameraViewController: PTBaseViewController {
 PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,33,public var onlyCamera:Bool = true
 PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,34,public var useThisImageHandler:((UIImage) -> Void)?
 PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,35,public var mediaLibDismissCallback:PTActionTask? = nil
-PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,743,"public func preview(_ collector: C7Collector, fliter image: C7Image) {"
-PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,749,"public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {"
-PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,762,"public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
+PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,746,"public func preview(_ collector: C7Collector, fliter image: C7Image) {"
+PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,752,"public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {"
+PooToolsFilterCamera,PooToolsSource/C7Collector/PTFilterCameraViewController.swift,765,"public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
 PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,18,public enum PTGuidePageControlSelection {
 PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,22,public enum PTGuidePageControlOption {
 PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,32,public class PTGuidePageModel: NSObject {
@@ -7762,37 +7762,40 @@ PooToolsHarbethKit,PooToolsSource/C7Collector/C7Collector.swift,60,public var au
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7Collector.swift,76,open func setupInit() {
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,31,public final class C7CollectorCamera: C7Collector {
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,33,public var shotImageCallback: ((UIImage) -> Void)!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,38,public var largeCircleView: UIView!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,40,public var smallCircleView: UIView!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,42,public var borderLayer: CAShapeLayer!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,43,public var focusCursorView: UIImageView!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,44,public var isAdjustingFocusPoint = false
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,46,public var recordLongGes: UILongPressGestureRecognizer?
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,49,public var isTakingPicture = false
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,56,public var animateLayer: CAShapeLayer!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,61,"public let sessionQueue = DispatchQueue(label: ""camera.session.collector.metal"")"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,64,public var deviceInput: AVCaptureDeviceInput?
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,66,public var movieFileOutput: AVCaptureMovieFileOutput?
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,96,public var showedImageView:UIImageView!
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,97,public var haveRecordVideo:PTActionTask? = nil
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,98,public var avPlayer:C7CollectorVideo?
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,99,public var savedVideo:PTActionTask? = nil
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,205,public func takePicture(flashBtn:UIButton) {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,242,public func changeCamera(handle:PTActionTask?) {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,327,public func startRecord() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,394,public func setVideoZoomFactor(_ zoomFactor: CGFloat) {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,407,public func finishRecord() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,425,public func startRunning() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,434,public func stopRunning() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,457,"public func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,460,"public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?, previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?, resolvedSettings: AVCaptureResolvedPhotoSettings, bracketSettings: AVCaptureBracketedStillImageSettings?, error: Error?) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,463,"public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,476,"public func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection]) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,500,"public func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,609,public func saveVideoToAlbum() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,643,public func resetCameraView() {
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,724,"public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
-PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,736,"public func preview(_ collector: C7Collector, fliter image: C7Image) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,39,public let cameraConfig: C7CameraConfig
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,40,public let filterConfig: PTCameraFilterConfig
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,42,public var largeCircleView: UIView!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,44,public var smallCircleView: UIView!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,46,public var borderLayer: CAShapeLayer!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,47,public var focusCursorView: UIImageView!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,48,public var isAdjustingFocusPoint = false
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,50,public var recordLongGes: UILongPressGestureRecognizer?
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,53,public var isTakingPicture = false
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,60,public var animateLayer: CAShapeLayer!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,65,"public let sessionQueue = DispatchQueue(label: ""camera.session.collector.metal"")"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,68,public var deviceInput: AVCaptureDeviceInput?
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,70,public var movieFileOutput: AVCaptureMovieFileOutput?
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,100,public var showedImageView:UIImageView!
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,101,public var haveRecordVideo:PTActionTask? = nil
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,102,public var avPlayer:C7CollectorVideo?
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,103,public var savedVideo:PTActionTask? = nil
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,111,"public init(delegate: C7CollectorImageDelegate,"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,223,public func takePicture(flashBtn:UIButton) {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,260,public func changeCamera(handle:PTActionTask?) {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,345,public func startRecord() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,412,public func setVideoZoomFactor(_ zoomFactor: CGFloat) {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,425,public func finishRecord() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,443,public func startRunning() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,452,public func stopRunning() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,475,"public func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,478,"public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?, previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?, resolvedSettings: AVCaptureResolvedPhotoSettings, bracketSettings: AVCaptureBracketedStillImageSettings?, error: Error?) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,481,"public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,494,"public func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection]) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,518,"public func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,627,public func saveVideoToAlbum() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,661,public func resetCameraView() {
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,742,"public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
+PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorCamera.swift,754,"public func preview(_ collector: C7Collector, fliter image: C7Image) {"
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorVideo.swift,13,public final class C7CollectorVideo: C7Collector {
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorVideo.swift,15,public var player: AVPlayer!
 PooToolsHarbethKit,PooToolsSource/C7Collector/C7CollectorVideo.swift,39,public func play() {
@@ -7806,30 +7809,32 @@ PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,53,publ
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,57,public var minRecordDuration: PTCameraFilterConfig.Second {
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,68,public var maxRecordDuration: PTCameraFilterConfig.Second {
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,78,public var videoExportType: PTCameraFilterConfig.VideoExportType = .mov
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,133,public var videoCodecType: AVVideoCodecType {
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,143,public var selectBtnAnimationDuration: CFTimeInterval = 0.5
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,146,public var focusMode: PTCameraFilterConfig.FocusMode = .continuousAutoFocus
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,148,public var avFocusMode: AVCaptureDevice.FocusMode {
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,162,public var exposureMode: PTCameraFilterConfig.ExposureMode = .continuousAutoExposure
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,164,public var avFocusMode: AVCaptureDevice.ExposureMode {
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,189,open var onlyCamera:Bool = false
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,192,"open var focusImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,195,open var switchCameraImage:UIImage = UIImage(.camera)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,196,open var switchCameraImageSelected:UIImage = UIImage(.camera.fill)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,199,open var flashImage:UIImage = UIImage(.flashlight.offFill)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,200,open var flashImageSelected:UIImage = UIImage(.flashlight.onFill)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,202,"open var backImage:UIImage = ""❌"".emojiToImage(emojiFont: .appfont(size: 20))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,204,open var filtersImage:UIImage = UIImage(.square.andArrowUp)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,205,open var filtersImageSelected:UIImage = UIImage(.square.andArrowUpFill)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,207,"open var reloadCameraImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,208,"open var outputVideImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,209,open var recordingLineColor:DynamicColor = .randomColor
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,211,"open var reviewImageBack:UIImage = ""❌"".emojiToImage(emojiFont: .appfont(size: 20))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,212,"open var reviewImageUse:UIImage = ""✅"".emojiToImage(emojiFont: .appfont(size: 20))"
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,213,open var reviewImageEdit:UIImage = UIImage(.pencil)
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,217,public var filters: [PTHarBethFilter] {
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,232,public var allowTakePhoto: Bool {
-PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,243,public var allowRecordVideo: Bool {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,134,public func makeVideoExportFilePath(format: String? = nil) -> String {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,141,public var videoCodecType: AVVideoCodecType {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,151,public var selectBtnAnimationDuration: CFTimeInterval = 0.5
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,154,public var focusMode: PTCameraFilterConfig.FocusMode = .continuousAutoFocus
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,156,public var avFocusMode: AVCaptureDevice.FocusMode {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,170,public var exposureMode: PTCameraFilterConfig.ExposureMode = .continuousAutoExposure
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,172,public var avFocusMode: AVCaptureDevice.ExposureMode {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,197,open var onlyCamera:Bool = false
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,200,"open var focusImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,203,open var switchCameraImage:UIImage = UIImage(.camera)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,204,open var switchCameraImageSelected:UIImage = UIImage(.camera.fill)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,207,open var flashImage:UIImage = UIImage(.flashlight.offFill)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,208,open var flashImageSelected:UIImage = UIImage(.flashlight.onFill)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,210,"open var backImage:UIImage = ""❌"".emojiToImage(emojiFont: .appfont(size: 20))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,212,open var filtersImage:UIImage = UIImage(.square.andArrowUp)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,213,open var filtersImageSelected:UIImage = UIImage(.square.andArrowUpFill)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,215,"open var reloadCameraImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,216,"open var outputVideImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,217,open var recordingLineColor:DynamicColor = .randomColor
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,219,"open var reviewImageBack:UIImage = ""❌"".emojiToImage(emojiFont: .appfont(size: 20))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,220,"open var reviewImageUse:UIImage = ""✅"".emojiToImage(emojiFont: .appfont(size: 20))"
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,221,open var reviewImageEdit:UIImage = UIImage(.pencil)
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,225,public var filters: [PTHarBethFilter] {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,240,public var allowTakePhoto: Bool {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,251,public var allowRecordVideo: Bool {
+PooToolsHarbethKit,PooToolsSource/C7Collector/PTCameraFilterConfig.swift,270,"public func mergeVideos(fileUrls: [URL], completion: @escaping @Sendable (URL?, Error?) -> Void) {"
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTFilterImageCell.swift,23,public class PTFilterImageCell: PTBaseNormalCell {
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTFilterImageCell.swift,24,"public static let ID = ""PTFilterImageCell"""
 PooToolsHarbethKit,PooToolsSource/C7Collector/PTHarBethFilter.swift,20,public typealias PTFilterApplierType = (_ image: UIImage) -> UIImage
@@ -7915,25 +7920,6 @@ PooToolsHud,PooToolsSource/Hud/PTProgressHUD.swift,394,"public static func hide(
 PooToolsHud,PooToolsSource/Hud/PTProgressHUD.swift,404,"public func hide(animated: Bool, afterDelay delay: TimeInterval) {"
 PooToolsHud,PooToolsSource/Hud/PTProgressHUD.swift,418,public func show(animated: Bool) {
 PooToolsHud,PooToolsSource/Hud/PTProgressHUD.swift,469,public func hide(animated: Bool) {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,20,public typealias ProductsCompletionBlock = ([SKProduct]) -> Void
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,21,public typealias PurchaseCompletionBlock = (SKPaymentTransaction?) -> Void
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,22,public typealias IAPErrorBlock = (Error) -> Void
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,29,"public class PTIAPManager: NSObject, @MainActor SKProductsRequestDelegate, @MainActor SKPaymentTransactionObserver {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,31,public static let shared = PTIAPManager()
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,66,public func start() {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,73,public func stop() {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,85,public func invalidate() {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,111,public func hasPurchased(_ productID: String) -> Bool {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,125,"public func getProducts(forIds productIds: [String], completion: @escaping ProductsCompletionBlock) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,158,"public func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,170,public func restorePurchases() {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,174,"public func restorePurchases(completion: PTActionTask?, error: IAPErrorBlock?) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,180,"public func purchase(product: SKProduct, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,191,"public func purchase(productId: String, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,246,public func canPurchase() -> Bool {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,252,"public func addPurchasesChangedCallback(_ callback: @escaping PTActionTask, withContext context: AnyObject) {"
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,256,public func removePurchasesChangedCallback(withContext context: AnyObject) {
-PooToolsIAP,PooToolsSource/IAP/PTIAPManager.swift,266,"public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Error) {"
 PooToolsImageEditor,PooToolsSource/ImageEditor/PTAdjustSliderView.swift,22,public struct PTAdjustStatus {
 PooToolsImageEditor,PooToolsSource/ImageEditor/PTAdjustSliderView.swift,23,public var brightness: Float = 1
 PooToolsImageEditor,PooToolsSource/ImageEditor/PTAdjustSliderView.swift,24,public var contrast: Float = 0
@@ -8227,31 +8213,6 @@ PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,175,public st
 PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,477,public enum PTMediaTemporaryFile {
 PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,478,public static func copyVideoToTemporaryURL(_ sourceURL: URL) throws -> URL {
 PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,499,public static func copyVideoToTemporaryURLAsync(_ sourceURL: URL) async throws -> URL {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,514,public enum PTImagePicker {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,516,public enum PickerType: Sendable {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,524,public var types:[String]{
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,537,public enum PickerError:Error{
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,549,public func outPutLog(){
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,566,"public typealias Completion<T: PTImagePickerObject> = @MainActor @Sendable (_ result: Result<T, PTImagePicker.PickerError>) -> Void"
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,576,"public class Controller<T:PTImagePickerObject>:UIImagePickerController,UIImagePickerControllerDelegate,UINavigationControllerDelegate {"
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,584,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {"
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,597,public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,757,public static func openAlbum() async throws -> UIImage {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,769,public static func openAlbum() async throws -> Data {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,784,public static func openAlbum() async throws -> URL {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,816,public static func photograph() async throws -> UIImage {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,12,public protocol PTImagePickerObject {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,18,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,31,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,51,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,68,public struct PTAlbumObject {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,70,public let imageData:Data?
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,72,public let videoURL:URL?
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,75,public struct PTPhotoObject {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,77,public let image:UIImage?
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,79,public let url:URL?
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,86,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,111,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
 PooToolsInput,PooToolsSource/Input/HoshiTextField.swift,210,open class PTHoshiTextField: UITextField {
 PooToolsInput,PooToolsSource/Input/HoshiTextField.swift,220,open var inputAppearance = PTInputAppearance() {
 PooToolsInput,PooToolsSource/Input/HoshiTextField.swift,248,open var textAndPlaceholderSpace: CGFloat = 0 {
@@ -8531,23 +8492,24 @@ PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,13,"public let kAccoun
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,14,"public let kPassword = ""kPassword"""
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,23,public typealias PTKeyChainBlock = (_ success: Bool) -> Void
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,24,"public typealias PTKeyChainStatusBlock = (_ success: Bool, _ status: PTBiologyVerifyStatus) -> Void"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,27,public class PTKeyChain: NSObject {
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,34,"public class func saveAccountInfo(service: NSString,"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,75,"public class func saveAccountInfoCallback(service: NSString,"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,84,"public class func getPassword(service: NSString,"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,115,public class func getAccountInfo(service: NSString) -> [[String: String]] {
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,149,"public class func deleteAccountInfo(service: NSString,"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,28,public class PTKeyChain: NSObject {
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,35,"public class func saveAccountInfo(service: NSString,"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,76,"public class func saveAccountInfoCallback(service: NSString,"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,85,"public class func getPassword(service: NSString,"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,116,public class func getAccountInfo(service: NSString) -> [[String: String]] {
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeyChain.swift,150,"public class func deleteAccountInfo(service: NSString,"
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,20,"public struct PTKeychainQuery: Sendable, Hashable {"
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,21,public let service: String
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,22,public let account: String
 PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,23,public let synchronizable: Bool
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,25,"public init(service: String,"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,37,public final class PTKeychainService: Sendable {
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,38,public static let shared = PTKeychainService()
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,40,public init() {}
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,43,"public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,60,"public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {"
-PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,75,"public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,24,public let accessGroup: String?
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,26,"public init(service: String,"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,40,public final class PTKeychainService: Sendable {
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,41,public static let shared = PTKeychainService()
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,43,public init() {}
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,46,"public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,76,"public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {"
+PooToolsKeyChain,PooToolsSource/KeyChain/PTKeychainService.swift,95,"public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
 PooToolsKeyboard,PooToolsSource/Keyboard/PTNumberKeyBoard.swift,23,public typealias PTNumberKeyBoardBackSpace = (_ keyboard: PTNumberKeyBoard) -> Void
 PooToolsKeyboard,PooToolsSource/Keyboard/PTNumberKeyBoard.swift,24,"public typealias PTNumberKeyBoardReturnSTH = (_ keyboard: PTNumberKeyBoard, _ result: String) -> Void"
 PooToolsKeyboard,PooToolsSource/Keyboard/PTNumberKeyBoard.swift,35,public class PTNumberKeyBoard: UIView {
@@ -8594,18 +8556,19 @@ PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,60,open var masked: Bool 
 PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,61,open var backgroundColor: UIColor = .clear
 PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,64,public func conterViewSizeSet(@PTClampedPropertyWrapper(range: 100...CGFloat.kSCREEN_WIDTH) size: CGFloat) {
 PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,70,public class PTHudView: UIView {
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,107,public func hudShow() {
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,148,"public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?) {"
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,179,public class PTLoadingHud: UIView {
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,180,open var hudConfig = PTHudConfig.share
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,181,open var length: CGFloat = maxLength
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,182,open var gradualColor: UIColor = .randomColor
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,183,open var finalColor: UIColor = .randomColor
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,184,open var prevColor: UIColor = .randomColor
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,185,open var rotateAngle: NSInteger = NSInteger(arc4random() % 360)
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,186,open var colorIndex: NSInteger = 0
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,187,open var waitingFrameCount: NSInteger = 0
-PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,188,open var status: PTHudStatus = .Decrease
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,114,public func configure(with config: PTHudConfig) {
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,128,public func hudShow() {
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,169,"public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?) {"
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,200,public class PTLoadingHud: UIView {
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,201,open var hudConfig = PTHudConfig.share
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,202,open var length: CGFloat = maxLength
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,203,open var gradualColor: UIColor = .randomColor
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,204,open var finalColor: UIColor = .randomColor
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,205,open var prevColor: UIColor = .randomColor
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,206,open var rotateAngle: NSInteger = NSInteger(arc4random() % 360)
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,207,open var colorIndex: NSInteger = 0
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,208,open var waitingFrameCount: NSInteger = 0
+PooToolsLoading,PooToolsSource/Loading/PTHudView.swift,209,open var status: PTHudStatus = .Decrease
 PooToolsLocation,PooToolsSource/Location/PTGetGPSData.swift,25,public class PTGetGPSData: NSObject {
 PooToolsLocation,PooToolsSource/Location/PTGetGPSData.swift,26,public static let share = PTGetGPSData()
 PooToolsLocation,PooToolsSource/Location/PTGetGPSData.swift,27,open var errorBlock:PTActionTask?
@@ -8634,29 +8597,29 @@ PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,69,p
 PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,70,public let source: PTMediaSource
 PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,71,public let metadata: PTMediaMetadata?
 PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,73,"public init(identifier: String,"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,92,"public enum PTImageSource: Hashable, Sendable {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,100,"public enum PTVideoSource: Hashable, Sendable {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,107,"public struct PTMediaProgressSnapshot: Hashable, Sendable {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,108,public let completedUnitCount: Int64
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,109,public let totalUnitCount: Int64
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,110,public let fractionCompleted: Double
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,112,"public init(completedUnitCount: Int64 = 0,"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,124,"public struct PTImageLoadingOptions: Hashable, Sendable {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,125,public let maximumPixelSize: Int?
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,126,public let scale: Double
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,127,public let allowsNetworkAccess: Bool
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,129,"public init(maximumPixelSize: Int? = nil,"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,141,public struct PTImageLoadResult: Sendable {
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,142,public let data: Data
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,143,public let isDegraded: Bool
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,144,public let source: PTImageSource
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,146,"public init(data: Data, isDegraded: Bool = false, source: PTImageSource) {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,156,"public enum PTMediaCoreError: Error, Equatable, Sendable {"
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,166,public protocol PTImageLoading: Sendable {
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,174,public protocol PTVideoResourceProviding: Sendable {
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,181,public protocol PTThumbnailProviding: Sendable {
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,190,public protocol PTMediaCaching: Sendable {
-PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,199,public protocol PTMediaCancellationToken: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,87,"public enum PTImageSource: Hashable, Sendable {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,95,"public enum PTVideoSource: Hashable, Sendable {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,102,"public struct PTMediaProgressSnapshot: Hashable, Sendable {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,103,public let completedUnitCount: Int64
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,104,public let totalUnitCount: Int64
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,105,public let fractionCompleted: Double
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,107,"public init(completedUnitCount: Int64 = 0,"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,119,"public struct PTImageLoadingOptions: Hashable, Sendable {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,120,public let maximumPixelSize: Int?
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,121,public let scale: Double
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,122,public let allowsNetworkAccess: Bool
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,124,"public init(maximumPixelSize: Int? = nil,"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,136,public struct PTImageLoadResult: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,137,public let data: Data
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,138,public let isDegraded: Bool
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,139,public let source: PTImageSource
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,141,"public init(data: Data, isDegraded: Bool = false, source: PTImageSource) {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,151,"public enum PTMediaCoreError: Error, Equatable, Sendable {"
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,161,public protocol PTImageLoading: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,169,public protocol PTVideoResourceProviding: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,176,public protocol PTThumbnailProviding: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,185,public protocol PTMediaCaching: Sendable {
+PooToolsMediaCore,PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift,194,public protocol PTMediaCancellationToken: Sendable {
 PooToolsMediaViewer,PooToolsSource/MediaViewer/PTMediaBrowserCell.swift,449,open class func centerOfScrollVIewContent(scrollView:UIScrollView) -> CGPoint {
 PooToolsMediaViewer,PooToolsSource/MediaViewer/PTMediaBrowserCell.swift,837,public func viewForZooming(in scrollView: UIScrollView) -> UIView? {
 PooToolsMediaViewer,PooToolsSource/MediaViewer/PTMediaBrowserCell.swift,842,"public func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) {"
@@ -8916,34 +8879,34 @@ PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,116,public va
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,124,public var readStatus: PTChatReadStatus {
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,134,"public func applyReadReceipt(_ incoming: PTChatReadReceipt,"
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,158,public func applyStateChange(_ change: PTChatStateChange) -> Bool {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,172,public func isOutgoing(ownerId: String) -> Bool {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,176,public var supportsReadReceipt: Bool {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,181,public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,183,"public var conversationID: String = """" { didSet { if oldValue != conversationID { contentChanged() } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,185,"public var msgId:String = """" { didSet { if oldValue != msgId { contentChanged(); externalIdentityChanged(from: oldValue) } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,187,public var serverID: String {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,192,public var localID: String { localIdentity }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,193,public var attempt: UInt64 { sendAttempt }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,194,public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,196,"public var creatorId:String = """" { didSet { if oldValue != creatorId { contentChanged() } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,198,public var msgContent:Any? { didSet { contentChanged() } }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,200,"public var senderCover:String = """" { didSet { if oldValue != senderCover { contentChanged() } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,202,public var messageStatus:PTChatMessageStatus = .Arrived {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,213,public func beginSendAttempt(at timestamp: TimeInterval = Date().timeIntervalSince1970) -> UInt64 {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,222,"public func applySendStatus(_ status: PTChatMessageStatus, attempt: UInt64) -> Bool {"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,233,"public func applyRemoteSendStatus(_ status: PTChatMessageStatus,"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,262,"public var senderName:String = """" { didSet { if oldValue != senderName { contentChanged() } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,264,public var belongToMe: Bool {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,270,"public var customerCellId:String = """" { didSet { if oldValue != customerCellId { contentChanged() } } }"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,272,public var isRead:Bool {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,277,public var msgExten:Any? { didSet { contentChanged() } }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,279,public var customMessageType: String? {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,283,public var attachmentValue: PTChatAttachmentValue? {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,287,public init() {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,291,public init(diffIdentifier: String) {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,315,"public func valueSnapshot(source: PTChatMessageValueSource = .live,"
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,333,public var diffId: String {
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,343,public var diffHash: Int {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,177,public func isOutgoing(ownerId: String) -> Bool {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,181,public var supportsReadReceipt: Bool {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,186,public var messageTimeStamp:TimeInterval = 0 { didSet { if oldValue != messageTimeStamp { contentChanged() } } }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,188,"public var conversationID: String = """" { didSet { if oldValue != conversationID { contentChanged() } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,190,"public var msgId:String = """" { didSet { if oldValue != msgId { contentChanged(); externalIdentityChanged(from: oldValue) } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,192,public var serverID: String {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,197,public var localID: String { localIdentity }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,198,public var attempt: UInt64 { sendAttempt }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,199,public var messageType:PTChatMessageType = .Text { didSet { if oldValue != messageType { contentChanged() } } }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,201,"public var creatorId:String = """" { didSet { if oldValue != creatorId { contentChanged() } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,203,public var msgContent:Any? { didSet { contentChanged() } }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,205,"public var senderCover:String = """" { didSet { if oldValue != senderCover { contentChanged() } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,207,public var messageStatus:PTChatMessageStatus = .Arrived {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,218,public func beginSendAttempt(at timestamp: TimeInterval = Date().timeIntervalSince1970) -> UInt64 {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,227,"public func applySendStatus(_ status: PTChatMessageStatus, attempt: UInt64) -> Bool {"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,238,"public func applyRemoteSendStatus(_ status: PTChatMessageStatus,"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,267,"public var senderName:String = """" { didSet { if oldValue != senderName { contentChanged() } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,269,public var belongToMe: Bool {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,275,"public var customerCellId:String = """" { didSet { if oldValue != customerCellId { contentChanged() } } }"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,277,public var isRead:Bool {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,282,public var msgExten:Any? { didSet { contentChanged() } }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,284,public var customMessageType: String? {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,288,public var attachmentValue: PTChatAttachmentValue? {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,292,public init() {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,296,public init(diffIdentifier: String) {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,320,"public func valueSnapshot(source: PTChatMessageValueSource = .live,"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,338,public var diffId: String {
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,348,public var diffHash: Int {
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatMapCell.swift,16,public class PTChatMapCell: PTChatBaseCell {
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatMapCell.swift,17,"public static let ID = ""PTChatMapCell"""
 PooToolsMessageKit,PooToolsSource/MessageKit/PTChatMapCell.swift,30,public var cellModel:PTChatListModel! {
@@ -9315,167 +9278,167 @@ PooToolsMotion,PooToolsSource/Motion/PTMotion.swift,125,public func addDelegate(
 PooToolsMotion,PooToolsSource/Motion/PTMotion.swift,134,public func calibrateZeroPoint() {
 PooToolsMotion,PooToolsSource/Motion/PTMotion.swift,142,public func resetLeanAngles() {
 PooToolsMotion,PooToolsSource/Motion/PTMotion.swift,229,public func headphoneMotionManagerDidDisconnect(_ manager: CMHeadphoneMotionManager) {
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,119,"public func download(fileUrl: String,"
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,158,"public func download(fileUrl: String,"
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,189,public func suspend(fileUrl: String) {
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,196,public func resume(fileUrl: String) {
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,203,public func cancel(fileUrl: String) {
-PooToolsNetWork,PooToolsSource/NetWork/Network+Download.swift,210,"public func downloadAsyncStream(fileUrl: String,"
-PooToolsNetWork,PooToolsSource/NetWork/Network+LegacyCompatibility.swift,64,"public class func requestBodyAPI(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post, cachePolicy: PTNetworkCachePolicy? = nil, modelType: Any.Type? = nil) async throws -> PTBaseStructModel<Any> {"
-PooToolsNetWork,PooToolsSource/NetWork/Network+RequestPipeline.swift,95,"public typealias UploadResponseParser<T> = @Sendable (String, HTTPURLResponse?, Data?) throws -> PTBaseStructModel<T>"
-PooToolsNetWork,PooToolsSource/NetWork/Network+TypedRequest.swift,19,public func performCodableRequest<T: Codable & Sendable>(
-PooToolsNetWork,PooToolsSource/NetWork/Network+TypedRequest.swift,174,"public class func requestPTModel<T: Decodable & Sendable>(needGobal: Bool = true,"
-PooToolsNetWork,PooToolsSource/NetWork/Network+TypedRequest.swift,201,"public class func requestCodableBodyAPI<T: Codable & Sendable>(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post,"
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,41,"public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,75,public var errorDescription: String? {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,102,public var errorCode: Int {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,127,public static var errorDomain: String {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,131,public static func typed(from error: Error) -> PTNetworkError {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,153,public final class Network: @unchecked Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,181,"public init(configuration: PTNetworkConfig = PTNetworkConfig(),"
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,198,public var plugins: [NetworkPlugin] {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,210,public var pluginRegistry: PTNetworkPluginRegistry {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,217,public func register(plugin: NetworkPlugin) {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,248,public var config: PTNetworkConfig {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,264,public var requestEnvironment: PTNetworkRequestEnvironment {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,302,public var hud:PTHudView?
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,311,public func hudShow()  {
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,400,"public class func requestIPInfoSnapshot(ipAddress: String,"
-PooToolsNetWork,PooToolsSource/NetWork/Network.swift,412,"public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil) {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkMetrics.swift,12,"public final class NetworkSessionDelegate:NSObject,URLSessionTaskDelegate {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkMetrics.swift,13,"public func urlSession(_ session:URLSession,task:URLSessionTask,didFinishCollecting metrics: URLSessionTaskMetrics) {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,22,public final class NetworkReachability: @unchecked Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,23,public static let shared = NetworkReachability()
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,29,public var isReachable: Bool {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,33,public var isExpensive: Bool {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,61,public final class PTNetWorkStatus: @unchecked Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,62,public static let shared = PTNetWorkStatus()
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,91,public var statusStream: AsyncStream<NetworkStatus> {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,151,"public func retry(_ request: Request, for session: Session, dueTo error: Error, completion: @escaping (RetryResult) -> Void) {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,181,public enum MimeTypeHelper {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,202,public protocol NetworkPlugin: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,207,"public struct CacheObject: Codable, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,230,public init(from decoder: Decoder) throws {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,250,"public enum PTNetworkCachePolicy:String, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,258,public actor NetworkCache {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,375,public func clearAll() {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,381,public func cleanIfNeeded() {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,518,public final class PTNetworkCachePlugin: NetworkPlugin {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,522,public init() {}
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,524,public func willSend(_ request: inout URLRequest) async {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkSupport.swift,543,"public func didReceive(_ result: Result<Data, AFError>, request: URLRequest, response: HTTPURLResponse?) async {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,15,"public enum NetworkCellularType: String, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,26,public enum NetworkStatus: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,55,"public enum NetworkEnvironment: Int, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,69,"public typealias NetworkStatusBlock = @Sendable (NetworkStatus, NetworkEnvironment) -> Void"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,75,public typealias NetWorkStatus = NetworkStatus
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,78,public typealias NetWorkEnvironment = NetworkEnvironment
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,81,public typealias NetWorkStatusBlock = NetworkStatusBlock
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,82,public typealias UploadProgress = @MainActor @Sendable (Progress) -> Void
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,83,public typealias FileDownloadSuccess = @MainActor @Sendable (AFDownloadResponse<URL?>) -> Void
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,84,public typealias FileDownloadFail = @MainActor @Sendable (Error?) -> Void
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,86,public var PTBaseURLMode: NetworkEnvironment {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,94,public var PTSocketURLMode: NetworkEnvironment {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,102,"public enum PTNetworkDedupPolicy: Sendable, Equatable, Hashable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,119,"public struct PTRetryPolicy: Sendable, Equatable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,120,public let maxAttempts: Int
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,121,public let baseDelay: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,122,public let maxDelay: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,123,public let jitter: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,124,public let retryableStatusCodes: Set<Int>
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,125,public let retryableURLErrorCodes: Set<Int>
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,126,public let requiresIdempotencyKeyForUnsafeMethods: Bool
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,128,"public init(maxAttempts: Int = 3,"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,148,"public func allowsRetry(for request: URLRequest, statusCode: Int?, error: Error?) -> Bool {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,162,"public func delay(for attempt: Int, retryAfter: TimeInterval? = nil, isExpensive: Bool = false) -> TimeInterval {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,201,"public struct RequestKey: Hashable, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,222,public struct PTNetworkConfig: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,223,public var requestTimeout: TimeInterval = 20
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,224,public var downloadRequestTimeout: TimeInterval = 5
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,225,public var resourceTimeout: TimeInterval = 3600
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,227,"public var serverAddress: String = """""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,228,"public var serverAddress_dev: String = """""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,229,"public var socketAddress: String = """""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,230,"public var socketAddress_dev: String = """""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,232,"public var userToken: String = """""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,233,public var retryTimes: Int = 3
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,234,public var retryDelay: TimeInterval = 1.5
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,235,public var retryAPIStatusCode: Int = 502
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,237,public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,238,"public var networkCacheExpiration: String = ""600"""
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,239,"public var networkDedupOption: PTNetworkDedupPolicy = .custom(""auto"")"
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,243,public var requestIdentityIgnoredHeaders: Set<String> = []
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,245,public var maxDiskSize: Int64 = 100 * 1024 * 1024
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,246,public var cleanThreshold: Double = 0.7
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,247,public var cleanCachePreSec: TimeInterval = 60
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,248,public var logMaxCount: Double = 3000
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,254,public var netRequsetTime: TimeInterval {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,260,public var downloadRequsetTime: TimeInterval {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,266,public var downloadEndTime: TimeInterval {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,272,public var networkCacheEXPTime: String {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,278,public var networkDudupOption: PTNetworkDedupPolicy {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,283,public var waitsForConnectivity: Bool = true
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,285,public init() {}
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,291,public struct PTNetworkRequestEnvironment: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,292,public let serverAddress: String
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,293,public let socketAddress: String
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,294,public let userToken: String
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,295,public let requestTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,296,public let downloadRequestTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,297,public let resourceTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,298,public let cachePolicy: PTNetworkCachePolicy
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,299,public let cacheExpiration: String
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,300,public let dedupPolicy: PTNetworkDedupPolicy
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,301,public let waitsForConnectivity: Bool
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,303,public init(configuration: PTNetworkConfig) {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,320,public typealias PTNetworkConfiguration = PTNetworkConfig
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,325,public actor RequestDeduplicator {
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,326,public static let shared = RequestDeduplicator()
-PooToolsNetWork,PooToolsSource/NetWork/NetworkTypes.swift,341,public func execute<T: Sendable>(
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,23,"public struct PTNetworkSessionConfiguration: Equatable, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,24,public let requestTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,25,public let downloadRequestTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,26,public let resourceTimeout: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,27,public let waitsForConnectivity: Bool
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,28,public let memoryCapacity: Int
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,29,public let diskCapacity: Int
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,30,public let retryTimes: Int
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,31,public let retryDelay: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,32,public let retryAPIStatusCode: Int
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,34,"public init(requestTimeout: TimeInterval = 20,"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,54,public init(configuration: PTNetworkConfig) {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,68,public protocol PTCredentialProvider: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,72,public protocol PTRequestHeaderProvider: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,76,public protocol PTEndpointResolver: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,84,"public protocol PTNetworkHUDPlugin: AnyObject, Sendable {"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,92,public struct PTNetworkPluginRegistry: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,95,public init(plugins: [NetworkPlugin] = []) {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,99,public func snapshot() -> [NetworkPlugin] {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,107,"public struct PTNetworkRequest: Sendable, Hashable {"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,108,public let url: URL
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,109,public let method: String
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,110,public let headers: [String: String]
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,111,public let body: Data?
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,112,public let cachePolicy: PTNetworkCachePolicy
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,113,public let cacheExpiration: TimeInterval
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,114,public let deduplication: PTNetworkDedupPolicy
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,116,"public init(url: URL,"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,136,public struct PTNetworkResponse: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,137,public let request: PTNetworkRequest
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,138,public let statusCode: Int?
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,139,public let headers: [String: String]
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,140,public let data: Data?
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,142,"public init(request: PTNetworkRequest,"
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,152,public var payload: PTNetworkResponsePayload? {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,163,public protocol PTNetworkAuthRefreshProvider: Sendable {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,170,public actor PTNetworkAuthRefreshCoordinator {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,173,public init() {}
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,175,public func refresh(using provider: any PTNetworkAuthRefreshProvider) async throws -> String {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,187,public actor PTNetworkExecutor {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,188,public static let shared = PTNetworkExecutor(network: .share)
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,191,public init(network: Network = .share) {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,195,public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse {
-PooToolsNetWork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,224,"public func execute<Output: Sendable>(_ request: PTNetworkRequest,"
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,119,"public func download(fileUrl: String,"
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,158,"public func download(fileUrl: String,"
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,189,public func suspend(fileUrl: String) {
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,196,public func resume(fileUrl: String) {
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,203,public func cancel(fileUrl: String) {
+PooToolsNetwork,PooToolsSource/NetWork/Network+Download.swift,210,"public func downloadAsyncStream(fileUrl: String,"
+PooToolsNetwork,PooToolsSource/NetWork/Network+LegacyCompatibility.swift,64,"public class func requestBodyAPI(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post, cachePolicy: PTNetworkCachePolicy? = nil, modelType: Any.Type? = nil) async throws -> PTBaseStructModel<Any> {"
+PooToolsNetwork,PooToolsSource/NetWork/Network+RequestPipeline.swift,95,"public typealias UploadResponseParser<T> = @Sendable (String, HTTPURLResponse?, Data?) throws -> PTBaseStructModel<T>"
+PooToolsNetwork,PooToolsSource/NetWork/Network+TypedRequest.swift,19,public func performCodableRequest<T: Codable & Sendable>(
+PooToolsNetwork,PooToolsSource/NetWork/Network+TypedRequest.swift,174,"public class func requestPTModel<T: Decodable & Sendable>(needGobal: Bool = true,"
+PooToolsNetwork,PooToolsSource/NetWork/Network+TypedRequest.swift,201,"public class func requestCodableBodyAPI<T: Codable & Sendable>(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post,"
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,41,"public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,75,public var errorDescription: String? {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,102,public var errorCode: Int {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,127,public static var errorDomain: String {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,131,public static func typed(from error: Error) -> PTNetworkError {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,153,public final class Network: @unchecked Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,181,"public init(configuration: PTNetworkConfig = PTNetworkConfig(),"
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,198,public var plugins: [NetworkPlugin] {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,210,public var pluginRegistry: PTNetworkPluginRegistry {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,217,public func register(plugin: NetworkPlugin) {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,248,public var config: PTNetworkConfig {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,264,public var requestEnvironment: PTNetworkRequestEnvironment {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,302,public var hud:PTHudView?
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,311,public func hudShow()  {
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,400,"public class func requestIPInfoSnapshot(ipAddress: String,"
+PooToolsNetwork,PooToolsSource/NetWork/Network.swift,412,"public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil) {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkMetrics.swift,12,"public final class NetworkSessionDelegate:NSObject,URLSessionTaskDelegate {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkMetrics.swift,13,"public func urlSession(_ session:URLSession,task:URLSessionTask,didFinishCollecting metrics: URLSessionTaskMetrics) {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,22,public final class NetworkReachability: @unchecked Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,23,public static let shared = NetworkReachability()
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,29,public var isReachable: Bool {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,33,public var isExpensive: Bool {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,61,public final class PTNetWorkStatus: @unchecked Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,62,public static let shared = PTNetWorkStatus()
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,91,public var statusStream: AsyncStream<NetworkStatus> {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,151,"public func retry(_ request: Request, for session: Session, dueTo error: Error, completion: @escaping (RetryResult) -> Void) {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,181,public enum MimeTypeHelper {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,202,public protocol NetworkPlugin: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,207,"public struct CacheObject: Codable, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,230,public init(from decoder: Decoder) throws {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,250,"public enum PTNetworkCachePolicy:String, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,258,public actor NetworkCache {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,375,public func clearAll() {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,381,public func cleanIfNeeded() {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,518,public final class PTNetworkCachePlugin: NetworkPlugin {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,522,public init() {}
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,524,public func willSend(_ request: inout URLRequest) async {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkSupport.swift,543,"public func didReceive(_ result: Result<Data, AFError>, request: URLRequest, response: HTTPURLResponse?) async {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,15,"public enum NetworkCellularType: String, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,26,public enum NetworkStatus: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,55,"public enum NetworkEnvironment: Int, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,69,"public typealias NetworkStatusBlock = @Sendable (NetworkStatus, NetworkEnvironment) -> Void"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,75,public typealias NetWorkStatus = NetworkStatus
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,78,public typealias NetWorkEnvironment = NetworkEnvironment
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,81,public typealias NetWorkStatusBlock = NetworkStatusBlock
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,82,public typealias UploadProgress = @MainActor @Sendable (Progress) -> Void
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,83,public typealias FileDownloadSuccess = @MainActor @Sendable (AFDownloadResponse<URL?>) -> Void
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,84,public typealias FileDownloadFail = @MainActor @Sendable (Error?) -> Void
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,86,public var PTBaseURLMode: NetworkEnvironment {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,94,public var PTSocketURLMode: NetworkEnvironment {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,102,"public enum PTNetworkDedupPolicy: Sendable, Equatable, Hashable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,119,"public struct PTRetryPolicy: Sendable, Equatable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,120,public let maxAttempts: Int
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,121,public let baseDelay: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,122,public let maxDelay: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,123,public let jitter: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,124,public let retryableStatusCodes: Set<Int>
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,125,public let retryableURLErrorCodes: Set<Int>
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,126,public let requiresIdempotencyKeyForUnsafeMethods: Bool
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,128,"public init(maxAttempts: Int = 3,"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,148,"public func allowsRetry(for request: URLRequest, statusCode: Int?, error: Error?) -> Bool {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,162,"public func delay(for attempt: Int, retryAfter: TimeInterval? = nil, isExpensive: Bool = false) -> TimeInterval {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,201,"public struct RequestKey: Hashable, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,222,public struct PTNetworkConfig: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,223,public var requestTimeout: TimeInterval = 20
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,224,public var downloadRequestTimeout: TimeInterval = 5
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,225,public var resourceTimeout: TimeInterval = 3600
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,227,"public var serverAddress: String = """""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,228,"public var serverAddress_dev: String = """""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,229,"public var socketAddress: String = """""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,230,"public var socketAddress_dev: String = """""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,232,"public var userToken: String = """""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,233,public var retryTimes: Int = 3
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,234,public var retryDelay: TimeInterval = 1.5
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,235,public var retryAPIStatusCode: Int = 502
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,237,public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,238,"public var networkCacheExpiration: String = ""600"""
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,239,"public var networkDedupOption: PTNetworkDedupPolicy = .custom(""auto"")"
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,243,public var requestIdentityIgnoredHeaders: Set<String> = []
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,245,public var maxDiskSize: Int64 = 100 * 1024 * 1024
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,246,public var cleanThreshold: Double = 0.7
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,247,public var cleanCachePreSec: TimeInterval = 60
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,248,public var logMaxCount: Double = 3000
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,254,public var netRequsetTime: TimeInterval {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,260,public var downloadRequsetTime: TimeInterval {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,266,public var downloadEndTime: TimeInterval {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,272,public var networkCacheEXPTime: String {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,278,public var networkDudupOption: PTNetworkDedupPolicy {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,283,public var waitsForConnectivity: Bool = true
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,285,public init() {}
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,291,public struct PTNetworkRequestEnvironment: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,292,public let serverAddress: String
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,293,public let socketAddress: String
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,294,public let userToken: String
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,295,public let requestTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,296,public let downloadRequestTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,297,public let resourceTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,298,public let cachePolicy: PTNetworkCachePolicy
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,299,public let cacheExpiration: String
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,300,public let dedupPolicy: PTNetworkDedupPolicy
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,301,public let waitsForConnectivity: Bool
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,303,public init(configuration: PTNetworkConfig) {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,320,public typealias PTNetworkConfiguration = PTNetworkConfig
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,325,public actor RequestDeduplicator {
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,326,public static let shared = RequestDeduplicator()
+PooToolsNetwork,PooToolsSource/NetWork/NetworkTypes.swift,341,public func execute<T: Sendable>(
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,23,"public struct PTNetworkSessionConfiguration: Equatable, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,24,public let requestTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,25,public let downloadRequestTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,26,public let resourceTimeout: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,27,public let waitsForConnectivity: Bool
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,28,public let memoryCapacity: Int
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,29,public let diskCapacity: Int
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,30,public let retryTimes: Int
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,31,public let retryDelay: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,32,public let retryAPIStatusCode: Int
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,34,"public init(requestTimeout: TimeInterval = 20,"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,54,public init(configuration: PTNetworkConfig) {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,68,public protocol PTCredentialProvider: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,72,public protocol PTRequestHeaderProvider: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,76,public protocol PTEndpointResolver: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,84,"public protocol PTNetworkHUDPlugin: AnyObject, Sendable {"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,92,public struct PTNetworkPluginRegistry: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,95,public init(plugins: [NetworkPlugin] = []) {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,99,public func snapshot() -> [NetworkPlugin] {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,107,"public struct PTNetworkRequest: Sendable, Hashable {"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,108,public let url: URL
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,109,public let method: String
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,110,public let headers: [String: String]
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,111,public let body: Data?
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,112,public let cachePolicy: PTNetworkCachePolicy
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,113,public let cacheExpiration: TimeInterval
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,114,public let deduplication: PTNetworkDedupPolicy
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,116,"public init(url: URL,"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,136,public struct PTNetworkResponse: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,137,public let request: PTNetworkRequest
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,138,public let statusCode: Int?
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,139,public let headers: [String: String]
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,140,public let data: Data?
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,142,"public init(request: PTNetworkRequest,"
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,152,public var payload: PTNetworkResponsePayload? {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,163,public protocol PTNetworkAuthRefreshProvider: Sendable {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,170,public actor PTNetworkAuthRefreshCoordinator {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,173,public init() {}
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,175,public func refresh(using provider: any PTNetworkAuthRefreshProvider) async throws -> String {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,187,public actor PTNetworkExecutor {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,188,public static let shared = PTNetworkExecutor(network: .share)
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,191,public init(network: Network = .share) {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,195,public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse {
+PooToolsNetwork,PooToolsSource/NetWork/PTNetworkArchitecture.swift,224,"public func execute<Output: Sendable>(_ request: PTNetworkRequest,"
 PooToolsNetworkSpeedTest,PooToolsSource/NetworkSpeedTest/PTNetworkSpeedHistoriaModel.swift,11,public final class PTNetworkSpeedHistoriaModel: Codable {
 PooToolsNetworkSpeedTest,PooToolsSource/NetworkSpeedTest/PTNetworkSpeedHistoriaModel.swift,12,"public var date:String = """""
 PooToolsNetworkSpeedTest,PooToolsSource/NetworkSpeedTest/PTNetworkSpeedHistoriaModel.swift,13,"public var networkType:String = """""
@@ -10187,10 +10150,6 @@ PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift,32,pu
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift,33,public let operationID: UUID?
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift,35,"public init(kind: PTMediaPickerFeedbackKind,"
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift,46,public typealias PTMediaPickerFeedbackHandler = @MainActor @Sendable (PTMediaPickerFeedback) -> Void
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaSaveUI.swift,22,public typealias PTImagePicker = PooToolsImagePicker.PTImagePicker
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaSaveUI.swift,23,public typealias PTImagePickerObject = PooToolsImagePicker.PTImagePickerObject
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaSaveUI.swift,24,public typealias PTAlbumObject = PooToolsImagePicker.PTAlbumObject
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaSaveUI.swift,25,public typealias PTPhotoObject = PooToolsImagePicker.PTPhotoObject
 PooToolsPicker,PooToolsSource/Picker/PTBasePickerView.swift,19,public protocol PTPickerStringModel: Sendable {
 PooToolsPicker,PooToolsSource/Picker/PTBasePickerView.swift,26,public var pickerDisplayText: String { return self }
 PooToolsPicker,PooToolsSource/Picker/PTBasePickerView.swift,31,public protocol PTTreePickerModel: PTPickerStringModel {
@@ -10695,109 +10654,65 @@ PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerModel.swift,34,open var
 PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerModel.swift,35,open var cellCornerRadius: CGFloat = 0
 PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerModel.swift,36,open var corner:UIRectCorner = .allCorners
 PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerModel.swift,37,public var cachedDescHeight: CGFloat?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,23,public final class PTBannerScheduler {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,25,public static let shared = PTBannerScheduler()
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,30,public init() {}
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,31,public var autoScrollInterval: TimeInterval = 2 {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,68,public class PTBannerConfiguration:NSObject {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,69,"public var playButtonImage:UIImage = ""▶️"".emojiToImage(emojiFont: .appfont(size: 44))"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,70,"public var pauseButtonImage:UIImage = ""⏬️"".emojiToImage(emojiFont: .appfont(size: 44))"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,72,public var numberOfLines: Int = 0
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,74,public var titleLeading: CGFloat = 15
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,76,public var titleNPageControlSpacing: CGFloat = 4
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,78,public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3)
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,80,public var pageControlBottom: CGFloat = 5
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,81,public var pageControlTintColor: UIColor = UIColor.lightGray
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,83,public var pageControlCurrentPageColor: UIColor = UIColor.white
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,85,public var fillPageControlIndicatorRadius: CGFloat = 4
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,87,"public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3)"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,89,public var pageControlActiveImage: UIImage? = nil
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,91,public var pageControlInActiveImage: UIImage? = nil
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,92,public var dotSpacing:CGFloat = 8
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,94,public var customPageControlStyle: PageControlStyle = .system
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,96,public var customPageControlTintColor: UIColor = UIColor.white
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,98,public var customPageControlIndicatorPadding: CGFloat = 8
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,100,public var pageControlPosition: PageControlPosition = .center
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,101,public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,102,public var autoScroll = true
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,103,public var infiniteLoop = true
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,104,public var autoPlayMedia: Bool = false
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,108,public var autoScrollInterval: TimeInterval?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,112,public var placeholderImage: UIImage?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,116,public var showsNavigationButtons = false
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,117,public var previousButtonImage: UIImage?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,118,public var nextButtonImage: UIImage?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,122,"public var iCloudDocumentName = """""
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,123,public var loadingProgressWidth: CGFloat = 1.5
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,124,public var loadingProgressColor: DynamicColor = .purple
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,128,public var backgroundImage: UIImage?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,129,public var showPlayButton = true
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,130,public var collectionViewBackgroundColor: UIColor = .clear
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,132,public var pageControlLeadingOrTrialingContact: CGFloat = 28
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,136,public class PTBannerView: UIView {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,138,public var bannerModel: [PTBannerModel] = [] {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,143,public var didSelectIndex:PTCycleIndexClosure? = nil
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,144,public var scrollViewDidScrollClosure: PTScrollViewDidScrollClosure?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,145,public var scrollFromClosure: PTCycleIndexClosure?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,146,public var scrollToClosure: PTCycleIndexClosure?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,147,public var playEndCallback: PTActionTask?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,294,public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration()) {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,620,public func reloadData() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,624,public func startAutoScroll() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,630,public func stopAutoScroll() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,635,public func setupTimer() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,639,public func invalidateTimer() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,643,public func currentIndex() -> NSInteger {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,647,"public func scrollToPage(index: Int, animated: Bool = true) {"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,653,public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer) {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,869,public func playCurrentCellVideo(playCallback: PTBoolTask? = nil) {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,875,public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void)) {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,33,public typealias PTCycleIndexClosure = (_ index: NSInteger) -> Void
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,34,"public typealias PTScrollViewDidScrollClosure = (_ index: NSInteger, _ offSet: CGFloat) -> Void"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,42,public class PTCycleScrollView: PTBannerView {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,44,"public static var playButtonImage: UIImage = ""▶️"".emojiToImage(emojiFont: .appfont(size: 44))"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,54,public var imagePaths: [Any] = [] {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,61,public var titles: [Any] = [] {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,70,public var didSelectItemAtIndexClosure: PTCycleIndexClosure? {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,76,public var autoScroll: Bool = true { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,77,public var infiniteLoop: Bool = true { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,78,public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,79,public var autoScrollTimeInterval: Double = 2 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,80,public var collectionViewBackgroundColor: UIColor = .clear { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,81,public var imageViewContentMode: UIView.ContentMode? { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,82,public var textColor: UIColor = .white { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,83,public var numberOfLines: NSInteger = 2 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,84,public var titleLeading: CGFloat = 15 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,85,public var font: UIFont = .systemFont(ofSize: 15) { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,86,public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3) { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,87,public var arrowLRIcon: [Any]? { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,88,public var arrowLRFrame: [CGRect]? {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,96,public var pageControlTintColor: UIColor = .lightGray { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,97,public var pageControlCurrentPageColor: UIColor = .white { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,98,public var fillPageControlIndicatorRadius: CGFloat = 4 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,99,"public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3) { didSet { synchronizeLegacyState() } }"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,100,public var pageControlActiveImage: UIImage? { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,101,public var pageControlInActiveImage: UIImage? { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,102,public var dotSpacing: CGFloat = 8 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,103,public var customPageControlStyle: PageControlStyle = .system { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,104,public var customPageControlTintColor: UIColor = .white { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,105,public var customPageControlIndicatorPadding: CGFloat = 8 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,106,public var pageControlPosition: PageControlPosition = .center { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,107,public var pageControlLeadingOrTrialingContact: CGFloat = 28 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,108,public var pageControlBottom: CGFloat = 5 { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,110,"public var iCloudDocument: String = """""
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,111,public var defaultPlaceholderImage: UIImage = PTAppBaseConfig.share.defaultPlaceholderImage { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,112,public var loadingProgressWidth: CGFloat = 1.5
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,113,public var loadingProgressColor: DynamicColor = .purple
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,114,public var autoPlayVideo: Bool = false { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,115,public var showPlayButton: Bool = true { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,140,"public class func cycleScrollViewCreate(imageURLPaths: [Any]? = [],"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,150,"public class func cycleScrollViewWithTitles(backImage: UIImage? = nil,"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,162,"public class func cycleScrollViewWithArrow(arrowLRImages: [Any],"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,178,public func setupArrowIcon() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,182,public func automaticScroll() {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,194,public func scollToIndex(targetIndex: Int) {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,201,public func pageControlIndexWithCurrentCellIndex(index: NSInteger) -> Int {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,35,public typealias PTBannerIndexClosure = (_ index: NSInteger) -> Void
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,36,"public typealias PTBannerScrollClosure = (_ index: NSInteger, _ offset: CGFloat) -> Void"
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,39,public final class PTBannerScheduler {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,41,public static let shared = PTBannerScheduler()
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,46,public init() {}
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,47,public var autoScrollInterval: TimeInterval = 2 {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,84,public class PTBannerConfiguration:NSObject {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,85,"public var playButtonImage:UIImage = ""▶️"".emojiToImage(emojiFont: .appfont(size: 44))"
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,86,"public var pauseButtonImage:UIImage = ""⏬️"".emojiToImage(emojiFont: .appfont(size: 44))"
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,88,public var numberOfLines: Int = 0
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,90,public var titleLeading: CGFloat = 15
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,92,public var titleNPageControlSpacing: CGFloat = 4
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,94,public var titleBackgroundColor: UIColor = UIColor.black.withAlphaComponent(0.3)
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,96,public var pageControlBottom: CGFloat = 5
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,97,public var pageControlTintColor: UIColor = UIColor.lightGray
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,99,public var pageControlCurrentPageColor: UIColor = UIColor.white
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,101,public var fillPageControlIndicatorRadius: CGFloat = 4
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,103,"public var customPageControlInActiveTintColor: UIColor = UIColor(white: 1, alpha: 0.3)"
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,105,public var pageControlActiveImage: UIImage? = nil
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,107,public var pageControlInActiveImage: UIImage? = nil
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,108,public var dotSpacing:CGFloat = 8
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,110,public var customPageControlStyle: PTBannerPageControlStyle = .system
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,112,public var customPageControlTintColor: UIColor = UIColor.white
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,114,public var customPageControlIndicatorPadding: CGFloat = 8
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,116,public var pageControlPosition: PTBannerPageControlPosition = .center
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,117,public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,118,public var autoScroll = true
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,119,public var infiniteLoop = true
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,120,public var autoPlayMedia: Bool = false
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,124,public var autoScrollInterval: TimeInterval?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,128,public var placeholderImage: UIImage?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,132,public var showsNavigationButtons = false
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,133,public var previousButtonImage: UIImage?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,134,public var nextButtonImage: UIImage?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,138,"public var iCloudDocumentName = """""
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,139,public var loadingProgressWidth: CGFloat = 1.5
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,140,public var loadingProgressColor: DynamicColor = .purple
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,144,public var backgroundImage: UIImage?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,145,public var showPlayButton = true
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,146,public var collectionViewBackgroundColor: UIColor = .clear
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,148,public var pageControlLeadingOrTrialingContact: CGFloat = 28
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,152,public class PTBannerView: UIView {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,154,public var bannerModel: [PTBannerModel] = [] {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,159,public var didSelectIndex: PTBannerIndexClosure? = nil
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,160,public var scrollViewDidScrollClosure: PTBannerScrollClosure?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,161,public var scrollFromClosure: PTBannerIndexClosure?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,162,public var scrollToClosure: PTBannerIndexClosure?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,163,public var playEndCallback: PTActionTask?
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,307,public init(viewConfig:PTBannerConfiguration = PTBannerConfiguration()) {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,622,public func reloadData() {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,626,public func startAutoScroll() {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,632,public func stopAutoScroll() {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,637,public func setupTimer() {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,641,public func invalidateTimer() {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,645,public func currentIndex() -> NSInteger {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,649,"public func scrollToPage(index: Int, animated: Bool = true) {"
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,655,public func scrollByDirection(_ gestureRecognizer: UITapGestureRecognizer) {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,858,public func playCurrentCellVideo(playCallback: PTBoolTask? = nil) {
+PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerView.swift,864,public func pipStar(floatingCallback: @escaping ((AVPlayerLayer?) -> Void)) {
 PooToolsSearch,PooToolsSource/Search/PTSearchConfiguration.swift,16,"public struct PTSearchConfiguration: Sendable, Equatable {"
 PooToolsSearch,PooToolsSource/Search/PTSearchConfiguration.swift,17,public var minimumCharacters: Int
 PooToolsSearch,PooToolsSource/Search/PTSearchConfiguration.swift,18,public var debounceInterval: Duration
@@ -11123,21 +11038,21 @@ PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,20,public let n
 PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,21,public let nWebSocketDidConnect = Notification.Name.ptWebSocketDidConnect
 PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,22,public let nWebSocketDidDisconnect = Notification.Name.ptWebSocketDidDisconnect
 PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,24,public enum SocketConnectionState: Sendable {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,32,"public protocol PTSocketManagerDelegate: AnyObject, Sendable {"
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,39,public final class PTSocketManager: NSObject {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,40,public static let share = PTSocketManager()
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,51,public var maxReConnectCount: Int {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,56,public var socketState: SocketConnectionState { _socketState }
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,58,public var networkStatus: NetworkStatus {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,80,public func addDelegate(_ delegate: PTSocketManagerDelegate) {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,84,public func removeDelegate(_ delegate: PTSocketManagerDelegate) {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,88,public func socketSet(completion: @escaping @Sendable (Bool) -> Void) {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,110,public func connect() {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,122,public func disConnect(clearQueue: Bool = true) {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,131,public func reConnect() {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,143,public func sendMessage(_ msg: Sendable) {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,156,public func startHeartBeat() {
-PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,162,public func stopHeartBeat() {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,33,"public protocol PTSocketManagerDelegate: AnyObject, Sendable {"
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,41,public final class PTSocketManager: NSObject {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,42,public static let share = PTSocketManager()
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,53,public var maxReConnectCount: Int {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,58,public var socketState: SocketConnectionState { _socketState }
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,60,public var networkStatus: NetworkStatus {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,82,public func addDelegate(_ delegate: PTSocketManagerDelegate) {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,86,public func removeDelegate(_ delegate: PTSocketManagerDelegate) {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,90,public func socketSet(completion: @escaping @Sendable (Bool) -> Void) {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,112,public func connect() {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,124,public func disConnect(clearQueue: Bool = true) {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,133,public func reConnect() {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,145,public func sendMessage(_ msg: Sendable) {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,158,public func startHeartBeat() {
+PooToolsSocketKit,PooToolsSource/SocketKit/PTSocketManager.swift,164,public func stopHeartBeat() {
 PooToolsSocketKit,PooToolsSource/SocketKit/PTWebSocketClient.swift,14,"public enum PTWebSocketState: Sendable, Equatable {"
 PooToolsSocketKit,PooToolsSource/SocketKit/PTWebSocketClient.swift,24,"public enum PTWebSocketMessage: Sendable, Equatable {"
 PooToolsSocketKit,PooToolsSource/SocketKit/PTWebSocketClient.swift,29,"public enum PTWebSocketCloseCode: Sendable, Equatable {"
@@ -11684,26 +11599,26 @@ ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,78,publi
 ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,79,public var contentEdgeValue:CGFloat = 20
 ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,80,public var contentImageSpace:CGFloat = 15
 ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,82,"public init(title: String,"
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,108,public class PTActionSheetTitleItem: PTActionSheetItem {
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,109,"public var subTitle:String = """""
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,111,"public init(title: String = """","
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,128,public struct PTActionSheetViewConfigSnapshot: Sendable {
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,129,public let lineHeight: CGFloat
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,130,public let rowHeight: CGFloat
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,131,public let separatorHeight: CGFloat
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,132,public let viewSpace: CGFloat
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,133,public let cornerRadii: CGFloat
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,135,"public init(lineHeight: CGFloat,"
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,148,public class PTActionSheetViewConfig:NSObject {
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,155,"public init(@PTClampedPropertyWrapper(range:0.1...0.5) lineHeight: CGFloat = 0.5,"
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,170,public func snapshot() -> PTActionSheetViewConfigSnapshot {
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,179,public class PTActionSheetController: PTAlertController {
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,181,public var actionSheetCancelSelectBlock: PTActionSheetCallback?
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,182,public var actionSheetDestructiveSelectBlock: PTActionSheetIndexCallback?
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,183,public var actionSheetSelectBlock: PTActionSheetIndexCallback?
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,184,public var tapBackgroundBlock: PTActionSheetCallback?
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,249,"public init(viewConfig:PTActionSheetViewConfig = PTActionSheetViewConfig(),"
-ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,534,"public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,133,public class PTActionSheetTitleItem: PTActionSheetItem {
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,134,"public var subTitle:String = """""
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,136,"public init(title: String = """","
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,153,public struct PTActionSheetViewConfigSnapshot: Sendable {
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,154,public let lineHeight: CGFloat
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,155,public let rowHeight: CGFloat
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,156,public let separatorHeight: CGFloat
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,157,public let viewSpace: CGFloat
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,158,public let cornerRadii: CGFloat
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,160,"public init(lineHeight: CGFloat,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,173,public class PTActionSheetViewConfig:NSObject {
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,180,"public init(@PTClampedPropertyWrapper(range:0.1...0.5) lineHeight: CGFloat = 0.5,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,195,public func snapshot() -> PTActionSheetViewConfigSnapshot {
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,204,public class PTActionSheetController: PTAlertController {
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,206,public var actionSheetCancelSelectBlock: PTActionSheetCallback?
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,207,public var actionSheetDestructiveSelectBlock: PTActionSheetIndexCallback?
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,208,public var actionSheetSelectBlock: PTActionSheetIndexCallback?
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,209,public var tapBackgroundBlock: PTActionSheetCallback?
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,274,"public init(viewConfig:PTActionSheetViewConfig = PTActionSheetViewConfig(),"
+ptools,PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift,559,"public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,"
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift,14,public class PTAlertConfig: NSObject {
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift,15,public static let shared = PTAlertConfig()
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift,24,public enum PTUserInterfaceStyle: Int {
@@ -11734,14 +11649,17 @@ ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,17,public let id:
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,18,public let showingKeys: [String]
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,19,public let queueKeys: [String]
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,27,public final class PTAlertDebugView: UIView {
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,147,public final class PTAlertManager: NSObject {
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,149,public static let shared = PTAlertManager()
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,156,public init(sceneContextProvider: any PTSceneContextProviding = PTDefaultSceneContextProvider()) {
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,191,"public static func show(_ controller: PTAlertProtocol,"
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,197,public static func show(_ controller: PTAlertProtocol) async {
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,205,"public static func dismiss(_ key: String?,"
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,214,public static func dismissAll(completion: PTActionTask? = nil) {
-ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,218,public func debugSnapshot() -> PTAlertDebugSnapshot {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,157,public final class PTAlertManager: NSObject {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,159,public static let shared = PTAlertManager()
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,166,public init(sceneContextProvider: any PTSceneContextProviding = PTDefaultSceneContextProvider()) {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,201,"public static func show(_ controller: PTAlertProtocol,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,207,public static func show(_ controller: PTAlertProtocol) async {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,215,"public static func dismiss(_ key: String?,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,224,public static func dismissAll(completion: PTActionTask? = nil) {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,231,"public func present(_ controller: PTAlertProtocol,"
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,236,"public func close(_ key: String?, completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,244,public func closeAll(completion: PTActionTask? = nil) {
+ptools,PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift,248,public func debugSnapshot() -> PTAlertDebugSnapshot {
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertProtocol.swift,12,public protocol PTAlertProtocol where Self: PTAlertController {
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift,12,public enum PTAlertTipsStyle {
 ptools,PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift,61,public class PTAlertTipsLow: UIView {
@@ -12415,12 +12333,12 @@ ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,29,public func re
 ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,33,public func stopAutomaticScroll() {
 ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,88,"public func updateScrollConfiguration(_ configuration: PTCollectionScrollConfiguration,"
 ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,112,"public func setScrollStyle(_ style: PTCollectionScrollStyle,"
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,236,"public func scrollToPage(index: Int, animated: Bool = true) -> Bool {"
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,285,"public func scrollToPage(at page: Int, animated: Bool = true) -> Bool {"
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,290,public func nextPage(animated: Bool = true) -> Bool {
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,304,public func previousPage(animated: Bool = true) -> Bool {
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,321,public func updateScrollConfiguration(
-ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,334,public func setScrollStyle(
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,264,"public func scrollToPage(index: Int, animated: Bool = true) -> Bool {"
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,313,"public func scrollToPage(at page: Int, animated: Bool = true) -> Bool {"
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,318,public func nextPage(animated: Bool = true) -> Bool {
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,332,public func previousPage(animated: Bool = true) -> Bool {
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,349,public func updateScrollConfiguration(
+ptools,PooToolsSource/Base/PTCollectionScrollIntegration.swift,362,public func setScrollStyle(
 ptools,PooToolsSource/Base/PTCollectionScrollStyle.swift,44,"public enum PTCollectionPageSnapMode: String, Sendable {"
 ptools,PooToolsSource/Base/PTCollectionScrollStyle.swift,49,"public enum PTCollectionPageAlignment: String, Sendable {"
 ptools,PooToolsSource/Base/PTCollectionScrollStyle.swift,54,"public struct PTCollectionPagingConfiguration: Sendable, Equatable {"
@@ -12666,46 +12584,46 @@ ptools,PooToolsSource/Base/PTCollectionView.swift,741,"public func cornerPositio
 ptools,PooToolsSource/Base/PTCollectionView.swift,748,public func hideIndicator() {
 ptools,PooToolsSource/Base/PTCollectionView.swift,754,public func clearLayoutCaches() {
 ptools,PooToolsSource/Base/PTCollectionView.swift,765,public func invalidateRuntimeLayout() {
-ptools,PooToolsSource/Base/PTCollectionView.swift,954,public func clearAllData(finishTask:PTCollectionCallback? = nil) {
-ptools,PooToolsSource/Base/PTCollectionView.swift,987,"public func replaceRows(in section: Int,"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1047,"public func insertRows(_ rows: [PTRows], at indexPath: IndexPath, completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1101,"public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1140,"public func insertSection(_ sections:[PTSection], afterIndex:Int? = nil,completion:PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1196,"public func deleteRows(_ rows: [PTRows], from section: Int, completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1240,"public func deleteSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1293,"public func deleteSections(_ sections: [PTSection], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1833,public func hideEmptyLoading(task: PTActionTask?) {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1843,public func showEmptyLoading() {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1900,public func reloadEmptyConfig() {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1910,public func endRefresh() {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1914,public func footerRefreshNoMore () {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1919,public func footerRefreshReset() {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1927,"public func registerHeaderIdsNClasss(ids:[String],viewClass:AnyClass,kind:String) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1931,public func registerClassCells(classs:[String:AnyClass]) {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1935,public func registerNibCells(nib:[String:String]) {
-ptools,PooToolsSource/Base/PTCollectionView.swift,1939,"public func registerSupplementaryView(classs:[String:AnyClass],kind:String) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1945,"public func reloadSections(at indexes: [Int],"
-ptools,PooToolsSource/Base/PTCollectionView.swift,1996,"public func reloadRows(_ rows: [PTRows],"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2082,"public func reloadSectionsRows(_ rowsMap: [Int: [PTRows]],"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2194,"public func reloadAllData(animated: Bool = true,"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2259,"public func softReloadAllData(animated: Bool = false,"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2297,"public func reloadItemContent(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2308,"public func reloadSectionContent(at indexes: [Int],"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2321,"public func reconfigureSections(at indexes: [Int], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2332,"public func reloadItemCell(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2361,"public func reloadSectionCells(at indexes: [Int], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2390,"public func updateRow(_ row: PTRows, completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2399,"public func updateRows(_ rows: [PTRows],"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2413,"public func updateItemContent(at indexPath: IndexPath,"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2456,public func reloadVisibleContent(completion: PTActionTask? = nil) {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2463,"public func invalidateSectionLayout(at indexes: [Int], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2488,"public func invalidateItemLayout(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
-ptools,PooToolsSource/Base/PTCollectionView.swift,2520,public func getRow(at indexPath: IndexPath) -> PTRows? {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2525,public func getRows(at indexPaths: [IndexPath]) -> [PTRows] {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2529,public func getRow(by diffId: String) -> PTRows? {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2535,public func getAllRows(in section: Int) -> [PTRows] {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2543,public func getSectionRowsMap(from indexPaths: [IndexPath]) -> [Int: [PTRows]] {
-ptools,PooToolsSource/Base/PTCollectionView.swift,2553,public func getSectionIndex(byHeaderID headerID: String) -> Int? {
+ptools,PooToolsSource/Base/PTCollectionView.swift,960,public func clearAllData(finishTask:PTCollectionCallback? = nil) {
+ptools,PooToolsSource/Base/PTCollectionView.swift,993,"public func replaceRows(in section: Int,"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1053,"public func insertRows(_ rows: [PTRows], at indexPath: IndexPath, completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1107,"public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1146,"public func insertSection(_ sections:[PTSection], afterIndex:Int? = nil,completion:PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1202,"public func deleteRows(_ rows: [PTRows], from section: Int, completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1246,"public func deleteSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1299,"public func deleteSections(_ sections: [PTSection], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1839,public func hideEmptyLoading(task: PTActionTask?) {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1849,public func showEmptyLoading() {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1906,public func reloadEmptyConfig() {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1916,public func endRefresh() {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1920,public func footerRefreshNoMore () {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1925,public func footerRefreshReset() {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1933,"public func registerHeaderIdsNClasss(ids:[String],viewClass:AnyClass,kind:String) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1937,public func registerClassCells(classs:[String:AnyClass]) {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1941,public func registerNibCells(nib:[String:String]) {
+ptools,PooToolsSource/Base/PTCollectionView.swift,1945,"public func registerSupplementaryView(classs:[String:AnyClass],kind:String) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,1951,"public func reloadSections(at indexes: [Int],"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2002,"public func reloadRows(_ rows: [PTRows],"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2088,"public func reloadSectionsRows(_ rowsMap: [Int: [PTRows]],"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2200,"public func reloadAllData(animated: Bool = true,"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2265,"public func softReloadAllData(animated: Bool = false,"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2303,"public func reloadItemContent(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2314,"public func reloadSectionContent(at indexes: [Int],"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2327,"public func reconfigureSections(at indexes: [Int], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2338,"public func reloadItemCell(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2367,"public func reloadSectionCells(at indexes: [Int], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2396,"public func updateRow(_ row: PTRows, completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2405,"public func updateRows(_ rows: [PTRows],"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2419,"public func updateItemContent(at indexPath: IndexPath,"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2462,public func reloadVisibleContent(completion: PTActionTask? = nil) {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2469,"public func invalidateSectionLayout(at indexes: [Int], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2494,"public func invalidateItemLayout(at indexPaths: [IndexPath], completion: PTActionTask? = nil) {"
+ptools,PooToolsSource/Base/PTCollectionView.swift,2526,public func getRow(at indexPath: IndexPath) -> PTRows? {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2531,public func getRows(at indexPaths: [IndexPath]) -> [PTRows] {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2535,public func getRow(by diffId: String) -> PTRows? {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2541,public func getAllRows(in section: Int) -> [PTRows] {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2549,public func getSectionRowsMap(from indexPaths: [IndexPath]) -> [Int: [PTRows]] {
+ptools,PooToolsSource/Base/PTCollectionView.swift,2559,public func getSectionIndex(byHeaderID headerID: String) -> Int? {
 ptools,PooToolsSource/Base/PTCollectionViewSkeleton.swift,15,"public typealias PTDataSource = UICollectionViewDiffableDataSource<PTSection, PTRows>"
 ptools,PooToolsSource/Base/PTCollectionViewSkeleton.swift,16,"public typealias PTSnapshot = NSDiffableDataSourceSnapshot<PTSection, PTRows>"
 ptools,PooToolsSource/Base/PTCollectionViewSkeleton.swift,21,"public typealias PTCollectionIDDataSource = UICollectionViewDiffableDataSource<PTSectionIdentifier, PTRowIdentifier>"
@@ -13810,8 +13728,8 @@ ptools,PooToolsSource/Core/PTAppUserdefault.swift,18,public enum PTUserDefaultsS
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,21,"public static func value<T: Sendable>(_ key: String, default defaultValue: T) -> T {"
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,27,public static func optionalValue<T: Sendable>(_ key: String) -> T? {
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,33,"public static func set<T: Sendable>(_ value: T, forKey key: String) {"
-ptools,PooToolsSource/Core/PTAppUserdefault.swift,43,public final class PTCoreUserDefultsWrapper: Sendable {
-ptools,PooToolsSource/Core/PTAppUserdefault.swift,45,public static let shared = PTCoreUserDefultsWrapper()
+ptools,PooToolsSource/Core/PTAppUserdefault.swift,43,public final class PTCoreUserDefaultsWrapper: Sendable {
+ptools,PooToolsSource/Core/PTAppUserdefault.swift,45,public static let shared = PTCoreUserDefaultsWrapper()
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,62,public var AppNoMoreShowUpdate: Bool {
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,69,public var AppServiceIdentifier: String? {
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,75,public var AppSocketServiceIdentifier: String? {
@@ -13822,7 +13740,7 @@ ptools,PooToolsSource/Core/PTAppUserdefault.swift,102,public var AppLanguage: St
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,109,public var NetworkSpeedTestFunctionHistoria: String {
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,116,public var AppFirstPermissionShowed: Bool {
 ptools,PooToolsSource/Core/PTAppUserdefault.swift,123,public var PTWhatNewsLatestAppVersionPresented: String {
-ptools,PooToolsSource/Core/PTAppUserdefault.swift,133,public typealias PTCoreUserDefaultsWrapper = PTCoreUserDefultsWrapper
+ptools,PooToolsSource/Core/PTAppUserdefault.swift,134,public typealias PTCoreUserDefultsWrapper = PTCoreUserDefaultsWrapper
 ptools,PooToolsSource/Core/PTAssociatedObjectStore.swift,15,public protocol PTAssociatedObjectStore { }
 ptools,PooToolsSource/Core/PTBaseModel.swift,17,open class PTBaseModel {
 ptools,PooToolsSource/Core/PTBaseModel.swift,23,public var diffId: String {

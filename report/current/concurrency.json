@@ -2,11 +2,11 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:38:47Z",
   "counts": {
-    "main_queue_async": 25,
-    "task_detached": 36,
+    "main_queue_async": 24,
+    "task_detached": 41,
     "unchecked_sendable": 55
   },
   "locations": [
@@ -41,15 +41,9 @@
       "text": "return await Task.detached(priority: .userInitiated) {"
     },
     {
-      "rule": "main_queue_async",
-      "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 822,
-      "text": "DispatchQueue.main.async {"
-    },
-    {
       "rule": "task_detached",
       "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
-      "line": 497,
+      "line": 505,
       "text": "await Task.detached(priority: .userInitiated) {"
     },
     {
@@ -401,6 +395,18 @@
       "text": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {"
     },
     {
+      "rule": "task_detached",
+      "path": "PooToolsSource/MessageKit/PTChatFileCell.swift",
+      "line": 41,
+      "text": "size = await Task.detached(priority: .utility) {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/MessageKit/PTChatMediaCell.swift",
+      "line": 282,
+      "text": "let cached = await Task.detached(priority: .utility) {"
+    },
+    {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/Motion/PTMotion.swift",
       "line": 88,
@@ -521,6 +527,24 @@
       "text": "tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in"
     },
     {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 492,
+      "text": "let task = Task.detached { [weak self, operation] in"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 551,
+      "text": "Task.detached {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 559,
+      "text": "Task.detached {"
+    },
+    {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
       "line": 39,
@@ -577,7 +601,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
-      "line": 7,
+      "line": 15,
       "text": "final class PTTextMatcherCache: @unchecked Sendable {"
     },
     {
@@ -706,13 +730,5 @@
       "line": 175,
       "text": "private struct PTVisionCGImageBox: @unchecked Sendable {"
     }
-  ],
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_concurrency.rb",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  ]
 }

@@ -9,6 +9,7 @@ import Combine
 #if canImport(PToolsUIFoundation)
 import PToolsUIFoundation
 #endif
+import ptools
 import PooTools
 
 @MainActor

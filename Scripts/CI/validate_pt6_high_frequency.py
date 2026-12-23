@@ -39,7 +39,7 @@ CONTRACTS = [
     ]),
     ("PT6-104", "Banner fractional index, rotation and RTL", [
         "PooToolsSource/Base/PTCollectionScrollIntegration.swift",
-        "PooToolsSource/ScrollBanner/PTCycleScrollView.swift",
+        "PooToolsSource/ScrollBanner/PTBannerView.swift",
     ], [
         "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift",
     ]),

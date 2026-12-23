@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/validate_module_parity.sh",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:24:44Z",
   "spm_products": [
     "PTBluetoothPermission",
     "PTCalendarPermission",
@@ -545,7 +545,9 @@
       "spm": [
         "MeidaLibraryPermission"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "NetWork",
@@ -565,7 +567,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "CheckUpdate",
@@ -607,7 +611,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Core",
@@ -659,7 +665,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "CustomerNumberKeyboard",
@@ -667,7 +675,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "DEBUG",
@@ -717,7 +727,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Documents",
@@ -725,7 +737,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Form",
@@ -733,7 +747,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Guide",
@@ -741,7 +757,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "HandSign",
@@ -749,7 +767,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "HarbethKit",
@@ -796,7 +816,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "ImageEditor",
@@ -824,7 +846,9 @@
         "Harbeth",
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "ImagePicker",
@@ -832,7 +856,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Input",
@@ -864,7 +890,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "LaunchTimeProfiler",
@@ -872,7 +900,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Loading",
@@ -880,7 +910,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Location",
@@ -922,7 +954,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "MeidaPermission",
@@ -956,7 +990,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Model",
@@ -999,7 +1035,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "PageControl",
@@ -1018,7 +1056,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "PhotoPicker",
@@ -1047,7 +1087,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Picker",
@@ -1066,7 +1108,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Ping",
@@ -1074,7 +1118,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Popover",
@@ -1095,7 +1141,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "RateView",
@@ -1142,7 +1190,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "ScrollBanner",
@@ -1163,7 +1213,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Search",
@@ -1186,7 +1238,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Segmented",
@@ -1194,12 +1248,16 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "Slider",
       "field": "internal_dependencies",
-      "spm": [],
+      "spm": [
+
+      ],
       "cocoapods": [
         "PToolsUIFoundation"
       ]
@@ -1210,7 +1268,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "TipsView",
@@ -1251,7 +1311,9 @@
         "Harbeth",
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "WhatsNewsKit",
@@ -1270,7 +1332,9 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     },
     {
       "module": "WidgetCore",
@@ -1293,27 +1357,37 @@
       "spm": [
         "SnapKit"
       ],
-      "cocoapods": []
+      "cocoapods": [
+
+      ]
     }
   ],
   "settings_drift": [
     {
       "module": "Accessibility",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Activities",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1323,13 +1397,17 @@
           "POOTOOLS_ACTIVITIES",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "AppIntents",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1339,7 +1417,9 @@
           "POOTOOLS_APPINTENTS",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1357,13 +1437,17 @@
           "POOTOOLS_APPLICATION_LINKS",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Audio",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1373,13 +1457,17 @@
           "POOTOOLS_AUDIO",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "BackgroundTasks",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1389,7 +1477,9 @@
           "POOTOOLS_BACKGROUND_TASKS",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1408,20 +1498,28 @@
           "POOTOOLS_BANNER",
           "POOTOOLS_COCOAPODS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Bluetooth",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1432,7 +1530,9 @@
           "POOTOOLS_PERMISSION_BLUETOOTH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1441,7 +1541,9 @@
           "POOTOOLS_PERMISSION_BLUETOOTH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1452,7 +1554,9 @@
           "POOTOOLS_PERMISSION_CALENDAR",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1461,7 +1565,9 @@
           "POOTOOLS_PERMISSION_CALENDAR",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1472,7 +1578,9 @@
           "POOTOOLS_PERMISSION_CAMERA",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1481,13 +1589,17 @@
           "POOTOOLS_PERMISSION_CAMERA",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Configuration",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1497,13 +1609,17 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_CONFIGURATION"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Connectivity",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1513,7 +1629,9 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_CONNECTIVITY"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1524,7 +1642,9 @@
           "POOTOOLS_PERMISSION_CONTACTS",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1533,20 +1653,28 @@
           "POOTOOLS_PERMISSION_CONTACTS",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "ContentState",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1576,13 +1704,17 @@
           "POOTOOLS_SPLIT_PERMISSION_CORE",
           "POOTOOLS_SPLIT_UIFOUNDATION"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "DeepLink",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1592,33 +1724,47 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_DEEPLINK"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Device",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Documents",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1629,7 +1775,9 @@
           "POOTOOLS_PERMISSION_FACEIDPERMISSION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1638,13 +1786,17 @@
           "POOTOOLS_PERMISSION_FACEIDPERMISSION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Feedback",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1654,46 +1806,66 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_FEEDBACK"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Form",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "HTTPFilePortal",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "HTTPServer",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1704,7 +1876,9 @@
           "POOTOOLS_PERMISSION_HEALTH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1713,7 +1887,9 @@
           "POOTOOLS_PERMISSION_HEALTH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1732,7 +1908,9 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_INSTRUCTIONS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1743,7 +1921,9 @@
           "POOTOOLS_PERMISSION_LOCATION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1752,13 +1932,17 @@
           "POOTOOLS_PERMISSION_LOCATION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Logging",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1768,20 +1952,28 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_LOGGING"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "MediaCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1792,11 +1984,17 @@
           "POOTOOLS_PERMISSION_MEDIA",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1807,7 +2005,9 @@
           "POOTOOLS_PERMISSION_MIC",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1816,13 +2016,17 @@
           "POOTOOLS_PERMISSION_MIC",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Model",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1832,13 +2036,17 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_MODEL"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "ModelCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1848,7 +2056,9 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_MODEL_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1859,7 +2069,9 @@
           "POOTOOLS_PERMISSION_MOTION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1868,7 +2080,9 @@
           "POOTOOLS_PERMISSION_MOTION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1879,7 +2093,9 @@
           "POOTOOLS_PERMISSION_NOTIFICATION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -1888,13 +2104,17 @@
           "POOTOOLS_PERMISSION_NOTIFICATION",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Notifications",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1904,7 +2124,9 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_NOTIFICATIONS"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -1923,52 +2145,74 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_OVERLAY"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsModelCombine",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsModelUIKit",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsPermissionCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1978,13 +2222,17 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_EMBED_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsPermissionUI",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -1994,20 +2242,28 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_EMBED_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "PToolsUIFoundation",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -2026,7 +2282,9 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_POPOVER"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -2037,7 +2295,9 @@
           "POOTOOLS_PERMISSION_REMINDERS",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -2046,13 +2306,17 @@
           "POOTOOLS_PERMISSION_REMINDERS",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "RouteCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -2062,33 +2326,47 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_ROUTE_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Simulation",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "SimulationCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -2099,7 +2377,9 @@
           "POOTOOLS_PERMISSION_SIRI",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -2108,7 +2388,9 @@
           "POOTOOLS_PERMISSION_SIRI",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -2119,7 +2401,9 @@
           "POOTOOLS_PERMISSION_SPEECH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -2128,13 +2412,17 @@
           "POOTOOLS_PERMISSION_SPEECH",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "SplitView",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -2144,13 +2432,17 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_SPLITVIEW"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Storage",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -2160,13 +2452,17 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_STORAGE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "StorageCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -2176,33 +2472,47 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_STORAGE_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Symbols",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "Theme",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
       },
       "cocoapods": {
-        "defines": [],
-        "upcoming_features": []
+        "defines": [
+
+        ],
+        "upcoming_features": [
+
+        ]
       }
     },
     {
@@ -2213,7 +2523,9 @@
           "POOTOOLS_PERMISSION_TRACKING",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       },
       "cocoapods": {
         "defines": [
@@ -2222,13 +2534,17 @@
           "POOTOOLS_PERMISSION_TRACKING",
           "POOTOOLS_SPLIT_PERMISSION_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     },
     {
       "module": "WidgetCore",
       "spm": {
-        "defines": [],
+        "defines": [
+
+        ],
         "upcoming_features": [
           "StrictConcurrency"
         ]
@@ -2238,18 +2554,20 @@
           "POOTOOLS_COCOAPODS",
           "POOTOOLS_WIDGET_CORE"
         ],
-        "upcoming_features": []
+        "upcoming_features": [
+
+        ]
       }
     }
   ],
   "status": "baseline",
   "fingerprint": "8f71addd427ab75136a5d7f0c2b4a68a7bc9a9913f521090ed31c50c39132224",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
+  "generatedAt": "2026-12-23T04:24:44Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
+  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "sourceVersion": "6.0.0-dev",
   "generatorVersion": "Scripts/validate_module_parity.sh",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "sourceInputsDigest": "51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300"
 }

@@ -151,6 +151,28 @@ private actor PTVideoFileDiskMaintenance {
     }
 }
 
+// English: Keep video-file consumers behind one explicit coordinator while the
+// transfer service owns the shared in-flight request and subscriber lifecycle.
+// Español: Mantiene a los consumidores de archivos de vídeo detrás de un
+// coordinador explícito mientras el servicio de transferencia posee la
+// solicitud en vuelo compartida y el ciclo de vida de sus suscriptores.
+// 中文：视频文件消费者统一经过显式协调器；实际的请求去重和订阅者生命周期
+// 由传输服务统一负责。
+private actor PTVideoFileDownloadCoordinator {
+    static let shared = PTVideoFileDownloadCoordinator()
+
+    func download(from sourceURL: URL,
+                  to destinationURL: URL,
+                  progress: PTTransferProgressHandler?) async throws -> URL {
+        try await PTTransferFileDownloadService.shared.download(
+            from: sourceURL,
+            to: destinationURL,
+            allowsResume: true,
+            progress: progress
+        )
+    }
+}
+
 /// Video file cache manager.
 /// Gestor de caché de archivos de vídeo.
 /// 视频文件沙盒缓存管理类。
@@ -241,10 +263,9 @@ public final class PTVideoFileCache: Sendable {
 
             let localURL = cacheURL(for: url)
             do {
-                _ = try await PTTransferFileDownloadService.shared.download(from: url,
-                                                                              to: localURL,
-                                                                              allowsResume: true,
-                                                                              progress: progressHandler)
+                _ = try await PTVideoFileDownloadCoordinator.shared.download(from: url,
+                                                                               to: localURL,
+                                                                               progress: progressHandler)
                 await diskMaintenance.trimIfNeeded()
                 completion(Task.isCancelled ? nil : localURL)
             } catch {

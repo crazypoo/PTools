@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9465CDBA534F6F0C4C1B0F74"
+               BlueprintIdentifier = "8978EF5DBBA9BCA2C64FDC87"
                BuildableName = "SPMConsumer_PToolsDebugInspectorLegacyUI.app"
                BlueprintName = "SPMConsumer_PToolsDebugInspectorLegacyUI"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9465CDBA534F6F0C4C1B0F74"
+            BlueprintIdentifier = "8978EF5DBBA9BCA2C64FDC87"
             BuildableName = "SPMConsumer_PToolsDebugInspectorLegacyUI.app"
             BlueprintName = "SPMConsumer_PToolsDebugInspectorLegacyUI"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9465CDBA534F6F0C4C1B0F74"
+            BlueprintIdentifier = "8978EF5DBBA9BCA2C64FDC87"
             BuildableName = "SPMConsumer_PToolsDebugInspectorLegacyUI.app"
             BlueprintName = "SPMConsumer_PToolsDebugInspectorLegacyUI"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9465CDBA534F6F0C4C1B0F74"
+            BlueprintIdentifier = "8978EF5DBBA9BCA2C64FDC87"
             BuildableName = "SPMConsumer_PToolsDebugInspectorLegacyUI.app"
             BlueprintName = "SPMConsumer_PToolsDebugInspectorLegacyUI"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

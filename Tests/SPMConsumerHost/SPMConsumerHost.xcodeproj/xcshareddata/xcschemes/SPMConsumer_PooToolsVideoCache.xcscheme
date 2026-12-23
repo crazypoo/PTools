@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ABE5D70420509F187B3DC4E4"
+               BlueprintIdentifier = "741D1A982FF36A481D9E95FE"
                BuildableName = "SPMConsumer_PooToolsVideoCache.app"
                BlueprintName = "SPMConsumer_PooToolsVideoCache"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "ABE5D70420509F187B3DC4E4"
+            BlueprintIdentifier = "741D1A982FF36A481D9E95FE"
             BuildableName = "SPMConsumer_PooToolsVideoCache.app"
             BlueprintName = "SPMConsumer_PooToolsVideoCache"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "ABE5D70420509F187B3DC4E4"
+            BlueprintIdentifier = "741D1A982FF36A481D9E95FE"
             BuildableName = "SPMConsumer_PooToolsVideoCache.app"
             BlueprintName = "SPMConsumer_PooToolsVideoCache"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "ABE5D70420509F187B3DC4E4"
+            BlueprintIdentifier = "741D1A982FF36A481D9E95FE"
             BuildableName = "SPMConsumer_PooToolsVideoCache.app"
             BlueprintName = "SPMConsumer_PooToolsVideoCache"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

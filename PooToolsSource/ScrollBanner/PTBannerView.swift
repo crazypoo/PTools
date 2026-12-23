@@ -19,6 +19,22 @@ import PooToolsPageControl
 import ptools
 #endif
 
+/// Page-control styles supported by the canonical banner implementation.
+///
+/// The former `PTCycleScrollView` compatibility facade owned these names. They
+/// now belong to `PTBannerView` so the implementation has one public entry
+/// point and no legacy wrapper is required.
+@objc public enum PTBannerPageControlStyle: Int {
+    case none, system, fill, pill, snake, image, scrolling
+}
+
+@objc public enum PTBannerPageControlPosition: Int {
+    case center, left, right
+}
+
+public typealias PTBannerIndexClosure = (_ index: NSInteger) -> Void
+public typealias PTBannerScrollClosure = (_ index: NSInteger, _ offset: CGFloat) -> Void
+
 @MainActor
 public final class PTBannerScheduler {
 
@@ -91,13 +107,13 @@ public class PTBannerConfiguration:NSObject {
     public var pageControlInActiveImage: UIImage? = nil
     public var dotSpacing:CGFloat = 8
     /// 自定义Pagecontrol风格(.fill,.pill,.snake)
-    public var customPageControlStyle: PageControlStyle = .system
+    public var customPageControlStyle: PTBannerPageControlStyle = .system
     /// 自定义Pagecontrol普通颜色
     public var customPageControlTintColor: UIColor = UIColor.white
     /// 自定义Pagecontrol点阵边距
     public var customPageControlIndicatorPadding: CGFloat = 8
     /// pagecontrol的展示方位(左,中,右)
-    public var pageControlPosition: PageControlPosition = .center
+    public var pageControlPosition: PTBannerPageControlPosition = .center
     public var scrollDirection: UICollectionView.ScrollDirection? = .horizontal
     public var autoScroll = true
     public var infiniteLoop = true
@@ -140,10 +156,10 @@ public class PTBannerView: UIView {
             reloadBanner()
         }
     }
-    public var didSelectIndex:PTCycleIndexClosure? = nil
-    public var scrollViewDidScrollClosure: PTScrollViewDidScrollClosure?
-    public var scrollFromClosure: PTCycleIndexClosure?
-    public var scrollToClosure: PTCycleIndexClosure?
+    public var didSelectIndex: PTBannerIndexClosure? = nil
+    public var scrollViewDidScrollClosure: PTBannerScrollClosure?
+    public var scrollFromClosure: PTBannerIndexClosure?
+    public var scrollToClosure: PTBannerIndexClosure?
     public var playEndCallback: PTActionTask?
         
     private var isUserDragging = false

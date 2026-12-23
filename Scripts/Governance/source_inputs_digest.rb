@@ -11,7 +11,6 @@ repo_root = File.expand_path("../..", __dir__)
 patterns = [
   "PooToolsSource/**/*",
   "Package.swift",
-  "PooTools.podspec",
   "VERSION",
   "Scripts/**/*"
 ]

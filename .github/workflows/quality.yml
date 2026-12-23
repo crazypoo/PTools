@@ -41,8 +41,7 @@ jobs:
           for file in files:
               source = (Path("PooToolsSource") / file).read_text()
               assert "import UIKit" not in source and "import ptools" not in source, file
-          # PR28/29: ownership remains one source per platform, while the
-          # CocoaPods DEBUG aggregates exact source files only once.
+          # PR28/29: ownership remains one source per SwiftPM target.
           assert "PToolsDebugInspectorUI" in targets, "missing UIKit Inspector leaf"
           assert "PToolsDebugStorageCore" in targets, "missing Storage facade"
           storage = targets["PToolsDebugStorageCore"]
@@ -70,7 +69,7 @@ jobs:
           assert "PTDebugTimelineGeometry.swift" in Path(
               "PooToolsSource/PToolsDebugMetricsCore/PTDebugTimelineGeometry.swift").name
           # PR36: NavigationBarManager implementation is physically split,
-          # with exact SwiftPM and CocoaPods source parity and no rule waiver.
+          # with exact SwiftPM source ownership and no rule waiver.
           navigation_sources = [
               Path("PooToolsSource/Base/PTNavigationBarManager.swift"),
               Path("PooToolsSource/Base/PTNavigationBarManagerSupport.swift"),
@@ -81,8 +80,6 @@ jobs:
           assert "extension PTNavigationBarManager: UINavigationControllerDelegate" in navigation_sources[0].read_text()
           assert "class PTNavigationDelegateProxy" in navigation_sources[1].read_text()
           assert "func startDisplayLink()" in navigation_sources[2].read_text()
-          pod = Path("PooTools.podspec").read_text()
-          assert "PooToolsSource/Base/*.{h,m,swift}" in pod
           project = Path("PooTools.xcodeproj/project.pbxproj").read_text()
           assert all(path.name in project for path in navigation_sources)
           for name in ("PToolsDebugConsoleUI", "PToolsDebugMetricsUI"):
@@ -96,8 +93,6 @@ jobs:
           assert "PTConsoleWindow.onSceneDisconnect" in legacy_console
           assert "PTDebugMetricsTrackRenderer.drawTrackGrid" in Path("PooToolsSource/Debug/PTInstrumentsUI.swift").read_text()
           assert "PTInstrumentRecorder" not in metrics_source
-          assert "PooToolsSource/PToolsDebugConsoleUI/**/*.swift" in pod
-          assert "PooToolsSource/PToolsDebugMetricsUI/**/*.swift" in pod
           # swiftc parser verifies source-level syntax even when Linux has no UIKit SDK.
           import subprocess
           result = subprocess.run([
@@ -165,9 +160,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Install CocoaPods report parser
-        run: |
-          sudo gem install cocoapods -v 1.16.2 --no-document
       - name: Verify report comparator reports actionable drift paths
         run: ruby Tests/Governance/test_compare_current_reports.rb
       - name: Compare actual generator outputs against committed reports
@@ -292,8 +284,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Prepare CocoaPods
-        run: bash Scripts/CI/prepare_cocoapods.sh
+      - name: Prepare quality tools
+        run: bash Scripts/CI/prepare_quality_environment.sh
       - name: Strict Concurrency
         run: QUALITY_REPORT_DIR="$GITHUB_WORKSPACE/.quality-report" bash Scripts/CI/quality_gate.sh concurrency
       - name: Upload Concurrency Gate report
@@ -304,21 +296,21 @@ jobs:
           path: .quality-report
 
           include-hidden-files: true
-  cocoapods:
+  spm:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Prepare CocoaPods
-        run: bash Scripts/CI/prepare_quality_environment.sh --cocoapods
-      - name: CocoaPods
-        run: QUALITY_REPORT_DIR="$GITHUB_WORKSPACE/.quality-report" bash Scripts/CI/quality_gate.sh pods
-      - name: Upload CocoaPods Gate report
+      - name: Prepare quality tools
+        run: bash Scripts/CI/prepare_quality_environment.sh
+      - name: SwiftPM distribution contract
+        run: QUALITY_REPORT_DIR="$GITHUB_WORKSPACE/.quality-report" bash Scripts/CI/quality_gate.sh spm
+      - name: Upload SwiftPM Gate report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: quality-pods
+          name: quality-spm
           path: .quality-report
 
           include-hidden-files: true
@@ -328,8 +320,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Prepare CocoaPods
-        run: bash Scripts/CI/prepare_cocoapods.sh
+      - name: Prepare Demo host dependencies
+        run: bash Scripts/CI/prepare_demo_host_dependencies.sh
       - name: Xcode Build
         run: QUALITY_REPORT_DIR="$GITHUB_WORKSPACE/.quality-report" bash Scripts/CI/quality_gate.sh xcode
       - name: Upload Xcode Gate report
@@ -372,7 +364,7 @@ jobs:
       - unit-tests
       - strict-concurrency
       - governance
-      - cocoapods
+      - spm
       - xcode-build
       - release-metadata
     runs-on: macos-26

@@ -7,5 +7,5 @@ import PooToolsScrollBanner
 
 @MainActor
 private func pt6ScrollBannerPublicAPISmoke() -> UIView {
-    PTCycleScrollView(frame: .zero)
+    PTBannerView(frame: .zero)
 }

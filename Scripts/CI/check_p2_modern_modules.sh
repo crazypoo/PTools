@@ -16,8 +16,6 @@ for module in "${modules[@]}"; do
     rg -q --fixed-strings ".library(name: \"PTools${module}\", targets: [\"PTools${module}\"] )" Package.swift 2>/dev/null \
         || rg -q --fixed-strings ".library(name: \"PTools${module}\", targets: [\"PTools${module}\"]" Package.swift \
         || { printf 'FAIL: missing SwiftPM product PTools%s\n' "$module" >&2; exit 1; }
-    rg -q --fixed-strings "s.subspec '$module'" PooTools.podspec \
-        || { printf 'FAIL: missing CocoaPods subspec %s\n' "$module" >&2; exit 1; }
 done
 
 unsafe_concurrency="$(rg -n --glob '*.swift' '@unchecked Sendable|nonisolated\(unsafe\)' \
@@ -65,7 +63,6 @@ require_pattern PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift 'public actor
 require_pattern PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift 'WidgetCenter.shared' 'Widget reloads use WidgetKit'
 require_pattern PooToolsSource/PToolsActivities/PTActivities.swift 'public final class PTActivityCoordinator' 'Activity lifecycle coordinator exists'
 require_pattern PooToolsSource/PToolsActivities/PTActivities.swift 'PTActivityUpdatePolicy' 'Activity update policy exists'
-require_pattern PooTools.podspec 'APPLICATION_EXTENSION_API_ONLY' 'extension-safe CocoaPods settings are declared'
 for example in Example/Extensions/PToolsExampleIntentsExtension.swift Example/Extensions/PToolsExampleWidgetExtension.swift Example/Extensions/PToolsExampleLiveActivity.swift; do
     [[ -f "$example" ]] || { printf 'FAIL: extension example is missing: %s\n' "$example" >&2; exit 1; }
 done

@@ -20,7 +20,30 @@ def fail_with(message)
   exit 1
 end
 
-stdout, stderr, status = Open3.capture3("swift", "package", "dump-package", chdir: REPO_ROOT)
+swiftpm_root = ENV.fetch("PT6_SWIFTPM_ROOT", File.join(REPO_ROOT, ".build", "pt6-swiftpm"))
+swiftpm_paths = {
+  "cache" => ENV.fetch("PT6_SWIFTPM_CACHE", File.join(swiftpm_root, "cache")),
+  "config" => ENV.fetch("PT6_SWIFTPM_CONFIG", File.join(swiftpm_root, "config")),
+  "security" => ENV.fetch("PT6_SWIFTPM_SECURITY", File.join(swiftpm_root, "security")),
+  "scratch" => ENV.fetch("PT6_SWIFTPM_SCRATCH", File.join(swiftpm_root, "scratch")),
+  "clang" => ENV.fetch("PT6_CLANG_MODULE_CACHE", File.join(swiftpm_root, "clang-module-cache")),
+  "swift" => ENV.fetch("PT6_SWIFT_MODULE_CACHE", File.join(swiftpm_root, "swift-module-cache"))
+}
+swiftpm_paths.each_value { |path| FileUtils.mkdir_p(path) }
+swift_package_command = [
+  "swift", "package",
+  "--cache-path", swiftpm_paths.fetch("cache"),
+  "--config-path", swiftpm_paths.fetch("config"),
+  "--security-path", swiftpm_paths.fetch("security"),
+  "--scratch-path", swiftpm_paths.fetch("scratch")
+]
+swift_package_command << "--disable-sandbox" if ENV.fetch("PT6_SWIFTPM_DISABLE_SANDBOX", "1") == "1"
+swift_package_command << "dump-package"
+swiftpm_environment = {
+  "CLANG_MODULE_CACHE_PATH" => swiftpm_paths.fetch("clang"),
+  "SWIFT_MODULECACHE_PATH" => swiftpm_paths.fetch("swift")
+}
+stdout, stderr, status = Open3.capture3(swiftpm_environment, *swift_package_command, chdir: REPO_ROOT)
 fail_with("swift package dump-package failed: #{stderr.strip}") unless status.success?
 
 begin

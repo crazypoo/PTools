@@ -25,12 +25,12 @@
 
 | 项目 | 数量/结果 |
 | --- | ---: |
-| SwiftPM products | 179 |
-| library products | 173 |
-| targets | 213 |
+| SwiftPM products | 174 |
+| library products | 168 |
+| targets | 212 |
 | test targets | 39 |
 | macro targets | 1 |
-| Swift source ownership entries | 1553 |
+| Swift source ownership entries | 1550 |
 | source ownership anomalies | 0 |
 | dependency cycles | 0 |
 | declared platforms | iOS 17、macOS 14、tvOS 17、watchOS 10、visionOS 1 |
@@ -46,7 +46,7 @@
 | Swift | 6.4.4 |
 | iOS Simulator SDK | 27.3 |
 | 最低 iOS | 17.0 |
-| `VERSION` | 5.69.0（6.0 开发分支不提前伪装成正式 6.0.0） |
+| `VERSION` | 6.0.0-dev（6.0 SwiftPM-only 开发基线） |
 
 ## 并发编译策略
 

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/report_singletons.rb",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
-  "shared_call_count": 1693,
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:38:49Z",
+  "shared_call_count": 1513,
   "declarations": [
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -16,7 +16,7 @@
     },
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
-      "line": 149,
+      "line": 159,
       "declaration": "public static let shared = PTAlertManager()",
       "name": "shared",
       "category": "D",
@@ -52,7 +52,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 26,
+      "line": 47,
       "declaration": "public static let shared = PTAudioCacheFileManager()",
       "name": "shared",
       "category": "B",
@@ -61,7 +61,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
-      "line": 139,
+      "line": 237,
       "declaration": "public static let shared = PTAudioService()",
       "name": "shared",
       "category": "B",
@@ -169,7 +169,7 @@
     },
     {
       "path": "PooToolsSource/Category/UIScrollView+PTRefreshEX.swift",
-      "line": 55,
+      "line": 76,
       "declaration": "public static let shared = PTRefreshConfig()",
       "name": "shared",
       "category": "C",
@@ -206,7 +206,7 @@
     {
       "path": "PooToolsSource/Core/PTAppUserdefault.swift",
       "line": 45,
-      "declaration": "public static let shared = PTCoreUserDefultsWrapper()",
+      "declaration": "public static let shared = PTCoreUserDefaultsWrapper()",
       "name": "shared",
       "category": "C",
       "scope": "Shared mutable service",
@@ -277,7 +277,7 @@
     },
     {
       "path": "PooToolsSource/DarkMode/PTThemeProvider.swift",
-      "line": 404,
+      "line": 450,
       "declaration": "public static let shared = LegacyThemeProvider()",
       "name": "shared",
       "category": "D",
@@ -286,7 +286,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 197,
+      "line": 199,
       "declaration": "public static let shared = PTDebugPreferences()",
       "name": "shared",
       "category": "C",
@@ -295,7 +295,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 441,
+      "line": 443,
       "declaration": "public static let shared = PTDebugManager()",
       "name": "shared",
       "category": "C",
@@ -304,7 +304,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 558,
+      "line": 560,
       "declaration": "static let shared = PTDebugPluginManager()",
       "name": "shared",
       "category": "C",
@@ -313,7 +313,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 584,
+      "line": 586,
       "declaration": "public static let shared = PTDebugWindowCoordinator()",
       "name": "shared",
       "category": "C",
@@ -519,15 +519,6 @@
       "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
     },
     {
-      "path": "PooToolsSource/IAP/PTIAPManager.swift",
-      "line": 31,
-      "declaration": "public static let shared = PTIAPManager()",
-      "name": "shared",
-      "category": "C",
-      "scope": "Shared mutable service",
-      "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
-    },
-    {
       "path": "PooToolsSource/ImageEditor/PTImageEditorConfig.swift",
       "line": 36,
       "declaration": "public static let share = PTImageEditorConfig()",
@@ -576,6 +567,15 @@
       "path": "PooToolsSource/Instructions/PTInstructionTargetRegistry.swift",
       "line": 12,
       "declaration": "public static let shared = PTInstructionTargetRegistry()",
+      "name": "shared",
+      "category": "C",
+      "scope": "Shared mutable service",
+      "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
+    },
+    {
+      "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
+      "line": 41,
+      "declaration": "public static let shared = PTKeychainService()",
       "name": "shared",
       "category": "C",
       "scope": "Shared mutable service",
@@ -709,7 +709,7 @@
     },
     {
       "path": "PooToolsSource/MediaViewer/PTMediaBrowserConfig.swift",
-      "line": 39,
+      "line": 40,
       "declaration": "public static let share = PTMediaBrowserConfig()",
       "name": "share",
       "category": "C",
@@ -718,9 +718,18 @@
     },
     {
       "path": "PooToolsSource/MessageKit/PTChatConfig.swift",
-      "line": 43,
+      "line": 77,
       "declaration": "public static let share = PTChatConfig()",
       "name": "share",
+      "category": "C",
+      "scope": "Shared mutable service",
+      "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatResourceBroker.swift",
+      "line": 6,
+      "declaration": "public static let shared = PTChatResourceBudget(maximumCost: 12)",
+      "name": "shared",
       "category": "C",
       "scope": "Shared mutable service",
       "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
@@ -889,7 +898,7 @@
     },
     {
       "path": "PooToolsSource/PToolsBluetooth/PTBluetooth.swift",
-      "line": 361,
+      "line": 804,
       "declaration": "public static let shared = PTBluetoothCentral()",
       "name": "shared",
       "category": "C",
@@ -985,6 +994,24 @@
       "category": "C",
       "scope": "Shared mutable service",
       "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 151,
+      "declaration": "public static let shared = PTRichTextCache()",
+      "name": "shared",
+      "category": "B",
+      "scope": "Thread-safe shared cache or resource",
+      "action": "保留共享入口，但必须有容量、过期和清理策略"
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 286,
+      "declaration": "public static let shared = PTRichTextMeasurementCache()",
+      "name": "shared",
+      "category": "B",
+      "scope": "Thread-safe shared cache or resource",
+      "action": "保留共享入口，但必须有容量、过期和清理策略"
     },
     {
       "path": "PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift",
@@ -1141,7 +1168,7 @@
     },
     {
       "path": "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "line": 25,
+      "line": 41,
       "declaration": "public static let shared = PTBannerScheduler()",
       "name": "shared",
       "category": "D",
@@ -1150,7 +1177,7 @@
     },
     {
       "path": "PooToolsSource/SocketKit/PTSocketManager.swift",
-      "line": 40,
+      "line": 42,
       "declaration": "public static let share = PTSocketManager()",
       "name": "share",
       "category": "C",
@@ -1220,13 +1247,5 @@
       "scope": "Shared mutable service",
       "action": "提供可实例化入口，shared/share 仅作为默认兼容入口"
     }
-  ],
-  "schemaVersion": 2,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_singletons.rb",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  ]
 }

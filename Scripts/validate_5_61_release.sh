@@ -13,7 +13,7 @@ expected_version="$(tr -d '[:space:]' < VERSION)"
 # English: Keep the closure gate portable and independent of ripgrep availability.
 # Español: Mantiene la puerta de cierre portable e independiente de la disponibilidad de ripgrep.
 # 中文：让收口门禁不依赖 ripgrep，在不同环境中都可执行。
-forbidden_dependency_files=(Package.swift Package.resolved PooTools.podspec Scripts/dependency_freeze.json Scripts/module_registry.json)
+forbidden_dependency_files=(Package.swift Package.resolved Scripts/dependency_freeze.json Scripts/module_registry.json)
 for file in "${forbidden_dependency_files[@]}"; do
   if grep -in 'Kakapos' "$file" >/dev/null 2>&1; then
     printf 'FAIL: Kakapos remains in %s\n' "$file" >&2

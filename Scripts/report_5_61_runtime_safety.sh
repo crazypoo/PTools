@@ -67,7 +67,7 @@ source_files.each do |absolute_path|
   end
 end
 
-dependency_files = %w[Package.swift Package.resolved PooTools.podspec Scripts/dependency_freeze.json Scripts/module_registry.json]
+dependency_files = %w[Package.swift Package.resolved Scripts/dependency_freeze.json Scripts/module_registry.json]
 dependency_files.each do |relative_path|
   next unless File.file?(File.join(repo_root, relative_path))
   File.readlines(File.join(repo_root, relative_path), chomp: true).each_with_index do |line, index|

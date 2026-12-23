@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B3ACC2C699348B4E4631E269"
+               BlueprintIdentifier = "6581479DE83E4A5A93D1CDCD"
                BuildableName = "SPMConsumer_PooToolsKeyboard.app"
                BlueprintName = "SPMConsumer_PooToolsKeyboard"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B3ACC2C699348B4E4631E269"
+            BlueprintIdentifier = "6581479DE83E4A5A93D1CDCD"
             BuildableName = "SPMConsumer_PooToolsKeyboard.app"
             BlueprintName = "SPMConsumer_PooToolsKeyboard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B3ACC2C699348B4E4631E269"
+            BlueprintIdentifier = "6581479DE83E4A5A93D1CDCD"
             BuildableName = "SPMConsumer_PooToolsKeyboard.app"
             BlueprintName = "SPMConsumer_PooToolsKeyboard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B3ACC2C699348B4E4631E269"
+            BlueprintIdentifier = "6581479DE83E4A5A93D1CDCD"
             BuildableName = "SPMConsumer_PooToolsKeyboard.app"
             BlueprintName = "SPMConsumer_PooToolsKeyboard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

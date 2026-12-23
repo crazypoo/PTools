@@ -13,6 +13,9 @@ import SnapKit
 #if canImport(PToolsCore)
 import PToolsCore
 #endif
+#if canImport(PToolsSymbols)
+import PToolsSymbols
+#endif
 
 @MainActor
 final public class PTTabBarItemView: UIControl {
@@ -539,7 +542,7 @@ private final class PTTabBarDynamicMenuCell: UITableViewCell {
     private let symbol = UIImageView()
     private let name = UILabel()
     private let badgeLabel = UILabel()
-    private let check = UIImageView(image: UIImage(systemName: "checkmark"))
+    private let check = UIImageView(image: PTSymbolResolver.image(.checkmark))
     private let selectionBackground = UIView()
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -593,7 +596,7 @@ private final class PTTabBarDynamicMenuCell: UITableViewCell {
     func apply(_ row: PTTabBarDynamicMenuRow) {
         name.text = row.title.isEmpty ? NSLocalizedString("Tab", comment: "Overflow tab fallback") : row.title
         name.textColor = .label
-        symbol.image = row.image ?? UIImage(systemName: "circle")
+        symbol.image = row.image ?? PTSymbolResolver.image(.circle)
         symbol.tintColor = .label
         badgeLabel.text = Self.badgeText(row.badge)
         badgeLabel.isHidden = badgeLabel.text == nil

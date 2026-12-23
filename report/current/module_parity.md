@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Source version: 6.0.0-dev
+Source inputs digest: 51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300
+Generator version: 1
 Generator: Scripts/validate_module_parity.sh
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Generated at: 2026-11-12T03:02:04Z
+Generated at: 2026-12-23T04:24:44Z
 -->
 
 # SwiftPM / CocoaPods Module Parity

@@ -11,7 +11,6 @@ matches="$(rg -n --hidden \
   -e 'pujiaxin33/JXSegmentedView|pujiaxin33/JXPagingView' \
   -e 'import[[:space:]]+JXSegmentedView|import[[:space:]]+JXPagingView' \
   "$root_dir/Package.swift" \
-  "$root_dir/PooTools.podspec" \
   "$root_dir/PooToolsSource" \
   "$root_dir/Sources" \
   "$root_dir/Tests" 2>/dev/null || true)"
@@ -22,4 +21,4 @@ if [[ -n "$matches" ]]; then
   exit 1
 fi
 
-printf '%s\n' "JX paging dependency guard passed for Package.swift, PooTools.podspec, PooToolsSource, Sources and Tests."
+printf '%s\n' "JX paging dependency guard passed for Package.swift, PooToolsSource, Sources and Tests."

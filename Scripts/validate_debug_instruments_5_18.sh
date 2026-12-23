@@ -51,7 +51,7 @@ require_fragment "Package.swift" 'dependencies: ["PToolsDebugInspectorLegacyUI",
 # English: Require bounded recording and safe archive analysis APIs.
 # Español: Exige grabación acotada y APIs seguras para analizar archivos.
 # 中文：要求录制有容量上限，并提供安全的归档分析 API。
-require_fragment "$instrument_file" "private struct PTInstrumentRingBuffer" "bounded instrument ring buffer"
+require_fragment "$instrument_file" "private typealias PTInstrumentRingBuffer<Element> = PTDebugRingBuffer<Element>" "bounded instrument ring buffer"
 require_fragment "$instrument_file" "public static func importTrace" "trace import API"
 require_fragment "$instrument_file" "public static func replay" "trace replay API"
 require_fragment "$instrument_file" "public static func compare" "trace comparison API"

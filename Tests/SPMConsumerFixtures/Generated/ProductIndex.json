@@ -12,30 +12,6 @@
     "status": "not_run"
   },
   {
-    "product": "PooToolsTabbar",
-    "targets": [
-      "ptools"
-    ],
-    "modules": [
-      "ptools"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsTabbar",
-    "status": "not_run"
-  },
-  {
-    "product": "PooToolsFlag",
-    "targets": [
-      "ptools"
-    ],
-    "modules": [
-      "ptools"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsFlag",
-    "status": "not_run"
-  },
-  {
     "product": "PToolsLogging",
     "targets": [
       "PToolsLogging"
@@ -597,18 +573,6 @@
     ],
     "kind": "library",
     "targetName": "SPMConsumer_PooToolsBanner",
-    "status": "not_run"
-  },
-  {
-    "product": "PooToolsNotificationBanner",
-    "targets": [
-      "PooToolsBanner"
-    ],
-    "modules": [
-      "PooToolsBanner"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsNotificationBanner",
     "status": "not_run"
   },
   {
@@ -1209,18 +1173,6 @@
     ],
     "kind": "library",
     "targetName": "SPMConsumer_PTNotificationPermission",
-    "status": "not_run"
-  },
-  {
-    "product": "PooToolsNetWork",
-    "targets": [
-      "PooToolsNetWork"
-    ],
-    "modules": [
-      "PooToolsNetWork"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsNetWork",
     "status": "not_run"
   },
   {
@@ -1896,18 +1848,6 @@
     "status": "not_run"
   },
   {
-    "product": "PooToolsIAP",
-    "targets": [
-      "PooToolsIAP"
-    ],
-    "modules": [
-      "PooToolsIAP"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PooToolsIAP",
-    "status": "not_run"
-  },
-  {
     "product": "PooToolsTipsView",
     "targets": [
       "PooToolsTipsView"
@@ -2189,7 +2129,7 @@
       "PTBluetoothPermission",
       "PTSiriPermission",
       "PTNotificationPermission",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSecurity",
       "PooToolsSearchBar",
@@ -2242,7 +2182,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsDEBUG",
       "PooToolsDEBUGTrackingEyes",

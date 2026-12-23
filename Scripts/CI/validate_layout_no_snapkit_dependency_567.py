@@ -6,11 +6,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 package = (root / "Package.swift").read_text(encoding="utf-8")
-podspec = (root / "PooTools.podspec").read_text(encoding="utf-8")
 if 'name: "PToolsConstraintLayout"' not in package:
     raise SystemExit("SwiftPM target is missing")
-if "s.subspec 'ConstraintLayout'" not in podspec:
-    raise SystemExit("CocoaPods ConstraintLayout subspec is missing")
 source = "".join(path.read_text(encoding="utf-8") for path in (root / "PooToolsSource/PToolsConstraintLayout").glob("*.swift"))
 if "import SnapKit" in source or "import PooTools" in source or "import ptools" in source:
     raise SystemExit("standalone PTLayout source imports a forbidden module")

@@ -23,7 +23,7 @@ if rg -n 'branch:' Package.swift >/dev/null; then
   fail 'Package.swift contains a floating branch dependency'
 fi
 
-if rg -n -i 'SocketRocket|SRWebSocket|SRReadyState' Package.swift Package.resolved PooTools.podspec Podfile.lock PooToolsSource Tests >/dev/null; then
+if rg -n -i 'SocketRocket|SRWebSocket|SRReadyState' Package.swift Package.resolved Podfile.lock PooToolsSource Tests >/dev/null; then
   fail 'SocketRocket remains in an active manifest or shipped source path'
 fi
 require_match 'PTWebSocketTransport' PooToolsSource/SocketKit/PTWebSocketClient.swift

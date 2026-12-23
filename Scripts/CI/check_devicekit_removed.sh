@@ -14,17 +14,11 @@ if rg -n --glob '*.swift' --glob '*.m' --glob '*.h' '(^|[[:space:]])import[[:spa
   exit 1
 fi
 
-if rg -n --fixed-strings 'devicekit/DeviceKit' Package.swift Package.resolved PooTools.podspec Podfile.lock; then
+if rg -n --fixed-strings 'devicekit/DeviceKit' Package.swift Package.resolved Podfile.lock; then
   printf 'FAIL: DeviceKit package dependency found\n' >&2
-  exit 1
-fi
-
-if rg -n --fixed-strings "dependency 'DeviceKit'" PooTools.podspec; then
-  printf 'FAIL: DeviceKit CocoaPods dependency found\n' >&2
   exit 1
 fi
 
 [[ -d PooToolsSource/PToolsDevice ]] || { printf 'FAIL: PToolsDevice source is missing\n' >&2; exit 1; }
 rg -q --fixed-strings '.library(name: "PToolsDevice"' Package.swift || { printf 'FAIL: SwiftPM PToolsDevice product is missing\n' >&2; exit 1; }
-rg -q --fixed-strings "s.subspec 'Device'" PooTools.podspec || { printf 'FAIL: CocoaPods Device subspec is missing\n' >&2; exit 1; }
-printf 'PASS: DeviceKit is removed and PToolsDevice is declared\n'
+printf 'PASS: DeviceKit is removed and SwiftPM PToolsDevice is declared\n'

@@ -176,8 +176,8 @@ public class PTChatConfig: NSObject {
     public var readStatusReadColor: UIColor?
     public var readStatusUnreadColor: UIColor?
     public var readStatusUnknownColor: UIColor?
-    public var readStatusReadImage: UIImage? = UIImage(systemName: "checkmark.circle.fill")
-    public var readStatusUnreadImage: UIImage? = UIImage(systemName: "checkmark.circle")
+    public var readStatusReadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircleFill)
+    public var readStatusUnreadImage: UIImage? = PTSymbolResolver.image(.checkmarkCircle)
     public var readStatusSpacing: CGFloat = 0
     public var readStatusVerticalPadding: CGFloat = 10
     public var showReadTime = false

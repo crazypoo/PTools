@@ -2,7 +2,7 @@
 // Español: Fuente mínima del host iOS para el producto SwiftPM aislado PooToolsNetwork.
 // 中文：用于隔离验证 SwiftPM product PooToolsNetwork 的最小 iOS 宿主源码。
 import UIKit
-import PooToolsNetWork
+import PooToolsNetwork
 
 @main
 final class ConsumerApp: UIResponder, UIApplicationDelegate {

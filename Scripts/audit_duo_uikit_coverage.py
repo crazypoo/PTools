@@ -211,7 +211,7 @@ def sha256_file(path: Path) -> str:
 
 
 def source_manifest(repo: Path, swift_files: list[Path]) -> tuple[list[dict[str, str]], str]:
-    candidates = [repo / name for name in ("VERSION", "Package.swift", "PooTools.podspec", "PooTools/PTDemoCatalog.swift")]
+    candidates = [repo / name for name in ("VERSION", "Package.swift", "PooTools/PTDemoCatalog.swift")]
     candidates.extend(swift_files)
     entries = []
     for path in sorted({path for path in candidates if path.is_file()}):

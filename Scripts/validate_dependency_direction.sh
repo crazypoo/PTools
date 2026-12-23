@@ -61,7 +61,7 @@ edges.each do |edge|
   elsif source.match?(/^PT.*Permission$/) && !%w[ptools PToolsPermissionCore].include?(destination)
     forbidden = true
     rule = "Permission target may depend only on ptools or PToolsPermissionCore"
-  elsif %w[PooToolsMediaViewer PooToolsPhotoPicker].include?(source) && destination == "PooToolsNetWork"
+  elsif %w[PooToolsMediaViewer PooToolsPhotoPicker].include?(source) && destination == "PooToolsNetwork"
     forbidden = true
     rule = "Media target must not depend on the concrete Network implementation"
   elsif source.match?(/Navigation|Router/) && destination == "PooToolsPhotoPicker"
@@ -87,7 +87,7 @@ result = {
   "rules" => [
     "ptools -> local target is forbidden except approved local layers, including PToolsApplicationLinks, PToolsConstraintLayout and PToolsTransferCore",
     "PT*Permission -> non-ptools target is forbidden except PToolsPermissionCore",
-    "MediaViewer/PhotoPicker -> PooToolsNetWork is forbidden after its temporary allowlist expires",
+    "MediaViewer/PhotoPicker -> PooToolsNetwork is forbidden after its temporary allowlist expires",
     "Navigation/Router -> PhotoPicker is forbidden"
   ],
   "edges" => edges,

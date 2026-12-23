@@ -41,9 +41,9 @@ ruby Scripts/report_singletons.rb
 ruby Scripts/report_accessibility.rb
 ruby Scripts/report_public_api.rb
 ruby Scripts/report_spm_dependency_graph.rb
-ruby Scripts/report_cocoapods_subspec_graph.rb
 bash Scripts/validate_file_size_gate.sh
-bash Scripts/validate_module_parity.sh --update
+bash Scripts/validate_spm_module_contract.sh --update
+bash Scripts/validate_spm_distribution_contract.sh
 bash Scripts/validate_dependency_direction.sh
 python3 Scripts/Governance/generate_runtime_validation_report.py
 ruby Scripts/report_current_summaries.rb

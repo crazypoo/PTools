@@ -2,21 +2,27 @@
   "generator": "Scripts/report_5_61_runtime_safety.sh",
   "schema_version": 1,
   "baseline": "5.61.0",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
   "source_tree_hash": "14d7dcac7921a98379a36cc5a6cc58dfaea8b527bdd231ddf6559a1ca364fa41",
-  "generated_at": "2026-11-12T02:17:28Z",
+  "generated_at": "2026-12-23T04:24:44Z",
   "checks": {
     "kakapos": {
       "count": 0,
-      "matches": []
+      "matches": [
+
+      ]
     },
     "app_windows_force_unwrap": {
       "count": 0,
-      "matches": []
+      "matches": [
+
+      ]
     },
     "forceful_operations": {
       "count": 0,
-      "matches": []
+      "matches": [
+
+      ]
     },
     "fatal_error": {
       "count": 146,
@@ -1156,11 +1162,11 @@
     }
   },
   "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
+  "generatedAt": "2026-12-23T04:24:44Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
+  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "sourceVersion": "6.0.0-dev",
   "generatorVersion": "Scripts/report_5_61_runtime_safety.sh",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "sourceInputsDigest": "51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300"
 }

@@ -64,34 +64,8 @@ target 'PooTools_Example' do
 ##JD包体分析
 #https://github.com/helele90/APPAnalyze
 
-  pod 'PooTools/InputAll', :path => './'
-  # English: Include the acknowledgement UI and Core contract in the Example target for the clickable demo.
-  # Español: Incluye la UI de acknowledgements y el contrato Core en el target Example para el demo interactivo.
-  # 中文：将致谢 UI 和 Core 契约加入 Example Target，确保 Demo 可以真实点击运行。
-  pod 'PooTools/Acknowledgements', :path => './'
-  # English: Include the opt-in PooTools features used directly by the example target.
-  # Español: Incluye las funciones opt-in de PooTools que el target de ejemplo usa directamente.
-  # 中文：显式加入示例 Target 直接使用的 PooTools 可选功能。
-  pod 'PooTools/HandSign', :path => './'
-  pod 'PooTools/MediaPermission', :path => './'
-  # English: The catalog uses the typed speed-test demo directly, so keep its opt-in subspec explicit.
-  # Español: El catálogo usa directamente el demo de velocidad tipado; mantiene explícito su subspec opcional.
-  # 中文：目录直接使用类型化测速 Demo，因此显式声明对应的可选 subspec。
-  pod 'PooTools/NetworkSpeedTest', :path => './'
-  # English: Exercise the 5.62 application-infrastructure modules from the catalog without changing the default Core product.
-  # Español: Ejercita los módulos de infraestructura 5.62 desde el catálogo sin cambiar el producto Core predeterminado.
-  # 中文：让目录可以实际运行 5.62 应用基础设施模块，同时不改变默认 Core 产品。
-  pod 'PooTools/Database', :path => './'
-  pod 'PooTools/Auth', :path => './'
-  pod 'PooTools/Sync', :path => './'
-  pod 'PooTools/Transfer', :path => './'
-  pod 'PooTools/StoreKit', :path => './'
-  pod 'PooTools/Observability', :path => './'
-  pod 'PooTools/Web', :path => './'
-  pod 'PooTools/Map', :path => './'
-  pod 'PooTools/AppIntegrity', :path => './'
-  pod 'PooTools/Realtime', :path => './'
-  pod 'PooTools/DEBUG_StudioBridge', :path => './'
+  # PTools is linked through the repository-root local Swift Package reference
+  # in PooTools.xcodeproj. CocoaPods remains limited to the third-party Demo host.
 
   # English: Keep modules imported directly by the example target explicit.
   # Español: Mantén explícitos los módulos que el target de ejemplo importa directamente.
@@ -102,8 +76,6 @@ target 'PooTools_Example' do
   pod 'SmartCodable'
   pod 'SnapKit'
   pod 'SVGAPlayer'
-
-#  pod 'PooTools/InputAll', :git => 'https://github.com/crazypoo/PTools.git'
 
 #  pod 'MetaCodable'
 #  pod 'MetaCodable/HelperCoders'

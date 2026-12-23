@@ -3,6 +3,7 @@ PToolsDebugInspectorLegacyUI,source-lookup,PooToolsSource/Inspector/ViewHierarch
 PToolsDebugInspectorLegacyUI,source-lookup,PooToolsSource/Inspector/ViewHierarchyRoot.swift,130,UIImage(named:,manual-bundle-review
 PToolsDebugStudioBridge,source-lookup,PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift,50,Bundle.main,manual-bundle-review
 PToolsDebugStudioBridge,source-lookup,PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift,53,Bundle.main,manual-bundle-review
+PToolsDevice,manifest-resource,PrivacyInfo.xcprivacy,,,declared
 PToolsHTTPFilePortal,manifest-resource,Resources,,,declared
 PToolsLogging,source-lookup,PooToolsSource/PToolsLogging/Core/PTLogTypes.swift,172,Bundle.main,manual-bundle-review
 PToolsObservability,source-lookup,PooToolsSource/PToolsObservability/PTObservability.swift,315,Bundle.main,manual-bundle-review
@@ -22,9 +23,9 @@ PooToolsDEBUG,source-lookup,PooToolsSource/DebugUserDefault/PTUserDefaultKeysAnd
 PooToolsDEBUG,source-lookup,PooToolsSource/DebugUserDefault/PTUserDefultsViewController.swift,120,Bundle.main,manual-bundle-review
 PooToolsImagePicker,source-lookup,PooToolsSource/ImagePicker/PTImagePicker.swift,113,UIImage(contentsOfFile:,manual-bundle-review
 PooToolsMediaViewer,source-lookup,PooToolsSource/MediaViewer/PTMediaBrowserCell.swift,497,UIImage(contentsOfFile:,manual-bundle-review
-PooToolsNetWork,source-lookup,PooToolsSource/NetWork/Network.swift,33,Bundle.main,manual-bundle-review
-PooToolsNetWork,source-lookup,PooToolsSource/NetWork/Network.swift,233,Bundle.main,manual-bundle-review
-PooToolsNetWork,source-lookup,PooToolsSource/NetWork/Network.swift,238,Bundle.main,manual-bundle-review
+PooToolsNetwork,source-lookup,PooToolsSource/NetWork/Network.swift,33,Bundle.main,manual-bundle-review
+PooToolsNetwork,source-lookup,PooToolsSource/NetWork/Network.swift,233,Bundle.main,manual-bundle-review
+PooToolsNetwork,source-lookup,PooToolsSource/NetWork/Network.swift,238,Bundle.main,manual-bundle-review
 PooToolsPDF,source-lookup,PooToolsSource/PDF/UIImage+PTpdfEX.swift,94,UIImage(contentsOfFile:,manual-bundle-review
 PooToolsPDF,source-lookup,PooToolsSource/PDF/UIImage+PTpdfEX.swift,131,Bundle.main,manual-bundle-review
 PooToolsRouter,source-lookup,PooToolsSource/Router/PTRouterManager.swift,184,Bundle.main,manual-bundle-review

@@ -13,6 +13,9 @@ import SnapKit
 #if canImport(PToolsCore)
 import PToolsCore
 #endif
+#if canImport(PToolsSymbols)
+import PToolsSymbols
+#endif
 
 @MainActor
 public enum PTTabBarLayoutStyle {
@@ -126,8 +129,8 @@ public struct PTTabBarOverflowIndicatorAppearance {
     /// Set nil to inherit tint, or use an original-rendering UIImage for its own colors.
     public var tintColor: UIColor?
 
-    public init(collapsedImage: UIImage? = UIImage(systemName: "chevron.up"),
-                expandedImage: UIImage? = UIImage(systemName: "chevron.down"),
+    public init(collapsedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: "chevron.up")),
+                expandedImage: UIImage? = PTSymbolResolver.image(PTSymbol(rawValue: "chevron.down")),
                 size: CGSize = CGSize(width: 13, height: 13),
                 offsetX: CGFloat = 0,
                 offsetY: CGFloat = 0,
@@ -197,7 +200,7 @@ final public class PTTabBarView: UIView {
     private var isUninstallingDynamicSurface = false
     private var lastSelectionHostSize: CGSize?
     private let dynamicStack = UIStackView()
-    private let dynamicChevron = UIImageView(image: UIImage(systemName: "chevron.up"))
+    private let dynamicChevron = UIImageView(image: PTSymbolResolver.image(PTSymbol(rawValue: "chevron.up")))
     private let dynamicAggregate = UILabel()
     private var dynamicVisibleIndices: [Int] = []
     private var dynamicRepresentativeIndex: Int?

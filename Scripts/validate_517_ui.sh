@@ -53,9 +53,6 @@ require_pattern "PooToolsSource/Core/PTUtils+SceneConcurrency.swift" "public enu
 require_pattern "PooToolsSource/PToolsCore/PTMainActorBridge.swift" "public enum PTMainActorBridge" "MainActor scheduling contract"
 require_pattern "PooToolsSource/WebKit/PTHTMLHeightCalculator.swift" "@MainActor" "WebKit MainActor contract"
 require_pattern "PooToolsSource/Category/WKWebView+PTEX.swift" "@MainActor" "WKWebView helper MainActor contract"
-require_pattern "PooTools.podspec" "s.subspec 'ZipArchive'" "ZipArchive dependency boundary"
-require_pattern "PooTools.podspec" "s.subspec 'GCDWebServer'" "GCDWebServer dependency boundary"
-
 # English: New 5.17 changes must not add known crash-prone operations or unsafe actor escapes.
 # Español: Los cambios nuevos de 5.17 no deben añadir operaciones propensas a fallos ni escapes inseguros de actor.
 # 中文：5.17 新改动不得新增已知高风险操作或不安全的 actor 越界。

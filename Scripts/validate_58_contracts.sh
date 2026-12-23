@@ -17,8 +17,8 @@ fi
 
 cd "$repo_root"
 ruby Scripts/report_spm_dependency_graph.rb
-ruby Scripts/report_cocoapods_subspec_graph.rb
-bash Scripts/validate_module_parity.sh "$mode"
+bash Scripts/validate_spm_module_contract.sh "$mode"
+bash Scripts/validate_spm_distribution_contract.sh
 bash Scripts/validate_dependency_direction.sh
 bash Scripts/validate_permission_source_contract.sh
 bash Scripts/validate_file_size_gate.sh

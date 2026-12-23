@@ -6,10 +6,10 @@
 
 | Artifact | Snapshot |
 | --- | ---: |
-| SwiftPM products in one-pass manifest | 179 |
-| SwiftPM targets in one-pass manifest | 213 |
-| Generated library consumer entries | 179 |
-| YD1688 direct CocoaPods → SwiftPM mapping | 42 / 42 |
+| SwiftPM products in one-pass manifest | 174 |
+| SwiftPM targets in one-pass manifest | 212 |
+| Generated library consumer entries | 174 |
+| YD1688 direct PTools → SwiftPM mapping | 39 / 39 |
 | Consumer matrix runtime/build status | `not_run` until an iOS Xcode consumer host is supplied |
 
 `not_run`、`not_applicable` 和静态 fixture 生成都不是编译通过证据。独立 consumer 必须在 Xcode host 中逐 product 执行 Debug / Release；本仓库的 CocoaPods Example 不能替代隔离 consumer。
@@ -38,7 +38,7 @@ import PToolsCore
 
 ## 3. YD1688 direct migration map
 
-`Scripts/CI/yd1688_spm_products.json` 维护 42 条一对一映射，并由 `check_yd1688_spm_products.py` 校验 pod subspec、SwiftPM product、target、import module 和 source ownership。关键兼容项如下：
+`Scripts/CI/yd1688_spm_products.json` 维护 39 条一对一映射，并由 `check_yd1688_spm_products.py` 校验 SwiftPM product、target、import module 和 source ownership。关键兼容项如下：
 
 | CocoaPods subspec | SwiftPM product / target | Import |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ import PToolsCore
 | `PhotoPicker` | `PooToolsPhotoPicker` / `PooToolsPhotoPicker` | `PooToolsPhotoPicker` |
 | `DEBUG` | `PooToolsDEBUG` / `PooToolsDEBUG` | `PooToolsDEBUG` |
 
-历史 alias `Tabbar`、`Flag`、`NotificationBanner` 和 `VideoCache` 不创建重复源码 target；它们由显式 alias product 指向唯一 owner。
+历史 alias `Tabbar`、`Flag`、`NotificationBanner` 和旧 `VideoCache` 兼容名不创建重复源码 target；已删除的兼容 product 不再进入 6.x manifest。
 
 ## 4. Matrix governance
 

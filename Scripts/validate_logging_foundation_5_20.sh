@@ -10,8 +10,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 version="$(tr -d '[:space:]' < VERSION)"
-[[ "$version" =~ ^5\.[0-9]+\.[0-9]+$ ]] || {
-  printf 'FAIL: logging foundation gate requires a 5.x VERSION, got %s\n' "$version" >&2
+[[ "$version" =~ ^6\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
+  printf 'FAIL: logging foundation gate requires a 6.x SwiftPM VERSION, got %s\n' "$version" >&2
   exit 1
 }
 
@@ -36,9 +36,6 @@ required_patterns=(
   'Package.swift|name: "PToolsLogging"'
   'Package.swift|"PToolsLogging"'
   'Package.swift|name: "PToolsLoggingTests"'
-  'PooTools.podspec|s.subspec '\''Logging'\''' 
-  'PooTools.podspec|PooToolsSource/PToolsLogging/**/*.swift'
-  'PooTools.podspec|subspec.dependency '\''PooTools/Logging'\'''
   'PooToolsSource/PToolsLogging/Core/PTLogTypes.swift|public enum PTLogLevel'
   'PooToolsSource/PToolsLogging/Core/PTLogTypes.swift|public struct PTLogCategory'
   'PooToolsSource/PToolsLogging/Core/PTLogTypes.swift|public struct PTLogRecord'

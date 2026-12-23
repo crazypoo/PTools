@@ -3,223 +3,200 @@ AUTO-GENERATED FILE.
 DO NOT EDIT MANUALLY.
 
 Generator: Scripts/generate_package_matrix.rb
-Source revision: c8730733d59f4dcb0b60b1e7679e87048b575c20
-Generated at: 2026-10-20T17:12:48Z
-Version source: 5.69.0
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Generated at: 2026-12-23T04:26:21Z
+Version source: 6.0.0-dev
 -->
 
-# CocoaPods / SwiftPM Package Matrix
+# SwiftPM Package Matrix
 
-A = CocoaPods + SwiftPM, B = CocoaPods only, C = SwiftPM only, D = deprecated compatibility entry, E = merge candidate, F = remove in 6.0.
+The current 6.x distribution is SwiftPM-only. Status C means a maintained SwiftPM product; status D records a removed historical compatibility entry.
 
-| Module | Status | CocoaPods | SwiftPM | 6.0 action |
+| Product | Status | SwiftPM targets | 6.0 action |
+| --- | --- | --- | --- |
+| `PTBluetoothPermission` | C | `PTBluetoothPermission` | SwiftPM-only; maintained |
+| `PTCalendarPermission` | C | `PTCalendarPermission` | SwiftPM-only; maintained |
+| `PTCameraPermission` | C | `PTCameraPermission` | SwiftPM-only; maintained |
+| `PTContactsPermission` | C | `PTContactsPermission` | SwiftPM-only; maintained |
+| `PTFaceIDPermission` | C | `PTFaceIDPermission` | SwiftPM-only; maintained |
+| `PTHealthPermission` | C | `PTHealthPermission` | SwiftPM-only; maintained |
+| `PTLocationPermission` | C | `PTLocationPermission` | SwiftPM-only; maintained |
+| `PTMediaPermission` | C | `PTMediaPermission` | SwiftPM-only; maintained |
+| `PTMicPermission` | C | `PTMicPermission` | SwiftPM-only; maintained |
+| `PTMotionPermission` | C | `PTMotionPermission` | SwiftPM-only; maintained |
+| `PTNotificationPermission` | C | `PTNotificationPermission` | SwiftPM-only; maintained |
+| `PTRemindersPermission` | C | `PTRemindersPermission` | SwiftPM-only; maintained |
+| `PTSiriPermission` | C | `PTSiriPermission` | SwiftPM-only; maintained |
+| `PTSpeechPermission` | C | `PTSpeechPermission` | SwiftPM-only; maintained |
+| `PTTrackingPermission` | C | `PTTrackingPermission` | SwiftPM-only; maintained |
+| `PToolsAccessibility` | C | `PToolsAccessibility` | SwiftPM-only; maintained |
+| `PToolsAcknowledgements` | C | `PToolsAcknowledgements` | SwiftPM-only; maintained |
+| `PToolsAcknowledgementsCore` | C | `PToolsAcknowledgementsCore` | SwiftPM-only; maintained |
+| `PToolsActivities` | C | `PToolsActivities` | SwiftPM-only; maintained |
+| `PToolsAppIntegrity` | C | `PToolsAppIntegrity` | SwiftPM-only; maintained |
+| `PToolsAppIntents` | C | `PToolsAppIntents` | SwiftPM-only; maintained |
+| `PToolsApplicationLinks` | C | `PToolsApplicationLinks` | SwiftPM-only; maintained |
+| `PToolsAudio` | C | `PToolsAudio` | SwiftPM-only; maintained |
+| `PToolsAuth` | C | `PToolsAuth` | SwiftPM-only; maintained |
+| `PToolsAuthCore` | C | `PToolsAuthCore` | SwiftPM-only; maintained |
+| `PToolsBackgroundTasks` | C | `PToolsBackgroundTasks` | SwiftPM-only; maintained |
+| `PToolsBluetooth` | C | `PToolsBluetooth` | SwiftPM-only; maintained |
+| `PToolsConfiguration` | C | `PToolsConfiguration` | SwiftPM-only; maintained |
+| `PToolsConnectivity` | C | `PToolsConnectivity` | SwiftPM-only; maintained |
+| `PToolsConstraintLayout` | C | `PToolsConstraintLayout` | SwiftPM-only; maintained |
+| `PToolsContentState` | C | `PToolsContentState` | SwiftPM-only; maintained |
+| `PToolsCore` | C | `PToolsCore` | SwiftPM-only; maintained |
+| `PToolsDatabase` | C | `PToolsDatabase` | SwiftPM-only; maintained |
+| `PToolsDatabaseCore` | C | `PToolsDatabaseCore` | SwiftPM-only; maintained |
+| `PToolsDate` | C | `PToolsDate` | SwiftPM-only; maintained |
+| `PToolsDebugConsoleCore` | C | `PToolsDebugConsoleCore` | SwiftPM-only; maintained |
+| `PToolsDebugConsoleUI` | C | `PToolsDebugConsoleUI` | SwiftPM-only; maintained |
+| `PToolsDebugCore` | C | `PToolsDebugCore` | SwiftPM-only; maintained |
+| `PToolsDebugInspectorCore` | C | `PToolsDebugInspectorCore` | SwiftPM-only; maintained |
+| `PToolsDebugInspectorLegacyUI` | C | `PToolsDebugInspectorLegacyUI` | SwiftPM-only; maintained |
+| `PToolsDebugInspectorUI` | C | `PToolsDebugInspectorUI` | SwiftPM-only; maintained |
+| `PToolsDebugInventoryCore` | C | `PToolsDebugInventoryCore` | SwiftPM-only; maintained |
+| `PToolsDebugMetricsCore` | C | `PToolsDebugMetricsCore` | SwiftPM-only; maintained |
+| `PToolsDebugMetricsUI` | C | `PToolsDebugMetricsUI` | SwiftPM-only; maintained |
+| `PToolsDebugNetworkCore` | C | `PToolsDebugNetworkCore` | SwiftPM-only; maintained |
+| `PToolsDebugStorageCore` | C | `PToolsDebugStorageCore` | SwiftPM-only; maintained |
+| `PToolsDebugStudioBridge` | C | `PToolsDebugStudioBridge` | SwiftPM-only; maintained |
+| `PToolsDeepLink` | C | `PToolsDeepLink` | SwiftPM-only; maintained |
+| `PToolsDevice` | C | `PToolsDevice` | SwiftPM-only; maintained |
+| `PToolsDocuments` | C | `PToolsDocuments` | SwiftPM-only; maintained |
+| `PToolsFeedback` | C | `PToolsFeedback` | SwiftPM-only; maintained |
+| `PToolsFontCatalogCore` | C | `PToolsFontCatalogCore` | SwiftPM-only; maintained |
+| `PToolsForm` | C | `PToolsForm` | SwiftPM-only; maintained |
+| `PToolsHTTPFilePortal` | C | `PToolsHTTPFilePortal` | SwiftPM-only; maintained |
+| `PToolsHTTPServer` | C | `PToolsHTTPServer` | SwiftPM-only; maintained |
+| `PToolsLogging` | C | `PToolsLogging` | SwiftPM-only; maintained |
+| `PToolsMap` | C | `PToolsMap` | SwiftPM-only; maintained |
+| `PToolsMapCore` | C | `PToolsMapCore` | SwiftPM-only; maintained |
+| `PToolsModel` | C | `PToolsModel` | SwiftPM-only; maintained |
+| `PToolsModelCombine` | C | `PToolsModelCombine` | SwiftPM-only; maintained |
+| `PToolsModelCore` | C | `PToolsModelCore` | SwiftPM-only; maintained |
+| `PToolsModelLegacyKakaJSON` | C | `PToolsModelLegacyKakaJSON` | SwiftPM-only; maintained |
+| `PToolsModelLegacySmartCodable` | C | `PToolsModelLegacySmartCodable` | SwiftPM-only; maintained |
+| `PToolsModelUIKit` | C | `PToolsModelUIKit` | SwiftPM-only; maintained |
+| `PToolsNetworkModelCore` | C | `PToolsNetworkModelCore` | SwiftPM-only; maintained |
+| `PToolsNotifications` | C | `PToolsNotifications` | SwiftPM-only; maintained |
+| `PToolsObservability` | C | `PToolsObservability` | SwiftPM-only; maintained |
+| `PToolsObservabilityCore` | C | `PToolsObservabilityCore` | SwiftPM-only; maintained |
+| `PToolsOverlay` | C | `PToolsOverlay` | SwiftPM-only; maintained |
+| `PToolsPermissionCore` | C | `PToolsPermissionCore` | SwiftPM-only; maintained |
+| `PToolsPermissionUI` | C | `PToolsPermissionUI` | SwiftPM-only; maintained |
+| `PToolsRealtime` | C | `PToolsRealtime` | SwiftPM-only; maintained |
+| `PToolsRealtimeCore` | C | `PToolsRealtimeCore` | SwiftPM-only; maintained |
+| `PToolsRouteCore` | C | `PToolsRouteCore` | SwiftPM-only; maintained |
+| `PToolsSimulation` | C | `PToolsSimulation` | SwiftPM-only; maintained |
+| `PToolsSimulationCore` | C | `PToolsSimulationCore` | SwiftPM-only; maintained |
+| `PToolsStorage` | C | `PToolsStorage` | SwiftPM-only; maintained |
+| `PToolsStorageCore` | C | `PToolsStorageCore` | SwiftPM-only; maintained |
+| `PToolsStoreKit` | C | `PToolsStoreKit` | SwiftPM-only; maintained |
+| `PToolsStudioProtocolCore` | C | `PToolsStudioProtocolCore` | SwiftPM-only; maintained |
+| `PToolsSymbols` | C | `PToolsSymbols` | SwiftPM-only; maintained |
+| `PToolsSync` | C | `PToolsSync` | SwiftPM-only; maintained |
+| `PToolsSyncCore` | C | `PToolsSyncCore` | SwiftPM-only; maintained |
+| `PToolsTheme` | C | `PToolsTheme` | SwiftPM-only; maintained |
+| `PToolsTransfer` | C | `PToolsTransfer` | SwiftPM-only; maintained |
+| `PToolsTransferCore` | C | `PToolsTransferCore` | SwiftPM-only; maintained |
+| `PToolsUIFoundation` | C | `PToolsUIFoundation` | SwiftPM-only; maintained |
+| `PToolsVariantCore` | C | `PToolsVariantCore` | SwiftPM-only; maintained |
+| `PToolsWeb` | C | `PToolsWeb` | SwiftPM-only; maintained |
+| `PToolsWebBridge` | C | `PToolsWebBridge` | SwiftPM-only; maintained |
+| `PToolsWebCore` | C | `PToolsWebCore` | SwiftPM-only; maintained |
+| `PToolsWidgetCore` | C | `PToolsWidgetCore` | SwiftPM-only; maintained |
+| `PooToolsAll` | C | `PTBluetoothPermission` / `PTCalendarPermission` / `PTCameraPermission` / `PTContactsPermission` / `PTFaceIDPermission` / `PTHealthPermission` / `PTLocationPermission` / `PTMediaPermission` / `PTMicPermission` / `PTMotionPermission` / `PTNotificationPermission` / `PTRemindersPermission` / `PTSiriPermission` / `PTSpeechPermission` / `PTTrackingPermission` / `PToolsAccessibility` / `PToolsActivities` / `PToolsAppIntents` / `PToolsAudio` / `PToolsBackgroundTasks` / `PToolsBluetooth` / `PToolsConfiguration` / `PToolsConnectivity` / `PToolsConstraintLayout` / `PToolsContentState` / `PToolsDate` / `PToolsDeepLink` / `PToolsDocuments` / `PToolsFeedback` / `PToolsForm` / `PToolsHTTPFilePortal` / `PToolsHTTPServer` / `PToolsLogging` / `PToolsModel` / `PToolsModelCombine` / `PToolsModelCore` / `PToolsModelUIKit` / `PToolsNotifications` / `PToolsOverlay` / `PToolsPermissionCore` / `PToolsPermissionUI` / `PToolsRouteCore` / `PToolsSimulation` / `PToolsSimulationCore` / `PToolsStorage` / `PToolsStorageCore` / `PToolsSymbols` / `PToolsTheme` / `PToolsWidgetCore` / `PooToolsBankCard` / `PooToolsBanner` / `PooToolsBioID` / `PooToolsCalendar` / `PooToolsCheckBox` / `PooToolsCheckDirtyWord` / `PooToolsCheckUpdate` / `PooToolsChinesePinyin` / `PooToolsCircle` / `PooToolsCodeView` / `PooToolsContact` / `PooToolsCountry` / `PooToolsCustomerLabel` / `PooToolsDEBUG` / `PooToolsDEBUGTrackingEyes` / `PooToolsDataEncrypt` / `PooToolsGuide` / `PooToolsHandSign` / `PooToolsHarbethKit` / `PooToolsHeartRate` / `PooToolsHud` / `PooToolsImageEditor` / `PooToolsImagePicker` / `PooToolsInput` / `PooToolsInstructions` / `PooToolsKeyChain` / `PooToolsKeyboard` / `PooToolsLaunchTimeProfiler` / `PooToolsLayout` / `PooToolsLivePhoto` / `PooToolsLoading` / `PooToolsLocation` / `PooToolsMediaCore` / `PooToolsMediaViewer` / `PooToolsMessageKit` / `PooToolsMotion` / `PooToolsNetwork` / `PooToolsNetworkSpeedTest` / `PooToolsOSSKitSpeech` / `PooToolsPDF` / `PooToolsPageControl` / `PooToolsPagingControl` / `PooToolsPhoneInfo` / `PooToolsPhotoPicker` / `PooToolsPicker` / `PooToolsPing` / `PooToolsPopover` / `PooToolsProgressBar` / `PooToolsRateView` / `PooToolsRouter` / `PooToolsSVG` / `PooToolsScanQRCode` / `PooToolsScrollBanner` / `PooToolsSearch` / `PooToolsSearchBar` / `PooToolsSecurity` / `PooToolsSegmented` / `PooToolsShare` / `PooToolsSlider` / `PooToolsSmartScreenshot` / `PooToolsSocketKit` / `PooToolsSpeedPanel` / `PooToolsSplitView` / `PooToolsStepCount` / `PooToolsStepper` / `PooToolsTelephony` / `PooToolsTipsView` / `PooToolsVideoEditor` / `PooToolsVision` / `PooToolsWhatsNewsKit` / `PooToolsiOS17Tips` / `ptools` | SwiftPM-only; maintained |
+| `PooToolsBankCard` | C | `PooToolsBankCard` | SwiftPM-only; maintained |
+| `PooToolsBanner` | C | `PooToolsBanner` | SwiftPM-only; maintained |
+| `PooToolsBioID` | C | `PooToolsBioID` | SwiftPM-only; maintained |
+| `PooToolsCalendar` | C | `PooToolsCalendar` | SwiftPM-only; maintained |
+| `PooToolsCheckBox` | C | `PooToolsCheckBox` | SwiftPM-only; maintained |
+| `PooToolsCheckDirtyWord` | C | `PooToolsCheckDirtyWord` | SwiftPM-only; maintained |
+| `PooToolsCheckUpdate` | C | `PooToolsCheckUpdate` | SwiftPM-only; maintained |
+| `PooToolsChinesePinyin` | C | `PooToolsChinesePinyin` | SwiftPM-only; maintained |
+| `PooToolsCircle` | C | `PooToolsCircle` | SwiftPM-only; maintained |
+| `PooToolsCodeView` | C | `PooToolsCodeView` | SwiftPM-only; maintained |
+| `PooToolsContact` | C | `PooToolsContact` | SwiftPM-only; maintained |
+| `PooToolsCountry` | C | `PooToolsCountry` | SwiftPM-only; maintained |
+| `PooToolsCustomerLabel` | C | `PooToolsCustomerLabel` | SwiftPM-only; maintained |
+| `PooToolsDEBUG` | C | `PooToolsDEBUG` | SwiftPM-only; maintained |
+| `PooToolsDEBUGTrackingEyes` | C | `PooToolsDEBUGTrackingEyes` | SwiftPM-only; maintained |
+| `PooToolsDataEncrypt` | C | `PooToolsDataEncrypt` | SwiftPM-only; maintained |
+| `PooToolsFilterCamera` | C | `PooToolsFilterCamera` | SwiftPM-only; maintained |
+| `PooToolsGuide` | C | `PooToolsGuide` | SwiftPM-only; maintained |
+| `PooToolsHandSign` | C | `PooToolsHandSign` | SwiftPM-only; maintained |
+| `PooToolsHarbethKit` | C | `PooToolsHarbethKit` | SwiftPM-only; maintained |
+| `PooToolsHeartRate` | C | `PooToolsHeartRate` | SwiftPM-only; maintained |
+| `PooToolsHud` | C | `PooToolsHud` | SwiftPM-only; maintained |
+| `PooToolsImageEditor` | C | `PooToolsImageEditor` | SwiftPM-only; maintained |
+| `PooToolsImagePicker` | C | `PooToolsImagePicker` | SwiftPM-only; maintained |
+| `PooToolsInput` | C | `PooToolsInput` | SwiftPM-only; maintained |
+| `PooToolsInstructions` | C | `PooToolsInstructions` | SwiftPM-only; maintained |
+| `PooToolsKeyChain` | C | `PooToolsKeyChain` | SwiftPM-only; maintained |
+| `PooToolsKeyboard` | C | `PooToolsKeyboard` | SwiftPM-only; maintained |
+| `PooToolsLaunchTimeProfiler` | C | `PooToolsLaunchTimeProfiler` | SwiftPM-only; maintained |
+| `PooToolsLayout` | C | `PooToolsLayout` | SwiftPM-only; maintained |
+| `PooToolsLivePhoto` | C | `PooToolsLivePhoto` | SwiftPM-only; maintained |
+| `PooToolsLoading` | C | `PooToolsLoading` | SwiftPM-only; maintained |
+| `PooToolsLocation` | C | `PooToolsLocation` | SwiftPM-only; maintained |
+| `PooToolsMediaCore` | C | `PooToolsMediaCore` | SwiftPM-only; maintained |
+| `PooToolsMediaViewer` | C | `PooToolsMediaViewer` | SwiftPM-only; maintained |
+| `PooToolsMessageKit` | C | `PooToolsMessageKit` | SwiftPM-only; maintained |
+| `PooToolsMotion` | C | `PooToolsMotion` | SwiftPM-only; maintained |
+| `PooToolsNetwork` | C | `PooToolsNetwork` | SwiftPM-only; maintained |
+| `PooToolsNetworkSpeedTest` | C | `PooToolsNetworkSpeedTest` | SwiftPM-only; maintained |
+| `PooToolsOSSKitSpeech` | C | `PooToolsOSSKitSpeech` | SwiftPM-only; maintained |
+| `PooToolsPDF` | C | `PooToolsPDF` | SwiftPM-only; maintained |
+| `PooToolsPageControl` | C | `PooToolsPageControl` | SwiftPM-only; maintained |
+| `PooToolsPagingControl` | C | `PooToolsPagingControl` | SwiftPM-only; maintained |
+| `PooToolsPhoneInfo` | C | `PooToolsPhoneInfo` | SwiftPM-only; maintained |
+| `PooToolsPhotoPicker` | C | `PooToolsPhotoPicker` | SwiftPM-only; maintained |
+| `PooToolsPicker` | C | `PooToolsPicker` | SwiftPM-only; maintained |
+| `PooToolsPing` | C | `PooToolsPing` | SwiftPM-only; maintained |
+| `PooToolsPopover` | C | `PooToolsPopover` | SwiftPM-only; maintained |
+| `PooToolsProgressBar` | C | `PooToolsProgressBar` | SwiftPM-only; maintained |
+| `PooToolsRateView` | C | `PooToolsRateView` | SwiftPM-only; maintained |
+| `PooToolsRouter` | C | `PooToolsRouter` | SwiftPM-only; maintained |
+| `PooToolsSVG` | C | `PooToolsSVG` | SwiftPM-only; maintained |
+| `PooToolsScanQRCode` | C | `PooToolsScanQRCode` | SwiftPM-only; maintained |
+| `PooToolsScrollBanner` | C | `PooToolsScrollBanner` | SwiftPM-only; maintained |
+| `PooToolsSearch` | C | `PooToolsSearch` | SwiftPM-only; maintained |
+| `PooToolsSearchBar` | C | `PooToolsSearchBar` | SwiftPM-only; maintained |
+| `PooToolsSecurity` | C | `PooToolsSecurity` | SwiftPM-only; maintained |
+| `PooToolsSegmented` | C | `PooToolsSegmented` | SwiftPM-only; maintained |
+| `PooToolsShare` | C | `PooToolsShare` | SwiftPM-only; maintained |
+| `PooToolsSlider` | C | `PooToolsSlider` | SwiftPM-only; maintained |
+| `PooToolsSmartScreenshot` | C | `PooToolsSmartScreenshot` | SwiftPM-only; maintained |
+| `PooToolsSocketKit` | C | `PooToolsSocketKit` | SwiftPM-only; maintained |
+| `PooToolsSpeedPanel` | C | `PooToolsSpeedPanel` | SwiftPM-only; maintained |
+| `PooToolsSplitView` | C | `PooToolsSplitView` | SwiftPM-only; maintained |
+| `PooToolsStepCount` | C | `PooToolsStepCount` | SwiftPM-only; maintained |
+| `PooToolsStepper` | C | `PooToolsStepper` | SwiftPM-only; maintained |
+| `PooToolsTelephony` | C | `PooToolsTelephony` | SwiftPM-only; maintained |
+| `PooToolsTipsView` | C | `PooToolsTipsView` | SwiftPM-only; maintained |
+| `PooToolsVideoCache` | C | `ptools` | SwiftPM-only; maintained |
+| `PooToolsVideoEditor` | C | `PooToolsVideoEditor` | SwiftPM-only; maintained |
+| `PooToolsVision` | C | `PooToolsVision` | SwiftPM-only; maintained |
+| `PooToolsWebKit` | C | `PooToolsWebKit` | SwiftPM-only; maintained |
+| `PooToolsWhatsNewsKit` | C | `PooToolsWhatsNewsKit` | SwiftPM-only; maintained |
+| `PooToolsiOS17Tips` | C | `PooToolsiOS17Tips` | SwiftPM-only; maintained |
+| `ptools` | C | `ptools` | SwiftPM-only; maintained |
+
+## Removed compatibility entries
+
+| Entry | Status | Historical name | Current replacement | Migration |
 | --- | --- | --- | --- | --- |
-| `Accessibility` | A | `PooTools/Accessibility` | `PToolsAccessibility` | Keep; review drift |
-| `Activities` | A | `PooTools/Activities` | `PToolsActivities` | Keep; review drift |
-| `AppIntents` | A | `PooTools/AppIntents` | `PToolsAppIntents` | Keep; review drift |
-| `Audio` | A | `PooTools/Audio` | `PToolsAudio` | Keep; review drift |
-| `BackgroundTasks` | A | `PooTools/BackgroundTasks` | `PToolsBackgroundTasks` | Keep; review drift |
-| `BankCard` | A | `PooTools/BankCard` | `PooToolsBankCard` | Keep; review drift |
-| `Banner` | A | `PooTools/Banner` | `PooToolsBanner` | Keep; review drift |
-| `BilogyID` | A | `PooTools/BilogyID` / `PooTools/BioID` | `PooToolsBioID` | Keep; review drift |
-| `Bluetooth` | A | `PooTools/Bluetooth` | `PToolsBluetooth` | Keep; review drift |
-| `BluetoothPermission` | A | `PooTools/BluetoothPermission` | `PTBluetoothPermission` | Keep; review drift |
-| `Calendar` | A | `PooTools/Calendar` | `PooToolsCalendar` | Keep; review drift |
-| `CalendarPermission` | A | `PooTools/CalendarPermission` | `PTCalendarPermission` | Keep; review drift |
-| `CameraPermission` | A | `PooTools/CameraPermission` | `PTCameraPermission` | Keep; review drift |
-| `CheckBox` | A | `PooTools/CheckBox` | `PooToolsCheckBox` | Keep; review drift |
-| `CheckDirtyWord` | A | `PooTools/CheckDirtyWord` | `PooToolsCheckDirtyWord` | Keep; review drift |
-| `CheckUpdate` | A | `PooTools/CheckUpdate` | `PooToolsCheckUpdate` | Keep; review drift |
-| `ChinesePinyin` | A | `PooTools/ChinesePinyin` | `PooToolsChinesePinyin` | Keep; review drift |
-| `Circle` | A | `PooTools/Circle` | `PooToolsCircle` | Keep; review drift |
-| `CodeView` | A | `PooTools/CodeView` | `PooToolsCodeView` | Keep; review drift |
-| `Configuration` | A | `PooTools/Configuration` | `PToolsConfiguration` | Keep; review drift |
-| `Connectivity` | A | `PooTools/Connectivity` | — | Keep; review drift |
-| `Contact` | A | `PooTools/Contact` | `PooToolsContact` | Keep; review drift |
-| `ContactsPermission` | A | `PooTools/ContactsPermission` | `PTContactsPermission` | Keep; review drift |
-| `ContentState` | A | `PooTools/ContentState` | `PToolsContentState` | Keep; review drift |
-| `Core` | A | `PooTools/Core` | `ptools` | Keep; review drift |
-| `Country` | A | `PooTools/Country` | `PooToolsCountry` | Keep; review drift |
-| `CustomerLabel` | A | `PooTools/CustomerLabel` | `PooToolsCustomerLabel` | Keep; review drift |
-| `CustomerNumberKeyboard` | A | `PooTools/CustomerNumberKeyboard` | `PooToolsKeyboard` | Keep; review drift |
-| `DEBUG` | A | `PooTools/DEBUG` | `PooToolsDEBUG` | Keep; review drift |
-| `DEBUG_TrackingEyes` | A | `PooTools/DEBUG_TrackingEyes` | `PooToolsDEBUGTrackingEyes` | Keep; review drift |
-| `DataEncrypt` | A | `PooTools/DataEncrypt` | `PooToolsDataEncrypt` | Keep; review drift |
-| `DeepLink` | A | `PooTools/DeepLink` | — | Keep; review drift |
-| `Device` | A | `PooTools/Device` | — | Keep; review drift |
-| `Documents` | A | `PooTools/Documents` | `PToolsDocuments` | Keep; review drift |
-| `FaceIDPermission` | A | `PooTools/FaceIDPermission` | `PTFaceIDPermission` | Keep; review drift |
-| `Feedback` | A | `PooTools/Feedback` | `PToolsFeedback` | Keep; review drift |
-| `Form` | A | `PooTools/Form` | `PToolsForm` | Keep; review drift |
-| `Guide` | A | `PooTools/Guide` | `PooToolsGuide` | Keep; review drift |
-| `HTTPFilePortal` | A | `PooTools/HTTPFilePortal` | `PToolsHTTPFilePortal` | Keep; review drift |
-| `HTTPServer` | A | `PooTools/HTTPServer` | `PToolsHTTPServer` | Keep; review drift |
-| `HandSign` | A | `PooTools/HandSign` | `PooToolsHandSign` | Keep; review drift |
-| `HarbethKit` | A | `PooTools/HarbethKit` | `PooToolsHarbethKit` | Keep; review drift |
-| `HealthPermission` | A | `PooTools/HealthPermission` | `PTHealthPermission` | Keep; review drift |
-| `HeartRate` | A | `PooTools/HeartRate` | `PooToolsHeartRate` | Keep; review drift |
-| `Hud` | A | `PooTools/Hud` | `PooToolsHud` | Keep; review drift |
-| `IAP` | A | `PooTools/IAP` | `PooToolsIAP` | Keep; review drift |
-| `ImageEditor` | A | `PooTools/ImageEditor` | `PooToolsImageEditor` | Keep; review drift |
-| `ImagePicker` | A | `PooTools/ImagePicker` | `PooToolsImagePicker` | Keep; review drift |
-| `Input` | A | `PooTools/Input` | `PooToolsInput` | Keep; review drift |
-| `Instructions` | A | `PooTools/Instructions` | `PooToolsInstructions` | Keep; review drift |
-| `KeyChain` | A | `PooTools/KeyChain` | `PooToolsKeyChain` | Keep; review drift |
-| `LaunchTimeProfiler` | A | `PooTools/LaunchTimeProfiler` | `PooToolsLaunchTimeProfiler` | Keep; review drift |
-| `Layout` | A | `PooTools/Layout` | `PooToolsLayout` | Keep; review drift |
-| `LivePhoto` | A | `PooTools/LivePhoto` | `PooToolsLivePhoto` | Keep; review drift |
-| `Loading` | A | `PooTools/Loading` | `PooToolsLoading` | Keep; review drift |
-| `Location` | A | `PooTools/Location` | `PooToolsLocation` | Keep; review drift |
-| `LocationPermission` | A | `PooTools/LocationPermission` | `PTLocationPermission` | Keep; review drift |
-| `Logging` | A | `PooTools/Logging` | `PToolsLogging` | Keep; review drift |
-| `MediaCore` | A | `PooTools/MediaCore` | `PooToolsMediaCore` | Keep; review drift |
-| `MediaViewer` | A | `PooTools/MediaViewer` | `PooToolsMediaViewer` | Keep; review drift |
-| `MeidaPermission` | A | `PooTools/MediaPermission` / `PooTools/MeidaPermission` | `PTMediaPermission` | Keep; review drift |
-| `MessageKit` | A | `PooTools/MessageKit` | `PooToolsMessageKit` | Keep; review drift |
-| `MicPermission` | A | `PooTools/MicPermission` | `PTMicPermission` | Keep; review drift |
-| `Model` | A | `PooTools/Model` | `PToolsModel` | Keep; review drift |
-| `ModelCore` | A | `PooTools/ModelCore` | `PToolsModelCore` | Keep; review drift |
-| `Motion` | A | `PooTools/Motion` | `PooToolsMotion` | Keep; review drift |
-| `MotionPermission` | A | `PooTools/MotionPermission` | `PTMotionPermission` | Keep; review drift |
-| `NetWork` | A | `PooTools/NetWork` / `PooTools/Network` | `PooToolsNetwork` | Canonical; `PooToolsNetWork` is a compatibility re-export |
-| `NetworkSpeedTest` | A | `PooTools/NetworkSpeedTest` | `PooToolsNetworkSpeedTest` | Keep; review drift |
-| `NotificationPermission` | A | `PooTools/NotificationPermission` | `PTNotificationPermission` | Keep; review drift |
-| `Notifications` | A | `PooTools/Notifications` | — | Keep; review drift |
-| `OSSKitSpeech` | A | `PooTools/OSSKitSpeech` | `PooToolsOSSKitSpeech` | Keep; review drift |
-| `Overlay` | A | `PooTools/Overlay` | — | Keep; review drift |
-| `PDF` | A | `PooTools/PDF` | `PooToolsPDF` | Keep; review drift |
-| `PToolsCore` | A | `PooTools/PToolsCore` | `PToolsCore` | Keep; review drift |
-| `PToolsModelCombine` | A | `PooTools/PToolsModelCombine` | `PToolsModelCombine` | Keep; review drift |
-| `PToolsModelUIKit` | A | `PooTools/PToolsModelUIKit` | `PToolsModelUIKit` | Keep; review drift |
-| `PToolsPermissionCore` | A | `PooTools/PToolsPermissionCore` | `PToolsPermissionCore` | Keep; review drift |
-| `PToolsPermissionUI` | A | `PooTools/PToolsPermissionUI` | `PToolsPermissionUI` | Keep; review drift |
-| `PToolsUIFoundation` | A | `PooTools/PToolsUIFoundation` | `PToolsUIFoundation` | Keep; review drift |
-| `PageControl` | A | `PooTools/PageControl` | `PooToolsPageControl` | Keep; review drift |
-| `PagingControl` | A | `PooTools/PagingControl` | `PooToolsPagingControl` | Keep; review drift |
-| `PhoneInfo` | A | `PooTools/PhoneInfo` | `PooToolsPhoneInfo` | Keep; review drift |
-| `PhotoPicker` | A | `PooTools/PhotoPicker` | `PooToolsPhotoPicker` | Keep; review drift |
-| `Picker` | A | `PooTools/Picker` | `PooToolsPicker` | Keep; review drift |
-| `Ping` | A | `PooTools/Ping` | `PooToolsPing` | Keep; review drift |
-| `Popover` | A | `PooTools/Popover` | `PooToolsPopover` | Keep; review drift |
-| `ProgressBar` | A | `PooTools/ProgressBar` | `PooToolsProgressBar` | Keep; review drift |
-| `RateView` | A | `PooTools/RateView` | `PooToolsRateView` | Keep; review drift |
-| `RemindersPermission` | A | `PooTools/RemindersPermission` | `PTRemindersPermission` | Keep; review drift |
-| `RouteCore` | A | `PooTools/RouteCore` | — | Keep; review drift |
-| `Router` | A | `PooTools/Router` | `PooToolsRouter` | Keep; review drift |
-| `SVG` | A | `PooTools/SVG` | `PooToolsSVG` | Keep; review drift |
-| `ScanQRCode` | A | `PooTools/ScanQRCode` | `PooToolsScanQRCode` | Keep; review drift |
-| `ScrollBanner` | A | `PooTools/ScrollBanner` | `PooToolsScrollBanner` | Keep; review drift |
-| `Search` | A | `PooTools/Search` | `PooToolsSearch` | Keep; review drift |
-| `SearchBar` | A | `PooTools/SearchBar` | `PooToolsSearchBar` | Keep; review drift |
-| `Security` | A | `PooTools/Security` | `PooToolsSecurity` | Keep; review drift |
-| `Segmented` | A | `PooTools/Segmented` | `PooToolsSegmented` | Keep; review drift |
-| `Share` | A | `PooTools/Share` | `PooToolsShare` | Keep; review drift |
-| `Simulation` | A | `PooTools/Simulation` | `PToolsSimulation` | Keep; review drift |
-| `SimulationCore` | A | `PooTools/SimulationCore` | `PToolsSimulationCore` | Keep; review drift |
-| `SiriPermission` | A | `PooTools/SiriPermission` | `PTSiriPermission` | Keep; review drift |
-| `Slider` | A | `PooTools/Slider` | `PooToolsSlider` | Keep; review drift |
-| `SmartScreenshot` | A | `PooTools/SmartScreenshot` | `PooToolsSmartScreenshot` | Keep; review drift |
-| `SocketKit` | A | `PooTools/SocketKit` | `PooToolsSocketKit` | Keep; review drift |
-| `SpeechRecognizerPermission` | A | `PooTools/SpeechRecognizerPermission` | `PTSpeechPermission` | Keep; review drift |
-| `SpeedPanel` | A | `PooTools/SpeedPanel` | `PooToolsSpeedPanel` | Keep; review drift |
-| `SplitView` | A | `PooTools/SplitView` | `PooToolsSplitView` | Keep; review drift |
-| `StepCount` | A | `PooTools/StepCount` | `PooToolsStepCount` | Keep; review drift |
-| `Stepper` | A | `PooTools/Stepper` | `PooToolsStepper` | Keep; review drift |
-| `Storage` | A | `PooTools/Storage` | — | Keep; review drift |
-| `StorageCore` | A | `PooTools/StorageCore` | — | Keep; review drift |
-| `Symbols` | A | `PooTools/Symbols` | — | Keep; review drift |
-| `Telephony` | A | `PooTools/Telephony` | `PooToolsTelephony` | Keep; review drift |
-| `Theme` | A | `PooTools/Theme` | `PToolsTheme` | Keep; review drift |
-| `TipsView` | A | `PooTools/TipsView` | `PooToolsTipsView` | Keep; review drift |
-| `TrackingPermission` | A | `PooTools/TrackingPermission` | `PTTrackingPermission` | Keep; review drift |
-| `VideoEditor` | A | `PooTools/VideoEditor` | `PooToolsVideoEditor` | Keep; review drift |
-| `Vision` | A | `PooTools/Vision` | `PooToolsVision` | Keep; review drift |
-| `WhatsNewsKit` | A | `PooTools/WhatsNewsKit` | `PooToolsWhatsNewsKit` | Keep; review drift |
-| `WidgetCore` | A | `PooTools/WidgetCore` | `PToolsWidgetCore` | Keep; review drift |
-| `iOS17Tips` | A | `PooTools/iOS17Tips` | `PooToolsiOS17Tips` | Keep; review drift |
-| `Acknowledgements` | B | `PooTools/Acknowledgements` | — | Parity decision before 6.0 |
-| `AcknowledgementsCore` | B | `PooTools/AcknowledgementsCore` | — | Parity decision before 6.0 |
-| `AppIntegrity` | B | `PooTools/AppIntegrity` | — | Parity decision before 6.0 |
-| `ApplicationLinks` | A | `PToolsApplicationLinks` | `PooTools/ApplicationLinks` | Native PTools implementation |
-| `Auth` | B | `PooTools/Auth` | — | Parity decision before 6.0 |
-| `AuthCore` | B | `PooTools/AuthCore` | — | Parity decision before 6.0 |
-| `ConstraintLayout` | B | `PooTools/ConstraintLayout` | — | Parity decision before 6.0 |
-| `Database` | B | `PooTools/Database` | — | Parity decision before 6.0 |
-| `DatabaseCore` | B | `PooTools/DatabaseCore` | — | Parity decision before 6.0 |
-| `Date` | B | `PooTools/Date` | — | Parity decision before 6.0 |
-| `Flag` | B | `PooTools/Flag` | — | Parity decision before 6.0 |
-| `GCDWebServer` | B | `PooTools/GCDWebServer` | — | Parity decision before 6.0 |
-| `InputAll` | B | `PooTools/InputAll` | — | Parity decision before 6.0 |
-| `MXMetricManagerKit` | B | `PooTools/MXMetricManagerKit` | — | Parity decision before 6.0 |
-| `Map` | B | `PooTools/Map` | — | Parity decision before 6.0 |
-| `MapCore` | B | `PooTools/MapCore` | — | Parity decision before 6.0 |
-| `ModelLegacyKakaJSON` | B | `PooTools/ModelLegacyKakaJSON` | — | Parity decision before 6.0 |
-| `ModelLegacySmartCodable` | B | `PooTools/ModelLegacySmartCodable` | — | Parity decision before 6.0 |
-| `NFCKit` | B | `PooTools/NFCKit` | — | Parity decision before 6.0 |
-| `NotificationBanner` | B | `PooTools/NotificationBanner` | — | Parity decision before 6.0 |
-| `Observability` | B | `PooTools/Observability` | — | Parity decision before 6.0 |
-| `ObservabilityCore` | B | `PooTools/ObservabilityCore` | — | Parity decision before 6.0 |
-| `PopoverKit` | B | `PooTools/PopoverKit` | — | Parity decision before 6.0 |
-| `Realtime` | B | `PooTools/Realtime` | — | Parity decision before 6.0 |
-| `RealtimeCore` | B | `PooTools/RealtimeCore` | — | Parity decision before 6.0 |
-| `SecuritySuite` | B | `PooTools/SecuritySuite` | — | Parity decision before 6.0 |
-| `StoreKit` | B | `PooTools/StoreKit` | — | Parity decision before 6.0 |
-| `Sync` | B | `PooTools/Sync` | — | Parity decision before 6.0 |
-| `SyncCore` | B | `PooTools/SyncCore` | — | Parity decision before 6.0 |
-| `Tabbar` | B | `PooTools/Tabbar` | — | Parity decision before 6.0 |
-| `Transfer` | B | `PooTools/Transfer` | — | Parity decision before 6.0 |
-| `TransferCore` | B | `PooTools/TransferCore` | — | Parity decision before 6.0 |
-| `Web` | B | `PooTools/Web` | — | Parity decision before 6.0 |
-| `WebBridge` | B | `PooTools/WebBridge` | — | Parity decision before 6.0 |
-| `WebCore` | B | `PooTools/WebCore` | — | Parity decision before 6.0 |
-| `ZipArchive` | B | `PooTools/ZipArchive` | — | Parity decision before 6.0 |
-| `PTAcknowledgementsGenerator` | C | — | `PTAcknowledgementsGenerator` | Parity decision before 6.0 |
-| `PTModelBenchmark` | C | — | `PTModelBenchmark` | Parity decision before 6.0 |
-| `PTModelLegacyKakaJSONFixture` | C | — | `PTModelLegacyKakaJSONFixture` | Parity decision before 6.0 |
-| `PTModelLegacySmartCodableFixture` | C | — | `PTModelLegacySmartCodableFixture` | Parity decision before 6.0 |
-| `PTModelMixedLegacyFixture` | C | — | `PTModelMixedLegacyFixture` | Parity decision before 6.0 |
-| `PTModelOnlyFixture` | C | — | `PTModelOnlyFixture` | Parity decision before 6.0 |
-| `PToolsAcknowledgements` | C | — | `PToolsAcknowledgements` | Parity decision before 6.0 |
-| `PToolsAcknowledgementsCore` | C | — | `PToolsAcknowledgementsCore` | Parity decision before 6.0 |
-| `PToolsAppIntegrity` | C | — | `PToolsAppIntegrity` | Parity decision before 6.0 |
-| `PToolsAuth` | C | — | `PToolsAuth` | Parity decision before 6.0 |
-| `PToolsAuthCore` | C | — | `PToolsAuthCore` | Parity decision before 6.0 |
-| `PToolsConstraintLayout` | C | — | `PToolsConstraintLayout` | Parity decision before 6.0 |
-| `PToolsDatabase` | C | — | `PToolsDatabase` | Parity decision before 6.0 |
-| `PToolsDatabaseCore` | C | — | `PToolsDatabaseCore` | Parity decision before 6.0 |
-| `PToolsDate` | C | — | `PToolsDate` | Parity decision before 6.0 |
-| `PToolsFontCatalogCore` | C | — | `PToolsFontCatalogCore` | Parity decision before 6.0 |
-| `PToolsMap` | C | — | `PToolsMap` | Parity decision before 6.0 |
-| `PToolsMapCore` | C | — | `PToolsMapCore` | Parity decision before 6.0 |
-| `PToolsModelLegacyKakaJSON` | C | — | `PToolsModelLegacyKakaJSON` | Parity decision before 6.0 |
-| `PToolsModelLegacySmartCodable` | C | — | `PToolsModelLegacySmartCodable` | Parity decision before 6.0 |
-| `PToolsModelMacroPlugin` | C | — | `PToolsModelMacroPlugin` | Parity decision before 6.0 |
-| `PToolsNetworkModelCore` | C | — | `PToolsNetworkModelCore` | Parity decision before 6.0 |
-| `PToolsObservability` | C | — | `PToolsObservability` | Parity decision before 6.0 |
-| `PToolsObservabilityCore` | C | — | `PToolsObservabilityCore` | Parity decision before 6.0 |
-| `PToolsRealtime` | C | — | `PToolsRealtime` | Parity decision before 6.0 |
-| `PToolsRealtimeCore` | C | — | `PToolsRealtimeCore` | Parity decision before 6.0 |
-| `PToolsStoreKit` | C | — | `PToolsStoreKit` | Parity decision before 6.0 |
-| `PToolsSync` | C | — | `PToolsSync` | Parity decision before 6.0 |
-| `PToolsSyncCore` | C | — | `PToolsSyncCore` | Parity decision before 6.0 |
-| `PToolsTransfer` | C | — | `PToolsTransfer` | Parity decision before 6.0 |
-| `PToolsTransferCore` | C | — | `PToolsTransferCore` | Parity decision before 6.0 |
-| `PToolsWeb` | C | — | `PToolsWeb` | Parity decision before 6.0 |
-| `PToolsWebBridge` | C | — | `PToolsWebBridge` | Parity decision before 6.0 |
-| `PToolsWebCore` | C | — | `PToolsWebCore` | Parity decision before 6.0 |
-
-## Compatibility entries
-
-| Entry | Status | CocoaPods | SwiftPM | Migration |
-| --- | --- | --- | --- | --- |
-| `Legacy Network spelling` | D | `PooTools/NetWork` | `PooToolsNetWork` | Compatibility re-export; migrate consumers to `PooToolsNetwork` |
-| `Legacy BioID spelling` | D | `PooTools/BilogyID` | `—` | Migrate to BioID / PooToolsBioID |
-| `Legacy Media spelling` | D | `PooTools/MeidaPermission` | `—` | Migrate to MediaPermission |
-| `Legacy typo compile flags` | D | `POOTOOLS_BILOGYID / POOTOOLS_ZIPARCHINE / POOTOOLS_MXMERRICKITMANAGER` | `same aliases` | Use canonical flags |
+| `Legacy Network spelling` | D | `PooToolsNetWork` | `PooToolsNetwork` | Removed; use the canonical PooToolsNetwork module |
+| `Removed IAP compatibility product` | D | `PooToolsIAP` | `PToolsStoreKit` | Removed; use the canonical PToolsStoreKit product |
+| `Removed Tabbar compatibility product` | D | `PooToolsTabbar` | `ptools` | Removed; use the canonical aggregate product and tab bar APIs |
+| `Removed Flag compatibility product` | D | `PooToolsFlag` | `ptools` | Removed; use the canonical aggregate product |
+| `Removed NotificationBanner compatibility product` | D | `PooToolsNotificationBanner` | `PooToolsBanner` | Removed; use the canonical banner product |
+| `Legacy typo compile flags` | D | `POOTOOLS_COCOAPODS and historical aliases` | `—` | Removed from the 6.x SwiftPM-only line |
 
 ## Rules
 
-- New modules must appear in both the manifest and podspec before implementation is considered complete.
-- A parity exception must be registered with a reason, owner, expiration and 6.0 action in `Scripts/module_registry.json`.
-- D, E and F entries remain compatibility decisions; they are not permission to delete a public API in 5.x.
-- The matrix is generated from `report/current`; run `bash Scripts/validate_519_package_tests_docs.sh` after changing package metadata.
+- New modules are added to `Package.swift` and verified by the SwiftPM module/distribution contracts.
+- PTools has no current Podspec, PTools CocoaPods declaration, or CocoaPods-only compile flag.
+- The Demo may retain third-party CocoaPods that are unrelated to PTools; that host exception is documented separately.
+- The matrix is generated from `report/current/spm_dependency_graph.json`; run `ruby Scripts/generate_package_matrix.rb` after changing package metadata.

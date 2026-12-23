@@ -1,3 +1,16 @@
+<!--
+Current report metadata.
+AUTO-GENERATED FILE.
+Repository: crazypoo/PTools
+Branch: master
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Source version: 6.0.0-dev
+Source inputs digest: 51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300
+Generator version: 1
+Generator: current-report-normalizer
+Generated at: 2026-12-23T04:24:44Z
+-->
+
 # MessageKit acceptance checklist
 
 Source implementation: 95/100; three partially verified tasks (060, 070, 087), two pending measurements (082, 090). Source-completed tasks 030 and 037 still need UIKit visual acceptance.

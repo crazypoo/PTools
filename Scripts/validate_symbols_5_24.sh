@@ -13,7 +13,6 @@ active_paths=(
   Tests
   Package.swift
   Package.resolved
-  PooTools.podspec
   Podfile.lock
   Scripts
 )

@@ -143,11 +143,6 @@ def main() -> int:
     if not device_target or '.process("PrivacyInfo.xcprivacy")' not in device_target.group(0):
         failures.append("Package.swift PToolsDevice target does not process PrivacyInfo.xcprivacy")
 
-    podspec = text(ROOT / "PooTools.podspec")
-    device_subspec = re.search(r"s\.subspec\s+['\"]Device['\"].*?\n\s*end", podspec, re.DOTALL)
-    if not device_subspec or "PooToolsDeviceResources" not in device_subspec.group(0):
-        failures.append("PooTools.podspec Device subspec does not carry its privacy resource")
-
     pbxproj = text(ROOT / "PooTools.xcodeproj/project.pbxproj")
     if "PrivacyInfo.xcprivacy in Resources" not in pbxproj:
         failures.append("Example Xcode target does not include the umbrella privacy resource")

@@ -15,7 +15,7 @@ if rg -n --glob '*.swift' --glob '*.m' --glob '*.h' '(^|[[:space:]])import[[:spa
   exit 1
 fi
 
-if rg -n --fixed-strings "dependency 'Instructions'" PooTools.podspec Podfile Podfile.lock >/tmp/ptools-instructions-pod.txt; then
+if rg -n --fixed-strings "dependency 'Instructions'" Podfile Podfile.lock >/tmp/ptools-instructions-pod.txt; then
   cat /tmp/ptools-instructions-pod.txt >&2
   printf 'FAIL: CocoaPods still declares the third-party Instructions dependency\n' >&2
   exit 1

@@ -20,12 +20,10 @@ def text(path: str) -> str:
 def main() -> int:
     failures: list[str] = []
     package = text("Package.swift")
-    podspec = text("PooTools.podspec")
     user_defaults = text("PooToolsSource/Core/PTAppUserdefault.swift")
     network_types = text("PooToolsSource/NetWork/NetworkTypes.swift")
     sheet_options = text("PooToolsSource/FloatPanel/PTSheetOptions.swift")
     picker = text("PooToolsSource/ImagePicker/PTImagePicker.swift")
-    probe = text("PooToolsSource/NetWorkCompatibility/PooToolsNetWork.swift")
 
     if "public final class PTCoreUserDefaultsWrapper" not in user_defaults:
         failures.append("canonical PTCoreUserDefaultsWrapper class is missing")
@@ -50,12 +48,10 @@ def main() -> int:
 
     if '.library(name: "PooToolsNetwork", targets: ["PooToolsNetwork"])' not in package:
         failures.append("canonical PooToolsNetwork product must target PooToolsNetwork")
-    if '.library(name: "PooToolsNetWork", targets: ["PooToolsNetWork"])' not in package:
-        failures.append("legacy PooToolsNetWork product boundary is missing")
-    if 'name: "PooToolsNetWork"' not in package or 'path: "PooToolsSource/NetWorkCompatibility"' not in package:
-        failures.append("legacy PooToolsNetWork re-export target is missing")
-    if "@_exported import PooToolsNetwork" not in probe:
-        failures.append("legacy Network module does not re-export the canonical module")
+    if "PooToolsNetWork" in package:
+        failures.append("legacy PooToolsNetWork product remains after PT6 closure")
+    if (ROOT / "PooToolsSource/NetWorkCompatibility/PooToolsNetWork.swift").exists():
+        failures.append("legacy PooToolsNetWork compatibility source remains after PT6 closure")
 
     for path in (ROOT / "PooToolsSource").rglob("*.swift"):
         if path.as_posix().endswith("NetWorkCompatibility/PooToolsNetWork.swift"):
@@ -65,28 +61,18 @@ def main() -> int:
                 failures.append(f"internal source still imports legacy module at {path.relative_to(ROOT)}:{line_number}")
 
     for legacy_flag in ("POOTOOLS_BILOGYID", "POOTOOLS_ZIPARCHINE", "POOTOOLS_MXMERRICKITMANAGER"):
-        if legacy_flag in package or legacy_flag in podspec:
-            failures.append(f"legacy compile flag remains active in Package.swift/podspec: {legacy_flag}")
+        if legacy_flag in package:
+            failures.append(f"legacy compile flag remains active in Package.swift: {legacy_flag}")
 
     for canonical in ("PooToolsBioID", "PTMediaPermission"):
         if canonical not in package:
             failures.append(f"canonical SwiftPM product is missing: {canonical}")
-    for canonical in ("subspec 'BioID'", "subspec 'MediaPermission'"):
-        if canonical not in podspec:
-            failures.append(f"canonical CocoaPods subspec is missing: {canonical}")
+    if "ObjFetchFaild" in picker:
+        failures.append("removed ObjFetchFaild compatibility type remains in the canonical picker")
 
-    if "case ObjFetchFaild" not in picker or picker.count("ObjFetchFaild") < 2:
-        failures.append("ObjFetchFaild retention evidence is missing")
-
-    alias_targets = {
-        "PooToolsTabbar": "ptools",
-        "PooToolsFlag": "ptools",
-        "PooToolsNotificationBanner": "PooToolsBanner",
-    }
-    for product, target in alias_targets.items():
-        expected = f'.library(name: "{product}", targets: ["{target}"])'
-        if expected not in package:
-            failures.append(f"approved compatibility product mapping missing: {product}->{target}")
+    for product in ("PooToolsTabbar", "PooToolsFlag", "PooToolsNotificationBanner"):
+        if product in package:
+            failures.append(f"retired compatibility product remains in Package.swift: {product}")
 
     matrix = json.loads(text("Scripts/CI/yd1688_spm_products.json"))
     network_entries = [entry for entry in matrix.get("entries", []) if entry.get("pod_subspec") == "NetWork"]
@@ -99,7 +85,7 @@ def main() -> int:
         return 1
 
     print("PASS [DEPRECATED_D03_TYPES_PRODUCTS] canonical_types=true canonical_products=true legacy_flags_removed=true")
-    print("NOTE: ObjFetchFaild and three dependency-only product aliases remain explicitly retained compatibility surfaces")
+    print("NOTE: legacy picker object and retired product aliases are removed; API wrappers are tracked separately")
     return 0
 
 

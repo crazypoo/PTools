@@ -3,6 +3,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
 generator_source="$repo_root/Tools/PTSymbolGen/main.swift"
 old_catalog="${1:-}"
 new_catalog="${2:-$repo_root/PooToolsSource/PToolsSymbols/Resources/SFSymbolCatalog.json}"

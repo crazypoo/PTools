@@ -1,0 +1,84 @@
+# PT6-CLOSE-070 reviewed public API removals.
+# These entries are the intentional 6.0 SwiftPM-only closure removals when compared with the latest frozen 5.x API baseline.
+# They cover deleted compatibility facades, legacy IAP/network/banner/picker APIs, and signatures superseded by canonical APIs.
+public|class|Controller
+public|class|PTCoreUserDefultsWrapper
+public|class|PTCycleScrollView
+public|class|PTIAPManager
+public|class|cycleScrollViewCreate
+public|class|cycleScrollViewWithArrow
+public|class|cycleScrollViewWithTitles
+public|enum|PTImagePicker
+public|enum|PageControlPosition
+public|enum|PageControlStyle
+public|enum|PickerError
+public|enum|PickerType
+public|func|@MainActor public func download(fileUrl: String, saveFilePath: String, progress: FileDownloadProgress?) async throws -> URL
+public|func|@MainActor public func download(fileUrl: String, saveFilePath: String, queue: DispatchQueue?, progress: FileDownloadProgress?, success: FileDownloadSuccess?, fail: FileDownloadFail?)
+public|func|@MainActor public func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction])
+public|func|@MainActor public func paymentQueueRestoreCompletedTransactionsFinished(_ queue: SKPaymentQueue)
+public|func|@MainActor public func showAd(adModels: [PTLaunchADModel], onView: Any, skipFont: UIFont, ltdString: String, comNameFont: UIFont, callBack: PTActionTask?, timeUp: PTActionTask?)
+public|func|public func addPurchasesChangedCallback(_ callback: @escaping PTActionTask, withContext context: AnyObject)
+public|func|public func automaticScroll()
+public|func|public func canPurchase() -> Bool
+public|func|public func collectionView(_ cv: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell
+public|func|public func collectionView(_ cv: UICollectionView, didSelectItemAt indexPath: IndexPath)
+public|func|public func collectionView(_ cv: UICollectionView, numberOfItemsInSection section: Int) -> Int
+public|func|public func currentPresentToSheet(vc:UIViewController,overlayColor:UIColor, sizes: [PTSheetSize], options: PTSheetOptions?)
+public|func|public func data(for key: PTMediaCacheKey) -> Data?
+public|func|public func fetchDuration(for url: URL,progress:FileDownloadProgress?,completion: @escaping (Float, URL?) -> Void)
+public|func|public func get(_ url: String) -> DownloadTask?
+public|func|public func getProducts(forIds productIds: [String], completion: @escaping ProductsCompletionBlock)
+public|func|public func hasPurchased(_ productID: String) -> Bool
+public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])
+public|func|public func mediasShow()
+public|func|public func outPutLog()
+public|func|public func pageControlIndexWithCurrentCellIndex(index: NSInteger) -> Int
+public|func|public func paymentQueue(_ queue: SKPaymentQueue, restoreCompletedTransactionsFailedWithError error: Error)
+public|func|public func photoLibraryDidChange(_ changeInstance: PHChange)
+public|func|public func playerItem(for url: URL,progress:FileDownloadProgress?,completion: @escaping (AVPlayerItem?) -> Void)
+public|func|public func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse)
+public|func|public func purchase(product: SKProduct, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock)
+public|func|public func purchase(productId: String, completion: @escaping PurchaseCompletionBlock, error: @escaping IAPErrorBlock)
+public|func|public func removePurchasesChangedCallback(withContext context: AnyObject)
+public|func|public func restorePurchases()
+public|func|public func restorePurchases(completion: PTActionTask?, error: IAPErrorBlock?)
+public|func|public func scollToIndex(targetIndex: Int)
+public|func|public func setupArrowIcon()
+public|init|public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?)
+public|init|public init(id: PTFormFieldID, kind: PTFormFieldKind, title: String, value: PTFormValue, isEnabled: Bool, dependency: PTFormDependency?, rules: [PTFormValidationRule], validators: [PTFormValidator], isReadOnly: Bool, pickerOptions: [PTFormPickerOption], subtitle: String?, placeholder: String?, configuration: PTFormFieldConfiguration?, visibility: PTFormVisibilityRule?, accessibility: PTFormAccessibilityConfiguration?, rendererIdentifier: String?)
+public|init|public init(id: PTFormFieldID, kind: PTFormFieldKind, title: String, value: PTFormValue, isEnabled: Bool, dependency: PTFormDependency?, rules: [PTFormValidationRule], validators: [PTFormValidator], isReadOnly: Bool, pickerOptions: [String], subtitle: String?, placeholder: String?, configuration: PTFormFieldConfiguration?, visibility: PTFormVisibilityRule?, accessibility: PTFormAccessibilityConfiguration?, rendererIdentifier: String?)
+public|init|public init(id: PTTransferID, source: PTTransferSource, destination: URL?, checksum: String?, executionMode: PTTransferExecutionMode, priority: PTTransferPriority, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy)
+public|init|public init(loadImageShowValueFont: UIFont, tab26BottomSpacing: CGFloat, tab26Mode: Bool, tabBottomSpacing: CGFloat, tabContentSpacing: CGFloat, tabSelectedFont: UIFont, tabSelectedMetail: Bool, tabSelectedMetailColor: UIColor, tabSelectedMetailLRSpacing: CGFloat, tabTopSpacing: CGFloat, tabbarBar26LRSpacing: CGFloat, tabbarBorderColor: UIColor, tabbarBorderWidth: CGFloat, tabbarBottomLeft: CGFloat, tabbarBottomRight: CGFloat, tabbarCapsule: Bool, tabbarCenterBGColor: UIColor, tabbarCenterButtonSize: CGFloat, tabbarCenterInsideOffset: CGFloat, tabbarCenterMetail: Bool, tabbarCenterName: String, tabbarCenterNameColor: UIColor, tabbarCenterNameContentSpacing: CGFloat, tabbarCenterNameFont: UIFont, tabbarCorner: UIRectCorner, tabbarMetailMode: Bool, tabbarMiniSize: CGFloat, tabbarRadius: CGFloat, tabbarShowValueLabel: Bool, tabbarTopLeft: CGFloat, tabbarTopRight: CGFloat, tabbarValueLabelColor: UIColor, tabItemContentInsets: UIEdgeInsets, tabItemContentOffset: UIOffset, tabSelectedMetailInsets: UIEdgeInsets?, tabSelectedMetailStyle: PTVisualStyle?)
+public|init|public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int)
+public|init|public init(numberOfCodes:Int, numberOfLines:Int, changeTimes:TimeInterval)
+public|init|public init(section: PTSection, row: PTRows, indexPath: IndexPath)
+public|init|public init(service: String)
+public|init|public init(sessionID: String, startedAt: Date)
+public|init|public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?)
+public|init|public init(title: String, titleColor: UIColor, titleFont: UIFont, image: Any?, imageSize:CGSize, iCloudDocumentName:String, heightlightColor: UIColor, itemAlignment: UIControl.ContentHorizontalAlignment, itemLayout:PTSheetButtonStyle, contentEdgeValue:CGFloat, contentImageSpace:CGFloat)
+public|let|searchConfiguration
+public|let|videoURL
+public|protocol|PTImagePickerObject
+public|struct|PTAlbumObject
+public|struct|PTPhotoObject
+public|typealias|public typealias Completion<T: PTImagePickerObject> = @MainActor @Sendable (_ result: Result<T, PTImagePicker.PickerError>) -> Void
+public|typealias|public typealias IAPErrorBlock = (Error) -> Void
+public|typealias|public typealias PTAlbumObject = PooToolsImagePicker.PTAlbumObject
+public|typealias|public typealias PTCellDidSelectedHandler = @MainActor (_ collectionView:UICollectionView,_ sectionModel:PTSection,_ indexPath:IndexPath) -> Void
+public|typealias|public typealias PTCellInCollectionHandler = @MainActor (_ collectionView:UICollectionView,_ sectionModel:PTSection,_ indexPath:IndexPath) -> UICollectionViewCell?
+public|typealias|public typealias PTCoreUserDefaultsWrapper = PTCoreUserDefultsWrapper
+public|typealias|public typealias PTCycleIndexClosure = (_ index: NSInteger) -> Void
+public|typealias|public typealias PTImagePicker = PooToolsImagePicker.PTImagePicker
+public|typealias|public typealias PTImagePickerObject = PooToolsImagePicker.PTImagePickerObject
+public|typealias|public typealias PTPhotoObject = PooToolsImagePicker.PTPhotoObject
+public|typealias|public typealias PTScrollViewDidScrollClosure = (_ index: NSInteger, _ offSet: CGFloat) -> Void
+public|typealias|public typealias ProductsCompletionBlock = ([SKProduct]) -> Void
+public|typealias|public typealias PurchaseCompletionBlock = (SKPaymentTransaction?) -> Void
+public|var|arrowLRFrame
+public|var|arrowLRIcon
+public|var|autoPlayVideo
+public|var|autoScrollTimeInterval
+public|var|didSelectItemAtIndexClosure
+public|var|imagePaths
+public|var|imageViewContentMode

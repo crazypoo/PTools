@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import ptools
 import PooTools
 
 class PTDocumentViewController: PTBaseViewController {

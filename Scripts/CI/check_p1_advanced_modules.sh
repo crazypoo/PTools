@@ -14,8 +14,6 @@ for module in "${modules[@]}"; do
     [[ -d "PooToolsSource/$directory" ]] || { printf 'FAIL: missing source directory %s\n' "$directory" >&2; exit 1; }
     grep -Fq ".library(name: \"PTools${module}\", targets: [\"PTools${module}\"]" Package.swift \
         || { printf 'FAIL: missing SwiftPM product PTools%s\n' "$module" >&2; exit 1; }
-    grep -Fq "s.subspec '$module'" PooTools.podspec \
-        || { printf 'FAIL: missing CocoaPods subspec %s\n' "$module" >&2; exit 1; }
 done
 
 if grep -REn 'import (Alamofire|PooToolsNetWork|PooToolsDEBUG|LocalConsole)' \

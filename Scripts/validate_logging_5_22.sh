@@ -10,8 +10,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 version="$(tr -d '[:space:]' < VERSION)"
-[[ "$version" =~ ^5\.[0-9]+\.[0-9]+$ ]] || {
-  printf 'FAIL: logging closure requires a 5.x VERSION, got %s\n' "$version" >&2
+[[ "$version" =~ ^6\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
+  printf 'FAIL: logging closure requires a 6.x SwiftPM VERSION, got %s\n' "$version" >&2
   exit 1
 }
 
@@ -21,7 +21,6 @@ version="$(tr -d '[:space:]' < VERSION)"
 implementation_paths=(
   PooToolsSource
   Package.swift
-  PooTools.podspec
   Package.resolved
   Podfile.lock
 )

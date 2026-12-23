@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Source version: 5.69.0
-Source inputs digest: ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_mainactor_heavy_work.rb
-Generated at: 2026-11-12T02:17:28Z
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Generated at: 2026-12-23T04:41:51Z
 -->
 
 # MainActor 重活盘点
@@ -23,14 +19,14 @@ Generated at: 2026-11-12T02:17:28Z
 | --- | ---: | --- | --- | --- |
 | `PooToolsSource/Base/PTVideoCoverCache.swift` | 129 | `FileManager.default` | INTENTIONAL | `guard let files = try? FileManager.default.contentsOfDirectory(at: directory,` |
 | `PooToolsSource/Base/PTVideoCoverCache.swift` | 147 | `FileManager.default` | INTENTIONAL | `try? FileManager.default.removeItem(at: entry.url)` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 174 | `FileManager.default` | MIGRATED | `let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 177 | `FileManager.default` | INTENTIONAL | `if !FileManager.default.fileExists(atPath: dir.path) {` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 178 | `FileManager.default` | INTENTIONAL | `try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 194 | `FileManager.default` | INTENTIONAL | `return FileManager.default.fileExists(atPath: url.path) ? url : nil` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 199 | `FileManager.default` | INTENTIONAL | `guard FileManager.default.fileExists(atPath: localURL.path) else {` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 204 | `FileManager.default` | INTENTIONAL | `if let attr = try? FileManager.default.attributesOfItem(atPath: localURL.path),` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 509 | `jpegData\(` | MIGRATED | `image.jpegData(compressionQuality: 0.8)` |
-| `PooToolsSource/Base/PTVideoCoverCache.swift` | 523 | `FileManager.default` | INTENTIONAL | `let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) {` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 196 | `FileManager.default` | MIGRATED | `let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 199 | `FileManager.default` | INTENTIONAL | `if !FileManager.default.fileExists(atPath: dir.path) {` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 200 | `FileManager.default` | INTENTIONAL | `try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 216 | `FileManager.default` | INTENTIONAL | `return FileManager.default.fileExists(atPath: url.path) ? url : nil` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 221 | `FileManager.default` | INTENTIONAL | `guard FileManager.default.fileExists(atPath: localURL.path) else {` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 226 | `FileManager.default` | INTENTIONAL | `if let attr = try? FileManager.default.attributesOfItem(atPath: localURL.path),` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 538 | `jpegData\(` | MIGRATED | `image.jpegData(compressionQuality: 0.8)` |
+| `PooToolsSource/Base/PTVideoCoverCache.swift` | 552 | `FileManager.default` | INTENTIONAL | `let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) {` |
 | `PooToolsSource/Category/PTVideoThumbnailService.swift` | 172 | `AVAssetImageGenerator` | INTENTIONAL | `let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))` |
 | `PooToolsSource/Category/PTVideoThumbnailService.swift` | 239 | `loadTracks\(` | MIGRATED | `guard let track = try await asset.loadTracks(withMediaType: .video).first else {` |
 | `PooToolsSource/Category/PTVideoThumbnailService.swift` | 294 | `AVAssetImageGenerator` | INTENTIONAL | `let generator = AVAssetImageGenerator(asset: asset)` |

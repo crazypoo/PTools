@@ -57,14 +57,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -98,14 +90,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -153,14 +137,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -194,14 +170,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -241,14 +209,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -282,14 +242,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -332,14 +284,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -372,14 +316,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -416,14 +352,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -558,14 +486,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -605,14 +525,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -649,14 +561,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -689,14 +593,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -736,14 +632,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -776,14 +664,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPLIT_PERMISSION_CORE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -1060,8 +940,6 @@
     "path": "PooToolsSource/PToolsAppz",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsApplicationLinks",
       "PToolsAcknowledgements",
       "PToolsStorage",
@@ -1082,7 +960,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -1133,7 +1010,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -1561,7 +1437,6 @@
       "PToolsSimulation",
       "PToolsSync",
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -1594,8 +1469,6 @@
     "path": "PooToolsSource/PToolsConstraintLayout",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsConstraintLayout",
       "PToolsAcknowledgements",
       "PToolsStorage",
@@ -1616,7 +1489,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -1667,7 +1539,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -1734,8 +1605,6 @@
     "path": "PooToolsSource/PToolsCore",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsCore",
       "PToolsAcknowledgements",
       "PToolsNetworkModelCore",
@@ -1753,7 +1622,6 @@
       "PooToolsSplitView",
       "PToolsOverlay",
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsPopover",
       "PToolsPermissionUI",
       "PToolsAuth",
@@ -1769,7 +1637,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -1821,7 +1688,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
@@ -1954,8 +1820,6 @@
     "path": "PooToolsSource/PToolsDate",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsContentState",
@@ -1976,7 +1840,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -2027,7 +1890,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -2986,8 +2848,6 @@
     "path": "PooToolsSource/PToolsDevice",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsDevice",
       "PToolsStorage",
@@ -3009,7 +2869,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -3060,7 +2919,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -3070,7 +2928,14 @@
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
     ],
-    "resources": [],
+    "resources": [
+      {
+        "path": "PrivacyInfo.xcprivacy",
+        "rule": {
+          "process": {}
+        }
+      }
+    ],
     "source_count": 14,
     "sources": [
       "PooToolsSource/PToolsDevice/Core/PTDevice.swift",
@@ -3177,8 +3042,6 @@
     "path": "PooToolsSource",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsFontCatalogCore",
       "PToolsStorage",
@@ -3199,7 +3062,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -3250,7 +3112,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -3310,6 +3171,7 @@
       "PToolsAccessibility",
       "PToolsContentState",
       "PToolsCore",
+      "PToolsSymbols",
       "PToolsTheme",
       "PooToolsCheckBox",
       "PooToolsInput",
@@ -3466,8 +3328,6 @@
     "path": "PooToolsSource/PToolsLogging",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsLogging",
       "PToolsAcknowledgements",
       "PToolsStorage",
@@ -3479,7 +3339,6 @@
       "PooToolsSplitView",
       "PToolsOverlay",
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsPopover",
       "PToolsAuth",
       "PToolsObservability",
@@ -3493,7 +3352,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -3545,7 +3403,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
@@ -3753,7 +3610,6 @@
       "PTModelBenchmark",
       "PTModelOnlyFixture",
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -3807,7 +3663,6 @@
       "PTModelLegacyKakaJSONFixture",
       "PTModelMixedLegacyFixture",
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -3844,7 +3699,6 @@
       "PTModelLegacySmartCodableFixture",
       "PTModelMixedLegacyFixture",
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -3977,7 +3831,6 @@
     "product_memberships": [
       "PToolsNetworkModelCore",
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -4001,7 +3854,7 @@
     "dependencies": [
       "PToolsCore",
       "PToolsModelCore",
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "name": "PToolsNetworkRuntimeTests",
     "path": "Tests/PToolsNetworkTests",
@@ -4126,7 +3979,6 @@
     "product_memberships": [
       "PToolsOverlay",
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsPopover",
       "PooToolsInstructions",
       "PooToolsTipsView",
@@ -4152,14 +4004,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_OVERLAY"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -4216,8 +4060,6 @@
     "path": "PooToolsSource/PToolsPermissionCore",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsNotifications",
@@ -4256,7 +4098,6 @@
       "PTBluetoothPermission",
       "PTSiriPermission",
       "PTNotificationPermission",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -4307,7 +4148,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -4759,8 +4599,6 @@
     "path": "PooToolsSource/PToolsSymbols",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsContentState",
@@ -4770,7 +4608,6 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsPopover",
       "PToolsSymbols",
       "PToolsAuth",
@@ -4784,7 +4621,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -4835,7 +4671,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -5009,8 +4844,6 @@
     "path": "PooToolsSource/PToolsTransferCore",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsContentState",
@@ -5032,7 +4865,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -5083,7 +4915,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -5119,8 +4950,6 @@
     "path": "PooToolsSource/PToolsUIFoundation",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsTheme",
@@ -5134,7 +4963,6 @@
       "PooToolsSplitView",
       "PToolsOverlay",
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsPopover",
       "PToolsPermissionUI",
       "PToolsAuth",
@@ -5148,7 +4976,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -5200,7 +5027,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
@@ -5428,14 +5254,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5451,7 +5269,6 @@
     "path": "PooToolsSource/Banner",
     "product_memberships": [
       "PooToolsBanner",
-      "PooToolsNotificationBanner",
       "PooToolsAll"
     ],
     "resources": [],
@@ -5468,14 +5285,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_BANNER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -5516,22 +5325,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_BILOGYID"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5561,14 +5354,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5592,14 +5377,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_CHECKBOX"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -5635,14 +5412,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5651,7 +5420,7 @@
     "dependencies": [
       "PooToolsHud",
       "PooToolsLoading",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "ptools"
     ],
     "name": "PooToolsCheckUpdate",
@@ -5670,14 +5439,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_CHECKUPDATE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -5708,14 +5469,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5743,14 +5496,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5775,14 +5520,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_CODEVIEW"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -5814,14 +5551,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5846,14 +5575,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_COUNTRY"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -5895,14 +5616,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -5925,7 +5638,7 @@
       "PToolsRouteCore",
       "PToolsStorage",
       "PToolsSymbols",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "PooToolsPDF",
       "PooToolsSearchBar",
       "PooToolsShare",
@@ -6053,14 +5766,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6095,14 +5800,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6127,14 +5824,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_DATAENCRYPT"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6170,14 +5859,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6203,14 +5884,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_GUIDE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6240,14 +5913,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_HANDSIGN"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6295,14 +5960,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6331,14 +5988,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_HEARTRATE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6372,49 +6021,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_HUD"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
-      }
-    ],
-    "type": "regular"
-  },
-  {
-    "dependencies": [
-      "ptools"
-    ],
-    "name": "PooToolsIAP",
-    "path": "PooToolsSource/IAP",
-    "product_memberships": [
-      "PooToolsIAP",
-      "PooToolsAll"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "PooToolsSource/IAP/PTIAPManager.swift"
-    ],
-    "swift_settings": [
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_IAP"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6469,14 +6075,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6497,24 +6095,15 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 2,
+    "source_count": 1,
     "sources": [
-      "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "PooToolsSource/ImagePicker/PTImagePickerObject.swift"
+      "PooToolsSource/ImagePicker/PTImagePicker.swift"
     ],
     "swift_settings": [
       {
         "kind": {
           "define": {
             "_0": "POOTOOLS_IMAGEPICKER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6563,14 +6152,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6600,14 +6181,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_INSTRUCTIONS"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6656,14 +6229,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6688,14 +6253,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_CUSTOMERNUMBERKEYWORD"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6726,14 +6283,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6758,14 +6307,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_LAYOUT"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6801,14 +6342,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6822,7 +6355,6 @@
     "product_memberships": [
       "PToolsRealtime",
       "PooToolsLoading",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsPhotoPicker",
       "PooToolsHarbethKit",
@@ -6849,14 +6381,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_LOADING"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6887,14 +6411,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_LOCATION"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -6972,14 +6488,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -6988,7 +6496,7 @@
     "dependencies": [
       "PToolsSymbols",
       "PooToolsCustomerLabel",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "PooToolsProgressBar",
       "ptools"
     ],
@@ -7029,14 +6537,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7063,14 +6563,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_MOTION"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7105,11 +6597,10 @@
       "PooToolsLoading",
       "ptools"
     ],
-    "name": "PooToolsNetWork",
+    "name": "PooToolsNetwork",
     "path": "PooToolsSource/NetWork",
     "product_memberships": [
       "PToolsRealtime",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",
       "PooToolsMessageKit",
@@ -7142,14 +6633,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7175,14 +6658,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_NETWORKSPEEDTEST"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7212,14 +6687,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_OSSKITSPEECH"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7254,14 +6721,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_PDF"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7305,14 +6764,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7352,14 +6803,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7382,14 +6825,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_PHONEINFO"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7445,14 +6880,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7479,14 +6906,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_PICKER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7521,14 +6940,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7556,14 +6967,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_POPOVER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7613,14 +7016,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7645,14 +7040,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_RATE"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7704,14 +7091,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7736,14 +7115,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SVG"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7778,14 +7149,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7803,28 +7166,19 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 6,
+    "source_count": 5,
     "sources": [
       "PooToolsSource/ScrollBanner/PTBannerCell.swift",
       "PooToolsSource/ScrollBanner/PTBannerCollectionAdapter.swift",
       "PooToolsSource/ScrollBanner/PTBannerMediaManager.swift",
       "PooToolsSource/ScrollBanner/PTBannerModel.swift",
-      "PooToolsSource/ScrollBanner/PTBannerView.swift",
-      "PooToolsSource/ScrollBanner/PTCycleScrollView.swift"
+      "PooToolsSource/ScrollBanner/PTBannerView.swift"
     ],
     "swift_settings": [
       {
         "kind": {
           "define": {
             "_0": "POOTOOLS_SCROLLBANNER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7872,14 +7226,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7912,14 +7258,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -7942,14 +7280,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SECURITY"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -7977,14 +7307,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SEGMENT"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8019,14 +7341,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8051,14 +7365,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SLIDER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8095,14 +7401,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8110,7 +7408,7 @@
   {
     "dependencies": [
       "PToolsLogging",
-      "PooToolsNetWork",
+      "PooToolsNetwork",
       "ptools"
     ],
     "name": "PooToolsSocketKit",
@@ -8131,14 +7429,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SOCKETKIT"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8166,14 +7456,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_SPEEDPANEL"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8233,14 +7515,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8268,14 +7542,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_STEPPER"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8307,14 +7573,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8341,14 +7599,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_TIPSVIEW"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8418,14 +7668,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8454,14 +7696,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8485,14 +7719,6 @@
         "kind": {
           "define": {
             "_0": "POOTOOLS_WEBKIT"
-          }
-        },
-        "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
           }
         },
         "tool": "swift"
@@ -8532,14 +7758,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8567,14 +7785,6 @@
           }
         },
         "tool": "swift"
-      },
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
       }
     ],
     "type": "regular"
@@ -8597,8 +7807,6 @@
     "path": "PooToolsSource",
     "product_memberships": [
       "ptools",
-      "PooToolsTabbar",
-      "PooToolsFlag",
       "PToolsAcknowledgements",
       "PToolsStorage",
       "PToolsContentState",
@@ -8618,7 +7826,6 @@
       "PooToolsShare",
       "PooToolsPDF",
       "PooToolsSVG",
-      "PooToolsNetWork",
       "PooToolsNetwork",
       "PooToolsDataEncrypt",
       "PooToolsSearchBar",
@@ -8669,7 +7876,6 @@
       "PooToolsCircle",
       "PooToolsMessageKit",
       "PooToolsSocketKit",
-      "PooToolsIAP",
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugInspectorLegacyUI",
@@ -9031,14 +8237,6 @@
       "PooToolsSource/iCloud/PTiCloudKeychainService.swift"
     ],
     "swift_settings": [
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_COCOAPODS"
-          }
-        },
-        "tool": "swift"
-      },
       {
         "kind": {
           "define": {

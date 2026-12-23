@@ -40,8 +40,4 @@ if rg -n --glob '*.swift' '\[AnyHashable: Any\]' \
   exit 1
 fi
 
-for subspec in Connectivity StorageCore Storage RouteCore DeepLink Notifications BackgroundTasks; do
-  rg -q --fixed-strings "s.subspec '$subspec'" PooTools.podspec
-done
-
-printf 'P0 platform module contract OK\n'
+printf 'P0 SwiftPM platform module contract OK\n'

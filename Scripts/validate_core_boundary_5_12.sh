@@ -7,7 +7,6 @@ cd "$repo_root"
 
 core_files=(PooToolsSource/PToolsCore/*.swift)
 failures=()
-podspec_version="$(tr -d '[:space:]' < VERSION)"
 
 for file in "${core_files[@]}"; do
   while IFS= read -r import_line; do
@@ -23,8 +22,6 @@ for file in "${core_files[@]}"; do
 done
 
 required_fragments=(
-  "version_path = File.join(__dir__, 'VERSION')"
-  "subspec.dependency 'PooTools/PToolsCore'"
   "POOTOOLS_SPLIT_CORE"
   "name: \"PToolsCore\""
   "path: \"PooToolsSource/PToolsCore\""
@@ -32,7 +29,7 @@ required_fragments=(
 )
 
 for fragment in "${required_fragments[@]}"; do
-  if ! rg -q --fixed-strings "$fragment" PooTools.podspec Package.swift; then
+  if ! rg -q --fixed-strings "$fragment" Package.swift PooToolsSource; then
     failures+=("missing Core boundary contract: $fragment")
   fi
 done
@@ -59,5 +56,5 @@ if ((${#failures[@]} > 0)); then
   exit 1
 fi
 
-printf 'PASS: 5.12 Foundation-only Core boundary (%s files)\n' "${#core_files[@]}"
-printf 'INFO: legacy UIKit/third-party compatibility surface remains in PooToolsSource/Core for 5.x API compatibility\n'
+printf 'PASS: SwiftPM Foundation-only Core boundary (%s files)\n' "${#core_files[@]}"
+printf 'INFO: legacy compatibility source remains only where the SwiftPM migration contract explicitly requires it\n'

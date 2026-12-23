@@ -76,7 +76,6 @@ import sys
 root = pathlib.Path(sys.argv[1])
 scope = sys.argv[2]
 package = (root / "Package.swift").read_text(encoding="utf-8")
-podspec = (root / "PooTools.podspec").read_text(encoding="utf-8")
 registry_data = json.loads((root / "Scripts/module_registry.json").read_text(encoding="utf-8"))
 registry = registry_data["modules"]
 expected = {
@@ -98,8 +97,6 @@ for item in scopes:
     for product in expected[item]:
         if f'.library(name: "{product}"' not in package:
             raise SystemExit(f"missing SwiftPM product: {product}")
-        if product not in podspec:
-            raise SystemExit(f"missing CocoaPods subspec/source: {product}")
         if not any(entry.get("spm_product") == product for entry in registry):
             raise SystemExit(f"missing module registry entry: {product}")
 if re.search(r'PooToolsAll[\s\S]{0,800}PTools(Database|Auth|Sync|Transfer|StoreKit|Observability|Web|Map|AppIntegrity|Realtime)', package):

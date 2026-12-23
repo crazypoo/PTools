@@ -3,213 +3,193 @@ AUTO-GENERATED FILE.
 DO NOT EDIT MANUALLY.
 
 Generator: Scripts/generate_dependency_matrix.rb
-Source revision: c8730733d59f4dcb0b60b1e7679e87048b575c20
-Generated at: 2026-10-20T17:13:39Z
-Version source: 5.69.0
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Generated at: 2026-12-23T04:26:22Z
+Version source: 6.0.0-dev
 -->
 
-# Direct Dependency Matrix
+# SwiftPM Direct Dependency Matrix
 
-This matrix records direct dependencies only. Transitive dependencies remain owned by the resolved package graphs.
+This matrix records direct dependencies from the current SwiftPM target graph only. Transitive dependencies remain owned by the resolved package graph.
 
-| Module | Direct internal dependencies | Direct third-party dependencies | Can remove | 6.0 decision |
+| Target | Direct internal dependencies | Direct third-party dependencies | Can remove | 6.0 decision |
 | --- | --- | --- | --- | --- |
-| `Accessibility` | `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
-| `Acknowledgements` | `AcknowledgementsCore`, `Core`, `Search` | — | No direct third-party dependency | Keep; review direct drift |
-| `AcknowledgementsCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Activities` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `AppIntegrity` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `AppIntents` | `PToolsRouteCore`, `RouteCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `ApplicationLinks` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Audio` | `MicPermission`, `PTMicPermission` | — | No direct third-party dependency | Keep; review direct drift |
-| `Auth` | `AuthCore`, `Storage` | — | No direct third-party dependency | Keep; review direct drift |
-| `AuthCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `BackgroundTasks` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `BankCard` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Banner` | `Logging`, `Overlay`, `PToolsCore`, `PToolsLogging`, `PToolsOverlay`, `PToolsSymbols`, `Symbols` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `BilogyID` | `BioID`, `Core`, `FaceIDPermission`, `KeyChain`, `PTFaceIDPermission`, `PooToolsKeyChain`, `ptools` | — | No direct third-party dependency | Deprecate alias |
-| `Bluetooth` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `BluetoothPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Calendar` | `CalendarPermission`, `Core`, `PTCalendarPermission`, `PTRemindersPermission`, `RemindersPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `CalendarPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `CameraPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `CheckBox` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `CheckDirtyWord` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `CheckUpdate` | `NetWork`, `PooToolsHud`, `PooToolsLoading`, `PooToolsNetWork`, `ptools` | `SwiftJWT` | 6.0 review | Keep; review direct drift |
-| `ChinesePinyin` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Circle` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `CodeView` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Configuration` | `PToolsStorage`, `PToolsStorageCore`, `Storage` | — | No direct third-party dependency | Keep; review direct drift |
-| `Connectivity` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `ConstraintLayout` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Contact` | `ContactsPermission`, `Core`, `PTContactsPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `ContactsPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `ContentState` | `Accessibility`, `Connectivity`, `Core`, `PToolsAccessibility`, `PToolsConnectivity`, `PToolsTheme`, `Theme`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Core` | `Date`, `Device`, `Logging`, `PToolsConstraintLayout`, `PToolsCore`, `PToolsDate`, `PToolsDevice`, `PToolsFontCatalogCore`, `PToolsLogging`, `PToolsPermissionCore`, `PToolsSymbols`, `PToolsTransferCore`, `PToolsUIFoundation`, `Symbols`, `TransferCore` | `IQKeyboardManagerSwift`, `IQKeyboardToolbarManager`, `Kingfisher`, `Lottie`, `SnapKit`, `lottie-ios` | 6.0 review | Keep; review direct drift |
-| `Country` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `CustomerLabel` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `CustomerNumberKeyboard` | `Core`, `ptools` | `SnapKit` | 6.0 review | Deprecate alias |
-| `DEBUG` | `BackgroundTasks`, `Connectivity`, `Core`, `DeepLink`, `NetWork`, `Notifications`, `Overlay`, `PDF`, `PToolsBackgroundTasks`, `PToolsConnectivity`, `PToolsDeepLink`, `PToolsNotifications`, `PToolsOverlay`, `PToolsRouteCore`, `PToolsStorage`, `PToolsSymbols`, `PooToolsNetWork`, `PooToolsPDF`, `PooToolsSearchBar`, `PooToolsShare`, `RouteCore`, `SearchBar`, `Share`, `Storage`, `Symbols`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `DEBUG_TrackingEyes` | `CameraPermission`, `Core`, `DEBUG`, `PTCameraPermission`, `PooToolsDEBUG`, `ptools` | — | No direct third-party dependency | Deprecate alias |
-| `DataEncrypt` | `Core`, `ptools` | `CryptoSwift` | 6.0 review | Keep; review direct drift |
-| `Database` | `DatabaseCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `DatabaseCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Date` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `DeepLink` | `RouteCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Device` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Documents` | `PDF`, `PooToolsPDF` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `FaceIDPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Feedback` | `PToolsCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Flag` | `Core` | — | No direct third-party dependency | Keep; review direct drift |
-| `Form` | `Accessibility`, `CheckBox`, `ContentState`, `Core`, `Input`, `PToolsAccessibility`, `PToolsContentState`, `PToolsCore`, `PToolsTheme`, `Picker`, `PooToolsCheckBox`, `PooToolsInput`, `PooToolsPicker`, `PooToolsSlider`, `PooToolsStepper`, `Slider`, `Stepper`, `Theme`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `GCDWebServer` | `HTTPFilePortal` | — | No direct third-party dependency | Keep; review direct drift |
-| `Guide` | `Core`, `PageControl`, `PooToolsPageControl`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `HTTPFilePortal` | `HTTPServer`, `PToolsHTTPServer` | — | No direct third-party dependency | Keep; review direct drift |
-| `HTTPServer` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `HandSign` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `HarbethKit` | `CameraPermission`, `Core`, `PTCameraPermission`, `PToolsSymbols`, `PooToolsHud`, `PooToolsLoading`, `PooToolsMediaViewer`, `Symbols`, `ptools` | `Harbeth`, `SnapKit` | 6.0 review | Keep; review direct drift |
-| `HealthPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `HeartRate` | `CameraPermission`, `Core`, `PTCameraPermission`, `ptools` | `Lottie`, `SnapKit`, `lottie-ios` | 6.0 review | Keep; review direct drift |
-| `Hud` | `Core`, `PooToolsProgressBar`, `ProgressBar`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `IAP` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `ImageEditor` | `Core`, `HarbethKit`, `MediaCore`, `PToolsCore`, `PToolsSymbols`, `PhotoPicker`, `PooToolsHarbethKit`, `PooToolsMediaCore`, `PooToolsPhotoPicker`, `Symbols`, `ptools` | `Harbeth`, `SnapKit` | 6.0 review | Keep; review direct drift |
-| `ImagePicker` | `CameraPermission`, `Core`, `PTCameraPermission`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Input` | `Core`, `PToolsCore`, `PToolsUIFoundation`, `ptools` | `PhoneNumberKit`, `SnapKit` | 6.0 review | Keep; review direct drift |
-| `InputAll` | `ApplicationLinks`, `Audio`, `BankCard`, `Banner`, `BilogyID`, `Calendar`, `CheckBox`, `CheckDirtyWord`, `CheckUpdate`, `ChinesePinyin`, `Circle`, `CodeView`, `Configuration`, `Core`, `Country`, `CustomerLabel`, `CustomerNumberKeyboard`, `DEBUG`, `DEBUG_TrackingEyes`, `DataEncrypt`, `Feedback`, `Flag`, `Guide`, `HTTPFilePortal`, `HarbethKit`, `HeartRate`, `Hud`, `IAP`, `ImageEditor`, `Input`, `Instructions`, `KeyChain`, `LaunchTimeProfiler`, `Layout`, `LivePhoto`, `Loading`, `Location`, `MediaViewer`, `MessageKit`, `Motion`, `NetWork`, `OSSKitSpeech`, `PDF`, `PageControl`, `PagingControl`, `PhoneInfo`, `PhotoPicker`, `Picker`, `Ping`, `PopoverKit`, `ProgressBar`, `RateView`, `Router`, `SVG`, `ScanQRCode`, `ScrollBanner`, `Search`, `SearchBar`, `Security`, `SecuritySuite`, `Segmented`, `Share`, `Slider`, `SmartScreenshot`, `SocketKit`, `SplitView`, `Stepper`, `Tabbar`, `Telephony`, `VideoEditor`, `Vision`, `WhatsNewsKit`, `ZipArchive`, `iOS17Tips` | — | No direct third-party dependency | Keep; review direct drift |
-| `Instructions` | `Core`, `Overlay`, `PToolsOverlay` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `KeyChain` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `LaunchTimeProfiler` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Layout` | `Core`, `ptools` | `CollectionViewPagingLayout` | 6.0 review | Keep; review direct drift |
-| `LivePhoto` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Loading` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Location` | `Core`, `LocationPermission`, `PTLocationPermission`, `PToolsStorage`, `PToolsStorageCore`, `Storage`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `LocationPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Logging` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `MXMetricManagerKit` | `Core` | — | No direct third-party dependency | Keep; review direct drift |
-| `Map` | `MapCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `MapCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `MediaCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `MediaViewer` | `Core`, `LivePhoto`, `MediaCore`, `PToolsUIFoundation`, `PageControl`, `PooToolsLivePhoto`, `PooToolsMediaCore`, `PooToolsPageControl`, `PooToolsProgressBar`, `ProgressBar`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `MeidaPermission` | `MediaPermission`, `PToolsPermissionCore` | — | No direct third-party dependency | Deprecate alias |
-| `MessageKit` | `Core`, `CustomerLabel`, `PToolsSymbols`, `PooToolsCustomerLabel`, `PooToolsNetWork`, `PooToolsProgressBar`, `Symbols`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `MicPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Model` | `ModelCore`, `PToolsModelCore`, `PToolsModelMacroPlugin` | — | No direct third-party dependency | Keep; review direct drift |
-| `ModelCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `ModelLegacyKakaJSON` | `Core` | `KakaJSON` | 6.0 review | Keep; review direct drift |
-| `ModelLegacySmartCodable` | — | `SmartCodable` | 6.0 review | Keep; review direct drift |
-| `Motion` | `Core`, `MotionPermission`, `PTMotionPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `MotionPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `NFCKit` | `Core` | — | No direct third-party dependency | Keep; review direct drift |
-| `NetWork` | `Connectivity`, `Core`, `Loading`, `ModelCore`, `ModelLegacyKakaJSON`, `ModelLegacySmartCodable`, `Network`, `PToolsConnectivity`, `PToolsCore`, `PToolsModelCore`, `PToolsModelLegacyKakaJSON`, `PToolsModelLegacySmartCodable`, `PToolsNetworkModelCore`, `PToolsTransferCore`, `PooToolsLoading`, `TransferCore`, `ptools` | `Alamofire` | 6.0 review | Deprecate alias |
-| `NetworkSpeedTest` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `NotificationBanner` | `Banner` | — | No direct third-party dependency | Keep; review direct drift |
-| `NotificationPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Notifications` | `NotificationPermission`, `RouteCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `OSSKitSpeech` | `Core`, `PTSpeechPermission`, `SpeechRecognizerPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Observability` | `ObservabilityCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `ObservabilityCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Overlay` | `Logging`, `PToolsCore`, `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
-| `PDF` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
 | `PTAcknowledgementsGenerator` | `PToolsAcknowledgementsCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTBluetoothPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTCalendarPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTCameraPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTContactsPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTFaceIDPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTHealthPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTLocationPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTMediaPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTMicPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PTModelBenchmark` | `PToolsModel` | — | No direct third-party dependency | Keep; review direct drift |
-| `PTModelLegacyKakaJSONFixture` | `PToolsModelLegacyKakaJSON` | `KakaJSON` | 6.0 review | Keep; review direct drift |
-| `PTModelLegacySmartCodableFixture` | `PToolsModelLegacySmartCodable` | `SmartCodable` | 6.0 review | Keep; review direct drift |
+| `PTModelLegacyKakaJSONFixture` | `PToolsModelLegacyKakaJSON` | `KakaJSON` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PTModelLegacySmartCodableFixture` | `PToolsModelLegacySmartCodable` | `SmartCodable` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PTModelMixedLegacyFixture` | `PToolsModelLegacyKakaJSON`, `PToolsModelLegacySmartCodable` | — | No direct third-party dependency | Keep; review direct drift |
 | `PTModelOnlyFixture` | `PToolsModel` | — | No direct third-party dependency | Keep; review direct drift |
-| `PToolsAcknowledgements` | `PToolsAcknowledgementsCore` | `SnapKit` | 6.0 review | Keep; review direct drift |
+| `PTMotionPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTNotificationPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTRemindersPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTSiriPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTSpeechPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PTTrackingPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsAccessibility` | `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsAcknowledgements` | `PToolsAcknowledgementsCore` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PToolsAcknowledgementsCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsActivities` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsAppIntegrity` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsAppIntents` | `PToolsRouteCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsApplicationLinks` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsAudio` | `PTMicPermission` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsAuth` | `PToolsAuthCore`, `PToolsStorage`, `PToolsStorageCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsAuthCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsBackgroundTasks` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsBluetooth` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsConfiguration` | `PToolsStorage`, `PToolsStorageCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsConnectivity` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsConstraintLayout` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsContentState` | `PToolsAccessibility`, `PToolsConnectivity`, `PToolsTheme`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PToolsCore` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsDatabase` | `PToolsDatabaseCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsDatabaseCore` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsDate` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugConsoleCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugConsoleUI` | `PToolsOverlay` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsDebugCore` | `PToolsDebugConsoleCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugInspectorCore` | `PToolsStudioProtocolCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugInspectorLegacyUI` | `PToolsCore`, `PToolsOverlay`, `PToolsSymbols`, `PToolsUIFoundation`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsDebugInspectorUI` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugInventoryCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugMetricsCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugMetricsUI` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugNetworkCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugStorageCore` | `PToolsDebugInventoryCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDebugStudioBridge` | `PToolsDebugInspectorCore`, `PToolsDebugInspectorUI`, `PToolsDebugNetworkCore`, `PToolsDebugStorageCore`, `PToolsStudioProtocolCore`, `PooToolsDEBUG` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDeepLink` | `PToolsRouteCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDevice` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsDocuments` | `PooToolsPDF` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsFeedback` | `PToolsCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsFontCatalogCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsForm` | `PToolsAccessibility`, `PToolsContentState`, `PToolsCore`, `PToolsTheme`, `PooToolsCheckBox`, `PooToolsInput`, `PooToolsPicker`, `PooToolsSlider`, `PooToolsStepper`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsHTTPFilePortal` | `PToolsHTTPServer` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsHTTPServer` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsLogging` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsMap` | `PToolsMapCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsMapCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsModel` | `PToolsModelCore`, `PToolsModelMacroPlugin` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsModelCombine` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `PToolsModelLegacyKakaJSON` | — | `KakaJSON` | 6.0 review | Keep; review direct drift |
-| `PToolsModelLegacySmartCodable` | — | `SmartCodable` | 6.0 review | Keep; review direct drift |
-| `PToolsModelMacroPlugin` | — | `SwiftCompilerPlugin`, `SwiftSyntax`, `SwiftSyntaxBuilder`, `SwiftSyntaxMacros` | 6.0 review | Keep; review direct drift |
-| `PToolsModelUIKit` | `ModelCore`, `PToolsModelCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsModelCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsModelLegacyKakaJSON` | — | `KakaJSON` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsModelLegacySmartCodable` | — | `SmartCodable` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsModelMacroPlugin` | — | `SwiftCompilerPlugin`, `SwiftSyntax`, `SwiftSyntaxBuilder`, `SwiftSyntaxMacros` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsModelUIKit` | `PToolsModelCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsNetworkModelCore` | `PToolsCore`, `PToolsModelCore`, `PToolsModelLegacyKakaJSON`, `PToolsModelLegacySmartCodable` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsNotifications` | `PTNotificationPermission`, `PToolsRouteCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsObservability` | `PToolsLogging`, `PToolsObservabilityCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `PToolsObservabilityCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsObservabilityCore` | `PToolsCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsOverlay` | `PToolsCore`, `PToolsLogging`, `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsPermissionCore` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsPermissionUI` | `PToolsPermissionCore`, `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsRealtime` | `PToolsRealtimeCore`, `PooToolsSocketKit` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsRealtimeCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsRouteCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsSimulation` | `PToolsBluetooth`, `PToolsConnectivity`, `PToolsCore`, `PToolsDevice`, `PToolsSimulationCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsSimulationCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsStorage` | `PToolsStorageCore`, `PooToolsKeyChain` | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsStorageCore` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsStoreKit` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsStudioProtocolCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsSymbols` | — | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsSync` | `PToolsConnectivity`, `PToolsDatabase`, `PToolsDatabaseCore`, `PToolsSyncCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsSyncCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsTheme` | `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsTransfer` | `PToolsTransferCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsTransferCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `PToolsUIFoundation` | `PToolsCore` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `PToolsWeb` | `PToolsWebBridge` | `SnapKit` | 6.0 review | Keep; review direct drift |
+| `PToolsUIFoundation` | `PToolsCore` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PToolsVariantCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PToolsWeb` | `PToolsWebBridge` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 | `PToolsWebBridge` | `PToolsWebCore` | — | No direct third-party dependency | Keep; review direct drift |
 | `PToolsWebCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `PageControl` | `Core`, `PToolsCore`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `PagingControl` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `PhoneInfo` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `PhotoPicker` | `Core`, `ImagePicker`, `Loading`, `MediaCore`, `PTCameraPermission`, `PToolsSymbols`, `PToolsUIFoundation`, `PooToolsImagePicker`, `PooToolsLoading`, `PooToolsMediaCore`, `Symbols`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Picker` | `Core`, `PToolsCore`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Ping` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Popover` | `Overlay`, `PToolsCore`, `PToolsOverlay`, `PToolsSymbols`, `Symbols` | — | No direct third-party dependency | Keep; review direct drift |
-| `PopoverKit` | `PToolsCore`, `Popover` | — | No direct third-party dependency | Keep; review direct drift |
-| `ProgressBar` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `RateView` | `PToolsUIFoundation`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Realtime` | `RealtimeCore`, `SocketKit` | — | No direct third-party dependency | Keep; review direct drift |
-| `RealtimeCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `RemindersPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `RouteCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Router` | `Core`, `DeepLink`, `PToolsDeepLink`, `PToolsRouteCore`, `RouteCore`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `SVG` | `Core`, `ptools` | `Kingfisher`, `PocketSVG`, `Protobuf`, `SVGAPlayer` | 6.0 review | Keep; review direct drift |
-| `ScanQRCode` | `CameraPermission`, `Core`, `PTCameraPermission`, `PToolsCore`, `PhotoPicker`, `PooToolsImagePicker`, `PooToolsPhotoPicker`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `ScrollBanner` | `Core`, `PToolsUIFoundation`, `PageControl`, `PooToolsPageControl`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Search` | `Core`, `PToolsUIFoundation`, `PooToolsSearchBar`, `SearchBar`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `SearchBar` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Security` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `SecuritySuite` | `Core` | `IOSSecuritySuite` | 6.0 review | Keep; review direct drift |
-| `Segmented` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Share` | `Core`, `CustomerLabel`, `PooToolsCustomerLabel`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Simulation` | `Bluetooth`, `Connectivity`, `PToolsBluetooth`, `PToolsConnectivity`, `PToolsCore`, `PToolsDevice`, `PToolsSimulationCore`, `SimulationCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `SimulationCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `SiriPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Slider` | `PToolsUIFoundation` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `SmartScreenshot` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `SocketKit` | `Core`, `Logging`, `Network`, `PToolsLogging`, `PooToolsNetWork`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `SpeechRecognizerPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Deprecate alias |
-| `SpeedPanel` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `SplitView` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `StepCount` | `Core`, `HealthPermission`, `PTHealthPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Stepper` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Storage` | `KeyChain`, `StorageCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `StorageCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `StoreKit` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Symbols` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Sync` | `SyncCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `SyncCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `Tabbar` | `Core` | — | No direct third-party dependency | Keep; review direct drift |
-| `Telephony` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Theme` | `PToolsUIFoundation` | — | No direct third-party dependency | Keep; review direct drift |
-| `TipsView` | `Core`, `PToolsOverlay`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `TrackingPermission` | `PToolsPermissionCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `Transfer` | `TransferCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `TransferCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `VideoEditor` | `Core`, `HarbethKit`, `Loading`, `MediaCore`, `PToolsCore`, `PToolsSymbols`, `PooToolsHarbethKit`, `PooToolsLoading`, `PooToolsMediaCore`, `PooToolsProgressBar`, `ProgressBar`, `Symbols`, `ptools` | `Harbeth`, `SnapKit` | 6.0 review | Keep; review direct drift |
-| `Vision` | `Core`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
-| `Web` | `WebBridge` | — | No direct third-party dependency | Keep; review direct drift |
-| `WebBridge` | `WebCore` | — | No direct third-party dependency | Keep; review direct drift |
-| `WebCore` | — | — | No direct third-party dependency | Keep; review direct drift |
-| `WhatsNewsKit` | `Core`, `PToolsUIFoundation`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
-| `WidgetCore` | `DeepLink`, `PToolsDeepLink`, `PToolsRouteCore`, `PToolsStorage`, `PToolsStorageCore`, `RouteCore`, `Storage` | — | No direct third-party dependency | Keep; review direct drift |
-| `ZipArchive` | `Core` | `SSZipArchive` | 6.0 review | Keep; review direct drift |
-| `iOS17Tips` | `Core`, `ptools` | `SnapKit` | 6.0 review | Keep; review direct drift |
+| `PToolsWidgetCore` | `PToolsDeepLink`, `PToolsRouteCore`, `PToolsStorage`, `PToolsStorageCore` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsBankCard` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsBanner` | `PToolsCore`, `PToolsLogging`, `PToolsOverlay`, `PToolsSymbols` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsBioID` | `PTFaceIDPermission`, `PooToolsKeyChain`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCalendar` | `PTCalendarPermission`, `PTRemindersPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCheckBox` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCheckDirtyWord` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCheckUpdate` | `PooToolsHud`, `PooToolsLoading`, `PooToolsNetwork`, `ptools` | `SwiftJWT` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsChinesePinyin` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCircle` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCodeView` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsContact` | `PTContactsPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCountry` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsCustomerLabel` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsDEBUG` | `PToolsBackgroundTasks`, `PToolsConnectivity`, `PToolsDebugConsoleUI`, `PToolsDebugCore`, `PToolsDebugInspectorLegacyUI`, `PToolsDebugInventoryCore`, `PToolsDebugMetricsCore`, `PToolsDebugMetricsUI`, `PToolsDebugNetworkCore`, `PToolsDebugStorageCore`, `PToolsDeepLink`, `PToolsNotifications`, `PToolsOverlay`, `PToolsRouteCore`, `PToolsStorage`, `PToolsSymbols`, `PooToolsNetwork`, `PooToolsPDF`, `PooToolsSearchBar`, `PooToolsShare`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsDEBUGTrackingEyes` | `PTCameraPermission`, `PooToolsDEBUG`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsDataEncrypt` | `ptools` | `CryptoSwift` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsFilterCamera` | `PTCameraPermission`, `PToolsSymbols`, `PooToolsHarbethKit`, `PooToolsImageEditor`, `PooToolsMediaViewer`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsGuide` | `PooToolsPageControl`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsHandSign` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsHarbethKit` | `PTCameraPermission`, `PToolsSymbols`, `PooToolsHud`, `PooToolsLoading`, `PooToolsMediaViewer`, `ptools` | `Harbeth`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsHeartRate` | `PTCameraPermission`, `ptools` | `Lottie`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsHud` | `PooToolsProgressBar`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsImageEditor` | `PToolsCore`, `PToolsSymbols`, `PooToolsHarbethKit`, `PooToolsMediaCore`, `PooToolsPhotoPicker`, `ptools` | `Harbeth`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsImagePicker` | `PTCameraPermission`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsInput` | `PToolsCore`, `PToolsUIFoundation`, `ptools` | `PhoneNumberKit`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsInstructions` | `PToolsOverlay` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsKeyChain` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsKeyboard` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsLaunchTimeProfiler` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsLayout` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsLivePhoto` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsLoading` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsLocation` | `PTLocationPermission`, `PToolsStorage`, `PToolsStorageCore`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsMediaCore` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsMediaViewer` | `PToolsUIFoundation`, `PooToolsLivePhoto`, `PooToolsMediaCore`, `PooToolsPageControl`, `PooToolsProgressBar`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsMessageKit` | `PToolsSymbols`, `PooToolsCustomerLabel`, `PooToolsNetwork`, `PooToolsProgressBar`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsMotion` | `PTMotionPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsNetwork` | `PToolsConnectivity`, `PToolsCore`, `PToolsModelCore`, `PToolsModelLegacyKakaJSON`, `PToolsModelLegacySmartCodable`, `PToolsNetworkModelCore`, `PToolsTransferCore`, `PooToolsLoading`, `ptools` | `Alamofire` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsNetworkSpeedTest` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsOSSKitSpeech` | `PTSpeechPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsPDF` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsPageControl` | `PToolsCore`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsPagingControl` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsPhoneInfo` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsPhotoPicker` | `PTCameraPermission`, `PToolsCore`, `PToolsSymbols`, `PToolsUIFoundation`, `PooToolsImagePicker`, `PooToolsLoading`, `PooToolsMediaCore`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsPicker` | `PToolsCore`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsPing` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsPopover` | `PToolsCore`, `PToolsOverlay`, `PToolsSymbols` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsProgressBar` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsRateView` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsRouter` | `PToolsDeepLink`, `PToolsRouteCore`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSVG` | `ptools` | `Kingfisher`, `PocketSVG` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsScanQRCode` | `PTCameraPermission`, `PToolsCore`, `PooToolsImagePicker`, `PooToolsPhotoPicker`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsScrollBanner` | `PToolsUIFoundation`, `PooToolsPageControl`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsSearch` | `PToolsCore`, `PToolsUIFoundation`, `PooToolsSearchBar`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsSearchBar` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSecurity` | — | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSegmented` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsShare` | `PooToolsCustomerLabel`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsSlider` | — | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsSmartScreenshot` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSocketKit` | `PToolsLogging`, `PooToolsNetwork`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSpeedPanel` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsSplitView` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsStepCount` | `PTHealthPermission`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsStepper` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsTelephony` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsTipsView` | `PToolsOverlay`, `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsVideoEditor` | `PToolsCore`, `PToolsSymbols`, `PooToolsHarbethKit`, `PooToolsLoading`, `PooToolsMediaCore`, `PooToolsProgressBar`, `ptools` | `Harbeth`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsVision` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsWebKit` | `ptools` | — | No direct third-party dependency | Keep; review direct drift |
+| `PooToolsWhatsNewsKit` | `PToolsUIFoundation`, `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `PooToolsiOS17Tips` | `ptools` | `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
+| `ptools` | `PToolsApplicationLinks`, `PToolsConstraintLayout`, `PToolsCore`, `PToolsDate`, `PToolsDevice`, `PToolsFontCatalogCore`, `PToolsLogging`, `PToolsPermissionCore`, `PToolsSymbols`, `PToolsTransferCore`, `PToolsUIFoundation` | `IQKeyboardManagerSwift`, `Kingfisher`, `Lottie`, `SnapKit` | Review before removal | Keep behind the declared SwiftPM boundary |
 
 ## Review rules
 
-- A dependency is removable only after public API, runtime behavior and both package managers are verified.
+- A dependency is removable only after public API, runtime behavior and consumer evidence are verified.
 - Third-party entries must not leak through new public API types.
-- Changes to this matrix must be accompanied by a package graph report and an owner/expiration entry when parity intentionally differs.
+- This matrix intentionally has no PTools CocoaPods column because the 6.x distribution is SwiftPM-only.

@@ -21,12 +21,6 @@ if [[ -n "$active_matches" ]]; then
   fail 'GCDWebServer runtime types remain in active Swift sources'
 fi
 
-pod_dependency_matches="$(rg -n --hidden "dependency ['\"]GCDWebServer|dependency ['\"]GCDWebServer/WebUploader" PooTools.podspec 2>/dev/null || true)"
-if [[ -n "$pod_dependency_matches" ]]; then
-  printf '%s\n' "$pod_dependency_matches" >&2
-  fail 'CocoaPods still declares the removed GCDWebServer dependency'
-fi
-
 if rg -n 'GCDWebServer|GCDWebUploader' Podfile.lock 2>/dev/null; then
   fail 'Podfile.lock still resolves GCDWebServer or WebUploader'
 fi
@@ -34,8 +28,4 @@ fi
 [[ -f PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift ]] || fail 'missing PTHTTPServer implementation'
 [[ -f PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift ]] || fail 'missing PTHTTPFilePortal implementation'
 rg -q 'PToolsHTTPServer' Package.swift || fail 'SwiftPM PToolsHTTPServer product/target is missing'
-rg -q "subspec 'HTTPServer'" PooTools.podspec || fail 'CocoaPods HTTPServer subspec is missing'
-rg -q "subspec 'HTTPFilePortal'" PooTools.podspec || fail 'CocoaPods HTTPFilePortal subspec is missing'
-rg -q "subspec 'GCDWebServer'" PooTools.podspec || fail 'legacy GCDWebServer compatibility alias is missing'
-
 printf 'PASS: 5.28.0 GCDWebServer removal and native HTTP server contract\n'

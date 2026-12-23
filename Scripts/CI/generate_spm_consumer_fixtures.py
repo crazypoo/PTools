@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -81,6 +82,10 @@ def main() -> int:
     fixture_root = root / "Tests/SPMConsumerFixtures"
     generated_root = fixture_root / "Generated"
     generated_root.mkdir(parents=True, exist_ok=True)
+    expected_dirs = {safe_name(product["name"]) for product in products}
+    for stale_dir in generated_root.iterdir():
+        if stale_dir.is_dir() and stale_dir.name not in expected_dirs:
+            shutil.rmtree(stale_dir)
     index: list[dict] = []
     for product in products:
         kind = product_kind(product)

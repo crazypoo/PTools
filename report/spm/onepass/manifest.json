@@ -218,31 +218,6 @@
     {
       "sourceControl" : [
         {
-          "identity" : "collectionviewpaginglayout",
-          "location" : {
-            "remote" : [
-              {
-                "urlString" : "https://github.com/amirdew/CollectionViewPagingLayout.git"
-              }
-            ]
-          },
-          "productFilter" : null,
-          "requirement" : {
-            "exact" : [
-              "1.1.0"
-            ]
-          },
-          "traits" : [
-            {
-              "name" : "default"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "sourceControl" : [
-        {
           "identity" : "phonenumberkit",
           "location" : {
             "remote" : [
@@ -403,7 +378,7 @@
   "name" : "ptools",
   "packageKind" : {
     "root" : [
-      "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools"
+      "/Users/jax/ST/PTools"
     ]
   },
   "pkgConfig" : null,
@@ -447,34 +422,6 @@
   "products" : [
     {
       "name" : "ptools",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "ptools"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsTabbar",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "ptools"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsFlag",
       "settings" : [
 
       ],
@@ -1135,20 +1082,6 @@
     },
     {
       "name" : "PooToolsBanner",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "PooToolsBanner"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsNotificationBanner",
       "settings" : [
 
       ],
@@ -1862,26 +1795,12 @@
       }
     },
     {
-      "name" : "PooToolsNetWork",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "PooToolsNetWork"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsNetwork",
       "settings" : [
 
       ],
       "targets" : [
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ],
       "type" : {
         "library" : [
@@ -2660,20 +2579,6 @@
       }
     },
     {
-      "name" : "PooToolsIAP",
-      "settings" : [
-
-      ],
-      "targets" : [
-        "PooToolsIAP"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsTipsView",
       "settings" : [
 
@@ -2994,7 +2899,7 @@
         "PTBluetoothPermission",
         "PTSiriPermission",
         "PTNotificationPermission",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
@@ -3047,7 +2952,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsDEBUG",
         "PooToolsDEBUGTrackingEyes",
@@ -3700,7 +3604,14 @@
       "packageAccess" : true,
       "path" : "PooToolsSource/PToolsDevice",
       "resources" : [
+        {
+          "path" : "PrivacyInfo.xcprivacy",
+          "rule" : {
+            "process" : {
 
+            }
+          }
+        }
       ],
       "settings" : [
         {
@@ -3846,14 +3757,6 @@
         },
         {
           "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
             "enableUpcomingFeature" : {
               "_0" : "StrictConcurrency"
             }
@@ -3916,14 +3819,6 @@
         },
         {
           "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
             "enableUpcomingFeature" : {
               "_0" : "StrictConcurrency"
             }
@@ -3968,14 +3863,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_POPOVER"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -5393,14 +5280,6 @@
         },
         {
           "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
             "enableUpcomingFeature" : {
               "_0" : "StrictConcurrency"
             }
@@ -5693,14 +5572,6 @@
         {
           "kind" : {
             "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
               "_0" : "POOTOOLS_TABBAR"
             }
           },
@@ -5837,14 +5708,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -5878,14 +5741,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_PROGRESSBAR"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -5925,14 +5780,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -5966,14 +5813,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_LOADING"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6019,14 +5858,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6054,14 +5885,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_LIVEPHOTO"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6107,14 +5930,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6148,14 +5963,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_PDF"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6197,14 +6004,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6240,14 +6039,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6289,14 +6080,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6332,14 +6115,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6381,14 +6156,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6424,14 +6191,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6473,14 +6232,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6516,14 +6267,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6565,14 +6308,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6608,14 +6343,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6657,14 +6384,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6700,14 +6419,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6749,14 +6460,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6795,14 +6498,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -6838,14 +6533,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SPLIT_PERMISSION_CORE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -6965,7 +6652,7 @@
       "exclude" : [
 
       ],
-      "name" : "PooToolsNetWork",
+      "name" : "PooToolsNetwork",
       "packageAccess" : true,
       "path" : "PooToolsSource/NetWork",
       "resources" : [
@@ -6976,14 +6663,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_NETWORK"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7036,14 +6715,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7066,14 +6737,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SECURITY"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7104,14 +6767,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SEARCHBAR"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7166,14 +6821,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SEARCH"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7243,14 +6890,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7290,14 +6929,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_IMAGEPICKER"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7379,14 +7010,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "sources" : [
@@ -7459,14 +7082,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_HARBETHKIT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7548,14 +7163,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "sources" : [
@@ -7629,14 +7236,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_IMAGEEDITOR"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7718,14 +7317,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7768,14 +7359,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7805,14 +7388,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_CHECKDIRTYWORD"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7852,14 +7427,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7887,14 +7454,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_BANKCARD"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -7940,22 +7499,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_BILOGYID"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -7998,14 +7541,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8036,14 +7571,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8066,14 +7593,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_CHECKBOX"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8107,14 +7626,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8142,14 +7653,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_COUNTRY"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8195,14 +7698,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8236,14 +7731,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_INSTRUCTIONS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8309,14 +7796,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8353,14 +7832,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8388,14 +7859,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_KEYCHAIN"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8435,14 +7898,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8465,14 +7920,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_PHONEINFO"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8509,14 +7956,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_RATE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8568,14 +8007,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8609,14 +8040,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SEGMENT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8656,14 +8079,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8694,14 +8109,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8716,7 +8123,7 @@
         },
         {
           "byName" : [
-            "PooToolsNetWork",
+            "PooToolsNetwork",
             null
           ]
         },
@@ -8758,14 +8165,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8775,12 +8174,6 @@
         {
           "byName" : [
             "ptools",
-            null
-          ]
-        },
-        {
-          "byName" : [
-            "CollectionViewPagingLayout",
             null
           ]
         }
@@ -8799,14 +8192,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_LAYOUT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8858,14 +8243,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -8893,14 +8270,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SMARTSCREENSHOT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -8937,14 +8306,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_PAGINGCONTROL"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9008,14 +8369,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9049,14 +8402,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_STEPCOUNT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9096,14 +8441,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9131,14 +8468,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_VISION"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9184,14 +8513,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9228,14 +8549,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9266,14 +8579,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9301,14 +8606,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_NETWORKSPEEDTEST"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9348,14 +8645,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9389,14 +8678,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_iOS17TIPS"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9439,14 +8720,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_WHATSNEWSKIT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9500,14 +8773,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9538,14 +8803,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9573,14 +8830,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_CIRCLE"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9616,7 +8865,7 @@
         },
         {
           "byName" : [
-            "PooToolsNetWork",
+            "PooToolsNetwork",
             null
           ]
         },
@@ -9644,14 +8893,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -9666,7 +8907,7 @@
         },
         {
           "byName" : [
-            "PooToolsNetWork",
+            "PooToolsNetwork",
             null
           ]
         },
@@ -9691,52 +8932,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_SOCKETKIT"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
-        }
-      ],
-      "type" : "regular"
-    },
-    {
-      "dependencies" : [
-        {
-          "byName" : [
-            "ptools",
-            null
-          ]
-        }
-      ],
-      "exclude" : [
-
-      ],
-      "name" : "PooToolsIAP",
-      "packageAccess" : true,
-      "path" : "PooToolsSource/IAP",
-      "resources" : [
-
-      ],
-      "settings" : [
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_IAP"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9773,14 +8968,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_TIPSVIEW"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9823,14 +9010,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_PICKER"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -9896,7 +9075,7 @@
         },
         {
           "byName" : [
-            "PooToolsNetWork",
+            "PooToolsNetwork",
             null
           ]
         },
@@ -9990,14 +9169,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_DEBUG"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -10491,14 +9662,6 @@
             }
           },
           "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
-            }
-          },
-          "tool" : "swift"
         }
       ],
       "type" : "regular"
@@ -10532,14 +9695,6 @@
           "kind" : {
             "define" : {
               "_0" : "POOTOOLS_LAUNCHTIMEPROFILER"
-            }
-          },
-          "tool" : "swift"
-        },
-        {
-          "kind" : {
-            "define" : {
-              "_0" : "POOTOOLS_COCOAPODS"
             }
           },
           "tool" : "swift"
@@ -10859,7 +10014,7 @@
       "dependencies" : [
         {
           "byName" : [
-            "PooToolsNetWork",
+            "PooToolsNetwork",
             null
           ]
         },

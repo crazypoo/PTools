@@ -22,15 +22,17 @@
         "PooToolsSource/Core/PTAppUserdefault.swift",
         "PooToolsSource/DarkMode/PTDrakModeOption.swift",
         "PooToolsSource/Debug/PTDebugFunction.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
         "PooToolsSource/DebugUserDefault/PTUserDefaultKeysAndValues.swift",
         "PooToolsSource/DebugUserDefault/PTUserDefultsViewController.swift",
         "PooToolsSource/LocalConsole/LocalConsole.swift",
         "PooToolsSource/Location/PTGetGPSData.swift",
         "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+        "PooToolsSource/PToolsDebugInventoryCore/PTDebugInventoryCore.swift",
         "PooToolsSource/PToolsStorage/PTStorage.swift",
         "PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift"
       ],
-      "match_count": 12
+      "match_count": 14
     },
     {
       "capability": "network_connectivity",
@@ -104,6 +106,7 @@
         "PooToolsSource/PermissionCore/PTPermissionViewController.swift",
         "PooToolsSource/PhotoLibraryPermission/PTPermissionPhotoLibrary.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibCameraContainerViewController.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
         "PooToolsSource/QRCodeScan/PTScanQRController.swift",
         "PooToolsSource/RemindersPermission/PTPermissionReminders.swift",
@@ -111,7 +114,7 @@
         "PooToolsSource/SpeechPremission/PTPermissionSpeech.swift",
         "PooToolsSource/TrackingPermission/PTPermissionTracking.swift"
       ],
-      "match_count": 45
+      "match_count": 46
     },
     {
       "capability": "feedback_haptics",
@@ -194,7 +197,6 @@
         "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
         "PooToolsSource/AppDelegate/PTAppWindowsDelegate.swift",
         "PooToolsSource/ApplicationFunction/PCleanCache.swift",
-        "PooToolsSource/Base/PTAudioCache.swift",
         "PooToolsSource/Base/PTBaseTabBarViewController+SystemTabs.swift",
         "PooToolsSource/Base/PTBaseTabBarViewController.swift",
         "PooToolsSource/Base/PTBaseViewController.swift",
@@ -202,6 +204,7 @@
         "PooToolsSource/Base/PTCollectionLayoutTransition.swift",
         "PooToolsSource/Base/PTCollectionUpdateDiagnostics.swift",
         "PooToolsSource/Base/PTCollectionView.swift",
+        "PooToolsSource/Base/PTNavigationBarManager.swift",
         "PooToolsSource/BlackMagic/PTSwiftMethodSwizzle.swift",
         "PooToolsSource/C7Collector/C7Collector.swift",
         "PooToolsSource/C7Collector/C7CollectorCamera.swift",
@@ -240,7 +243,6 @@
         "PooToolsSource/Debug/PTInstruments.swift",
         "PooToolsSource/Debug/PTLaunchTimeTracker.swift",
         "PooToolsSource/DebugCrash/PTCrashDetailViewController.swift",
-        "PooToolsSource/DebugCrash/PTCrashLogViewController.swift",
         "PooToolsSource/DebugCrash/PTCrashManager.swift",
         "PooToolsSource/DebugCrash/PTCreateLeakViewController.swift",
         "PooToolsSource/DebugFile/PTFileBrowserViewController.swift",
@@ -253,10 +255,8 @@
         "PooToolsSource/HeartRate/PTHeartRateManager.swift",
         "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
         "PooToolsSource/Hud/PTProgressHUD.swift",
-        "PooToolsSource/IAP/PTIAPManager.swift",
         "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift",
         "PooToolsSource/ImageEditor/PTEditImageViewController.swift",
-        "PooToolsSource/ImagePicker/PTImagePicker.swift",
         "PooToolsSource/Inspector/Coordinator.swift",
         "PooToolsSource/Inspector/ElementInspectorViewController.swift",
         "PooToolsSource/Inspector/UIDocumentPickerViewController+InspectorEX.swift",
@@ -271,6 +271,7 @@
         "PooToolsSource/Log/PTNSLog.swift",
         "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
         "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
+        "PooToolsSource/MessageKit/PTChatView.swift",
         "PooToolsSource/Motion/PTMotion.swift",
         "PooToolsSource/NFC/PTNFCToolKit.swift",
         "PooToolsSource/NetWork/Network+Logging.swift",
@@ -285,8 +286,7 @@
         "PooToolsSource/PToolsLogging/File/PTLogFileWriter.swift",
         "PooToolsSource/PToolsLogging/Internal/PTLoggerInternalDiagnostics.swift",
         "PooToolsSource/PToolsObservability/PTObservability.swift",
-        "PooToolsSource/PhotoPicker/PTFetchImageOperation.swift",
-        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
         "PooToolsSource/Ping/PTPingTool.swift",
         "PooToolsSource/QRCodeScan/PTScanQRController.swift",
         "PooToolsSource/Rotation/PTRotationManager.swift",
@@ -309,7 +309,7 @@
         "PooToolsSource/iCloud/PTiCloudKeychainService.swift",
         "PooToolsSource/iOS17Tips/PTTip.swift"
       ],
-      "match_count": 119
+      "match_count": 116
     },
     {
       "capability": "routing",
@@ -442,15 +442,17 @@
         "PooToolsSource/Category/PHPhotoLibrary+PTEX.swift",
         "PooToolsSource/Category/UIImage+PTEX.swift",
         "PooToolsSource/Core/PTMediaSaveService.swift",
+        "PooToolsSource/ImagePicker/PTImagePicker.swift",
         "PooToolsSource/LivePhoto/PTLivePhoto.swift",
         "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
-        "PooToolsSource/PhotoPicker/PTFetchImageOperation.swift",
+        "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
         "PooToolsSource/PhotoPicker/PTMediaSaveUI.swift",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
         "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift"
       ],
-      "match_count": 12
+      "match_count": 14
     },
     {
       "capability": "photo_requests",
@@ -469,11 +471,11 @@
       "matches": [
         "PooToolsSource/Category/PHAsset+PTEX.swift",
         "PooToolsSource/Core/PTLoadImageFunction.swift",
-        "PooToolsSource/PhotoPicker/PTFetchImageOperation.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibCell.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-        "PooToolsSource/PhotoPicker/PTMediaRequestCoordinator.swift"
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
+        "PooToolsSource/PhotoPicker/PTMediaRequestCoordinator.swift",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift"
       ],
       "match_count": 7
     },
@@ -578,9 +580,11 @@
         "PooToolsSource/Base/PTVideoCoverCache.swift",
         "PooToolsSource/Core/PTLoadImageFunction.swift",
         "PooToolsSource/Core/PTMediaCache.swift",
+        "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
+        "PooToolsSource/MessageKit/PTChatMediaCell.swift",
         "PooToolsSource/ScrollBanner/PTBannerMediaManager.swift"
       ],
-      "match_count": 4
+      "match_count": 6
     },
     {
       "capability": "device_capability",
@@ -606,6 +610,7 @@
         "PooToolsSource/DebugPerformance/PTDebugPerformanceViewController.swift",
         "PooToolsSource/Inspector/DeviceShakeModifier.swift",
         "PooToolsSource/LocalConsole/LocalConsole.swift",
+        "PooToolsSource/Motion/PTDeviceMotionSession.swift",
         "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
         "PooToolsSource/PToolsDevice/Core/PTDevice.swift",
         "PooToolsSource/PToolsDevice/Core/PTDeviceCapabilityResolver.swift",
@@ -626,8 +631,7 @@
         "PooToolsSource/Protocol/PTProtocol.swift",
         "PooToolsSource/Rotation/PTRotationManager.swift",
         "PooToolsSource/Share/PTActivityViewController.swift",
-        "PooToolsSource/WhereIsMyEye/PTEyeTrackingManager.swift",
-        "PooToolsSource/WhereIsMyEye/PTEyeTrackingTestUtility.swift"
+        "PooToolsSource/WhereIsMyEye/PTEyeTrackingManager.swift"
       ],
       "match_count": 33
     },
@@ -704,13 +708,12 @@
       ],
       "matches": [
         "PooToolsSource/Animation/PTListAnimation.swift",
-        "PooToolsSource/Base/PTTabBarItemView.swift",
-        "PooToolsSource/Base/PTTabBarView.swift",
         "PooToolsSource/Category/AVPlayerItem+PTEX.swift",
         "PooToolsSource/Category/PHAsset+PTEX.swift",
         "PooToolsSource/Category/UICollectionView+PTEX.swift",
         "PooToolsSource/Category/UIControl+PTEX.swift",
         "PooToolsSource/Category/UIFeedbackGenerator+PTEX.swift",
+        "PooToolsSource/Category/UIScreen+PTEX.swift",
         "PooToolsSource/Core/PTGCDManager.swift",
         "PooToolsSource/Core/PTMediaSaveService.swift",
         "PooToolsSource/Core/PTPhoneFeedBackControl.swift",
@@ -731,12 +734,14 @@
         "PooToolsSource/LocalConsole/LocalConsole.swift",
         "PooToolsSource/LocationPermission/PTPermissionLocation.swift",
         "PooToolsSource/MessageKit/PTChatBaseCell.swift",
-        "PooToolsSource/MessageKit/PTChatMediaCell.swift",
         "PooToolsSource/MessageKit/PTChatView.swift",
-        "PooToolsSource/MessageKit/PTChatVoiceCell.swift",
         "PooToolsSource/Motion/PTMotion.swift",
         "PooToolsSource/PToolsCore/PTMainActorBridge.swift",
+        "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
         "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
         "PooToolsSource/ProgressBar/PTCircularProgressView.swift",
         "PooToolsSource/ProgressBar/PTMediaBrowserLoadingView.swift",
         "PooToolsSource/Router/PTRouter.swift",
@@ -744,7 +749,7 @@
         "PooToolsSource/ScreenShot/UIWindow+PTSnapShot.swift",
         "PooToolsSource/VideoEditor/CropPickerView.swift"
       ],
-      "match_count": 40
+      "match_count": 41
     },
     {
       "capability": "overlay_host",
@@ -837,15 +842,7 @@
     }
   ],
   "generator": "Scripts/report_semantic_capability_ownership.sh",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T02:17:28Z",
-  "source_file_count": 1207,
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-12T02:17:28Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "sourceVersion": "5.69.0",
-  "generatorVersion": "Scripts/report_semantic_capability_ownership.sh",
-  "sourceInputsDigest": "ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084"
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:42:08Z",
+  "source_file_count": 1452
 }

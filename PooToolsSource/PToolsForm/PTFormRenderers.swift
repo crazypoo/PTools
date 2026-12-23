@@ -7,6 +7,7 @@ import UIKit
 #if SWIFT_PACKAGE
 import ptools
 import PToolsCore
+import PToolsSymbols
 import PooToolsPicker
 import PooToolsCheckBox
 import PooToolsSlider
@@ -481,7 +482,7 @@ public final class PTFormSettingsRowRenderer: PTFormRendererBase {
             spinner.startAnimating()
             row.addArrangedSubview(spinner)
         } else if field.kind == .action || (field.kind == .detail && field.actionID != nil) {
-            let accessory = UIImageView(image: UIImage(systemName: "chevron.right"))
+            let accessory = UIImageView(image: PTSymbolResolver.image(.chevronRight))
             accessory.tintColor = themeAdapter.secondaryTextColor()
             accessory.setContentHuggingPriority(.required, for: .horizontal)
             row.addArrangedSubview(accessory)

@@ -9,7 +9,6 @@ root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 scan_paths=(
   "$root_dir/Package.swift"
   "$root_dir/Package.resolved"
-  "$root_dir/PooTools.podspec"
   "$root_dir/Podfile.lock"
   "$root_dir/PooToolsSource"
   "$root_dir/Sources"

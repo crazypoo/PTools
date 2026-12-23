@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "456FDC2F8DCB2CD358289925"
+               BlueprintIdentifier = "C73A173245384CCCA12ED812"
                BuildableName = "SPMConsumer_PToolsModelLegacySmartCodable.app"
                BlueprintName = "SPMConsumer_PToolsModelLegacySmartCodable"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "456FDC2F8DCB2CD358289925"
+            BlueprintIdentifier = "C73A173245384CCCA12ED812"
             BuildableName = "SPMConsumer_PToolsModelLegacySmartCodable.app"
             BlueprintName = "SPMConsumer_PToolsModelLegacySmartCodable"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "456FDC2F8DCB2CD358289925"
+            BlueprintIdentifier = "C73A173245384CCCA12ED812"
             BuildableName = "SPMConsumer_PToolsModelLegacySmartCodable.app"
             BlueprintName = "SPMConsumer_PToolsModelLegacySmartCodable"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "456FDC2F8DCB2CD358289925"
+            BlueprintIdentifier = "C73A173245384CCCA12ED812"
             BuildableName = "SPMConsumer_PToolsModelLegacySmartCodable.app"
             BlueprintName = "SPMConsumer_PToolsModelLegacySmartCodable"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

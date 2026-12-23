@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-# English: Validate frozen dependency decisions against the direct SPM and CocoaPods graph.
-# Español: Valida las decisiones congeladas contra el grafo directo de SPM y CocoaPods.
-# 中文：根据 SwiftPM 与 CocoaPods 的直接依赖图校验冻结决策。
+# English: Validate frozen dependency decisions against the direct SwiftPM graph.
+# Español: Valida las decisiones congeladas contra el grafo directo de SwiftPM.
+# 中文：根据 SwiftPM 直接依赖图校验冻结决策。
 
 from __future__ import annotations
 
@@ -21,17 +21,10 @@ def normalize(name: str) -> str:
 
 def direct_dependencies() -> set[str]:
     package = (ROOT / "Package.swift").read_text()
-    spm = {
+    return {
         normalize(match.group(1))
         for match in re.finditer(r"\.package\([^\n]*?url:\s*\"[^\"]+/([^/]+?)(?:\.git)?\"", package)
     }
-    podspec = (ROOT / "PooTools.podspec").read_text()
-    pods = {
-        match.group(1)
-        for match in re.finditer(r"(?:subspec\.)?dependency ['\"]([^'\"]+)", podspec)
-        if not match.group(1).startswith("PooTools/")
-    }
-    return spm | pods
 
 
 def fail(message: str) -> None:
@@ -73,23 +66,14 @@ def main() -> None:
     if missing:
         fail("direct dependencies without decisions: " + ", ".join(missing))
 
-    podspec = (ROOT / "PooTools.podspec").read_text()
-    core_match = re.search(r"s\.subspec ['\"]Core['\"].*?(?=\n\s*s\.subspec |\Z)", podspec, re.S)
-    core_block = core_match.group(0) if core_match else ""
     for entry in entries:
         if entry["decision"] != "OPTIONAL_PRODUCT":
             continue
         pod = entry["podSubspec"]
-        if pod and (f"dependency '{entry['dependency']}'" in core_block or f"dependency '{pod}'" in core_block):
-            fail(f"OPTIONAL_PRODUCT is directly required by default Core: {entry['dependency']}")
-
-    lock_path = ROOT / "Podfile.lock"
-    if lock_path.exists():
-        lock = lock_path.read_text()
-        for entry in entries:
-            pod = entry["podSubspec"]
-            if pod and entry["dependency"] in direct and pod not in lock and entry["dependency"] not in lock:
-                fail(f"Podfile.lock has no evidence for {entry['dependency']}/{pod}")
+        if pod and entry["packageProduct"] and entry["decision"] == "OPTIONAL_PRODUCT":
+            package = (ROOT / "Package.swift").read_text()
+            if re.search(rf'\.target\(\s*name:\s*"ptools"[\s\S]{{0,1200}}?"{re.escape(entry["packageProduct"])}"', package):
+                fail(f"OPTIONAL_PRODUCT is directly required by default SwiftPM Core: {entry['dependency']}")
 
     print(f"PASS [DEPENDENCY_FREEZE] decisions={len(entries)} direct_dependencies={len(direct)}")
 

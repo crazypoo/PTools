@@ -41,20 +41,14 @@ PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,47,dynamic-public-api,re
 PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,66,dynamic-public-api,review,"public var pageControlActiveImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotActive"")"
 PooToolsGuide,PooToolsSource/Guide/PTGuidePageHUD.swift,68,dynamic-public-api,review,"public var pageControlInActiveImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotInActive"")"
 PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,96,dynamic-public-api,review,public static func parse(_ info: [UIImagePickerController.InfoKey: Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePicker.swift,584,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {"
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,18,dynamic-public-api,review,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,31,dynamic-public-api,review,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,51,dynamic-public-api,review,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,86,dynamic-public-api,review,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
-PooToolsImagePicker,PooToolsSource/ImagePicker/PTImagePickerObject.swift,111,dynamic-public-api,review,public static func fetchFromPicker(_ info: [UIImagePickerController.InfoKey : Any]) throws -> Self {
 PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,43,dynamic-public-api,review,public var actionNormal: Any?
 PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,44,dynamic-public-api,review,public var actionSelected: Any?
 PooToolsInput,PooToolsSource/Input/PTFloatingPlaseholderTextField.swift,206,dynamic-public-api,review,"public func updateActionImages(normal: Any?, selected: Any?) {"
 PooToolsInput,PooToolsSource/Input/PTTextField.swift,18,dynamic-public-api,review,open var image: Any?
 PooToolsMediaViewer,PooToolsSource/MediaViewer/PTMediaBrowserModel.swift,20,dynamic-public-api,review,public var imageURL: Any?
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,198,dynamic-public-api,review,public var msgContent:Any? { didSet { contentChanged() } }
-PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,277,dynamic-public-api,review,public var msgExten:Any? { didSet { contentChanged() } }
-PooToolsNetWork,PooToolsSource/NetWork/Network+LegacyCompatibility.swift,64,dynamic-public-api,review,"public class func requestBodyAPI(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post, cachePolicy: PTNetworkCachePolicy? = nil, modelType: Any.Type? = nil) async throws -> PTBaseStructModel<Any> {"
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,203,dynamic-public-api,review,public var msgContent:Any? { didSet { contentChanged() } }
+PooToolsMessageKit,PooToolsSource/MessageKit/PTChatListModel.swift,282,dynamic-public-api,review,public var msgExten:Any? { didSet { contentChanged() } }
+PooToolsNetwork,PooToolsSource/NetWork/Network+LegacyCompatibility.swift,64,dynamic-public-api,review,"public class func requestBodyAPI(needGobal: Bool = true, urlStr: String, body: Data, header: HTTPHeaders? = nil, method: HTTPMethod = .post, cachePolicy: PTNetworkCachePolicy? = nil, modelType: Any.Type? = nil) async throws -> PTBaseStructModel<Any> {"
 PooToolsPageControl,PooToolsSource/PageControl/PTImagePageControl.swift,29,dynamic-public-api,review,"public var currentPageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotInActive"") {"
 PooToolsPageControl,PooToolsSource/PageControl/PTImagePageControl.swift,35,dynamic-public-api,review,"public var pageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: ""lldotActive"") {"
 PooToolsPagingControl,PooToolsSource/SegmentControl/PTNestedScrollCoordinator.swift,23,dynamic-public-api,review,public var activePageID: AnyHashable?
@@ -130,11 +124,6 @@ PooToolsRouter,PooToolsSource/Router/PTRouterBuilder.swift,88,dynamic-public-api
 PooToolsRouter,PooToolsSource/Router/PTRouterServiceManager.swift,184,dynamic-public-api,review,"public func register(protocolName: String, methodName: String, action: @escaping (Any?, Any?) -> Any?) {"
 PooToolsRouter,PooToolsSource/Router/PTRouterServiceManager.swift,190,dynamic-public-api,review,"public func execute(protocolName: String, methodName: String, param: Any?, otherParam: Any?) -> (any Sendable)? {"
 PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTBannerModel.swift,22,dynamic-public-api,review,open var media:Any?
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,54,dynamic-public-api,review,public var imagePaths: [Any] = [] {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,61,dynamic-public-api,review,public var titles: [Any] = [] {
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,87,dynamic-public-api,review,public var arrowLRIcon: [Any]? { didSet { synchronizeLegacyState() } }
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,140,dynamic-public-api,review,"public class func cycleScrollViewCreate(imageURLPaths: [Any]? = [],"
-PooToolsScrollBanner,PooToolsSource/ScrollBanner/PTCycleScrollView.swift,162,dynamic-public-api,review,"public class func cycleScrollViewWithArrow(arrowLRImages: [Any],"
 PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,27,dynamic-public-api,review,public var clearImage: Any?
 PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,99,dynamic-public-api,review,open var searchBarImage: Any? {
 PooToolsSegmented,PooToolsSource/Segmented/PTSegmentView.swift,67,dynamic-public-api,review,public var imageURL:Any?

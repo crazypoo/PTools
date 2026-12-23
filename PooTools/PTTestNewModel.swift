@@ -8,9 +8,10 @@
 
 import UIKit
 import SmartCodable
+import ptools
 import PooTools
 
-class LXSiwftBaseModel:SmartCodableX {
+class LXSiwftBaseModel: SmartCodable {
     var code:String = ""
     var tip:String = ""
     required init() {}
@@ -72,7 +73,7 @@ class YDSHomeBannerResultModel:YDSBaseResultModel, @unchecked Sendable {
     @SmartAny var data:[YDSHomeBannerModel] = []
 }
 
-class YDSHomeBannerModel: SmartCodableX {
+class YDSHomeBannerModel: SmartCodable {
     var id:String = ""
     var content:String = ""
     var name:String = ""

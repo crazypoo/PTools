@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F3CE9A249DA00E7449C313F7"
+               BlueprintIdentifier = "EDA640EC264A2FA526A63D29"
                BuildableName = "SPMConsumer_PooToolsChinesePinyin.app"
                BlueprintName = "SPMConsumer_PooToolsChinesePinyin"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F3CE9A249DA00E7449C313F7"
+            BlueprintIdentifier = "EDA640EC264A2FA526A63D29"
             BuildableName = "SPMConsumer_PooToolsChinesePinyin.app"
             BlueprintName = "SPMConsumer_PooToolsChinesePinyin"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F3CE9A249DA00E7449C313F7"
+            BlueprintIdentifier = "EDA640EC264A2FA526A63D29"
             BuildableName = "SPMConsumer_PooToolsChinesePinyin.app"
             BlueprintName = "SPMConsumer_PooToolsChinesePinyin"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F3CE9A249DA00E7449C313F7"
+            BlueprintIdentifier = "EDA640EC264A2FA526A63D29"
             BuildableName = "SPMConsumer_PooToolsChinesePinyin.app"
             BlueprintName = "SPMConsumer_PooToolsChinesePinyin"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

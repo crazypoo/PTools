@@ -94,16 +94,6 @@
       "url" : "https://github.com/krzyzanowskim/CryptoSwift.git"
     },
     {
-      "identity" : "collectionviewpaginglayout",
-      "requirement" : {
-        "exact" : [
-          "1.1.0"
-        ]
-      },
-      "type" : "sourceControl",
-      "url" : "https://github.com/amirdew/CollectionViewPagingLayout.git"
-    },
-    {
       "identity" : "phonenumberkit",
       "requirement" : {
         "range" : [
@@ -175,7 +165,7 @@
   ],
   "manifest_display_name" : "ptools",
   "name" : "ptools",
-  "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools",
+  "path" : "/Users/jax/ST/PTools",
   "platforms" : [
     {
       "name" : "ios",
@@ -201,28 +191,6 @@
   "products" : [
     {
       "name" : "ptools",
-      "targets" : [
-        "ptools"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsTabbar",
-      "targets" : [
-        "ptools"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsFlag",
       "targets" : [
         "ptools"
       ],
@@ -739,17 +707,6 @@
     },
     {
       "name" : "PooToolsBanner",
-      "targets" : [
-        "PooToolsBanner"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PooToolsNotificationBanner",
       "targets" : [
         "PooToolsBanner"
       ],
@@ -1310,20 +1267,9 @@
       }
     },
     {
-      "name" : "PooToolsNetWork",
-      "targets" : [
-        "PooToolsNetWork"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsNetwork",
       "targets" : [
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ],
       "type" : {
         "library" : [
@@ -1937,17 +1883,6 @@
       }
     },
     {
-      "name" : "PooToolsIAP",
-      "targets" : [
-        "PooToolsIAP"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PooToolsTipsView",
       "targets" : [
         "PooToolsTipsView"
@@ -2211,7 +2146,7 @@
         "PTBluetoothPermission",
         "PTSiriPermission",
         "PTNotificationPermission",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSecurity",
         "PooToolsSearchBar",
@@ -2264,7 +2199,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsDEBUG",
         "PooToolsDEBUGTrackingEyes",
@@ -2304,8 +2238,6 @@
       ],
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsContentState",
@@ -2325,7 +2257,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -2376,7 +2307,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -2388,7 +2318,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/ElementLibrary.xcassets",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/ElementLibrary.xcassets",
           "rule" : {
             "process" : {
 
@@ -2396,7 +2326,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/OSSKitImages.xcassets",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/OSSKitImages.xcassets",
           "rule" : {
             "process" : {
 
@@ -2404,7 +2334,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/PrivacyInfo.xcprivacy",
           "rule" : {
             "process" : {
 
@@ -2412,7 +2342,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/Root.plist",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/Root.plist",
           "rule" : {
             "process" : {
 
@@ -2420,7 +2350,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -2428,7 +2358,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Symbols.xcassets",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Symbols.xcassets",
           "rule" : {
             "process" : {
 
@@ -2436,7 +2366,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -2444,7 +2374,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -2452,7 +2382,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_clear.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_clear.png",
           "rule" : {
             "process" : {
 
@@ -2460,7 +2390,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_cycle_selected@3x.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_cycle_selected@3x.png",
           "rule" : {
             "process" : {
 
@@ -2468,7 +2398,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_cycle_unselected@3x.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_cycle_unselected@3x.png",
           "rule" : {
             "process" : {
 
@@ -2476,7 +2406,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_bluetooth.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_bluetooth.png",
           "rule" : {
             "process" : {
 
@@ -2484,7 +2414,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_calendar.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_calendar.png",
           "rule" : {
             "process" : {
 
@@ -2492,7 +2422,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_camera.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_camera.png",
           "rule" : {
             "process" : {
 
@@ -2500,7 +2430,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_contact.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_contact.png",
           "rule" : {
             "process" : {
 
@@ -2508,7 +2438,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_faceid.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_faceid.png",
           "rule" : {
             "process" : {
 
@@ -2516,7 +2446,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_health.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_health.png",
           "rule" : {
             "process" : {
 
@@ -2524,7 +2454,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_location.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_location.png",
           "rule" : {
             "process" : {
 
@@ -2532,7 +2462,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_media.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_media.png",
           "rule" : {
             "process" : {
 
@@ -2540,7 +2470,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_mic.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_mic.png",
           "rule" : {
             "process" : {
 
@@ -2548,7 +2478,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_motion.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_motion.png",
           "rule" : {
             "process" : {
 
@@ -2556,7 +2486,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_notification.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_notification.png",
           "rule" : {
             "process" : {
 
@@ -2564,7 +2494,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_photoLibrary.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_photoLibrary.png",
           "rule" : {
             "process" : {
 
@@ -2572,7 +2502,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_reminders.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_reminders.png",
           "rule" : {
             "process" : {
 
@@ -2580,7 +2510,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_siri.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_siri.png",
           "rule" : {
             "process" : {
 
@@ -2588,7 +2518,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_speech.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_speech.png",
           "rule" : {
             "process" : {
 
@@ -2596,7 +2526,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_permission_tracking.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_permission_tracking.png",
           "rule" : {
             "process" : {
 
@@ -2604,7 +2534,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/icon_placeholder.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/icon_placeholder.png",
           "rule" : {
             "process" : {
 
@@ -2612,7 +2542,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/lldotActive.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/lldotActive.png",
           "rule" : {
             "process" : {
 
@@ -2620,7 +2550,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/lldotInActive.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/lldotInActive.png",
           "rule" : {
             "process" : {
 
@@ -2628,7 +2558,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/llplaceholder.png",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/llplaceholder.png",
           "rule" : {
             "process" : {
 
@@ -2636,7 +2566,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -2644,7 +2574,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -2652,7 +2582,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -3281,7 +3211,7 @@
       ],
       "target_dependencies" : [
         "ptools",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PToolsLogging"
       ],
       "type" : "library"
@@ -3462,8 +3392,7 @@
         "PTBannerCollectionAdapter.swift",
         "PTBannerMediaManager.swift",
         "PTBannerModel.swift",
-        "PTBannerView.swift",
-        "PTCycleScrollView.swift"
+        "PTBannerView.swift"
       ],
       "target_dependencies" : [
         "ptools",
@@ -3689,7 +3618,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -3697,7 +3626,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -3705,7 +3634,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -3713,7 +3642,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -3721,7 +3650,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -3729,7 +3658,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -3908,16 +3837,15 @@
       "type" : "library"
     },
     {
-      "c99name" : "PooToolsNetWork",
+      "c99name" : "PooToolsNetwork",
       "module_type" : "SwiftTarget",
-      "name" : "PooToolsNetWork",
+      "name" : "PooToolsNetwork",
       "path" : "PooToolsSource/NetWork",
       "product_dependencies" : [
         "Alamofire"
       ],
       "product_memberships" : [
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -4023,7 +3951,7 @@
         "PToolsSymbols",
         "PooToolsCustomerLabel",
         "PooToolsProgressBar",
-        "PooToolsNetWork"
+        "PooToolsNetwork"
       ],
       "type" : "library"
     },
@@ -4114,7 +4042,6 @@
       "product_memberships" : [
         "PToolsRealtime",
         "PooToolsLoading",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsPhotoPicker",
         "PooToolsHarbethKit",
@@ -4166,9 +4093,6 @@
       "module_type" : "SwiftTarget",
       "name" : "PooToolsLayout",
       "path" : "PooToolsSource/Layout",
-      "product_dependencies" : [
-        "CollectionViewPagingLayout"
-      ],
       "product_memberships" : [
         "PooToolsLayout",
         "PooToolsAll"
@@ -4329,8 +4253,7 @@
         "PooToolsAll"
       ],
       "sources" : [
-        "PTImagePicker.swift",
-        "PTImagePickerObject.swift"
+        "PTImagePicker.swift"
       ],
       "target_dependencies" : [
         "ptools",
@@ -4380,23 +4303,6 @@
         "PooToolsMediaCore",
         "PooToolsHarbethKit",
         "PooToolsPhotoPicker"
-      ],
-      "type" : "library"
-    },
-    {
-      "c99name" : "PooToolsIAP",
-      "module_type" : "SwiftTarget",
-      "name" : "PooToolsIAP",
-      "path" : "PooToolsSource/IAP",
-      "product_memberships" : [
-        "PooToolsIAP",
-        "PooToolsAll"
-      ],
-      "sources" : [
-        "PTIAPManager.swift"
-      ],
-      "target_dependencies" : [
-        "ptools"
       ],
       "type" : "library"
     },
@@ -4545,7 +4451,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -4553,7 +4459,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -4561,7 +4467,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -4569,7 +4475,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -4577,7 +4483,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -4585,7 +4491,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -4667,7 +4573,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -4675,7 +4581,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -4683,7 +4589,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -4691,7 +4597,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -4699,7 +4605,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -4707,7 +4613,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -4829,7 +4735,7 @@
         "PToolsDebugInventoryCore",
         "PToolsDebugStorageCore",
         "ptools",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PooToolsShare",
         "PooToolsSearchBar",
         "PooToolsPDF",
@@ -4978,7 +4884,7 @@
       ],
       "target_dependencies" : [
         "ptools",
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PooToolsHud",
         "PooToolsLoading"
       ],
@@ -4995,7 +4901,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/CheckDirtyWord/Resource/minganci.txt",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/CheckDirtyWord/Resource/minganci.txt",
           "rule" : {
             "process" : {
 
@@ -5071,7 +4977,6 @@
       ],
       "product_memberships" : [
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsAll"
       ],
       "sources" : [
@@ -5227,8 +5132,6 @@
       ],
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsTheme",
@@ -5242,7 +5145,6 @@
         "PooToolsSplitView",
         "PToolsOverlay",
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsPopover",
         "PToolsPermissionUI",
         "PToolsAuth",
@@ -5256,7 +5158,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -5308,7 +5209,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugConsoleUI",
@@ -5349,8 +5249,6 @@
       "path" : "PooToolsSource/PToolsTransferCore",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsContentState",
@@ -5372,7 +5270,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -5423,7 +5320,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -5529,8 +5425,6 @@
       "path" : "PooToolsSource/PToolsSymbols",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsContentState",
@@ -5540,7 +5434,6 @@
         "PToolsWidgetCore",
         "PooToolsSplitView",
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsPopover",
         "PToolsSymbols",
         "PToolsAuth",
@@ -5554,7 +5447,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -5605,7 +5497,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -5617,7 +5508,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/PToolsSymbols/Resources/SFSymbolCatalog.json",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/PToolsSymbols/Resources/SFSymbolCatalog.json",
           "rule" : {
             "process" : {
 
@@ -5934,8 +5825,6 @@
       "path" : "PooToolsSource/PToolsPermissionCore",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsNotifications",
@@ -5974,7 +5863,6 @@
         "PTBluetoothPermission",
         "PTSiriPermission",
         "PTNotificationPermission",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -6025,7 +5913,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -6073,7 +5960,6 @@
       "product_memberships" : [
         "PToolsOverlay",
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsPopover",
         "PooToolsInstructions",
         "PooToolsTipsView",
@@ -6180,7 +6066,7 @@
         "PTNetworkQualityTests.swift"
       ],
       "target_dependencies" : [
-        "PooToolsNetWork",
+        "PooToolsNetwork",
         "PToolsModelCore",
         "PToolsCore"
       ],
@@ -6194,7 +6080,6 @@
       "product_memberships" : [
         "PToolsNetworkModelCore",
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -6206,7 +6091,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -6214,7 +6099,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -6222,7 +6107,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -6230,7 +6115,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -6238,7 +6123,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -6246,7 +6131,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -6359,7 +6244,6 @@
         "PTModelLegacySmartCodableFixture",
         "PTModelMixedLegacyFixture",
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -6388,7 +6272,6 @@
         "PTModelLegacyKakaJSONFixture",
         "PTModelMixedLegacyFixture",
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -6416,7 +6299,6 @@
         "PTModelBenchmark",
         "PTModelOnlyFixture",
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -6568,8 +6450,6 @@
       "path" : "PooToolsSource/PToolsLogging",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsLogging",
         "PToolsAcknowledgements",
         "PToolsStorage",
@@ -6581,7 +6461,6 @@
         "PooToolsSplitView",
         "PToolsOverlay",
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsPopover",
         "PToolsAuth",
         "PToolsObservability",
@@ -6595,7 +6474,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -6647,7 +6525,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugConsoleUI",
@@ -6727,7 +6604,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/PToolsHTTPFilePortal/Resources/index.html",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/PToolsHTTPFilePortal/Resources/index.html",
           "rule" : {
             "process" : {
 
@@ -6815,8 +6692,6 @@
       "path" : "PooToolsSource",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsFontCatalogCore",
         "PToolsStorage",
@@ -6837,7 +6712,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -6888,7 +6762,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -6900,7 +6773,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -6908,7 +6781,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -6916,7 +6789,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -6924,7 +6797,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -6932,7 +6805,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -6940,7 +6813,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -7016,8 +6889,6 @@
       "path" : "PooToolsSource/PToolsDevice",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsDevice",
         "PToolsStorage",
@@ -7039,7 +6910,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -7090,7 +6960,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -7099,6 +6968,16 @@
         "PooToolsDEBUGTrackingEyes",
         "PooToolsLaunchTimeProfiler",
         "PooToolsAll"
+      ],
+      "resources" : [
+        {
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
       ],
       "sources" : [
         "Core/PTDevice.swift",
@@ -7273,7 +7152,7 @@
       ],
       "resources" : [
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/Settings.bundle/en.lproj/Root.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -7281,7 +7160,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/en.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "en"
@@ -7289,7 +7168,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/es.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "es"
@@ -7297,7 +7176,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-HK.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hk"
@@ -7305,7 +7184,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hans"
@@ -7313,7 +7192,7 @@
           }
         },
         {
-          "path" : "/Users/jax/Documents/Codex/2026-12-22/new-chat-4/work/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+          "path" : "/Users/jax/ST/PTools/PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
           "rule" : {
             "process" : {
               "localization" : "zh-hant"
@@ -7879,8 +7758,6 @@
       "path" : "PooToolsSource/PToolsDate",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsAcknowledgements",
         "PToolsStorage",
         "PToolsContentState",
@@ -7901,7 +7778,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -7952,7 +7828,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -8024,8 +7899,6 @@
       "path" : "PooToolsSource/PToolsCore",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsCore",
         "PToolsAcknowledgements",
         "PToolsNetworkModelCore",
@@ -8043,7 +7916,6 @@
         "PooToolsSplitView",
         "PToolsOverlay",
         "PooToolsBanner",
-        "PooToolsNotificationBanner",
         "PooToolsPopover",
         "PToolsPermissionUI",
         "PToolsAuth",
@@ -8059,7 +7931,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -8111,7 +7982,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugConsoleUI",
@@ -8179,8 +8049,6 @@
       "path" : "PooToolsSource/PToolsConstraintLayout",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsConstraintLayout",
         "PToolsAcknowledgements",
         "PToolsStorage",
@@ -8201,7 +8069,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -8252,7 +8119,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",
@@ -8281,7 +8147,6 @@
         "PToolsSimulation",
         "PToolsSync",
         "PToolsRealtime",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
         "PooToolsMessageKit",
@@ -8442,8 +8307,6 @@
       "path" : "PooToolsSource/PToolsAppz",
       "product_memberships" : [
         "ptools",
-        "PooToolsTabbar",
-        "PooToolsFlag",
         "PToolsApplicationLinks",
         "PToolsAcknowledgements",
         "PToolsStorage",
@@ -8464,7 +8327,6 @@
         "PooToolsShare",
         "PooToolsPDF",
         "PooToolsSVG",
-        "PooToolsNetWork",
         "PooToolsNetwork",
         "PooToolsDataEncrypt",
         "PooToolsSearchBar",
@@ -8515,7 +8377,6 @@
         "PooToolsCircle",
         "PooToolsMessageKit",
         "PooToolsSocketKit",
-        "PooToolsIAP",
         "PooToolsTipsView",
         "PooToolsPicker",
         "PToolsDebugInspectorLegacyUI",

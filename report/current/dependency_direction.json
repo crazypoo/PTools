@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "generator": "Scripts/validate_dependency_direction.sh",
-  "source_revision": "3f9f7d5b604877bdb4a48d32a53944734c9c5072",
-  "generated_at": "2026-11-12T03:02:04Z",
+  "source_revision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "generated_at": "2026-12-23T04:39:34Z",
   "status": "pass_with_legacy_allowlist",
   "rules": [
     "ptools -> local target is forbidden except approved local layers, including PToolsApplicationLinks, PToolsConstraintLayout and PToolsTransferCore",
     "PT*Permission -> non-ptools target is forbidden except PToolsPermissionCore",
-    "MediaViewer/PhotoPicker -> PooToolsNetWork is forbidden after its temporary allowlist expires",
+    "MediaViewer/PhotoPicker -> PooToolsNetwork is forbidden after its temporary allowlist expires",
     "Navigation/Router -> PhotoPicker is forbidden"
   ],
   "edges": [
@@ -241,6 +241,10 @@
     },
     {
       "source": "PToolsForm",
+      "destination": "PToolsSymbols"
+    },
+    {
+      "source": "PToolsForm",
       "destination": "PToolsTheme"
     },
     {
@@ -318,6 +322,10 @@
     {
       "source": "PToolsObservability",
       "destination": "PToolsObservabilityCore"
+    },
+    {
+      "source": "PToolsObservabilityCore",
+      "destination": "PToolsCore"
     },
     {
       "source": "PToolsOverlay",
@@ -481,7 +489,7 @@
     },
     {
       "source": "PooToolsCheckUpdate",
-      "destination": "PooToolsNetWork"
+      "destination": "PooToolsNetwork"
     },
     {
       "source": "PooToolsCheckUpdate",
@@ -581,7 +589,7 @@
     },
     {
       "source": "PooToolsDEBUG",
-      "destination": "PooToolsNetWork"
+      "destination": "PooToolsNetwork"
     },
     {
       "source": "PooToolsDEBUG",
@@ -692,10 +700,6 @@
       "destination": "ptools"
     },
     {
-      "source": "PooToolsIAP",
-      "destination": "ptools"
-    },
-    {
       "source": "PooToolsImageEditor",
       "destination": "PToolsCore"
     },
@@ -742,6 +746,10 @@
     {
       "source": "PooToolsInstructions",
       "destination": "PToolsOverlay"
+    },
+    {
+      "source": "PooToolsKeyChain",
+      "destination": "ptools"
     },
     {
       "source": "PooToolsKeyboard",
@@ -813,7 +821,7 @@
     },
     {
       "source": "PooToolsMessageKit",
-      "destination": "PooToolsNetWork"
+      "destination": "PooToolsNetwork"
     },
     {
       "source": "PooToolsMessageKit",
@@ -832,39 +840,39 @@
       "destination": "ptools"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsConnectivity"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsCore"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsModelCore"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsModelLegacyKakaJSON"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsModelLegacySmartCodable"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsNetworkModelCore"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PToolsTransferCore"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "PooToolsLoading"
     },
     {
-      "source": "PooToolsNetWork",
+      "source": "PooToolsNetwork",
       "destination": "ptools"
     },
     {
@@ -1049,7 +1057,7 @@
     },
     {
       "source": "PooToolsSocketKit",
-      "destination": "PooToolsNetWork"
+      "destination": "PooToolsNetwork"
     },
     {
       "source": "PooToolsSocketKit",
@@ -1180,6 +1188,10 @@
       "destination": "PToolsUIFoundation"
     }
   ],
-  "allowed_legacy_edges": [],
-  "violations": []
+  "allowed_legacy_edges": [
+
+  ],
+  "violations": [
+
+  ]
 }

@@ -18,7 +18,8 @@ import json, sys
 p = json.load(open(sys.argv[1]))
 products = {x["name"]: x for x in p["products"]}
 targets = {x["name"]: x for x in p["targets"]}
-assert products["PooToolsTabbar"]["targets"] == ["ptools"]
+assert "PooToolsTabbar" not in products
+assert products["ptools"]["targets"] == ["ptools"]
 assert "Base" in targets["ptools"]["sources"]
 assert "PToolsUIFoundationTests" in targets
 assert any(x["platformName"] == "ios" and x["version"] == "17.0" for x in p["platforms"])

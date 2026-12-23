@@ -26,8 +26,8 @@
 ## YD1688（PT6-191～194）
 
 - 隔离分支建议：`pt6-rc-yd1688-ptools`，即 PTools-only migration branch；其他 Pods 暂保留。
-- 当前 PTools 快照的映射检查为 **42 / 42**。计划早期锁文件曾记录“44 direct subspec”，这两个数字不能混写：迁移前必须对 YD1688 当前 Podfile/lockfile 做一次差异确认，补齐或正式登记那 2 条历史项后才可宣称全量迁移。
-- 逐项按 `Scripts/CI/yd1688_spm_products.json` 替换 canonical product/import；不得把 `PooToolsTabbar`、`PooToolsFlag`、`PooToolsNotificationBanner`、`PooToolsVideoCache` 等 compatibility alias 当成第二份 PTools 源码，**不链双份 PTools**。
+- 当前 PTools SwiftPM-only 快照的映射检查为 **39 / 39**。PTools 不再要求 YD1688 维护 PTools Podfile/lockfile 声明；其他第三方 Pods 仍按宿主现状保留。
+- 逐项按 `Scripts/CI/yd1688_spm_products.json` 使用 canonical product/import；已删除的 `PooToolsTabbar`、`PooToolsFlag`、`PooToolsNotificationBanner`、旧 Network spelling 和旧 IAP facade 不得重新接入，**不链双份 PTools**。
 - 回归页：首页 Banner、Navigation、TabBar、Search、注册、SKU、Media、IM；下单/支付和真实交易不在本轮 smoke 内。
 - 性能比较必须使用同一设备、同一 configuration、同一数据集：Release 包体、启动时间、峰值内存、Banner/列表 scroll。结果要和 5.69.x 基线并排保存。
 

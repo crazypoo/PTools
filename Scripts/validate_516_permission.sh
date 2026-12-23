@@ -25,15 +25,7 @@ require_text() {
     fi
 }
 
-# English: Read the active podspec version so this historical permission gate remains reusable.
-# Español: Lee la versión activa del podspec para que esta puerta histórica de permisos siga siendo reutilizable.
-# 中文：读取当前 podspec 版本，使这个历史权限门禁可以持续复用。
-current_version="$(tr -d '[:space:]' < VERSION)"
-if [[ -z "$current_version" ]]; then
-    fail "unable to read the active podspec version"
-else
-    require_text PooTools.podspec "version_path = File.join\\(__dir__, 'VERSION'\\)" "podspec reads VERSION for ${current_version}"
-fi
+require_text Package.swift 'name: "PToolsStoreKit"' "SwiftPM StoreKit target"
 require_text PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift "enum PTPermissionAuthorizationState" "normalized permission state"
 require_text PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift "makeCompletionOnce" "exactly-once permission bridge"
 require_text PooToolsSource/PermissionCore/PTPermission.swift "makeCompletionOnce" "legacy exactly-once permission bridge"
@@ -43,7 +35,7 @@ require_text PooToolsSource/NotificationPermission/PTPermissionNotification.swif
 require_text PooToolsSource/LocationPermission/PTPermissionLocation.swift "enum PTLocationAccuracyState" "location accuracy state"
 require_text PooToolsSource/LocationPermission/PTPermissionLocation.swift "requestTemporaryFullAccuracy" "temporary full accuracy request"
 require_text PooToolsSource/BluetoothPermission/PTPermissionBluetooth.swift "func invalidate\\(\\)" "Bluetooth invalidation"
-require_text PooToolsSource/IAP/PTIAPManager.swift "isRegisteredWithPaymentQueue" "idempotent IAP observer registration"
+require_text PooToolsSource/PToolsStoreKit/PTStoreKit.swift "public actor PTStore" "StoreKit actor ownership"
 require_text PooToolsSource/NFC/PTNFCToolKit.swift "public func invalidate\\(\\)" "NFC session invalidation"
 require_text PooToolsSource/Motion/PTMotion.swift "public func invalidate\\(\\)" "motion invalidation"
 require_text PooToolsSource/HealthKit/PTHealthKit.swift "statisticsQuery" "HealthKit query ownership"

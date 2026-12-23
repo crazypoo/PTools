@@ -10,9 +10,9 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 version="$(tr -d '[:space:]' < VERSION)"
-[[ "$version" =~ ^5\.[0-9]+\.[0-9]+$ ]] || { printf 'FAIL: SocketRocket removal gate requires a 5.x VERSION, got %s\n' "$version" >&2; exit 1; }
+[[ "$version" =~ ^6\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { printf 'FAIL: SocketRocket removal gate requires a 6.x SwiftPM VERSION, got %s\n' "$version" >&2; exit 1; }
 
-active_paths=(Package.swift Package.resolved PooTools.podspec Podfile.lock PooToolsSource Tests)
+active_paths=(Package.swift Package.resolved Podfile.lock PooToolsSource Tests)
 if rg -n -i 'SocketRocket|SRWebSocket|SRReadyState' "${active_paths[@]}" >/dev/null; then
   printf 'FAIL: SocketRocket symbols remain in an active manifest, source, or test path\n' >&2
   exit 1

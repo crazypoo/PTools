@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Source version: 5.69.0
-Source inputs digest: ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Source version: 6.0.0-dev
+Source inputs digest: 51d2d4a129a86e71f819d3247ca500d27b9d881db2f5c9132f8d6eed27ba1300
 Generator version: 1
 Generator: Scripts/governance/generate_current_reports.rb
-Generated at: 2026-11-12T02:17:28Z
+Generated at: 2026-12-23T04:24:44Z
 -->
 
 # Swift 6 Concurrency Exceptions v2
@@ -74,4 +74,4 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/Vision/PTVision.swift` | `private struct PTObservationBox: @unchecked Sendable {` | `@unchecked Sendable` | SYSTEM_WRAPPER | system callback boundary; mutable state remains isolated | serial delegate/actor or MainActor boundary | Debug/Concurrency owner | keep until dedicated native callback adapter replaces it |
 | `PooToolsSource/Vision/PTVisionRectangleDetection.swift` | `private struct PTVisionCGImageBox: @unchecked Sendable {` | `@unchecked Sendable` | UNREGISTERED | unregistered exception | none | unassigned | remove before 6.0 |
 
-Allowlisted files: 38. Business state must not be added to this list.
+Allowlisted files: 40. Business state must not be added to this list.

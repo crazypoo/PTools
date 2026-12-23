@@ -65,9 +65,7 @@ for fixture in \
   Fixtures/PTModelConsumers/SmartCodableLegacyApp/main.swift \
   Fixtures/PTModelConsumers/KakaJSONLegacyApp/main.swift \
   Fixtures/PTModelConsumers/MixedLegacyApp/main.swift \
-  Fixtures/PTModelConsumers/PTModelOnlyApp/main.swift \
-  Fixtures/PTModelConsumers/CocoaPodsConsumer/Podfile \
-  Fixtures/PTModelConsumers/CocoaPodsConsumer/Consumer.swift; do
+  Fixtures/PTModelConsumers/PTModelOnlyApp/main.swift; do
   [[ -f "$fixture" ]] || {
     printf 'FAIL: consumer fixture is missing: %s\n' "$fixture" >&2
     exit 1

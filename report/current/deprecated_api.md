@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: 3f9f7d5b604877bdb4a48d32a53944734c9c5072
-Source version: 5.69.0
-Source inputs digest: ed60290a1fc9bcf9c6196aef2f4a5f386a8a93a84f766fa6d58cfb4cb854f084
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_current_summaries.rb
-Generated at: 2026-11-12T02:17:28Z
+Source revision: 0d5ce4e08f4aded18204974372897353a710fa3f
+Generated at: 2026-12-23T04:39:42Z
 -->
 
 # PTools 当前弃用入口清单
@@ -17,15 +13,17 @@ Generated at: 2026-11-12T02:17:28Z
 
 | 位置 | 旧入口 | 推荐入口 |
 | --- | --- | --- |
+| `PooToolsSource/AESAndDES/PTDataEncryption.swift:49` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:72` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:73` | `heightlightColor` | `highlightColor` |
-| `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:88` | `heightlightColor` | `highlightColor` |
-| `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:98` | `heightlightColor` | `highlightColor` |
+| `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:106` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:113` | `heightlightColor` | `highlightColor` |
+| `PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift:124` | `heightlightColor` | `highlightColor` |
 | `PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:111` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift:118` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Base/PTAppBaseConfig.swift:114` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Base/PTAppBaseConfig.swift:115` | `gobalWebImageLoadOption` | `webImageLoadOptions` |
-| `PooToolsSource/Base/PTAppBaseConfig.swift:169` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/Base/PTAppBaseConfig.swift:171` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Base/PTBaseNavControl.swift:240` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Base/PTBaseNavControl.swift:241` | `GobalNavControl` | `globalNavControl` |
 | `PooToolsSource/Base/PTBaseViewController.swift:234` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -49,9 +47,8 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/Category/UserDefaults+PTEX.swift:119` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Category/UserDefaults+PTEX.swift:135` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift:752` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/Core/PTAppUserdefault.swift:43` | `PTCoreUserDefultsWrapper` | `PTCoreUserDefaultsWrapper` |
-| `PooToolsSource/Core/PTAppUserdefault.swift:45` | `PTCoreUserDefultsWrapper` | `PTCoreUserDefaultsWrapper` |
-| `PooToolsSource/Core/PTAppUserdefault.swift:133` | `PTCoreUserDefultsWrapper` | `PTCoreUserDefaultsWrapper` |
+| `PooToolsSource/Core/PTAppUserdefault.swift:133` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/Core/PTAppUserdefault.swift:134` | `PTCoreUserDefultsWrapper` | `PTCoreUserDefaultsWrapper` |
 | `PooToolsSource/Core/PTBaseModel.swift:48` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Core/PTBaseModel.swift:51` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Core/PTMarcos_swift.swift:66` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -63,7 +60,7 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/Core/PTMarcos_swift.swift:78` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Core/PTPhoneFeedBackControl.swift:18` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Core/PTUtils+SceneConcurrency.swift:237` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/Debug/PTDebugFunction.swift:76` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/Debug/PTDebugFunction.swift:78` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Debug/PTDevFunction.swift:36` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Debug/PTDevFunction.swift:37` | `gobalWebImageLoadOption` | `webImageLoadOptions` |
 | `PooToolsSource/DebugLibs/PTLoadedLibsFunction.swift:15` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -365,28 +362,6 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/Font/Generated/PTFontCompatibility.generated.swift:877` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Font/Generated/PTFontCompatibility.generated.swift:880` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Font/Generated/PTFontCompatibility.generated.swift:883` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/IAP/PTIAPManager.swift:28` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:575` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:626` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:655` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:686` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:688` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:694` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:708` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:710` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:716` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:755` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:767` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:782` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:797` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:814` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:826` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:846` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:861` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:878` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:895` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:916` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ImagePicker/PTImagePicker.swift:931` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Input/HoshiTextField.swift:253` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Input/PTFloatingPlaseholderTextField.swift:89` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Input/TextFieldEffects.swift:153` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -394,6 +369,7 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/Inspector/InspectorElementProperty.swift:126` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Inspector/InspectorElementSectionDataSource.swift:12` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Inspector/RootViewControllerProtocol.swift:14` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/KeyChain/PTKeyChain.swift:27` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/LocalConsole/ResizeController.swift:609` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/NetWork/Network+LegacyCompatibility.swift:63` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/NetWork/Network+LegacyCompatibility.swift:74` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -421,6 +397,7 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/PToolsForm/PTForm.swift:1093` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/PToolsModelCore/PTModelSemantics.swift:242` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/PToolsNotifications/PTNotifications.swift:370` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/PToolsStorage/PTStorage.swift:173` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:512` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/PhotoPicker/PTMediaLibManager.swift:26` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/PhotoPicker/PTMediaLibManager.swift:444` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -433,7 +410,6 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/PhotoPicker/PTMediaLibManager.swift:1038` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Router/PTRouter.swift:802` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/Router/PTRouter.swift:821` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
-| `PooToolsSource/ScrollBanner/PTCycleScrollView.swift:39` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/SegmentControl/PTMainSegmentCell.swift:523` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/SegmentControl/PTMainSegmentDataSource.swift:8` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/SegmentControl/PTMainSegmentModel.swift:22` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
@@ -444,5 +420,7 @@ Generated at: 2026-11-12T02:17:28Z
 | `PooToolsSource/SegmentControl/PTSegmentedTypes.swift:203` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/SegmentControl/PTSegmentedTypes.swift:214` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 | `PooToolsSource/SignView/PTSignView.swift:165` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/SocketKit/PTSocketManager.swift:31` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
+| `PooToolsSource/SocketKit/PTSocketManager.swift:39` | `@available deprecated` | `兼容入口，迁移到 MIGRATION_6.md` |
 
-扫描数量：`427`。该数量用于发现漂移，不代表可以自动删除公开 API。
+扫描数量：`409`。该数量用于发现漂移，不代表可以自动删除公开 API。

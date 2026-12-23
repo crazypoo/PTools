@@ -11,9 +11,6 @@ cd "$repo_root"
 
 rg -q --fixed-strings 'dependencies: ["PToolsOverlay"]' Package.swift \
   || { printf 'FAIL: SwiftPM Instructions target does not depend on PToolsOverlay\n' >&2; exit 1; }
-rg -q --fixed-strings "subspec.dependency 'PooTools/Overlay'" PooTools.podspec \
-  || { printf 'FAIL: CocoaPods Instructions subspec does not depend on Overlay\n' >&2; exit 1; }
-
 if rg -n 'PTInstruction(Window|SceneResolver|PassthroughWindow|AnchorEngine|ArrowEngine)|UIWindow\s*\(' PooToolsSource/Instructions >/tmp/ptools-instructions-architecture.txt; then
   cat /tmp/ptools-instructions-architecture.txt >&2
   printf 'FAIL: Instructions introduces duplicate window or geometry infrastructure\n' >&2

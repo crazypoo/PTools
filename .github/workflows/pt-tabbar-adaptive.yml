@@ -13,7 +13,6 @@ on:
       - 'Scripts/CI/test_tabbar_dynamic.sh'
       - 'Scripts/CI/prepare_quality_environment.sh'
       - 'Package.swift'
-      - 'PooTools.podspec'
       - '.github/workflows/pt-tabbar-adaptive.yml'
   workflow_dispatch:
 permissions:
@@ -61,13 +60,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ptools-tabbar-distribution"
           git rev-parse HEAD > "$RUNNER_TEMP/ptools-tabbar-distribution/sha.txt"
           bash Scripts/validate_build_entries.sh 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/build-entries.log"
-          bash Scripts/validate_distribution_parity.sh 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/parity.log"
-      - name: Prepare CocoaPods
-        run: bash Scripts/CI/prepare_quality_environment.sh --cocoapods
-      - name: Lint Tabbar subspec from this checkout
-        run: |
-          set -o pipefail
-          pod lib lint PooTools.podspec --subspec=Tabbar --allow-warnings --skip-tests 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/pods-tabbar.log"
+          bash Scripts/validate_spm_distribution_contract.sh 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/spm-distribution.log"
+          bash Scripts/validate_spm_module_contract.sh --check 2>&1 | tee "$RUNNER_TEMP/ptools-tabbar-distribution/spm-module.log"
       - name: Retain distribution evidence
         if: always()
         uses: actions/upload-artifact@v4

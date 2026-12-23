@@ -8,9 +8,7 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
 import PToolsDevice
-#endif
 import Photos
 import Combine
 #if SWIFT_PACKAGE
@@ -19,6 +17,7 @@ import PToolsSymbols
 #if canImport(PToolsUIFoundation)
 import PToolsUIFoundation
 #endif
+import ptools
 import PooTools
 
 struct UserModel: PTPickerStringModel {

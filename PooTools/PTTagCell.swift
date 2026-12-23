@@ -8,6 +8,7 @@
 
 import UIKit
 import SnapKit
+import ptools
 import PooTools
 
 class PTTagCell: PTBaseNormalCell {

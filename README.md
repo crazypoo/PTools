@@ -1,7 +1,7 @@
 # PooTools
 
 <p align="center">
-<a href=""><img src="https://img.shields.io/cocoapods/p/PooTools.svg"></a>
+<a href=""><img src="https://img.shields.io/badge/distribution-SwiftPM--only-ff69b4.svg"></a>
 <a href=""><img src="https://img.shields.io/badge/platform-iOS%2017.0%2B-ff69b5152950834.svg"></a>
 </p>
 
@@ -11,7 +11,7 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 基础边界，其他功能按需安装。
 
 PTools 支持中文、粤语、英文和西班牙语资源。当前开发代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION`、`PooTools.podspec` 和正式 Git tag 为准；当前开发基线为 `5.69.0`，真机/宿主回归与发布证据完成前不创建正式 tag。
+以 `VERSION` 和正式 Git tag 为准；当前开发基线为 `6.0.0-dev`，真机/宿主回归与发布证据完成前不创建正式 tag。
 
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 
@@ -21,7 +21,7 @@ PTools 支持中文、粤语、英文和西班牙语资源。当前开发代码�
 
 `5.68.0` 将 `PTBannerView` 的滚动实现统一到 `PTCollectionView`：保留 viewport 分页和无限循环，自动轮播在用户拖动及减速期间暂停、滚动完成后恢复，并默认隐藏 Banner 内部滚动条。迁移与配置示例见 [PTCollectionView 滚动样式指南](docs/guides/PTCOLLECTIONVIEW_SCROLL_STYLE_GUIDE.md) 和 [PTBannerView 迁移指南](docs/guides/PTBANNER_PTCOLLECTIONVIEW_MIGRATION_GUIDE.md)。
 
-`PTCodeView` 同时支持本地生成和宿主提供的文本/图片验证码：使用 `setCode(_:)`、`setCodeImage(_:)` 和 `onRefreshRequested` 接入外部数据，不在控件内部联网；SwiftPM 使用 `PooToolsCodeView`，CocoaPods 使用 `PooTools/CodeView`。
+`PTCodeView` 同时支持本地生成和宿主提供的文本/图片验证码：使用 `setCode(_:)`、`setCodeImage(_:)` 和 `onRefreshRequested` 接入外部数据，不在控件内部联网；6.0 主线通过 SwiftPM `PooToolsCodeView` 使用。
 
 `5.67.4` 统一了系统导航容器与 `PTNavBar` 的自定义标题布局：两者现在共享同一套可用区域、标题尺寸和安全降级解析逻辑，保留 `setCustomTitleView(_:fillSpace:)`、`.auto/.fixed/.fill` 和 SnapKit `.snp` 兼容入口。标题视图会在按钮、安全区、分屏和窗口尺寸变化后幂等刷新；迁移说明见 [导航标题布局指南](docs/guides/PTNAVIGATION_TITLE_LAYOUT_574.md)。
 
@@ -105,7 +105,7 @@ DebugNetwork 2.0 是只读观测工具，支持 immutable capture、Timeline、�
 
 5.62.0 增加可选的应用基础设施：SQLite 数据库、认证、离线同步、后台传输、StoreKit 2、可观测性、
 WKWebView Bridge、MapKit、App Attest/DeviceCheck、远程配置和 SSE/WebSocket 实时能力。它们不进入
-默认 Core 或 `PooToolsAll`，按需选择 `PTools*` SwiftPM product 或 `PooTools/*` CocoaPods subspec。
+默认 Core 或 `PooToolsAll`，按需选择 `PTools*` SwiftPM product。
 使用边界和迁移示例见 [5.62.0 应用基础设施指南](docs/guides/PTOOLS_APPLICATION_INFRASTRUCTURE_5_62.md)。
 
 5.62.1 解耦 TabBar 的选中背景 Insets、Item 内容 Insets 和内容 Offset，并修复 `UILabel` / `UIImageView`
@@ -152,11 +152,10 @@ PTools 6.0 主线以 Swift Package Manager 为唯一推荐安装入口，调用�
 [PT6 SwiftPM Product / Module Matrix](docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md) 与
 [6.0 迁移说明](docs/migration/MIGRATION_6.md)。
 
-5.69.x 是仍保留 CocoaPods 兼容入口的维护线；需要固定 5.69 兼容行为时使用对应的维护分支或
-正式 Git tag，并按 `PooTools.podspec` 选择 subspec。不要把 5.69 的 Pod 聚合导入方式复制到
-6.0 主线的 SwiftPM target。
+5.69.x 仅作为历史回滚资料保留；需要固定 5.69 兼容行为时使用消费者自己保存的原始 checkout
+和 lock。6.0 主线不再创建或维护 PTools Podspec、PTools Podfile 声明或 CocoaPods 发布入口。
 
-最常用的 product 是 `ptools`（Core）。其他功能 product 和 CocoaPods subspec 的对应关系见
+最常用的 product 是 `ptools`（Core）。其他功能 product 与 import module 的对应关系见
 [模块选择与安装指南](docs/guides/MODULES.md)。
 
 模型转换可以单独使用 Foundation-only 的 `PToolsModelCore` / `PToolsModel`，不需要引入
@@ -171,62 +170,14 @@ let json = try user.pt.jsonString()
 PTModel 与 Network 的嵌套模型、响应包裹和 `modelPath` 用法见
 [5.60.0 Quick Start](docs/model/PTMODEL_NETWORK_QUICKSTART_5_60.md)。
 
-设备身份与系统能力可单独使用 SwiftPM `PToolsDevice` 或 CocoaPods `PooTools/Device`，迁移方式见
+设备身份与系统能力可单独使用 SwiftPM `PToolsDevice`，迁移方式见
 [DeviceKit 迁移指南](docs/migrations/DEVICEKIT_TO_PTOOLS_DEVICE.md)。
-
-### CocoaPods
-
-```ruby
-pod 'PooTools/Core'
-pod 'PooTools/ModelCore' # 不依赖 SmartCodable / KakaJSON 的模型核心
-pod 'PooTools/NetWork'
-pod 'PooTools/PhotoPicker'
-pod 'PooTools/Banner'
-pod 'PooTools/HTTPServer'
-# 需要原生锚点弹层和 Context Menu 时添加：
-# pod 'PooTools/Popover'
-# 需要原生分段与分页控件时添加：
-# pod 'PooTools/PagingControl'
-# 需要浏览器文件门户时再添加：
-# pod 'PooTools/HTTPFilePortal'
-# 需要原生 coach mark 引导时添加：
-# pod 'PooTools/Instructions'
-# 需要主题、页面状态、表单、文档、BLE、模拟或无障碍能力时按需添加：
-# pod 'PooTools/Theme'
-# pod 'PooTools/ContentState'
-# pod 'PooTools/Form'
-# pod 'PooTools/Bluetooth'
-# pod 'PooTools/Documents'
-# pod 'PooTools/Simulation'
-# pod 'PooTools/Accessibility'
-# 需要配置、触觉或音频基础设施时按需添加：
-# pod 'PooTools/Configuration'
-# pod 'PooTools/Feedback'
-# pod 'PooTools/Audio'
-# AppIntents、WidgetCore、Activities 面向扩展目标，单独添加并保持 extension-safe：
-# pod 'PooTools/AppIntents'
-# pod 'PooTools/WidgetCore'
-# pod 'PooTools/Activities'
-# 需要应用基础设施时按需添加：
-# pod 'PooTools/Database'
-# pod 'PooTools/Auth'
-# pod 'PooTools/Sync'
-# pod 'PooTools/Transfer'
-# pod 'PooTools/StoreKit'
-# pod 'PooTools/Observability'
-# pod 'PooTools/Web'
-# pod 'PooTools/Map'
-# pod 'PooTools/AppIntegrity'
-# pod 'PooTools/Realtime'
-```
-
-按功能选择最小 subspec；需要完整示例时才考虑 `PooToolsAll`。
 
 Form 2.0 的多 Section、布局、校验、键盘、无障碍和自定义 Renderer 用法见
 [PTools Form 2.0 指南](docs/guides/PTOOLS_FORM_GUIDE.md)，从 5.56.x 迁移请阅读
 [Form 2.0 迁移说明](docs/migrations/5.57_FORM_2.md)。
 
-引导提示使用 `PooToolsInstructions`（SwiftPM）或 `PooTools/Instructions`（CocoaPods）。它复用
+引导提示使用 SwiftPM `PooToolsInstructions`。它复用
 Overlay 的 Scene、Anchor、定位和生命周期能力，不创建第三方引导窗口。使用示例见
 [PooToolsInstructions 指南](docs/guides/PTINSTRUCTIONS_GUIDE.md)。
 

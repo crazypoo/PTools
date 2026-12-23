@@ -50,7 +50,8 @@ def dispatch(arguments: argparse.Namespace) -> int:
     if group == "reports" and action == "regenerate-5.8":
         commands = [
             ["ruby", "Scripts/report_spm_dependency_graph.rb"],
-            ["ruby", "Scripts/report_cocoapods_subspec_graph.rb"],
+            ["bash", "Scripts/validate_spm_module_contract.sh", "--update"],
+            ["bash", "Scripts/validate_spm_distribution_contract.sh"],
             ["bash", "Scripts/validate_file_size_gate.sh"],
             ["ruby", "Scripts/report_sendable_exceptions.rb"],
         ]

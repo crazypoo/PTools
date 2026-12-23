@@ -10,7 +10,9 @@ import UIKit
 #if SWIFT_PACKAGE
 import PToolsSymbols
 #endif
+import ptools
 import PooTools
+import PooToolsRouter
 
 class PTTestTabbarViewController: PTBaseTabBarViewController {
     #if DEBUG

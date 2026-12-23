@@ -1414,9 +1414,6 @@
     "PooToolsSource/Hud/PTProgressHUD.swift": [
       "PooToolsHud"
     ],
-    "PooToolsSource/IAP/PTIAPManager.swift": [
-      "PooToolsIAP"
-    ],
     "PooToolsSource/ImageEditor/PTAdjustSliderView.swift": [
       "PooToolsImageEditor"
     ],
@@ -1475,9 +1472,6 @@
       "PooToolsImageEditor"
     ],
     "PooToolsSource/ImagePicker/PTImagePicker.swift": [
-      "PooToolsImagePicker"
-    ],
-    "PooToolsSource/ImagePicker/PTImagePickerObject.swift": [
       "PooToolsImagePicker"
     ],
     "PooToolsSource/Input/AkiraTextField.swift": [
@@ -2654,37 +2648,37 @@
       "PTMotionPermission"
     ],
     "PooToolsSource/NetWork/Network+Download.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/Network+LegacyCompatibility.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/Network+Logging.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/Network+RequestPipeline.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/Network+TypedRequest.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/Network.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/NetworkMetrics.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/NetworkSupport.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/NetworkTypes.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/NetworkUploads.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/PTNetworkArchitecture.swift": [
-      "PooToolsNetWork"
+      "PooToolsNetwork"
     ],
     "PooToolsSource/NetWork/PTNetworkModelBridge.swift": [
       "PToolsNetworkModelCore"
@@ -4048,9 +4042,6 @@
     "PooToolsSource/ScrollBanner/PTBannerView.swift": [
       "PooToolsScrollBanner"
     ],
-    "PooToolsSource/ScrollBanner/PTCycleScrollView.swift": [
-      "PooToolsScrollBanner"
-    ],
     "PooToolsSource/Search/PTSearchConfiguration.swift": [
       "PooToolsSearch"
     ],
@@ -4661,5 +4652,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1553
+  "source_count": 1550
 }

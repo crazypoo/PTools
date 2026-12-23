@@ -20,7 +20,7 @@ if [[ -n "$source_forbidden" ]]; then
   fail 'third-party AttributedString references remain in production or package inputs'
 fi
 
-package_paths=(Package.swift Package.resolved PooTools.podspec Podfile.lock)
+package_paths=(Package.swift Package.resolved Podfile.lock)
 package_forbidden="$(rg -n --hidden --fixed-strings 'AttributedString' "${package_paths[@]}" 2>/dev/null || true)"
 if [[ -n "$package_forbidden" ]]; then
   printf '%s\n' "$package_forbidden" >&2

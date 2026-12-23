@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FA15B0604555B5634A61DE6E"
+               BlueprintIdentifier = "38158FECE3C8DF792F1CA6F1"
                BuildableName = "SPMConsumer_PooToolsCheckBox.app"
                BlueprintName = "SPMConsumer_PooToolsCheckBox"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FA15B0604555B5634A61DE6E"
+            BlueprintIdentifier = "38158FECE3C8DF792F1CA6F1"
             BuildableName = "SPMConsumer_PooToolsCheckBox.app"
             BlueprintName = "SPMConsumer_PooToolsCheckBox"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FA15B0604555B5634A61DE6E"
+            BlueprintIdentifier = "38158FECE3C8DF792F1CA6F1"
             BuildableName = "SPMConsumer_PooToolsCheckBox.app"
             BlueprintName = "SPMConsumer_PooToolsCheckBox"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FA15B0604555B5634A61DE6E"
+            BlueprintIdentifier = "38158FECE3C8DF792F1CA6F1"
             BuildableName = "SPMConsumer_PooToolsCheckBox.app"
             BlueprintName = "SPMConsumer_PooToolsCheckBox"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

@@ -34,7 +34,6 @@ def main() -> int:
     security = read("PooToolsSource/Security/PTSecurity.swift")
     encryption = read("PooToolsSource/AESAndDES/PTDataEncryption.swift")
     package = read("Package.swift")
-    podspec = read("PooTools.podspec")
 
     if "public protocol PTCodableModelProtocol: Codable, Sendable" not in base_model:
         failures.append("PTCodableModelProtocol is missing")
@@ -71,7 +70,7 @@ def main() -> int:
     if "@available(*, deprecated, message: \"Use PTWebSocketClient" not in socket_manager:
         failures.append("PTSocketManager compatibility facade is not deprecated")
 
-    dependency_scope = "\n".join((package, podspec, socket_manager, websocket, keychain_service, storage, security))
+    dependency_scope = "\n".join((package, socket_manager, websocket, keychain_service, storage, security))
     if re.search(r"\bSocketRocket\b", dependency_scope, re.IGNORECASE):
         failures.append("SocketRocket remains in the active Network/Socket/Security dependency surface")
 
@@ -80,12 +79,6 @@ def main() -> int:
     )
     if not storage_target or "PooToolsKeyChain" not in storage_target.group(1):
         failures.append("SwiftPM PToolsStorage target does not depend on canonical PooToolsKeyChain")
-    if not re.search(
-        r"s\.subspec 'Storage'.*?subspec\.dependency 'PooTools/KeyChain'",
-        podspec,
-        re.S,
-    ):
-        failures.append("CocoaPods Storage subspec does not depend on canonical KeyChain")
     if "import PooToolsKeyChain" not in storage:
         failures.append("SwiftPM storage boundary does not import PooToolsKeyChain")
     if "public final class PTKeychainService" not in keychain_service:

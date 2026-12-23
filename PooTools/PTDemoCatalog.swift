@@ -3,6 +3,7 @@
 // 中文：Example Demo Catalog 2.0 的稳定元数据与路由基础类型。
 
 import UIKit
+import ptools
 import PooTools
 import SnapKit
 #if canImport(PToolsAccessibility)
@@ -933,13 +934,13 @@ private final class PTDuoCustomNavigationAlignmentDemoViewController: PTBaseView
         view.backgroundColor = .systemBackground
 
         let backButton = UIButton(type: .system)
-        backButton.setImage(UIImage(systemName: "chevron.left"), for: .normal)
+        backButton.setImage(PTSymbolResolver.image(.chevronLeft), for: .normal)
         backButton.tintColor = .label
         backButton.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
         setCustomBackButtonView(backButton, size: backButton.bounds.size)
 
         let moreButton = UIButton(type: .system)
-        moreButton.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
+        moreButton.setImage(PTSymbolResolver.image(PTSymbol(rawValue: "ellipsis.circle")), for: .normal)
         moreButton.tintColor = .label
         moreButton.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
         setCustomRightButtons(buttons: [moreButton])

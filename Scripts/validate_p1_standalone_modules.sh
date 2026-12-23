@@ -8,7 +8,9 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-swift package dump-package >/dev/null
+source "$repo_root/Scripts/CI/pt6_swiftpm_env.sh"
+
+pt6_swift_package dump-package >/dev/null
 
 for path in PooToolsSource/PToolsCore PooToolsSource/PToolsPermissionCore PooToolsSource/PToolsMediaCore; do
   [[ -d "$path" ]] || { printf 'FAIL: missing standalone source path %s\n' "$path" >&2; exit 1; }

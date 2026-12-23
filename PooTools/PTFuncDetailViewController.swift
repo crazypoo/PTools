@@ -17,7 +17,11 @@ import CommonCrypto
 #if canImport(PToolsUIFoundation)
 import PToolsUIFoundation
 #endif
+#if canImport(PToolsSymbols)
+import PToolsSymbols
+#endif
 import PhotosUI
+import ptools
 import PooTools
 
 private let PTUploadFilePath: String = {
@@ -271,7 +275,7 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
                 eventLabel?.text = "已设置外部文本"
             }, for: .touchUpInside)
             replaceImageButton.addAction(UIAction { [weak imageCodeView, weak eventLabel] _ in
-                let image = UIImage(systemName: "photo.fill") ?? demoImage
+                let image = PTSymbolResolver.image(.photoFill) ?? demoImage
                 imageCodeView?.setCodeImage(image)
                 eventLabel?.text = "已替换外部图片"
             }, for: .touchUpInside)
@@ -558,14 +562,18 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             }
             view.addActionHandlers { sender in
                 self.dismiss(animated: true, completion: {
-                    let pickerConfig = PTMediaLibConfig.share
-                    pickerConfig.allowSelectImage = true
-                    pickerConfig.allowSelectVideo = false
-                    pickerConfig.allowSelectGif = false
-                    pickerConfig.maxVideoSelectCount = 1
-                    pickerConfig.maxSelectCount = 2
-                    pickerConfig.allowEditImage = true
                     let vc = PTMediaLibViewController()
+                    vc.selectionOptions = PTMediaLibSelectionOptions(
+                        allowSelectImage: true,
+                        allowSelectVideo: false,
+                        allowSelectGif: false,
+                        maxSelectCount: 2,
+                        allowEditImage: true,
+                        allowMixSelect: false,
+                        allowTakePhotoInLibrary: false,
+                        cameraOptions: PTMediaLibCameraOptions(allowTakePhoto: false, allowRecordVideo: false),
+                        maxVideoSelectCount: 1
+                    )
                     vc.mediaLibShow()
                     vc.selectImageBlock = { result, isOriginal in
                         let vision = PTVision.share
@@ -1359,27 +1367,29 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
     }
     
     func livePhotoMediaSelect(type:PTLivePhotoMediaSelectedType,mediaSelectedCallback:@escaping ((PTResultModel)->Void)) {
-        let pickerConfig = PTMediaLibConfig.share
+        var selectionOptions = PTMediaLibSelectionOptions.singleImage
         switch type {
         case .Image:
-            pickerConfig.allowSelectImage = true
-//            pickerConfig.allowOnlySelectRegularImage = true
-            pickerConfig.allowSelectVideo = false
+            selectionOptions.allowSelectImage = true
+            selectionOptions.allowSelectVideo = false
+            selectionOptions.imageFilter = .regularImageOnly
         case .Video:
-            pickerConfig.allowSelectImage = false
-            pickerConfig.allowSelectVideo = true
+            selectionOptions.allowSelectImage = false
+            selectionOptions.allowSelectVideo = true
+            selectionOptions.imageFilter = .all
         case .LivePhoto:
-            pickerConfig.allowOnlySelectLivePhoto = true
-            pickerConfig.allowSelectImage = false
-            pickerConfig.allowSelectVideo = false
+            selectionOptions.allowSelectImage = true
+            selectionOptions.allowSelectVideo = false
+            selectionOptions.imageFilter = .livePhotoOnly
         }
-        pickerConfig.allowSelectGif = false
-        pickerConfig.allowEditVideo = false
-        pickerConfig.maxSelectCount = 1
-        pickerConfig.maxVideoSelectCount = 1
-        pickerConfig.allowTakePhotoInLibrary = false
+        selectionOptions.allowSelectGif = false
+        selectionOptions.allowEditVideo = false
+        selectionOptions.maxSelectCount = 1
+        selectionOptions.maxVideoSelectCount = 1
+        selectionOptions.allowTakePhotoInLibrary = false
 
         let vc = PTMediaLibViewController()
+        vc.selectionOptions = selectionOptions
         vc.mediaLibShow()
         vc.selectedHudStatusBlock = { result in
             Task { @MainActor in

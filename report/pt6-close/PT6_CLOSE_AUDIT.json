@@ -1,0 +1,1124 @@
+{
+  "demo": {
+    "imports": {
+      "PooTools/AppDelegate.swift": [
+        "Bugly",
+        "FamilyControls",
+        "Foundation",
+        "IQKeyboardToolbarManager",
+        "InAppViewDebugger",
+        "MediaPlayer",
+        "OSLog",
+        "SwiftUI",
+        "TipKit",
+        "YCSymbolTracker",
+        "ptools"
+      ],
+      "PooTools/PTAPIFunctionCheck.swift": [
+        "Alamofire",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTCollectionLayoutSwitchLabViewController.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTCollectionSkeletonLabViewController.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTDemoCatalog.swift": [
+        "PToolsAccessibility",
+        "PToolsConnectivity",
+        "PToolsContentState",
+        "PToolsDate",
+        "PToolsDeepLink",
+        "PToolsFeedback",
+        "PToolsForm",
+        "PToolsLogging",
+        "PToolsRouteCore",
+        "PToolsSimulationCore",
+        "PToolsStorageCore",
+        "PToolsSymbols",
+        "PToolsWeb",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTDemoSelectionCoordinator.swift": [
+        "Combine",
+        "PToolsUIFoundation",
+        "Photos",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTDocumentViewController.swift": [
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTFuncDetailViewController.swift": [
+        "Alamofire",
+        "CommonCrypto",
+        "PToolsUIFoundation",
+        "Photos",
+        "PhotosUI",
+        "SnapKit",
+        "UIKit",
+        "Vision",
+        "VisionKit",
+        "ptools"
+      ],
+      "PooTools/PTFuncNameViewController.swift": [
+        "Combine",
+        "PToolsDevice",
+        "PToolsSymbols",
+        "PToolsUIFoundation",
+        "Photos",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTImageListViewController.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTLayoutLabViewController.swift": [
+        "PToolsConstraintLayout",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTLocationManager.swift": [
+        "CoreLocation",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTLoginInterceptor.swift": [
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTModelNetworkDemoViewController.swift": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTRouteViewController.swift": [
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTSVGAViewController.swift": [
+        "CryptoKit",
+        "SVGAPlayer",
+        "SnapKit",
+        "UIKit"
+      ],
+      "PooTools/PTSideController.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTSoundRecorder.swift": [
+        "AVFoundation",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTSoundVisualizerView.swift": [
+        "UIKit"
+      ],
+      "PooTools/PTSpeechViewController.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTSplitViewDemo.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTSwiftViewController.swift": [
+        "Combine",
+        "CommonCrypto",
+        "CryptoSwift",
+        "PToolsUIFoundation",
+        "Photos",
+        "SnapKit",
+        "TipKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTabBarTestOneViewController.swift": [
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTagCell.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestChatViewController.swift": [
+        "MapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestHeader.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestLoginViewController.swift": [
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestNewModel.swift": [
+        "SmartCodable",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestTabbarViewController.swift": [
+        "PToolsSymbols",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTestVC.swift": [
+        "Foundation",
+        "Network",
+        "ObjectiveC",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTTipsDemoController.swift": [
+        "SnapKit",
+        "TipKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/PTVoiceActionView.swift": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "PooTools/SVGA/SVGAPlayerSwiftEdition.swift": [
+        "SVGAPlayer",
+        "UIKit"
+      ],
+      "PooTools/SceneDelegate.swift": [
+        "UIKit",
+        "ptools"
+      ]
+    },
+    "workspaceReferences": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<Workspace",
+      "   version = \"1.0\">",
+      "   <FileRef",
+      "      location = \"group:PooTools.xcodeproj\">",
+      "   </FileRef>",
+      "   <FileRef",
+      "      location = \"group:Pods/Pods.xcodeproj\">",
+      "   </FileRef>",
+      "</Workspace>"
+    ]
+  },
+  "deprecated": {
+    "authoritativeEntries": 885,
+    "externalHostStatus": "unknown_outside_checkout",
+    "freezeEntries": 434,
+    "ledgerClassificationCounts": {}
+  },
+  "distribution": {
+    "packageCocoaPodsMacroOccurrences": 0,
+    "podLockPToolsLines": [],
+    "podfilePToolsDeclarations": [],
+    "podspecTracked": false,
+    "projectHasLocalPackageReference": true,
+    "projectHasPackageProductDependency": true,
+    "sourceCocoaPodsMacroOccurrences": 0
+  },
+  "generatedAt": "2026-12-23T04:17:47+00:00",
+  "generator": "Scripts/CI/generate_pt6_close_audit.py",
+  "schemaVersion": 1,
+  "scripts": {
+    "hits": {
+      "Scripts/CI/check_devicekit_removed.sh": [
+        "podfile"
+      ],
+      "Scripts/CI/check_instructions_removed.sh": [
+        "podfile"
+      ],
+      "Scripts/CI/check_notification_banner_removed.sh": [
+        "podfile"
+      ],
+      "Scripts/CI/check_yd1688_spm_products.py": [
+        "podfile"
+      ],
+      "Scripts/CI/generate_pt6_close_audit.py": [
+        "podfile",
+        "legacy_macro"
+      ],
+      "Scripts/CI/prepare_demo_host_dependencies.sh": [
+        "podfile",
+        "pod_commands"
+      ],
+      "Scripts/CI/yd1688_spm_products.json": [
+        "podfile"
+      ],
+      "Scripts/Governance/audit_repository.py": [
+        "podfile"
+      ],
+      "Scripts/PTModel/validate_f1_f3.sh": [
+        "pod_commands"
+      ],
+      "Scripts/dependency_freeze.json": [
+        "podfile"
+      ],
+      "Scripts/pt_acknowledgements_build.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_514_network_security.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_attributedstring_absorption_5_25.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_dependencies_5_9_6.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_document_versions.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_gcdwebserver_removal_5_28.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_logging_5_22.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_p1_dependency_supply_chain.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_release.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_socketrocket_removal_5_27.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_spm_distribution_contract.sh": [
+        "podfile",
+        "legacy_macro"
+      ],
+      "Scripts/validate_swiftdate_removal_5_26.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_swifterswift_removal.sh": [
+        "podfile"
+      ],
+      "Scripts/validate_symbols_5_24.sh": [
+        "podfile"
+      ]
+    },
+    "workflowHits": []
+  },
+  "sourceRevision": "0d5ce4e08f4aded18204974372897353a710fa3f",
+  "toolchain": {
+    "packageManifest": {
+      "dependencies": [
+        {
+          "sourceControl": [
+            {
+              "identity": "snapkit",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/SnapKit/SnapKit.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "5.7.1"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "iqkeyboardmanager",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/hackiftekhar/IQKeyboardManager.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "8.0.3"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "kingfisher",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/onevcat/Kingfisher.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "8.9.0"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "smartcodable",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/iAmMccc/SmartCodable.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "4.0.0",
+                    "upperBound": "5.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "kakajson",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/kakaopensource/KakaJSON.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "1.1.2"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "lottie-ios",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/airbnb/lottie-ios.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "4.4.0",
+                    "upperBound": "5.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "alamofire",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/Alamofire/Alamofire.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "5.8.0",
+                    "upperBound": "6.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "cryptoswift",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/krzyzanowskim/CryptoSwift.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "1.8.0",
+                    "upperBound": "2.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "phonenumberkit",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/PhoneNumberKit/PhoneNumberKit.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "5.0.0",
+                    "upperBound": "6.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "harbeth",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/yangKJ/Harbeth.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "3.0.0"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "pocketsvg",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/pocketsvg/PocketSVG.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "2.7.0",
+                    "upperBound": "3.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "swift-protobuf",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/apple/swift-protobuf.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "1.37.0"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "swift-jwt",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/Kitura/Swift-JWT.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "exact": [
+                  "4.0.0"
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sourceControl": [
+            {
+              "identity": "swift-syntax",
+              "location": {
+                "remote": [
+                  {
+                    "urlString": "https://github.com/swiftlang/swift-syntax.git"
+                  }
+                ]
+              },
+              "productFilter": null,
+              "requirement": {
+                "range": [
+                  {
+                    "lowerBound": "600.0.0",
+                    "upperBound": "601.0.0"
+                  }
+                ]
+              },
+              "traits": [
+                {
+                  "name": "default"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "platforms": [
+        {
+          "options": [],
+          "platformName": "ios",
+          "version": "17.0"
+        },
+        {
+          "options": [],
+          "platformName": "macos",
+          "version": "14.0"
+        },
+        {
+          "options": [],
+          "platformName": "tvos",
+          "version": "17.0"
+        },
+        {
+          "options": [],
+          "platformName": "watchos",
+          "version": "10.0"
+        },
+        {
+          "options": [],
+          "platformName": "visionos",
+          "version": "1.0"
+        }
+      ],
+      "products": [
+        "ptools",
+        "PToolsLogging",
+        "PToolsCore",
+        "PToolsApplicationLinks",
+        "PToolsVariantCore",
+        "PToolsConstraintLayout",
+        "PToolsAcknowledgementsCore",
+        "PToolsAcknowledgements",
+        "PToolsModelCore",
+        "PToolsModel",
+        "PToolsModelLegacySmartCodable",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsNetworkModelCore",
+        "PToolsFontCatalogCore",
+        "PToolsModelUIKit",
+        "PToolsModelCombine",
+        "PTModelBenchmark",
+        "PTModelLegacySmartCodableFixture",
+        "PTModelLegacyKakaJSONFixture",
+        "PTModelMixedLegacyFixture",
+        "PTModelOnlyFixture",
+        "pt-acknowledgements",
+        "PToolsDevice",
+        "PToolsConnectivity",
+        "PToolsStorageCore",
+        "PToolsStorage",
+        "PToolsRouteCore",
+        "PToolsDeepLink",
+        "PToolsNotifications",
+        "PToolsBackgroundTasks",
+        "PToolsTheme",
+        "PToolsAccessibility",
+        "PToolsContentState",
+        "PToolsForm",
+        "PToolsBluetooth",
+        "PToolsDocuments",
+        "PToolsSimulationCore",
+        "PToolsSimulation",
+        "PToolsConfiguration",
+        "PToolsFeedback",
+        "PToolsAudio",
+        "PToolsAppIntents",
+        "PToolsWidgetCore",
+        "PToolsActivities",
+        "PToolsDate",
+        "PToolsUIFoundation",
+        "PooToolsSplitView",
+        "PToolsOverlay",
+        "PooToolsBanner",
+        "PooToolsPopover",
+        "PToolsSymbols",
+        "PToolsPermissionCore",
+        "PToolsPermissionUI",
+        "PooToolsMediaCore",
+        "PToolsHTTPServer",
+        "PToolsHTTPFilePortal",
+        "PToolsDatabaseCore",
+        "PToolsDatabase",
+        "PToolsAuthCore",
+        "PToolsAuth",
+        "PToolsSyncCore",
+        "PToolsSync",
+        "PToolsTransferCore",
+        "PToolsTransfer",
+        "PToolsStoreKit",
+        "PToolsObservabilityCore",
+        "PToolsObservability",
+        "PToolsWebCore",
+        "PToolsWebBridge",
+        "PToolsWeb",
+        "PToolsMapCore",
+        "PToolsMap",
+        "PToolsAppIntegrity",
+        "PToolsRealtimeCore",
+        "PToolsRealtime",
+        "PooToolsCustomerLabel",
+        "PooToolsProgressBar",
+        "PooToolsPageControl",
+        "PooToolsLoading",
+        "PooToolsHud",
+        "PooToolsLivePhoto",
+        "PooToolsShare",
+        "PooToolsPDF",
+        "PooToolsSVG",
+        "PTCameraPermission",
+        "PTLocationPermission",
+        "PTCalendarPermission",
+        "PTMotionPermission",
+        "PTTrackingPermission",
+        "PTRemindersPermission",
+        "PTSpeechPermission",
+        "PTHealthPermission",
+        "PTFaceIDPermission",
+        "PTContactsPermission",
+        "PTMicPermission",
+        "PTMediaPermission",
+        "PTBluetoothPermission",
+        "PTSiriPermission",
+        "PTNotificationPermission",
+        "PooToolsNetwork",
+        "PooToolsDataEncrypt",
+        "PooToolsSecurity",
+        "PooToolsSearchBar",
+        "PooToolsSearch",
+        "PooToolsMediaViewer",
+        "PooToolsVideoCache",
+        "PooToolsImagePicker",
+        "PooToolsPhotoPicker",
+        "PooToolsHarbethKit",
+        "PooToolsFilterCamera",
+        "PooToolsWebKit",
+        "PooToolsImageEditor",
+        "PooToolsVideoEditor",
+        "PooToolsCheckDirtyWord",
+        "PooToolsStepper",
+        "PooToolsBankCard",
+        "PooToolsBioID",
+        "PooToolsCalendar",
+        "PooToolsTelephony",
+        "PooToolsCheckBox",
+        "PooToolsCodeView",
+        "PooToolsCountry",
+        "PooToolsGuide",
+        "PooToolsInstructions",
+        "PooToolsInput",
+        "PooToolsKeyboard",
+        "PooToolsKeyChain",
+        "PooToolsMotion",
+        "PooToolsPhoneInfo",
+        "PooToolsRateView",
+        "PooToolsScrollBanner",
+        "PooToolsSegmented",
+        "PooToolsHandSign",
+        "PooToolsSlider",
+        "PooToolsCheckUpdate",
+        "PooToolsLayout",
+        "PooToolsLocation",
+        "PooToolsSmartScreenshot",
+        "PooToolsPagingControl",
+        "PooToolsScanQRCode",
+        "PooToolsStepCount",
+        "PooToolsContact",
+        "PooToolsVision",
+        "PooToolsRouter",
+        "PooToolsPing",
+        "PooToolsSpeedPanel",
+        "PooToolsNetworkSpeedTest",
+        "PooToolsOSSKitSpeech",
+        "PooToolsiOS17Tips",
+        "PooToolsWhatsNewsKit",
+        "PooToolsHeartRate",
+        "PooToolsChinesePinyin",
+        "PooToolsCircle",
+        "PooToolsMessageKit",
+        "PooToolsSocketKit",
+        "PooToolsTipsView",
+        "PooToolsPicker",
+        "PToolsDebugCore",
+        "PToolsDebugConsoleCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugStorageCore",
+        "PooToolsDEBUG",
+        "PToolsStudioProtocolCore",
+        "PToolsDebugStudioBridge",
+        "PooToolsDEBUGTrackingEyes",
+        "PooToolsLaunchTimeProfiler",
+        "PooToolsAll"
+      ],
+      "status": "PASS",
+      "targets": [
+        "PToolsLogging",
+        "PToolsCore",
+        "PToolsApplicationLinks",
+        "PToolsVariantCore",
+        "PToolsConstraintLayout",
+        "PToolsAcknowledgementsCore",
+        "PToolsAcknowledgements",
+        "PToolsModelCore",
+        "PToolsModelMacroPlugin",
+        "PToolsModel",
+        "PToolsModelLegacySmartCodable",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelUIKit",
+        "PToolsModelCombine",
+        "PTModelBenchmark",
+        "PTModelLegacySmartCodableFixture",
+        "PTModelLegacyKakaJSONFixture",
+        "PTModelMixedLegacyFixture",
+        "PTModelOnlyFixture",
+        "PTAcknowledgementsGenerator",
+        "PToolsDevice",
+        "PToolsDate",
+        "PToolsUIFoundation",
+        "PooToolsSplitView",
+        "PToolsOverlay",
+        "PooToolsBanner",
+        "PooToolsPopover",
+        "PToolsSymbols",
+        "PToolsPermissionCore",
+        "PToolsPermissionUI",
+        "PooToolsMediaCore",
+        "PToolsHTTPServer",
+        "PToolsHTTPFilePortal",
+        "PToolsConnectivity",
+        "PToolsStorageCore",
+        "PToolsStorage",
+        "PToolsRouteCore",
+        "PToolsDeepLink",
+        "PToolsNotifications",
+        "PToolsBackgroundTasks",
+        "PToolsTheme",
+        "PToolsAccessibility",
+        "PToolsContentState",
+        "PToolsForm",
+        "PToolsBluetooth",
+        "PToolsDocuments",
+        "PToolsSimulationCore",
+        "PToolsSimulation",
+        "PToolsConfiguration",
+        "PToolsFeedback",
+        "PToolsAudio",
+        "PToolsAppIntents",
+        "PToolsWidgetCore",
+        "PToolsActivities",
+        "PToolsDatabaseCore",
+        "PToolsDatabase",
+        "PToolsAuthCore",
+        "PToolsAuth",
+        "PToolsTransferCore",
+        "PToolsTransfer",
+        "PToolsSyncCore",
+        "PToolsSync",
+        "PToolsStoreKit",
+        "PToolsObservabilityCore",
+        "PToolsObservability",
+        "PToolsWebCore",
+        "PToolsWebBridge",
+        "PToolsWeb",
+        "PooToolsWebKit",
+        "PToolsMapCore",
+        "PToolsMap",
+        "PToolsAppIntegrity",
+        "PToolsRealtimeCore",
+        "PToolsRealtime",
+        "PToolsFontCatalogCore",
+        "ptools",
+        "PooToolsCustomerLabel",
+        "PooToolsProgressBar",
+        "PooToolsPageControl",
+        "PooToolsLoading",
+        "PooToolsHud",
+        "PooToolsLivePhoto",
+        "PooToolsShare",
+        "PooToolsPDF",
+        "PTCameraPermission",
+        "PTLocationPermission",
+        "PTCalendarPermission",
+        "PTMotionPermission",
+        "PTTrackingPermission",
+        "PTRemindersPermission",
+        "PTSpeechPermission",
+        "PTHealthPermission",
+        "PTFaceIDPermission",
+        "PTContactsPermission",
+        "PTMicPermission",
+        "PTMediaPermission",
+        "PTBluetoothPermission",
+        "PTSiriPermission",
+        "PTNotificationPermission",
+        "PToolsNetworkModelCore",
+        "PooToolsNetwork",
+        "PooToolsDataEncrypt",
+        "PooToolsSecurity",
+        "PooToolsSearchBar",
+        "PooToolsSearch",
+        "PooToolsMediaViewer",
+        "PooToolsImagePicker",
+        "PooToolsPhotoPicker",
+        "PooToolsHarbethKit",
+        "PooToolsFilterCamera",
+        "PooToolsImageEditor",
+        "PooToolsVideoEditor",
+        "PooToolsSVG",
+        "PooToolsCheckDirtyWord",
+        "PooToolsStepper",
+        "PooToolsBankCard",
+        "PooToolsBioID",
+        "PooToolsCalendar",
+        "PooToolsTelephony",
+        "PooToolsCheckBox",
+        "PooToolsCodeView",
+        "PooToolsCountry",
+        "PooToolsGuide",
+        "PooToolsInstructions",
+        "PooToolsInput",
+        "PooToolsKeyboard",
+        "PooToolsKeyChain",
+        "PooToolsMotion",
+        "PooToolsPhoneInfo",
+        "PooToolsRateView",
+        "PooToolsScrollBanner",
+        "PooToolsSegmented",
+        "PooToolsHandSign",
+        "PooToolsSlider",
+        "PooToolsCheckUpdate",
+        "PooToolsLayout",
+        "PooToolsLocation",
+        "PooToolsSmartScreenshot",
+        "PooToolsPagingControl",
+        "PooToolsScanQRCode",
+        "PooToolsStepCount",
+        "PooToolsContact",
+        "PooToolsVision",
+        "PooToolsRouter",
+        "PooToolsPing",
+        "PooToolsSpeedPanel",
+        "PooToolsNetworkSpeedTest",
+        "PooToolsOSSKitSpeech",
+        "PooToolsiOS17Tips",
+        "PooToolsWhatsNewsKit",
+        "PooToolsHeartRate",
+        "PooToolsChinesePinyin",
+        "PooToolsCircle",
+        "PooToolsMessageKit",
+        "PooToolsSocketKit",
+        "PooToolsTipsView",
+        "PooToolsPicker",
+        "PooToolsDEBUG",
+        "PToolsDebugConsoleCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDebugInventoryCore",
+        "PToolsStudioProtocolCore",
+        "PToolsDebugStudioBridge",
+        "PooToolsDEBUGTrackingEyes",
+        "PooToolsLaunchTimeProfiler",
+        "PToolsBluetoothTests",
+        "PooToolsMotionTests",
+        "PToolsStudioProtocolCoreTests",
+        "PToolsCoreTests",
+        "PToolsAcknowledgementsCoreTests",
+        "PToolsModelTests",
+        "PToolsDeviceTests",
+        "PToolsDateTests",
+        "PToolsUIFoundationTests",
+        "PToolsRichTextTests",
+        "PToolsNetworkTests",
+        "PToolsNetworkRuntimeTests",
+        "PToolsMessageKitTests",
+        "PToolsListTests",
+        "PToolsFontTests",
+        "PToolsFontRuntimeTests",
+        "PToolsNavigationTests",
+        "PToolsMediaTests",
+        "PToolsPhotoPickerTests",
+        "PToolsPermissionTests",
+        "PToolsLoggingTests",
+        "PToolsSymbolsTests",
+        "PToolsBannerTests",
+        "PToolsScrollBannerTests",
+        "PToolsSocketKitTests",
+        "PToolsDebugTests",
+        "PToolsDebugConsoleCoreTests",
+        "PToolsDebugCoreTests",
+        "PToolsDebugNetworkCoreTests",
+        "PToolsDebugInspectorCoreTests",
+        "PToolsDebugStorageCoreTests",
+        "PToolsDebugInventoryCoreTests",
+        "PToolsDebugStudioBridgeTests",
+        "PToolsHTTPServerTests",
+        "PToolsPlatformTests",
+        "PToolsAdvancedTests",
+        "PToolsP2Tests",
+        "PToolsApplicationInfrastructureTests",
+        "PToolsCodeViewTests"
+      ]
+    },
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0",
+    "xcode": "Xcode 27.3\nBuild version 27C47"
+  },
+  "version": "6.0.0-dev"
+}

@@ -20,15 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pt6_swiftpm import swift_package_command
 
 
-SUBSPEC_RE = re.compile(r"""\bs\.subspec\s+['"]([^'"]+)['"]""")
 POD_RE = re.compile(r"""\bpod\s+['"]PooTools/([^'"]+)['"]""")
 EXPECTED_ALIAS_TARGETS = {
-    "Tabbar": ("PooToolsTabbar", "ptools"),
-    "Flag": ("PooToolsFlag", "ptools"),
-    "NotificationBanner": ("PooToolsNotificationBanner", "PooToolsBanner"),
     "VideoCache": ("PooToolsVideoCache", "ptools"),
 }
-EXPECTED_COUNT = 42
+EXPECTED_COUNT = 39
 
 
 def fail(errors: list[str], description: str) -> None:
@@ -62,11 +58,6 @@ def check(
         fail(errors, f"Expected {EXPECTED_COUNT} snapshot entries, got {len(entries) if isinstance(entries, list) else 'invalid'}")
         return errors
 
-    podspec_path = root / "PooTools.podspec"
-    if not podspec_path.is_file():
-        fail(errors, f"Missing podspec: {podspec_path}")
-        return errors
-    declared_subspecs = set(SUBSPEC_RE.findall(podspec_path.read_text(encoding="utf-8")))
     products = manifest.get("products", [])
     targets = manifest.get("targets", [])
     product_names = Counter(p.get("name") for p in products)
@@ -95,8 +86,6 @@ def check(
         if not all(isinstance(value, str) and value.strip() for value in (pod, product, target, module)):
             fail(errors, f"Invalid nonempty mapping fields: {row!r}")
             continue
-        if pod not in declared_subspecs:
-            fail(errors, f"PooTools/{pod}: subspec missing")
         published = products_by_name.get(product)
         if not published:
             fail(errors, f"PooTools/{pod}: SPM product {product} missing")
@@ -179,7 +168,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {len(mapping['entries'])}/{EXPECTED_COUNT} YD1688 PooTools subspecs map to single-target SPM products and imports")
+    print(f"PASS: {len(mapping['entries'])}/{EXPECTED_COUNT} historical consumer labels map to single-target SPM products and imports")
     print("NOTE: static declaration gate only; iOS Debug/Release builds and device Q remain unverified")
     return 0
 

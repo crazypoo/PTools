@@ -94,12 +94,6 @@
       "import_module": "PooToolsCustomerLabel"
     },
     {
-      "pod_subspec": "Tabbar",
-      "spm_product": "PooToolsTabbar",
-      "spm_target": "ptools",
-      "import_module": "ptools"
-    },
-    {
       "pod_subspec": "Loading",
       "spm_product": "PooToolsLoading",
       "spm_target": "PooToolsLoading",
@@ -160,12 +154,6 @@
       "import_module": "PooToolsCircle"
     },
     {
-      "pod_subspec": "NotificationBanner",
-      "spm_product": "PooToolsNotificationBanner",
-      "spm_target": "PooToolsBanner",
-      "import_module": "PooToolsBanner"
-    },
-    {
       "pod_subspec": "CodeView",
       "spm_product": "PooToolsCodeView",
       "spm_target": "PooToolsCodeView",
@@ -182,12 +170,6 @@
       "spm_product": "PooToolsSmartScreenshot",
       "spm_target": "PooToolsSmartScreenshot",
       "import_module": "PooToolsSmartScreenshot"
-    },
-    {
-      "pod_subspec": "Flag",
-      "spm_product": "PooToolsFlag",
-      "spm_target": "ptools",
-      "import_module": "ptools"
     },
     {
       "pod_subspec": "Router",
