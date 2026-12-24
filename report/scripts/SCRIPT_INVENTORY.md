@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/Docs/audit_docs.py
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
-Generated at: 2026-12-23T14:03:27+08:00 -->
+Generator: Scripts/docs/audit_docs.py
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Generated at: 2026-12-23T18:00:13+08:00 -->
 # Script Inventory
 
 - Version: `6.0.0`
-- Records: `218`
+- Records: `227`
 
 | path | language | domain | status | canonical | action |
 | --- | --- | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Scripts/CI/audit_spm_symbol_ownership.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/audit_spm_target_graph.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/build_spm_consumer_matrix.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/capture_pt6_p0_baseline.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_5_56_1_governance.sh | sh | CI | LEGACY_REVIEW | False | KEEP |
 | Scripts/CI/check_devicekit_removed.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_example_source_ownership.rb | rb | CI | ACTIVE | True | KEEP |
@@ -34,6 +35,9 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Scripts/CI/check_popovers_removed.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_yd1688_spm_products.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_close_audit.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_docs_path_migration.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_p0_status.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_v3_status.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_consumer_fixtures.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_consumer_host.rb | rb | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_onepass_reports.py | py | CI | ACTIVE | True | KEEP |
@@ -44,6 +48,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Scripts/CI/pt6_swiftpm.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/pt6_swiftpm_env.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/quality_gate.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/run_pt6_p0_gates.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/run_ptlayout_differential_tests.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/run_ptlayout_performance_tests.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/run_ptlayout_typecheck.sh | sh | CI | ACTIVE | True | KEEP |
@@ -59,10 +64,14 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Scripts/CI/validate_layout_no_snapkit_dependency_567.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_layout_source_ownership_567.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_api_diff_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_consumer_negative_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_consumer_release_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_demo_direct_dependencies.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_docs_path_case.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_documentation_gate.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_high_frequency.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_host_migration_packet.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_p0_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_privacy_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_rc_readiness.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_v3_contract.py | py | CI | ACTIVE | True | KEEP |

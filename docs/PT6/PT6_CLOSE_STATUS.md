@@ -30,7 +30,7 @@
 - `Data/pt6-close-status.json`：PT6-CLOSE 新任务状态源。
 - `Scripts/CI/generate_pt6_close_audit.py`：可再生 close audit，不会把未运行项目标记为通过。
 - `report/pt6-close/PT6_CLOSE_AUDIT.json`：本阶段生成的机器证据。
-- `Docs/PT6/PT6_RELEASE_POLICY.md`、`Docs/PT6/PT6_RC_READINESS.md`：SwiftPM-only 当前政策。
+- `docs/PT6/PT6_RELEASE_POLICY.md`、`docs/PT6/PT6_RC_READINESS.md`：SwiftPM-only 当前政策。
 
 ## 历史基线事实
 

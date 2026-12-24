@@ -115,6 +115,30 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Data/pt6-p0-baseline.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Data/pt6-p0-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Data/pt6-v3-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Data/registry.yml"
   kind: "SOURCE_OF_TRUTH"
   format: "yml"
@@ -1659,7 +1683,23 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Tests/Fixtures/PT6DocsPathCase/expected.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Tests/SPMConsumerFixtures/Generated/ProductIndex.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Tests/SPMConsumerFixtures/NegativeContracts.json"
   kind: "SOURCE_OF_TRUTH"
   format: "json"
   generated: false
@@ -2067,6 +2107,14 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "report/docs/PT6_DOCS_PATH_MIGRATION.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "report/example/DEMO_COVERAGE.json"
   kind: "REPORT"
   format: "json"
@@ -2148,6 +2196,14 @@
   action: "KEEP"
 -
   path: "report/pt6-close/PT6_CLOSE_AUDIT.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-p0/gates/index.json"
   kind: "REPORT"
   format: "json"
   generated: true

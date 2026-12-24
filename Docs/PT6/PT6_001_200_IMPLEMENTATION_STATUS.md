@@ -43,7 +43,7 @@
 
 - Xcode project Debug/Release 及 project-level Debug/Release 均显式启用 `SWIFT_STRICT_CONCURRENCY = complete`，没有引入全局 `SWIFT_DEFAULT_ACTOR_ISOLATION` 或 suppression。
 - 新增 `Scripts/CI/run_swift6_foundation_audit.sh`，在 repo-local cache 下独立编译 6 个 Foundation-first targets；当前 `PToolsLogging`、`PToolsCore`、`PToolsVariantCore`、`PToolsAcknowledgementsCore`、`PToolsModelCore`、`PToolsDate` 均已通过本地 Swift 6.4.4 strict-concurrency 编译。
-- 新增 `Scripts/CI/validate_swift6_contract.py` 和 `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`；当前没有 `nonisolated(unsafe)`，55 个 `@unchecked Sendable` 声明均落在 40 个显式登记文件中，Duo UIKit API 有 iOS 27.1 availability 边界。
+- 新增 `Scripts/CI/validate_swift6_contract.py` 和 `docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`；当前没有 `nonisolated(unsafe)`，55 个 `@unchecked Sendable` 声明均落在 40 个显式登记文件中，Duo UIKit API 有 iOS 27.1 availability 边界。
 - CocoaPods/旧 SDK 的 UIKit 全量构建没有在本阶段伪造通过；应在拥有对应 SDK 的 Xcode runner 上执行，真机由 Jax 验收。
 
 ### D：PT6-101～140
@@ -52,7 +52,7 @@
 - 已审计 TabBar 自适应尺寸、拖动预览提交/取消、water/Viscous 物理分离、Metal/共享遮罩迁移；现有实现和回归入口覆盖 105～108。
 - 已审计 Collection、Skeleton、Paging、Search、Input、Form、Variant、Button/Stepper、Navigation、Overlay、Media、Network、Permission、Bluetooth、Auth、Theme、Accessibility、Debug 等高频模块，建立 101～140 的可重复覆盖脚本和台账。
 - MessageKit 修复了发送/投递状态错误依赖 `supportsReadReceipt` 的逻辑；PhotoPicker 修复了 `replaceSelectedModels` 不清理旧 pending/reservation 的迟到回调风险。
-- 详情见 `Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`；源码/测试合同检查结果为 `40/40 PASS`。
+- 详情见 `docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`；源码/测试合同检查结果为 `40/40 PASS`。
 
 ### E：PT6-141～170
 
@@ -60,7 +60,7 @@
 - 已完成 UserDefaults、Info.plist、ATS、Debug network、WebBridge、错误导出、凭据扫描、许可证和第三方 notice 的宿主责任审计；默认 Core 不隐式带 Debug/Inspector/抓包或额外 capability。
 - 已补齐 6.0 SwiftPM product/import/migration matrix、YD1688 42 条直接映射、Example Demo/host boundary、local fake data 规则和三语文档索引入口。
 - 新增 `Scripts/CI/validate_pt6_privacy_contract.py` 与 `Scripts/CI/validate_pt6_documentation_gate.py`；二者只证明静态合同，不把 consumer `not_run`、Archive、真机或真实宿主标为 `VERIFIED`。
-- `python3 Scripts/Docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
+- `python3 Scripts/docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
 
 ### F：PT6-171～200
 
@@ -90,9 +90,9 @@
 - `Scripts/CI/validate_swift6_contract.py`
 - `Scripts/unchecked_sendable_allowlist.txt`
 - `PooTools.xcodeproj/project.pbxproj`
-- `Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`
+- `docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md`
 - `Scripts/CI/validate_pt6_high_frequency.py`
-- `Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`
+- `docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md`
 - `PooToolsSource/MessageKit/PTChatListModel.swift`
 - `PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift`
 - `Tests/PToolsMessageKitTests/PTChatReceiptTests.swift`
@@ -100,12 +100,12 @@
 - `PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy`
 - `Scripts/CI/validate_pt6_privacy_contract.py`
 - `Scripts/CI/validate_pt6_documentation_gate.py`
-- `Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md`
-- `Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`
-- `Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md`
-- `Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`
-- `Docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md`
-- `Docs/Migration/MIGRATION_6.md`
+- `docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md`
+- `docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`
+- `docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md`
+- `docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`
+- `docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md`
+- `docs/migration/MIGRATION_6.md`
 - `README.md`
 - `CHANGELOG.md`
 - `ROADMAP.md`
@@ -119,13 +119,13 @@
 - `Scripts/CI/validate_pt6_host_migration_packet.py`
 - `Scripts/CI/validate_pt6_rc_readiness.py`
 - `Tests/SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift`
-- `Docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md`
-- `Docs/PT6/PT6_HOST_MIGRATION_PACKET.md`
-- `Docs/PT6/PT6_RC_READINESS.md`
+- `docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md`
+- `docs/PT6/PT6_HOST_MIGRATION_PACKET.md`
+- `docs/PT6/PT6_RC_READINESS.md`
 
 ## 未执行验收
 
 - 未执行全量 iOS Simulator Debug/Release consumer matrix；因此没有把任何产品标为 `VERIFIED`。
 - 未执行真机、宿主业务路径、archive、隐私最终报告或正式发布 tag。
 - D 阶段定向 `swift test` 尝试因 SwiftPM 外部依赖 repository cache 并发抓取竞态中止；已完成 parser、静态覆盖和 `git diff --check`，没有将该单测结果标为通过。
-- E 阶段完整 `Scripts/Docs/audit_docs.py --check` 已通过；F 阶段的静态合同和迁移包已落地，仍未执行的是 consumer/host/archive/真机类验收及正式发布授权。
+- E 阶段完整 `Scripts/docs/audit_docs.py --check` 已通过；F 阶段的静态合同和迁移包已落地，仍未执行的是 consumer/host/archive/真机类验收及正式发布授权。

@@ -1,0 +1,2 @@
+PASS [PT6_P0_CONTRACT] version=6.0.0 products=173 targets=212 pod_spm_overlap=0
+NOTE: simulator/consumer builds and real-device validation remain separate evidence

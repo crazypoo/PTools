@@ -91,6 +91,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/capture_pt6_p0_baseline.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/check_5_56_1_governance.sh"
   language: "sh"
   domain: "CI"
@@ -203,6 +211,30 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/generate_pt6_docs_path_migration.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt6_p0_status.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt6_v3_status.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/generate_spm_consumer_fixtures.py"
   language: "py"
   domain: "CI"
@@ -277,6 +309,14 @@
 -
   path: "Scripts/CI/quality_gate.sh"
   language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/run_pt6_p0_gates.py"
+  language: "py"
   domain: "CI"
   status: "ACTIVE"
   canonical: true
@@ -403,7 +443,31 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/validate_pt6_consumer_release_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_demo_direct_dependencies.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_docs_path_case.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -428,6 +492,14 @@
   action: "KEEP"
 -
   path: "Scripts/CI/validate_pt6_host_migration_packet.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_p0_contract.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -576,7 +648,7 @@
   domain: "Docs"
   status: "ACTIVE"
   canonical: true
-  entrypoint: true
+  entrypoint: false
   action: "KEEP"
 -
   path: "Scripts/Docs/test_version_source_stability.py"

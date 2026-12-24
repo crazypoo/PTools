@@ -1,0 +1,5 @@
+PASS: public API intent registry (reviewed=8, inventory=13693)
+PASS: performance registry (large_files=3, caches=9)
+PASS: standalone foundation contract (iOS app-settings launcher excepted)
+PASS: P1 dependency supply-chain contract
+PASS: P1 architecture closure static contract

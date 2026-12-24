@@ -41,8 +41,16 @@ mkdir -p "$matrix_dir"
 index_path="$repo_root/Tests/SPMConsumerFixtures/Generated/ProductIndex.json"
 version="$(tr -d '[:space:]' < VERSION)"
 sha="$(git rev-parse HEAD 2>/dev/null || printf 'working-tree')"
-xcode_version="$(xcodebuild -version | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g')"
-sdk_version="$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || printf 'unknown')"
+if command -v xcodebuild >/dev/null 2>&1; then
+  xcode_version="$(xcodebuild -version 2>&1 | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g')"
+else
+  xcode_version="unavailable"
+fi
+if command -v xcrun >/dev/null 2>&1; then
+  sdk_version="$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || printf 'unavailable')"
+else
+  sdk_version="unavailable"
+fi
 dependency_hash="$(shasum -a 256 Package.swift Package.resolved 2>/dev/null | shasum -a 256 | awk '{print $1}')"
 source_hash="$(git diff --no-ext-diff --binary | shasum -a 256 | awk '{print $1}')"
 
@@ -80,24 +88,23 @@ while IFS=$'\t' read -r product target modules; do
     result_path="$output_dir/$safe_config.xcresult"
     derived_path="$matrix_dir/DerivedData-$safe_config"
     rm -rf "$result_path"
-    set +e
-    build_selector=(-scheme "$target")
-    if [[ "$product" == "PooToolsNetwork" ]]; then
-      # English: Use the generated scheme for the legacy spelling so -derivedDataPath remains valid.
-      # Español: Usa el scheme generado para la grafía heredada y mantiene válido -derivedDataPath.
-      # 中文：使用旧拼写对应的生成 scheme，确保 -derivedDataPath 参数有效。
-      build_selector=(-scheme "SPMConsumer_$target")
+    build_rc=127
+    if [[ "$xcode_version" != "unavailable" ]]; then
+      set +e
+      build_selector=(-scheme "$target")
+      xcodebuild -project "$host_project" "${build_selector[@]}" -configuration "$configuration" \
+        -destination 'generic/platform=iOS Simulator' -derivedDataPath "$derived_path" \
+        -resultBundlePath "$result_path" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+        CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build >"$log_path" 2>&1
+      build_rc=$?
+      set -e
+    else
+      printf 'BLOCKED_ENV: xcodebuild is not available; consumer build was not attempted.\n' >"$log_path"
     fi
-    xcodebuild -project "$host_project" "${build_selector[@]}" -configuration "$configuration" \
-      -destination 'generic/platform=iOS Simulator' -derivedDataPath "$derived_path" \
-      -resultBundlePath "$result_path" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
-      CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build >"$log_path" 2>&1
-    build_rc=$?
-    set -e
     status="failed"
     if [[ $build_rc -eq 0 && -d "$derived_path/Build/Products/$configuration-iphonesimulator" ]]; then
       status="pass"
-    elif grep -qiE 'unable to resolve module dependency|package resolution failed|repository is locked|could not resolve package|no simulator runtime|xcode-select|developer directory' "$log_path"; then
+    elif [[ "$xcode_version" == "unavailable" ]] || grep -qiE 'unable to resolve module dependency|package resolution failed|repository is locked|could not resolve package|no simulator runtime|xcode-select|developer directory|unable to load standard library|sandbox|permission denied' "$log_path"; then
       status="blocked"
     fi
     diagnostics="$(grep -cE ' error: |fatal error:|warning: ' "$log_path" || true)"

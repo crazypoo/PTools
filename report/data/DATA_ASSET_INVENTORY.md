@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/Docs/audit_docs.py
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
-Generated at: 2026-12-23T14:03:27+08:00 -->
+Generator: Scripts/docs/audit_docs.py
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Generated at: 2026-12-23T18:00:13+08:00 -->
 # Data Asset Inventory
 
 - Version: `6.0.0`
-- Records: `284`
+- Records: `291`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
@@ -23,6 +23,9 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Benchmarks/PTModel/manifest.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/demo-registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Data/pt6-close-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-p0-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-p0-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-v3-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
@@ -216,7 +219,9 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | Scripts/registry.yml | DEV_TOOL | yml | False | False | KEEP |
 | Scripts/semantic_capability_ownership.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/ui_singleton_ownership.json | DEV_TOOL | json | False | False | KEEP |
+| Tests/Fixtures/PT6DocsPathCase/expected.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Tests/SPMConsumerFixtures/Generated/ProductIndex.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Tests/SPMConsumerFixtures/NegativeContracts.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Tests/SPMConsumerFixtures/ProductImportMatrix.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Tests/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | _config.yml | CI | yml | False | False | KEEP |
@@ -267,6 +272,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | report/current/spm_dependency_graph.json | REPORT | json | True | False | KEEP |
 | report/data/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/docs/DOCUMENT_INVENTORY.json | REPORT | json | True | False | KEEP |
+| report/docs/PT6_DOCS_PATH_MIGRATION.json | REPORT | json | True | False | KEEP |
 | report/example/DEMO_COVERAGE.json | REPORT | json | True | False | KEEP |
 | report/layout/PTLayout_crash_safety.json | REPORT | json | True | False | KEEP |
 | report/layout/PTLayout_diagnostic_coverage.json | REPORT | json | True | False | KEEP |
@@ -278,6 +284,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | report/pt6/swift6/sendable_exceptions.json | REPORT | json | True | False | KEEP |
 | report/pt6/swift6/swift6_contract.json | REPORT | json | True | False | KEEP |
 | report/pt6-close/PT6_CLOSE_AUDIT.json | REPORT | json | True | False | KEEP |
+| report/pt6-p0/gates/index.json | REPORT | json | True | False | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.json | REPORT | json | True | False | KEEP |
 | report/repository/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |

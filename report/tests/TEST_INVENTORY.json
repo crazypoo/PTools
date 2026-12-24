@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T14:03:27+08:00",
-  "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T18:00:13+08:00",
+  "generator": "Scripts/docs/audit_docs.py",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "tests": [
     {
       "action": "KEEP",
@@ -424,6 +424,17 @@
       "level": "CONTRACT",
       "path": "Tests/PToolsScrollBannerTests",
       "target": "PToolsScrollBannerTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsSecurityTests",
+      "target": "PToolsSecurityTests"
     },
     {
       "action": "KEEP",

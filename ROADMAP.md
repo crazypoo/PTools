@@ -363,7 +363,7 @@
 
 ## 5.56.1 文档、脚本、数据资产与测试治理
 
-- ✅ 以 `Scripts/Docs/audit_docs.py` 建立文档、模块、脚本、JSON/YAML 数据资产和测试 target 的统一盘点入口。
+- ✅ 以 `Scripts/docs/audit_docs.py` 建立文档、模块、脚本、JSON/YAML 数据资产和测试 target 的统一盘点入口。
 - ✅ 建立 `docs/_meta` canonical registry、三语文档索引、正式模块三语使用指南和 `report/*` 生成清单。
 - ✅ 建立 ACTIVE / ARCHIVED / GENERATED / DELETED 生命周期、术语表、provenance、测试执行 lane 和 GitHub Governance workflow。
 - ✅ 保留历史计划的 Git 追溯能力，不机械复制或删除；版本推进到 `5.56.1`。

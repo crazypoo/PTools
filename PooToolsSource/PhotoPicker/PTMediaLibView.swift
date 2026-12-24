@@ -150,6 +150,10 @@ public class PTMediaLibView: UIView {
     // Español: Mantiene la primera carga independiente del orden de configuración de la referencia al controlador.
     // 中文：让首次加载不受控制器反向引用设置顺序影响。
     private let selectionOptionsSnapshot: PTMediaLibSelectionOptions
+    // English: Snapshot visual configuration once; selection callbacks remain controller-scoped.
+    // Español: Congela la configuración visual una vez; los callbacks de selección permanecen en el controlador.
+    // 中文：视觉配置只在实例创建时快照；选择回调始终绑定当前 Controller。
+    private let videoDownloadBorderWidth: CGFloat
 
     private var activeSelectionOptions: PTMediaLibSelectionOptions {
         currentVc?.effectiveSelectionOptions ?? selectionOptionsSnapshot
@@ -222,6 +226,7 @@ public class PTMediaLibView: UIView {
          albumRepository: PTMediaAlbumRepository? = nil) {
         self.selectionStore = selectionStore ?? PTMediaSelectionStore()
         self.selectionOptionsSnapshot = selectionOptions ?? currentModels?.selectionOptions ?? .current()
+        self.videoDownloadBorderWidth = PTMediaLibConfig.share.videoDownloadBorderWidth
         self.albumRepository = albumRepository ?? PTMediaAlbumRepository(options: self.selectionOptionsSnapshot)
         super.init(frame: .zero)
         self.selectionStore.onChange = { [weak self] in
@@ -600,7 +605,8 @@ extension PTMediaLibView {
                               sender: currentVc,
                               showAlert: false,
                               selectionOptions: activeSelectionOptions,
-                              selectionStore: selectionStore) else {
+                              selectionStore: selectionStore,
+                              assetPredicate: currentVc?.canSelectAsset) else {
                 pendingSavedAssets.removeValue(forKey: identifier)
                 pendingCaptureTasks.removeValue(forKey: identifier)?.cancel()
                 pendingCaptureTokens.removeValue(forKey: identifier)
@@ -611,7 +617,7 @@ extension PTMediaLibView {
                 continue
             }
             if selectionStore.completeSelection(for: model) {
-                PTMediaLibConfig.share.didSelectAsset?(asset)
+                currentVc?.didSelectAsset?(asset)
                 PTMediaPickerTrace.event("captureAutoSelected", details: "assetIDPresent=true,selectedCount=\(selectionStore.selectedCount)")
             }
             pendingSavedAssets.removeValue(forKey: identifier)
@@ -627,7 +633,7 @@ extension PTMediaLibView {
             } else {
                 selectionStore.completeSelection(for: model)
             }
-            PTMediaLibConfig.share.didSelectAsset?(pending.asset)
+            currentVc?.didSelectAsset?(pending.asset)
             pendingReplacementAssets.removeValue(forKey: identifier)
         }
         refreshCellIndex()
@@ -922,7 +928,7 @@ extension PTMediaLibView {
         model.asset.convertPHAssetToAVAsset(progress: { progress in
             PTGCDManager.shared.runOnMain {
                 sender.layerProgress(value: CGFloat(progress),
-                                   borderWidth: PTMediaLibConfig.share.videoDownloadBorderWidth,
+                                   borderWidth: self.videoDownloadBorderWidth,
                                    borderColor: PTMediaLibUIConfig.share.themeColor)
             }
         }, completion: { [weak self] avAsset in
@@ -961,7 +967,7 @@ extension PTMediaLibView {
             // 假设编辑后自动选中
             model.isSelected = true
             selectedModel[index] = model
-            PTMediaLibConfig.share.didSelectAsset?(model.asset)
+            currentVc?.didSelectAsset?(model.asset)
             refreshCellIndex()
         }
     }
@@ -978,7 +984,6 @@ extension PTMediaLibView {
     func cellSelectedFunction(cellModel: PTMediaModel,
                               cell: PTMediaLibCell,
                               isSelected: (@MainActor @Sendable (Bool) -> Void)? = nil) {
-        let config = PTMediaLibConfig.share
         guard cell.representedAssetID == cellModel.ident,
               cell.cellModel?.ident == cellModel.ident else { return }
         let isCurrentlySelected = selectionStore.isSelected(cellModel)
@@ -994,7 +999,8 @@ extension PTMediaLibView {
                               sender: currentVc,
                               selectionOptions: activeSelectionOptions,
                               selectionStore: selectionStore,
-                              feedbackHandler: currentVc?.onFeedback) else {
+                              feedbackHandler: currentVc?.onFeedback,
+                              assetPredicate: currentVc?.canSelectAsset) else {
                 // 如果不满足条件（如已达上限），重置 Cell 状态并返回
                 Task { @MainActor in
                     cell.editButton.isHidden = true
@@ -1013,8 +1019,7 @@ extension PTMediaLibView {
                 self.startDownloadSelection(for: cellModel,
                                             cell: cell,
                                             reservation: reservation,
-                                            isSelected: isSelected,
-                                            config: config)
+                                            isSelected: isSelected)
             }
 
             let options = activeSelectionOptions
@@ -1041,7 +1046,8 @@ extension PTMediaLibView {
                                       sender: self.currentVc,
                                       selectionOptions: options,
                                       selectionStore: self.selectionStore,
-                                      feedbackHandler: self.currentVc?.onFeedback) else {
+                                      feedbackHandler: self.currentVc?.onFeedback,
+                                      assetPredicate: self.currentVc?.canSelectAsset) else {
                         self.selectionStore.cancelSelection(for: cellModel, reservation: reservation)
                         isSelected?(false)
                         self.refreshCellIndex()
@@ -1068,8 +1074,7 @@ extension PTMediaLibView {
     private func startDownloadSelection(for cellModel: PTMediaModel,
                                         cell: PTMediaLibCell,
                                         reservation: PTMediaSelectionReservation,
-                                        isSelected: (@MainActor @Sendable (Bool) -> Void)?,
-                                        config: PTMediaLibConfig) {
+                                        isSelected: (@MainActor @Sendable (Bool) -> Void)?) {
         let download = downloadAssetIfNeededCancellable(model: cellModel,
                                                          sender: currentVc,
                                                          selectionOptions: activeSelectionOptions,
@@ -1097,7 +1102,7 @@ extension PTMediaLibView {
                 guard self.selectionStore.completeSelection(for: cellModel, reservation: reservation) else { return }
                 isSelected?(true)
                 cell.layer.removeAllAnimations()
-                config.didSelectAsset?(cellModel.asset)
+                self.currentVc?.didSelectAsset?(cellModel.asset)
                 self.refreshCellIndex()
             }
         }
@@ -1110,8 +1115,6 @@ extension PTMediaLibView {
     func cellStatusReset(cellModel: PTMediaModel,
                          cell: PTMediaLibCell,
                          isSelected: (@MainActor @Sendable (Bool) -> Void)? = nil) {
-        let config = PTMediaLibConfig.share
-        
         // 1. 如果该资源正在执行导出操作（如视频），立即取消
         if cellModel.asset.exportSession?.status == .exporting {
             cellModel.asset.calcelExport()
@@ -1133,7 +1136,7 @@ extension PTMediaLibView {
             cell.cancelFetchBigImage()
             
             // 4. 触发回调与刷新
-            config.didDeselectAsset?(cellModel.asset)
+            self.currentVc?.didDeselectAsset?(cellModel.asset)
             self.refreshCellIndex()
         }
     }

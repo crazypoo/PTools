@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EBF7E8E21721AE2C7AD38BB4"
+               BlueprintIdentifier = "3BC343A5DC26B76C502203C6"
                BuildableName = "SPMConsumer_PooToolsSmartScreenshot.app"
                BlueprintName = "SPMConsumer_PooToolsSmartScreenshot"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EBF7E8E21721AE2C7AD38BB4"
+            BlueprintIdentifier = "3BC343A5DC26B76C502203C6"
             BuildableName = "SPMConsumer_PooToolsSmartScreenshot.app"
             BlueprintName = "SPMConsumer_PooToolsSmartScreenshot"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EBF7E8E21721AE2C7AD38BB4"
+            BlueprintIdentifier = "3BC343A5DC26B76C502203C6"
             BuildableName = "SPMConsumer_PooToolsSmartScreenshot.app"
             BlueprintName = "SPMConsumer_PooToolsSmartScreenshot"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EBF7E8E21721AE2C7AD38BB4"
+            BlueprintIdentifier = "3BC343A5DC26B76C502203C6"
             BuildableName = "SPMConsumer_PooToolsSmartScreenshot.app"
             BlueprintName = "SPMConsumer_PooToolsSmartScreenshot"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

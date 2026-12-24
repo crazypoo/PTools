@@ -10765,28 +10765,28 @@ PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,486,public func res
 PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,493,public func cancelSearch() {
 PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,503,public func clearSearch() {
 PooToolsSearchBar,PooToolsSource/SearchBar/PTSearchBar.swift,512,public func refreshLocalizedText() {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,9,"public enum PTSecurityError: Error, LocalizedError, Sendable {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,20,public var errorDescription: String? {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,35,public enum PTSecurityHashAlgorithm: Sendable {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,41,public enum PTKeychainAccessibility: Sendable {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,55,public struct PTKeychainOptions: Sendable {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,56,public let service: String
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,57,public let account: String
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,58,public let accessibility: PTKeychainAccessibility
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,59,public let requiresBiometry: Bool
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,61,"public init(service: String,"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,72,public enum PTSecurity {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,73,"public static func save(_ data: Data, options: PTKeychainOptions) throws {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,104,public static func read(options: PTKeychainOptions) throws -> Data {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,125,public static func delete(options: PTKeychainOptions) throws {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,135,public static func deleteAll(service: String) throws {
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,147,"public static func digest(_ data: Data, algorithm: PTSecurityHashAlgorithm = .sha256) -> Data {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,155,"public static func hmacSHA256(_ data: Data, key: Data) -> Data {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,159,"public static func encrypt(_ data: Data, key: Data) throws -> Data {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,172,"public static func decrypt(_ data: Data, key: Data) throws -> Data {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,181,"public static func makeSigningKey() -> (privateKey: Data, publicKey: Data) {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,186,"public static func sign(_ data: Data, privateKey: Data) throws -> Data {"
-PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,195,"public static func verify(_ signature: Data, data: Data, publicKey: Data) throws -> Bool {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,9,"public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,22,public var errorDescription: String? {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,71,public enum PTSecurityHashAlgorithm: Sendable {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,77,public enum PTKeychainAccessibility: Sendable {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,91,public struct PTKeychainOptions: Sendable {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,92,public let service: String
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,93,public let account: String
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,94,public let accessibility: PTKeychainAccessibility
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,95,public let requiresBiometry: Bool
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,97,"public init(service: String,"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,108,public enum PTSecurity {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,114,"public static func save(_ data: Data, options: PTKeychainOptions) throws {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,156,public static func read(options: PTKeychainOptions) throws -> Data {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,173,public static func delete(options: PTKeychainOptions) throws {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,183,public static func deleteAll(service: String) throws {
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,195,"public static func digest(_ data: Data, algorithm: PTSecurityHashAlgorithm = .sha256) -> Data {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,203,"public static func hmacSHA256(_ data: Data, key: Data) -> Data {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,207,"public static func encrypt(_ data: Data, key: Data) throws -> Data {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,220,"public static func decrypt(_ data: Data, key: Data) throws -> Data {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,229,"public static func makeSigningKey() -> (privateKey: Data, publicKey: Data) {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,234,"public static func sign(_ data: Data, privateKey: Data) throws -> Data {"
+PooToolsSecurity,PooToolsSource/Security/PTSecurity.swift,243,"public static func verify(_ signature: Data, data: Data, publicKey: Data) throws -> Bool {"
 PooToolsSegmented,PooToolsSource/Segmented/PTSegmentView.swift,24,public class PTSegmentConfig: NSObject {
 PooToolsSegmented,PooToolsSource/Segmented/PTSegmentView.swift,26,public var selectedFont:UIFont = .systemFont(ofSize: 16)
 PooToolsSegmented,PooToolsSource/Segmented/PTSegmentView.swift,28,public var normalFont:UIFont = .boldSystemFont(ofSize: 14)
@@ -13516,12 +13516,12 @@ ptools,PooToolsSource/Category/UISwitch+PTEX.swift,11,public typealias SwitchBlo
 ptools,PooToolsSource/Category/UIView+PTEX.swift,25,public typealias LayoutSubviewsCallback = (_ view:UIView) -> Void
 ptools,PooToolsSource/Category/UIView+PTEX.swift,2265,public protocol UIFadeOut {}
 ptools,PooToolsSource/Category/UIView+PTEX.swift,2279,"public func fadeUpdate(duration: TimeInterval = 1,"
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,481,public static let swizzlePresentOnce: Void = {
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,506,public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,512,public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,519,"public func popoverPresentationController(_ popoverPresentationController: UIPopoverPresentationController, willRepositionPopoverTo rect: UnsafeMutablePointer<CGRect>, in view: AutoreleasingUnsafeMutablePointer<UIView>) {"
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,528,"public class func newPresentStyleWithoutZoom(current:UIViewController,target:UIViewController,type:UIViewController.Transition = .partialCurl,animated:Bool = true,completion:PTActionTask? = nil) {"
-ptools,PooToolsSource/Category/UIViewController+PTEX.swift,545,"public class func newZoomPresentStyle(current:UIViewController,target:UIViewController,source:UIView,animated:Bool = true,completion:PTActionTask? = nil) {"
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,460,public static let swizzlePresentOnce: Void = {
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,485,public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,491,public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,498,"public func popoverPresentationController(_ popoverPresentationController: UIPopoverPresentationController, willRepositionPopoverTo rect: UnsafeMutablePointer<CGRect>, in view: AutoreleasingUnsafeMutablePointer<UIView>) {"
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,507,"public class func newPresentStyleWithoutZoom(current:UIViewController,target:UIViewController,type:UIViewController.Transition = .partialCurl,animated:Bool = true,completion:PTActionTask? = nil) {"
+ptools,PooToolsSource/Category/UIViewController+PTEX.swift,524,"public class func newZoomPresentStyle(current:UIViewController,target:UIViewController,source:UIView,animated:Bool = true,completion:PTActionTask? = nil) {"
 ptools,PooToolsSource/Colors/Color+PTDerivingEX.swift,15,public enum GrayscalingMode {
 ptools,PooToolsSource/Colors/Color+PTDynamicEX.swift,14,public enum DynamicColorSpace: Sendable {
 ptools,PooToolsSource/Colors/Color+PTDynamicEX.swift,39,public typealias DynamicColor = UIColor

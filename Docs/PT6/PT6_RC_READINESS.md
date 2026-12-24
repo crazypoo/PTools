@@ -6,7 +6,7 @@
 
 | 任务 | 状态 | 证据/责任 |
 | --- | --- | --- |
-| PT6-186 | READY_FOR_HOST | `Docs/PT6/PT6_RELEASE_POLICY.md` 记录历史 5.69.x lock 和回滚资料，不再要求当前主线发布 CocoaPods |
+| PT6-186 | READY_FOR_HOST | `docs/PT6/PT6_RELEASE_POLICY.md` 记录历史 5.69.x lock 和回滚资料，不再要求当前主线发布 CocoaPods |
 | PT6-187 | EXTERNAL_BLOCKED | NeonOcean_iOS 分支必须在其仓库建立；PTools 不跨仓库代建 |
 | PT6-188 | PENDING_EXTERNAL_VALIDATION | BLE、配置、资源和页面生命周期由 Jax 真机/树莓派验收 |
 | PT6-189 | EXTERNAL_BLOCKED | CrazyDashboard 分支必须在其仓库建立，且不得碰 Apple 账户/签名/付费能力 |

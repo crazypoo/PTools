@@ -1,5 +1,5 @@
 version=6.0.0
-sha=e5059d67b1b2ee2b646e8657d717669835aa1d77
+sha=cf460c81864b6fd0a1c7bbc843239cf228518250
 xcode=Xcode 27.3
 xcode=Build version 27C47
 swift=Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)

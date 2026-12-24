@@ -3,7 +3,7 @@
 # 中文：仓库自动化 canonical registry。
 scripts:
   - id: docs.audit
-    path: Scripts/Docs/audit_docs.py
+    path: Scripts/docs/audit_docs.py
     category: audit
     owner: docs
     status: active
@@ -13,7 +13,7 @@ scripts:
     owner: example
     status: active
   - id: docs.version_source_stability
-    path: Scripts/Docs/test_version_source_stability.py
+    path: Scripts/docs/test_version_source_stability.py
     category: test
     owner: docs
     status: active
@@ -28,7 +28,7 @@ scripts:
     owner: maintainers
     status: active
   - id: repository.cleanup.apply
-    path: Scripts/Docs/apply_cleanup.py
+    path: Scripts/docs/apply_cleanup.py
     category: migration
     owner: maintainers
     status: active

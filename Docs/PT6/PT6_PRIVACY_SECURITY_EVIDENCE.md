@@ -43,7 +43,7 @@
 许可证事实由以下文件共同维护：
 
 - `LICENSE`：PTools 自身许可证。
-- `Docs/dependencies/THIRD_PARTY_NOTICES.md`：已使用、已移除以及历史迁移依赖的说明。
+- `docs/dependencies/THIRD_PARTY_NOTICES.md`：已使用、已移除以及历史迁移依赖的说明。
 - `PooToolsAcknowledgementsCore` / `pt-acknowledgements`：构建期生成依赖清单，不在运行时联网扫描许可证。
 
 ## 5. Static gate and remaining release evidence

@@ -19,7 +19,7 @@ bash Scripts/CI/quality_gate.sh tests
 Do not waive an unexplained generator diff.
 
 ## PR22 — Studio responsiveness (separate Mac repository PR)
-- See the PTNetworkStudio companion PR and `Docs/Studio_PR21_PR25_Performance_Gates.md`.
+- See the PTNetworkStudio companion PR and `docs/Studio_PR21_PR25_Performance_Gates.md`.
 - No unmeasured CPU, FPS, or p95 improvements are claimed.
 
 ## PR23 — real Network data/presentation boundary

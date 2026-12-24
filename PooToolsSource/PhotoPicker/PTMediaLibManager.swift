@@ -197,10 +197,12 @@ func canAddModel(_ model: PTMediaModel,
                  showAlert: Bool = true,
                  selectionOptions: PTMediaLibSelectionOptions? = nil,
                  selectionStore: PTMediaSelectionStore? = nil,
-                 feedbackHandler: PTMediaPickerFeedbackHandler? = nil) -> Bool {
+                 feedbackHandler: PTMediaPickerFeedbackHandler? = nil,
+                 assetPredicate: ((PHAsset) -> Bool)? = nil) -> Bool {
     let options = selectionOptions ?? .current()
 
-    guard PTMediaLibConfig.share.canSelectAsset?(model.asset) ?? true else { return false }
+    let legacyPredicate = PTMediaLibConfig.share.canSelectAsset
+    guard (assetPredicate ?? legacyPredicate)?(model.asset) ?? true else { return false }
     let context = selectionStore.map {
         ptMediaSelectionContext(for: model, store: $0, options: options)
     } ?? ptMediaSelectionContext(for: model,

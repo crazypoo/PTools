@@ -13,6 +13,16 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 PTools 支持中文、粤语、英文和西班牙语资源。当前开发代码基线为 iOS 17+ / Swift 6+，版本事实
 以 `VERSION` 和正式 Git tag 为准；当前迁移目标为 `6.0.0`，真机/宿主回归与发布证据仍由 Jax 验收。
 
+### 6.0.0 P0 release boundary
+
+6.0.0 的主线分发只使用 Swift Package Manager；新代码按实际能力显式导入 canonical product，
+例如网络使用 `import PooToolsNetwork`，安全能力使用 `import PooToolsSecurity`。`PooToolsNetWork`、
+`PooToolsDataEncrypt`、旧 `PooTools` umbrella 和 `PTDataEncryption` 不属于 6.0 live contract。
+Demo 仍保留非重叠 CocoaPods（例如 SVGAPlayer、Swinject、KTVHTTPCache、FlagKit、SwiftLint），
+但 Alamofire、SmartCodable、SnapKit、CryptoSwift 和 IQKeyboardToolbarManager 只从 SwiftPM 解析。
+独立 consumer 的 `not_run`/`blocked` 不代表通过；请按 [P0 实施状态](docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md)
+和 [P0 安全契约](docs/PT6/PT6_P0_SECURITY_CONTRACT.md) 查看当前证据。
+
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 
 `5.69.0` 同时修复 `PTNavigationBarManager` 在真实 `UINavigationBar` 中的内容行对齐：左侧按钮、标题和右侧按钮共享宿主局部几何，保留旧导航高度 API 的兼容语义。需要实时内容行高度时使用 `currentNavigationContentHeight(in:)`，需要页面顶到实时导航栏下方时使用 `currentNavigationTopInset(in:navigationController:)`，详情见 [导航栏内容行对齐指南](docs/guides/PTNAVIGATION_BAR_MANAGER_ALIGNMENT_569.md)。

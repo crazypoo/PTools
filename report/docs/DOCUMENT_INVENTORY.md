@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/Docs/audit_docs.py
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
-Generated at: 2026-12-23T14:03:27+08:00 -->
+Generator: Scripts/docs/audit_docs.py
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Generated at: 2026-12-23T18:00:13+08:00 -->
 # Document Inventory
 
 - Version: `6.0.0`
-- Records: `1178`
+- Records: `1150`
 
 | path | documentType | language | status | action |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | RELEASE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | ROADMAP.md | ROOT | zh-Hans | ACTIVE | KEEP |
 | Scripts/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| Tests/Fixtures/PT6DocsPathCase/README.md | REFERENCE | en | ACTIVE | KEEP |
 | Tests/SPMConsumerFixtures/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | api-baseline/5.64.4/public_api.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | api-baseline/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
@@ -47,11 +48,14 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_HOST_MIGRATION_PACKET.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_P0_SECURITY_CONTRACT.md | REFERENCE | en | ACTIVE | KEEP |
 | docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RC_READINESS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RELEASE_POLICY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/ARCHITECTURE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
@@ -293,9 +297,6 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/customer-number-keyboard/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/customer-number-keyboard/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/customer-number-keyboard/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/data-encrypt/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/data-encrypt/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/data-encrypt/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/date/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/date/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/date/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -320,9 +321,6 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/filter-camera/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/filter-camera/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/filter-camera/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/flag/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/flag/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/flag/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/gcdweb-server/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/gcdweb-server/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/gcdweb-server/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -353,9 +351,6 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/i-os17-tips/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/i-os17-tips/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/i-os17-tips/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/iap/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/iap/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/iap/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/image-picker/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/image-picker/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/image-picker/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -419,18 +414,12 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/mxmetric-manager-kit/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/mxmetric-manager-kit/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/mxmetric-manager-kit/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/net-work/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/net-work/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/net-work/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/network-speed-test/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/network-speed-test/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/network-speed-test/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/nfckit/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/nfckit/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/nfckit/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/notification-banner/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/notification-banner/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/notification-banner/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/notification-permission/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/notification-permission/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/notification-permission/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -497,18 +486,12 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/poo-tools-customer-label/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-customer-label/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-customer-label/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/poo-tools-data-encrypt/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/poo-tools-data-encrypt/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/poo-tools-data-encrypt/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-debug/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-debug/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-debug/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-debugtracking-eyes/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-debugtracking-eyes/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-debugtracking-eyes/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/poo-tools-flag/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/poo-tools-flag/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/poo-tools-flag/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-guide/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-guide/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-guide/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -524,9 +507,6 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/poo-tools-hud/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-hud/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-hud/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/poo-tools-iap/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/poo-tools-iap/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/poo-tools-iap/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-image-editor/INTERACTION_AUDIT_20261112.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-image-editor/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-image-editor/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
@@ -573,18 +553,12 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/poo-tools-motion/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-motion/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-motion/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/poo-tools-net-work/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/poo-tools-net-work/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/poo-tools-net-work/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-network-speed-test/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-network-speed-test/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-network-speed-test/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-network/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-network/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-network/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/poo-tools-notification-banner/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/poo-tools-notification-banner/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/poo-tools-notification-banner/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/poo-tools-osskit-speech/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/poo-tools-osskit-speech/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/poo-tools-osskit-speech/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -1038,9 +1012,6 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | docs/modules/svga/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/svga/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/svga/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/tabbar/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/tabbar/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/tabbar/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/telephony/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/telephony/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/telephony/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -1164,6 +1135,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | report/current/spm_dependency_graph.md | GENERATED | en | GENERATED | KEEP |
 | report/data/DATA_ASSET_INVENTORY.md | GENERATED | en | GENERATED | KEEP |
 | report/docs/DOCUMENT_INVENTORY.md | GENERATED | en | GENERATED | KEEP |
+| report/docs/PT6_DOCS_PATH_MIGRATION.md | GENERATED | en | GENERATED | KEEP |
 | report/example/DEMO_COVERAGE.md | GENERATED | en | GENERATED | KEEP |
 | report/layout/PTLayout_SnapKit_6_Source_Diff.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |
 | report/layout/PTLayout_dependency_graph.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |

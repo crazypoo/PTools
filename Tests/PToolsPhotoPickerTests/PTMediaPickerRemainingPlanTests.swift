@@ -136,6 +136,32 @@ final class PTMediaPickerFeedbackRoutingTests: XCTestCase {
 }
 
 @MainActor
+final class PTMediaPickerOutcomeContractTests: XCTestCase {
+    func testOutcomeDerivesSuccessPartialAndFailureStates() {
+        XCTAssertEqual(PTMediaPickerOutcome(items: [], isOriginal: false).status, .success)
+        XCTAssertEqual(PTMediaPickerOutcome(items: [],
+                                            isOriginal: false,
+                                            failedAssetIndices: [0]).status, .failure)
+        XCTAssertEqual(PTMediaPickerOutcome(items: [],
+                                            isOriginal: false,
+                                            failedAssetIndices: [1],
+                                            status: .partial).status, .partial)
+    }
+
+    func testOutcomePreservesOperationIdentityAndCancellation() {
+        let operationID = UUID()
+        let outcome = PTMediaPickerOutcome(items: [],
+                                           isOriginal: true,
+                                           status: .cancelled,
+                                           operationID: operationID,
+                                           errorMessage: "cancelled")
+        XCTAssertEqual(outcome.status, .cancelled)
+        XCTAssertEqual(outcome.operationID, operationID)
+        XCTAssertEqual(outcome.errorMessage, "cancelled")
+    }
+}
+
+@MainActor
 final class PTMediaCollectionV2ConfigurationTests: XCTestCase {
     func testV2ContextCarriesTheStableRowIdentity() {
         let row = PTRows(ID: "media", diffId: "asset:1")

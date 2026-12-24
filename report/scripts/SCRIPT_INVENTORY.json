@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T14:03:27+08:00",
-  "generator": "Scripts/Docs/audit_docs.py",
+  "generated_at": "2026-12-23T18:00:13+08:00",
+  "generator": "Scripts/docs/audit_docs.py",
   "scripts": [
     {
       "action": "KEEP",
@@ -99,6 +99,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/build_spm_consumer_matrix.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/capture_pt6_p0_baseline.py",
       "status": "ACTIVE"
     },
     {
@@ -233,6 +242,33 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/generate_pt6_docs_path_migration.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_p0_status.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_v3_status.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/generate_spm_consumer_fixtures.py",
       "status": "ACTIVE"
     },
@@ -315,6 +351,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/quality_gate.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/run_pt6_p0_gates.py",
       "status": "ACTIVE"
     },
     {
@@ -458,7 +503,34 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/validate_pt6_consumer_negative_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/validate_pt6_consumer_release_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_docs_path_case.py",
       "status": "ACTIVE"
     },
     {
@@ -486,6 +558,15 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/validate_pt6_host_migration_packet.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_p0_contract.py",
       "status": "ACTIVE"
     },
     {
@@ -645,7 +726,7 @@
       "action": "KEEP",
       "canonical": true,
       "domain": "Docs",
-      "entrypoint": true,
+      "entrypoint": false,
       "language": "py",
       "path": "Scripts/Docs/audit_docs.py",
       "status": "ACTIVE"
@@ -1965,6 +2046,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "version": "6.0.0"
 }

@@ -1,7 +1,7 @@
 # PTools 文档导航
 
 当前版本来源于根目录 `VERSION`。文档、模块、脚本、数据资产和测试清单的唯一治理入口是
-[三语文档索引](index/README.zh-Hans.md) 与 `Scripts/Docs/audit_docs.py`。
+[三语文档索引](index/README.zh-Hans.md) 与 `Scripts/docs/audit_docs.py`。
 
 ## 使用者
 

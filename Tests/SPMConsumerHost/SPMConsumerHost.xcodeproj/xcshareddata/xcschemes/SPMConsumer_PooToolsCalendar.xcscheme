@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F883FFC5144A023E269D1739"
+               BlueprintIdentifier = "14D4B6B6CAFB7A6318D297BC"
                BuildableName = "SPMConsumer_PooToolsCalendar.app"
                BlueprintName = "SPMConsumer_PooToolsCalendar"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F883FFC5144A023E269D1739"
+            BlueprintIdentifier = "14D4B6B6CAFB7A6318D297BC"
             BuildableName = "SPMConsumer_PooToolsCalendar.app"
             BlueprintName = "SPMConsumer_PooToolsCalendar"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F883FFC5144A023E269D1739"
+            BlueprintIdentifier = "14D4B6B6CAFB7A6318D297BC"
             BuildableName = "SPMConsumer_PooToolsCalendar.app"
             BlueprintName = "SPMConsumer_PooToolsCalendar"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F883FFC5144A023E269D1739"
+            BlueprintIdentifier = "14D4B6B6CAFB7A6318D297BC"
             BuildableName = "SPMConsumer_PooToolsCalendar.app"
             BlueprintName = "SPMConsumer_PooToolsCalendar"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

@@ -1,0 +1,8 @@
+{
+  "paths": [
+    "docs/PT6/README.md",
+    "Docs/PT6/README.md",
+    "docs/modules/example/README.en.md"
+  ],
+  "expectedCollisionGroups": 1
+}

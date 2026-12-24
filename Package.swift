@@ -62,6 +62,10 @@ let package = Package(
         // Español: Publica el puente de respuestas basado solo en Foundation para que los consumidores de Network no dependan de un target interno.
         // 中文：公开仅依赖 Foundation 的响应桥接层，避免类型化 Network 调用方依赖内部 target。
         .library(name: "PToolsNetworkModelCore", targets: ["PToolsNetworkModelCore"]),
+        // English: Publish the shared Foundation/Security query boundary used by both keychain facades.
+        // Español: Publica el límite compartido Foundation/Security usado por ambas fachadas de Keychain.
+        // 中文：公开由两个 Keychain 门面共享的 Foundation/Security 查询边界。
+        .library(name: "PToolsSecurityCore", targets: ["PToolsSecurityCore"]),
         // English: Publish the Foundation-only font catalog so clients can use PTFont metadata without the UIKit umbrella.
         // Español: Publica el catálogo de fuentes basado solo en Foundation para usar metadatos PTFont sin el umbrella de UIKit.
         // 中文：公开仅依赖 Foundation 的字体目录，让调用方无需引入 UIKit umbrella 即可使用 PTFont 元数据。
@@ -1086,10 +1090,15 @@ let package = Package(
         // 中文：将类型化响应路径解码保持为 Foundation-only，让对应 XCTest 产品可以在 macOS 执行。
         .target(
             name: "PToolsNetworkModelCore",
-            dependencies: ["PToolsCore", "PToolsModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON"],
+            dependencies: ["PToolsCore", "PToolsModelCore"],
             path: "PooToolsSource",
             exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: ["NetWork/PTNetworkModelBridge.swift", "NetWork/PTNetworkResponseSelection.swift", "NetWorkModelCore/PTNetworkResponseSnapshot.swift"]
+        ),
+        .target(
+            name: "PToolsSecurityCore",
+            path: "PooToolsSource/PToolsSecurityCore",
+            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
         .target(
             name: "PooToolsNetwork",
@@ -1102,11 +1111,11 @@ let package = Package(
                 "Network+Download.swift", "Network+Logging.swift",
                 "Network+RequestPipeline.swift", "Network+TypedRequest.swift", "Network.swift",
                 "NetworkMetrics.swift", "NetworkSupport.swift", "NetworkTypes.swift",
-                "NetworkUploads.swift", "PTNetworkArchitecture.swift"
+                "NetworkUploads.swift", "PTNetworkArchitecture.swift", "PTNetworkLegacyAdapters.swift"
             ],
             swiftSettings: [.define("POOTOOLS_NETWORK")]
         ),
-        .target(name: "PooToolsSecurity", dependencies: [], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY")]),
+        .target(name: "PooToolsSecurity", dependencies: ["PToolsSecurityCore"], path: "PooToolsSource/Security", swiftSettings: [.define("POOTOOLS_SECURITY")]),
         .target(name: "PooToolsSearchBar", dependencies: ["ptools"], path: "PooToolsSource/SearchBar", swiftSettings: [.define("POOTOOLS_SEARCHBAR")]),
         .target(name: "PooToolsSearch", dependencies: ["ptools", "PToolsCore", "PooToolsSearchBar", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/Search", swiftSettings: [.define("POOTOOLS_SEARCH")]),
         .target(name: "PooToolsMediaViewer", dependencies: ["ptools", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsProgressBar", "PooToolsPageControl", "PooToolsLivePhoto", "SnapKit"], path: "PooToolsSource/MediaViewer", swiftSettings: [.define("POOTOOLS_MEDIAVIEWER")]),
@@ -1144,7 +1153,7 @@ let package = Package(
         .target(name: "PooToolsInstructions", dependencies: ["PToolsOverlay", "SnapKit"], path: "PooToolsSource/Instructions", swiftSettings: [.define("POOTOOLS_INSTRUCTIONS"), .enableUpcomingFeature("StrictConcurrency")]),
         .target(name: "PooToolsInput", dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PhoneNumberKit", "SnapKit"], path: "PooToolsSource/Input", swiftSettings: [.define("POOTOOLS_INPUT")]),
         .target(name: "PooToolsKeyboard", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Keyboard", swiftSettings: [.define("POOTOOLS_CUSTOMERNUMBERKEYWORD")]),
-        .target(name: "PooToolsKeyChain", dependencies: ["ptools"], path: "PooToolsSource/KeyChain", swiftSettings: [.define("POOTOOLS_KEYCHAIN")]),
+        .target(name: "PooToolsKeyChain", dependencies: ["ptools", "PToolsSecurityCore"], path: "PooToolsSource/KeyChain", swiftSettings: [.define("POOTOOLS_KEYCHAIN")]),
         .target(name: "PooToolsMotion", dependencies: ["ptools", "PTMotionPermission"], path: "PooToolsSource/Motion", swiftSettings: [.define("POOTOOLS_MOTION")]),
         .target(name: "PooToolsPhoneInfo", dependencies: [], path: "PooToolsSource/PhoneInfo", swiftSettings: [.define("POOTOOLS_PHONEINFO")]),
         .target(name: "PooToolsRateView", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/RateView", swiftSettings: [.define("POOTOOLS_RATE")]),
@@ -1344,6 +1353,17 @@ let package = Package(
             name: "PToolsDeviceTests",
             dependencies: ["PToolsDevice"],
             path: "Tests/PToolsDeviceTests"
+        ),
+        // English: Keep Keychain policy, OSStatus mapping, and CryptoKit vector checks
+        // deterministic and independent from UIKit/device-only biometric execution.
+        // Español: Mantiene deterministas las pruebas de política Keychain, mapeo OSStatus
+        // y vectores CryptoKit, separadas de UIKit y de la biometría exclusiva del dispositivo.
+        // 中文：将 Keychain 策略、OSStatus 映射和 CryptoKit 向量测试保持为确定性测试，
+        // 与 UIKit 及真机专属生物识别执行隔离。
+        .testTarget(
+            name: "PToolsSecurityTests",
+            dependencies: ["PooToolsSecurity"],
+            path: "Tests/PToolsSecurityTests"
         ),
         // English: Keep calendar, timezone, locale, parsing, and timestamp regressions isolated from UIKit targets.
         // Español: Mantiene aisladas las regresiones de calendario, zona horaria, región, análisis y timestamps de los objetivos UIKit.

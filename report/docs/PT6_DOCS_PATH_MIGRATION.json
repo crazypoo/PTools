@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "canonicalRoot": "docs/",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generatedAt": "2026-12-23T20:07:02+08:00",
+  "legacyIndexCount": 88,
+  "mappingCount": 88,
+  "conflictCount": 0,
+  "mappings": [
+    {
+      "source": "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md",
+      "destination": "docs/migration/YD1688_PTools_SPM_Parity_Plan.md",
+      "sourceSha256": "7c1f6b4bf76ae72c9691f97d62a05f4fea16e391545c76c21307bd85958a6dc0",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+      "destination": "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+      "sourceSha256": "ce9b86ae6ff71bf9779d7f70547dd0f989769d528ea99a8371f0c8a78a70b938",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_BASELINE.md",
+      "destination": "docs/PT6/PT6_BASELINE.md",
+      "sourceSha256": "febe75feb82fa6c5f8e3486f8eb5f95d03969925d32df4e705a81f468f5e06f8",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md",
+      "destination": "docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md",
+      "sourceSha256": "f31b9ebc6b962173be9e7be73582a7ffcc0fd1653762d9eaaa6518d9ad94d251",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
+      "sourceSha256": "a406b3daa362886b5b72c32619d9abe68cc2b870dfa03a77530043427c64f193",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_D01_AUDIT.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_D01_AUDIT.md",
+      "sourceSha256": "8e32b3af796cbc8420701b7a432deac1f2b03e529b19d2bc6532f5d0c9ffa8ca",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_D02_NAMING.md",
+      "sourceSha256": "d9835bd1f456f662509dde0f9a9cef025006cbabda4c04cfffa8412faebce90d",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md",
+      "sourceSha256": "8689af5a6fab9ebbdbf0302b71f32e9d3703a60ba6209dbab1d43c0a56001163",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md",
+      "sourceSha256": "d2e0ffd941842f70ef1c8ced80a8472ca98c320650d16b1e55b3e505b956bbc5",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DEPRECATED_D05_SCENE_OWNERSHIP.md",
+      "destination": "docs/PT6/PT6_DEPRECATED_D05_SCENE_OWNERSHIP.md",
+      "sourceSha256": "76768fefb4562fa68b7e26275352be436bd6d356ed91cc3ca8a359520b81322d",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md",
+      "destination": "docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md",
+      "sourceSha256": "3767430501cd82f3e0107bcfb1e5658d2251757ef5afe3b22f2ed8ee2b4580bd",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md",
+      "destination": "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md",
+      "sourceSha256": "b10cf53d6e899ae74774935d240795a9156ccb1ed9820e53c61bb1f2be3dd22d",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md",
+      "destination": "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md",
+      "sourceSha256": "072f10b13d578f76d9ba0818e0dc518374e668af0d1caa86a9b67dd1a1e9cca2",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
+      "destination": "docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
+      "sourceSha256": "12803b549a1cb60dc17786c8b0ac2bfd12a6b97daa869613ad6354c4a854380d",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md",
+      "destination": "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md",
+      "sourceSha256": "86f773b99f621d8ecf2fe07433bb168156c119129b2adc918f5c26beca8a885f",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_RC_READINESS.md",
+      "destination": "docs/PT6/PT6_RC_READINESS.md",
+      "sourceSha256": "bb5f3037fcd4530d635281260275a1dbc09b3b1d8c608ac318fa99f6d0c981fa",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_RELEASE_POLICY.md",
+      "destination": "docs/PT6/PT6_RELEASE_POLICY.md",
+      "sourceSha256": "88cd7bf6cbabeb2cc54674bd2846fd45ba81c00766d5d3f1c5d85e35838f60fb",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+      "destination": "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+      "sourceSha256": "65a1d81044b21b369c3b717ef74e47d673f1c4317dbe71ed5b2ffcd2b33dd5d7",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md",
+      "destination": "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md",
+      "sourceSha256": "26f02ecc70e6d9c9322b4fa31a317f27a99b6fc380e7372d07eac2a4351a6b52",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/acknowledgements-core/README.en.md",
+      "destination": "docs/modules/acknowledgements-core/README.en.md",
+      "sourceSha256": "71df855611b91bed68b8abadab70cd192942259ff843acf76162369aa8e473b1",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/acknowledgements-core/README.es.md",
+      "destination": "docs/modules/acknowledgements-core/README.es.md",
+      "sourceSha256": "43dabb6e858191409d88b09a212b2137dc50017024cf7317706964d1ee25ad98",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/acknowledgements-core/README.zh-Hans.md",
+      "destination": "docs/modules/acknowledgements-core/README.zh-Hans.md",
+      "sourceSha256": "06bc5b11cf28b8868717b4ebfd7fa2893cf036345ec84c0a952f09f221c332da",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/constraint-layout/README.en.md",
+      "destination": "docs/modules/constraint-layout/README.en.md",
+      "sourceSha256": "727f68428510f79463f9022856ef6a76272b622b663b53794b428e68cd3453f6",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/constraint-layout/README.es.md",
+      "destination": "docs/modules/constraint-layout/README.es.md",
+      "sourceSha256": "4de2d074033b24918d057f584384dfd7015ebb29296dee558c2fd1acdec40a4c",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/constraint-layout/README.zh-Hans.md",
+      "destination": "docs/modules/constraint-layout/README.zh-Hans.md",
+      "sourceSha256": "cd54c6d180f4cab3c868ba2a780c59ae0c117bd09e08410a80dc8d197639a624",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/debug-studio-bridge/README.en.md",
+      "destination": "docs/modules/debug-studio-bridge/README.en.md",
+      "sourceSha256": "89c37e0fd557ac103b3dfa3b2d9451f0f418f2c6cc7fd7cb09ea10c41bc29a4e",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/debug-studio-bridge/README.es.md",
+      "destination": "docs/modules/debug-studio-bridge/README.es.md",
+      "sourceSha256": "f675f15b3255b76085e3d9fbb7d00ba051487ff9e47b4bea7ffd6a5da893d3c7",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/debug-studio-bridge/README.zh-Hans.md",
+      "destination": "docs/modules/debug-studio-bridge/README.zh-Hans.md",
+      "sourceSha256": "639745339c5396e6488e3f925f55e63b7de374b43764f196507ae8fbcce36a55",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements-core/README.en.md",
+      "destination": "docs/modules/ptools-acknowledgements-core/README.en.md",
+      "sourceSha256": "24672b8b6625397a45422083c9bfa89a8586ed56277e4904e9fefa0e565dc460",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements-core/README.es.md",
+      "destination": "docs/modules/ptools-acknowledgements-core/README.es.md",
+      "sourceSha256": "300bc0e50615973d860260c321e6f196433884c6e1293d0d9d0d377cb0da5420",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-acknowledgements-core/README.zh-Hans.md",
+      "sourceSha256": "23a67a4174bbfc6bbec5f423d6b9b1aa9c842f2fb450f0203351b804f063db31",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements/README.en.md",
+      "destination": "docs/modules/ptools-acknowledgements/README.en.md",
+      "sourceSha256": "f82ddce4d327bd993ba7f4e2d80acc6415ccbbbd84e789e1df6ecd0ef0b20975",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements/README.es.md",
+      "destination": "docs/modules/ptools-acknowledgements/README.es.md",
+      "sourceSha256": "87068c1ac6e2215beb4c8f3d0678776b3ec64beb46fcd81fe21181f9f9c69719",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-acknowledgements/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-acknowledgements/README.zh-Hans.md",
+      "sourceSha256": "f8dfc0d2bb20e452a2640158473fbeb3c5f422efc5a1667a11a3dd4e4f00900a",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-constraint-layout/README.en.md",
+      "destination": "docs/modules/ptools-constraint-layout/README.en.md",
+      "sourceSha256": "6c8ae9ded59074ca4f6b0eeddfd9918f4a8d3f6fe63e3e6831cf1d41a19863c5",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-constraint-layout/README.es.md",
+      "destination": "docs/modules/ptools-constraint-layout/README.es.md",
+      "sourceSha256": "9162107d092a99b1edd142f3bdf523e94ecdda803f605ae904825b32bffa0ec0",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-constraint-layout/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-constraint-layout/README.zh-Hans.md",
+      "sourceSha256": "3b4ab640c94bd1dc10dd8e8a8d96dbd4d9c464f1fb1bb36455e53ead7a4cb8d7",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-console-core/README.en.md",
+      "sourceSha256": "fdbbfe3038b27e242dab4f6ad182be843fe6bc7fbbc22aa3587709ac89906d7c",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-console-core/README.es.md",
+      "sourceSha256": "51c0675ad47a971caaa66730e7e58cd442f2aa8e5b487535fc8bbc10ae27c145",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-console-core/README.zh-Hans.md",
+      "sourceSha256": "c5d6b29d490e1922df38d3a54f82b9a1b3a414233f3152525a59942101a4e3c5",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-ui/README.en.md",
+      "destination": "docs/modules/ptools-debug-console-ui/README.en.md",
+      "sourceSha256": "a5296d3bb5c4eef62dbee7fba9791a74aa8d86798582923315e4de9e587ee266",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-ui/README.es.md",
+      "destination": "docs/modules/ptools-debug-console-ui/README.es.md",
+      "sourceSha256": "f1562b469c8f48542e01ed7872139042177d9500bbc1fd01748af04966bbe5ff",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-console-ui/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-console-ui/README.zh-Hans.md",
+      "sourceSha256": "8f5c66dd9637c5bb8b1c87278504c669f247b42ce66ac84c1020db74d2ea91c8",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-core/README.en.md",
+      "sourceSha256": "06d3a6f38c4216ade6fb92ebaedca10b63eec4932e46cf3533decddd5723fafa",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-core/README.es.md",
+      "sourceSha256": "4de12ca1a6a0badafca7c8cd0e3da9b4dfff9df364a46ef8d510d8f5715e50e4",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-core/README.zh-Hans.md",
+      "sourceSha256": "0836d10e2b43758ea6a529628e80e229a28892bdb48cc3c6d026d74be89a6c03",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-inspector-core/README.en.md",
+      "sourceSha256": "1b9f241ea081abb7d75859e1c72f02ff68fdd3f944776226e969d23be8c472ca",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-inspector-core/README.es.md",
+      "sourceSha256": "202d53f46504b94bda2f9430f45cd2d9bc4284006f7f601d8a1f9db046aa0c85",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-inspector-core/README.zh-Hans.md",
+      "sourceSha256": "a5653d9f040c0e2077f4c0fb05a71110606c57faa73559f0d835d9b211cf0f48",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-legacy-ui/README.en.md",
+      "destination": "docs/modules/ptools-debug-inspector-legacy-ui/README.en.md",
+      "sourceSha256": "c73b4225e5ff0fe03ab663683cbe7da38c8c7ba248075422dcf4605ce6153f36",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-legacy-ui/README.es.md",
+      "destination": "docs/modules/ptools-debug-inspector-legacy-ui/README.es.md",
+      "sourceSha256": "bca311147352c1b0b6a5dbe1c4af725643e59f2c27b6d60bb481c9491243ecaf",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-legacy-ui/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-inspector-legacy-ui/README.zh-Hans.md",
+      "sourceSha256": "015987a85465e079d82bb99b94c7d374ff45aebaf433abf9a749292b168e8846",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-ui/README.en.md",
+      "destination": "docs/modules/ptools-debug-inspector-ui/README.en.md",
+      "sourceSha256": "dc87a44b13fa2f7abcab466c9629300e994a7e8981962cc3cdeb3e2558a2ed60",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-ui/README.es.md",
+      "destination": "docs/modules/ptools-debug-inspector-ui/README.es.md",
+      "sourceSha256": "c00939763f063e839d9dcdfccb5465d60693c2d305bccc910f1e02ce9bd1c8f9",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inspector-ui/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-inspector-ui/README.zh-Hans.md",
+      "sourceSha256": "820c19220da399fa0b5aff83f27a7264328883a8061fccda29333c596dc530e6",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inventory-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-inventory-core/README.en.md",
+      "sourceSha256": "17223bc356ecd1c0017634cfa376d40fc66b6df233a6295c8c601ae1182c4b51",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inventory-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-inventory-core/README.es.md",
+      "sourceSha256": "0b99a8b1d1498e776d6ae10250f522381c5b46d16760c4a7a4a3076d236d916e",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-inventory-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-inventory-core/README.zh-Hans.md",
+      "sourceSha256": "5c3ab3761daf0eac54c9a30b359a7078db11df3b4c70882ce05a23914437db0b",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-metrics-core/README.en.md",
+      "sourceSha256": "df716b425722d2eda35999cbddc50b0f1595f342f858a702be9b58765ccf019d",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-metrics-core/README.es.md",
+      "sourceSha256": "218719ce72ae98f751b5861f3929d450bf2b1e159811cd717d265daceeb65be6",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-metrics-core/README.zh-Hans.md",
+      "sourceSha256": "4441ce2c027f8d83f55975c1757c428dc155cbcfcd7b02eea2ae5f07def5d5c7",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-ui/README.en.md",
+      "destination": "docs/modules/ptools-debug-metrics-ui/README.en.md",
+      "sourceSha256": "7d80083bd5e1a1c91b2c85e233e0c2f39d9029124381b5cce5a42e44779b9132",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-ui/README.es.md",
+      "destination": "docs/modules/ptools-debug-metrics-ui/README.es.md",
+      "sourceSha256": "74d706aeb877b47498aa77f711a747f822e53ed9710a0e22e95fd75c14ba1f73",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-metrics-ui/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-metrics-ui/README.zh-Hans.md",
+      "sourceSha256": "bb3454490618d9bd78cecd2709459249dfd5e11f8e40209ea3c6e43fe7ad3250",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-network-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-network-core/README.en.md",
+      "sourceSha256": "acfb24b3293d2275baabee5512eb34e37eb0296373b7b5709d8b1718d092e78f",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-network-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-network-core/README.es.md",
+      "sourceSha256": "dcacbbd2e3ed1f2df71aef433861176808d3e27ba02852e2fc6d53e72832728c",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-network-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-network-core/README.zh-Hans.md",
+      "sourceSha256": "a22e8365dc4f536a575f46f9341347e2b3045ac23cfa91bc5896b8253edbc914",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-storage-core/README.en.md",
+      "destination": "docs/modules/ptools-debug-storage-core/README.en.md",
+      "sourceSha256": "285d5e400e4f0a7d4e5bfdafaac5238d5e2d12878f44b95ab976cf2b23f4f19c",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-storage-core/README.es.md",
+      "destination": "docs/modules/ptools-debug-storage-core/README.es.md",
+      "sourceSha256": "d707e9a915127187a5413449ef82a135671dbcd9d7c05a245cd8bb3772dbba85",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-storage-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-storage-core/README.zh-Hans.md",
+      "sourceSha256": "b772bb6e794cbe9c1b94b044e864ed69e5b48a983482a1082225bcdd4231bdd6",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-studio-bridge/README.en.md",
+      "destination": "docs/modules/ptools-debug-studio-bridge/README.en.md",
+      "sourceSha256": "af64a9d951b4b0a00df56979e1f812f4c31f4dc7f7d852edf54a574b9e101abd",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-studio-bridge/README.es.md",
+      "destination": "docs/modules/ptools-debug-studio-bridge/README.es.md",
+      "sourceSha256": "c8851a0b7b61c737d80a927e551050b4e0010517002d0943776b8a6a16b671f3",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-debug-studio-bridge/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-debug-studio-bridge/README.zh-Hans.md",
+      "sourceSha256": "459cf5e6c6ed95031bfc91ee7a7e14423ee4f1344f1f16045ec9580d199a5f56",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-font-catalog-core/README.en.md",
+      "destination": "docs/modules/ptools-font-catalog-core/README.en.md",
+      "sourceSha256": "5e5ab7a4b66a7349e67c68a98ce51a9537465f6e641dd2d262ca67929d7a0f36",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-font-catalog-core/README.es.md",
+      "destination": "docs/modules/ptools-font-catalog-core/README.es.md",
+      "sourceSha256": "dbb41edfa33eaae32b903745121abc4761c3c68e1588c4a5ae9efccd109f840b",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-font-catalog-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-font-catalog-core/README.zh-Hans.md",
+      "sourceSha256": "a6bdf0632e98845f1ff6a81cfa9e3c5aa5739f90e742fef8874169b933dfca48",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-network-model-core/README.en.md",
+      "destination": "docs/modules/ptools-network-model-core/README.en.md",
+      "sourceSha256": "27f32fc6505031bfd0dc1fddcbcf378d657fb851a7140b33cf7c7d050b5000ea",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-network-model-core/README.es.md",
+      "destination": "docs/modules/ptools-network-model-core/README.es.md",
+      "sourceSha256": "86426290bd2ec4280f0fbb44793513063e0baad06bda364e78ca75682cff849b",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-network-model-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-network-model-core/README.zh-Hans.md",
+      "sourceSha256": "03bb6c5b7d370fd3ec9d4208488debfbce393a7ee706bfa13392e9a4a3156d70",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-studio-protocol-core/README.en.md",
+      "destination": "docs/modules/ptools-studio-protocol-core/README.en.md",
+      "sourceSha256": "7e93c50ca644da9ed91553b243ae2b5517aaba3adee76245a70f0b8333fc178f",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-studio-protocol-core/README.es.md",
+      "destination": "docs/modules/ptools-studio-protocol-core/README.es.md",
+      "sourceSha256": "d0e36caefd156bb7cba07d02681d0aa75fce67dc767353dc30c5a7f3b914f178",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-studio-protocol-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-studio-protocol-core/README.zh-Hans.md",
+      "sourceSha256": "0099a2bc30388e5d16ab58fc48ba17c42b647d5c88152517ab20ab8fda3cdd10",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-variant-core/README.en.md",
+      "destination": "docs/modules/ptools-variant-core/README.en.md",
+      "sourceSha256": "3560aab71dbab72c74d7cdfbbaa6b54e443a8b4027a6dc5ec1d3ab45295c2edc",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-variant-core/README.es.md",
+      "destination": "docs/modules/ptools-variant-core/README.es.md",
+      "sourceSha256": "b7b1a3f401e74dba41130a62dd1d9a385657567399bf54d8c7635cc33459a4ba",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/ptools-variant-core/README.zh-Hans.md",
+      "destination": "docs/modules/ptools-variant-core/README.zh-Hans.md",
+      "sourceSha256": "143b546aafbe68c5482a7d577ca062a3cb3e336330cfad69d289e6f5192116c5",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/variant-core/README.en.md",
+      "destination": "docs/modules/variant-core/README.en.md",
+      "sourceSha256": "22d4bc4dd7b993dffb1fa24779d16f3333a27d2334c904c1504dc9cea3ba89ef",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/variant-core/README.es.md",
+      "destination": "docs/modules/variant-core/README.es.md",
+      "sourceSha256": "440627b426c0179902e069b3c4c6fe76c49cc5228ba260151c531eaee995dc30",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    },
+    {
+      "source": "Docs/modules/variant-core/README.zh-Hans.md",
+      "destination": "docs/modules/variant-core/README.zh-Hans.md",
+      "sourceSha256": "4f4abb826939229ad2b266115f79ec1eaad6b06dd6aafeb7965e0f4ec3b3e8fd",
+      "destinationSha256": null,
+      "sameContent": null,
+      "action": "add_lowercase"
+    }
+  ],
+  "conflicts": [],
+  "note": "A case-insensitive checkout may expose Docs/ and docs/ as one directory; Git index paths still require a case-only rename on a case-sensitive checkout."
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-P1-001..060",
+  "generatedAt": "2026-12-23T22:39:44+08:00",
+  "environment": {
+    "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+    "branch": "master",
+    "version": "6.0.0",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3) Target: arm64-apple-macosx27.4.0 swift-driver version: 1.168.6",
+    "xcode": "Xcode 27.3 Build version 27C47",
+    "iosSimulatorSDK": "27.3",
+    "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+  },
+  "gates": [
+    {
+      "id": "p1_contract",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_p1_contract.py"
+      ],
+      "startedAt": "2026-12-23T22:39:43+08:00",
+      "endedAt": "2026-12-23T22:39:43+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/p1_contract.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "p1_boundaries",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:47+08:00",
+      "endedAt": "2026-12-23T22:32:47+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/p1_boundaries.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "architecture_closure",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_architecture_closure.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:47+08:00",
+      "endedAt": "2026-12-23T22:32:50+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/architecture_closure.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "standalone_modules",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_standalone_modules.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:50+08:00",
+      "endedAt": "2026-12-23T22:32:52+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/standalone_modules.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "dependency_supply_chain",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_dependency_supply_chain.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:52+08:00",
+      "endedAt": "2026-12-23T22:32:52+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/dependency_supply_chain.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "performance_registry",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_performance_registry.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:52+08:00",
+      "endedAt": "2026-12-23T22:32:52+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/performance_registry.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "public_api_intent",
+      "command": [
+        "bash",
+        "Scripts/validate_p1_public_api_intent.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:52+08:00",
+      "endedAt": "2026-12-23T22:32:52+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/public_api_intent.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "architecture_evidence",
+      "command": [
+        "python3",
+        "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+      ],
+      "startedAt": "2026-12-23T22:32:52+08:00",
+      "endedAt": "2026-12-23T22:32:52+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/architecture_evidence.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "package_dump",
+      "command": [
+        "bash",
+        "-lc",
+        "source Scripts/CI/pt6_swiftpm_env.sh && pt6_swift_package dump-package >/dev/null"
+      ],
+      "startedAt": "2026-12-23T22:32:52+08:00",
+      "endedAt": "2026-12-23T22:32:54+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/package_dump.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "ios_target_builds",
+      "command": [
+        "bash",
+        "Scripts/CI/validate_p1_ios_targets.sh"
+      ],
+      "startedAt": "2026-12-23T22:32:54+08:00",
+      "endedAt": "2026-12-23T22:35:04+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/ios_target_builds.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "network_tests",
+      "command": [
+        "bash",
+        "-lc",
+        "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTNetworkQualityTests --enable-xctest --disable-swift-testing --no-parallel"
+      ],
+      "startedAt": "2026-12-23T22:35:04+08:00",
+      "endedAt": "2026-12-23T22:35:35+08:00",
+      "exitCode": 1,
+      "status": "blocked_env",
+      "log": "report/pt6-p1/gates/network_tests.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "security_tests",
+      "command": [
+        "bash",
+        "Scripts/CI/run_pt6_p1_security_xctest.sh"
+      ],
+      "startedAt": "2026-12-23T22:35:35+08:00",
+      "endedAt": "2026-12-23T22:35:48+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/security_tests.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "photo_picker_tests",
+      "command": [
+        "bash",
+        "-lc",
+        "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTMediaPickerOutcomeContractTests --enable-xctest --disable-swift-testing --no-parallel"
+      ],
+      "startedAt": "2026-12-23T22:35:48+08:00",
+      "endedAt": "2026-12-23T22:36:08+08:00",
+      "exitCode": 1,
+      "status": "blocked_env",
+      "log": "report/pt6-p1/gates/photo_picker_tests.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    },
+    {
+      "id": "git_diff_check",
+      "command": [
+        "bash",
+        "-lc",
+        "git diff --check"
+      ],
+      "startedAt": "2026-12-23T22:39:43+08:00",
+      "endedAt": "2026-12-23T22:39:44+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p1/gates/git_diff_check.log",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58"
+    }
+  ],
+  "summary": {
+    "pass": 12,
+    "fail": 0,
+    "blocked_env": 2
+  }
+}

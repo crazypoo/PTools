@@ -19,7 +19,7 @@
         "Scripts/CI/check_p1_advanced_modules.sh",
         "Scripts/CI/check_p2_modern_modules.sh",
         "Scripts/CI/check_popovers_removed.sh",
-        "Scripts/Docs/audit_docs.py",
+        "Scripts/docs/audit_docs.py",
         "Scripts/Governance/audit_repository.py",
         "Scripts/Migration/cleanup_example_source_membership.rb",
         "Scripts/validate_514_network_security.sh",
@@ -118,7 +118,7 @@
       "category": "CI",
       "consumers": [
         ".github/workflows/ptools-governance.yml",
-        "Scripts/Docs/audit_docs.py",
+        "Scripts/docs/audit_docs.py",
         "docs/_meta/scripts.yml",
         "docs/guides/PTOOLS_5_56_2_CLOSURE.md",
         "docs/maintainers/TEST_GOVERNANCE.md",
@@ -516,7 +516,7 @@
       "entrypoint": false,
       "language": "py",
       "owner": "PTools maintainers",
-      "path": "Scripts/Docs/apply_cleanup.py",
+      "path": "Scripts/docs/apply_cleanup.py",
       "purpose": "repository automation",
       "replacement": "",
       "status": "ACTIVE"
@@ -549,7 +549,7 @@
       "entrypoint": false,
       "language": "py",
       "owner": "PTools maintainers",
-      "path": "Scripts/Docs/audit_docs.py",
+      "path": "Scripts/docs/audit_docs.py",
       "purpose": "repository automation",
       "replacement": "",
       "status": "ACTIVE"
@@ -579,7 +579,7 @@
       "calledByOtherScripts": true,
       "category": "Governance",
       "consumers": [
-        "Scripts/Docs/audit_docs.py",
+        "Scripts/docs/audit_docs.py",
         "Scripts/ptools.py",
         "Scripts/registry.yml",
         "docs/_meta/cleanup.yml",
@@ -815,7 +815,7 @@
       "calledByOtherScripts": true,
       "category": "Scripts",
       "consumers": [
-        "Scripts/Docs/audit_docs.py",
+        "Scripts/docs/audit_docs.py",
         "Scripts/Governance/audit_repository.py",
         "Scripts/registry.yml",
         "docs/_meta/scripts.yml",

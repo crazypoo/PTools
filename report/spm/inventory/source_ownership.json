@@ -4549,6 +4549,9 @@
     "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift": [
       "PToolsScrollBannerTests"
     ],
+    "Tests/PToolsSecurityTests/PTSecurityTests.swift": [
+      "PToolsSecurityTests"
+    ],
     "Tests/PToolsSocketKitTests/PTWebSocketContractTests.swift": [
       "PToolsSocketKitTests"
     ],
@@ -4619,5 +4622,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1539
+  "source_count": 1540
 }

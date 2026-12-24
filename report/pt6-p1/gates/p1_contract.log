@@ -1,0 +1,2 @@
+PASS [PT6_P1_CONTRACT] version=6.0.0 typed-network-core=isolated photo-picker=instance-scoped security=shared-query-core debug-pods=Debug-only
+NOTE: simulator, Archive, permission prompts and real-device validation remain with Jax

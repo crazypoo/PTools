@@ -30,7 +30,7 @@ On Mac/Xcode:
 - Inspector screenshot, highlight, layout counts, edit/undo, privacy redaction; Console/Storage/Metrics read-only snapshots
 - 100/500/1000 flows and views, live scope/search churn, 30-minute host idle + heavy CPU/memory using Instruments; compare against pre-patch baseline
 
-The Mac companion provides `Docs/Studio_PR55_Release_Evidence.template.json`
+The Mac companion provides `docs/Studio_PR55_Release_Evidence.template.json`
 and `Scripts/verify-pr55-release-evidence.py`. The template intentionally
 starts with **not_run** for every required gate. An approval claim requires
 replacing the template with actual evidence and running the verifier **without**

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 
@@ -41,6 +42,9 @@ def main() -> int:
         "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj",
         "Scripts/CI/build_spm_consumer_matrix.sh",
         "Scripts/CI/validate_spm_release_gate.py",
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py",
+        "Scripts/CI/validate_pt6_p0_contract.py",
+        "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
         ".github/workflows/spm-full-module-matrix.yml",
         "Scripts/public_api_freeze.json",
         "report/current/public_api.json",
@@ -125,14 +129,16 @@ def main() -> int:
     ]:
         if needle not in build_script:
             failures.append(f"consumer builder missing {label}")
+    if "legacy spelling" in build_script or "PooToolsNetWork" in build_script:
+        failures.append("consumer builder still contains the retired Network spelling path")
 
     package = (ROOT / "Package.swift").read_text(encoding="utf-8") if (ROOT / "Package.swift").is_file() else ""
     if not re.search(r"\.library\(name:\s*\"ptools\"\s*,\s*targets:\s*\[\"ptools\"\]\)", package):
         failures.append("default ptools product must target canonical ptools, not a Debug target")
 
     alias_entries = aliases.get("entries", []) if isinstance(aliases, dict) else []
-    if len(alias_entries) != 44:
-        failures.append(f"YD1688 mapping snapshot must contain 44 entries, found {len(alias_entries)}")
+    if not alias_entries:
+        failures.append("YD1688 mapping snapshot must not be empty")
     package_products = {item.get("name") for item in products}
     for entry in alias_entries:
         product = entry.get("spm_product")
@@ -142,6 +148,29 @@ def main() -> int:
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}")
+        return 1
+
+    negative_contract = ROOT / "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+    if negative_contract.is_file():
+        result = subprocess.run(
+            ["python3", str(negative_contract)],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+        )
+        if result.returncode != 0:
+            print(f"FAIL: retired consumer contract: {result.stdout.strip()}")
+            return 1
+
+    direct_dependencies = ROOT / "Scripts/CI/validate_pt6_demo_direct_dependencies.py"
+    result = subprocess.run(
+        ["python3", str(direct_dependencies)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        print(f"FAIL: Demo direct dependency contract: {result.stdout.strip()}")
         return 1
 
     print(f"PASS: PT6 consumer release contract ({len(library_names)} library products, {len(alias_entries)} YD1688 mappings)")

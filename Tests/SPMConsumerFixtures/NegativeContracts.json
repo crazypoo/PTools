@@ -1,0 +1,13 @@
+{
+  "normalBuild": false,
+  "purpose": "Retired PT6 product/import spellings are negative contracts and must never be generated into the normal consumer host.",
+  "retiredProducts": [
+    "PooToolsNetWork",
+    "PooTools",
+    "PooToolsDataEncrypt"
+  ],
+  "canonicalProducts": {
+    "network": "PooToolsNetwork",
+    "security": "PooToolsSecurity"
+  }
+}

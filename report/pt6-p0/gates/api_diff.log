@@ -1,0 +1,2 @@
+PASS: PT6 public API diff contract (declarations=13693, approved_removals=9)
+NOTE: this records the approval boundary; a release comparison still requires the exact release baseline and generated diff

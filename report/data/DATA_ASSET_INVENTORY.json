@@ -129,6 +129,33 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-p0-baseline.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-p0-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-v3-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
@@ -1869,7 +1896,25 @@
       "format": "json",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
+      "path": "Tests/Fixtures/PT6DocsPathCase/expected.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
       "path": "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Tests/SPMConsumerFixtures/NegativeContracts.json",
       "source_of_truth": true
     },
     {
@@ -2328,6 +2373,15 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/docs/PT6_DOCS_PATH_MIGRATION.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/example/DEMO_COVERAGE.json",
       "source_of_truth": false
     },
@@ -2419,6 +2473,15 @@
       "generated": true,
       "kind": "REPORT",
       "path": "report/pt6-close/PT6_CLOSE_AUDIT.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6-p0/gates/index.json",
       "source_of_truth": false
     },
     {
@@ -2557,8 +2620,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-23T14:03:27+08:00",
-  "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "generated_at": "2026-12-23T18:00:13+08:00",
+  "generator": "Scripts/docs/audit_docs.py",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "version": "6.0.0"
 }

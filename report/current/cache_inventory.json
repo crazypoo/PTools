@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_cache_inventory.rb",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "generated_at": "2026-12-23T09:47:11Z",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generated_at": "2026-12-23T14:38:37Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
@@ -1122,31 +1122,31 @@
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1209,
+      "line": 1212,
       "kind": "disk or custom cache",
       "text": "message: \"Save to cache failed\","
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1212,
+      "line": 1215,
       "kind": "disk or custom cache",
       "text": "PTAlertTipsViewController.tipsAlertShow(title: \"Error\", subtitle: \"Save to cache failed\", icon: .Error)"
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1220,
+      "line": 1223,
       "kind": "disk or custom cache",
       "text": "// English: Remove the exported cache file after PhotoKit has finished reading it."
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1260,
+      "line": 1263,
       "kind": "disk or custom cache",
       "text": "// MARK: - Cache Helper"
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1274,
+      "line": 1277,
       "kind": "disk or custom cache",
       "text": "PTNSLogConsole(\"Video cache export failed: \\(String(describing: error))\")"
     },
@@ -1195,11 +1195,11 @@
   ],
   "bounded_memory_caches": 27,
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:47:11Z",
+  "generatedAt": "2026-12-23T14:38:37Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_cache_inventory.rb",
-  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
+  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
 }

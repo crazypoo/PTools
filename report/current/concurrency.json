@@ -2,12 +2,13 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "generated_at": "2026-12-23T09:47:11Z",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generated_at": "2026-12-23T14:38:37Z",
   "counts": {
     "main_queue_async": 24,
     "task_detached": 41,
-    "unchecked_sendable": 53
+    "unchecked_sendable": 54,
+    "nonisolated_unsafe": 1
   },
   "locations": [
     {
@@ -372,6 +373,12 @@
     },
     {
       "rule": "unchecked_sendable",
+      "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
+      "line": 41,
+      "text": "public final class PTKeychainService: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
       "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
       "line": 24,
       "text": "private final class AVContext: @unchecked Sendable {"
@@ -607,7 +614,7 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 342,
+      "line": 364,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: workItem)"
     },
     {
@@ -633,6 +640,12 @@
       "path": "PooToolsSource/ScreenShot/UIWindow+PTSnapShot.swift",
       "line": 34,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in"
+    },
+    {
+      "rule": "nonisolated_unsafe",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 130,
+      "text": "nonisolated(unsafe) static var keychainClient: any PTSecurityKeychainClient = PTSecuritySystemKeychainClient()"
     },
     {
       "rule": "unchecked_sendable",
@@ -720,11 +733,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:47:11Z",
+  "generatedAt": "2026-12-23T14:38:37Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_concurrency.rb",
-  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
+  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
 }

@@ -164,7 +164,7 @@ def data_inventory() -> list[dict[str, Any]]:
                 "category": kind.lower(),
                 "owner": "PTools maintainers",
                 "sourceOfTruth": kind == "SOURCE_OF_TRUTH",
-                "generatedBy": "Scripts/Docs/audit_docs.py" if kind == "REPORT" else "",
+                "generatedBy": "Scripts/docs/audit_docs.py" if kind == "REPORT" else "",
                 "consumedBy": consumers(rel, {rel}),
                 "duplicateScore": 1.0 if duplicate else 0.0,
                 "recordCount": None,
@@ -347,7 +347,7 @@ def check() -> int:
     data_registry = read_text(ROOT / "Data/registry.yml")
     test_registry = read_text(ROOT / "Tests/registry.yml")
     registry_failures = []
-    for path in ("Scripts/Docs/audit_docs.py", "Scripts/Governance/audit_repository.py", "Scripts/ptools.py"):
+    for path in ("Scripts/docs/audit_docs.py", "Scripts/Governance/audit_repository.py", "Scripts/ptools.py"):
         if path not in script_registry:
             registry_failures.append(f"script registry missing {path}")
     for path in ("docs/_meta/modules.yml", "Package.resolved", "Podfile.lock"):

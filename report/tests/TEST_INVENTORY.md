@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/Docs/audit_docs.py
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
-Generated at: 2026-12-23T14:03:27+08:00 -->
+Generator: Scripts/docs/audit_docs.py
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Generated at: 2026-12-23T18:00:13+08:00 -->
 # Test Inventory
 
 - Version: `6.0.0`
-- Records: `39`
+- Records: `40`
 
 | target | path | level | file_count | canonical | action |
 | --- | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ Generated at: 2026-12-23T14:03:27+08:00 -->
 | PToolsPlatformTests | Tests/PToolsPlatformTests | CONTRACT | 1 | True | KEEP |
 | PToolsRichTextTests | Tests/PToolsRichTextTests | CONTRACT | 5 | True | KEEP |
 | PToolsScrollBannerTests | Tests/PToolsScrollBannerTests | CONTRACT | 1 | True | KEEP |
+| PToolsSecurityTests | Tests/PToolsSecurityTests | CONTRACT | 1 | True | KEEP |
 | PToolsSocketKitTests | Tests/PToolsSocketKitTests | CONTRACT | 1 | True | KEEP |
 | PToolsStudioProtocolCoreTests | Tests/PToolsStudioProtocolCoreTests | CONTRACT | 2 | True | KEEP |
 | PToolsSymbolsTests | Tests/PToolsSymbolsTests | CONTRACT | 1 | True | KEEP |

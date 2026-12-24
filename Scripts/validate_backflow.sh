@@ -17,15 +17,15 @@ require_file() {
 }
 
 for file in \
-  Docs/Backflow202612/ContractManifest.md \
-  Docs/Backflow202612/PublicAPIManifest.md \
-  Docs/Backflow202612/CompatibilityMatrix.md \
-  Docs/Backflow202612/Progress.md \
-  Docs/Backflow202612/ReleaseCandidate.md \
-  Docs/Backflow202612/V2_1_ContractManifest.md \
-  Docs/Backflow202612/V2_1_PublicAPIManifest.md \
-  Docs/Backflow202612/V2_1_Progress.md \
-  Docs/Backflow202612/V2_1_ReleaseCandidate.md \
+  docs/Backflow202612/ContractManifest.md \
+  docs/Backflow202612/PublicAPIManifest.md \
+  docs/Backflow202612/CompatibilityMatrix.md \
+  docs/Backflow202612/Progress.md \
+  docs/Backflow202612/ReleaseCandidate.md \
+  docs/Backflow202612/V2_1_ContractManifest.md \
+  docs/Backflow202612/V2_1_PublicAPIManifest.md \
+  docs/Backflow202612/V2_1_Progress.md \
+  docs/Backflow202612/V2_1_ReleaseCandidate.md \
   PooToolsSource/PToolsCore/PTSessionScope.swift \
   PooToolsSource/PToolsCore/PTTimeScheduler.swift \
   PooToolsSource/PToolsCore/PTAsyncUtilities.swift \

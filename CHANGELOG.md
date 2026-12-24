@@ -2,12 +2,12 @@
 
 ## Unreleased
 
-- `6.0.0`：PT6-V3-001～060 正在收口 canonical SwiftPM 产品、Demo 直连模块和 6.0 旧入口移除；真机/宿主验证仍由 Jax 执行。
+- `6.0.0`：开始执行 PT6-P0-001～040 发布收尾；补齐基线 digest、大小写文档门禁、PooToolsNetwork consumer 契约、Demo 直接依赖审计、PTSecurity 策略冲突测试和证据驱动状态台账。独立 consumer/build、Archive、真机和正式 tag 仍由 Jax 决定，`not_run`/`blocked` 不会被当作通过。
 
 - `6.0.0-dev`：PT6-CLOSE 正在收口 SwiftPM-only 主线；PTools Podspec、PTools CocoaPods 声明和 CocoaPods 专用构建门禁不再作为当前交付入口。Demo 仍可使用其余第三方 Pods。
 
 - PT6-141～170 已建立 SwiftPM 6.0 的隐私 manifest ownership、Required Reason API 证据、Debug/Web 脱敏边界、product/import/migration matrix、Example host boundary、Demo registry 和完整文档静态 gate。`PToolsDevice` 现在携带 target-local `PrivacyInfo.xcprivacy`；DiskSpace 统一使用实际源码对应的 `85F4.1`。iOS consumer build、Archive、真机和正式 tag 仍需在 F 阶段完成，未提前标记为通过。
-- PTools 公共能力反哺阶段 4：新增 Foundation-only 的会话、可注入时间调度、异步作用域、SingleFlight、事件去重、动效策略、状态恢复、资源预算和列表绑定协调器；新增 typed `PTKeychainService`，保留 `PTKeyChain` 兼容入口。完整契约、兼容矩阵、50 项进度和 Release Candidate 记录见 `Docs/Backflow202612/`。本轮不改版本号、不创建 6.0 tag；PToolsCore、PooToolsCoreTests、PooToolsKeyChain 目标及 CocoaPods Example Debug/Release Simulator 构建已通过，SwiftPM 全量测试仍受既有 macOS UIKit feature target 阻断。
+- PTools 公共能力反哺阶段 4：新增 Foundation-only 的会话、可注入时间调度、异步作用域、SingleFlight、事件去重、动效策略、状态恢复、资源预算和列表绑定协调器；新增 typed `PTKeychainService`，保留 `PTKeyChain` 兼容入口。完整契约、兼容矩阵、50 项进度和 Release Candidate 记录见 `docs/Backflow202612/`。本轮不改版本号、不创建 6.0 tag；PToolsCore、PooToolsCoreTests、PooToolsKeyChain 目标及 CocoaPods Example Debug/Release Simulator 构建已通过，SwiftPM 全量测试仍受既有 macOS UIKit feature target 阻断。
 - PToolsBluetooth：新增蓝牙系统状态、可抛错扫描、协商写长度、无响应写背压、确认式通知订阅及连接代际隔离；超时/取消按请求 token 隔离并在回调无法归属时关闭连接。保留旧公开入口。新增 PTDeviceMotionSession 手机轻姿态采样、零点校准及独立生命周期。真机与宿主验收见 `docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md`。
 
 版本唯一来源为根目录 `VERSION`；外部依赖构建阻断解决并完成宿主回归后再创建正式 tag。
@@ -418,7 +418,7 @@
 
 ## 5.56.1 — 2026-09-28
 
-- 建立 `Scripts/Docs/audit_docs.py` 统一盘点文档、模块、脚本、JSON/YAML 数据资产和测试 target。
+- 建立 `Scripts/docs/audit_docs.py` 统一盘点文档、模块、脚本、JSON/YAML 数据资产和测试 target。
 - 新增 canonical module/script/data/test registry、三语文档索引、模块使用指南和生成报告，来源对齐 `Package.swift` 与 `PooTools.podspec`。
 - 增加 ACTIVE / ARCHIVED / GENERATED / DELETED 生命周期规则、术语表、provenance、测试执行分层和 GitHub Governance workflow。
 - 版本事实推进到 `5.56.1`；不复制历史计划，不修改第三方源码，正式 tag 仍需完成完整宿主与真机验收。

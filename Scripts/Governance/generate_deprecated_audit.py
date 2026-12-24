@@ -19,7 +19,7 @@ REMOVAL = ROOT / "Scripts/deprecated_6_removal_manifest.json"
 FREEZE = ROOT / "Scripts/deprecated_6_freeze_manifest.json"
 NAMING = ROOT / "Scripts/naming_debt_registry.json"
 OUTPUT = ROOT / "Scripts/deprecated_6_authoritative_ledger.json"
-REPORT = ROOT / "Docs/PT6/PT6_DEPRECATED_D01_AUDIT.md"
+REPORT = ROOT / "docs/PT6/PT6_DEPRECATED_D01_AUDIT.md"
 
 LEGACY_DECLARATIONS = {
     "gobal_drop": "drop",
@@ -99,7 +99,7 @@ def build_file_index() -> dict[str, list[tuple[Path, str]]]:
                 relative = candidate.relative_to(ROOT).as_posix() if candidate.is_absolute() and candidate.exists() else ""
                 if relative in {
                     "Scripts/deprecated_6_authoritative_ledger.json",
-                    "Docs/PT6/PT6_DEPRECATED_D01_AUDIT.md",
+                    "docs/PT6/PT6_DEPRECATED_D01_AUDIT.md",
                     "Scripts/Governance/generate_deprecated_audit.py",
                     "Scripts/Governance/validate_deprecated_audit.py",
                 }:

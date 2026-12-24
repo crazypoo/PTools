@@ -19,6 +19,8 @@ from pt6_swiftpm import swift_package_command
 
 
 def safe_name(value: str) -> str:
+    # Keep the dump-package spelling, including internal capitals. This is a
+    # filesystem-safe projection only; it is never a case-normalized product ID.
     return re.sub(r"[^A-Za-z0-9_]", "_", value)
 
 
@@ -88,6 +90,8 @@ def main() -> int:
             shutil.rmtree(stale_dir)
     index: list[dict] = []
     for product in products:
+        if product["name"] == "PooToolsNetWork":
+            raise ValueError("retired product spelling PooToolsNetWork must not be generated")
         kind = product_kind(product)
         modules = module_names(product) if kind == "library" else []
         safe = safe_name(product["name"])

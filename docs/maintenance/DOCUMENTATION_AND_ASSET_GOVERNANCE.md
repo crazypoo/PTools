@@ -2,11 +2,11 @@
 
 ## English
 
-`Scripts/Docs/audit_docs.py` is the canonical local entry point for documentation, module, script, data-asset, and test inventories. `VERSION` is resolved through `product_version_source: repository:VERSION`; long-lived module guides do not copy the current number.
+`Scripts/docs/audit_docs.py` is the canonical local entry point for documentation, module, script, data-asset, and test inventories. `VERSION` is resolved through `product_version_source: repository:VERSION`; long-lived module guides do not copy the current number.
 
 ```bash
-python3 Scripts/Docs/audit_docs.py --write-all
-python3 Scripts/Docs/audit_docs.py --check
+python3 Scripts/docs/audit_docs.py --write-all
+python3 Scripts/docs/audit_docs.py --check
 python3 Scripts/ptools.py repo audit
 python3 Scripts/ptools.py repo duplicates
 python3 Scripts/ptools.py tests audit
@@ -18,7 +18,7 @@ English is the canonical technical source. Chinese and Spanish module guides sha
 
 ## 简体中文
 
-`Scripts/Docs/audit_docs.py` 是文档、模块、脚本、数据资产和测试清单的唯一本地治理入口。
+`Scripts/docs/audit_docs.py` 是文档、模块、脚本、数据资产和测试清单的唯一本地治理入口。
 
 执行 `--write-all` 生成 registry、三语模块指南和报告，执行 `--check` 校验 manifest 漂移、三语文件完整性、链接、版本来源和生成资产。Demo 覆盖率由 `Data/demo-registry.yml` 与 `Scripts/Example/validate_demo_coverage.py` 独立校验。历史计划只有在盘点和决策提炼后才进入 `docs/archive/`，禁止为了减少文件数量直接删除。
 
@@ -26,7 +26,7 @@ English is the canonical technical source. Chinese and Spanish module guides sha
 
 ## Español
 
-`Scripts/Docs/audit_docs.py` es la entrada canónica local para los inventarios de documentación, módulos, scripts, datos y tests.
+`Scripts/docs/audit_docs.py` es la entrada canónica local para los inventarios de documentación, módulos, scripts, datos y tests.
 
 English es la fuente técnica canónica; las guías en chino y español mantienen la misma estructura. `VERSION` es la única fuente de la versión actual y los README guardan su referencia, no el número resuelto. Los informes y guías generados no se editan manualmente: se modifica el registro o el generador.
 

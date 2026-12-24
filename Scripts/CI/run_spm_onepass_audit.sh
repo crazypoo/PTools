@@ -29,9 +29,17 @@ version="$(tr -d '[:space:]' < VERSION)"
 {
   echo "version=$version"
   echo "sha=$(git rev-parse HEAD 2>/dev/null || printf working-tree)"
-  xcodebuild -version | sed 's/^/xcode=/'
+  if command -v xcodebuild >/dev/null 2>&1; then
+    xcodebuild -version | sed 's/^/xcode=/'
+  else
+    echo "xcode=unavailable"
+  fi
   echo "swift=$(swift --version | head -1)"
-  echo "ios_simulator_sdk=$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || printf unknown)"
+  if command -v xcrun >/dev/null 2>&1; then
+    echo "ios_simulator_sdk=$(xcrun --sdk iphonesimulator --show-sdk-version 2>/dev/null || printf unknown)"
+  else
+    echo "ios_simulator_sdk=unavailable"
+  fi
   echo "host=$(uname -a)"
 } > "$onepass/environment.txt"
 

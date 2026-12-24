@@ -39,16 +39,16 @@
 
 ## 已新增或修订的证据
 
-- `Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md`
-- `Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`
-- `Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md`
+- `docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md`
+- `docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`
+- `docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md`
 - `Scripts/CI/validate_pt6_privacy_contract.py`
 - `Scripts/CI/validate_pt6_documentation_gate.py`
 - `PToolsSource/PToolsDevice/PrivacyInfo.xcprivacy`
 - `Package.swift` / `PooTools.podspec` 的 PToolsDevice resource ownership
 - `PooTools/PooTools-Info.plist` 的 empty ATS exception block 移除
 
-既有 `Docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md`、`Docs/Migration/MIGRATION_6.md`、README、CHANGELOG、ROADMAP 和阶段台账同步加入 6.0 SwiftPM 主线规则。
+既有 `docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md`、`docs/migration/MIGRATION_6.md`、README、CHANGELOG、ROADMAP 和阶段台账同步加入 6.0 SwiftPM 主线规则。
 
 ## Gate 结果
 
@@ -68,7 +68,7 @@ python3 Scripts/Example/validate_demo_coverage.py --check
 当前基线的完整文档审计：
 
 ```sh
-python3 Scripts/Docs/audit_docs.py --check
+python3 Scripts/docs/audit_docs.py --check
 ```
 
 当前结果为 `PASS: documentation governance (281 module entries, 1168 documents)`。本阶段已用 canonical generator 重建 registry、三语模块指南、文档/脚本/数据/测试 inventories，并保留原有模块专属 API 说明，避免生成过程丢失既有迁移事实。

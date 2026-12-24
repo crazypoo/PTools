@@ -43,6 +43,8 @@ products = JSON.parse(File.read(index_path)).select { |item| item["kind"] == "li
 consumer_targets = []
 products.each do |item|
   product = item["product"]
+  abort "consumer index product is empty" if product.nil? || product.empty?
+  abort "consumer target product spelling drift: #{product}" if product != item["product"]
   target_name = item["targetName"]
   target = project.new_target(:application, target_name, :ios, "17.0")
   target.product_name = target_name

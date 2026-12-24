@@ -64600,132 +64600,132 @@
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
       "line": 9,
-      "declaration": "public enum PTSecurityError: Error, LocalizedError, Sendable {"
+      "declaration": "public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 20,
+      "line": 22,
       "declaration": "public var errorDescription: String? {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 35,
+      "line": 71,
       "declaration": "public enum PTSecurityHashAlgorithm: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 41,
+      "line": 77,
       "declaration": "public enum PTKeychainAccessibility: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 55,
+      "line": 91,
       "declaration": "public struct PTKeychainOptions: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 56,
+      "line": 92,
       "declaration": "public let service: String"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 57,
+      "line": 93,
       "declaration": "public let account: String"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 58,
+      "line": 94,
       "declaration": "public let accessibility: PTKeychainAccessibility"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 59,
+      "line": 95,
       "declaration": "public let requiresBiometry: Bool"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 61,
+      "line": 97,
       "declaration": "public init(service: String,"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 72,
+      "line": 108,
       "declaration": "public enum PTSecurity {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 73,
+      "line": 114,
       "declaration": "public static func save(_ data: Data, options: PTKeychainOptions) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 104,
+      "line": 156,
       "declaration": "public static func read(options: PTKeychainOptions) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 125,
+      "line": 173,
       "declaration": "public static func delete(options: PTKeychainOptions) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 135,
+      "line": 183,
       "declaration": "public static func deleteAll(service: String) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 147,
+      "line": 195,
       "declaration": "public static func digest(_ data: Data, algorithm: PTSecurityHashAlgorithm = .sha256) -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 155,
+      "line": 203,
       "declaration": "public static func hmacSHA256(_ data: Data, key: Data) -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 159,
+      "line": 207,
       "declaration": "public static func encrypt(_ data: Data, key: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 172,
+      "line": 220,
       "declaration": "public static func decrypt(_ data: Data, key: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 181,
+      "line": 229,
       "declaration": "public static func makeSigningKey() -> (privateKey: Data, publicKey: Data) {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 186,
+      "line": 234,
       "declaration": "public static func sign(_ data: Data, privateKey: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 195,
+      "line": 243,
       "declaration": "public static func verify(_ signature: Data, data: Data, publicKey: Data) throws -> Bool {"
     },
     {
@@ -81105,37 +81105,37 @@
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 481,
+      "line": 460,
       "declaration": "public static let swizzlePresentOnce: Void = {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 506,
+      "line": 485,
       "declaration": "public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 512,
+      "line": 491,
       "declaration": "public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 519,
+      "line": 498,
       "declaration": "public func popoverPresentationController(_ popoverPresentationController: UIPopoverPresentationController, willRepositionPopoverTo rect: UnsafeMutablePointer<CGRect>, in view: AutoreleasingUnsafeMutablePointer<UIView>) {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 528,
+      "line": 507,
       "declaration": "public class func newPresentStyleWithoutZoom(current:UIViewController,target:UIViewController,type:UIViewController.Transition = .partialCurl,animated:Bool = true,completion:PTActionTask? = nil) {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
-      "line": 545,
+      "line": 524,
       "declaration": "public class func newZoomPresentStyle(current:UIViewController,target:UIViewController,source:UIView,animated:Bool = true,completion:PTActionTask? = nil) {"
     },
     {

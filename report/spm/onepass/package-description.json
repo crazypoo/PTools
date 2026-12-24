@@ -5626,6 +5626,19 @@
       "type" : "library"
     },
     {
+      "c99name" : "PToolsSecurityTests",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsSecurityTests",
+      "path" : "Tests/PToolsSecurityTests",
+      "sources" : [
+        "PTSecurityTests.swift"
+      ],
+      "target_dependencies" : [
+        "PooToolsSecurity"
+      ],
+      "type" : "test"
+    },
+    {
       "c99name" : "PToolsScrollBannerTests",
       "module_type" : "SwiftTarget",
       "name" : "PToolsScrollBannerTests",

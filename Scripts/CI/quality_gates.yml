@@ -8,7 +8,7 @@ gates:
     script: Scripts/validate_document_versions.sh
     workflowJob: version-governance
   - id: DOCS
-    script: Scripts/Docs/audit_docs.py
+    script: Scripts/docs/audit_docs.py
     workflowJob: docs-governance
   - id: EXAMPLE
     script: Scripts/Example/validate_demo_coverage.py --check
@@ -31,6 +31,12 @@ gates:
   - id: SPM
     script: Scripts/validate_spm_module_contract.sh --check && Scripts/validate_spm_distribution_contract.sh && python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
     workflowJob: spm
+  - id: PT6_P0
+    script: python3 Scripts/CI/validate_pt6_p0_contract.py && python3 Scripts/CI/generate_pt6_api_diff_evidence.py
+    workflowJob: governance
+  - id: PT6_P1
+    script: python3 Scripts/CI/validate_pt6_p1_contract.py
+    workflowJob: governance
   - id: XCODE
     script: xcodebuild
     workflowJob: xcode-build

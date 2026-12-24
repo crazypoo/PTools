@@ -20,9 +20,9 @@ def main() -> int:
     args = parser.parse_args()
 
     required = [
-        "Docs/PT6/PT6_RELEASE_POLICY.md",
-        "Docs/PT6/PT6_RC_READINESS.md",
-        "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
+        "docs/PT6/PT6_RELEASE_POLICY.md",
+        "docs/PT6/PT6_RC_READINESS.md",
+        "docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
         "report/current/public_api.json",
         "Scripts/public_api_freeze.json",
     ]
@@ -32,7 +32,7 @@ def main() -> int:
             print(f"FAIL: RC readiness input is missing: {path}")
         return 1
 
-    readiness = (ROOT / "Docs/PT6/PT6_RC_READINESS.md").read_text(encoding="utf-8")
+    readiness = (ROOT / "docs/PT6/PT6_RC_READINESS.md").read_text(encoding="utf-8")
     if "不自动创建或推送 tag" not in readiness:
         print("FAIL: RC readiness must explicitly prohibit automatic tag creation")
         return 1

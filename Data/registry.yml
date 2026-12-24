@@ -5,12 +5,12 @@ assets:
   - id: docs.modules
     path: docs/_meta/modules.yml
     kind: source_of_truth
-    generator: Scripts/Docs/audit_docs.py
+    generator: Scripts/docs/audit_docs.py
     owner: docs
   - id: docs.languages
     path: docs/_meta/languages.yml
     kind: source_of_truth
-    generator: Scripts/Docs/audit_docs.py
+    generator: Scripts/docs/audit_docs.py
     owner: docs
   - id: example.demo_registry
     path: Data/demo-registry.yml

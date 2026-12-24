@@ -118,7 +118,7 @@ run_named_gate() {
       run_gate VERSION bash Scripts/validate_document_versions.sh
       ;;
     docs)
-      run_gate DOCS bash -c 'bash Scripts/validate_docs.sh && python3 Scripts/Docs/audit_docs.py --check'
+      run_gate DOCS bash -c 'bash Scripts/validate_docs.sh && python3 Scripts/docs/audit_docs.py --check'
       ;;
     example)
       run_gate EXAMPLE python3 Scripts/Example/validate_demo_coverage.py --check
@@ -178,6 +178,10 @@ run_named_gate() {
         python3 Scripts/Governance/validate_public_api_freeze.py
         python3 Scripts/Governance/validate_deprecated_d03_types_products.py
         python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
+        python3 Scripts/CI/validate_pt6_p0_contract.py
+        python3 Scripts/CI/validate_pt6_p1_contract.py
+        python3 Scripts/CI/validate_pt6_demo_direct_dependencies.py
+        python3 Scripts/CI/generate_pt6_api_diff_evidence.py
         python3 Scripts/Governance/validate_ui_singleton_ownership.py
         python3 Scripts/Governance/validate_cache_governance.py
         python3 Scripts/Governance/validate_lifecycle_resources.py
@@ -195,6 +199,8 @@ run_named_gate() {
         bash Scripts/validate_spm_module_contract.sh --check
         bash Scripts/validate_spm_distribution_contract.sh
         python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
+        python3 Scripts/CI/validate_pt6_p0_contract.py
+        python3 Scripts/CI/generate_pt6_api_diff_evidence.py
         git diff --check
       '
       ;;

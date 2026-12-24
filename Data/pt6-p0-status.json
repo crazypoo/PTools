@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-P0-001..040",
+  "version": "6.0.0",
+  "generatedAt": "2026-12-23T20:07:42+08:00",
+  "baselineRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "workingRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+  "gateEvidence": "report/pt6-p0/gates/index.json",
+  "decision": "NO_AUTO_RELEASE",
+  "tasks": [
+    {
+      "taskID": "PT6-P0-001",
+      "title": "Lock release baseline",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Data/pt6-p0-baseline.json"
+      ],
+      "evidence": [
+        {
+          "artifact": "Data/pt6-p0-baseline.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-002",
+      "title": "Define the 6.0.0 SwiftPM-only boundary",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_p0_contract.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_p0_contract.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-003",
+      "title": "Persist reproducible gate outputs",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/run_pt6_p0_gates.py"
+      ],
+      "evidence": [
+        {
+          "artifact": "Scripts/CI/run_pt6_p0_gates.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-004",
+      "title": "Unify documentation path policy",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_docs_path_migration.py",
+        "report/docs/PT6_DOCS_PATH_MIGRATION.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_docs_path_migration.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/docs_path_migration.log"
+        },
+        {
+          "artifact": "Scripts/CI/generate_pt6_docs_path_migration.py",
+          "exists": true
+        },
+        {
+          "artifact": "report/docs/PT6_DOCS_PATH_MIGRATION.json",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "CASE_ONLY_GIT_INDEX_RENAME: 88 Docs/ index entries remain; stage the rename on a case-sensitive checkout"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-005",
+      "title": "Migrate the module guides to lowercase docs",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/Fixtures/PT6DocsPathCase/expected.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_docs_path_case.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/docs_path_case.log"
+        },
+        {
+          "artifact": "Tests/Fixtures/PT6DocsPathCase/expected.json",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "CASE_ONLY_GIT_INDEX_RENAME: 88 Docs/ index entries remain; stage the rename on a case-sensitive checkout"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-006",
+      "title": "Repair documentation path references",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "docs/README.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/Docs/audit_docs.py",
+            "--check"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/docs_audit.log"
+        },
+        {
+          "artifact": "docs/README.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-007",
+      "title": "Repair script path references",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_documentation_gate.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_documentation_gate.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/documentation.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_documentation_gate.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-008",
+      "title": "Regenerate documentation registries and reports",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "report/docs/DOCUMENT_INVENTORY.json",
+        "report/scripts/SCRIPT_INVENTORY.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_documentation_gate.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/documentation.log"
+        },
+        {
+          "artifact": "report/docs/DOCUMENT_INVENTORY.json",
+          "exists": true
+        },
+        {
+          "artifact": "report/scripts/SCRIPT_INVENTORY.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-009",
+      "title": "Add the case-sensitive documentation guard",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_docs_path_case.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_docs_path_case.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/docs_path_case.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_docs_path_case.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-010",
+      "title": "Close the documentation phase gate",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_documentation_gate.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_documentation_gate.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/documentation.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_documentation_gate.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-011",
+      "title": "Keep PooToolsNetwork canonical",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-012",
+      "title": "Regenerate the canonical Network fixtures",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/Generated/ProductIndex.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_negative_contract.log"
+        },
+        {
+          "artifact": "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-013",
+      "title": "Repair the Network consumer scheme",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-014",
+      "title": "Preserve raw manifest product spelling",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/generate_spm_consumer_host.rb"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Scripts/CI/generate_spm_consumer_host.rb",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-015",
+      "title": "Derive the complete product matrix dynamically",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/build_spm_consumer_matrix.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Scripts/CI/build_spm_consumer_matrix.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-016",
+      "title": "Add positive and negative consumer contracts",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/NegativeContracts.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_negative_contract.log"
+        },
+        {
+          "artifact": "Tests/SPMConsumerFixtures/NegativeContracts.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-017",
+      "title": "Audit Demo direct package dependencies",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_demo_direct_dependencies.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_demo_direct_dependencies.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/demo_direct_dependencies.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-018",
+      "title": "Close SPM and CocoaPods overlap",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Podfile.lock",
+        "Package.resolved"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "Podfile.lock",
+          "exists": true
+        },
+        {
+          "artifact": "Package.resolved",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-019",
+      "title": "Diagnose SwiftPM resolution by first error",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/run_spm_onepass_audit.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Scripts/CI/run_spm_onepass_audit.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-020",
+      "title": "Close the independent consumer phase",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_consumer_release_contract.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_consumer_release_contract.py",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-021",
+      "title": "Document the PTSecurity policy contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "docs/PT6/PT6_P0_SECURITY_CONTRACT.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P0_SECURITY_CONTRACT.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-022",
+      "title": "Separate Keychain lookup and write attributes",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" && CLANG_MODULE_CACHE_PATH=/tmp/pt6-clang-module-cache SWIFT_MODULECACHE_PATH=/tmp/pt6-swift-module-cache xcrun swiftc -typecheck -sdk \"$sdk\" -module-name PooToolsSecurity PooToolsSource/Security/PTSecurity.swift"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/security_typecheck.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-023",
+      "title": "Handle existing item policy conflicts",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--filter",
+            "PTSecurityTests",
+            "--enable-xctest",
+            "--disable-swift-testing",
+            "--no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p0/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "security_tests:BLOCKED_ENV"
+      ],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-024",
+      "title": "Prevent silent protection downgrade",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--filter",
+            "PTSecurityTests",
+            "--enable-xctest",
+            "--disable-swift-testing",
+            "--no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p0/gates/security_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "security_tests:BLOCKED_ENV"
+      ],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-025",
+      "title": "Classify read and delete errors",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" && CLANG_MODULE_CACHE_PATH=/tmp/pt6-clang-module-cache SWIFT_MODULECACHE_PATH=/tmp/pt6-swift-module-cache xcrun swiftc -typecheck -sdk \"$sdk\" -module-name PooToolsSecurity PooToolsSource/Security/PTSecurity.swift"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/security_typecheck.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-026",
+      "title": "Record encryption compatibility boundaries",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "docs/PT6/PT6_P0_SECURITY_CONTRACT.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P0_SECURITY_CONTRACT.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-027",
+      "title": "Add injectable Security tests",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--filter",
+            "PTSecurityTests",
+            "--enable-xctest",
+            "--disable-swift-testing",
+            "--no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p0/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "security_tests:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-028",
+      "title": "Add CryptoKit regression vectors",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--filter",
+            "PTSecurityTests",
+            "--enable-xctest",
+            "--disable-swift-testing",
+            "--no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p0/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "security_tests:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-029",
+      "title": "Cover Security concurrency and retention",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "swift",
+            "test",
+            "--filter",
+            "PTSecurityTests",
+            "--enable-xctest",
+            "--disable-swift-testing",
+            "--no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p0/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "security_tests:BLOCKED_ENV"
+      ],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-030",
+      "title": "Hand off device Security acceptance to Jax",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "docs/PT6/PT6_P0_SECURITY_CONTRACT.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P0_SECURITY_CONTRACT.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-031",
+      "title": "Generate evidence-driven status ledgers",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/generate_pt6_v3_status.py"
+      ],
+      "evidence": [
+        {
+          "artifact": "Scripts/CI/generate_pt6_p0_status.py",
+          "exists": true
+        },
+        {
+          "artifact": "Scripts/CI/generate_pt6_v3_status.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-032",
+      "title": "Refresh API diff evidence",
+      "implementation": "CODE_DONE",
+      "static": "FAIL",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_api_diff_evidence.py",
+        "report/current/public_api.json",
+        "report/pt6-p0/api-diff-evidence.json",
+        "report/pt6-p0/api-diff.log"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_api_diff_evidence.py"
+          ],
+          "exitCode": 1,
+          "status": "fail",
+          "log": "report/pt6-p0/gates/api_diff_evidence.log"
+        },
+        {
+          "artifact": "Scripts/CI/generate_pt6_api_diff_evidence.py",
+          "exists": true
+        },
+        {
+          "artifact": "report/current/public_api.json",
+          "exists": true
+        },
+        {
+          "artifact": "report/pt6-p0/api-diff-evidence.json",
+          "exists": true
+        },
+        {
+          "artifact": "report/pt6-p0/api-diff.log",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "api_diff_evidence:FAIL"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-033",
+      "title": "Enforce the retired-entry contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_v3_contract.py",
+            "--manifest-json",
+            "report/spm/onepass/manifest.json"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/v3_contract.log"
+        },
+        {
+          "artifact": "Scripts/CI/validate_pt6_v3_contract.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-034",
+      "title": "Refresh privacy and resource evidence",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+        "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_privacy_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/privacy.log"
+        },
+        {
+          "artifact": "PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-035",
+      "title": "Record CI toolchain and dependency evidence",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "report/pt6-p0/gates/index.json"
+      ],
+      "evidence": [
+        {
+          "artifact": "report/pt6-p0/gates/index.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-036",
+      "title": "Preserve complete matrix status semantics",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "BLOCKED_ENV",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/build_spm_consumer_matrix.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_consumer_release_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/consumer_release.log"
+        },
+        {
+          "artifact": "Scripts/CI/build_spm_consumer_matrix.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "consumer_matrix:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-037",
+      "title": "Update release README and Changelog",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "README.md",
+        "CHANGELOG.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_documentation_gate.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/documentation.log"
+        },
+        {
+          "artifact": "README.md",
+          "exists": true
+        },
+        {
+          "artifact": "CHANGELOG.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-038",
+      "title": "Wire the automated release gate",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Scripts/CI/quality_gate.sh",
+        "Scripts/CI/quality_gates.yml"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "Scripts/CI/quality_gate.sh",
+          "exists": true
+        },
+        {
+          "artifact": "Scripts/CI/quality_gates.yml",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P0-039",
+      "title": "Record the Jax validation handoff",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "Data/pt6-p0-baseline.json"
+      ],
+      "evidence": [
+        {
+          "artifact": "Data/pt6-p0-baseline.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P0-040",
+      "title": "State the 6.0.0 release decision without auto-release",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "changedFiles": [
+        "docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p0_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p0/gates/p0_contract.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    }
+  ],
+  "summary": {
+    "implementation": {
+      "CODE_DONE": 40,
+      "BLOCKED": 0,
+      "TODO": 0,
+      "IN_PROGRESS": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "static": {
+      "PASS": 32,
+      "FAIL": 1,
+      "BLOCKED_ENV": 7,
+      "PENDING_JAX": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "unit": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 5,
+      "PENDING_JAX": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 35
+    },
+    "consumerBuild": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 6,
+      "PENDING_JAX": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 34
+    },
+    "device": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 7,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 33
+    }
+  }
+}

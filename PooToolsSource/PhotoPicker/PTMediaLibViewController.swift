@@ -30,6 +30,9 @@ public class PTMediaLibViewController: PTBaseViewController {
     public var selectImageBlock: (([PTResultModel], Bool) -> Void)?
     public var selectImageRequestErrorBlock: (([PHAsset], [Int]) -> Void)?
     public var onFeedback: PTMediaPickerFeedbackHandler?
+    public var canSelectAsset: ((PHAsset) -> Bool)?
+    public var didSelectAsset: ((PHAsset) -> Void)?
+    public var didDeselectAsset: ((PHAsset) -> Void)?
 
     // English: Optional typed completion is emitted from the same terminal event as legacy callbacks.
     // Español: La finalización tipada opcional nace del mismo evento terminal que los callbacks heredados.
@@ -69,6 +72,8 @@ public class PTMediaLibViewController: PTBaseViewController {
     private lazy var submissionCoordinator = PTMediaSubmissionCoordinator()
     private var submissionTask: Task<Void, Never>?
     private var isFinishingSubmission = false
+    private let pickerOperationID = UUID()
+    private var didEmitTerminalOutcome = false
 
     private var isSelectOriginal = false
     fileprivate var selectedMediaCount: Int = 0
@@ -187,6 +192,7 @@ public class PTMediaLibViewController: PTBaseViewController {
             mediaListView.cancelPendingDownloads()
             pickerSession?.albumRepository.cancelPendingLoads()
             pickerSession?.markCancelled()
+            emitCancelledOutcomeIfNeeded()
         }
     }
 
@@ -201,7 +207,23 @@ public class PTMediaLibViewController: PTBaseViewController {
         mediaListView.cancelPendingDownloads()
         pickerSession?.albumRepository.cancelPendingLoads()
         pickerSession?.markCancelled()
+        emitCancelledOutcomeIfNeeded()
         returnFrontVC()
+    }
+
+    private func emitCancelledOutcomeIfNeeded() {
+        guard !didEmitTerminalOutcome else { return }
+        emitOutcome(PTMediaPickerOutcome(items: [],
+                                         isOriginal: isSelectOriginal,
+                                         status: .cancelled,
+                                         operationID: pickerOperationID,
+                                         errorMessage: "Picker cancelled"))
+    }
+
+    private func emitOutcome(_ outcome: PTMediaPickerOutcome) {
+        guard !didEmitTerminalOutcome else { return }
+        didEmitTerminalOutcome = true
+        onFinish?(outcome)
     }
 
     // MARK: - UI
@@ -498,7 +520,10 @@ extension PTMediaLibViewController {
             isFinishingSubmission = true
             let finish = { [weak self] in
                 self?.selectImageBlock?([], emptyOriginal)
-                self?.onFinish?(PTMediaPickerOutcome(items: [], isOriginal: emptyOriginal))
+                self?.emitOutcome(PTMediaPickerOutcome(items: [],
+                                                       isOriginal: emptyOriginal,
+                                                       status: .success,
+                                                       operationID: self?.pickerOperationID ?? UUID()))
                 if let pVC = presentingVC {
                     PTNavigationBarManager.shared.restoreIfNeeded(for: pVC)
                 }
@@ -609,9 +634,15 @@ extension PTMediaLibViewController {
             if !errAssets.isEmpty {
                 self?.selectImageRequestErrorBlock?(errAssets, errIndices)
             }
-            self?.onFinish?(PTMediaPickerOutcome(items: sucModels,
-                                                 isOriginal: isOriginal,
-                                                 failedAssetIndices: errIndices))
+            let status: PTMediaPickerOutcomeStatus = errIndices.isEmpty
+                ? .success
+                : (sucModels.isEmpty ? .failure : .partial)
+            self?.emitOutcome(PTMediaPickerOutcome(items: sucModels,
+                                                   isOriginal: isOriginal,
+                                                   failedAssetIndices: errIndices,
+                                                   status: status,
+                                                   operationID: self?.pickerOperationID ?? UUID(),
+                                                   errorMessage: errIndices.isEmpty ? nil : "Some assets could not be loaded"))
             // English: Reset the single store after the compatibility callbacks finish.
             // Español: Restablece el store único después de completar los callbacks compatibles.
             // 中文：兼容回调结束后再重置唯一 Store。

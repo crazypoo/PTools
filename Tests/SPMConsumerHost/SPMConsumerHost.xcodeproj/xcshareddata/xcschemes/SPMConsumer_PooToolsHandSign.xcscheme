@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4470D38660B938D6C5F9E989"
+               BlueprintIdentifier = "3D4A109967AC4CFE70271A74"
                BuildableName = "SPMConsumer_PooToolsHandSign.app"
                BlueprintName = "SPMConsumer_PooToolsHandSign"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4470D38660B938D6C5F9E989"
+            BlueprintIdentifier = "3D4A109967AC4CFE70271A74"
             BuildableName = "SPMConsumer_PooToolsHandSign.app"
             BlueprintName = "SPMConsumer_PooToolsHandSign"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4470D38660B938D6C5F9E989"
+            BlueprintIdentifier = "3D4A109967AC4CFE70271A74"
             BuildableName = "SPMConsumer_PooToolsHandSign.app"
             BlueprintName = "SPMConsumer_PooToolsHandSign"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4470D38660B938D6C5F9E989"
+            BlueprintIdentifier = "3D4A109967AC4CFE70271A74"
             BuildableName = "SPMConsumer_PooToolsHandSign.app"
             BlueprintName = "SPMConsumer_PooToolsHandSign"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

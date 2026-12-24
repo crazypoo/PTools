@@ -1,0 +1,2 @@
+PASS [PT6_V3_CONTRACT] version=6.0.0 products=173 targets=212 retired_active_symbols=0 pod_spm_overlap=0 yd1688_rows=44
+NOTE: independent consumer builds, archive/signing and real-device validation remain external gates

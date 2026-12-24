@@ -43,7 +43,7 @@ Do not manually mutate generated reports or adjust the 2000-line limit.
    allocations, timeline sampling, responsiveness, and before/after host metrics.
 5. **Two physical phones:** Bonjour, CA/pin, pairing/revocation, reconnect,
    batching/ACK, delete/reset, wrong session and replay refusal.
-6. **Docs/reports:** generated files exactly match generator, API freeze pass,
+6. **docs/reports:** generated files exactly match generator, API freeze pass,
    version governance pass and 7/7 physical checklist with evidence.
 
 At patch creation, these physical acceptance cases remain **NOT RUN**.

@@ -11,7 +11,7 @@ Source revision: f903ce58e855a57a32a4c867b67b22a6cb02359f -->
 | Package.swift | swift | PTools | ACTIVE | KEEP | .swiftpm/xcode/package.xcworkspace/xcuserdata/jax.xcuserdatad/UserInterfaceState.xcuserstate, CHANGELOG.md, Scripts/CI/check_devicekit_removed.sh, Scripts/CI/check_instructions_architecture.sh, Scripts/CI/check_instructions_removed.sh, Scripts/CI/check_jx_paging_removed.sh, Scripts/CI/check_notification_banner_removed.sh, Scripts/CI/check_p0_platform_modules.sh … |
 | Scripts/CI/build_cocoapods_device.sh | sh | CI | ACTIVE | KEEP | docs/_meta/scripts.yml, docs/audits/SIMULATOR_BUILD_BASELINE.md |
 | Scripts/CI/build_cocoapods_simulator.sh | sh | CI | ACTIVE | KEEP | docs/_meta/scripts.yml, docs/audits/SIMULATOR_BUILD_BASELINE.md |
-| Scripts/CI/check_5_56_1_governance.sh | sh | CI | LEGACY_REVIEW | KEEP | .github/workflows/ptools-governance.yml, Scripts/Docs/audit_docs.py, docs/_meta/scripts.yml, docs/guides/PTOOLS_5_56_2_CLOSURE.md, docs/maintainers/TEST_GOVERNANCE.md, docs/maintenance/DOCUMENTATION_AND_ASSET_GOVERNANCE.md |
+| Scripts/CI/check_5_56_1_governance.sh | sh | CI | LEGACY_REVIEW | KEEP | .github/workflows/ptools-governance.yml, Scripts/docs/audit_docs.py, docs/_meta/scripts.yml, docs/guides/PTOOLS_5_56_2_CLOSURE.md, docs/maintainers/TEST_GOVERNANCE.md, docs/maintenance/DOCUMENTATION_AND_ASSET_GOVERNANCE.md |
 | Scripts/CI/check_devicekit_removed.sh | sh | CI | ACTIVE | KEEP | Scripts/validate_build_entries.sh, docs/_meta/scripts.yml, docs/audits/DEVICEKIT_USAGE_AUDIT.md |
 | Scripts/CI/check_example_source_ownership.rb | rb | CI | ACTIVE | KEEP | Scripts/validate_build_entries.sh, docs/_meta/scripts.yml, docs/audits/SIMULATOR_BUILD_BASELINE.md |
 | Scripts/CI/check_instructions_architecture.sh | sh | CI | ACTIVE | KEEP | docs/_meta/scripts.yml, docs/audits/INSTRUCTIONS_USAGE_AUDIT.md |
@@ -30,10 +30,10 @@ Source revision: f903ce58e855a57a32a4c867b67b22a6cb02359f -->
 | Scripts/Device/generate_device_catalog.py | py | Device | ACTIVE | KEEP | PooToolsSource/PToolsDevice/Generated/PTAppleTVCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTAppleVisionCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTAppleWatchCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTDeviceIdentifierIndex.generated.swift, PooToolsSource/PToolsDevice/Generated/PTHomePodCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTMacCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTiPadCatalog.generated.swift, PooToolsSource/PToolsDevice/Generated/PTiPhoneCatalog.generated.swift … |
 | Scripts/Device/update_device_catalog.py | py | Device | ACTIVE | KEEP | docs/_meta/scripts.yml |
 | Scripts/Device/validate_device_catalog.py | py | Device | ACTIVE | KEEP | .github/workflows/device-catalog-watch.yml, Scripts/registry.yml, docs/_meta/scripts.yml, docs/maintenance/DEVICE_CATALOG_MAINTENANCE.md |
-| Scripts/Docs/apply_cleanup.py | py | Docs | ACTIVE | KEEP | Scripts/ptools.py, Scripts/registry.yml, docs/_meta/scripts.yml |
-| Scripts/Docs/audit_docs.py | py | Docs | ACTIVE | KEEP | .github/workflows/ptools-governance.yml, CHANGELOG.md, Data/registry.yml, ROADMAP.md, Scripts/CI/check_5_56_1_governance.sh, Scripts/CI/quality_gate.sh, Scripts/CI/quality_gates.yml, Scripts/Governance/audit_repository.py … |
+| Scripts/docs/apply_cleanup.py | py | Docs | ACTIVE | KEEP | Scripts/ptools.py, Scripts/registry.yml, docs/_meta/scripts.yml |
+| Scripts/docs/audit_docs.py | py | Docs | ACTIVE | KEEP | .github/workflows/ptools-governance.yml, CHANGELOG.md, Data/registry.yml, ROADMAP.md, Scripts/CI/check_5_56_1_governance.sh, Scripts/CI/quality_gate.sh, Scripts/CI/quality_gates.yml, Scripts/Governance/audit_repository.py … |
 | Scripts/Governance/audit_data_assets.py | py | Governance | ACTIVE | KEEP | docs/_meta/scripts.yml |
-| Scripts/Governance/audit_repository.py | py | Governance | ACTIVE | KEEP | Scripts/Docs/audit_docs.py, Scripts/ptools.py, Scripts/registry.yml, docs/_meta/cleanup.yml, docs/_meta/scripts.yml |
+| Scripts/Governance/audit_repository.py | py | Governance | ACTIVE | KEEP | Scripts/docs/audit_docs.py, Scripts/ptools.py, Scripts/registry.yml, docs/_meta/cleanup.yml, docs/_meta/scripts.yml |
 | Scripts/Governance/audit_scripts.py | py | Governance | ACTIVE | KEEP | docs/_meta/scripts.yml |
 | Scripts/Governance/audit_tests.py | py | Governance | ACTIVE | KEEP | Scripts/ptools.py, docs/_meta/scripts.yml |
 | Scripts/Governance/find_duplicates.py | py | Governance | ACTIVE | KEEP | Scripts/ptools.py, Scripts/registry.yml, docs/_meta/scripts.yml |
@@ -45,7 +45,7 @@ Source revision: f903ce58e855a57a32a4c867b67b22a6cb02359f -->
 | Scripts/compare_public_api.rb | rb | Scripts | ACTIVE | KEEP | Scripts/validate_api_baseline.sh, api-baseline/README.md, docs/_meta/scripts.yml |
 | Scripts/generate_dependency_matrix.rb | rb | Scripts | ACTIVE | KEEP | docs/_meta/scripts.yml, docs/architecture/DEPENDENCY_MATRIX.md |
 | Scripts/generate_package_matrix.rb | rb | Scripts | ACTIVE | KEEP | docs/_meta/scripts.yml, docs/architecture/PACKAGE_MATRIX.md |
-| Scripts/ptools.py | py | Scripts | ACTIVE | KEEP | Scripts/Docs/audit_docs.py, Scripts/Governance/audit_repository.py, Scripts/registry.yml, docs/_meta/scripts.yml, docs/maintainers/TEST_GOVERNANCE.md, docs/maintenance/DOCUMENTATION_AND_ASSET_GOVERNANCE.md |
+| Scripts/ptools.py | py | Scripts | ACTIVE | KEEP | Scripts/docs/audit_docs.py, Scripts/Governance/audit_repository.py, Scripts/registry.yml, docs/_meta/scripts.yml, docs/maintainers/TEST_GOVERNANCE.md, docs/maintenance/DOCUMENTATION_AND_ASSET_GOVERNANCE.md |
 | Scripts/quality.sh | sh | Scripts | ACTIVE | KEEP | Scripts/Governance/audit_repository.py, docs/_meta/scripts.yml, docs/maintainers/QUALITY.md, docs/maintainers/RELEASE.md |
 | Scripts/report_accessibility.rb | rb | Scripts | ACTIVE | KEEP | Scripts/Governance/audit_repository.py, Scripts/validate_59_contracts.sh, Scripts/validate_quality_scans.sh, docs/_meta/scripts.yml |
 | Scripts/report_cache_inventory.rb | rb | Scripts | ACTIVE | KEEP | Scripts/Governance/audit_repository.py, Scripts/validate_59_contracts.sh, Scripts/validate_p2_performance_closure.sh, Scripts/validate_quality_scans.sh, docs/_meta/scripts.yml |

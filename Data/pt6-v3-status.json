@@ -2,8 +2,10 @@
   "plan": "PT6-V3-001..060",
   "version": "6.0.0",
   "generatedOn": "2026-12-23",
-  "baseRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "workingRevision": "working-tree@e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "baseRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "workingRevision": "working-tree@cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+  "evidenceSource": "report/pt6-p0/gates/index.json",
   "implementation": {
     "codeDone": 60,
     "total": 60
@@ -12,11 +14,13 @@
     "staticPass": 50,
     "externalPending": 10,
     "buildVerified": 0,
+    "buildBlocked": 6,
+    "buildNonPass": 0,
     "deviceVerified": 0
   },
   "artifacts": {
     "manifestProducts": 173,
-    "manifestTargets": 211,
+    "manifestTargets": 212,
     "libraryConsumerFixtures": 167,
     "yd1688Mappings": 44,
     "spmPodOverlap": 0,
@@ -30,7 +34,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-002",
@@ -39,7 +47,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-003",
@@ -48,7 +60,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-004",
@@ -57,7 +73,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-005",
@@ -66,7 +86,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-006",
@@ -75,7 +99,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-007",
@@ -84,7 +112,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-008",
@@ -93,7 +125,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-009",
@@ -102,7 +138,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-010",
@@ -111,7 +151,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-011",
@@ -120,7 +164,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-012",
@@ -129,7 +177,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-013",
@@ -138,7 +190,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-014",
@@ -147,7 +203,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-015",
@@ -156,7 +216,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-016",
@@ -165,7 +229,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-017",
@@ -174,7 +242,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-018",
@@ -183,7 +255,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-019",
@@ -192,7 +268,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-020",
@@ -201,7 +281,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-021",
@@ -210,7 +294,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-022",
@@ -219,7 +307,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-023",
@@ -228,7 +320,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-024",
@@ -237,7 +333,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-025",
@@ -246,7 +346,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-026",
@@ -255,7 +359,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-027",
@@ -264,7 +372,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-028",
@@ -273,7 +385,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-029",
@@ -282,7 +398,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-030",
@@ -291,7 +411,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-031",
@@ -300,7 +424,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-032",
@@ -309,7 +437,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-033",
@@ -318,7 +450,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-034",
@@ -327,7 +463,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-035",
@@ -336,7 +476,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-036",
@@ -345,7 +489,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-037",
@@ -354,7 +502,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-038",
@@ -363,7 +515,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-039",
@@ -372,7 +528,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-040",
@@ -381,7 +541,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-041",
@@ -390,7 +554,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-042",
@@ -399,7 +567,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-043",
@@ -408,7 +580,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-044",
@@ -417,7 +593,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-045",
@@ -426,7 +606,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-046",
@@ -435,7 +619,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-047",
@@ -444,7 +632,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-048",
@@ -453,7 +645,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-049",
@@ -462,7 +658,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-050",
@@ -471,7 +671,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "STATIC_PASS",
       "verificationOwner": "Codex static gates",
-      "note": "Covered by the current source, manifest, fixture and governance gates."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Status is derived from current PT6 gate evidence; missing gates remain NOT_RUN."
     },
     {
       "id": "PT6-V3-051",
@@ -480,7 +684,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-052",
@@ -489,7 +697,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-053",
@@ -498,7 +710,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-054",
@@ -507,7 +723,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-055",
@@ -516,7 +736,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-056",
@@ -525,7 +749,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-057",
@@ -534,7 +762,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-058",
@@ -543,7 +775,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-059",
@@ -552,7 +788,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     },
     {
       "id": "PT6-V3-060",
@@ -561,7 +801,11 @@
       "implementationStatus": "CODE_DONE",
       "verificationStatus": "PENDING_JAX",
       "verificationOwner": "Jax",
-      "note": "External consumer/build/archive/device evidence is intentionally left to Jax."
+      "evidence": [
+        "report/pt6-p0/gates/index.json",
+        "Scripts/CI/validate_pt6_v3_contract.py"
+      ],
+      "note": "Consumer/build/archive/device evidence remains owned by Jax."
     }
   ]
 }

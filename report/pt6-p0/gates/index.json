@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-P0-001..040",
+  "generatedAt": "2026-12-23T20:07:42+08:00",
+  "environment": {
+    "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+    "branch": "master",
+    "version": "6.0.0",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3) Target: arm64-apple-macosx27.4.0 swift-driver version: 1.168.6",
+    "xcode": "Xcode 27.3 Build version 27C47",
+    "iosSimulatorSDK": "27.3",
+    "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+    "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+  },
+  "gates": [
+    {
+      "id": "docs_path_migration",
+      "command": [
+        "python3",
+        "Scripts/CI/generate_pt6_docs_path_migration.py"
+      ],
+      "startedAt": "2026-12-23T20:06:59+08:00",
+      "endedAt": "2026-12-23T20:07:02+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/docs_path_migration.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "docs_audit",
+      "command": [
+        "python3",
+        "Scripts/Docs/audit_docs.py",
+        "--check"
+      ],
+      "startedAt": "2026-12-23T20:07:02+08:00",
+      "endedAt": "2026-12-23T20:07:02+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/docs_audit.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "docs_path_case",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_docs_path_case.py"
+      ],
+      "startedAt": "2026-12-23T20:07:02+08:00",
+      "endedAt": "2026-12-23T20:07:04+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/docs_path_case.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "documentation",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_documentation_gate.py"
+      ],
+      "startedAt": "2026-12-23T20:07:04+08:00",
+      "endedAt": "2026-12-23T20:07:06+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/documentation.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "privacy",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_privacy_contract.py"
+      ],
+      "startedAt": "2026-12-23T20:07:06+08:00",
+      "endedAt": "2026-12-23T20:07:08+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/privacy.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "api_diff",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_api_diff_contract.py"
+      ],
+      "startedAt": "2026-12-23T20:07:08+08:00",
+      "endedAt": "2026-12-23T20:07:08+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/api_diff.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "api_diff_evidence",
+      "command": [
+        "python3",
+        "Scripts/CI/generate_pt6_api_diff_evidence.py"
+      ],
+      "startedAt": "2026-12-23T20:07:08+08:00",
+      "endedAt": "2026-12-23T20:07:31+08:00",
+      "exitCode": 1,
+      "status": "fail",
+      "log": "report/pt6-p0/gates/api_diff_evidence.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "host_packet",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_host_migration_packet.py"
+      ],
+      "startedAt": "2026-12-23T20:07:31+08:00",
+      "endedAt": "2026-12-23T20:07:31+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/host_packet.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "high_frequency",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_high_frequency.py"
+      ],
+      "startedAt": "2026-12-23T20:07:31+08:00",
+      "endedAt": "2026-12-23T20:07:31+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/high_frequency.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "demo_direct_dependencies",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_demo_direct_dependencies.py"
+      ],
+      "startedAt": "2026-12-23T20:07:31+08:00",
+      "endedAt": "2026-12-23T20:07:31+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/demo_direct_dependencies.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "consumer_negative_contract",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+      ],
+      "startedAt": "2026-12-23T20:07:31+08:00",
+      "endedAt": "2026-12-23T20:07:31+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/consumer_negative_contract.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "p0_contract",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_p0_contract.py"
+      ],
+      "startedAt": "2026-12-23T20:07:31+08:00",
+      "endedAt": "2026-12-23T20:07:33+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/p0_contract.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "consumer_release",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py"
+      ],
+      "startedAt": "2026-12-23T20:07:33+08:00",
+      "endedAt": "2026-12-23T20:07:33+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/consumer_release.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "v3_contract",
+      "command": [
+        "python3",
+        "Scripts/CI/validate_pt6_v3_contract.py",
+        "--manifest-json",
+        "report/spm/onepass/manifest.json"
+      ],
+      "startedAt": "2026-12-23T20:07:33+08:00",
+      "endedAt": "2026-12-23T20:07:38+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/v3_contract.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "governance",
+      "command": [
+        "bash",
+        "Scripts/CI/check_5_56_1_governance.sh"
+      ],
+      "startedAt": "2026-12-23T20:07:38+08:00",
+      "endedAt": "2026-12-23T20:07:39+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/governance.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "git_diff_check",
+      "command": [
+        "bash",
+        "-lc",
+        "git diff --check"
+      ],
+      "startedAt": "2026-12-23T20:07:39+08:00",
+      "endedAt": "2026-12-23T20:07:40+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/git_diff_check.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "security_typecheck",
+      "command": [
+        "bash",
+        "-lc",
+        "sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" && CLANG_MODULE_CACHE_PATH=/tmp/pt6-clang-module-cache SWIFT_MODULECACHE_PATH=/tmp/pt6-swift-module-cache xcrun swiftc -typecheck -sdk \"$sdk\" -module-name PooToolsSecurity PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "startedAt": "2026-12-23T20:07:40+08:00",
+      "endedAt": "2026-12-23T20:07:41+08:00",
+      "exitCode": 0,
+      "status": "pass",
+      "log": "report/pt6-p0/gates/security_typecheck.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    },
+    {
+      "id": "security_tests",
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "PTSecurityTests",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--no-parallel"
+      ],
+      "startedAt": "2026-12-23T20:07:41+08:00",
+      "endedAt": "2026-12-23T20:07:42+08:00",
+      "exitCode": 1,
+      "status": "blocked_env",
+      "log": "report/pt6-p0/gates/security_tests.log",
+      "revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "dependencyInputsDigest": "618daad830d80990507d5f287b81ce99b9e1f8c8bcd0b7f8aca5b3d3b1493635",
+      "sourceHash": "e16dfe3e886f8cf2886725505350adc889e4fbd7d0c24c5a22665ba8c24769fa"
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "fail": 1,
+    "blocked_env": 1
+  }
+}

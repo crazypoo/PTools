@@ -6,10 +6,10 @@
 
 | Artifact | Snapshot |
 | --- | ---: |
-| SwiftPM products in one-pass manifest | 173 |
-| SwiftPM targets in one-pass manifest | 211 |
-| Generated library consumer entries | 167 |
-| YD1688 direct PTools → SwiftPM mapping | 44 / 44 |
+| SwiftPM products in one-pass manifest | `len(report/spm/onepass/manifest.json.products)` |
+| SwiftPM targets in one-pass manifest | `len(report/spm/onepass/manifest.json.targets)` |
+| Generated library consumer entries | `len(Tests/SPMConsumerFixtures/Generated/ProductIndex.json[kind=library])` |
+| YD1688 direct PTools → SwiftPM mapping | `len(Scripts/CI/yd1688_spm_products.json.entries)` / current mapping |
 | Consumer matrix runtime/build status | `not_run` until an iOS Xcode consumer host is supplied |
 
 `not_run`、`not_applicable` 和静态 fixture 生成都不是编译通过证据。独立 consumer 必须在 Xcode host 中逐 product 执行 Debug / Release；本仓库的 CocoaPods Example 不能替代隔离 consumer。

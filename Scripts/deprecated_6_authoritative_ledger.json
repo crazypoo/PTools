@@ -130,8 +130,8 @@
             "Scripts/naming_debt_registry.json:22"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
-            "Docs/architecture/PACKAGE_MATRIX.md:218"
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
+            "docs/architecture/PACKAGE_MATRIX.md:218"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -188,8 +188,8 @@
             "Scripts/naming_debt_registry.json:24"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
-            "Docs/architecture/PACKAGE_MATRIX.md:218"
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
+            "docs/architecture/PACKAGE_MATRIX.md:218"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -246,8 +246,8 @@
             "Scripts/naming_debt_registry.json:23"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
-            "Docs/architecture/PACKAGE_MATRIX.md:218"
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:26",
+            "docs/architecture/PACKAGE_MATRIX.md:218"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -443,10 +443,10 @@
             "Scripts/report_current_summaries.rb:147"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
+            "docs/migration/MIGRATION_6.md:58",
+            "docs/migration/MIGRATION_6.md:129",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -519,10 +519,10 @@
             "Scripts/report_current_summaries.rb:147"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
+            "docs/migration/MIGRATION_6.md:58",
+            "docs/migration/MIGRATION_6.md:129",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -595,10 +595,10 @@
             "Scripts/report_current_summaries.rb:147"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:58",
-            "Docs/Migration/MIGRATION_6.md:129",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
+            "docs/migration/MIGRATION_6.md:58",
+            "docs/migration/MIGRATION_6.md:129",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:49",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -781,10 +781,10 @@
             "Scripts/report_current_summaries.rb:146"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:13",
-            "Docs/Migration/MIGRATION_6.md:57",
-            "Docs/Migration/MIGRATION_6.md:128",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
+            "docs/migration/5.x-canonical-api.md:13",
+            "docs/migration/MIGRATION_6.md:57",
+            "docs/migration/MIGRATION_6.md:128",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -852,9 +852,9 @@
             "Scripts/public_api_classification.json:26827"
           ],
           "documentation": [
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:48",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:56",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:64",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:48",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:56",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:64",
             "CHANGELOG.md:307",
             "ROADMAP.md:246"
           ],
@@ -920,11 +920,11 @@
             "Scripts/report_current_summaries.rb:145"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:10",
-            "Docs/Migration/MIGRATION_6.md:56",
-            "Docs/Migration/MIGRATION_6.md:127",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:47",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:9"
+            "docs/migration/5.x-canonical-api.md:10",
+            "docs/migration/MIGRATION_6.md:56",
+            "docs/migration/MIGRATION_6.md:127",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:47",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:9"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -1652,8 +1652,8 @@
             "Scripts/naming_debt_registry.json:5"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:194",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:10"
+            "docs/migration/MIGRATION_6.md:194",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:10"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -1792,7 +1792,7 @@
             "Scripts/public_api_classification.json:50974"
           ],
           "documentation": [
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:30"
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:30"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -1924,7 +1924,7 @@
             "Scripts/public_api_classification.json:50974"
           ],
           "documentation": [
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:30"
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:30"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -2197,10 +2197,10 @@
             "Scripts/report_current_summaries.rb:149"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:60",
-            "Docs/Migration/MIGRATION_6.md:131",
-            "Docs/Migration/MIGRATION_6.md:194",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:9"
+            "docs/migration/MIGRATION_6.md:60",
+            "docs/migration/MIGRATION_6.md:131",
+            "docs/migration/MIGRATION_6.md:194",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:9"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -2266,10 +2266,10 @@
             "Scripts/public_api_classification.json:23146"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:20",
-            "Docs/Migration/MIGRATION_6.md:41",
-            "Docs/Migration/MIGRATION_6.md:201",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:7",
+            "docs/migration/5.x-canonical-api.md:20",
+            "docs/migration/MIGRATION_6.md:41",
+            "docs/migration/MIGRATION_6.md:201",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:7",
             "CHANGELOG.md:319"
           ],
           "external_hosts": [
@@ -2930,10 +2930,10 @@
             "Scripts/report_current_summaries.rb:146"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:13",
-            "Docs/Migration/MIGRATION_6.md:57",
-            "Docs/Migration/MIGRATION_6.md:128",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
+            "docs/migration/5.x-canonical-api.md:13",
+            "docs/migration/MIGRATION_6.md:57",
+            "docs/migration/MIGRATION_6.md:128",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:10"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -2995,7 +2995,7 @@
             "Scripts/deprecated_6_freeze_manifest.json:661"
           ],
           "documentation": [
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:362"
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:362"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -3376,8 +3376,8 @@
             "Scripts/public_api_classification.json:33721"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:19",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:11"
+            "docs/migration/5.x-canonical-api.md:19",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -15718,7 +15718,7 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/font/PTFONT_GUIDE.md:53"
+            "docs/font/PTFONT_GUIDE.md:53"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -17667,26 +17667,26 @@
             "Package.swift:1213"
           ],
           "documentation": [
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:52",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:125",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:34",
-            "Docs/_meta/data-assets.yml:630",
-            "Docs/_meta/data-assets.yml:1374",
-            "Docs/_meta/data-assets.yml:1382",
-            "Docs/_meta/data-assets.yml:1390",
-            "Docs/_meta/data-assets.yml:1398",
-            "Docs/_meta/data-assets.yml:1406",
-            "Docs/_meta/data-assets.yml:1414",
-            "Docs/_meta/data-assets.yml:1422",
-            "Docs/_meta/data-assets.yml:1430",
-            "Docs/_meta/data-assets.yml:1438",
-            "Docs/_meta/data-assets.yml:1446",
-            "Docs/_meta/data-assets.yml:1454",
-            "Docs/_meta/data-assets.yml:1462",
-            "Docs/_meta/data-assets.yml:1470",
-            "Docs/_meta/data-assets.yml:1478",
-            "Docs/_meta/data-assets.yml:1486",
-            "Docs/_meta/data-assets.yml:1494"
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:52",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:125",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:34",
+            "docs/_meta/data-assets.yml:630",
+            "docs/_meta/data-assets.yml:1374",
+            "docs/_meta/data-assets.yml:1382",
+            "docs/_meta/data-assets.yml:1390",
+            "docs/_meta/data-assets.yml:1398",
+            "docs/_meta/data-assets.yml:1406",
+            "docs/_meta/data-assets.yml:1414",
+            "docs/_meta/data-assets.yml:1422",
+            "docs/_meta/data-assets.yml:1430",
+            "docs/_meta/data-assets.yml:1438",
+            "docs/_meta/data-assets.yml:1446",
+            "docs/_meta/data-assets.yml:1454",
+            "docs/_meta/data-assets.yml:1462",
+            "docs/_meta/data-assets.yml:1470",
+            "docs/_meta/data-assets.yml:1478",
+            "docs/_meta/data-assets.yml:1486",
+            "docs/_meta/data-assets.yml:1494"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -19029,7 +19029,7 @@
             "Scripts/Font/generate-font-catalog.py:156"
           ],
           "documentation": [
-            "Docs/font/PTFONT_GUIDE.md:62"
+            "docs/font/PTFONT_GUIDE.md:62"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -19323,8 +19323,8 @@
             "Scripts/public_api_classification.json:35404"
           ],
           "documentation": [
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:414",
-            "Docs/guides/PTOOLS_APPLICATION_INFRASTRUCTURE_5_62.md:67",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:414",
+            "docs/guides/PTOOLS_APPLICATION_INFRASTRUCTURE_5_62.md:67",
             "CHANGELOG.md:319"
           ],
           "external_hosts": [
@@ -19461,26 +19461,26 @@
             "Scripts/Example/validate_demo_coverage.py:120"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:92",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:74",
-            "Docs/Migration/MIGRATION_6.md:8",
-            "Docs/Migration/MIGRATION_6.md:87",
-            "Docs/Migration/MIGRATION_6.md:93",
-            "Docs/Migration/MIGRATION_6.md:100",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:41",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:9",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:12",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:42",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:52",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:53",
-            "Docs/README.md:16",
-            "Docs/_meta/data-assets.yml:950",
-            "Docs/_meta/data-assets.yml:958",
-            "Docs/_meta/data-assets.yml:966",
-            "Docs/_meta/data-assets.yml:974",
-            "Docs/_meta/data-assets.yml:982",
-            "Docs/_meta/data-assets.yml:990",
-            "Docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md:6"
+            "docs/Backflow202612/V2_1_Progress.md:92",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:74",
+            "docs/migration/MIGRATION_6.md:8",
+            "docs/migration/MIGRATION_6.md:87",
+            "docs/migration/MIGRATION_6.md:93",
+            "docs/migration/MIGRATION_6.md:100",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:41",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:9",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:12",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:42",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:52",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:53",
+            "docs/README.md:16",
+            "docs/_meta/data-assets.yml:950",
+            "docs/_meta/data-assets.yml:958",
+            "docs/_meta/data-assets.yml:966",
+            "docs/_meta/data-assets.yml:974",
+            "docs/_meta/data-assets.yml:982",
+            "docs/_meta/data-assets.yml:990",
+            "docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md:6"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -19580,13 +19580,13 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/examples/PTBannerExample.swift:8",
-            "Docs/guides/EXAMPLE.md:56",
-            "Docs/guides/EXAMPLE.md:69",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
-            "Docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
-            "Docs/popover/PTPOPOVER_GUIDE.md:22",
+            "docs/examples/PTBannerExample.swift:8",
+            "docs/guides/EXAMPLE.md:56",
+            "docs/guides/EXAMPLE.md:69",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
+            "docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
+            "docs/popover/PTPOPOVER_GUIDE.md:22",
             "README.md:263",
             "README.md:277"
           ],
@@ -19688,13 +19688,13 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/examples/PTBannerExample.swift:8",
-            "Docs/guides/EXAMPLE.md:56",
-            "Docs/guides/EXAMPLE.md:69",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
-            "Docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
-            "Docs/popover/PTPOPOVER_GUIDE.md:22",
+            "docs/examples/PTBannerExample.swift:8",
+            "docs/guides/EXAMPLE.md:56",
+            "docs/guides/EXAMPLE.md:69",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
+            "docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
+            "docs/popover/PTPOPOVER_GUIDE.md:22",
             "README.md:263",
             "README.md:277"
           ],
@@ -19796,13 +19796,13 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/examples/PTBannerExample.swift:8",
-            "Docs/guides/EXAMPLE.md:56",
-            "Docs/guides/EXAMPLE.md:69",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
-            "Docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
-            "Docs/popover/PTPOPOVER_GUIDE.md:22",
+            "docs/examples/PTBannerExample.swift:8",
+            "docs/guides/EXAMPLE.md:56",
+            "docs/guides/EXAMPLE.md:69",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
+            "docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
+            "docs/popover/PTPOPOVER_GUIDE.md:22",
             "README.md:263",
             "README.md:277"
           ],
@@ -19869,7 +19869,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -19934,7 +19934,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20034,13 +20034,13 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/examples/PTBannerExample.swift:8",
-            "Docs/guides/EXAMPLE.md:56",
-            "Docs/guides/EXAMPLE.md:69",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
-            "Docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
-            "Docs/popover/PTPOPOVER_GUIDE.md:22",
+            "docs/examples/PTBannerExample.swift:8",
+            "docs/guides/EXAMPLE.md:56",
+            "docs/guides/EXAMPLE.md:69",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:36",
+            "docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md:17",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:28",
+            "docs/popover/PTPOPOVER_GUIDE.md:22",
             "README.md:263",
             "README.md:277"
           ],
@@ -20217,7 +20217,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20282,7 +20282,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20347,7 +20347,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20412,7 +20412,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20532,7 +20532,7 @@
           "tests": [],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:158"
+            "docs/migration/MIGRATION_6.md:158"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -20909,7 +20909,7 @@
             "Scripts/public_api_classification.json:39607"
           ],
           "documentation": [
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
             "CHANGELOG.md:190"
           ],
           "external_hosts": [
@@ -20970,7 +20970,7 @@
             "Scripts/public_api_classification.json:39607"
           ],
           "documentation": [
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
             "CHANGELOG.md:190"
           ],
           "external_hosts": [
@@ -21031,7 +21031,7 @@
             "Scripts/public_api_classification.json:39607"
           ],
           "documentation": [
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:47",
             "CHANGELOG.md:190"
           ],
           "external_hosts": [
@@ -21355,15 +21355,15 @@
             "Scripts/public_api_classification.json:42946"
           ],
           "documentation": [
-            "Docs/Backflow202612/Progress.md:14",
-            "Docs/Backflow202612/PublicAPIManifest.md:25",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:92",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:15",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:16",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:21",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:756",
-            "Docs/migrations/5.36.1_FINALIZATION.md:9",
+            "docs/Backflow202612/Progress.md:14",
+            "docs/Backflow202612/PublicAPIManifest.md:25",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:92",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:15",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:16",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:21",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:756",
+            "docs/migrations/5.36.1_FINALIZATION.md:9",
             "CHANGELOG.md:6",
             "CHANGELOG.md:424"
           ],
@@ -21529,9 +21529,9 @@
             "Scripts/semantic_capability_ownership.json:13"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:85",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:9",
-            "Docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:39"
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:85",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:9",
+            "docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:39"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21595,11 +21595,11 @@
             "Scripts/semantic_capability_ownership.json:13"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:144",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:85",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:9",
-            "Docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:39",
-            "Docs/model/PTMODEL_F1_F3_EXECUTION_STATUS_5_58.md:32"
+            "docs/migration/MIGRATION_6.md:144",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:85",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:9",
+            "docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:39",
+            "docs/model/PTMODEL_F1_F3_EXECUTION_STATUS_5_58.md:32"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21758,25 +21758,25 @@
             "Scripts/public_api_classification.json:109672"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:21",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12",
-            "Docs/_meta/modules.yml:623",
-            "Docs/_meta/modules.yml:635",
-            "Docs/_meta/modules.yml:1497",
-            "Docs/_meta/modules.yml:1509",
-            "Docs/examples/DEMO_COVERAGE_AUDIT_2026-10-30.md:63",
-            "Docs/index/MODULES.en.md:55",
-            "Docs/index/MODULES.en.md:113",
-            "Docs/index/MODULES.es.md:55",
-            "Docs/index/MODULES.es.md:113",
-            "Docs/index/MODULES.zh-Hans.md:55",
-            "Docs/index/MODULES.zh-Hans.md:113",
-            "Docs/modules/hud/README.en.md:3",
-            "Docs/modules/hud/README.es.md:3",
-            "Docs/modules/hud/README.zh-Hans.md:3",
-            "Docs/modules/poo-tools-hud/README.en.md:3",
-            "Docs/modules/poo-tools-hud/README.es.md:3",
-            "Docs/modules/poo-tools-hud/README.zh-Hans.md:3"
+            "docs/migration/5.x-canonical-api.md:21",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12",
+            "docs/_meta/modules.yml:623",
+            "docs/_meta/modules.yml:635",
+            "docs/_meta/modules.yml:1497",
+            "docs/_meta/modules.yml:1509",
+            "docs/examples/DEMO_COVERAGE_AUDIT_2026-10-30.md:63",
+            "docs/index/MODULES.en.md:55",
+            "docs/index/MODULES.en.md:113",
+            "docs/index/MODULES.es.md:55",
+            "docs/index/MODULES.es.md:113",
+            "docs/index/MODULES.zh-Hans.md:55",
+            "docs/index/MODULES.zh-Hans.md:113",
+            "docs/modules/hud/README.en.md:3",
+            "docs/modules/hud/README.es.md:3",
+            "docs/modules/hud/README.zh-Hans.md:3",
+            "docs/modules/poo-tools-hud/README.en.md:3",
+            "docs/modules/poo-tools-hud/README.es.md:3",
+            "docs/modules/poo-tools-hud/README.zh-Hans.md:3"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21848,8 +21848,8 @@
             "Scripts/public_api_classification.json:109663"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:21",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12"
+            "docs/migration/5.x-canonical-api.md:21",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21915,8 +21915,8 @@
             "Scripts/public_api_classification.json:109672"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:21",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12"
+            "docs/migration/5.x-canonical-api.md:21",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -21979,12 +21979,12 @@
             "Scripts/report_current_summaries.rb:143"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:11",
-            "Docs/Migration/MIGRATION_6.md:54",
-            "Docs/Migration/MIGRATION_6.md:125",
-            "Docs/Migration/MIGRATION_6.md:194",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
+            "docs/migration/5.x-canonical-api.md:11",
+            "docs/migration/MIGRATION_6.md:54",
+            "docs/migration/MIGRATION_6.md:125",
+            "docs/migration/MIGRATION_6.md:194",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22047,11 +22047,11 @@
             "Scripts/report_current_summaries.rb:144"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:12",
-            "Docs/Migration/MIGRATION_6.md:55",
-            "Docs/Migration/MIGRATION_6.md:126",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
+            "docs/migration/5.x-canonical-api.md:12",
+            "docs/migration/MIGRATION_6.md:55",
+            "docs/migration/MIGRATION_6.md:126",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22116,12 +22116,12 @@
             "Scripts/report_current_summaries.rb:148"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:17",
-            "Docs/Migration/MIGRATION_6.md:59",
-            "Docs/Migration/MIGRATION_6.md:130",
-            "Docs/Migration/MIGRATION_6.md:194",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:50",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:12"
+            "docs/migration/5.x-canonical-api.md:17",
+            "docs/migration/MIGRATION_6.md:59",
+            "docs/migration/MIGRATION_6.md:130",
+            "docs/migration/MIGRATION_6.md:194",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:50",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22188,9 +22188,9 @@
             "Scripts/public_api_classification.json:53071"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:18",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:51",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:13"
+            "docs/migration/5.x-canonical-api.md:18",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:51",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:13"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22253,8 +22253,8 @@
             "Scripts/public_api_classification.json:53080"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:52",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:14"
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:52",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:14"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22313,8 +22313,8 @@
             "Scripts/public_api_classification.json:53089"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:53",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:15"
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:53",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:15"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22373,8 +22373,8 @@
             "Scripts/public_api_classification.json:53098"
           ],
           "documentation": [
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:54",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:16"
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:54",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:16"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22447,9 +22447,9 @@
             "Scripts/semantic_capability_ownership.json:7"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:14",
-            "Docs/Migration/5.x-canonical-api.md:16",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
+            "docs/migration/5.x-canonical-api.md:14",
+            "docs/migration/5.x-canonical-api.md:16",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22508,8 +22508,8 @@
             "Scripts/public_api_classification.json:52702"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:15",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
+            "docs/migration/5.x-canonical-api.md:15",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -22568,8 +22568,8 @@
             "Scripts/public_api_classification.json:52711"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:16",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
+            "docs/migration/5.x-canonical-api.md:16",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -23122,7 +23122,7 @@
             "Scripts/public_api_classification.json:96397"
           ],
           "documentation": [
-            "Docs/migrations/5.36.1_FINALIZATION.md:9"
+            "docs/migrations/5.36.1_FINALIZATION.md:9"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -23829,9 +23829,9 @@
             "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift:16"
           ],
           "macros_and_manifests": [
-            "Scripts/Docs/audit_docs.py:323",
-            "Scripts/Docs/audit_docs.py:347",
-            "Scripts/Docs/audit_docs.py:371",
+            "Scripts/docs/audit_docs.py:323",
+            "Scripts/docs/audit_docs.py:347",
+            "Scripts/docs/audit_docs.py:371",
             "Scripts/Example/validate_demo_coverage.py:109",
             "Scripts/Example/validate_demo_coverage.py:246",
             "Scripts/Governance/validate_lifecycle_resources.py:74",
@@ -23851,26 +23851,26 @@
             "Scripts/public_api_classification.json:3517"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:19",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:32",
-            "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
-            "Docs/architecture/ARCHITECTURE.md:149",
-            "Docs/architecture/CONCURRENCY.md:14",
-            "Docs/architecture/CONCURRENCY.md:37",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
-            "Docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
-            "Docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
-            "Docs/debug/DEBUG_NETWORK.md:10",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
-            "Docs/examples/PTBannerExample.swift:7",
-            "Docs/guides/EXAMPLE.md:13",
-            "Docs/guides/EXAMPLE.md:55",
-            "Docs/guides/EXAMPLE.md:68"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:19",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:32",
+            "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
+            "docs/architecture/ARCHITECTURE.md:149",
+            "docs/architecture/CONCURRENCY.md:14",
+            "docs/architecture/CONCURRENCY.md:37",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
+            "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
+            "docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
+            "docs/debug/DEBUG_NETWORK.md:10",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
+            "docs/examples/PTBannerExample.swift:7",
+            "docs/guides/EXAMPLE.md:13",
+            "docs/guides/EXAMPLE.md:55",
+            "docs/guides/EXAMPLE.md:68"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -23984,9 +23984,9 @@
             "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift:16"
           ],
           "macros_and_manifests": [
-            "Scripts/Docs/audit_docs.py:323",
-            "Scripts/Docs/audit_docs.py:347",
-            "Scripts/Docs/audit_docs.py:371",
+            "Scripts/docs/audit_docs.py:323",
+            "Scripts/docs/audit_docs.py:347",
+            "Scripts/docs/audit_docs.py:371",
             "Scripts/Example/validate_demo_coverage.py:109",
             "Scripts/Example/validate_demo_coverage.py:246",
             "Scripts/Governance/validate_lifecycle_resources.py:74",
@@ -24006,26 +24006,26 @@
             "Scripts/public_api_classification.json:3517"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:19",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:32",
-            "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
-            "Docs/architecture/ARCHITECTURE.md:149",
-            "Docs/architecture/CONCURRENCY.md:14",
-            "Docs/architecture/CONCURRENCY.md:37",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
-            "Docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
-            "Docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
-            "Docs/debug/DEBUG_NETWORK.md:10",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
-            "Docs/examples/PTBannerExample.swift:7",
-            "Docs/guides/EXAMPLE.md:13",
-            "Docs/guides/EXAMPLE.md:55",
-            "Docs/guides/EXAMPLE.md:68"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:19",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:32",
+            "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
+            "docs/architecture/ARCHITECTURE.md:149",
+            "docs/architecture/CONCURRENCY.md:14",
+            "docs/architecture/CONCURRENCY.md:37",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
+            "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
+            "docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
+            "docs/debug/DEBUG_NETWORK.md:10",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
+            "docs/examples/PTBannerExample.swift:7",
+            "docs/guides/EXAMPLE.md:13",
+            "docs/guides/EXAMPLE.md:55",
+            "docs/guides/EXAMPLE.md:68"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24139,9 +24139,9 @@
             "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift:16"
           ],
           "macros_and_manifests": [
-            "Scripts/Docs/audit_docs.py:323",
-            "Scripts/Docs/audit_docs.py:347",
-            "Scripts/Docs/audit_docs.py:371",
+            "Scripts/docs/audit_docs.py:323",
+            "Scripts/docs/audit_docs.py:347",
+            "Scripts/docs/audit_docs.py:371",
             "Scripts/Example/validate_demo_coverage.py:109",
             "Scripts/Example/validate_demo_coverage.py:246",
             "Scripts/Governance/validate_lifecycle_resources.py:74",
@@ -24161,26 +24161,26 @@
             "Scripts/public_api_classification.json:3517"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:19",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:32",
-            "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
-            "Docs/architecture/ARCHITECTURE.md:149",
-            "Docs/architecture/CONCURRENCY.md:14",
-            "Docs/architecture/CONCURRENCY.md:37",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
-            "Docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
-            "Docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
-            "Docs/debug/DEBUG_NETWORK.md:10",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
-            "Docs/examples/PTBannerExample.swift:7",
-            "Docs/guides/EXAMPLE.md:13",
-            "Docs/guides/EXAMPLE.md:55",
-            "Docs/guides/EXAMPLE.md:68"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:19",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:32",
+            "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
+            "docs/architecture/ARCHITECTURE.md:149",
+            "docs/architecture/CONCURRENCY.md:14",
+            "docs/architecture/CONCURRENCY.md:37",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
+            "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
+            "docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
+            "docs/debug/DEBUG_NETWORK.md:10",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
+            "docs/examples/PTBannerExample.swift:7",
+            "docs/guides/EXAMPLE.md:13",
+            "docs/guides/EXAMPLE.md:55",
+            "docs/guides/EXAMPLE.md:68"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24265,8 +24265,8 @@
             "Scripts/public_api_classification.json:115126"
           ],
           "documentation": [
-            "Docs/guides/PTCONTROL_MENU_GUIDE.md:83",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:22",
+            "docs/guides/PTCONTROL_MENU_GUIDE.md:83",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:22",
             "ROADMAP.md:551"
           ],
           "external_hosts": [
@@ -24336,8 +24336,8 @@
             "Scripts/public_api_classification.json:115135"
           ],
           "documentation": [
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:977",
-            "Docs/audits/JX_PAGING_SEGMENTED_USAGE_AUDIT.md:14"
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:977",
+            "docs/audits/JX_PAGING_SEGMENTED_USAGE_AUDIT.md:14"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24413,8 +24413,8 @@
             "Scripts/public_api_classification.json:115288"
           ],
           "documentation": [
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:978",
-            "Docs/audits/JX_PAGING_SEGMENTED_USAGE_AUDIT.md:15"
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:978",
+            "docs/audits/JX_PAGING_SEGMENTED_USAGE_AUDIT.md:15"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24550,26 +24550,26 @@
             "Scripts/public_api_classification.json:93112"
           ],
           "documentation": [
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:64",
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:75",
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:87",
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:99",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:39",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:196",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:230",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:252",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:253",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:261",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:305",
-            "Docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:306",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:64",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:65",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:66",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:67",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:72",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:74",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:83",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:84"
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:64",
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:75",
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:87",
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:99",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:39",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:196",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:230",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:252",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:253",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:261",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:305",
+            "docs/guides/PT_TABBAR_ADAPTIVE_001_100.md:306",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:64",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:65",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:66",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:67",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:72",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:74",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:83",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:84"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24753,44 +24753,44 @@
             "Scripts/CI/validate_pt6_high_frequency.py:301",
             "Scripts/CI/validate_pt6_privacy_contract.py:5",
             "Scripts/CI/validate_pt6_privacy_contract.py:54",
-            "Scripts/Docs/audit_docs.py:259",
-            "Scripts/Docs/audit_docs.py:265",
-            "Scripts/Docs/audit_docs.py:271",
-            "Scripts/Docs/audit_docs.py:326",
-            "Scripts/Docs/audit_docs.py:334",
-            "Scripts/Docs/audit_docs.py:350",
-            "Scripts/Docs/audit_docs.py:358",
-            "Scripts/Docs/audit_docs.py:374",
-            "Scripts/Docs/audit_docs.py:382",
-            "Scripts/Docs/audit_docs.py:437",
-            "Scripts/Docs/audit_docs.py:446",
-            "Scripts/Docs/audit_docs.py:536",
-            "Scripts/Docs/audit_docs.py:660",
-            "Scripts/Docs/audit_docs.py:675",
-            "Scripts/Docs/audit_docs.py:827",
-            "Scripts/Docs/audit_docs.py:834"
+            "Scripts/docs/audit_docs.py:259",
+            "Scripts/docs/audit_docs.py:265",
+            "Scripts/docs/audit_docs.py:271",
+            "Scripts/docs/audit_docs.py:326",
+            "Scripts/docs/audit_docs.py:334",
+            "Scripts/docs/audit_docs.py:350",
+            "Scripts/docs/audit_docs.py:358",
+            "Scripts/docs/audit_docs.py:374",
+            "Scripts/docs/audit_docs.py:382",
+            "Scripts/docs/audit_docs.py:437",
+            "Scripts/docs/audit_docs.py:446",
+            "Scripts/docs/audit_docs.py:536",
+            "Scripts/docs/audit_docs.py:660",
+            "Scripts/docs/audit_docs.py:675",
+            "Scripts/docs/audit_docs.py:827",
+            "Scripts/docs/audit_docs.py:834"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:23",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:39",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:19",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:53",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:54",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:55",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:72",
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:67",
-            "Docs/Migration/MIGRATION_6.md:31",
-            "Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md:15",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:11",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:15",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:20",
-            "Docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:22",
-            "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:3",
-            "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:17",
-            "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:26",
-            "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:41",
-            "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:60",
-            "Docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md:14"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:23",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:39",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:19",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:53",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:54",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:55",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:72",
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:67",
+            "docs/migration/MIGRATION_6.md:31",
+            "docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md:15",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:11",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:15",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:20",
+            "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md:22",
+            "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:3",
+            "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:17",
+            "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:26",
+            "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:41",
+            "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md:60",
+            "docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md:14"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -24926,26 +24926,26 @@
             "Scripts/p1_performance_registry.json:117"
           ],
           "documentation": [
-            "Docs/Backflow202612/Progress.md:55",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:13",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:20",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:73",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:103",
-            "Docs/_meta/data-assets.yml:230",
-            "Docs/_meta/data-assets.yml:238",
-            "Docs/_meta/data-assets.yml:246",
-            "Docs/_meta/data-assets.yml:254",
-            "Docs/_meta/data-assets.yml:262",
-            "Docs/_meta/data-assets.yml:270",
-            "Docs/_meta/data-assets.yml:278",
-            "Docs/_meta/data-assets.yml:286",
-            "Docs/_meta/data-assets.yml:294",
-            "Docs/_meta/data-assets.yml:302",
-            "Docs/_meta/data-assets.yml:310",
-            "Docs/_meta/data-assets.yml:318",
-            "Docs/_meta/data-assets.yml:326",
-            "Docs/_meta/data-assets.yml:334",
-            "Docs/_meta/data-assets.yml:342"
+            "docs/Backflow202612/Progress.md:55",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:13",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:20",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:73",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:103",
+            "docs/_meta/data-assets.yml:230",
+            "docs/_meta/data-assets.yml:238",
+            "docs/_meta/data-assets.yml:246",
+            "docs/_meta/data-assets.yml:254",
+            "docs/_meta/data-assets.yml:262",
+            "docs/_meta/data-assets.yml:270",
+            "docs/_meta/data-assets.yml:278",
+            "docs/_meta/data-assets.yml:286",
+            "docs/_meta/data-assets.yml:294",
+            "docs/_meta/data-assets.yml:302",
+            "docs/_meta/data-assets.yml:310",
+            "docs/_meta/data-assets.yml:318",
+            "docs/_meta/data-assets.yml:326",
+            "docs/_meta/data-assets.yml:334",
+            "docs/_meta/data-assets.yml:342"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25017,11 +25017,11 @@
           ],
           "macros_and_manifests": [],
           "documentation": [
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:13",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:46",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:30",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:33",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:69"
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:13",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:46",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:30",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:33",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:69"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25115,14 +25115,14 @@
             "Scripts/public_api_classification.json:116647"
           ],
           "documentation": [
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:72",
-            "Docs/migrations/JX_TO_PTOOLS_PAGING.md:82",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:84",
-            "Docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:179",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:11",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:127",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:139",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:146"
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:72",
+            "docs/migrations/JX_TO_PTOOLS_PAGING.md:82",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:84",
+            "docs/migrations/YD_SHIP_ORDER_PTOOLS_PAGING_TUTORIAL.md:179",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:11",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:127",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:139",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:146"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25298,9 +25298,9 @@
             "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift:16"
           ],
           "macros_and_manifests": [
-            "Scripts/Docs/audit_docs.py:323",
-            "Scripts/Docs/audit_docs.py:347",
-            "Scripts/Docs/audit_docs.py:371",
+            "Scripts/docs/audit_docs.py:323",
+            "Scripts/docs/audit_docs.py:347",
+            "Scripts/docs/audit_docs.py:371",
             "Scripts/Example/validate_demo_coverage.py:109",
             "Scripts/Example/validate_demo_coverage.py:246",
             "Scripts/Governance/validate_lifecycle_resources.py:74",
@@ -25320,26 +25320,26 @@
             "Scripts/public_api_classification.json:3517"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:19",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:32",
-            "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
-            "Docs/architecture/ARCHITECTURE.md:149",
-            "Docs/architecture/CONCURRENCY.md:14",
-            "Docs/architecture/CONCURRENCY.md:37",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
-            "Docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
-            "Docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
-            "Docs/debug/DEBUG_NETWORK.md:10",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
-            "Docs/examples/PTBannerExample.swift:7",
-            "Docs/guides/EXAMPLE.md:13",
-            "Docs/guides/EXAMPLE.md:55",
-            "Docs/guides/EXAMPLE.md:68"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:19",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:32",
+            "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
+            "docs/architecture/ARCHITECTURE.md:149",
+            "docs/architecture/CONCURRENCY.md:14",
+            "docs/architecture/CONCURRENCY.md:37",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
+            "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
+            "docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
+            "docs/debug/DEBUG_NETWORK.md:10",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
+            "docs/examples/PTBannerExample.swift:7",
+            "docs/guides/EXAMPLE.md:13",
+            "docs/guides/EXAMPLE.md:55",
+            "docs/guides/EXAMPLE.md:68"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25453,9 +25453,9 @@
             "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift:16"
           ],
           "macros_and_manifests": [
-            "Scripts/Docs/audit_docs.py:323",
-            "Scripts/Docs/audit_docs.py:347",
-            "Scripts/Docs/audit_docs.py:371",
+            "Scripts/docs/audit_docs.py:323",
+            "Scripts/docs/audit_docs.py:347",
+            "Scripts/docs/audit_docs.py:371",
             "Scripts/Example/validate_demo_coverage.py:109",
             "Scripts/Example/validate_demo_coverage.py:246",
             "Scripts/Governance/validate_lifecycle_resources.py:74",
@@ -25475,26 +25475,26 @@
             "Scripts/public_api_classification.json:3517"
           ],
           "documentation": [
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:19",
-            "Docs/Migration/5.25.5_PTRichText_MEDIA.md:32",
-            "Docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
-            "Docs/architecture/ARCHITECTURE.md:149",
-            "Docs/architecture/CONCURRENCY.md:14",
-            "Docs/architecture/CONCURRENCY.md:37",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
-            "Docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
-            "Docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
-            "Docs/debug/DEBUG_NETWORK.md:10",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
-            "Docs/examples/PTBannerExample.swift:7",
-            "Docs/guides/EXAMPLE.md:13",
-            "Docs/guides/EXAMPLE.md:55",
-            "Docs/guides/EXAMPLE.md:68"
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:19",
+            "docs/migration/5.25.5_PTRichText_MEDIA.md:32",
+            "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md:23",
+            "docs/architecture/ARCHITECTURE.md:149",
+            "docs/architecture/CONCURRENCY.md:14",
+            "docs/architecture/CONCURRENCY.md:37",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:36",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:39",
+            "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:12",
+            "docs/architecture/PTOOLS_INSTRUCTIONS_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_OVERLAY_2_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_P2_MODERN_EXTENSIONS.md:27",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:23",
+            "docs/debug/DEBUG_NETWORK.md:10",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:46",
+            "docs/examples/PTBannerExample.swift:7",
+            "docs/guides/EXAMPLE.md:13",
+            "docs/guides/EXAMPLE.md:55",
+            "docs/guides/EXAMPLE.md:68"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25561,26 +25561,26 @@
             "Scripts/module_registry.json:1081"
           ],
           "documentation": [
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:29",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:68",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:93",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
-            "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
-            "Docs/_meta/modules.yml:1423",
-            "Docs/_meta/modules.yml:1424",
-            "Docs/index/MODULES.en.md:108",
-            "Docs/index/MODULES.es.md:108",
-            "Docs/index/MODULES.zh-Hans.md:108",
-            "Docs/modules/poo-tools-flag/README.en.md:2",
-            "Docs/modules/poo-tools-flag/README.en.md:8",
-            "Docs/modules/poo-tools-flag/README.en.md:19",
-            "Docs/modules/poo-tools-flag/README.en.md:23",
-            "Docs/modules/poo-tools-flag/README.en.md:37",
-            "Docs/modules/poo-tools-flag/README.en.md:49",
-            "Docs/modules/poo-tools-flag/README.en.md:54",
-            "Docs/modules/poo-tools-flag/README.es.md:2",
-            "Docs/modules/poo-tools-flag/README.es.md:8",
-            "Docs/modules/poo-tools-flag/README.es.md:19"
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:29",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:68",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:93",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
+            "docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
+            "docs/_meta/modules.yml:1423",
+            "docs/_meta/modules.yml:1424",
+            "docs/index/MODULES.en.md:108",
+            "docs/index/MODULES.es.md:108",
+            "docs/index/MODULES.zh-Hans.md:108",
+            "docs/modules/poo-tools-flag/README.en.md:2",
+            "docs/modules/poo-tools-flag/README.en.md:8",
+            "docs/modules/poo-tools-flag/README.en.md:19",
+            "docs/modules/poo-tools-flag/README.en.md:23",
+            "docs/modules/poo-tools-flag/README.en.md:37",
+            "docs/modules/poo-tools-flag/README.en.md:49",
+            "docs/modules/poo-tools-flag/README.en.md:54",
+            "docs/modules/poo-tools-flag/README.es.md:2",
+            "docs/modules/poo-tools-flag/README.es.md:8",
+            "docs/modules/poo-tools-flag/README.es.md:19"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25643,26 +25643,26 @@
             "Scripts/module_registry.json:1121"
           ],
           "documentation": [
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:28",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:64",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:93",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
-            "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
-            "Docs/_meta/modules.yml:1814",
-            "Docs/_meta/modules.yml:1815",
-            "Docs/index/MODULES.en.md:133",
-            "Docs/index/MODULES.es.md:133",
-            "Docs/index/MODULES.zh-Hans.md:133",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:2",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:8",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:19",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:23",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:37",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:49",
-            "Docs/modules/poo-tools-notification-banner/README.en.md:54",
-            "Docs/modules/poo-tools-notification-banner/README.es.md:2",
-            "Docs/modules/poo-tools-notification-banner/README.es.md:8",
-            "Docs/modules/poo-tools-notification-banner/README.es.md:19"
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:28",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:64",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:93",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
+            "docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
+            "docs/_meta/modules.yml:1814",
+            "docs/_meta/modules.yml:1815",
+            "docs/index/MODULES.en.md:133",
+            "docs/index/MODULES.es.md:133",
+            "docs/index/MODULES.zh-Hans.md:133",
+            "docs/modules/poo-tools-notification-banner/README.en.md:2",
+            "docs/modules/poo-tools-notification-banner/README.en.md:8",
+            "docs/modules/poo-tools-notification-banner/README.en.md:19",
+            "docs/modules/poo-tools-notification-banner/README.en.md:23",
+            "docs/modules/poo-tools-notification-banner/README.en.md:37",
+            "docs/modules/poo-tools-notification-banner/README.en.md:49",
+            "docs/modules/poo-tools-notification-banner/README.en.md:54",
+            "docs/modules/poo-tools-notification-banner/README.es.md:2",
+            "docs/modules/poo-tools-notification-banner/README.es.md:8",
+            "docs/modules/poo-tools-notification-banner/README.es.md:19"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25722,32 +25722,32 @@
             "Package.swift:25",
             "Scripts/CI/check_yd1688_spm_products.py:26",
             "Scripts/CI/yd1688_spm_products.json:98",
-            "Scripts/Docs/audit_docs.py:195",
-            "Scripts/Docs/audit_docs.py:222",
-            "Scripts/Docs/audit_docs.py:303",
+            "Scripts/docs/audit_docs.py:195",
+            "Scripts/docs/audit_docs.py:222",
+            "Scripts/docs/audit_docs.py:303",
             "Scripts/Governance/validate_deprecated_d03_types_products.py:82",
             "Scripts/module_registry.json:1145"
           ],
           "documentation": [
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:27",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:53",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:93",
-            "Docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md:34",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
-            "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
-            "Docs/_meta/modules.yml:4149",
-            "Docs/index/MODULES.en.md:285",
-            "Docs/index/MODULES.es.md:285",
-            "Docs/index/MODULES.zh-Hans.md:285",
-            "Docs/modules/tabbar/README.en.md:8",
-            "Docs/modules/tabbar/README.en.md:37",
-            "Docs/modules/tabbar/README.en.md:50",
-            "Docs/modules/tabbar/README.es.md:8",
-            "Docs/modules/tabbar/README.es.md:37",
-            "Docs/modules/tabbar/README.es.md:50",
-            "Docs/modules/tabbar/README.zh-Hans.md:8",
-            "Docs/modules/tabbar/README.zh-Hans.md:37",
-            "Docs/modules/tabbar/README.zh-Hans.md:50"
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:27",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:53",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:93",
+            "docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md:34",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:18",
+            "docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
+            "docs/_meta/modules.yml:4149",
+            "docs/index/MODULES.en.md:285",
+            "docs/index/MODULES.es.md:285",
+            "docs/index/MODULES.zh-Hans.md:285",
+            "docs/modules/tabbar/README.en.md:8",
+            "docs/modules/tabbar/README.en.md:37",
+            "docs/modules/tabbar/README.en.md:50",
+            "docs/modules/tabbar/README.es.md:8",
+            "docs/modules/tabbar/README.es.md:37",
+            "docs/modules/tabbar/README.es.md:50",
+            "docs/modules/tabbar/README.zh-Hans.md:8",
+            "docs/modules/tabbar/README.zh-Hans.md:37",
+            "docs/modules/tabbar/README.zh-Hans.md:50"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25810,26 +25810,26 @@
             "Scripts/module_registry.json:932"
           ],
           "documentation": [
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:10",
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:28",
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:40",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:76",
-            "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
-            "Docs/_meta/modules.yml:4223",
-            "Docs/_meta/modules.yml:4224",
-            "Docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md:20",
-            "Docs/index/MODULES.en.md:290",
-            "Docs/index/MODULES.es.md:290",
-            "Docs/index/MODULES.zh-Hans.md:290",
-            "Docs/modules/video-cache/README.en.md:2",
-            "Docs/modules/video-cache/README.en.md:8",
-            "Docs/modules/video-cache/README.en.md:19",
-            "Docs/modules/video-cache/README.en.md:23",
-            "Docs/modules/video-cache/README.en.md:37",
-            "Docs/modules/video-cache/README.en.md:49",
-            "Docs/modules/video-cache/README.en.md:54",
-            "Docs/modules/video-cache/README.es.md:2",
-            "Docs/modules/video-cache/README.es.md:8"
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:10",
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:28",
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:40",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:76",
+            "docs/PT6/PT6_HOST_MIGRATION_PACKET.md:30",
+            "docs/_meta/modules.yml:4223",
+            "docs/_meta/modules.yml:4224",
+            "docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md:20",
+            "docs/index/MODULES.en.md:290",
+            "docs/index/MODULES.es.md:290",
+            "docs/index/MODULES.zh-Hans.md:290",
+            "docs/modules/video-cache/README.en.md:2",
+            "docs/modules/video-cache/README.en.md:8",
+            "docs/modules/video-cache/README.en.md:19",
+            "docs/modules/video-cache/README.en.md:23",
+            "docs/modules/video-cache/README.en.md:37",
+            "docs/modules/video-cache/README.en.md:49",
+            "docs/modules/video-cache/README.en.md:54",
+            "docs/modules/video-cache/README.es.md:2",
+            "docs/modules/video-cache/README.es.md:8"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -25892,26 +25892,26 @@
             "Scripts/naming_debt_registry.json:16"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:8",
-            "Docs/Migration/MIGRATION_6.md:134",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:31",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:66",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:14",
-            "Docs/_meta/modules.yml:82",
-            "Docs/_meta/modules.yml:84",
-            "Docs/architecture/DEPENDENCY_MATRIX.md:30",
-            "Docs/architecture/DEPENDENCY_MATRIX.md:78",
-            "Docs/architecture/PACKAGE_MATRIX.md:24",
-            "Docs/architecture/PACKAGE_MATRIX.md:216",
-            "Docs/index/MODULES.en.md:19",
-            "Docs/index/MODULES.es.md:19",
-            "Docs/index/MODULES.zh-Hans.md:19",
-            "Docs/modules/bilogy-id/README.en.md:2",
-            "Docs/modules/bilogy-id/README.en.md:9",
-            "Docs/modules/bilogy-id/README.en.md:19",
-            "Docs/modules/bilogy-id/README.en.md:23",
-            "Docs/modules/bilogy-id/README.en.md:43",
-            "Docs/modules/bilogy-id/README.en.md:54"
+            "docs/migration/5.x-canonical-api.md:8",
+            "docs/migration/MIGRATION_6.md:134",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:31",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:66",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:14",
+            "docs/_meta/modules.yml:82",
+            "docs/_meta/modules.yml:84",
+            "docs/architecture/DEPENDENCY_MATRIX.md:30",
+            "docs/architecture/DEPENDENCY_MATRIX.md:78",
+            "docs/architecture/PACKAGE_MATRIX.md:24",
+            "docs/architecture/PACKAGE_MATRIX.md:216",
+            "docs/index/MODULES.en.md:19",
+            "docs/index/MODULES.es.md:19",
+            "docs/index/MODULES.zh-Hans.md:19",
+            "docs/modules/bilogy-id/README.en.md:2",
+            "docs/modules/bilogy-id/README.en.md:9",
+            "docs/modules/bilogy-id/README.en.md:19",
+            "docs/modules/bilogy-id/README.en.md:23",
+            "docs/modules/bilogy-id/README.en.md:43",
+            "docs/modules/bilogy-id/README.en.md:54"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -26005,26 +26005,26 @@
             "Scripts/naming_debt_registry.json:17"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:9",
-            "Docs/Migration/MIGRATION_6.md:134",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:15",
-            "Docs/_meta/modules.yml:834",
-            "Docs/_meta/modules.yml:836",
-            "Docs/architecture/DEPENDENCY_MATRIX.md:93",
-            "Docs/architecture/PACKAGE_MATRIX.md:77",
-            "Docs/architecture/PACKAGE_MATRIX.md:217",
-            "Docs/index/MODULES.en.md:69",
-            "Docs/index/MODULES.es.md:69",
-            "Docs/index/MODULES.zh-Hans.md:69",
-            "Docs/modules/meida-permission/README.en.md:2",
-            "Docs/modules/meida-permission/README.en.md:9",
-            "Docs/modules/meida-permission/README.en.md:19",
-            "Docs/modules/meida-permission/README.en.md:23",
-            "Docs/modules/meida-permission/README.en.md:43",
-            "Docs/modules/meida-permission/README.en.md:54",
-            "Docs/modules/meida-permission/README.es.md:2",
-            "Docs/modules/meida-permission/README.es.md:9",
-            "Docs/modules/meida-permission/README.es.md:19"
+            "docs/migration/5.x-canonical-api.md:9",
+            "docs/migration/MIGRATION_6.md:134",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:15",
+            "docs/_meta/modules.yml:834",
+            "docs/_meta/modules.yml:836",
+            "docs/architecture/DEPENDENCY_MATRIX.md:93",
+            "docs/architecture/PACKAGE_MATRIX.md:77",
+            "docs/architecture/PACKAGE_MATRIX.md:217",
+            "docs/index/MODULES.en.md:69",
+            "docs/index/MODULES.es.md:69",
+            "docs/index/MODULES.zh-Hans.md:69",
+            "docs/modules/meida-permission/README.en.md:2",
+            "docs/modules/meida-permission/README.en.md:9",
+            "docs/modules/meida-permission/README.en.md:19",
+            "docs/modules/meida-permission/README.en.md:23",
+            "docs/modules/meida-permission/README.en.md:43",
+            "docs/modules/meida-permission/README.en.md:54",
+            "docs/modules/meida-permission/README.es.md:2",
+            "docs/modules/meida-permission/README.es.md:9",
+            "docs/modules/meida-permission/README.es.md:19"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -26114,12 +26114,12 @@
             "Scripts/report_current_summaries.rb:143"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:11",
-            "Docs/Migration/MIGRATION_6.md:54",
-            "Docs/Migration/MIGRATION_6.md:125",
-            "Docs/Migration/MIGRATION_6.md:194",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
+            "docs/migration/5.x-canonical-api.md:11",
+            "docs/migration/MIGRATION_6.md:54",
+            "docs/migration/MIGRATION_6.md:125",
+            "docs/migration/MIGRATION_6.md:194",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:45",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:7"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -26208,11 +26208,11 @@
             "Scripts/report_current_summaries.rb:144"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:12",
-            "Docs/Migration/MIGRATION_6.md:55",
-            "Docs/Migration/MIGRATION_6.md:126",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
-            "Docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
+            "docs/migration/5.x-canonical-api.md:12",
+            "docs/migration/MIGRATION_6.md:55",
+            "docs/migration/MIGRATION_6.md:126",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:46",
+            "docs/PT6/PT6_DEPRECATED_D02_NAMING.md:8"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -26726,8 +26726,8 @@
             "Scripts/public_api_classification.json:38122"
           ],
           "documentation": [
-            "Docs/Backflow202612/Progress.md:44",
-            "Docs/Backflow202612/PublicAPIManifest.md:11"
+            "docs/Backflow202612/Progress.md:44",
+            "docs/Backflow202612/PublicAPIManifest.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -28465,14 +28465,14 @@
             "Scripts/public_api_classification.json:79522"
           ],
           "documentation": [
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:154",
-            "Docs/model/PTMODEL_BENCHMARKS_5_58.md:34",
-            "Docs/model/PTMODEL_BENCHMARKS_5_58.md:46",
-            "Docs/network/PTNetworkSpeedTester_Guide.md:16",
-            "Docs/paging/PTPAGINGVIEW_GUIDE.md:11",
-            "Docs/splitview/PTSplitViewController_Guide.md:13",
-            "Docs/splitview/PTSplitViewController_Guide.md:20",
-            "Docs/splitview/PTSplitViewController_Guide.md:66"
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:154",
+            "docs/model/PTMODEL_BENCHMARKS_5_58.md:34",
+            "docs/model/PTMODEL_BENCHMARKS_5_58.md:46",
+            "docs/network/PTNetworkSpeedTester_Guide.md:16",
+            "docs/paging/PTPAGINGVIEW_GUIDE.md:11",
+            "docs/splitview/PTSplitViewController_Guide.md:13",
+            "docs/splitview/PTSplitViewController_Guide.md:20",
+            "docs/splitview/PTSplitViewController_Guide.md:66"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -30530,26 +30530,26 @@
             "Scripts/public_api_classification.json:1555"
           ],
           "documentation": [
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:10",
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:90",
-            "Docs/Migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:52",
-            "Docs/Migration/MIGRATION_6.md:49",
-            "Docs/Migration/MIGRATION_6.md:51",
-            "Docs/architecture/ARCHITECTURE.md:53",
-            "Docs/architecture/CONCURRENCY.md:13",
-            "Docs/architecture/CONCURRENCY.md:16",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:235",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:236",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:237",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:238",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:239",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:287",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:686",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:687",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:836",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:854",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:16",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:22"
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:10",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:90",
+            "docs/migration/5.62.2_TABBAR_CONTENT_SIZE_FIX.md:52",
+            "docs/migration/MIGRATION_6.md:49",
+            "docs/migration/MIGRATION_6.md:51",
+            "docs/architecture/ARCHITECTURE.md:53",
+            "docs/architecture/CONCURRENCY.md:13",
+            "docs/architecture/CONCURRENCY.md:16",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:235",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:236",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:237",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:238",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:239",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:287",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:686",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:687",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:836",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:854",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:16",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:22"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -30670,13 +30670,13 @@
             "Scripts/public_api_classification.json:2149"
           ],
           "documentation": [
-            "Docs/Migration/5.62.1_TABBAR_CONTENT_SELECTION.md:91",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:228",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:676",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:677",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1045",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:12",
-            "Docs/paging/PTSEGMENTEDVIEW_GUIDE.md:100",
+            "docs/migration/5.62.1_TABBAR_CONTENT_SELECTION.md:91",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:228",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:676",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:677",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1045",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:12",
+            "docs/paging/PTSEGMENTEDVIEW_GUIDE.md:100",
             "CHANGELOG.md:149",
             "ROADMAP.md:93",
             "ROADMAP.md:248"
@@ -31250,10 +31250,10 @@
             "Scripts/public_api_classification.json:70063"
           ],
           "documentation": [
-            "Docs/guides/PTOOLS_PLATFORM_GUIDE.md:58",
-            "Docs/guides/PTOOLS_PLATFORM_GUIDE.md:62",
-            "Docs/guides/PTOOLS_PLATFORM_GUIDE.md:67",
-            "Docs/migrations/5.36.1_FINALIZATION.md:14"
+            "docs/guides/PTOOLS_PLATFORM_GUIDE.md:58",
+            "docs/guides/PTOOLS_PLATFORM_GUIDE.md:62",
+            "docs/guides/PTOOLS_PLATFORM_GUIDE.md:67",
+            "docs/migrations/5.36.1_FINALIZATION.md:14"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -31538,7 +31538,7 @@
             "Scripts/public_api_classification.json:31687"
           ],
           "documentation": [
-            "Docs/debug/DEBUG_NETWORK_MIGRATION_6.md:11",
+            "docs/debug/DEBUG_NETWORK_MIGRATION_6.md:11",
             "CHANGELOG.md:351"
           ],
           "external_hosts": [
@@ -32046,8 +32046,8 @@
             "Scripts/public_api_classification.json:38122"
           ],
           "documentation": [
-            "Docs/Backflow202612/Progress.md:44",
-            "Docs/Backflow202612/PublicAPIManifest.md:11"
+            "docs/Backflow202612/Progress.md:44",
+            "docs/Backflow202612/PublicAPIManifest.md:11"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -32734,12 +32734,12 @@
             "Scripts/public_api_classification.json:113920"
           ],
           "documentation": [
-            "Docs/Backflow202612/PublicAPIManifest.md:8",
-            "Docs/Migration/MIGRATION_6.md:6",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:49",
-            "Docs/_meta/tests.yml:249",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:72",
-            "Docs/guides/PTOOLS_5_56_2_CLOSURE.md:1",
+            "docs/Backflow202612/PublicAPIManifest.md:8",
+            "docs/migration/MIGRATION_6.md:6",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:49",
+            "docs/_meta/tests.yml:249",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:72",
+            "docs/guides/PTOOLS_5_56_2_CLOSURE.md:1",
             "ROADMAP.md:264",
             "ROADMAP.md:655"
           ],
@@ -32947,12 +32947,12 @@
             "Scripts/public_api_classification.json:113920"
           ],
           "documentation": [
-            "Docs/Backflow202612/PublicAPIManifest.md:8",
-            "Docs/Migration/MIGRATION_6.md:6",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:49",
-            "Docs/_meta/tests.yml:249",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:72",
-            "Docs/guides/PTOOLS_5_56_2_CLOSURE.md:1",
+            "docs/Backflow202612/PublicAPIManifest.md:8",
+            "docs/migration/MIGRATION_6.md:6",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:49",
+            "docs/_meta/tests.yml:249",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:72",
+            "docs/guides/PTOOLS_5_56_2_CLOSURE.md:1",
             "ROADMAP.md:264",
             "ROADMAP.md:655"
           ],
@@ -36972,26 +36972,26 @@
             "Scripts/duo_geometry_review_registry.json:1"
           ],
           "documentation": [
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:11",
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:29",
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:41",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:78",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:121",
-            "Docs/_meta/modules.yml:472",
-            "Docs/_meta/modules.yml:473",
-            "Docs/_meta/modules.yml:474",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:157",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:158",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:159",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:160",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1031",
-            "Docs/debug/DEBUG_NETWORK.md:27",
-            "Docs/debug/DEBUG_NETWORK_EXAMPLE.md:15",
-            "Docs/index/MODULES.en.md:45",
-            "Docs/index/MODULES.es.md:45",
-            "Docs/index/MODULES.zh-Hans.md:45",
-            "Docs/migrations/SWIFTERSWIFT_TO_PTOOLS.md:71",
-            "Docs/modules/filter-camera/README.en.md:2"
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:11",
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:29",
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:41",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:78",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:121",
+            "docs/_meta/modules.yml:472",
+            "docs/_meta/modules.yml:473",
+            "docs/_meta/modules.yml:474",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:157",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:158",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:159",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:160",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1031",
+            "docs/debug/DEBUG_NETWORK.md:27",
+            "docs/debug/DEBUG_NETWORK_EXAMPLE.md:15",
+            "docs/index/MODULES.en.md:45",
+            "docs/index/MODULES.es.md:45",
+            "docs/index/MODULES.zh-Hans.md:45",
+            "docs/migrations/SWIFTERSWIFT_TO_PTOOLS.md:71",
+            "docs/modules/filter-camera/README.en.md:2"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -38558,8 +38558,8 @@
             "Scripts/public_api_classification.json:52711"
           ],
           "documentation": [
-            "Docs/Migration/5.x-canonical-api.md:16",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
+            "docs/migration/5.x-canonical-api.md:16",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -38832,19 +38832,19 @@
             "Scripts/public_api_classification.json:9475"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
-            "Docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
-            "Docs/ui/UI_COMPONENTS_5_17.md:78",
+            "docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
+            "docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
+            "docs/ui/UI_COMPONENTS_5_17.md:78",
             "README.md:57",
             "CHANGELOG.md:170",
             "ROADMAP.md:113"
@@ -38960,19 +38960,19 @@
             "Scripts/public_api_classification.json:9475"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
-            "Docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
-            "Docs/ui/UI_COMPONENTS_5_17.md:78",
+            "docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
+            "docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
+            "docs/ui/UI_COMPONENTS_5_17.md:78",
             "README.md:57",
             "CHANGELOG.md:170",
             "ROADMAP.md:113"
@@ -53413,26 +53413,26 @@
             "Scripts/CI/audit_spm_symbol_ownership.py:129"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_ContractManifest.md:13",
-            "Docs/Backflow202612/V2_1_Progress.md:40",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:57",
-            "Docs/_meta/tests.yml:285",
-            "Docs/_meta/tests.yml:296",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:16",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:23",
-            "Docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:24",
-            "Docs/architecture/PTOOLS_PLATFORM_INFRASTRUCTURE.md:16",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:9",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:225",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:430",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:555",
-            "Docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:184",
-            "Docs/examples/PTOOLS_HTTP_SERVER_INTEGRATION.md:7",
-            "Docs/guides/PTBANNER_PTCOLLECTIONVIEW_MIGRATION_GUIDE.md:45",
-            "Docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:99",
-            "Docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:102",
-            "Docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:103",
-            "Docs/guides/PTCOLLECTIONVIEW_LAYOUT_SWITCH_GUIDE.md:74"
+            "docs/Backflow202612/V2_1_ContractManifest.md:13",
+            "docs/Backflow202612/V2_1_Progress.md:40",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:57",
+            "docs/_meta/tests.yml:285",
+            "docs/_meta/tests.yml:296",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:16",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:23",
+            "docs/architecture/PTOOLS_5_60_NETWORK_ROUTER_SPLIT.md:24",
+            "docs/architecture/PTOOLS_PLATFORM_INFRASTRUCTURE.md:16",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:9",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:225",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:430",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:555",
+            "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md:184",
+            "docs/examples/PTOOLS_HTTP_SERVER_INTEGRATION.md:7",
+            "docs/guides/PTBANNER_PTCOLLECTIONVIEW_MIGRATION_GUIDE.md:45",
+            "docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:99",
+            "docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:102",
+            "docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:103",
+            "docs/guides/PTCOLLECTIONVIEW_LAYOUT_SWITCH_GUIDE.md:74"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -53604,7 +53604,7 @@
             "Scripts/public_api_classification.json:68218"
           ],
           "documentation": [
-            "Docs/modules/application-links/THIRD_PARTY_NOTICES.md:3"
+            "docs/modules/application-links/THIRD_PARTY_NOTICES.md:3"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -53748,9 +53748,9 @@
             "Scripts/public_api_classification.json:67588"
           ],
           "documentation": [
-            "Docs/modules/application-links/README.en.md:126",
-            "Docs/modules/application-links/README.es.md:126",
-            "Docs/modules/application-links/README.zh-Hans.md:126"
+            "docs/modules/application-links/README.en.md:126",
+            "docs/modules/application-links/README.es.md:126",
+            "docs/modules/application-links/README.zh-Hans.md:126"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -54743,18 +54743,18 @@
             "Scripts/concurrency_exception_registry.json:267"
           ],
           "documentation": [
-            "Docs/Backflow202612/ContractManifest.md:19",
-            "Docs/Backflow202612/Progress.md:43",
-            "Docs/Backflow202612/PublicAPIManifest.md:10",
-            "Docs/Backflow202612/V2_1_ContractManifest.md:9",
-            "Docs/architecture/PTOOLS_5_60_CONCURRENCY_AUDIT.md:17",
-            "Docs/architecture/PTOOLS_5_60_CONCURRENCY_AUDIT.md:31",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:461",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:518",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:605",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:606",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:631",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:727",
+            "docs/Backflow202612/ContractManifest.md:19",
+            "docs/Backflow202612/Progress.md:43",
+            "docs/Backflow202612/PublicAPIManifest.md:10",
+            "docs/Backflow202612/V2_1_ContractManifest.md:9",
+            "docs/architecture/PTOOLS_5_60_CONCURRENCY_AUDIT.md:17",
+            "docs/architecture/PTOOLS_5_60_CONCURRENCY_AUDIT.md:31",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:461",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:518",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:605",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:606",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:631",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:727",
             "CHANGELOG.md:39"
           ],
           "external_hosts": [
@@ -54916,16 +54916,16 @@
             "Scripts/public_api_classification.json:89161"
           ],
           "documentation": [
-            "Docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:33",
-            "Docs/model/PTMODEL_CODABLE_INTEROP.md:12",
-            "Docs/model/PTMODEL_CODABLE_INTEROP.md:23",
-            "Docs/model/PTMODEL_COMPATIBILITY_MATRIX.md:24",
-            "Docs/model/PTMODEL_GUIDE.md:169",
-            "Docs/model/PTMODEL_GUIDE.md:191",
-            "Docs/model/PTMODEL_GUIDE.md:265",
-            "Docs/model/PTMODEL_GUIDE.md:266",
-            "Docs/model/PTMODEL_LEGACY_CODABLE_COCOAPODS_5_60.md:47",
-            "Docs/model/PTMODEL_NETWORK_QUICKSTART_5_60.md:190",
+            "docs/model/PTMODEL_65_TO_100_EXECUTION_STATUS_5_58.md:33",
+            "docs/model/PTMODEL_CODABLE_INTEROP.md:12",
+            "docs/model/PTMODEL_CODABLE_INTEROP.md:23",
+            "docs/model/PTMODEL_COMPATIBILITY_MATRIX.md:24",
+            "docs/model/PTMODEL_GUIDE.md:169",
+            "docs/model/PTMODEL_GUIDE.md:191",
+            "docs/model/PTMODEL_GUIDE.md:265",
+            "docs/model/PTMODEL_GUIDE.md:266",
+            "docs/model/PTMODEL_LEGACY_CODABLE_COCOAPODS_5_60.md:47",
+            "docs/model/PTMODEL_NETWORK_QUICKSTART_5_60.md:190",
             "CHANGELOG.md:361",
             "CHANGELOG.md:696",
             "ROADMAP.md:301"
@@ -55060,26 +55060,26 @@
             "PooTools.podspec:1593"
           ],
           "documentation": [
-            "Docs/Backflow202612/CompatibilityMatrix.md:6",
-            "Docs/Backflow202612/ContractManifest.md:24",
-            "Docs/Backflow202612/ContractManifest.md:35",
-            "Docs/Backflow202612/Progress.md:14",
-            "Docs/Backflow202612/PublicAPIManifest.md:14",
-            "Docs/Backflow202612/PublicAPIManifest.md:20",
-            "Docs/Backflow202612/PublicAPIManifest.md:25",
-            "Docs/Backflow202612/ReleaseCandidate.md:13",
-            "Docs/Backflow202612/ReleaseCandidate.md:23",
-            "Docs/Backflow202612/V2_1_Progress.md:41",
-            "Docs/Backflow202612/V2_1_PublicAPIManifest.md:17",
-            "Docs/Migration/MIGRATION_6.md:82",
-            "Docs/Migration/MIGRATION_6.md:83",
-            "Docs/Migration/MIGRATION_6.md:103",
-            "Docs/Migration/YD1688_PTools_SPM_Parity_Plan.md:126",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:17",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:91",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:92",
-            "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:98",
-            "Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:15"
+            "docs/Backflow202612/CompatibilityMatrix.md:6",
+            "docs/Backflow202612/ContractManifest.md:24",
+            "docs/Backflow202612/ContractManifest.md:35",
+            "docs/Backflow202612/Progress.md:14",
+            "docs/Backflow202612/PublicAPIManifest.md:14",
+            "docs/Backflow202612/PublicAPIManifest.md:20",
+            "docs/Backflow202612/PublicAPIManifest.md:25",
+            "docs/Backflow202612/ReleaseCandidate.md:13",
+            "docs/Backflow202612/ReleaseCandidate.md:23",
+            "docs/Backflow202612/V2_1_Progress.md:41",
+            "docs/Backflow202612/V2_1_PublicAPIManifest.md:17",
+            "docs/migration/MIGRATION_6.md:82",
+            "docs/migration/MIGRATION_6.md:83",
+            "docs/migration/MIGRATION_6.md:103",
+            "docs/migration/YD1688_PTools_SPM_Parity_Plan.md:126",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:17",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:91",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:92",
+            "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md:98",
+            "docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md:15"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -55543,26 +55543,26 @@
             "Scripts/public_api_classification.json:40516"
           ],
           "documentation": [
-            "Docs/_meta/data-assets.yml:638",
-            "Docs/_meta/data-assets.yml:646",
-            "Docs/_meta/data-assets.yml:654",
-            "Docs/_meta/data-assets.yml:662",
-            "Docs/_meta/data-assets.yml:670",
-            "Docs/_meta/data-assets.yml:678",
-            "Docs/_meta/data-assets.yml:686",
-            "Docs/_meta/data-assets.yml:694",
-            "Docs/_meta/data-assets.yml:702",
-            "Docs/_meta/data-assets.yml:710",
-            "Docs/_meta/data-assets.yml:718",
-            "Docs/_meta/data-assets.yml:726",
-            "Docs/_meta/data-assets.yml:734",
-            "Docs/_meta/data-assets.yml:742",
-            "Docs/_meta/data-assets.yml:750",
-            "Docs/_meta/data-assets.yml:758",
-            "Docs/_meta/data-assets.yml:766",
-            "Docs/_meta/data-assets.yml:774",
-            "Docs/_meta/data-assets.yml:782",
-            "Docs/_meta/data-assets.yml:790"
+            "docs/_meta/data-assets.yml:638",
+            "docs/_meta/data-assets.yml:646",
+            "docs/_meta/data-assets.yml:654",
+            "docs/_meta/data-assets.yml:662",
+            "docs/_meta/data-assets.yml:670",
+            "docs/_meta/data-assets.yml:678",
+            "docs/_meta/data-assets.yml:686",
+            "docs/_meta/data-assets.yml:694",
+            "docs/_meta/data-assets.yml:702",
+            "docs/_meta/data-assets.yml:710",
+            "docs/_meta/data-assets.yml:718",
+            "docs/_meta/data-assets.yml:726",
+            "docs/_meta/data-assets.yml:734",
+            "docs/_meta/data-assets.yml:742",
+            "docs/_meta/data-assets.yml:750",
+            "docs/_meta/data-assets.yml:758",
+            "docs/_meta/data-assets.yml:766",
+            "docs/_meta/data-assets.yml:774",
+            "docs/_meta/data-assets.yml:782",
+            "docs/_meta/data-assets.yml:790"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -55669,26 +55669,26 @@
             "Scripts/public_api_classification.json:40516"
           ],
           "documentation": [
-            "Docs/_meta/data-assets.yml:638",
-            "Docs/_meta/data-assets.yml:646",
-            "Docs/_meta/data-assets.yml:654",
-            "Docs/_meta/data-assets.yml:662",
-            "Docs/_meta/data-assets.yml:670",
-            "Docs/_meta/data-assets.yml:678",
-            "Docs/_meta/data-assets.yml:686",
-            "Docs/_meta/data-assets.yml:694",
-            "Docs/_meta/data-assets.yml:702",
-            "Docs/_meta/data-assets.yml:710",
-            "Docs/_meta/data-assets.yml:718",
-            "Docs/_meta/data-assets.yml:726",
-            "Docs/_meta/data-assets.yml:734",
-            "Docs/_meta/data-assets.yml:742",
-            "Docs/_meta/data-assets.yml:750",
-            "Docs/_meta/data-assets.yml:758",
-            "Docs/_meta/data-assets.yml:766",
-            "Docs/_meta/data-assets.yml:774",
-            "Docs/_meta/data-assets.yml:782",
-            "Docs/_meta/data-assets.yml:790"
+            "docs/_meta/data-assets.yml:638",
+            "docs/_meta/data-assets.yml:646",
+            "docs/_meta/data-assets.yml:654",
+            "docs/_meta/data-assets.yml:662",
+            "docs/_meta/data-assets.yml:670",
+            "docs/_meta/data-assets.yml:678",
+            "docs/_meta/data-assets.yml:686",
+            "docs/_meta/data-assets.yml:694",
+            "docs/_meta/data-assets.yml:702",
+            "docs/_meta/data-assets.yml:710",
+            "docs/_meta/data-assets.yml:718",
+            "docs/_meta/data-assets.yml:726",
+            "docs/_meta/data-assets.yml:734",
+            "docs/_meta/data-assets.yml:742",
+            "docs/_meta/data-assets.yml:750",
+            "docs/_meta/data-assets.yml:758",
+            "docs/_meta/data-assets.yml:766",
+            "docs/_meta/data-assets.yml:774",
+            "docs/_meta/data-assets.yml:782",
+            "docs/_meta/data-assets.yml:790"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -55795,26 +55795,26 @@
             "Scripts/public_api_classification.json:40516"
           ],
           "documentation": [
-            "Docs/_meta/data-assets.yml:638",
-            "Docs/_meta/data-assets.yml:646",
-            "Docs/_meta/data-assets.yml:654",
-            "Docs/_meta/data-assets.yml:662",
-            "Docs/_meta/data-assets.yml:670",
-            "Docs/_meta/data-assets.yml:678",
-            "Docs/_meta/data-assets.yml:686",
-            "Docs/_meta/data-assets.yml:694",
-            "Docs/_meta/data-assets.yml:702",
-            "Docs/_meta/data-assets.yml:710",
-            "Docs/_meta/data-assets.yml:718",
-            "Docs/_meta/data-assets.yml:726",
-            "Docs/_meta/data-assets.yml:734",
-            "Docs/_meta/data-assets.yml:742",
-            "Docs/_meta/data-assets.yml:750",
-            "Docs/_meta/data-assets.yml:758",
-            "Docs/_meta/data-assets.yml:766",
-            "Docs/_meta/data-assets.yml:774",
-            "Docs/_meta/data-assets.yml:782",
-            "Docs/_meta/data-assets.yml:790"
+            "docs/_meta/data-assets.yml:638",
+            "docs/_meta/data-assets.yml:646",
+            "docs/_meta/data-assets.yml:654",
+            "docs/_meta/data-assets.yml:662",
+            "docs/_meta/data-assets.yml:670",
+            "docs/_meta/data-assets.yml:678",
+            "docs/_meta/data-assets.yml:686",
+            "docs/_meta/data-assets.yml:694",
+            "docs/_meta/data-assets.yml:702",
+            "docs/_meta/data-assets.yml:710",
+            "docs/_meta/data-assets.yml:718",
+            "docs/_meta/data-assets.yml:726",
+            "docs/_meta/data-assets.yml:734",
+            "docs/_meta/data-assets.yml:742",
+            "docs/_meta/data-assets.yml:750",
+            "docs/_meta/data-assets.yml:758",
+            "docs/_meta/data-assets.yml:766",
+            "docs/_meta/data-assets.yml:774",
+            "docs/_meta/data-assets.yml:782",
+            "docs/_meta/data-assets.yml:790"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -55921,26 +55921,26 @@
             "Scripts/public_api_classification.json:40516"
           ],
           "documentation": [
-            "Docs/_meta/data-assets.yml:638",
-            "Docs/_meta/data-assets.yml:646",
-            "Docs/_meta/data-assets.yml:654",
-            "Docs/_meta/data-assets.yml:662",
-            "Docs/_meta/data-assets.yml:670",
-            "Docs/_meta/data-assets.yml:678",
-            "Docs/_meta/data-assets.yml:686",
-            "Docs/_meta/data-assets.yml:694",
-            "Docs/_meta/data-assets.yml:702",
-            "Docs/_meta/data-assets.yml:710",
-            "Docs/_meta/data-assets.yml:718",
-            "Docs/_meta/data-assets.yml:726",
-            "Docs/_meta/data-assets.yml:734",
-            "Docs/_meta/data-assets.yml:742",
-            "Docs/_meta/data-assets.yml:750",
-            "Docs/_meta/data-assets.yml:758",
-            "Docs/_meta/data-assets.yml:766",
-            "Docs/_meta/data-assets.yml:774",
-            "Docs/_meta/data-assets.yml:782",
-            "Docs/_meta/data-assets.yml:790"
+            "docs/_meta/data-assets.yml:638",
+            "docs/_meta/data-assets.yml:646",
+            "docs/_meta/data-assets.yml:654",
+            "docs/_meta/data-assets.yml:662",
+            "docs/_meta/data-assets.yml:670",
+            "docs/_meta/data-assets.yml:678",
+            "docs/_meta/data-assets.yml:686",
+            "docs/_meta/data-assets.yml:694",
+            "docs/_meta/data-assets.yml:702",
+            "docs/_meta/data-assets.yml:710",
+            "docs/_meta/data-assets.yml:718",
+            "docs/_meta/data-assets.yml:726",
+            "docs/_meta/data-assets.yml:734",
+            "docs/_meta/data-assets.yml:742",
+            "docs/_meta/data-assets.yml:750",
+            "docs/_meta/data-assets.yml:758",
+            "docs/_meta/data-assets.yml:766",
+            "docs/_meta/data-assets.yml:774",
+            "docs/_meta/data-assets.yml:782",
+            "docs/_meta/data-assets.yml:790"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -56253,8 +56253,8 @@
             "Package.swift:1043",
             "PooTools.podspec:597",
             "Scripts/CI/audit_spm_symbol_ownership.py:113",
-            "Scripts/Docs/audit_docs.py:315",
-            "Scripts/Docs/audit_docs.py:790",
+            "Scripts/docs/audit_docs.py:315",
+            "Scripts/docs/audit_docs.py:790",
             "Scripts/Governance/generate_runtime_validation_report.py:45",
             "Scripts/Governance/validate_deprecated_d03_types_products.py:42",
             "Scripts/Governance/validate_deprecated_d03_types_products.py:44",
@@ -56272,26 +56272,26 @@
             "Scripts/public_api_classification.json:14695"
           ],
           "documentation": [
-            "Docs/Backflow202612/ContractManifest.md:24",
-            "Docs/Backflow202612/Progress.md:14",
-            "Docs/Backflow202612/PublicAPIManifest.md:20",
-            "Docs/Migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:3",
-            "Docs/Migration/5.x-canonical-api.md:14",
-            "Docs/Migration/5.x-canonical-api.md:16",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:13",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:14",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:17",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:36",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:41",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:48",
-            "Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12",
-            "Docs/architecture/PACKAGE_MATRIX.md:15",
-            "Docs/architecture/PACKAGE_MATRIX.md:213",
-            "Docs/architecture/PTOOLS_DEVICE_ARCHITECTURE.md:21",
-            "Docs/architecture/PTOOLS_DEVICE_ARCHITECTURE.md:26",
-            "Docs/architecture/PTOOLS_SYMBOL_GUIDELINES.md:8",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1002"
+            "docs/Backflow202612/ContractManifest.md:24",
+            "docs/Backflow202612/Progress.md:14",
+            "docs/Backflow202612/PublicAPIManifest.md:20",
+            "docs/migration/5.62_COCOAPODS_TO_SWIFTPM_PARITY.md:3",
+            "docs/migration/5.x-canonical-api.md:14",
+            "docs/migration/5.x-canonical-api.md:16",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:13",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:14",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:17",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:36",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:41",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:48",
+            "docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md:12",
+            "docs/architecture/PACKAGE_MATRIX.md:15",
+            "docs/architecture/PACKAGE_MATRIX.md:213",
+            "docs/architecture/PTOOLS_DEVICE_ARCHITECTURE.md:21",
+            "docs/architecture/PTOOLS_DEVICE_ARCHITECTURE.md:26",
+            "docs/architecture/PTOOLS_SYMBOL_GUIDELINES.md:8",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:1002"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -56409,7 +56409,7 @@
             "Scripts/public_api_classification.json:28375"
           ],
           "documentation": [
-            "Docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:101"
+            "docs/guides/PTCOLLECTIONVIEW_HEADER_CELL_SPACING.md:101"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -56790,39 +56790,39 @@
             "Scripts/CI/validate_pt6_consumer_release_contract.py:23",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:27",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:59",
-            "Scripts/Docs/apply_cleanup.py:24",
-            "Scripts/Docs/apply_cleanup.py:32",
-            "Scripts/Docs/apply_cleanup.py:39",
-            "Scripts/Docs/apply_cleanup.py:48",
-            "Scripts/Docs/apply_cleanup.py:54",
-            "Scripts/Docs/audit_docs.py:109",
-            "Scripts/Docs/audit_docs.py:190",
-            "Scripts/Docs/audit_docs.py:562",
+            "Scripts/docs/apply_cleanup.py:24",
+            "Scripts/docs/apply_cleanup.py:32",
+            "Scripts/docs/apply_cleanup.py:39",
+            "Scripts/docs/apply_cleanup.py:48",
+            "Scripts/docs/apply_cleanup.py:54",
+            "Scripts/docs/audit_docs.py:109",
+            "Scripts/docs/audit_docs.py:190",
+            "Scripts/docs/audit_docs.py:562",
             "Scripts/Example/validate_demo_coverage.py:70",
             "Scripts/Example/validate_demo_coverage.py:267",
             "Scripts/Font/generate-font-catalog.py:62"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:21",
-            "Docs/Backflow202612/V2_1_Progress.md:44",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
-            "Docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
-            "Docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:147",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:163",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
-            "Docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
+            "docs/Backflow202612/V2_1_Progress.md:21",
+            "docs/Backflow202612/V2_1_Progress.md:44",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
+            "docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
+            "docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:147",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:163",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
+            "docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -56941,39 +56941,39 @@
             "Scripts/CI/validate_pt6_consumer_release_contract.py:23",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:27",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:59",
-            "Scripts/Docs/apply_cleanup.py:24",
-            "Scripts/Docs/apply_cleanup.py:32",
-            "Scripts/Docs/apply_cleanup.py:39",
-            "Scripts/Docs/apply_cleanup.py:48",
-            "Scripts/Docs/apply_cleanup.py:54",
-            "Scripts/Docs/audit_docs.py:109",
-            "Scripts/Docs/audit_docs.py:190",
-            "Scripts/Docs/audit_docs.py:562",
+            "Scripts/docs/apply_cleanup.py:24",
+            "Scripts/docs/apply_cleanup.py:32",
+            "Scripts/docs/apply_cleanup.py:39",
+            "Scripts/docs/apply_cleanup.py:48",
+            "Scripts/docs/apply_cleanup.py:54",
+            "Scripts/docs/audit_docs.py:109",
+            "Scripts/docs/audit_docs.py:190",
+            "Scripts/docs/audit_docs.py:562",
             "Scripts/Example/validate_demo_coverage.py:70",
             "Scripts/Example/validate_demo_coverage.py:267",
             "Scripts/Font/generate-font-catalog.py:62"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:21",
-            "Docs/Backflow202612/V2_1_Progress.md:44",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
-            "Docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
-            "Docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:147",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:163",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
-            "Docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
+            "docs/Backflow202612/V2_1_Progress.md:21",
+            "docs/Backflow202612/V2_1_Progress.md:44",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
+            "docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
+            "docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:147",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:163",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
+            "docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -57092,39 +57092,39 @@
             "Scripts/CI/validate_pt6_consumer_release_contract.py:23",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:27",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:59",
-            "Scripts/Docs/apply_cleanup.py:24",
-            "Scripts/Docs/apply_cleanup.py:32",
-            "Scripts/Docs/apply_cleanup.py:39",
-            "Scripts/Docs/apply_cleanup.py:48",
-            "Scripts/Docs/apply_cleanup.py:54",
-            "Scripts/Docs/audit_docs.py:109",
-            "Scripts/Docs/audit_docs.py:190",
-            "Scripts/Docs/audit_docs.py:562",
+            "Scripts/docs/apply_cleanup.py:24",
+            "Scripts/docs/apply_cleanup.py:32",
+            "Scripts/docs/apply_cleanup.py:39",
+            "Scripts/docs/apply_cleanup.py:48",
+            "Scripts/docs/apply_cleanup.py:54",
+            "Scripts/docs/audit_docs.py:109",
+            "Scripts/docs/audit_docs.py:190",
+            "Scripts/docs/audit_docs.py:562",
             "Scripts/Example/validate_demo_coverage.py:70",
             "Scripts/Example/validate_demo_coverage.py:267",
             "Scripts/Font/generate-font-catalog.py:62"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:21",
-            "Docs/Backflow202612/V2_1_Progress.md:44",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
-            "Docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
-            "Docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:147",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:163",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
-            "Docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
+            "docs/Backflow202612/V2_1_Progress.md:21",
+            "docs/Backflow202612/V2_1_Progress.md:44",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
+            "docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
+            "docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:147",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:163",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
+            "docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -57243,39 +57243,39 @@
             "Scripts/CI/validate_pt6_consumer_release_contract.py:23",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:27",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:59",
-            "Scripts/Docs/apply_cleanup.py:24",
-            "Scripts/Docs/apply_cleanup.py:32",
-            "Scripts/Docs/apply_cleanup.py:39",
-            "Scripts/Docs/apply_cleanup.py:48",
-            "Scripts/Docs/apply_cleanup.py:54",
-            "Scripts/Docs/audit_docs.py:109",
-            "Scripts/Docs/audit_docs.py:190",
-            "Scripts/Docs/audit_docs.py:562",
+            "Scripts/docs/apply_cleanup.py:24",
+            "Scripts/docs/apply_cleanup.py:32",
+            "Scripts/docs/apply_cleanup.py:39",
+            "Scripts/docs/apply_cleanup.py:48",
+            "Scripts/docs/apply_cleanup.py:54",
+            "Scripts/docs/audit_docs.py:109",
+            "Scripts/docs/audit_docs.py:190",
+            "Scripts/docs/audit_docs.py:562",
             "Scripts/Example/validate_demo_coverage.py:70",
             "Scripts/Example/validate_demo_coverage.py:267",
             "Scripts/Font/generate-font-catalog.py:62"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:21",
-            "Docs/Backflow202612/V2_1_Progress.md:44",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
-            "Docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
-            "Docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:147",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:163",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
-            "Docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
+            "docs/Backflow202612/V2_1_Progress.md:21",
+            "docs/Backflow202612/V2_1_Progress.md:44",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
+            "docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
+            "docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:147",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:163",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
+            "docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -57458,7 +57458,7 @@
             "Scripts/public_api_classification.json:102985"
           ],
           "documentation": [
-            "Docs/audits/ATTRIBUTEDSTRING_USAGE_AUDIT.md:19"
+            "docs/audits/ATTRIBUTEDSTRING_USAGE_AUDIT.md:19"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -57683,39 +57683,39 @@
             "Scripts/CI/validate_pt6_consumer_release_contract.py:23",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:27",
             "Scripts/CI/validate_pt6_consumer_release_contract.py:59",
-            "Scripts/Docs/apply_cleanup.py:24",
-            "Scripts/Docs/apply_cleanup.py:32",
-            "Scripts/Docs/apply_cleanup.py:39",
-            "Scripts/Docs/apply_cleanup.py:48",
-            "Scripts/Docs/apply_cleanup.py:54",
-            "Scripts/Docs/audit_docs.py:109",
-            "Scripts/Docs/audit_docs.py:190",
-            "Scripts/Docs/audit_docs.py:562",
+            "Scripts/docs/apply_cleanup.py:24",
+            "Scripts/docs/apply_cleanup.py:32",
+            "Scripts/docs/apply_cleanup.py:39",
+            "Scripts/docs/apply_cleanup.py:48",
+            "Scripts/docs/apply_cleanup.py:54",
+            "Scripts/docs/audit_docs.py:109",
+            "Scripts/docs/audit_docs.py:190",
+            "Scripts/docs/audit_docs.py:562",
             "Scripts/Example/validate_demo_coverage.py:70",
             "Scripts/Example/validate_demo_coverage.py:267",
             "Scripts/Font/generate-font-catalog.py:62"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_Progress.md:21",
-            "Docs/Backflow202612/V2_1_Progress.md:44",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
-            "Docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
-            "Docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
-            "Docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
-            "Docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
-            "Docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
-            "Docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
-            "Docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
-            "Docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:147",
-            "Docs/guides/PTOOLS_FORM_GUIDE.md:163",
-            "Docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
-            "Docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
+            "docs/Backflow202612/V2_1_Progress.md:21",
+            "docs/Backflow202612/V2_1_Progress.md:44",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:20",
+            "docs/architecture/PTOOLS_CATEGORY_GUIDELINES.md:22",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:386",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:539",
+            "docs/audits/SAFESFSYMBOLS_USAGE_AUDIT.md:22",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:92",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:94",
+            "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md:104",
+            "docs/guides/PTBLUETOOTH_DEVICE_MOTION_GUIDE.md:28",
+            "docs/guides/PTCOLLECTIONVIEW_UPDATE_GUIDE.md:84",
+            "docs/guides/PTLAYOUT_567_COMPATIBILITY.md:64",
+            "docs/guides/PTOOLS_DEVICE_GUIDE.md:16",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:17",
+            "docs/guides/PTOOLS_FORM3_EMBEDDED_MIGRATION.md:38",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:147",
+            "docs/guides/PTOOLS_FORM_GUIDE.md:163",
+            "docs/guides/PTOOLS_P1_ADVANCED_CAPABILITIES.md:39",
+            "docs/guides/PTOOLS_P2_MODERN_EXTENSIONS.md:34"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -58386,26 +58386,26 @@
             "Scripts/public_api_classification.json:26908"
           ],
           "documentation": [
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:60",
-            "Docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:61",
-            "Docs/_meta/tests.yml:316",
-            "Docs/audits/ATTRIBUTEDSTRING_USAGE_AUDIT.md:32",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:138",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:163",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:166",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:289",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:394",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:408",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:781",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:782",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:796",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:811",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:813",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:825",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:864"
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:60",
+            "docs/PT6/PT6_HIGH_FREQUENCY_AUDIT.md:61",
+            "docs/_meta/tests.yml:316",
+            "docs/audits/ATTRIBUTEDSTRING_USAGE_AUDIT.md:32",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:138",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:163",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:166",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:289",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:394",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:408",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:781",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:782",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:796",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:811",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:813",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:825",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:864"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -58470,7 +58470,7 @@
             "Scripts/public_api_classification.json:106981"
           ],
           "documentation": [
-            "Docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md:66"
+            "docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md:66"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -58621,10 +58621,10 @@
             "Scripts/deprecated_6_freeze_manifest.json:4690"
           ],
           "documentation": [
-            "Docs/Migration/MIGRATION_6.md:62",
-            "Docs/Migration/MIGRATION_6.md:158",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:434",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:435"
+            "docs/migration/MIGRATION_6.md:62",
+            "docs/migration/MIGRATION_6.md:158",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:434",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:435"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -58696,7 +58696,7 @@
             "Scripts/public_api_classification.json:107215"
           ],
           "documentation": [
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:435"
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:435"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",
@@ -59085,19 +59085,19 @@
             "Scripts/public_api_classification.json:9475"
           ],
           "documentation": [
-            "Docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
-            "Docs/Migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
-            "Docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
-            "Docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
-            "Docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
-            "Docs/ui/UI_COMPONENTS_5_17.md:78",
+            "docs/Backflow202612/V2_1_PublicAPIManifest.md:15",
+            "docs/migration/PT_MESSAGEKIT_READ_RECEIPTS.md:29",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:139",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:201",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:350",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:783",
+            "docs/audits/EXAMPLE_SOURCE_OWNERSHIP_AUDIT.md:784",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:32",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:38",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:57",
+            "docs/guides/PTINPUT_TEXTFIELD_EFFECTS.md:67",
+            "docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md:24",
+            "docs/ui/UI_COMPONENTS_5_17.md:78",
             "README.md:57",
             "CHANGELOG.md:170",
             "ROADMAP.md:113"
@@ -60092,7 +60092,7 @@
             "Scripts/public_api_classification.json:121120"
           ],
           "documentation": [
-            "Docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md:81"
+            "docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md:81"
           ],
           "external_hosts": [
             "unknown:NeonOcean_iOS is outside this checkout",

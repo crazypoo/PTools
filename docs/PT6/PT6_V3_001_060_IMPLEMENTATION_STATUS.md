@@ -44,7 +44,7 @@
 - `Data/pt6-v3-status.json`：001～060 逐项台账。
 - `Scripts/CI/validate_pt6_v3_contract.py`：6.0.0 V3 总合约。
 - `report/spm/onepass/summary.md`：当前 one-pass 结果。
-- `Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`：当前 products/import 矩阵。
+- `docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`：当前 products/import 矩阵。
 - `Tests/SPMConsumerFixtures/ProductImportMatrix.json`：当前 consumer fixture 矩阵。
 
 ## 门禁执行记录
@@ -53,8 +53,8 @@
 
 ```text
 bash Scripts/CI/run_spm_onepass_audit.sh --inventory-only          PASS
-python3 Scripts/Docs/audit_docs.py --write-all                    PASS
-python3 Scripts/Docs/audit_docs.py --check                        PASS
+python3 Scripts/docs/audit_docs.py --write-all                    PASS
+python3 Scripts/docs/audit_docs.py --check                        PASS
 python3 Scripts/CI/validate_pt6_v3_contract.py                    PASS
 python3 Scripts/CI/validate_pt6_documentation_gate.py              PASS
 python3 Scripts/CI/validate_pt6_consumer_release_contract.py       PASS

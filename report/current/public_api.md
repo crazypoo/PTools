@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
 Source version: 6.0.0
-Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
 Generator version: 1
 Generator: Scripts/report_public_api.rb
-Generated at: 2026-12-23T09:47:11Z
+Generated at: 2026-12-23T14:38:37Z
 -->
 
 # PTools 当前公开 API 清单
@@ -4722,18 +4722,18 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/Instructions/PTInstructionTargetRegistry.swift:18 | func | public | public func register(_ id: PTInstructionID, view: UIView, businessID: AnyHashable? = nil) { |
 | PooToolsSource/Instructions/PTInstructionTargetRegistry.swift:22 | func | public | public func unregister(_ id: PTInstructionID) { |
 | PooToolsSource/Instructions/PTInstructionTargetRegistry.swift:26 | func | public | public func target(_ id: PTInstructionID) -> PTInstructionTarget { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:20 | struct | public | public struct PTKeychainQuery: Sendable, Hashable { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:21 | let | public | public let service: String |
-| PooToolsSource/KeyChain/PTKeychainService.swift:22 | let | public | public let account: String |
-| PooToolsSource/KeyChain/PTKeychainService.swift:23 | let | public | public let synchronizable: Bool |
-| PooToolsSource/KeyChain/PTKeychainService.swift:24 | let | public | public let accessGroup: String? |
-| PooToolsSource/KeyChain/PTKeychainService.swift:29 | init | public | public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:40 | class | public | public final class PTKeychainService: Sendable { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:43 | init | public | public init() {} |
-| PooToolsSource/KeyChain/PTKeychainService.swift:46 | func | public | public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:76 | func | public | public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:95 | func | public | public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
-| PooToolsSource/KeyChain/PTKeychainService.swift:107 | func | public | public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:21 | struct | public | public struct PTKeychainQuery: Sendable, Hashable { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:22 | let | public | public let service: String |
+| PooToolsSource/KeyChain/PTKeychainService.swift:23 | let | public | public let account: String |
+| PooToolsSource/KeyChain/PTKeychainService.swift:24 | let | public | public let synchronizable: Bool |
+| PooToolsSource/KeyChain/PTKeychainService.swift:25 | let | public | public let accessGroup: String? |
+| PooToolsSource/KeyChain/PTKeychainService.swift:30 | init | public | public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:41 | class | public | public final class PTKeychainService: @unchecked Sendable { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:45 | init | public | public init() {} |
+| PooToolsSource/KeyChain/PTKeychainService.swift:48 | func | public | public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:81 | func | public | public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:102 | func | public | public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> { |
+| PooToolsSource/KeyChain/PTKeychainService.swift:116 | func | public | public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:19 | enum | public | @objc public enum PTKeyboardType: Int { |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:23 | typealias | public | public typealias PTNumberKeyBoardBackSpace = (_ keyboard: PTNumberKeyBoard) -> Void |
 | PooToolsSource/Keyboard/PTNumberKeyBoard.swift:24 | typealias | public | public typealias PTNumberKeyBoardReturnSTH = (_ keyboard: PTNumberKeyBoard, _ result: String) -> Void |
@@ -5898,28 +5898,28 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/NetWork/PTNetworkArchitecture.swift:191 | init | public | public init(network: Network = .share) { |
 | PooToolsSource/NetWork/PTNetworkArchitecture.swift:195 | func | public | public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse { |
 | PooToolsSource/NetWork/PTNetworkArchitecture.swift:225 | func | public | public func execute<Output: Sendable>(_ request: PTNetworkRequest, decoder: PTNetworkResponseDecoder<Output>) async throws -> (PTNetworkResponse, Output) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:17 | struct | public | public struct PTNetworkResponsePayload: Sendable { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:18 | let | public | public let url: URL? |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:19 | let | public | public let data: Data |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:20 | let | public | public let metadata: PTResponseMetadata |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:22 | init | public | public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init()) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:28 | init | public | public init(url: String, data: Data, metadata: PTResponseMetadata = .init()) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:32 | var | public | public var string: String? { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:39 | var | public | public var utf8String: String? { string } |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:45 | struct | public | public struct PTModelNetworkResponse<Model: Sendable>: Sendable { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:46 | let | public | public let payload: PTNetworkResponsePayload |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:47 | let | public | public let model: Model |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:49 | init | public | public init(payload: PTNetworkResponsePayload, model: Model) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:55 | enum | public | public enum PTNetworkDecoderKind: String, Sendable, Codable { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:62 | enum | public | public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:71 | var | public | public var errorDescription: String? { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:86 | struct | public | public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:87 | let | public | public let kind: PTNetworkDecoderKind |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:91 | init | public | public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:96 | func | public | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:194 | struct | public | public struct PTNetworkLegacyResponseDecoder<Output> { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:197 | init | public | public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) { |
-| PooToolsSource/NetWork/PTNetworkModelBridge.swift:201 | func | public | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
+| PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift:59 | struct | public | public struct PTNetworkLegacyResponseDecoder<Output> { |
+| PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift:62 | init | public | public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) { |
+| PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift:66 | func | public | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:15 | struct | public | public struct PTNetworkResponsePayload: Sendable { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:16 | let | public | public let url: URL? |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:17 | let | public | public let data: Data |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:18 | let | public | public let metadata: PTResponseMetadata |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:20 | init | public | public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init()) { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:26 | init | public | public init(url: String, data: Data, metadata: PTResponseMetadata = .init()) { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:30 | var | public | public var string: String? { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:37 | var | public | public var utf8String: String? { string } |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:43 | struct | public | public struct PTModelNetworkResponse<Model: Sendable>: Sendable { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:44 | let | public | public let payload: PTNetworkResponsePayload |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:45 | let | public | public let model: Model |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:47 | init | public | public init(payload: PTNetworkResponsePayload, model: Model) { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:53 | enum | public | public enum PTNetworkDecoderKind: String, Sendable, Codable { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:60 | enum | public | public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:69 | var | public | public var errorDescription: String? { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:84 | struct | public | public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:85 | let | public | public let kind: PTNetworkDecoderKind |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:89 | init | public | public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output) { |
+| PooToolsSource/NetWork/PTNetworkModelBridge.swift:94 | func | public | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
 | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:17 | struct | public | public struct PTNetworkResponseSnapshot: Sendable { |
 | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:18 | let | public | public let url: String |
 | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:19 | let | public | public let data: Data? |
@@ -10551,6 +10551,14 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:109 | enum | public | public enum PTRouteResult: Sendable, Equatable { |
 | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:115 | enum | public | public enum PTRouteError: Error, Sendable, Equatable { |
 | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:123 | protocol | public | public protocol PTRouteMiddleware: Sendable { |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:13 | struct | public | public struct PTSecurityKeychainQuerySpec: Sendable, Hashable { |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:14 | let | public | public let service: String |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:15 | let | public | public let account: String |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:16 | let | public | public let synchronizable: Bool |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:17 | let | public | public let accessGroup: String? |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:22 | init | public | public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) { |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:30 | enum | public | public enum PTSecurityKeychainStatus: Sendable, Equatable { |
+| PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift:38 | enum | public | public enum PTSecurityKeychainQueryBuilder { |
 | PooToolsSource/PToolsSimulation/PTSimulation.swift:14 | enum | public | public enum PTSimulationError: Error, LocalizedError, Sendable, Equatable { |
 | PooToolsSource/PToolsSimulation/PTSimulation.swift:17 | var | public | public var errorDescription: String? { |
 | PooToolsSource/PToolsSimulation/PTSimulation.swift:22 | actor | public | public actor PTSimulationRuntime { |
@@ -11770,11 +11778,15 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:597 | let | public | @objc public let avEditorOutputItem:AVPlayerItem? |
 | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:600 | init | public | @objc public init(asset: PHAsset, image: UIImage, isEdited: Bool, editModel: PTEditModel? = nil,avEditorOutputItem: AVPlayerItem? = nil, index: Int) { |
 | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:610 | init | public | @objc public init(asset: PHAsset, image: UIImage, isEdited: Bool,avEditorOutputItem: AVPlayerItem? = nil, index: Int) { |
-| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:625 | struct | public | public struct PTMediaPickerOutcome { |
-| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:626 | let | public | public let items: [PTResultModel] |
-| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:627 | let | public | public let isOriginal: Bool |
-| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:628 | let | public | public let failedAssetIndices: [Int] |
-| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:632 | init | public | public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = []) { |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:621 | enum | public | public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable { |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:632 | struct | public | public struct PTMediaPickerOutcome { |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:633 | let | public | public let items: [PTResultModel] |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:634 | let | public | public let isOriginal: Bool |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:635 | let | public | public let failedAssetIndices: [Int] |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:636 | let | public | public let status: PTMediaPickerOutcomeStatus |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:637 | let | public | public let operationID: UUID |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:638 | let | public | public let errorMessage: String? |
+| PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:645 | init | public | public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [], status: PTMediaPickerOutcomeStatus? = nil, operationID: UUID = UUID(), errorMessage: String? = nil) { |
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:66 | enum | public | public enum PTMediaImageRequestError: Error, LocalizedError, Sendable { |
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:70 | var | public | public var errorDescription: String? { |
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:79 | struct | public | public struct PTMediaImageRequestResult { |
@@ -11797,15 +11809,15 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:124 | let | public | public let isCancelled: Bool |
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:125 | let | public | public let error: PTMediaImageRequestError? |
 | PooToolsSource/PhotoPicker/PTMediaLibManager.swift:131 | init | public | public init(playerItem: AVPlayerItem?, info: [AnyHashable: Any]?, isDegraded: Bool, isCancelled: Bool, error: PTMediaImageRequestError?) { |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:430 | class | public | public class PTMediaLibManager: NSObject { |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:434 | class | public | public class func requestImage(for asset: PHAsset, |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:484 | class | public | public class func requestImageData(for asset: PHAsset, |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:605 | class | public | public class func fetchPhoto(in result: PHFetchResult<PHAsset>, |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:678 | class | public | public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions, |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:701 | class | public | public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions, |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:738 | class | public | public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit? { |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:805 | class | public | public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID { |
-| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:831 | class | public | public class func requestVideo(for asset: PHAsset, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:432 | class | public | public class PTMediaLibManager: NSObject { |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:436 | class | public | public class func requestImage(for asset: PHAsset, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:486 | class | public | public class func requestImageData(for asset: PHAsset, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:607 | class | public | public class func fetchPhoto(in result: PHFetchResult<PHAsset>, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:680 | class | public | public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:703 | class | public | public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions, |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:740 | class | public | public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit? { |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:807 | class | public | public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID { |
+| PooToolsSource/PhotoPicker/PTMediaLibManager.swift:833 | class | public | public class func requestVideo(for asset: PHAsset, |
 | PooToolsSource/PhotoPicker/PTMediaLibView.swift:75 | class | public | public class PTMediaLibView: UIView { |
 | PooToolsSource/PhotoPicker/PTMediaLibView.swift:78 | var | public | public var updateTitle: PTActionTask? |
 | PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:26 | class | public | public class PTMediaLibViewController: PTBaseViewController { |
@@ -11813,12 +11825,15 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:30 | var | public | public var selectImageBlock: (([PTResultModel], Bool) -> Void)? |
 | PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:31 | var | public | public var selectImageRequestErrorBlock: (([PHAsset], [Int]) -> Void)? |
 | PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:32 | var | public | public var onFeedback: PTMediaPickerFeedbackHandler? |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:37 | var | public | public var onFinish: ((PTMediaPickerOutcome) -> Void)? |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:42 | var | public | public var selectionOptions: PTMediaLibSelectionOptions? |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:433 | func | public | public func mediaLibShow() { |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:490 | func | public | public func requestSelectPhoto(viewController: UIViewController? = nil) { |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:637 | func | public | public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { |
-| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:641 | func | public | public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) { |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:33 | var | public | public var canSelectAsset: ((PHAsset) -> Bool)? |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:34 | var | public | public var didSelectAsset: ((PHAsset) -> Void)? |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:35 | var | public | public var didDeselectAsset: ((PHAsset) -> Void)? |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:40 | var | public | public var onFinish: ((PTMediaPickerOutcome) -> Void)? |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:45 | var | public | public var selectionOptions: PTMediaLibSelectionOptions? |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:455 | func | public | public func mediaLibShow() { |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:512 | func | public | public func requestSelectPhoto(viewController: UIViewController? = nil) { |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:668 | func | public | public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { |
+| PooToolsSource/PhotoPicker/PTMediaLibViewController.swift:672 | func | public | public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) { |
 | PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift:12 | enum | public | public enum PTMediaPickerFeedbackKind: String, Sendable, Equatable { |
 | PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift:29 | struct | public | public struct PTMediaPickerFeedback: Sendable { |
 | PooToolsSource/PhotoPicker/PTMediaPickerFeedback.swift:30 | let | public | public let kind: PTMediaPickerFeedbackKind |
@@ -12627,17 +12642,19 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/SearchBar/PTSearchBar.swift:493 | func | public | public func cancelSearch() { |
 | PooToolsSource/SearchBar/PTSearchBar.swift:503 | func | public | public func clearSearch() { |
 | PooToolsSource/SearchBar/PTSearchBar.swift:512 | func | public | public func refreshLocalizedText() { |
-| PooToolsSource/Security/PTSecurity.swift:9 | enum | public | public enum PTSecurityError: Error, LocalizedError, Sendable { |
-| PooToolsSource/Security/PTSecurity.swift:20 | var | public | public var errorDescription: String? { |
-| PooToolsSource/Security/PTSecurity.swift:35 | enum | public | public enum PTSecurityHashAlgorithm: Sendable { |
-| PooToolsSource/Security/PTSecurity.swift:41 | enum | public | public enum PTKeychainAccessibility: Sendable { |
-| PooToolsSource/Security/PTSecurity.swift:55 | struct | public | public struct PTKeychainOptions: Sendable { |
-| PooToolsSource/Security/PTSecurity.swift:56 | let | public | public let service: String |
-| PooToolsSource/Security/PTSecurity.swift:57 | let | public | public let account: String |
-| PooToolsSource/Security/PTSecurity.swift:58 | let | public | public let accessibility: PTKeychainAccessibility |
-| PooToolsSource/Security/PTSecurity.swift:59 | let | public | public let requiresBiometry: Bool |
-| PooToolsSource/Security/PTSecurity.swift:64 | init | public | public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false) { |
-| PooToolsSource/Security/PTSecurity.swift:72 | enum | public | public enum PTSecurity { |
+| PooToolsSource/Security/PTSecurity.swift:12 | enum | public | public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable { |
+| PooToolsSource/Security/PTSecurity.swift:25 | var | public | public var errorDescription: String? { |
+| PooToolsSource/Security/PTSecurity.swift:74 | enum | public | public enum PTSecurityHashAlgorithm: Sendable { |
+| PooToolsSource/Security/PTSecurity.swift:80 | enum | public | public enum PTKeychainAccessibility: Sendable { |
+| PooToolsSource/Security/PTSecurity.swift:103 | struct | public | public struct PTKeychainOptions: Sendable { |
+| PooToolsSource/Security/PTSecurity.swift:104 | let | public | public let service: String |
+| PooToolsSource/Security/PTSecurity.swift:105 | let | public | public let account: String |
+| PooToolsSource/Security/PTSecurity.swift:106 | let | public | public let accessibility: PTKeychainAccessibility |
+| PooToolsSource/Security/PTSecurity.swift:107 | let | public | public let requiresBiometry: Bool |
+| PooToolsSource/Security/PTSecurity.swift:108 | let | public | public let synchronizable: Bool |
+| PooToolsSource/Security/PTSecurity.swift:109 | let | public | public let accessGroup: String? |
+| PooToolsSource/Security/PTSecurity.swift:116 | init | public | public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false, synchronizable: Bool = false, accessGroup: String? = nil) { |
+| PooToolsSource/Security/PTSecurity.swift:126 | enum | public | public enum PTSecurity { |
 | PooToolsSource/SegmentControl/PTMainSegmentCell.swift:135 | class | public | public class PTMainSegmentCell: UICollectionViewCell { |
 | PooToolsSource/SegmentControl/PTMainSegmentCell.swift:140 | let | public | public let lineView: UIView |
 | PooToolsSource/SegmentControl/PTMainSegmentCell.swift:141 | let | public | public let titleLabel = UILabel() |

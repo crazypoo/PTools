@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
 Source version: 6.0.0
-Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
 Generator version: 1
 Generator: Scripts/report_cache_inventory.rb
-Generated at: 2026-12-23T09:47:11Z
+Generated at: 2026-12-23T14:38:37Z
 -->
 
 # PTools 当前缓存盘点
@@ -203,11 +203,11 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift:961 | disk or custom cache | if let cached = cache.object(forKey: key as NSString) { |
 | PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift:1021 | disk or custom cache | cache.setObject(rendered, forKey: key as NSString) |
 | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:449 | disk or custom cache | // English: Cache the result of the asynchronous public PhotoKit size request for final selection validation. |
-| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1209 | disk or custom cache | message: "Save to cache failed", |
-| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1212 | disk or custom cache | PTAlertTipsViewController.tipsAlertShow(title: "Error", subtitle: "Save to cache failed", icon: .Error) |
-| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1220 | disk or custom cache | // English: Remove the exported cache file after PhotoKit has finished reading it. |
-| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1260 | disk or custom cache | // MARK: - Cache Helper |
-| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1274 | disk or custom cache | PTNSLogConsole("Video cache export failed: \(String(describing: error))") |
+| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1212 | disk or custom cache | message: "Save to cache failed", |
+| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1215 | disk or custom cache | PTAlertTipsViewController.tipsAlertShow(title: "Error", subtitle: "Save to cache failed", icon: .Error) |
+| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1223 | disk or custom cache | // English: Remove the exported cache file after PhotoKit has finished reading it. |
+| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1263 | disk or custom cache | // MARK: - Cache Helper |
+| PooToolsSource/PhotoPicker/PTMediaLibView.swift:1277 | disk or custom cache | PTNSLogConsole("Video cache export failed: \(String(describing: error))") |
 | PooToolsSource/Router/PTRouterServiceManager.swift:159 | disk or custom cache | // MARK: - Service Clean Cache |
 | PooToolsSource/SegmentControl/PTPageContainer.swift:1 | disk or custom cache | // English: Owns loaded page views, lifecycle callbacks and stable-ID cache policy. |
 | PooToolsSource/SegmentControl/PTPageContainer.swift:19 | disk or custom cache | /// English: A lazy, stable-ID horizontal page container that owns page lifecycle and cache policy. |

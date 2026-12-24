@@ -15,6 +15,7 @@ import Security
 // Español: Reexporta el contrato de errores propiedad de Core para el target Swift Package independiente.
 // 中文：为独立的 Swift Package target 重新导出 Core 所有的错误契约。
 @_exported import ptools
+import PToolsSecurityCore
 #endif
 
 public struct PTKeychainQuery: Sendable, Hashable {
@@ -37,14 +38,18 @@ public struct PTKeychainQuery: Sendable, Hashable {
 // English: Keep Security calls synchronous and stateless so callers can choose their own actor boundary.
 // Español: Mantiene las llamadas Security síncronas y sin estado para que el llamador elija su límite de actor.
 // 中文：保持 Security 调用同步且无状态，让调用方自行选择 actor 边界。
-public final class PTKeychainService: Sendable {
+public final class PTKeychainService: @unchecked Sendable {
     public static let shared = PTKeychainService()
+    private let lock = NSLock()
 
     public init() {}
 
     @discardableResult
     public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
+        guard !value.isEmpty else { return .failure(.invalidData) }
+        lock.lock()
+        defer { lock.unlock() }
 
         for candidate in queryCandidates(for: query) {
             let status = SecItemCopyMatching(candidate as CFDictionary, nil)
@@ -75,6 +80,8 @@ public final class PTKeychainService: Sendable {
 
     public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
+        lock.lock()
+        defer { lock.unlock() }
         for candidate in queryCandidates(for: query) {
             var lookup = candidate
             lookup[kSecReturnData] = kCFBooleanTrue as Any
@@ -94,6 +101,8 @@ public final class PTKeychainService: Sendable {
     @discardableResult
     public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
+        lock.lock()
+        defer { lock.unlock() }
         for candidate in queryCandidates(for: query) {
             let status = SecItemDelete(candidate as CFDictionary)
             guard status == errSecSuccess || status == errSecItemNotFound else {
@@ -105,7 +114,9 @@ public final class PTKeychainService: Sendable {
 
     @discardableResult
     public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> {
-        guard !service.isEmpty else { return .failure(.invalidQuery) }
+        guard !service.isEmpty, accessGroup?.isEmpty != true else { return .failure(.invalidQuery) }
+        lock.lock()
+        defer { lock.unlock() }
         var query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service as NSString
@@ -121,31 +132,32 @@ public final class PTKeychainService: Sendable {
     }
 
     private func isValid(_ query: PTKeychainQuery) -> Bool {
-        !query.service.isEmpty && !query.account.isEmpty
+        PTSecurityKeychainQueryBuilder.isValid(
+            PTSecurityKeychainQuerySpec(service: query.service,
+                                        account: query.account,
+                                        synchronizable: query.synchronizable,
+                                        accessGroup: query.accessGroup)
+        )
     }
 
     private func canonicalQuery(for query: PTKeychainQuery) -> [CFString: Any] {
-        var values: [CFString: Any] = [
-            kSecClass: kSecClassGenericPassword,
-            kSecAttrService: query.service as NSString,
-            kSecAttrAccount: query.account as NSString
-        ]
-        if query.synchronizable {
-            values[kSecAttrSynchronizable] = kCFBooleanTrue as Any
-        }
-        if let accessGroup = query.accessGroup, !accessGroup.isEmpty {
-            values[kSecAttrAccessGroup] = accessGroup as NSString
-        }
-        return values
+        PTSecurityKeychainQueryBuilder.makeQuery(
+            for: PTSecurityKeychainQuerySpec(service: query.service,
+                                             account: query.account,
+                                             synchronizable: query.synchronizable,
+                                             accessGroup: query.accessGroup)
+        )
     }
 
     // PTKeyChain historically stored kSecAttrAccount as UTF-8 Data. Keep the
     // legacy candidate after the canonical String account so updates do not
     // create duplicate records for an existing service/account pair.
     private func queryCandidates(for query: PTKeychainQuery) -> [[CFString: Any]] {
-        let canonical = canonicalQuery(for: query)
-        var legacy = canonical
-        legacy[kSecAttrAccount] = Data(query.account.utf8)
-        return [canonical, legacy]
+        PTSecurityKeychainQueryBuilder.makeCandidates(
+            for: PTSecurityKeychainQuerySpec(service: query.service,
+                                             account: query.account,
+                                             synchronizable: query.synchronizable,
+                                             accessGroup: query.accessGroup)
+        )
     }
 }

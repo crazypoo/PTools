@@ -9,7 +9,7 @@ not a claim that either native SDK builds or two-phone hardware acceptance ran.
 | PR57 | Added `Scripts/CI/verify_studio_native_targets.sh` to compile the protocol, core, UIKit leaves, Studio Bridge and legacy Debug target using the real iOS 17+ Simulator SDK, with the existing legacy Inspector leaf preserved. | Apple SDK runner must produce a **success** for `inspector-ios-compat`. Separate CocoaPods, strict-concurrency, xcode-build, version-governance and full Quality remain required. |
 | PR58 | Mac collector aggregates adjacent sanitized request upserts **only on its private stdout IPC**; iOS Network v1 payload, ACK, TLS and session IDs remain unmodified. | Tests for 24-event batches, legacy single-entry and delete/reset order; 100/500/1000 real flow Instruments baseline must be recorded. |
 | PR59 | Studio rejects diagnostic replies with expired pending request / stale heartbeat; serializes per-request stdout chunks from concurrent iPhones. | XCTest timeout/wrong-session negative cases and backend ordering tests; physical revoke/reconnect/replay. |
-| PR60 | Complete automated + human evidence checklist, no release or new public tag. | Studio `Docs/Studio_PR55_Release_Evidence.template.json` and fail-closed verifier, full CI and actual two-device/30-minute profile evidence. |
+| PR60 | Complete automated + human evidence checklist, no release or new public tag. | Studio `docs/Studio_PR55_Release_Evidence.template.json` and fail-closed verifier, full CI and actual two-device/30-minute profile evidence. |
 
 ## Known unresolved gate at branch creation
 

@@ -1,9 +1,9 @@
 # PTools SwiftPM 全仓审计基线
 
-- 生成 SHA：`e5059d67b1b2ee2b646e8657d717669835aa1d77`
-- target 数量：211
+- 生成 SHA：`cf460c81864b6fd0a1c7bbc843239cf228518250`
+- target 数量：212
 - product 数量：173
-- Swift 源文件归属数量：1539
+- Swift 源文件归属数量：1540
 - 归属异常数量：0
 - 依赖环数量：0
 

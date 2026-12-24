@@ -1,0 +1,2 @@
+PASS: PT6 documentation path/case guard (canonical=docs, strict_index=off)
+NOTE: 88 legacy Docs/ index entries require a case-only git add/rename on a case-sensitive checkout

@@ -1,0 +1,2 @@
+PASS: external host migration packet is complete and explicitly non-mutating
+NOTE: host branches and host runtime validation remain outside the PTools checkout

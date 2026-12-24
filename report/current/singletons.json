@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/report_singletons.rb",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "generated_at": "2026-12-23T09:47:11Z",
-  "shared_call_count": 1497,
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generated_at": "2026-12-23T14:38:37Z",
+  "shared_call_count": 1492,
   "declarations": [
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -583,7 +583,7 @@
     },
     {
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 41,
+      "line": 42,
       "declaration": "public static let shared = PTKeychainService()",
       "name": "shared",
       "category": "C",
@@ -1249,11 +1249,11 @@
     }
   ],
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T09:47:11Z",
+  "generatedAt": "2026-12-23T14:38:37Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_singletons.rb",
-  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
+  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
 }

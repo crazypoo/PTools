@@ -3,19 +3,19 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
 Source version: 6.0.0
-Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
 Generator version: 1
 Generator: Scripts/report_singletons.rb
-Generated at: 2026-12-23T09:47:11Z
+Generated at: 2026-12-23T14:38:37Z
 -->
 
 # PTools 当前单例范围盘点
 
 本报告用于后续 DI 迁移；它不会自动改变现有单例生命周期。
 
-- .shared / .share 调用文本计数：**1497**
+- .shared / .share 调用文本计数：**1492**
 - 单例声明计数：**138**
 
 | 位置 | 名称 | 分类 | 声明 | 迁移建议 |
@@ -84,7 +84,7 @@ Generated at: 2026-12-23T09:47:11Z
 | PooToolsSource/Instructions/PTInstructionCoordinator.swift:639 | shared | C Shared mutable service | public static let shared = PTInstructionCenter() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
 | PooToolsSource/Instructions/PTInstructionPersistence.swift:25 | shared | C Shared mutable service | public static let shared = PTUserDefaultsInstructionStore() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
 | PooToolsSource/Instructions/PTInstructionTargetRegistry.swift:12 | shared | C Shared mutable service | public static let shared = PTInstructionTargetRegistry() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
-| PooToolsSource/KeyChain/PTKeychainService.swift:41 | shared | C Shared mutable service | public static let shared = PTKeychainService() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
+| PooToolsSource/KeyChain/PTKeychainService.swift:42 | shared | C Shared mutable service | public static let shared = PTKeychainService() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
 | PooToolsSource/Language/PTLanguage.swift:300 | share | C Shared mutable service | public static let share = PTLanguage() | 提供可实例化入口，shared/share 仅作为默认兼容入口 |
 | PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift:25 | shared | D Shared mutable UI or scene state | public static let shared = PTLaunchProfiler() | 按 Scene 或控制器实例保存；保留兼容入口 |
 | PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift:200 | shared | D Shared mutable UI or scene state | public static let shared = LaunchVisualizer() | 按 Scene 或控制器实例保存；保留兼容入口 |

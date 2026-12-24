@@ -207,6 +207,7 @@ digraph PToolsSwiftPM {
   "PToolsRichTextTests" -> "PToolsUIFoundation";
   "PToolsRouteCore";
   "PToolsScrollBannerTests" -> "PooToolsScrollBanner";
+  "PToolsSecurityTests" -> "PooToolsSecurity";
   "PToolsSimulation" -> "PToolsBluetooth";
   "PToolsSimulation" -> "PToolsConnectivity";
   "PToolsSimulation" -> "PToolsCore";

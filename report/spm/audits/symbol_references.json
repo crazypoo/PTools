@@ -5616,24 +5616,6 @@
     "ownerCandidates": "ptools"
   },
   {
-    "symbolName": "appfont",
-    "referencePath": "PooToolsSource/Category/UIViewController+PTEX.swift",
-    "line": 353,
-    "ownerTarget": "ptools",
-    "requiredModule": "ptools",
-    "currentImports": "AVKit;Dispatch;Photos;SnapKit;UIKit",
-    "ownerCandidates": "ptools"
-  },
-  {
-    "symbolName": "appfont",
-    "referencePath": "PooToolsSource/Category/UIViewController+PTEX.swift",
-    "line": 356,
-    "ownerTarget": "ptools",
-    "requiredModule": "ptools",
-    "currentImports": "AVKit;Dispatch;Photos;SnapKit;UIKit",
-    "ownerCandidates": "ptools"
-  },
-  {
     "symbolName": "base_alertVC",
     "referencePath": "PooToolsSource/Category/UIViewController+PTEX.swift",
     "line": 215,
@@ -5672,7 +5654,7 @@
   {
     "symbolName": "getCurrentVC",
     "referencePath": "PooToolsSource/Category/UIViewController+PTEX.swift",
-    "line": 469,
+    "line": 448,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
     "currentImports": "AVKit;Dispatch;Photos;SnapKit;UIKit",
@@ -5735,7 +5717,7 @@
   {
     "symbolName": "PTUtils",
     "referencePath": "PooToolsSource/Category/UIViewController+PTEX.swift",
-    "line": 469,
+    "line": 448,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
     "currentImports": "AVKit;Dispatch;Photos;SnapKit;UIKit",

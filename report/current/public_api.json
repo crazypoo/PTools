@@ -4,8 +4,8 @@
   "abi_claim": false,
   "generated_from": "PooToolsSource/**/*.swift",
   "generator": "Scripts/report_public_api.rb",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "generated_at": "2026-12-23T09:47:11Z",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generated_at": "2026-12-23T14:38:37Z",
   "declarations": [
     {
       "key": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift|public|typealias|public typealias PTActionSheetCallback = (_ sheet:PTActionSheetController) -> Void",
@@ -37650,7 +37650,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|struct|public struct PTKeychainQuery: Sendable, Hashable",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 20,
+      "line": 21,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTKeychainQuery: Sendable, Hashable {"
@@ -37658,7 +37658,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let service: String",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 21,
+      "line": 22,
       "access": "public",
       "kind": "let",
       "declaration": "public let service: String"
@@ -37666,7 +37666,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let account: String",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 22,
+      "line": 23,
       "access": "public",
       "kind": "let",
       "declaration": "public let account: String"
@@ -37674,7 +37674,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let synchronizable: Bool",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 23,
+      "line": 24,
       "access": "public",
       "kind": "let",
       "declaration": "public let synchronizable: Bool"
@@ -37682,7 +37682,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let accessGroup: String?",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 24,
+      "line": 25,
       "access": "public",
       "kind": "let",
       "declaration": "public let accessGroup: String?"
@@ -37690,23 +37690,23 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 29,
+      "line": 30,
       "access": "public",
       "kind": "init",
       "declaration": "public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) {"
     },
     {
-      "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: Sendable",
+      "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: @unchecked Sendable",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 40,
+      "line": 41,
       "access": "public",
       "kind": "class",
-      "declaration": "public final class PTKeychainService: Sendable {"
+      "declaration": "public final class PTKeychainService: @unchecked Sendable {"
     },
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 43,
+      "line": 45,
       "access": "public",
       "kind": "init",
       "declaration": "public init() {}"
@@ -37714,7 +37714,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 46,
+      "line": 48,
       "access": "public",
       "kind": "func",
       "declaration": "public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
@@ -37722,7 +37722,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 76,
+      "line": 81,
       "access": "public",
       "kind": "func",
       "declaration": "public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {"
@@ -37730,7 +37730,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 95,
+      "line": 102,
       "access": "public",
       "kind": "func",
       "declaration": "public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
@@ -37738,7 +37738,7 @@
     {
       "key": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError>",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 107,
+      "line": 116,
       "access": "public",
       "kind": "func",
       "declaration": "public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> {"
@@ -47056,9 +47056,33 @@
       "declaration": "public func execute<Output: Sendable>(_ request: PTNetworkRequest, decoder: PTNetworkResponseDecoder<Output>) async throws -> (PTNetworkResponse, Output) {"
     },
     {
+      "key": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|struct|public struct PTNetworkLegacyResponseDecoder<Output>",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 59,
+      "access": "public",
+      "kind": "struct",
+      "declaration": "public struct PTNetworkLegacyResponseDecoder<Output> {"
+    },
+    {
+      "key": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 62,
+      "access": "public",
+      "kind": "init",
+      "declaration": "public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) {"
+    },
+    {
+      "key": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 66,
+      "access": "public",
+      "kind": "func",
+      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
+    },
+    {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponsePayload: Sendable",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 17,
+      "line": 15,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTNetworkResponsePayload: Sendable {"
@@ -47066,7 +47090,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let url: URL?",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 18,
+      "line": 16,
       "access": "public",
       "kind": "let",
       "declaration": "public let url: URL?"
@@ -47074,7 +47098,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let data: Data",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 19,
+      "line": 17,
       "access": "public",
       "kind": "let",
       "declaration": "public let data: Data"
@@ -47082,7 +47106,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let metadata: PTResponseMetadata",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 20,
+      "line": 18,
       "access": "public",
       "kind": "let",
       "declaration": "public let metadata: PTResponseMetadata"
@@ -47090,7 +47114,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init())",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 22,
+      "line": 20,
       "access": "public",
       "kind": "init",
       "declaration": "public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init()) {"
@@ -47098,7 +47122,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: String, data: Data, metadata: PTResponseMetadata = .init())",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 28,
+      "line": 26,
       "access": "public",
       "kind": "init",
       "declaration": "public init(url: String, data: Data, metadata: PTResponseMetadata = .init()) {"
@@ -47106,7 +47130,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var string: String?",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 32,
+      "line": 30,
       "access": "public",
       "kind": "var",
       "declaration": "public var string: String? {"
@@ -47114,7 +47138,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var utf8String: String?",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 39,
+      "line": 37,
       "access": "public",
       "kind": "var",
       "declaration": "public var utf8String: String? { string }"
@@ -47122,7 +47146,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTModelNetworkResponse<Model: Sendable>: Sendable",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 45,
+      "line": 43,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTModelNetworkResponse<Model: Sendable>: Sendable {"
@@ -47130,7 +47154,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let payload: PTNetworkResponsePayload",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 46,
+      "line": 44,
       "access": "public",
       "kind": "let",
       "declaration": "public let payload: PTNetworkResponsePayload"
@@ -47138,7 +47162,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let model: Model",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 47,
+      "line": 45,
       "access": "public",
       "kind": "let",
       "declaration": "public let model: Model"
@@ -47146,7 +47170,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(payload: PTNetworkResponsePayload, model: Model)",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 49,
+      "line": 47,
       "access": "public",
       "kind": "init",
       "declaration": "public init(payload: PTNetworkResponsePayload, model: Model) {"
@@ -47154,7 +47178,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecoderKind: String, Sendable, Codable",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 55,
+      "line": 53,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTNetworkDecoderKind: String, Sendable, Codable {"
@@ -47162,7 +47186,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 62,
+      "line": 60,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable {"
@@ -47170,7 +47194,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var errorDescription: String?",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 71,
+      "line": 69,
       "access": "public",
       "kind": "var",
       "declaration": "public var errorDescription: String? {"
@@ -47178,7 +47202,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 86,
+      "line": 84,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable {"
@@ -47186,7 +47210,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let kind: PTNetworkDecoderKind",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 87,
+      "line": 85,
       "access": "public",
       "kind": "let",
       "declaration": "public let kind: PTNetworkDecoderKind"
@@ -47194,7 +47218,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output)",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 91,
+      "line": 89,
       "access": "public",
       "kind": "init",
       "declaration": "public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output) {"
@@ -47202,31 +47226,7 @@
     {
       "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 96,
-      "access": "public",
-      "kind": "func",
-      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
-    },
-    {
-      "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkLegacyResponseDecoder<Output>",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 194,
-      "access": "public",
-      "kind": "struct",
-      "declaration": "public struct PTNetworkLegacyResponseDecoder<Output> {"
-    },
-    {
-      "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 197,
-      "access": "public",
-      "kind": "init",
-      "declaration": "public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) {"
-    },
-    {
-      "key": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 201,
+      "line": 94,
       "access": "public",
       "kind": "func",
       "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
@@ -84280,6 +84280,70 @@
       "declaration": "public protocol PTRouteMiddleware: Sendable {"
     },
     {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|struct|public struct PTSecurityKeychainQuerySpec: Sendable, Hashable",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 13,
+      "access": "public",
+      "kind": "struct",
+      "declaration": "public struct PTSecurityKeychainQuerySpec: Sendable, Hashable {"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let service: String",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 14,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let service: String"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let account: String",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 15,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let account: String"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let synchronizable: Bool",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 16,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let synchronizable: Bool"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let accessGroup: String?",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 17,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let accessGroup: String?"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 22,
+      "access": "public",
+      "kind": "init",
+      "declaration": "public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil) {"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|enum|public enum PTSecurityKeychainStatus: Sendable, Equatable",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 30,
+      "access": "public",
+      "kind": "enum",
+      "declaration": "public enum PTSecurityKeychainStatus: Sendable, Equatable {"
+    },
+    {
+      "key": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|enum|public enum PTSecurityKeychainQueryBuilder",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 38,
+      "access": "public",
+      "kind": "enum",
+      "declaration": "public enum PTSecurityKeychainQueryBuilder {"
+    },
+    {
       "key": "PooToolsSource/PToolsSimulation/PTSimulation.swift|public|enum|public enum PTSimulationError: Error, LocalizedError, Sendable, Equatable",
       "path": "PooToolsSource/PToolsSimulation/PTSimulation.swift",
       "line": 14,
@@ -94032,9 +94096,17 @@
       "declaration": "@objc public init(asset: PHAsset, image: UIImage, isEdited: Bool,avEditorOutputItem: AVPlayerItem? = nil, index: Int) {"
     },
     {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|enum|public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 621,
+      "access": "public",
+      "kind": "enum",
+      "declaration": "public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable {"
+    },
+    {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|struct|public struct PTMediaPickerOutcome",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 625,
+      "line": 632,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTMediaPickerOutcome {"
@@ -94042,7 +94114,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let items: [PTResultModel]",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 626,
+      "line": 633,
       "access": "public",
       "kind": "let",
       "declaration": "public let items: [PTResultModel]"
@@ -94050,7 +94122,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let isOriginal: Bool",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 627,
+      "line": 634,
       "access": "public",
       "kind": "let",
       "declaration": "public let isOriginal: Bool"
@@ -94058,18 +94130,42 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let failedAssetIndices: [Int]",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 628,
+      "line": 635,
       "access": "public",
       "kind": "let",
       "declaration": "public let failedAssetIndices: [Int]"
     },
     {
-      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [])",
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let status: PTMediaPickerOutcomeStatus",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 632,
+      "line": 636,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let status: PTMediaPickerOutcomeStatus"
+    },
+    {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let operationID: UUID",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 637,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let operationID: UUID"
+    },
+    {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let errorMessage: String?",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 638,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let errorMessage: String?"
+    },
+    {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [], status: PTMediaPickerOutcomeStatus? = nil, operationID: UUID = UUID(), errorMessage: String? = nil)",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 645,
       "access": "public",
       "kind": "init",
-      "declaration": "public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = []) {"
+      "declaration": "public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [], status: PTMediaPickerOutcomeStatus? = nil, operationID: UUID = UUID(), errorMessage: String? = nil) {"
     },
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|enum|public enum PTMediaImageRequestError: Error, LocalizedError, Sendable",
@@ -94250,7 +94346,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class PTMediaLibManager: NSObject",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 430,
+      "line": 432,
       "access": "public",
       "kind": "class",
       "declaration": "public class PTMediaLibManager: NSObject {"
@@ -94258,7 +94354,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImage(for asset: PHAsset,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 434,
+      "line": 436,
       "access": "public",
       "kind": "class",
       "declaration": "public class func requestImage(for asset: PHAsset,"
@@ -94266,7 +94362,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImageData(for asset: PHAsset,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 484,
+      "line": 486,
       "access": "public",
       "kind": "class",
       "declaration": "public class func requestImageData(for asset: PHAsset,"
@@ -94274,7 +94370,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchPhoto(in result: PHFetchResult<PHAsset>,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 605,
+      "line": 607,
       "access": "public",
       "kind": "class",
       "declaration": "public class func fetchPhoto(in result: PHFetchResult<PHAsset>,"
@@ -94282,7 +94378,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 678,
+      "line": 680,
       "access": "public",
       "kind": "class",
       "declaration": "public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions,"
@@ -94290,7 +94386,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 701,
+      "line": 703,
       "access": "public",
       "kind": "class",
       "declaration": "public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions,"
@@ -94298,7 +94394,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit?",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 738,
+      "line": 740,
       "access": "public",
       "kind": "class",
       "declaration": "public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit? {"
@@ -94306,7 +94402,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 805,
+      "line": 807,
       "access": "public",
       "kind": "class",
       "declaration": "public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
@@ -94314,7 +94410,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestVideo(for asset: PHAsset,",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 831,
+      "line": 833,
       "access": "public",
       "kind": "class",
       "declaration": "public class func requestVideo(for asset: PHAsset,"
@@ -94376,9 +94472,33 @@
       "declaration": "public var onFeedback: PTMediaPickerFeedbackHandler?"
     },
     {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var canSelectAsset: ((PHAsset) -> Bool)?",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 33,
+      "access": "public",
+      "kind": "var",
+      "declaration": "public var canSelectAsset: ((PHAsset) -> Bool)?"
+    },
+    {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var didSelectAsset: ((PHAsset) -> Void)?",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 34,
+      "access": "public",
+      "kind": "var",
+      "declaration": "public var didSelectAsset: ((PHAsset) -> Void)?"
+    },
+    {
+      "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var didDeselectAsset: ((PHAsset) -> Void)?",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 35,
+      "access": "public",
+      "kind": "var",
+      "declaration": "public var didDeselectAsset: ((PHAsset) -> Void)?"
+    },
+    {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var onFinish: ((PTMediaPickerOutcome) -> Void)?",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 37,
+      "line": 40,
       "access": "public",
       "kind": "var",
       "declaration": "public var onFinish: ((PTMediaPickerOutcome) -> Void)?"
@@ -94386,7 +94506,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var selectionOptions: PTMediaLibSelectionOptions?",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 42,
+      "line": 45,
       "access": "public",
       "kind": "var",
       "declaration": "public var selectionOptions: PTMediaLibSelectionOptions?"
@@ -94394,7 +94514,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func mediaLibShow()",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 433,
+      "line": 455,
       "access": "public",
       "kind": "func",
       "declaration": "public func mediaLibShow() {"
@@ -94402,7 +94522,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func requestSelectPhoto(viewController: UIViewController? = nil)",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 490,
+      "line": 512,
       "access": "public",
       "kind": "func",
       "declaration": "public func requestSelectPhoto(viewController: UIViewController? = nil) {"
@@ -94410,7 +94530,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerControllerDidCancel(_ picker: UIImagePickerController)",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 637,
+      "line": 668,
       "access": "public",
       "kind": "func",
       "declaration": "public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {"
@@ -94418,7 +94538,7 @@
     {
       "key": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any])",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 641,
+      "line": 672,
       "access": "public",
       "kind": "func",
       "declaration": "public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
@@ -100888,17 +101008,17 @@
       "declaration": "public func refreshLocalizedText() {"
     },
     {
-      "key": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityError: Error, LocalizedError, Sendable",
+      "key": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 9,
+      "line": 12,
       "access": "public",
       "kind": "enum",
-      "declaration": "public enum PTSecurityError: Error, LocalizedError, Sendable {"
+      "declaration": "public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|var|public var errorDescription: String?",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 20,
+      "line": 25,
       "access": "public",
       "kind": "var",
       "declaration": "public var errorDescription: String? {"
@@ -100906,7 +101026,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityHashAlgorithm: Sendable",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 35,
+      "line": 74,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTSecurityHashAlgorithm: Sendable {"
@@ -100914,7 +101034,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTKeychainAccessibility: Sendable",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 41,
+      "line": 80,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTKeychainAccessibility: Sendable {"
@@ -100922,7 +101042,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|struct|public struct PTKeychainOptions: Sendable",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 55,
+      "line": 103,
       "access": "public",
       "kind": "struct",
       "declaration": "public struct PTKeychainOptions: Sendable {"
@@ -100930,7 +101050,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let service: String",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 56,
+      "line": 104,
       "access": "public",
       "kind": "let",
       "declaration": "public let service: String"
@@ -100938,7 +101058,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let account: String",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 57,
+      "line": 105,
       "access": "public",
       "kind": "let",
       "declaration": "public let account: String"
@@ -100946,7 +101066,7 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let accessibility: PTKeychainAccessibility",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 58,
+      "line": 106,
       "access": "public",
       "kind": "let",
       "declaration": "public let accessibility: PTKeychainAccessibility"
@@ -100954,23 +101074,39 @@
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let requiresBiometry: Bool",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 59,
+      "line": 107,
       "access": "public",
       "kind": "let",
       "declaration": "public let requiresBiometry: Bool"
     },
     {
-      "key": "PooToolsSource/Security/PTSecurity.swift|public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false)",
+      "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let synchronizable: Bool",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 64,
+      "line": 108,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let synchronizable: Bool"
+    },
+    {
+      "key": "PooToolsSource/Security/PTSecurity.swift|public|let|public let accessGroup: String?",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 109,
+      "access": "public",
+      "kind": "let",
+      "declaration": "public let accessGroup: String?"
+    },
+    {
+      "key": "PooToolsSource/Security/PTSecurity.swift|public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false, synchronizable: Bool = false, accessGroup: String? = nil)",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 116,
       "access": "public",
       "kind": "init",
-      "declaration": "public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false) {"
+      "declaration": "public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false, synchronizable: Bool = false, accessGroup: String? = nil) {"
     },
     {
       "key": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 72,
+      "line": 126,
       "access": "public",
       "kind": "enum",
       "declaration": "public enum PTSecurity {"
@@ -109553,11 +109689,11 @@
     }
   ],
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T09:47:11Z",
+  "generatedAt": "2026-12-23T14:38:37Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_public_api.rb",
-  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
+  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
 }

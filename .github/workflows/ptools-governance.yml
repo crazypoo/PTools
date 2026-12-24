@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Audit documentation and repository assets
-        run: python3 Scripts/Docs/audit_docs.py --check
+        run: python3 Scripts/docs/audit_docs.py --check
       - name: Run governance gate
         run: bash Scripts/CI/check_5_56_1_governance.sh
       - name: Validate SwiftPM manifest
@@ -27,7 +27,11 @@ jobs:
       - name: Validate PT6 static release contracts
         run: |
           python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+          python3 Scripts/CI/validate_pt6_p0_contract.py
+          python3 Scripts/CI/validate_pt6_p1_contract.py
+          python3 Scripts/CI/validate_pt6_demo_direct_dependencies.py
           python3 Scripts/CI/validate_pt6_api_diff_contract.py
+          python3 Scripts/CI/generate_pt6_api_diff_evidence.py
           python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
           python3 Scripts/CI/validate_pt6_host_migration_packet.py
           python3 Scripts/CI/validate_pt6_rc_readiness.py

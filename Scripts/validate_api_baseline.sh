@@ -28,6 +28,10 @@ fi
 comparison="$(mktemp)"
 trap 'rm -f "$comparison"' EXIT
 removal_allowlist="api-baseline/removals_${version}.txt"
+if [[ ! -f "$removal_allowlist" && -f "api-baseline/removals_${version}-dev.txt" ]]; then
+  removal_allowlist="api-baseline/removals_${version}-dev.txt"
+  printf 'INFO: using development removal allowlist %s for the unreleased 6.0 comparison\n' "$removal_allowlist"
+fi
 comparison_args=("$baseline" "report/current/public_api.json")
 if [[ -f "$removal_allowlist" ]]; then
   comparison_args+=("--allow-removals-file=$removal_allowlist")

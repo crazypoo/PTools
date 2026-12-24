@@ -9866,6 +9866,29 @@
       "dependencies" : [
         {
           "byName" : [
+            "PooToolsSecurity",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PToolsSecurityTests",
+      "packageAccess" : true,
+      "path" : "Tests/PToolsSecurityTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
             "PToolsDate",
             null
           ]

@@ -149,7 +149,7 @@ def main() -> int:
 
     required_security_files = [
         "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-        "Docs/debug/DEBUG_NETWORK_PRIVACY.md",
+        "docs/debug/DEBUG_NETWORK_PRIVACY.md",
         "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
         "PooToolsSource/PToolsWebCore/PTWebCore.swift",
         "Scripts/Privacy/validate_privacy_accessed_api.sh",

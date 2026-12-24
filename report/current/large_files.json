@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/validate_file_size_gate.sh",
-  "source_revision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
-  "generated_at": "2026-12-23T09:47:11Z",
+  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "generated_at": "2026-12-23T14:38:37Z",
   "thresholds": {
     "warning": 1000,
     "architecture_exception": 1500,
@@ -4051,7 +4051,7 @@
     },
     {
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "lines": 151,
+      "lines": 163,
       "classification": "ok"
     },
     {
@@ -4425,8 +4425,13 @@
       "classification": "ok"
     },
     {
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "lines": 102,
+      "classification": "ok"
+    },
+    {
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "lines": 248,
+      "lines": 168,
       "classification": "ok"
     },
     {
@@ -6060,6 +6065,11 @@
       "classification": "ok"
     },
     {
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "lines": 87,
+      "classification": "ok"
+    },
+    {
       "path": "PooToolsSource/PToolsSimulation/PTSimulation.swift",
       "lines": 121,
       "classification": "ok"
@@ -6401,22 +6411,22 @@
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "lines": 643,
+      "lines": 661,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "lines": 904,
+      "lines": 906,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "lines": 1291,
+      "lines": 1294,
       "classification": "warning"
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "lines": 678,
+      "lines": 709,
       "classification": "ok"
     },
     {
@@ -6776,7 +6786,7 @@
     },
     {
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "lines": 212,
+      "lines": 382,
       "classification": "ok"
     },
     {
@@ -7224,11 +7234,11 @@
   "architecture_exception_count": 15,
   "hard_limit_allowlisted_count": 7,
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:47:11Z",
+  "generatedAt": "2026-12-23T14:38:37Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "e5059d67b1b2ee2b646e8657d717669835aa1d77",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/validate_file_size_gate.sh",
-  "sourceInputsDigest": "b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417"
+  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
 }

@@ -1,0 +1,8 @@
+PASS [PT6_DEMO_DIRECT_DEPENDENCIES] files=3 imports_checked=68 direct_products=101
+DIRECT PooTools/AppDelegate.swift:13 PooToolsNetwork -> PooToolsNetwork
+DIRECT PooTools/AppDelegate.swift:17 PTMediaPermission -> PTMediaPermission
+DIRECT PooTools/AppDelegate.swift:18 PooToolsCheckDirtyWord -> PooToolsCheckDirtyWord
+DIRECT PooTools/PTSoundRecorder.swift:12 PooToolsOSSKitSpeech -> PooToolsOSSKitSpeech
+DIRECT PooTools/PTDemoCatalog.swift:9 PooToolsCheckDirtyWord -> PooToolsCheckDirtyWord
+DIRECT PooTools/PTDemoCatalog.swift:15 PooToolsPhotoPicker -> PooToolsPhotoPicker
+DIRECT PooTools/PTDemoCatalog.swift:16 PooToolsNetwork -> PooToolsNetwork

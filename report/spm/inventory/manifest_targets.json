@@ -4377,6 +4377,21 @@
   },
   {
     "dependencies": [
+      "PooToolsSecurity"
+    ],
+    "name": "PToolsSecurityTests",
+    "path": "Tests/PToolsSecurityTests",
+    "product_memberships": [],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+    ],
+    "swift_settings": [],
+    "type": "test"
+  },
+  {
+    "dependencies": [
       "PToolsBluetooth",
       "PToolsConnectivity",
       "PToolsCore",

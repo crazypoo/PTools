@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKET = ROOT / "Docs/PT6/PT6_HOST_MIGRATION_PACKET.md"
+PACKET = ROOT / "docs/PT6/PT6_HOST_MIGRATION_PACKET.md"
 
 
 def main() -> int:

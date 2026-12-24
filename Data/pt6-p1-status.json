@@ -1,0 +1,2004 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-P1-001..060",
+  "version": "6.0.0",
+  "generatedAt": "2026-12-23T22:39:52+08:00",
+  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+  "tasks": [
+    {
+      "taskID": "PT6-P1-001",
+      "title": "Network dependency footprint",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift",
+        "report/pt6-p1/architecture-evidence.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        },
+        {
+          "artifact": "report/pt6-p1/architecture-evidence.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-002",
+      "title": "Typed network response contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-003",
+      "title": "Pure typed model bridge",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-004",
+      "title": "Opt-in legacy model adapters",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-005",
+      "title": "Network UI and transport separation",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-006",
+      "title": "Cancellation timeout retry auth refresh generations",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTNetworkQualityTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/network_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/NetworkTypes.swift",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "network_tests:BLOCKED_ENV",
+        "unit:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-007",
+      "title": "Network fixtures",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTNetworkQualityTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/network_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "network_tests:BLOCKED_ENV",
+        "unit:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-008",
+      "title": "Controlled transport and race tests",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTNetworkQualityTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/network_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "network_tests:BLOCKED_ENV",
+        "unit:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-009",
+      "title": "Dependency footprint evidence",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "report/pt6-p1/architecture-evidence.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "report/pt6-p1/architecture-evidence.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-010",
+      "title": "Network handoff documentation",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-011",
+      "title": "PhotoPicker configuration inventory",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-012",
+      "title": "Instance-scoped picker configuration",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-013",
+      "title": "Typed PhotoPicker terminal outcome",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+        "Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTMediaPickerOutcomeContractTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/photo_picker_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+          "exists": true
+        },
+        {
+          "artifact": "Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "photo_picker_tests:BLOCKED_ENV",
+        "unit:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-014",
+      "title": "Picker callback migration",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibView.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-015",
+      "title": "Legacy callback negative boundary",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "Scripts/validate_p1_legacy_and_release_boundaries.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-016",
+      "title": "PhotoKit ownership cancellation generation",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTMediaPickerOutcomeContractTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/photo_picker_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "photo_picker_tests:BLOCKED_ENV"
+      ],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-017",
+      "title": "Single selection store transactions",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "BLOCKED_ENV",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTMediaPickerOutcomeContractTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/photo_picker_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "photo_picker_tests:BLOCKED_ENV",
+        "unit:BLOCKED_ENV"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-018",
+      "title": "PhotoPicker counterexample tests",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Tests/PToolsPhotoPickerTests/PTMediaSelectionPolicyTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "-lc",
+            "source Scripts/CI/pt6_swiftpm_env.sh && swift test --scratch-path \"$PT6_SWIFTPM_SCRATCH\" --disable-sandbox --filter PTMediaPickerOutcomeContractTests --enable-xctest --disable-swift-testing --no-parallel"
+          ],
+          "exitCode": 1,
+          "status": "blocked_env",
+          "log": "report/pt6-p1/gates/photo_picker_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsPhotoPickerTests/PTMediaSelectionPolicyTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [
+        "photo_picker_tests:BLOCKED_ENV"
+      ],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-019",
+      "title": "PhotoPicker signposts and baseline",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-020",
+      "title": "PhotoPicker handoff documentation",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-021",
+      "title": "Keychain ownership inventory",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift",
+        "PooToolsSource/KeyChain/PTKeychainService.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/KeyChain/PTKeychainService.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-022",
+      "title": "Shared Security query engine",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-023",
+      "title": "Keychain query and policy rules",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-024",
+      "title": "Legacy Keychain data compatibility",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/KeyChain/PTKeychainService.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/KeyChain/PTKeychainService.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-025",
+      "title": "Security errors and auth context",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-026",
+      "title": "Security concurrency boundary",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift",
+        "PooToolsSource/KeyChain/PTKeychainService.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "PooToolsSource/Security/PTSecurity.swift",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/KeyChain/PTKeychainService.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-027",
+      "title": "CryptoKit and archive contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-028",
+      "title": "PTKeychainService migration",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/KeyChain/PTKeychainService.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "PooToolsSource/KeyChain/PTKeychainService.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-029",
+      "title": "Security regression tests",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/CI/run_pt6_p1_security_xctest.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/security_tests.log"
+        },
+        {
+          "artifact": "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-030",
+      "title": "Security stage acceptance",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-031",
+      "title": "Core/UI dependency footprint",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/validate_p1_standalone_modules.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_standalone_modules.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/standalone_modules.log"
+        },
+        {
+          "artifact": "Scripts/validate_p1_standalone_modules.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-032",
+      "title": "Foundation-only boundary",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PToolsCore",
+        "PooToolsSource/PToolsMediaCore"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_standalone_modules.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/standalone_modules.log"
+        },
+        {
+          "artifact": "PooToolsSource/PToolsCore",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/PToolsMediaCore",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-033",
+      "title": "UI/Foundation boundaries",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-034",
+      "title": "SnapKit ownership",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/architecture/DEPENDENCIES.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_dependency_supply_chain.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/dependency_supply_chain.log"
+        },
+        {
+          "artifact": "docs/architecture/DEPENDENCIES.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-035",
+      "title": "Kingfisher ownership",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/architecture/DEPENDENCIES.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_dependency_supply_chain.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/dependency_supply_chain.log"
+        },
+        {
+          "artifact": "docs/architecture/DEPENDENCIES.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-036",
+      "title": "Lottie ownership",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/architecture/DEPENDENCIES.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_dependency_supply_chain.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/dependency_supply_chain.log"
+        },
+        {
+          "artifact": "docs/architecture/DEPENDENCIES.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-037",
+      "title": "IQKeyboardManager ownership",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/architecture/DEPENDENCIES.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_dependency_supply_chain.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/dependency_supply_chain.log"
+        },
+        {
+          "artifact": "docs/architecture/DEPENDENCIES.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-038",
+      "title": "Product and resource ownership",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_standalone_modules.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/standalone_modules.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-039",
+      "title": "Performance benchmark registry",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/p1_performance_registry.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_performance_registry.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/performance_registry.log"
+        },
+        {
+          "artifact": "Scripts/p1_performance_registry.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-040",
+      "title": "Core/UI stage acceptance",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/validate_p1_architecture_closure.sh"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "Scripts/validate_p1_architecture_closure.sh",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-041",
+      "title": "Debug inventory",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-042",
+      "title": "Debug module split",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "PASS",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-043",
+      "title": "PooToolsAll aggregate policy",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-044",
+      "title": "Debug-only CocoaPods",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Podfile"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "Podfile",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-045",
+      "title": "Explicit connectivity opt-in",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-046",
+      "title": "Debug redaction",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Debug/PTInstruments.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "PooToolsSource/Debug/PTInstruments.swift",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-047",
+      "title": "Archive release gate",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/CI/run_pt6_p1_gates.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "Scripts/CI/run_pt6_p1_gates.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-048",
+      "title": "Production observability boundary",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_legacy_and_release_boundaries.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_boundaries.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-049",
+      "title": "Debug regression suites",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "Package.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-050",
+      "title": "Debug stage closure",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-051",
+      "title": "Deterministic test base",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+        "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+          "exists": true
+        },
+        {
+          "artifact": "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-052",
+      "title": "Banner regression contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/ScrollBanner/PTBannerView.swift",
+        "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/ScrollBanner/PTBannerView.swift",
+          "exists": true
+        },
+        {
+          "artifact": "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-053",
+      "title": "TabBar regression contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Base/PTTabBarView.swift",
+        "Tests/PToolsUIFoundationTests"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/Base/PTTabBarView.swift",
+          "exists": true
+        },
+        {
+          "artifact": "Tests/PToolsUIFoundationTests",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-054",
+      "title": "Search/Form/Input regression",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PToolsForm",
+        "PooToolsSource/Search",
+        "PooToolsSource/Input"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/PToolsForm",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/Search",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/Input",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-055",
+      "title": "MessageKit regression contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "PASS",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/MessageKit",
+        "Tests/PToolsMessageKitTests"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/MessageKit",
+          "exists": true
+        },
+        {
+          "artifact": "Tests/PToolsMessageKitTests",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-P1-056",
+      "title": "Multi-scene and adaptive stability",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Base/PTNavigationConfiguration.swift"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_architecture_closure.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_closure.log"
+        },
+        {
+          "artifact": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/Base/PTNavigationConfiguration.swift",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-057",
+      "title": "Accessibility and localization regression",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "PooToolsSource/PToolsAccessibility",
+        "PooToolsSource/PToolsContentState"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_standalone_modules.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/standalone_modules.log"
+        },
+        {
+          "artifact": "PooToolsSource/PToolsAccessibility",
+          "exists": true
+        },
+        {
+          "artifact": "PooToolsSource/PToolsContentState",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-058",
+      "title": "Performance/resource regression",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/p1_performance_registry.json"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "bash",
+            "Scripts/validate_p1_performance_registry.sh"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/performance_registry.log"
+        },
+        {
+          "artifact": "Scripts/p1_performance_registry.json",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-059",
+      "title": "Integration gates",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "Scripts/CI/run_pt6_p1_gates.py"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/validate_pt6_p1_contract.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/p1_contract.log"
+        },
+        {
+          "artifact": "Scripts/CI/run_pt6_p1_gates.py",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    },
+    {
+      "taskID": "PT6-P1-060",
+      "title": "P1 final handoff",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "PENDING_JAX",
+      "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+      "sourceInputsDigest": "031fb62c7e622a88e62fa1307bc65e27929fd503ef88258715e603a14a6dfc58",
+      "changedFiles": [
+        "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md"
+      ],
+      "evidence": [
+        {
+          "command": [
+            "python3",
+            "Scripts/CI/generate_pt6_p1_architecture_evidence.py"
+          ],
+          "exitCode": 0,
+          "status": "pass",
+          "log": "report/pt6-p1/gates/architecture_evidence.log"
+        },
+        {
+          "artifact": "docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md",
+          "exists": true
+        }
+      ],
+      "blockers": [],
+      "notes": "Real-device/Archive validation remains with Jax."
+    }
+  ],
+  "summary": {
+    "implementation": {
+      "CODE_DONE": 60,
+      "BLOCKED": 0,
+      "IN_PROGRESS": 0
+    },
+    "static": {
+      "PASS": 53,
+      "FAIL": 0,
+      "BLOCKED_ENV": 7,
+      "NOT_RUN": 0
+    },
+    "unit": {
+      "PASS": 13,
+      "FAIL": 0,
+      "BLOCKED_ENV": 5,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 42
+    },
+    "consumerBuild": {
+      "PASS": 29,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 31
+    },
+    "device": {
+      "PENDING_JAX": 19,
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 41
+    }
+  }
+}

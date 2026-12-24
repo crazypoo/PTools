@@ -357,6 +357,15 @@
   canonical: true
   action: "KEEP"
 -
+  target: "PToolsSecurityTests"
+  path: "Tests/PToolsSecurityTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsSocketKitTests"
   path: "Tests/PToolsSocketKitTests"
   level: "CONTRACT"

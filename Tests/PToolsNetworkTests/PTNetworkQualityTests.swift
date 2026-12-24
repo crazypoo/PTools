@@ -76,6 +76,16 @@ actor PTNetworkInvocationCounter {
     }
 }
 
+actor PTNetworkRefreshFixture: PTNetworkAuthRefreshProvider {
+    private(set) var refreshCount = 0
+
+    func refreshToken() async throws -> String {
+        refreshCount += 1
+        try await Task.sleep(for: .milliseconds(20))
+        return "refreshed-token"
+    }
+}
+
 final class PTNetworkQualityTests: XCTestCase {
     private func makeRequest(body: String? = nil) -> URLRequest? {
         guard let url = URL(string: "https://example.com/items") else { return nil }
@@ -316,7 +326,7 @@ final class PTNetworkQualityTests: XCTestCase {
                                        headers: ["Content-Type": "application/json"],
                                        statusCode: 200)
 
-        let result = try await Network.requestCodableApi(
+        let result: PTBaseStructModel<PTNetworkFixtureModel> = try await Network.requestCodableApi(
             needGobal: false,
             urlStr: url,
             method: .get,
@@ -400,6 +410,42 @@ final class PTNetworkQualityTests: XCTestCase {
             // Español: La cancelación esperada llega al límite de transporte canónico.
             // 中文：预期的取消已传递到规范传输边界。
         }
+    }
+
+    func testUnsafeRetryRequiresAnIdempotencyKey() {
+        let policy = PTRetryPolicy(maxAttempts: 3, jitter: 0)
+        var post = URLRequest(url: URL(string: "https://example.com/write")!)
+        post.httpMethod = "POST"
+        XCTAssertFalse(policy.allowsRetry(for: post, statusCode: 503, error: nil))
+
+        post.setValue("request-1", forHTTPHeaderField: "Idempotency-Key")
+        XCTAssertTrue(policy.allowsRetry(for: post, statusCode: 503, error: nil))
+    }
+
+    func testRetryDelayHonorsServerHintAndCapsExponentialBackoff() {
+        let policy = PTRetryPolicy(maxAttempts: 5,
+                                   baseDelay: 1,
+                                   maxDelay: 4,
+                                   jitter: 0)
+        XCTAssertEqual(policy.delay(for: 2, retryAfter: 10), 4)
+        XCTAssertEqual(policy.delay(for: 3), 4)
+        XCTAssertEqual(policy.delay(for: 1), 1)
+    }
+
+    func testAuthenticationRefreshCoordinatorSharesOneInFlightRefresh() async throws {
+        let provider = PTNetworkRefreshFixture()
+        let coordinator = PTNetworkAuthRefreshCoordinator()
+        let tokens = try await withThrowingTaskGroup(of: String.self) { group in
+            for _ in 0..<20 {
+                group.addTask { try await coordinator.refresh(using: provider) }
+            }
+            var values: [String] = []
+            while let value = try await group.next() { values.append(value) }
+            return values
+        }
+        XCTAssertEqual(tokens, Array(repeating: "refreshed-token", count: 20))
+        let refreshCount = await provider.refreshCount
+        XCTAssertEqual(refreshCount, 1)
     }
 }
 

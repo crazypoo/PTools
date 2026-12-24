@@ -1,0 +1,11 @@
+PT6-P0-032 status=FAIL baseline=5.64.4 removed=208 unexpected=127 stale=0
+UNAPPROVED_REMOVAL: open|var|change
+UNAPPROVED_REMOVAL: open|var|dataSourceData
+UNAPPROVED_REMOVAL: open|var|imageURL
+UNAPPROVED_REMOVAL: open|var|index
+UNAPPROVED_REMOVAL: open|var|isSelected
+UNAPPROVED_REMOVAL: open|var|itemSpace
+UNAPPROVED_REMOVAL: open|var|itemWidthIncrement
+UNAPPROVED_REMOVAL: open|var|itemWidths
+UNAPPROVED_REMOVAL: open|var|modelIndex
+UNAPPROVED_REMOVAL: open|var|onlyShowTitle

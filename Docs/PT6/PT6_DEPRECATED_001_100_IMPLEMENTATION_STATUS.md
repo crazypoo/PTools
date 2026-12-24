@@ -59,13 +59,13 @@
 
 ## D02 产物与静态校验
 
-- D02 报告：`Docs/PT6/PT6_DEPRECATED_D02_NAMING.md`
+- D02 报告：`docs/PT6/PT6_DEPRECATED_D02_NAMING.md`
 - D02 校验器：`Scripts/Governance/validate_deprecated_d02_naming.py`
 - 旧拼写在产品源码中仅剩兼容适配器；Example、Tests、Macros 无旧拼写调用。
 
 ## D03 产物与静态校验
 
-- D03 报告：`Docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md`
+- D03 报告：`docs/PT6/PT6_DEPRECATED_D03_TYPES_PRODUCTS.md`
 - D03 校验器：`Scripts/Governance/validate_deprecated_d03_types_products.py`
 - 已审核保留：`ObjFetchFaild` 和三个 dependency-only product alias；它们不复制实现源码。
 
@@ -73,7 +73,7 @@
 
 - 权威台账：`Scripts/deprecated_6_authoritative_ledger.json`
 - 不可变基线：`Scripts/deprecated_6_audit_baseline.json`
-- D01 报告：`Docs/PT6/PT6_DEPRECATED_D01_AUDIT.md`
+- D01 报告：`docs/PT6/PT6_DEPRECATED_D01_AUDIT.md`
 - 审计生成器：`Scripts/Governance/generate_deprecated_audit.py`
 - 审计校验器：`Scripts/Governance/validate_deprecated_audit.py`
 - 关键结果：`885` 条去重后的 qualified-symbol 记录，`1314` 条原始审计记录，`434` 条当前 freeze 记录，`292` 条生成字体记录。
@@ -97,7 +97,7 @@
 
 ## D04 产物与静态校验
 
-- D04 报告：`Docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md`
+- D04 报告：`docs/PT6/PT6_DEPRECATED_D04_NETWORK_SECURITY.md`
 - D04 校验器：`Scripts/Governance/validate_deprecated_d04_network_security.py`
 - SwiftPM Storage 继续只依赖 `PooToolsKeyChain`，但实现已改为通过 `PTKeychainService` 访问；`PTSecurity` 保持独立原生加密入口，避免形成第二套 Storage Keychain backend。
 - 本阶段保留的 compatibility surfaces 需要在 D09 结合宿主引用与 API diff 再决定最终删除，不提前伪造为 6.0 已删除。

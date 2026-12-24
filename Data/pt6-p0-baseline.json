@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-P0-001..040",
+  "version": "6.0.0",
+  "baselineRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "workingRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "branch": "master",
+  "capturedAt": "2026-12-23T20:06:51+08:00",
+  "files": {
+    "VERSION": {
+      "baseline_sha256": "54ef76332b31df830699e9d4138396885ab72bae260a034a81ff02bf32d8e90a",
+      "current_sha256": "54ef76332b31df830699e9d4138396885ab72bae260a034a81ff02bf32d8e90a",
+      "baseline_present": true,
+      "current_present": true
+    },
+    "Package.swift": {
+      "baseline_sha256": "16b25064180dd49a3f9560da3bf98154b58b2a0d7b8dae8612afe2f549ff2c2d",
+      "current_sha256": "7efe6350a4adad347c520d0c2b837c0523c3df6e9a0ed3bd40b835ad98e2fde7",
+      "baseline_present": true,
+      "current_present": true
+    },
+    "Package.resolved": {
+      "baseline_sha256": "c5a9c77655c70078699ee4bf6874ab645f37fa742e3dddd1c4a116271088c644",
+      "current_sha256": "c5a9c77655c70078699ee4bf6874ab645f37fa742e3dddd1c4a116271088c644",
+      "baseline_present": true,
+      "current_present": true
+    },
+    "PooTools.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "baseline_sha256": "48798b48895bf9b765dd0882b7b2599352ab315f3c6d46879bcc9f786296bc0d",
+      "current_sha256": "48798b48895bf9b765dd0882b7b2599352ab315f3c6d46879bcc9f786296bc0d",
+      "baseline_present": true,
+      "current_present": true
+    },
+    "Podfile.lock": {
+      "baseline_sha256": "ef5e528ee6b14b15ecd5edab9c5173199cdac0a10ac5b833a3d84cd878641ee5",
+      "current_sha256": "ef5e528ee6b14b15ecd5edab9c5173199cdac0a10ac5b833a3d84cd878641ee5",
+      "baseline_present": true,
+      "current_present": true
+    }
+  },
+  "baselineInputsDigest": "a3ab650bed20f4522316f98ecf6e41002dbd86402f0a9e49ae0f2d89259f1a83",
+  "currentInputsDigest": "5559bcab3c0b4721923e0b1c35213c1e3e819b49214813c4dbbf714419f8bbea",
+  "workingTreeDirty": true,
+  "referenceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "deviceEvidence": {
+    "status": "JAX_REPORTED_BUILD_PASS",
+    "owner": "Jax",
+    "details": "The 6.0.0 baseline device build was reported by Jax; device/toolchain details were not supplied."
+  }
+}

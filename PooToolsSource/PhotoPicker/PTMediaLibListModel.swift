@@ -618,21 +618,39 @@ public class PTResultModel: NSObject {
 #endif
 }
 
-// English: The typed completion value keeps success ordering and failed indices together.
-// Español: El resultado tipado conserva juntos el orden exitoso y los índices fallidos.
-// 中文：类型化完成结果同时保留成功顺序和失败下标，避免两个回调数组失配。
+public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable {
+    case success
+    case cancelled
+    case failure
+    case partial
+}
+
+// English: The typed completion value keeps success ordering, failed indices, and one terminal operation identity together.
+// Español: El resultado tipado conserva el orden exitoso, los índices fallidos y una sola identidad de operación terminal.
+// 中文：类型化完成结果同时保留成功顺序、失败下标和唯一终态 operationID。
 @MainActor
 public struct PTMediaPickerOutcome {
     public let items: [PTResultModel]
     public let isOriginal: Bool
     public let failedAssetIndices: [Int]
+    public let status: PTMediaPickerOutcomeStatus
+    public let operationID: UUID
+    public let errorMessage: String?
 
     public init(items: [PTResultModel],
                 isOriginal: Bool,
-                failedAssetIndices: [Int] = []) {
+                failedAssetIndices: [Int] = [],
+                status: PTMediaPickerOutcomeStatus? = nil,
+                operationID: UUID = UUID(),
+                errorMessage: String? = nil) {
         self.items = items
         self.isOriginal = isOriginal
         self.failedAssetIndices = failedAssetIndices
+        self.status = status ?? (failedAssetIndices.isEmpty
+                                 ? .success
+                                 : (items.isEmpty ? .failure : .partial))
+        self.operationID = operationID
+        self.errorMessage = errorMessage
     }
 }
 

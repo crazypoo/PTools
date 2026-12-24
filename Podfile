@@ -44,9 +44,12 @@ end
 
 target 'PooTools_Example' do
   
-  pod 'FLEX'
-  pod 'InAppViewDebugger'
-  pod 'LookinServer'
+  # English: Keep interactive inspectors out of Release and Archive link phases.
+  # Español: Mantiene los inspectores interactivos fuera de Release y Archive.
+  # 中文：交互式调试工具只进入 Debug，避免 Release/Archive 链接和运行时依赖。
+  pod 'FLEX', :configurations => ['Debug']
+  pod 'InAppViewDebugger', :configurations => ['Debug']
+  pod 'LookinServer', :configurations => ['Debug']
 #  pod 'Bugly'
 #  pod 'LifetimeTracker', :configurations => ['Debug']
 #  pod "HyperioniOS/Core", :configurations => ['Debug']

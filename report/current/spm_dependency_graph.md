@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
+Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
 Source version: 6.0.0
-Source inputs digest: b8d5c74cc4e8b0d077bd28326818317bbbccf628092b8f797e0cbb64e5993417
+Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
 Generator version: 1
 Generator: Scripts/report_spm_dependency_graph.rb
-Generated at: 2026-12-23T09:47:11Z
+Generated at: 2026-12-23T14:38:37Z
 -->
 
 # SwiftPM Dependency Graph
@@ -17,7 +17,7 @@ Generated at: 2026-12-23T09:47:11Z
 - Package: `ptools`
 - Swift tools: `6.0.0`
 - Swift language versions: `6`
-- Target count: `211`
+- Target count: `213`
 - Core direct third-party dependencies: `4` (baseline `18`)
 
 ## Products
@@ -103,6 +103,7 @@ Generated at: 2026-12-23T09:47:11Z
 | `PToolsRealtime` | `PToolsRealtime` |
 | `PToolsRealtimeCore` | `PToolsRealtimeCore` |
 | `PToolsRouteCore` | `PToolsRouteCore` |
+| `PToolsSecurityCore` | `PToolsSecurityCore` |
 | `PToolsSimulation` | `PToolsSimulation` |
 | `PToolsSimulationCore` | `PToolsSimulationCore` |
 | `PToolsStorage` | `PToolsStorage` |
@@ -299,7 +300,7 @@ Generated at: 2026-12-23T09:47:11Z
 | `PToolsModelTests` | `Tests/PToolsModelTests` | PToolsModel, PToolsModelCore, PToolsModelMacroPlugin | SwiftSyntaxMacrosTestSupport | 0 source entries / 0 resources |
 | `PToolsModelUIKit` | `PooToolsSource/PToolsModelUIKit` | PToolsModelCore | — | 0 source entries / 0 resources |
 | `PToolsNavigationTests` | `Tests/PToolsNavigationTests` | PooToolsSplitView, ptools | — | 0 source entries / 0 resources |
-| `PToolsNetworkModelCore` | `PooToolsSource` | PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable | — | 3 source entries / 0 resources |
+| `PToolsNetworkModelCore` | `PooToolsSource` | PToolsCore, PToolsModelCore | — | 3 source entries / 0 resources |
 | `PToolsNetworkRuntimeTests` | `Tests/PToolsNetworkTests` | PToolsCore, PToolsModelCore, PooToolsNetwork | Alamofire | 1 source entries / 0 resources |
 | `PToolsNetworkTests` | `Tests/PToolsNetworkTests` | PToolsModelCore, PToolsNetworkModelCore | — | 1 source entries / 0 resources |
 | `PToolsNotifications` | `PooToolsSource/PToolsNotifications` | PTNotificationPermission, PToolsRouteCore | — | 0 source entries / 0 resources |
@@ -317,6 +318,8 @@ Generated at: 2026-12-23T09:47:11Z
 | `PToolsRichTextTests` | `Tests/PToolsRichTextTests` | PToolsUIFoundation | — | 0 source entries / 0 resources |
 | `PToolsRouteCore` | `PooToolsSource/PToolsRouteCore` | — | — | 0 source entries / 0 resources |
 | `PToolsScrollBannerTests` | `Tests/PToolsScrollBannerTests` | PooToolsScrollBanner | — | 0 source entries / 0 resources |
+| `PToolsSecurityCore` | `PooToolsSource/PToolsSecurityCore` | — | — | 0 source entries / 0 resources |
+| `PToolsSecurityTests` | `Tests/PToolsSecurityTests` | PooToolsSecurity | — | 0 source entries / 0 resources |
 | `PToolsSimulation` | `PooToolsSource/PToolsSimulation` | PToolsBluetooth, PToolsConnectivity, PToolsCore, PToolsDevice, PToolsSimulationCore | — | 0 source entries / 0 resources |
 | `PToolsSimulationCore` | `PooToolsSource/PToolsSimulationCore` | — | — | 0 source entries / 0 resources |
 | `PToolsSocketKitTests` | `Tests/PToolsSocketKitTests` | PooToolsSocketKit | — | 0 source entries / 0 resources |
@@ -364,7 +367,7 @@ Generated at: 2026-12-23T09:47:11Z
 | `PooToolsImagePicker` | `PooToolsSource/ImagePicker` | PTCameraPermission, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsInput` | `PooToolsSource/Input` | PToolsCore, PToolsUIFoundation, ptools | PhoneNumberKit, SnapKit | 0 source entries / 0 resources |
 | `PooToolsInstructions` | `PooToolsSource/Instructions` | PToolsOverlay | SnapKit | 0 source entries / 0 resources |
-| `PooToolsKeyChain` | `PooToolsSource/KeyChain` | ptools | — | 0 source entries / 0 resources |
+| `PooToolsKeyChain` | `PooToolsSource/KeyChain` | PToolsSecurityCore, ptools | — | 0 source entries / 0 resources |
 | `PooToolsKeyboard` | `PooToolsSource/Keyboard` | ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsLaunchTimeProfiler` | `PooToolsSource/LaunchTimeProfiler` | ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsLayout` | `PooToolsSource/Layout` | ptools | — | 0 source entries / 0 resources |
@@ -376,7 +379,7 @@ Generated at: 2026-12-23T09:47:11Z
 | `PooToolsMessageKit` | `PooToolsSource/MessageKit` | PToolsSymbols, PooToolsCustomerLabel, PooToolsNetwork, PooToolsProgressBar, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsMotion` | `PooToolsSource/Motion` | PTMotionPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsMotionTests` | `Tests/PooToolsMotionTests` | PooToolsMotion | — | 0 source entries / 0 resources |
-| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 10 source entries / 0 resources |
+| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 11 source entries / 0 resources |
 | `PooToolsNetworkSpeedTest` | `PooToolsSource/NetworkSpeedTest` | ptools | — | 0 source entries / 0 resources |
 | `PooToolsOSSKitSpeech` | `PooToolsSource/OSSKit` | PTSpeechPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsPDF` | `PooToolsSource/PDF` | ptools | SnapKit | 0 source entries / 0 resources |
@@ -395,7 +398,7 @@ Generated at: 2026-12-23T09:47:11Z
 | `PooToolsScrollBanner` | `PooToolsSource/ScrollBanner` | PToolsUIFoundation, PooToolsPageControl, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsSearch` | `PooToolsSource/Search` | PToolsCore, PToolsUIFoundation, PooToolsSearchBar, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsSearchBar` | `PooToolsSource/SearchBar` | ptools | — | 0 source entries / 0 resources |
-| `PooToolsSecurity` | `PooToolsSource/Security` | — | — | 0 source entries / 0 resources |
+| `PooToolsSecurity` | `PooToolsSource/Security` | PToolsSecurityCore | — | 0 source entries / 0 resources |
 | `PooToolsSegmented` | `PooToolsSource/Segmented` | ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsShare` | `PooToolsSource/Share` | PooToolsCustomerLabel, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsSlider` | `PooToolsSource/Slider` | — | SnapKit | 0 source entries / 0 resources |
