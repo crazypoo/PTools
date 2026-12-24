@@ -789,8 +789,13 @@ class PTFuncNameViewController: PTBaseViewController {
             let treeData: [RegionModel] = [
                 RegionModel(id: "1", name: "廣東省", children: [
                     RegionModel(id: "1-1", name: "廣州市", children: [
-                        RegionModel(id: "1-1-1", name: "天河區", children: []),
-                        RegionModel(id: "1-1-2", name: "番禺區", children: [])
+                        RegionModel(id: "1-1-1", name: "天河區", children: [
+                            RegionModel(id: "1-1-1-1", name: "天河中央商務區超長示例名稱（完整路徑）", children: [])
+                        ]),
+                        RegionModel(id: "1-1-2", name: "番禺區", children: [
+                            RegionModel(id: "1-1-2-1", name: "番禺短名", children: [])
+                        ]),
+                        RegionModel(id: "1-1-3", name: "海珠區超長示例名稱", children: [])
                     ]),
                     RegionModel(id: "1-2", name: "深圳市", children: []) // 注意：深圳這裡故意不給區
                 ]),
@@ -799,8 +804,16 @@ class PTFuncNameViewController: PTBaseViewController {
                 ])
             ]
 
-            // 3. 調用極其簡單！
-            let treePicker = PTTreePickerView()
+            // 3. 調用極其簡單！此示例同時覆盖三列、四列、長短名稱交替及完整路徑入口。
+            var treeStyle = PTPickerStyle.shared
+            treeStyle.treePickerTextOverflowPolicy = .wrapThenExpand
+            treeStyle.treePickerMaximumLines = 3
+            treeStyle.treePickerMaximumDepth = 4
+            treeStyle.treePickerMaximumRowHeight = 96
+            let treePicker = PTTreePickerView(style: treeStyle)
+            treePicker.onFullNameRequested = { path in
+                PTNSLogConsole("TreePicker 完整路徑: \(path)")
+            }
             treePicker.show(title: "選擇地區", treeData: treeData) { results in
                 
                 PTNSLogConsole("你一共選了 \(results.count) 級地區")

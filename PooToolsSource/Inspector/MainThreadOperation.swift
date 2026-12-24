@@ -15,6 +15,10 @@ import ptools
 class MainThreadOperation: Operation, @unchecked Sendable {
     let closure: Closure
 
+    private let stateLock = NSLock()
+    private var executingState = false
+    private var finishedState = false
+
     init(name: String, closure: @escaping Closure) {
         self.closure = closure
 
@@ -23,16 +27,51 @@ class MainThreadOperation: Operation, @unchecked Sendable {
         self.name = name
     }
 
-    override func main() {
-        guard Thread.isMainThread else {
-            DispatchQueue.main.sync {
-                self.closure()
-            }
+    override var isAsynchronous: Bool { true }
+
+    override var isExecuting: Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return executingState
+    }
+
+    override var isFinished: Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return finishedState
+    }
+
+    override func start() {
+        if isCancelled {
+            finish()
             return
         }
 
-        Task { @MainActor in
-            closure()
+        willChangeValue(forKey: #keyPath(isExecuting))
+        stateLock.lock()
+        executingState = true
+        stateLock.unlock()
+        didChangeValue(forKey: #keyPath(isExecuting))
+
+        Task { @MainActor [weak self] in
+            guard let self, !self.isCancelled else {
+                self?.finish()
+                return
+            }
+            self.closure()
+            self.finish()
         }
+    }
+
+    private func finish() {
+        guard !isFinished else { return }
+        willChangeValue(forKey: #keyPath(isExecuting))
+        willChangeValue(forKey: #keyPath(isFinished))
+        stateLock.lock()
+        executingState = false
+        finishedState = true
+        stateLock.unlock()
+        didChangeValue(forKey: #keyPath(isFinished))
+        didChangeValue(forKey: #keyPath(isExecuting))
     }
 }

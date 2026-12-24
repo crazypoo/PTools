@@ -1,5 +1,11 @@
 # PTools 发布清单
 
+## 6.0.1
+
+- [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT601-V1 状态/追踪文档已同步到 `6.0.1`。
+- [x] PT601-V1-001～128 的源码、静态 contract、live-manifest gate、provenance 和 release checklist 已生成。
+- [ ] Demo host、SwiftPM consumer、Archive、真机、视觉、性能与正式 tag 仍需由 Jax 验收；本轮不自动创建 tag。
+
 ## 6.0.0
 
 - [x] `VERSION` 已切换到 `6.0.0`，当前主线仅通过 SwiftPM 分发 PTools。

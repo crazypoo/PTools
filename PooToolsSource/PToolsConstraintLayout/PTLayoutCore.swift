@@ -95,6 +95,10 @@ public enum PTLayoutIssueCode: String, Sendable {
     case hierarchyChanged = "PTL007"
     case ambiguousMatch = "PTL008"
     case updateNotFound = "PTL009"
+    case invalidHandle = "PTL010"
+    case invalidValue = "PTL011"
+    case duplicateGroup = "PTL012"
+    case partialMatch = "PTL013"
 }
 
 @MainActor
@@ -275,10 +279,10 @@ internal final class PTLayoutReference {
 
 @MainActor
 public struct PTLayoutAnchor {
-    fileprivate let reference: PTLayoutReference
+    internal let reference: PTLayoutReference
     public let attribute: PTLayoutAttribute
 
-    fileprivate init(reference: PTLayoutReference, attribute: PTLayoutAttribute) {
+    internal init(reference: PTLayoutReference, attribute: PTLayoutAttribute) {
         self.reference = reference
         self.attribute = attribute
     }
@@ -287,15 +291,15 @@ public struct PTLayoutAnchor {
 
 @MainActor
 public struct PTLayoutAnchorGroup {
-    fileprivate let anchors: [PTLayoutAnchor]
-    fileprivate let transaction: PTLayoutTransaction?
+    internal let anchors: [PTLayoutAnchor]
+    internal let transaction: PTLayoutTransaction?
 
-    fileprivate init(_ anchors: [PTLayoutAnchor], transaction: PTLayoutTransaction? = nil) {
+    internal init(_ anchors: [PTLayoutAnchor], transaction: PTLayoutTransaction? = nil) {
         self.anchors = anchors
         self.transaction = transaction
     }
 
-    fileprivate var first: PTLayoutAnchor? { anchors.first }
+    internal var first: PTLayoutAnchor? { anchors.first }
 
     public var top: PTLayoutAnchorGroup { appending(.top) }
     public var bottom: PTLayoutAnchorGroup { appending(.bottom) }
@@ -546,16 +550,35 @@ public struct PTLayoutNamespace {
         closure(PTLayoutMaker(transaction: transaction))
         let prepared = PTLayoutEngine.prepare(transaction)
         guard case .success = prepared.result else { return prepared.result }
+        guard let store = PTLayoutStoreRegistry.store(for: owner) else {
+            let issue = PTLayoutIssue(code: .invalidConstraint,
+                                      owner: owner.displayName,
+                                      anchor: "make",
+                                      fileID: String(describing: file),
+                                      line: line,
+                                      reason: "无法建立布局所有权存储。",
+                                      suggestion: "确认布局对象仍然存活。")
+            PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
+            return .failure(issue)
+        }
+        if let issue = store.duplicateGroupIssue(named: group,
+                                                 owner: owner,
+                                                 fileID: String(describing: file),
+                                                 line: line) {
+            return .failure(issue)
+        }
         if active {
-            let activated = prepared.group.activate()
-            if activated.isSuccess, let group {
-                PTLayoutStoreRegistry.store(for: owner)?.register(prepared.group, named: group)
-            } else if activated.isSuccess {
-                PTLayoutStoreRegistry.store(for: owner)?.register(prepared.group, named: nil)
+            let activated = PTLayoutEngine.activateAtomically([prepared.group], registering: false)
+            guard activated.isSuccess else { return activated }
+            if let issue = store.register(prepared.group, named: group, owner: owner) {
+                prepared.group.deactivate()
+                return .failure(issue)
             }
             return activated
         }
-        PTLayoutStoreRegistry.store(for: owner)?.register(prepared.group, named: group)
+        if let issue = store.register(prepared.group, named: group, owner: owner) {
+            return .failure(issue)
+        }
         return .success(PTLayoutChanges(count: prepared.group.constraints.count))
     }
 
@@ -594,15 +617,14 @@ public struct PTLayoutNamespace {
     public func upsertConstraints(file: StaticString = #fileID,
                                   line: UInt = #line,
                                   _ closure: @MainActor (PTLayoutMaker) -> Void) -> PTLayoutResult {
-        let update = performUpdate(operation: .update, allowsImplicitMake: false, file: file, line: line, closure: closure)
-        guard let issue = update.issue, issue.code == .updateNotFound else { return update }
-        guard let store = PTLayoutStoreRegistry.store(for: owner), store.allHandles().isEmpty else {
-            // English: Reject partial upserts instead of duplicating matched native constraints.
-            // Español: Rechaza upserts parciales para no duplicar restricciones nativas ya coincidentes.
-            // 中文：拒绝部分 upsert，避免重复创建已经匹配的原生约束。
-            return update
-        }
-        return makeConstraints(file: file, line: line, closure)
+        let transaction = PTLayoutTransaction(owner: owner,
+                                              operation: .update,
+                                              groupID: nil,
+                                              fileID: String(describing: file),
+                                              line: line,
+                                              allowsImplicitMake: false)
+        closure(PTLayoutMaker(transaction: transaction))
+        return PTLayoutEngine.upsert(transaction)
     }
 
     @discardableResult
@@ -627,22 +649,46 @@ public struct PTLayoutNamespace {
                                           reason: "无法建立布局所有权存储。",
                                           suggestion: "确认布局对象仍然存活。"))
         }
+        if let issue = store.duplicateGroupIssue(named: group,
+                                                 owner: owner,
+                                                 replacing: store.handles(for: owner),
+                                                 fileID: String(describing: file),
+                                                 line: line) {
+            return .failure(issue)
+        }
         let old = store.handles(for: owner)
         let oldConstraints = old.flatMap(\.nativeConstraints)
         let oldActiveStates = oldConstraints.map(\.isActive)
+        let oldMaskStates = old.compactMap { $0.owner?.view }.reduce(into: [ObjectIdentifier: (UIView, Bool)]()) { result, view in
+            result[ObjectIdentifier(view)] = (view, view.translatesAutoresizingMaskIntoConstraints)
+        }
+        if let validationIssue = PTLayoutEngine.validationIssue(for: [prepared.group]) {
+            PTLayoutDiagnostics.report(validationIssue, ownerView: owner.owningView)
+            return .failure(validationIssue)
+        }
+        // English: Validate the replacement before touching the current owner set.
+        // Español: Valida el reemplazo antes de tocar el conjunto actual del propietario.
+        // 中文：先验证替换组，再修改当前 owner 的约束集合。
         old.forEach { $0.deactivate() }
         let activated = PTLayoutEngine.activateAtomically([prepared.group], registering: false)
         guard activated.isSuccess else {
-            // English: Restore the old owner set when the replacement cannot be installed.
-            // Español: Restaura el conjunto anterior si el reemplazo no puede instalarse.
-            // 中文：新约束安装失败时恢复原有所有者约束。
             for (constraint, wasActive) in zip(oldConstraints, oldActiveStates) where wasActive {
                 constraint.isActive = true
             }
+            for (_, state) in oldMaskStates { state.0.translatesAutoresizingMaskIntoConstraints = state.1 }
             return activated
         }
+        if let issue = store.register(prepared.group,
+                                      named: group,
+                                      owner: owner,
+                                      replacing: old) {
+            prepared.group.deactivate()
+            for (constraint, wasActive) in zip(oldConstraints, oldActiveStates) where wasActive {
+                constraint.isActive = true
+            }
+            return .failure(issue)
+        }
         old.forEach { store.remove($0) }
-        store.register(prepared.group, named: group)
         return activated
     }
 
@@ -657,7 +703,7 @@ public struct PTLayoutNamespace {
     @discardableResult
     public func activate(group: String, deactivating oldGroup: String? = nil) -> PTLayoutResult {
         guard let store = PTLayoutStoreRegistry.store(for: owner),
-              let newGroup = store.namedGroup(group) else {
+              let newGroup = store.namedGroup(group, owner: owner) else {
             return .failure(PTLayoutIssue(code: .updateNotFound,
                                           owner: owner.displayName,
                                           anchor: group,
@@ -665,12 +711,23 @@ public struct PTLayoutNamespace {
                                           reason: "找不到命名约束组。",
                                           suggestion: "先使用 makeConstraints(group:active:) 创建约束组。"))
         }
-        let result = newGroup.activate()
-        guard result.isSuccess else { return result }
-        if let oldGroup, oldGroup != group {
-            store.namedGroup(oldGroup)?.deactivate()
+        guard let oldGroup else {
+            return newGroup.activate()
         }
-        return result
+        if oldGroup == group {
+            return .success(PTLayoutChanges(count: 0))
+        }
+        guard let old = store.namedGroup(oldGroup, owner: owner) else {
+            let issue = PTLayoutIssue(code: .updateNotFound,
+                                      owner: owner.displayName,
+                                      anchor: oldGroup,
+                                      groupID: oldGroup,
+                                      reason: "找不到要停用的命名约束组。",
+                                      suggestion: "先使用 makeConstraints(group:active:) 创建旧组，或省略 deactivating 参数。")
+            PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
+            return .failure(issue)
+        }
+        return PTLayoutEngine.switchGroups(new: newGroup, old: old)
     }
 
     public func inspect() -> PTLayoutInspection {
@@ -715,9 +772,9 @@ public extension UILayoutGuide {
 
 @MainActor
 public final class PTLayoutMaker {
-    fileprivate let transaction: PTLayoutTransaction
+    internal let transaction: PTLayoutTransaction
 
-    fileprivate init(transaction: PTLayoutTransaction) {
+    internal init(transaction: PTLayoutTransaction) {
         self.transaction = transaction
     }
 
@@ -772,10 +829,10 @@ public final class PTLayoutMaker {
 
 @MainActor
 public final class PTLayoutRelationMaker {
-    fileprivate let transaction: PTLayoutTransaction?
-    fileprivate let draftIDs: [Int]
+    internal let transaction: PTLayoutTransaction?
+    internal let draftIDs: [Int]
 
-    fileprivate init(transaction: PTLayoutTransaction?, draftIDs: [Int]) {
+    internal init(transaction: PTLayoutTransaction?, draftIDs: [Int]) {
         self.transaction = transaction
         self.draftIDs = draftIDs
     }
@@ -975,13 +1032,13 @@ internal final class PTLayoutTransaction {
 public final class PTLayoutConstraint {
     private(set) public var identifier: String?
     private(set) public var isInvalidated = false
-    fileprivate var owner: PTLayoutReference?
-    fileprivate weak var transaction: PTLayoutTransaction?
-    fileprivate var entries: [PTLayoutEntry] = []
-    fileprivate var drafts: [PTLayoutDraft] = []
-    fileprivate var draftIDs: [Int] = []
+    internal var owner: PTLayoutReference?
+    internal weak var transaction: PTLayoutTransaction?
+    internal var entries: [PTLayoutEntry] = []
+    internal var drafts: [PTLayoutDraft] = []
+    internal var draftIDs: [Int] = []
 
-    fileprivate init(owner: PTLayoutReference?,
+    internal init(owner: PTLayoutReference?,
                      draftIDs: [Int],
                      transaction: PTLayoutTransaction?) {
         self.owner = owner
@@ -1021,19 +1078,19 @@ public final class PTLayoutConstraint {
         PTLayoutEngine.updatePriority(self, priority: priority.rawValue)
     }
 
-    fileprivate func attach(drafts: [PTLayoutDraft]) {
+    internal func attach(drafts: [PTLayoutDraft]) {
         self.drafts = drafts
         identifier = drafts.compactMap(\.identifier).first
     }
 
-    fileprivate func attach(entries: [PTLayoutEntry]) {
+    internal func attach(entries: [PTLayoutEntry]) {
         self.entries = entries
         identifier = entries.compactMap(\.identifier).first ?? identifier
         transaction = nil
         drafts = []
     }
 
-    fileprivate func invalidate() {
+    internal func invalidate() {
         isInvalidated = true
         entries.removeAll()
         drafts.removeAll()
@@ -1046,7 +1103,7 @@ public final class PTLayoutConstraintGroup {
     public let constraints: [PTLayoutConstraint]
     public private(set) var issue: PTLayoutIssue?
 
-    fileprivate init(constraints: [PTLayoutConstraint], issue: PTLayoutIssue? = nil) {
+    internal init(constraints: [PTLayoutConstraint], issue: PTLayoutIssue? = nil) {
         self.constraints = constraints
         self.issue = issue
     }
@@ -1154,26 +1211,44 @@ public struct PTLayoutInspectionConstraint {
 
 @MainActor
 internal final class PTLayoutConstraintStore {
+    private struct GroupKey: Hashable {
+        let owner: ObjectIdentifier?
+        let name: String
+    }
+
     weak var view: UIView?
     private var handles: [PTLayoutConstraint] = []
-    private var groups: [String: PTLayoutConstraintGroup] = [:]
+    private var groups: [GroupKey: PTLayoutConstraintGroup] = [:]
+    private var entriesBySignature: [PTLayoutSignature: [PTLayoutEntry]] = [:]
 
     init(view: UIView) {
         self.view = view
     }
 
-    func register(_ group: PTLayoutConstraintGroup, named name: String?) {
+    func register(_ group: PTLayoutConstraintGroup,
+                  named name: String?,
+                  owner: PTLayoutReference,
+                  replacing: [PTLayoutConstraint] = []) -> PTLayoutIssue? {
+        if let issue = duplicateGroupIssue(named: name,
+                                           owner: owner,
+                                           replacing: replacing) {
+            return issue
+        }
         for handle in group.constraints where !handles.contains(where: { $0 === handle }) {
             handles.append(handle)
         }
-        if let name { groups[name] = group }
-        handles = handles.filter { !$0.isInvalidated }
+        if let name { groups[GroupKey(owner: owner.identity, name: name)] = group }
+        prune()
+        rebuildIndex()
+        return nil
     }
 
     func remove(_ handle: PTLayoutConstraint) {
         handles.removeAll { $0 === handle || $0.isInvalidated }
         groups = groups.filter { !$0.value.constraints.contains(where: { $0 === handle }) }
         handle.invalidate()
+        prune()
+        rebuildIndex()
     }
 
     func handles(for owner: PTLayoutReference) -> [PTLayoutConstraint] {
@@ -1181,11 +1256,44 @@ internal final class PTLayoutConstraintStore {
     }
 
     func allHandles() -> [PTLayoutConstraint] {
-        handles.filter { !$0.isInvalidated }
+        prune()
+        return handles
     }
 
-    func namedGroup(_ name: String) -> PTLayoutConstraintGroup? {
-        groups[name]
+    func namedGroup(_ name: String, owner: PTLayoutReference) -> PTLayoutConstraintGroup? {
+        prune()
+        return groups[GroupKey(owner: owner.identity, name: name)]
+    }
+
+    func matchingEntries(for signature: PTLayoutSignature,
+                         identifier: String?) -> [PTLayoutEntry] {
+        prune()
+        return (entriesBySignature[signature] ?? []).filter {
+            $0.identifier == identifier && ($0.handle?.isInvalidated == false)
+        }
+    }
+
+    func duplicateGroupIssue(named name: String?,
+                             owner: PTLayoutReference,
+                             replacing: [PTLayoutConstraint] = [],
+                             fileID: String = #fileID,
+                             line: UInt = #line) -> PTLayoutIssue? {
+        guard let name,
+              let existing = namedGroup(name, owner: owner) else { return nil }
+        let canReplace = !replacing.isEmpty && existing.constraints.allSatisfy { old in
+            replacing.contains { $0 === old }
+        }
+        guard !canReplace else { return nil }
+        let issue = PTLayoutIssue(code: .duplicateGroup,
+                                  owner: owner.displayName,
+                                  anchor: name,
+                                  fileID: fileID,
+                                  line: line,
+                                  groupID: name,
+                                  reason: "同一布局 owner 已存在同名约束组，拒绝静默覆盖。",
+                                  suggestion: "使用不同 group 名，或使用 remakeConstraints 明确替换当前 owner 的约束组。")
+        PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
+        return issue
     }
 
     func inspection(for owner: PTLayoutReference) -> PTLayoutInspection {
@@ -1201,6 +1309,22 @@ internal final class PTLayoutConstraintStore {
             }
         }
         return PTLayoutInspection(owner: owner.displayName, constraints: constraints)
+    }
+
+    private func prune() {
+        handles = handles.filter { !$0.isInvalidated }
+        groups = groups.filter { _, group in
+            group.constraints.contains { handle in handles.contains { $0 === handle } }
+        }
+    }
+
+    private func rebuildIndex() {
+        entriesBySignature.removeAll(keepingCapacity: true)
+        for handle in handles where !handle.isInvalidated {
+            for entry in handle.entries {
+                entriesBySignature[entry.signature, default: []].append(entry)
+            }
+        }
     }
 }
 
@@ -1218,781 +1342,5 @@ internal enum PTLayoutStoreRegistry {
     }
 }
 
-@MainActor
-internal enum PTLayoutEngine {
-    struct Prepared {
-        let result: PTLayoutResult
-        let group: PTLayoutConstraintGroup
-    }
-
-    struct Resolved {
-        let draftID: Int
-        let draft: PTLayoutDraft
-        let first: PTLayoutReference
-        let second: PTLayoutReference?
-        let secondAttribute: PTLayoutAttribute
-        let native: NSLayoutConstraint
-        let signature: PTLayoutSignature
-    }
-
-    static func prepare(_ transaction: PTLayoutTransaction) -> Prepared {
-        PTLayoutProfiler.record(operation: transaction.operation,
-                                count: transaction.drafts.count)
-        guard !transaction.drafts.isEmpty else {
-            return Prepared(result: .success(PTLayoutChanges(count: 0)),
-                            group: PTLayoutConstraintGroup(constraints: []))
-        }
-        guard let resolved = resolve(transaction.drafts,
-                                     owner: transaction.owner,
-                                     fileID: transaction.fileID,
-                                     line: transaction.line,
-                                     groupID: transaction.groupID) else {
-            let issue = lastIssue(for: transaction.owner)
-                ?? PTLayoutIssue(code: .invalidConstraint,
-                                 owner: transaction.owner.displayName,
-                                 anchor: "transaction",
-                                 fileID: transaction.fileID,
-                                 line: transaction.line,
-                                 reason: "布局事务校验失败。",
-                                 suggestion: "检查约束的目标、层级和属性组合。")
-            let group = PTLayoutConstraintGroup(constraints: [], issue: issue)
-            return Prepared(result: .failure(issue), group: group)
-        }
-
-        let resolvedByID = Dictionary(uniqueKeysWithValues: resolved.map { ($0.draftID, $0) })
-        let handles = transaction.allHandles()
-        var resultHandles: [PTLayoutConstraint] = []
-        var claimedDraftIDs = Set<Int>()
-        for handle in handles {
-            let handleResolved = handle.draftIDs.compactMap { resolvedByID[$0] }
-            guard handleResolved.count == handle.draftIDs.count else {
-                let issue = PTLayoutIssue(code: .invalidConstraint,
-                                          owner: transaction.owner.displayName,
-                                          anchor: "handle",
-                                          fileID: transaction.fileID,
-                                          line: transaction.line,
-                                          reason: "布局句柄引用了不存在的 draft ID。",
-                                          suggestion: "不要跨事务复用 PTLayoutConstraint 句柄。")
-                PTLayoutDiagnostics.report(issue, ownerView: transaction.owner.owningView)
-                let group = PTLayoutConstraintGroup(constraints: [], issue: issue)
-                return Prepared(result: .failure(issue), group: group)
-            }
-            handle.attach(entries: handleResolved.map { entry(from: $0, handle: handle) })
-            claimedDraftIDs.formUnion(handle.draftIDs)
-            resultHandles.append(handle)
-        }
-        for item in resolved where !claimedDraftIDs.contains(item.draftID) {
-            let handle = PTLayoutConstraint(owner: transaction.owner,
-                                            draftIDs: [item.draftID],
-                                            transaction: nil)
-            handle.attach(entries: [entry(from: item, handle: handle)])
-            resultHandles.append(handle)
-        }
-        let group = PTLayoutConstraintGroup(constraints: resultHandles)
-        return Prepared(result: .success(PTLayoutChanges(count: resolved.count)), group: group)
-    }
-
-    static func activate(_ group: PTLayoutConstraintGroup) -> PTLayoutResult {
-        activateAtomically([group])
-    }
-
-    // English: Validate all groups first, then install and register them as one transaction.
-    // Español: Valida todos los grupos primero y después los instala y registra como una sola transacción.
-    // 中文：先统一校验所有约束组，再作为一个事务安装和登记。
-    static func activateAtomically(_ groups: [PTLayoutConstraintGroup],
-                                   registering: Bool = true) -> PTLayoutResult {
-        if let issue = groups.compactMap(\.issue).first {
-            return .failure(issue)
-        }
-        let activeGroups = groups.filter { !$0.constraints.isEmpty }
-        guard !activeGroups.isEmpty else { return .success(PTLayoutChanges(count: 0)) }
-        let allEntries = activeGroups.flatMap(\.constraints).flatMap(\.entries)
-        guard let firstGroup = activeGroups.first,
-              let owner = firstGroup.constraints.first?.owner else {
-            return .success(PTLayoutChanges(count: 0))
-        }
-        guard allEntries.allSatisfy({ entry in
-            entry.first.object != nil && (entry.second == nil || entry.second?.object != nil) &&
-                hierarchyIsValid(first: entry.first, second: entry.second)
-        }) else {
-            let issue = PTLayoutIssue(code: .hierarchyChanged,
-                                      owner: owner.displayName,
-                                      anchor: "activate",
-                                      reason: "prepare 之后视图层级发生变化，约束未激活。",
-                                      suggestion: "重新调用 ptLayout.makeConstraints 或重新 prepare。")
-            PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
-            return .failure(issue)
-        }
-        prepareManagedViews(allEntries)
-        let nativeConstraints = allEntries.map(\.native)
-        NSLayoutConstraint.activate(nativeConstraints)
-        guard nativeConstraints.allSatisfy(\.isActive) else {
-            NSLayoutConstraint.deactivate(nativeConstraints)
-            let issue = PTLayoutIssue(code: .invalidConstraint,
-                                      owner: owner.displayName,
-                                      anchor: "activate",
-                                      reason: "原生约束未完整安装。",
-                                      suggestion: "检查约束层级和布局所有权。")
-            PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
-            return .failure(issue)
-        }
-        if registering {
-            // English: Register prepared groups only after atomic activation succeeds.
-            // Español: Registra los grupos preparados solo después de activar atómicamente con éxito.
-            // 中文：只有原子激活成功后才登记 prepare 产生的约束组。
-            for group in activeGroups {
-                if let groupOwner = group.constraints.first?.owner {
-                    PTLayoutStoreRegistry.store(for: groupOwner)?.register(group, named: nil)
-                }
-            }
-        }
-        PTLayoutProfiler.recordInstalled(count: nativeConstraints.count)
-        return .success(PTLayoutChanges(count: nativeConstraints.count))
-    }
-
-    static func activate(_ handle: PTLayoutConstraint) -> PTLayoutResult {
-        activate(PTLayoutConstraintGroup(constraints: [handle]))
-    }
-
-    static func update(_ transaction: PTLayoutTransaction) -> PTLayoutResult {
-        guard !transaction.drafts.isEmpty else { return .success(PTLayoutChanges(count: 0)) }
-        guard let resolved = resolve(transaction.drafts,
-                                     owner: transaction.owner,
-                                     fileID: transaction.fileID,
-                                     line: transaction.line,
-                                     groupID: transaction.groupID) else {
-            return .failure(lastIssue(for: transaction.owner)
-                ?? PTLayoutIssue(code: .invalidConstraint,
-                                 owner: transaction.owner.displayName,
-                                 anchor: "update",
-                                 fileID: transaction.fileID,
-                                 line: transaction.line,
-                                 reason: "更新事务校验失败。",
-                                 suggestion: "请使用 remakeConstraints 修复结构变化。"))
-        }
-        guard let store = PTLayoutStoreRegistry.store(for: transaction.owner) else {
-            let issue = PTLayoutIssue(code: .updateNotFound,
-                                      owner: transaction.owner.displayName,
-                                      anchor: "update",
-                                      fileID: transaction.fileID,
-                                      line: transaction.line,
-                                      reason: "没有可更新的 PTLayout 约束。",
-                                      suggestion: "先调用 makeConstraints，或明确调用 upsertConstraints。")
-            PTLayoutDiagnostics.report(issue, ownerView: transaction.owner.owningView)
-            return .failure(issue)
-        }
-        if store.allHandles().isEmpty {
-            guard transaction.allowsImplicitMake else {
-                let issue = PTLayoutIssue(code: .updateNotFound,
-                                          owner: transaction.owner.displayName,
-                                          anchor: "update",
-                                          fileID: transaction.fileID,
-                                          line: transaction.line,
-                                          reason: "没有可更新的 PTLayout 约束。",
-                                          suggestion: "先调用 makeConstraints，或使用 updateConstraints 的兼容首次创建语义。")
-                PTLayoutDiagnostics.report(issue, ownerView: transaction.owner.owningView)
-                return .failure(issue)
-            }
-            let prepared = prepare(transaction)
-            guard prepared.result.isSuccess else { return prepared.result }
-            return activate(prepared.group)
-        }
-        let matches = findMatches(resolved, store: store)
-        if let failure = matches.failure {
-            PTLayoutDiagnostics.report(failure, ownerView: transaction.owner.owningView)
-            return .failure(failure)
-        }
-        let updates = matches.entries
-        let needsRebuild = updates.enumerated().contains { index, entry in
-            entry.priority != resolved[index].draft.priority &&
-                ((entry.priority >= UILayoutPriority.required.rawValue) !=
-                    (resolved[index].draft.priority >= UILayoutPriority.required.rawValue))
-        }
-        if needsRebuild {
-            let replacements = updates.enumerated().map { index, entry in
-                makeNative(from: resolved[index], priority: resolved[index].draft.priority)
-            }
-            NSLayoutConstraint.deactivate(updates.map(\.native))
-            NSLayoutConstraint.activate(replacements)
-            for (index, entry) in updates.enumerated() {
-                entry.native = replacements[index]
-                entry.constant = resolved[index].native.constant
-                entry.priority = resolved[index].draft.priority
-            }
-        } else {
-            for (index, entry) in updates.enumerated() {
-                let canonicalConstant = resolved[index].native.constant
-                entry.native.constant = canonicalConstant
-                if entry.priority != resolved[index].draft.priority {
-                    entry.native.priority = UILayoutPriority(rawValue: resolved[index].draft.priority)
-                    entry.priority = resolved[index].draft.priority
-                }
-                entry.constant = canonicalConstant
-            }
-        }
-        return .success(PTLayoutChanges(count: updates.count))
-    }
-
-    static func update(_ handle: PTLayoutConstraint,
-                       constants: [CGFloat]?,
-                       inset: UIEdgeInsets?) -> PTLayoutResult {
-        guard !handle.entries.isEmpty, !handle.isInvalidated else {
-            let issue = PTLayoutIssue(code: .updateNotFound,
-                                      owner: handle.owner?.displayName ?? "released-object",
-                                      anchor: "handle",
-                                      reason: "布局句柄已经失效，无法更新。",
-                                      suggestion: "重新安装新的约束并保存新的 PTLayoutConstraint。")
-            PTLayoutDiagnostics.report(issue, ownerView: handle.owner?.owningView)
-            return .failure(issue)
-        }
-        guard handle.entries.allSatisfy({ hierarchyIsValid(first: $0.first, second: $0.second) }) else {
-            let issue = PTLayoutIssue(code: .hierarchyChanged,
-                                      owner: handle.owner?.displayName ?? "released-object",
-                                      anchor: "handle",
-                                      reason: "布局句柄关联的层级已经变化。",
-                                      suggestion: "重新构建当前视图的约束。")
-            PTLayoutDiagnostics.report(issue, ownerView: handle.owner?.owningView)
-            return .failure(issue)
-        }
-        for (index, entry) in handle.entries.enumerated() {
-            let value = constants?[safe: index]
-                ?? inset.map { signedInset($0, for: entry.firstAttribute) }
-                ?? entry.constant
-            entry.native.constant = value
-            entry.constant = value
-        }
-        return .success(PTLayoutChanges(count: handle.entries.count))
-    }
-
-    static func updatePriority(_ handle: PTLayoutConstraint, priority: Float) -> PTLayoutResult {
-        guard priority.isFinite, priority >= 1, priority <= 1000 else {
-            let issue = PTLayoutIssue(code: .invalidConstraint,
-                                      owner: handle.owner?.displayName ?? "released-object",
-                                      anchor: "priority",
-                                      reason: "优先级必须在 1...1000 范围内。",
-                                      suggestion: "使用 UILayoutPriority.required/high/low 或合法数值。")
-            PTLayoutDiagnostics.report(issue, ownerView: handle.owner?.owningView)
-            return .failure(issue)
-        }
-        let natives = handle.entries.map { entry in
-            makeNative(entry: entry, priority: priority)
-        }
-        NSLayoutConstraint.deactivate(handle.entries.map(\.native))
-        NSLayoutConstraint.activate(natives)
-        for (index, entry) in handle.entries.enumerated() {
-            entry.native = natives[index]
-            entry.priority = priority
-        }
-        return .success(PTLayoutChanges(count: handle.entries.count))
-    }
-
-    static func signedInset(_ value: CGFloat, for attribute: PTLayoutAttribute) -> CGFloat {
-        switch attribute {
-        case .bottom, .trailing, .right: return -value
-        default: return value
-        }
-    }
-
-    static func signedInset(_ value: UIEdgeInsets, for attribute: PTLayoutAttribute) -> CGFloat {
-        switch attribute {
-        case .top: return value.top
-        case .bottom: return -value.bottom
-        case .leading: return value.left
-        case .trailing: return -value.right
-        case .left: return value.left
-        case .right: return -value.right
-        default: return 0
-        }
-    }
-
-    static func signedDirectionalInset(_ value: NSDirectionalEdgeInsets,
-                                       for attribute: PTLayoutAttribute) -> CGFloat {
-        switch attribute {
-        case .top: return value.top
-        case .bottom: return -value.bottom
-        case .leading: return value.leading
-        case .trailing: return -value.trailing
-        default: return 0
-        }
-    }
-
-    private static func resolve(_ drafts: [PTLayoutDraft],
-                                owner: PTLayoutReference,
-                                fileID: String,
-                                line: UInt,
-                                groupID: String?) -> [Resolved]? {
-        var resolved: [Resolved] = []
-        for (draftID, draft) in drafts.enumerated() {
-            guard draft.first.reference.object != nil else {
-                return fail(code: .hierarchyChanged,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "约束起点对象已经释放。",
-                            suggestion: "不要在释放后的 View 或 LayoutGuide 上更新约束。")
-            }
-            guard draft.priority.isFinite, draft.priority >= 1, draft.priority <= 1000 else {
-                return fail(code: .invalidConstraint,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "优先级必须在 1...1000 范围内。",
-                            suggestion: "使用合法 UILayoutPriority。")
-            }
-            guard draft.multiplier.isFinite, draft.multiplier > 0 else {
-                return fail(code: .invalidMultiplier,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "乘数必须是有限且大于零的数值。",
-                            suggestion: "不要除以零，比例变化请使用 remakeConstraints。")
-            }
-
-            let target = resolveTarget(draft, owner: owner)
-            guard let target else {
-                return fail(code: .invalidConstraint,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "无法解析约束目标。",
-                            suggestion: "检查目标 View、LayoutGuide 和属性组合。")
-            }
-            if target.requiresMissingSuperview {
-                return fail(code: .missingSuperview,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "\(owner.displayName) 尚未加入父视图，无法解析位置约束。",
-                            suggestion: "先执行 container.addSubview(view)，再调用 makeConstraints。")
-            }
-            if target.orphanGuide {
-                return fail(code: .orphanLayoutGuide,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "LayoutGuide 没有有效的 owningView。",
-                            suggestion: "把 LayoutGuide 添加到有效容器后再激活。")
-            }
-            guard draft.constant.isFinite, target.constant.isFinite else {
-                return fail(code: .invalidConstraint,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "约束常量必须是有限数值。",
-                            suggestion: "检查 offset、inset、尺寸和浮点计算结果。")
-            }
-            guard isValidAttributePair(first: draft.first.attribute,
-                                       second: target.secondAttribute,
-                                       hasSecond: target.reference != nil) else {
-                return fail(code: .invalidConstraint,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "约束两端的 NSLayoutConstraint 属性组合不兼容。",
-                            suggestion: "仅连接同轴位置、同维度尺寸或对应 baseline 属性。")
-            }
-            guard draft.multiplier == 1 || (target.reference != nil && isSize(draft.first.attribute) && isSize(target.secondAttribute)) else {
-                return fail(code: .invalidMultiplier,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "只有 width/height 关系允许使用 multiplier。",
-                            suggestion: "使用 width/height 比例或 aspectRatio。")
-            }
-            if let second = target.reference,
-               !hierarchyIsValid(first: draft.first.reference, second: second) {
-                return fail(code: .noCommonAncestor,
-                            draft: draft,
-                            owner: owner,
-                            fileID: fileID,
-                            line: line,
-                            groupID: groupID,
-                            reason: "约束两端没有共同的 View 层级。",
-                            suggestion: "将两个对象放入同一合法层级，或更换关联目标。")
-            }
-            let native = makeNative(draft: draft,
-                                    first: draft.first.reference,
-                                    second: target.reference,
-                                    secondAttribute: target.secondAttribute,
-                                    constant: target.constant)
-            native.identifier = draft.identifier
-            let signature = PTLayoutSignature(owner: owner.identity,
-                                              first: draft.first.reference.identity,
-                                              firstAttribute: draft.first.attribute,
-                                              relation: draft.relation,
-                                              second: target.reference?.identity,
-                                              secondAttribute: target.secondAttribute,
-                                              multiplier: draft.multiplier)
-            resolved.append(Resolved(draftID: draftID,
-                                     draft: draft,
-                                     first: draft.first.reference,
-                                     second: target.reference,
-                                     secondAttribute: target.secondAttribute,
-                                     native: native,
-                                     signature: signature))
-        }
-        if hasDuplicateSignatures(resolved) {
-            let draft = drafts[0]
-            return fail(code: .ambiguousMatch,
-                        draft: draft,
-                        owner: owner,
-                        fileID: fileID,
-                        line: line,
-                        groupID: groupID,
-                        reason: "同一事务内出现重复约束签名。",
-                        suggestion: "使用不同的约束组或明确的 identifier。")
-        }
-        return resolved
-    }
-
-    private struct TargetResolution {
-        let reference: PTLayoutReference?
-        let secondAttribute: PTLayoutAttribute
-        let constant: CGFloat
-        let requiresMissingSuperview: Bool
-        let orphanGuide: Bool
-    }
-
-    private static func resolveTarget(_ draft: PTLayoutDraft,
-                                      owner: PTLayoutReference) -> TargetResolution? {
-        switch draft.target {
-        case .invalid:
-            return nil
-        case .superview:
-            guard let parent = owner.view?.superview ?? owner.guide?.owningView else {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: draft.first.attribute,
-                                        constant: draft.constant,
-                                        requiresMissingSuperview: true,
-                                        orphanGuide: false)
-            }
-            return TargetResolution(reference: PTLayoutReference(view: parent),
-                                    secondAttribute: draft.first.attribute,
-                                    constant: draft.constant,
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        case let .reference(reference):
-            guard reference.object != nil else { return nil }
-            guard reference.owningView != nil || reference.view != nil else {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: draft.first.attribute,
-                                        constant: draft.constant,
-                                        requiresMissingSuperview: false,
-                                        orphanGuide: true)
-            }
-            return TargetResolution(reference: reference,
-                                    secondAttribute: draft.first.attribute,
-                                    constant: draft.constant,
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        case let .anchor(anchor):
-            guard anchor.reference.object != nil else { return nil }
-            if anchor.reference.guide != nil && anchor.reference.owningView == nil {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: anchor.attribute,
-                                        constant: draft.constant,
-                                        requiresMissingSuperview: false,
-                                        orphanGuide: true)
-            }
-            return TargetResolution(reference: anchor.reference,
-                                    secondAttribute: anchor.attribute,
-                                    constant: draft.constant,
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        case let .number(value):
-            if isSize(draft.first.attribute) {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: draft.first.attribute,
-                                        constant: value + draft.constant,
-                                        requiresMissingSuperview: false,
-                                        orphanGuide: false)
-            }
-            guard let parent = owner.view?.superview ?? owner.guide?.owningView else {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: draft.first.attribute,
-                                        constant: value + draft.constant,
-                                        requiresMissingSuperview: true,
-                                        orphanGuide: false)
-            }
-            return TargetResolution(reference: PTLayoutReference(view: parent),
-                                    secondAttribute: draft.first.attribute,
-                                    constant: value + draft.constant,
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        case let .size(value):
-            guard isSize(draft.first.attribute) else { return nil }
-            let constant = draft.first.attribute == .width ? value.width : value.height
-            return TargetResolution(reference: nil,
-                                    secondAttribute: draft.first.attribute,
-                                    constant: constant + draft.constant,
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        case let .insets(value):
-            guard let parent = owner.view?.superview ?? owner.guide?.owningView else {
-                return TargetResolution(reference: nil,
-                                        secondAttribute: draft.first.attribute,
-                                        constant: signedInset(value, for: draft.first.attribute),
-                                        requiresMissingSuperview: true,
-                                        orphanGuide: false)
-            }
-            return TargetResolution(reference: PTLayoutReference(view: parent),
-                                    secondAttribute: draft.first.attribute,
-                                    constant: signedInset(value, for: draft.first.attribute),
-                                    requiresMissingSuperview: false,
-                                    orphanGuide: false)
-        }
-    }
-
-    private static func makeNative(draft: PTLayoutDraft,
-                                   first: PTLayoutReference,
-                                   second: PTLayoutReference?,
-                                   secondAttribute: PTLayoutAttribute,
-                                   constant: CGFloat) -> NSLayoutConstraint {
-        let native = NSLayoutConstraint(item: first.object as Any,
-                                         attribute: nativeAttribute(draft.first.attribute),
-                                         relatedBy: nativeRelation(draft.relation),
-                                         toItem: second?.object,
-                                         attribute: second.map { _ in nativeAttribute(secondAttribute) } ?? .notAnAttribute,
-                                         multiplier: draft.multiplier,
-                                         constant: constant)
-        native.priority = UILayoutPriority(rawValue: draft.priority)
-        return native
-    }
-
-    private static func makeNative(from resolved: Resolved,
-                                   priority: Float,
-                                   constant: CGFloat? = nil) -> NSLayoutConstraint {
-        let draft = resolved.draft
-        let native = NSLayoutConstraint(item: resolved.first.object as Any,
-                                         attribute: nativeAttribute(draft.first.attribute),
-                                         relatedBy: nativeRelation(draft.relation),
-                                         toItem: resolved.second?.object,
-                                         attribute: resolved.second.map { _ in nativeAttribute(resolved.secondAttribute) } ?? .notAnAttribute,
-                                         multiplier: draft.multiplier,
-                                         constant: constant ?? resolved.native.constant)
-        native.priority = UILayoutPriority(rawValue: priority)
-        native.identifier = draft.identifier
-        return native
-    }
-
-    private static func makeNative(entry: PTLayoutEntry,
-                                   priority: Float) -> NSLayoutConstraint {
-        let native = NSLayoutConstraint(item: entry.first.object as Any,
-                                         attribute: nativeAttribute(entry.firstAttribute),
-                                         relatedBy: nativeRelation(entry.relation),
-                                         toItem: entry.second?.object,
-                                         attribute: entry.second.map { _ in nativeAttribute(entry.secondAttribute) } ?? .notAnAttribute,
-                                         multiplier: entry.multiplier,
-                                         constant: entry.constant)
-        native.priority = UILayoutPriority(rawValue: priority)
-        native.identifier = entry.identifier
-        return native
-    }
-
-    private static func entry(from resolved: Resolved, handle: PTLayoutConstraint) -> PTLayoutEntry {
-        let entry = PTLayoutEntry(native: resolved.native,
-                                  signature: resolved.signature,
-                                  first: resolved.first,
-                                  second: resolved.second,
-                                  firstAttribute: resolved.draft.first.attribute,
-                                  secondAttribute: resolved.secondAttribute,
-                                  relation: resolved.draft.relation,
-                                  multiplier: resolved.draft.multiplier,
-                                  constant: resolved.native.constant,
-                                  priority: resolved.draft.priority,
-                                  identifier: resolved.draft.identifier)
-        entry.handle = handle
-        return entry
-    }
-
-    private static func findMatches(_ resolved: [Resolved],
-                                    store: PTLayoutConstraintStore) -> (entries: [PTLayoutEntry], failure: PTLayoutIssue?) {
-        var result: [PTLayoutEntry] = []
-        for item in resolved {
-            let signatureCandidates = store.allHandles().flatMap(\.entries).filter { $0.signature == item.signature }
-            let candidates = signatureCandidates.filter { $0.identifier == item.draft.identifier }
-            guard candidates.count == 1, let candidate = candidates.first else {
-                let code: PTLayoutIssueCode = candidates.isEmpty ? .updateNotFound : .ambiguousMatch
-                let issue = PTLayoutIssue(code: code,
-                                          owner: item.first.displayName,
-                                          anchor: item.draft.first.attribute.rawValue,
-                                          reason: candidates.isEmpty ? "没有找到相同签名和 identifier 的 PTLayout 约束。" : "找到多个相同签名和 identifier 的 PTLayout 约束。",
-                                          suggestion: candidates.isEmpty ? "使用 remakeConstraints 或明确调用 upsertConstraints。" : "使用 identifier 或命名约束组消除歧义。")
-                return ([], issue)
-            }
-            result.append(candidate)
-        }
-        return (result, nil)
-    }
-
-    private static func hasDuplicateSignatures(_ resolved: [Resolved]) -> Bool {
-        struct Key: Hashable {
-            let signature: PTLayoutSignature
-            let identifier: String?
-        }
-        var seen = Set<Key>()
-        for item in resolved where !seen.insert(Key(signature: item.signature,
-                                                    identifier: item.draft.identifier)).inserted { return true }
-        return false
-    }
-
-    private static func isValidAttributePair(first: PTLayoutAttribute,
-                                             second: PTLayoutAttribute,
-                                             hasSecond: Bool) -> Bool {
-        guard hasSecond else { return isSize(first) }
-        if isSize(first) || isSize(second) {
-            return isSize(first) && isSize(second)
-        }
-        if isBaseline(first) || isBaseline(second) {
-            return isBaseline(first) && isBaseline(second)
-        }
-        return isHorizontal(first) && isHorizontal(second)
-            || isVertical(first) && isVertical(second)
-    }
-
-    private static func isHorizontal(_ attribute: PTLayoutAttribute) -> Bool {
-        switch attribute {
-        case .leading, .trailing, .left, .right, .centerX: return true
-        default: return false
-        }
-    }
-
-    private static func isVertical(_ attribute: PTLayoutAttribute) -> Bool {
-        switch attribute {
-        case .top, .bottom, .centerY: return true
-        default: return false
-        }
-    }
-
-    private static func isBaseline(_ attribute: PTLayoutAttribute) -> Bool {
-        attribute == .firstBaseline || attribute == .lastBaseline
-    }
-
-    private static func prepareManagedViews(_ entries: [PTLayoutEntry]) {
-        guard PTLayoutConfiguration.autoresizingMaskPolicy == .automaticForManagedViews else { return }
-        var seen = Set<ObjectIdentifier>()
-        for entry in entries {
-            guard let view = entry.first.view,
-                  seen.insert(ObjectIdentifier(view)).inserted else { continue }
-            view.translatesAutoresizingMaskIntoConstraints = false
-        }
-    }
-
-    private static func fail(code: PTLayoutIssueCode,
-                             draft: PTLayoutDraft,
-                             owner: PTLayoutReference,
-                             fileID: String,
-                             line: UInt,
-                             groupID: String?,
-                             reason: String,
-                             suggestion: String) -> [Resolved]? {
-        let issue = PTLayoutIssue(code: code,
-                                  owner: owner.displayName,
-                                  anchor: draft.first.attribute.rawValue,
-                                  relatedTarget: targetName(draft.target),
-                                  fileID: fileID,
-                                  line: line,
-                                  groupID: groupID,
-                                  reason: reason,
-                                  suggestion: suggestion)
-        PTLayoutDiagnostics.report(issue, ownerView: owner.owningView)
-        return nil
-    }
-
-    private static func lastIssue(for owner: PTLayoutReference) -> PTLayoutIssue? {
-        owner.owningView.flatMap { PTLayoutDiagnostics.latest(for: $0) }
-    }
-
-    private static func targetName(_ target: PTLayoutTarget) -> String? {
-        switch target {
-        case .superview: return "superview"
-        case let .reference(reference): return reference.displayName
-        case let .anchor(anchor): return anchor.reference.displayName + "." + anchor.attribute.rawValue
-        case .number: return "constant"
-        case .size: return "size"
-        case .insets: return "insets"
-        case let .invalid(reason): return reason
-        }
-    }
-
-    private static func isSize(_ attribute: PTLayoutAttribute) -> Bool {
-        attribute == .width || attribute == .height
-    }
-
-    private static func nativeAttribute(_ attribute: PTLayoutAttribute) -> NSLayoutConstraint.Attribute {
-        switch attribute {
-        case .top: return .top
-        case .bottom: return .bottom
-        case .leading: return .leading
-        case .trailing: return .trailing
-        case .left: return .left
-        case .right: return .right
-        case .centerX: return .centerX
-        case .centerY: return .centerY
-        case .width: return .width
-        case .height: return .height
-        case .firstBaseline: return .firstBaseline
-        case .lastBaseline: return .lastBaseline
-        }
-    }
-
-    private static func nativeRelation(_ relation: PTLayoutRelation) -> NSLayoutConstraint.Relation {
-        switch relation {
-        case .equal: return .equal
-        case .lessThanOrEqual: return .lessThanOrEqual
-        case .greaterThanOrEqual: return .greaterThanOrEqual
-        }
-    }
-
-    private static func commonAncestor(_ lhs: UIView, _ rhs: UIView) -> UIView? {
-        var ancestors = Set<ObjectIdentifier>()
-        var current: UIView? = lhs
-        while let view = current {
-            ancestors.insert(ObjectIdentifier(view))
-            current = view.superview
-        }
-        current = rhs
-        while let view = current {
-            if ancestors.contains(ObjectIdentifier(view)) { return view }
-            current = view.superview
-        }
-        return nil
-    }
-
-    private static func hierarchyIsValid(first: PTLayoutReference,
-                                         second: PTLayoutReference?) -> Bool {
-        guard first.object != nil else { return false }
-        guard let second else { return true }
-        guard second.object != nil,
-              let firstView = first.owningView,
-              let secondView = second.owningView else { return false }
-        return commonAncestor(firstView, secondView) != nil
-    }
-}
-
-@MainActor
-private extension Array {
-    subscript(safe index: Int) -> Element? {
-        indices.contains(index) ? self[index] : nil
-    }
-}
 
 #endif

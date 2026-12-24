@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: 402216bd4881cb54a662143977c464064c604b92
-Source version: 6.0.0
-Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Source version: 6.0.1
+Source inputs digest: 2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a
 Generator version: 1
 Generator: Scripts/report_cache_inventory.rb
-Generated at: 2026-12-24T08:39:02Z
+Generated at: 2026-12-24T12:27:23Z
 -->
 
 # PTools 当前缓存盘点
@@ -158,7 +158,8 @@ Generated at: 2026-12-24T08:39:02Z
 | PooToolsSource/NetWork/NetworkSupport.swift:546 | disk or custom cache | NotificationCenter.default.post(name: NSNotification.Name("PTNetworkCacheFallback"), object: cache) |
 | PooToolsSource/NetWork/NetworkSupport.swift:552 | disk or custom cache | if response?.value(forHTTPHeaderField: "Cache-Control")?.lowercased().contains("no-store") == true { return } |
 | PooToolsSource/NetWork/NetworkSupport.swift:578 | disk or custom cache | guard let cacheControl = response?.value(forHTTPHeaderField: "Cache-Control") else { return fallback } |
-| PooToolsSource/NetWork/NetworkTypes.swift:233 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
+| PooToolsSource/NetWork/NetworkTypes.swift:190 | disk or custom cache | // English: Public, deterministic request identity for custom transports, cache adapters, |
+| PooToolsSource/NetWork/NetworkTypes.swift:266 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:161 | disk or custom cache | // MARK: - Cache Public |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:167 | disk or custom cache | // English: PDF rendering cache limits follow the repository cache contract. |
 | PooToolsSource/PDF/UIImage+PTpdfEX.swift:219 | disk or custom cache | // MARK: - Cache Private |

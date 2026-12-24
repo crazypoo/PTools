@@ -4,7 +4,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 @MainActor
@@ -52,7 +52,7 @@ public enum PTOverlaySceneResolver {
         // English: Reuse the canonical scene boundary instead of duplicating global scene discovery.
         // Español: Reutiliza el límite canónico de escenas en lugar de duplicar el descubrimiento global.
         // 中文：复用统一的场景边界，避免重复执行全局场景发现。
-        PTSceneContext.connectedWindowScenes()
+        PTUIKitSceneResolver.connectedWindowScenes()
             .filter {
                 $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive
             }

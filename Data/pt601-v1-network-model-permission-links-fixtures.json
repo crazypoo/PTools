@@ -1,0 +1,26 @@
+{
+  "schema": "PT601-V1-NetworkModelPermissionLinksFixture/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    { "id": "PT601-V1-069", "kind": "network-inventory", "input": "Network facade, NetworkCore, model bridge and transfer extensions", "expected": "One ownership map identifies legacy facade, headless transport, model decoding, cache, download and upload boundaries" },
+    { "id": "PT601-V1-070", "kind": "headless-transport-seam", "input": "PTNetworkExecutor with injected PTNetworkTransport", "expected": "Foundation-only transport can execute without UI ownership while the legacy facade remains the default" },
+    { "id": "PT601-V1-071", "kind": "request-identity", "input": "Equivalent JSON body, protected token and ignored nonce header", "expected": "Canonical identity is stable for semantically equivalent bodies and never drops protected credentials" },
+    { "id": "PT601-V1-072", "kind": "auth-retry", "input": "Authentication refresh coordinator and retry policy", "expected": "One refresh is shared and unsafe methods require an idempotency key before retry" },
+    { "id": "PT601-V1-073", "kind": "transfer-cache", "input": "Download, upload, cache and lifecycle extensions", "expected": "Existing transfer and cache policies remain outside the headless transport target and stale generations are rejected" },
+    { "id": "PT601-V1-074", "kind": "headless-import-graph", "input": "PToolsNetworkCore source boundary", "expected": "The headless graph has no UIKit or Alamofire ownership" },
+    { "id": "PT601-V1-075", "kind": "json-representation-boundary", "input": "PTJSONValue and PTCoreJSONValue", "expected": "Exact model numbers and legacy Core numeric behavior are selected explicitly" },
+    { "id": "PT601-V1-076", "kind": "model-bridge", "input": "PTNetworkJSONValueBridge encode/decode", "expected": "Network decoding callers use a named bridge rather than relying on same-named aliases" },
+    { "id": "PT601-V1-077", "kind": "legacy-model-branch-audit", "input": "Response decoder path selection", "expected": "Root/data/result/payload guessing is not reintroduced; unsupported paths report typed errors" },
+    { "id": "PT601-V1-078", "kind": "permission-ownership", "input": "PTPermissionCore and legacy PermissionCore compatibility layer", "expected": "The canonical permission implementation remains in PToolsPermissionCore with compatibility names only at the boundary" },
+    { "id": "PT601-V1-079", "kind": "permission-single-flight", "input": "Concurrent requestStatus calls", "expected": "Concurrent callers share one system request and all receive the same normalized result" },
+    { "id": "PT601-V1-080", "kind": "application-catalog", "input": "PTApplicationCatalog.all", "expected": "Built-in descriptors have a structural validation entry point" },
+    { "id": "PT601-V1-081", "kind": "url-scheme-policy", "input": "Scheme and fallback URL strings", "expected": "Scheme syntax and fallback URL scheme are checked without claiming device availability" },
+    { "id": "PT601-V1-082", "kind": "catalog-deduplication", "input": "Descriptor identifiers and deterministic paths", "expected": "Duplicate identifiers are reported and query items are sorted deterministically" },
+    { "id": "PT601-V1-083", "kind": "debug-aggregate-owner", "input": "PTDebugSessionOwnerLedger", "expected": "Shared debug collectors activate for the first owner and release for the last owner" },
+    { "id": "PT601-V1-084", "kind": "release-diagnostic-audit", "input": "PTStudioPrivacyGate and PTStudioDiagnosticAgent", "expected": "Diagnostics remain opt-in, redacted and unavailable to release builds" },
+    { "id": "PT601-V1-085", "kind": "ui-foundation-audit", "input": "PToolsUIFoundation and UIKit scene resolver", "expected": "UI foundation ownership remains a thin adapter and does not pull network/permission state into views" }
+  ]
+}

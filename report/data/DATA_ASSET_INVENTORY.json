@@ -201,6 +201,78 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-baseline.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-constraint-layout-fixtures.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-network-model-permission-links-fixtures.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-performance-fixtures.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-product-coverage.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-risk-inventory.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt601-v1-tree-picker-fixtures.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
@@ -2728,8 +2800,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-24T17:00:27+08:00",
+  "generated_at": "2026-12-24T17:15:13+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
-  "version": "6.0.0"
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "version": "6.0.1"
 }

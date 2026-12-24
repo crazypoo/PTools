@@ -8073,25 +8073,43 @@
     {
       "target": "PToolsApplicationLinks",
       "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
-      "line": 205,
-      "declaration": "public final class PTApplicationLinkRouter {"
-    },
-    {
-      "target": "PToolsApplicationLinks",
-      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
       "line": 206,
-      "declaration": "public let caller: any PTApplicationCaller"
-    },
-    {
-      "target": "PToolsApplicationLinks",
-      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
-      "line": 208,
-      "declaration": "public init(caller: any PTApplicationCaller) {"
+      "declaration": "public enum PTApplicationCatalogIssue: Sendable, Equatable, Hashable {"
     },
     {
       "target": "PToolsApplicationLinks",
       "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
       "line": 213,
+      "declaration": "public enum PTApplicationCatalogValidator {"
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+      "line": 214,
+      "declaration": "public static func validate(_ descriptors: [PTApplicationDescriptor]) -> [PTApplicationCatalogIssue] {"
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+      "line": 250,
+      "declaration": "public final class PTApplicationLinkRouter {"
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+      "line": 251,
+      "declaration": "public let caller: any PTApplicationCaller"
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+      "line": 253,
+      "declaration": "public init(caller: any PTApplicationCaller) {"
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+      "line": 258,
       "declaration": "public func open(_ request: PTApplicationLinkRequest, promptInstall: Bool = false) -> Bool {"
     },
     {
@@ -8547,409 +8565,409 @@
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 15,
+      "line": 16,
       "declaration": "public enum PTAudioSessionCategory: String, Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 23,
+      "line": 24,
       "declaration": "public struct PTAudioSessionConfiguration: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 24,
+      "line": 25,
       "declaration": "public let category: PTAudioSessionCategory"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 25,
+      "line": 26,
       "declaration": "public let mode: String"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 26,
+      "line": 27,
       "declaration": "public let options: UInt"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 28,
+      "line": 29,
       "declaration": "public init(category: PTAudioSessionCategory = .playback,"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 37,
+      "line": 38,
       "declaration": "public enum PTAudioEvent: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 44,
+      "line": 45,
       "declaration": "public struct PTAudioMeteringSnapshot: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 45,
+      "line": 46,
       "declaration": "public let averagePower: Float"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 46,
+      "line": 47,
       "declaration": "public let peakPower: Float"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 47,
+      "line": 48,
       "declaration": "public let normalizedLevel: Float"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 49,
+      "line": 50,
       "declaration": "public init(averagePower: Float, peakPower: Float, normalizedLevel: Float) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 56,
+      "line": 57,
       "declaration": "public struct PTAudioWaveform: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 57,
+      "line": 58,
       "declaration": "public let samples: [Float]"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 59,
+      "line": 60,
       "declaration": "public init(samples: [Float]) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 63,
+      "line": 64,
       "declaration": "public static func from(amplitudes: [Float], sampleCount: Int = 64) -> PTAudioWaveform {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 82,
+      "line": 83,
       "declaration": "public final class PTAudioSessionCoordinator: NSObject {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 83,
+      "line": 84,
       "declaration": "public static let shared = PTAudioSessionCoordinator()"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 98,
+      "line": 99,
       "declaration": "public func configure(_ configuration: PTAudioSessionConfiguration) throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 105,
+      "line": 106,
       "declaration": "public func activate() throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 109,
+      "line": 110,
       "declaration": "public func deactivate() throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 113,
+      "line": 114,
       "declaration": "public func events() -> AsyncStream<PTAudioEvent> {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 123,
+      "line": 124,
       "declaration": "public func currentOutputName() -> String? {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 198,
+      "line": 199,
       "declaration": "public final class PTAudioSessionCoordinator {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 199,
+      "line": 200,
       "declaration": "public static let shared = PTAudioSessionCoordinator()"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 202,
+      "line": 203,
       "declaration": "public init() {}"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 204,
+      "line": 205,
       "declaration": "public func configure(_ configuration: PTAudioSessionConfiguration) throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 208,
+      "line": 209,
       "declaration": "public func activate() throws {}"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 209,
+      "line": 210,
       "declaration": "public func deactivate() throws {}"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 210,
+      "line": 211,
       "declaration": "public func events() -> AsyncStream<PTAudioEvent> { AsyncStream { $0.finish() } }"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 211,
+      "line": 212,
       "declaration": "public func currentOutputName() -> String? { nil }"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 216,
+      "line": 217,
       "declaration": "public struct PTAudioRecordingConfiguration: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 217,
+      "line": 218,
       "declaration": "public let sampleRate: Double"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 218,
+      "line": 219,
       "declaration": "public let channels: Int"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 219,
+      "line": 220,
       "declaration": "public let quality: Int"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 220,
+      "line": 221,
       "declaration": "public let format: PTAudioRecordingFormat"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 221,
+      "line": 222,
       "declaration": "public let meteringEnabled: Bool"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 223,
+      "line": 224,
       "declaration": "public init(sampleRate: Double = 44_100,"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 236,
+      "line": 237,
       "declaration": "public enum PTAudioRecordingFormat: String, Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 243,
+      "line": 244,
       "declaration": "public final class PTAudioRecorder {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 250,
+      "line": 251,
       "declaration": "public init() {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 266,
+      "line": 267,
       "declaration": "public func record(to url: URL,"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 285,
+      "line": 286,
       "declaration": "public func pause() {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 291,
+      "line": 292,
       "declaration": "public func stop() -> URL? {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 303,
+      "line": 304,
       "declaration": "public func meteringSnapshot() -> PTAudioMeteringSnapshot? {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 315,
+      "line": 316,
       "declaration": "public func waveform(sampleCount: Int = 64) -> PTAudioWaveform {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 349,
+      "line": 350,
       "declaration": "public func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 359,
+      "line": 360,
       "declaration": "public func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 385,
+      "line": 386,
       "declaration": "public enum PTAudioPlaybackState: String, Codable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 392,
+      "line": 393,
       "declaration": "public struct PTAudioPlaybackSnapshot: Codable, Hashable, Sendable {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 393,
+      "line": 394,
       "declaration": "public let state: PTAudioPlaybackState"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 394,
+      "line": 395,
       "declaration": "public let currentTime: TimeInterval"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 395,
+      "line": 396,
       "declaration": "public let duration: TimeInterval"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 397,
+      "line": 398,
       "declaration": "public init(state: PTAudioPlaybackState,"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 407,
+      "line": 408,
       "declaration": "public final class PTAudioPlayer {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 413,
+      "line": 414,
       "declaration": "public init() {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 428,
+      "line": 429,
       "declaration": "public func load(fileURL: URL) throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 439,
+      "line": 440,
       "declaration": "public func load(data: Data) throws {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 450,
+      "line": 451,
       "declaration": "public func load(resource name: String,"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 460,
+      "line": 461,
       "declaration": "public func play() -> Bool {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 466,
+      "line": 467,
       "declaration": "public func pause() {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 471,
+      "line": 472,
       "declaration": "public func stop() {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 481,
+      "line": 482,
       "declaration": "public func seek(to time: TimeInterval) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 485,
+      "line": 486,
       "declaration": "public func snapshot() -> PTAudioPlaybackSnapshot {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 516,
+      "line": 517,
       "declaration": "public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 524,
+      "line": 525,
       "declaration": "public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 534,
+      "line": 535,
       "declaration": "public enum PTAudioPermission {"
     },
     {
       "target": "PToolsAudio",
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 535,
+      "line": 536,
       "declaration": "public static func requestMicrophoneAccess() async -> Bool {"
     },
     {
@@ -11529,787 +11547,787 @@
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 101,
+      "line": 105,
       "declaration": "public struct PTLayoutIssue: Error, Equatable, Sendable {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 102,
+      "line": 106,
       "declaration": "public let code: PTLayoutIssueCode"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 103,
-      "declaration": "public let owner: String"
-    },
-    {
-      "target": "PToolsConstraintLayout",
-      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 104,
-      "declaration": "public let anchor: String"
-    },
-    {
-      "target": "PToolsConstraintLayout",
-      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 105,
-      "declaration": "public let relatedTarget: String?"
-    },
-    {
-      "target": "PToolsConstraintLayout",
-      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 106,
-      "declaration": "public let fileID: String"
-    },
-    {
-      "target": "PToolsConstraintLayout",
-      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 107,
-      "declaration": "public let line: UInt"
+      "declaration": "public let owner: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 108,
-      "declaration": "public let function: String"
+      "declaration": "public let anchor: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 109,
-      "declaration": "public let groupID: String?"
+      "declaration": "public let relatedTarget: String?"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 110,
-      "declaration": "public let reason: String"
+      "declaration": "public let fileID: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 111,
-      "declaration": "public let suggestion: String"
+      "declaration": "public let line: UInt"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 112,
-      "declaration": "public let recovery: String"
+      "declaration": "public let function: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 113,
-      "declaration": "public let sourceType: String"
+      "declaration": "public let groupID: String?"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 114,
-      "declaration": "public let occurrenceCount: Int"
+      "declaration": "public let reason: String"
+    },
+    {
+      "target": "PToolsConstraintLayout",
+      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+      "line": 115,
+      "declaration": "public let suggestion: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
       "line": 116,
+      "declaration": "public let recovery: String"
+    },
+    {
+      "target": "PToolsConstraintLayout",
+      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+      "line": 117,
+      "declaration": "public let sourceType: String"
+    },
+    {
+      "target": "PToolsConstraintLayout",
+      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+      "line": 118,
+      "declaration": "public let occurrenceCount: Int"
+    },
+    {
+      "target": "PToolsConstraintLayout",
+      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+      "line": 120,
       "declaration": "public init(code: PTLayoutIssueCode,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 144,
+      "line": 148,
       "declaration": "public var message: String {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 150,
+      "line": 154,
       "declaration": "public struct PTLayoutChanges: Sendable {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 151,
+      "line": 155,
       "declaration": "public let count: Int"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 153,
+      "line": 157,
       "declaration": "public init(count: Int) {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 159,
+      "line": 163,
       "declaration": "public enum PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 163,
+      "line": 167,
       "declaration": "public var isSuccess: Bool {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 168,
+      "line": 172,
       "declaration": "public var issue: PTLayoutIssue? {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 173,
+      "line": 177,
       "declaration": "public var changeCount: Int {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 180,
+      "line": 184,
       "declaration": "public enum PTLayoutDiagnostics {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 181,
+      "line": 185,
       "declaration": "public static var mode: PTLayoutDiagnosticMode = .diagnostic"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 182,
+      "line": 186,
       "declaration": "public static var onFailure: (@MainActor (PTLayoutIssue) -> Void)?"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 190,
+      "line": 194,
       "declaration": "public static func latest(for view: UIView) -> PTLayoutIssue? {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 194,
+      "line": 198,
       "declaration": "public static func clear(for view: UIView) {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 277,
+      "line": 281,
       "declaration": "public struct PTLayoutAnchor {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 279,
+      "line": 283,
       "declaration": "public let attribute: PTLayoutAttribute"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 289,
+      "line": 293,
       "declaration": "public struct PTLayoutAnchorGroup {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 300,
+      "line": 304,
       "declaration": "public var top: PTLayoutAnchorGroup { appending(.top) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 301,
+      "line": 305,
       "declaration": "public var bottom: PTLayoutAnchorGroup { appending(.bottom) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 302,
+      "line": 306,
       "declaration": "public var leading: PTLayoutAnchorGroup { appending(.leading) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 303,
+      "line": 307,
       "declaration": "public var trailing: PTLayoutAnchorGroup { appending(.trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 304,
+      "line": 308,
       "declaration": "public var left: PTLayoutAnchorGroup { appending(.left) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 305,
+      "line": 309,
       "declaration": "public var right: PTLayoutAnchorGroup { appending(.right) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 306,
+      "line": 310,
       "declaration": "public var centerX: PTLayoutAnchorGroup { appending(.centerX) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 307,
+      "line": 311,
       "declaration": "public var centerY: PTLayoutAnchorGroup { appending(.centerY) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 308,
+      "line": 312,
       "declaration": "public var width: PTLayoutAnchorGroup { appending(.width) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 309,
+      "line": 313,
       "declaration": "public var height: PTLayoutAnchorGroup { appending(.height) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 310,
+      "line": 314,
       "declaration": "public var firstBaseline: PTLayoutAnchorGroup { appending(.firstBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 311,
+      "line": 315,
       "declaration": "public var lastBaseline: PTLayoutAnchorGroup { appending(.lastBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 506,
+      "line": 510,
       "declaration": "public struct PTLayoutNamespace {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 517,
+      "line": 521,
       "declaration": "public var top: PTLayoutAnchorGroup { group(.top) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 518,
+      "line": 522,
       "declaration": "public var bottom: PTLayoutAnchorGroup { group(.bottom) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 519,
+      "line": 523,
       "declaration": "public var leading: PTLayoutAnchorGroup { group(.leading) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 520,
+      "line": 524,
       "declaration": "public var trailing: PTLayoutAnchorGroup { group(.trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 521,
+      "line": 525,
       "declaration": "public var left: PTLayoutAnchorGroup { group(.left) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 522,
+      "line": 526,
       "declaration": "public var right: PTLayoutAnchorGroup { group(.right) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 523,
+      "line": 527,
       "declaration": "public var centerX: PTLayoutAnchorGroup { group(.centerX) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 524,
+      "line": 528,
       "declaration": "public var centerY: PTLayoutAnchorGroup { group(.centerY) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 525,
+      "line": 529,
       "declaration": "public var width: PTLayoutAnchorGroup { group(.width) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 526,
+      "line": 530,
       "declaration": "public var height: PTLayoutAnchorGroup { group(.height) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 527,
+      "line": 531,
       "declaration": "public var firstBaseline: PTLayoutAnchorGroup { group(.firstBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 528,
+      "line": 532,
       "declaration": "public var lastBaseline: PTLayoutAnchorGroup { group(.lastBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 529,
+      "line": 533,
       "declaration": "public var center: PTLayoutAnchorGroup { group(.centerX, .centerY) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 530,
+      "line": 534,
       "declaration": "public var size: PTLayoutAnchorGroup { group(.width, .height) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 531,
+      "line": 535,
       "declaration": "public var edges: PTLayoutAnchorGroup { group(.top, .leading, .bottom, .trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 532,
+      "line": 536,
       "declaration": "public var horizontalEdges: PTLayoutAnchorGroup { group(.leading, .trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 533,
+      "line": 537,
       "declaration": "public var verticalEdges: PTLayoutAnchorGroup { group(.top, .bottom) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 536,
+      "line": 540,
       "declaration": "public func makeConstraints(group: String? = nil,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 563,
+      "line": 586,
       "declaration": "public func prepareConstraints(file: StaticString = #fileID,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 580,
+      "line": 603,
       "declaration": "public func updateConstraints(file: StaticString = #fileID,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 587,
+      "line": 610,
       "declaration": "public func updateIfExists(file: StaticString = #fileID,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 594,
+      "line": 617,
       "declaration": "public func upsertConstraints(file: StaticString = #fileID,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 609,
+      "line": 631,
       "declaration": "public func remakeConstraints(group: String? = nil,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 649,
+      "line": 695,
       "declaration": "public func removeConstraints() {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 658,
+      "line": 704,
       "declaration": "public func activate(group: String, deactivating oldGroup: String? = nil) -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 676,
+      "line": 733,
       "declaration": "public func inspect() -> PTLayoutInspection {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 717,
+      "line": 774,
       "declaration": "public final class PTLayoutMaker {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 724,
+      "line": 781,
       "declaration": "public var top: PTLayoutAnchorGroup { transaction.group(.top) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 725,
+      "line": 782,
       "declaration": "public var bottom: PTLayoutAnchorGroup { transaction.group(.bottom) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 726,
+      "line": 783,
       "declaration": "public var leading: PTLayoutAnchorGroup { transaction.group(.leading) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 727,
+      "line": 784,
       "declaration": "public var trailing: PTLayoutAnchorGroup { transaction.group(.trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 728,
+      "line": 785,
       "declaration": "public var left: PTLayoutAnchorGroup { transaction.group(.left) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 729,
+      "line": 786,
       "declaration": "public var right: PTLayoutAnchorGroup { transaction.group(.right) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 730,
+      "line": 787,
       "declaration": "public var centerX: PTLayoutAnchorGroup { transaction.group(.centerX) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 731,
+      "line": 788,
       "declaration": "public var centerY: PTLayoutAnchorGroup { transaction.group(.centerY) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 732,
+      "line": 789,
       "declaration": "public var width: PTLayoutAnchorGroup { transaction.group(.width) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 733,
+      "line": 790,
       "declaration": "public var height: PTLayoutAnchorGroup { transaction.group(.height) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 734,
+      "line": 791,
       "declaration": "public var firstBaseline: PTLayoutAnchorGroup { transaction.group(.firstBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 735,
+      "line": 792,
       "declaration": "public var lastBaseline: PTLayoutAnchorGroup { transaction.group(.lastBaseline) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 736,
+      "line": 793,
       "declaration": "public var center: PTLayoutAnchorGroup { transaction.group(.centerX, .centerY) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 737,
+      "line": 794,
       "declaration": "public var size: PTLayoutAnchorGroup { transaction.group(.width, .height) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 738,
+      "line": 795,
       "declaration": "public var edges: PTLayoutAnchorGroup { transaction.group(.top, .leading, .bottom, .trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 739,
+      "line": 796,
       "declaration": "public var horizontalEdges: PTLayoutAnchorGroup { transaction.group(.leading, .trailing) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 740,
+      "line": 797,
       "declaration": "public var verticalEdges: PTLayoutAnchorGroup { transaction.group(.top, .bottom) }"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 743,
+      "line": 800,
       "declaration": "public func aspectRatio(_ ratio: CGFloat,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 753,
+      "line": 810,
       "declaration": "public func relativeWidth(to view: UIView,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 763,
+      "line": 820,
       "declaration": "public func relativeHeight(to view: UIView,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 774,
+      "line": 831,
       "declaration": "public final class PTLayoutRelationMaker {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 784,
+      "line": 841,
       "declaration": "public func offset(_ value: CGFloat) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 793,
+      "line": 850,
       "declaration": "public func inset(_ value: CGFloat) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 802,
+      "line": 859,
       "declaration": "public func inset(_ value: UIEdgeInsets) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 811,
+      "line": 868,
       "declaration": "public func directionalInset(_ value: NSDirectionalEdgeInsets) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 820,
+      "line": 877,
       "declaration": "public func multipliedBy(_ value: CGFloat) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 826,
+      "line": 883,
       "declaration": "public func dividedBy(_ value: CGFloat) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 832,
+      "line": 889,
       "declaration": "public func priority(_ value: PTLayoutPriority) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 838,
+      "line": 895,
       "declaration": "public func priority(_ value: UILayoutPriority) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 844,
+      "line": 901,
       "declaration": "public func priority(_ value: Float) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 850,
+      "line": 907,
       "declaration": "public func labeled(_ value: String) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 856,
+      "line": 913,
       "declaration": "public func labeled(_ value: PTLayoutID) -> Self {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 860,
+      "line": 917,
       "declaration": "public var constraint: PTLayoutConstraint {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 870,
+      "line": 927,
       "declaration": "public enum PTLayoutOperation {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 975,
+      "line": 1032,
       "declaration": "public final class PTLayoutConstraint {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 992,
+      "line": 1049,
       "declaration": "public var isActive: Bool {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 996,
+      "line": 1053,
       "declaration": "public var nativeConstraints: [NSLayoutConstraint] {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1000,
+      "line": 1057,
       "declaration": "public func activate() -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1004,
+      "line": 1061,
       "declaration": "public func deactivate() {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1010,
+      "line": 1067,
       "declaration": "public func update(offset: CGFloat) -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1015,
+      "line": 1072,
       "declaration": "public func update(inset: UIEdgeInsets) -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1020,
+      "line": 1077,
       "declaration": "public func update(priority: PTLayoutPriority) -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1045,
+      "line": 1102,
       "declaration": "public final class PTLayoutConstraintGroup {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1046,
+      "line": 1103,
       "declaration": "public let constraints: [PTLayoutConstraint]"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1055,
+      "line": 1112,
       "declaration": "public func activate() -> PTLayoutResult {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1059,
+      "line": 1116,
       "declaration": "public func deactivate() {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1063,
+      "line": 1120,
       "declaration": "public var isActive: Bool {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1120,
+      "line": 1177,
       "declaration": "public struct PTLayoutInspection {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1121,
+      "line": 1178,
       "declaration": "public let owner: String"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1122,
+      "line": 1179,
       "declaration": "public let constraints: [PTLayoutInspectionConstraint]"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1124,
+      "line": 1181,
       "declaration": "public init(owner: String, constraints: [PTLayoutInspectionConstraint]) {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1129,
+      "line": 1186,
       "declaration": "public func dumpConstraints() -> [[String: String]] {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1145,
+      "line": 1202,
       "declaration": "public struct PTLayoutInspectionConstraint {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1146,
+      "line": 1203,
       "declaration": "public let identifier: String?"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1147,
+      "line": 1204,
       "declaration": "public let firstAttribute: PTLayoutAttribute"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1148,
+      "line": 1205,
       "declaration": "public let secondAttribute: PTLayoutAttribute"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1149,
+      "line": 1206,
       "declaration": "public let relation: PTLayoutRelation"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1150,
+      "line": 1207,
       "declaration": "public let constant: CGFloat"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1151,
+      "line": 1208,
       "declaration": "public let priority: Float"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
-      "line": 1152,
+      "line": 1209,
       "declaration": "public let isActive: Bool"
     },
     {
@@ -12351,19 +12369,19 @@
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
-      "line": 80,
+      "line": 84,
       "declaration": "public func equalSizes(file: StaticString = #fileID,"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
-      "line": 155,
+      "line": 219,
       "declaration": "public enum PTLayoutAnimation {"
     },
     {
       "target": "PToolsConstraintLayout",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
-      "line": 156,
+      "line": 220,
       "declaration": "public static func perform(duration: TimeInterval,"
     },
     {
@@ -14267,6 +14285,132 @@
       "path": "PooToolsSource/PToolsCore/PTPaginationMachine.swift",
       "line": 97,
       "declaration": "public func isCurrent(_ token: PTPaginationRequestToken) -> Bool {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 12,
+      "declaration": "public struct PTPerformanceSampleSet: Codable, Equatable, Sendable {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 13,
+      "declaration": "public let name: String"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 14,
+      "declaration": "public let samples: [Double]"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 16,
+      "declaration": "public init(name: String, samples: [Double]) {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 21,
+      "declaration": "public var median: Double? {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 25,
+      "declaration": "public var p95: Double? {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 29,
+      "declaration": "public var count: Int { samples.count }"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 31,
+      "declaration": "public func percentile(_ value: Double) -> Double? {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 44,
+      "declaration": "public struct PTPerformanceRegressionPolicy: Codable, Equatable, Sendable {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 45,
+      "declaration": "public let maximumMedianIncreaseRatio: Double"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 46,
+      "declaration": "public let maximumP95IncreaseRatio: Double"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 47,
+      "declaration": "public let maximumAbsoluteIncrease: Double?"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 49,
+      "declaration": "public init(maximumMedianIncreaseRatio: Double = 0.10,"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 67,
+      "declaration": "public struct PTPerformanceComparisonResult: Equatable, Sendable {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 68,
+      "declaration": "public enum Status: String, Codable, Sendable {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 74,
+      "declaration": "public let status: Status"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 75,
+      "declaration": "public let reasons: [String]"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 77,
+      "declaration": "public init(status: Status, reasons: [String] = []) {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 82,
+      "declaration": "public var rollbackRecommended: Bool { status == .regression }"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 85,
+      "declaration": "public enum PTPerformanceComparator {"
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+      "line": 86,
+      "declaration": "public static func compare("
     },
     {
       "target": "PToolsCore",
@@ -24741,37 +24885,37 @@
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 403,
+      "line": 438,
       "declaration": "public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 404,
+      "line": 439,
       "declaration": "public let name: String"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 405,
+      "line": 440,
       "declaration": "public let path: String"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 406,
+      "line": 441,
       "declaration": "public let isDirectory: Bool"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 407,
+      "line": 442,
       "declaration": "public let byteCount: Int64"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 409,
+      "line": 444,
       "declaration": "public init(name: String, path: String, isDirectory: Bool, byteCount: Int64) {"
     },
     {
@@ -30999,55 +31143,85 @@
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 53,
-      "declaration": "public enum PTNetworkDecoderKind: String, Sendable, Codable {"
+      "line": 59,
+      "declaration": "public enum PTNetworkJSONValueBridge {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 58,
-      "declaration": "public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable {"
+      "line": 60,
+      "declaration": "public static func decodeExact("
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 67,
-      "declaration": "public var errorDescription: String? {"
+      "line": 70,
+      "declaration": "public static func decodeCore(_ data: Data) throws -> PTCoreJSONValue {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 82,
-      "declaration": "public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable {"
+      "line": 74,
+      "declaration": "public static func encodeExact(_ value: PTJSONValue) throws -> Data {"
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+      "line": 78,
+      "declaration": "public static func encodeCore(_ value: PTCoreJSONValue) throws -> Data {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
       "line": 83,
-      "declaration": "public let kind: PTNetworkDecoderKind"
+      "declaration": "public enum PTNetworkDecoderKind: String, Sendable, Codable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 86,
-      "declaration": "public init(kind: PTNetworkDecoderKind,"
+      "line": 88,
+      "declaration": "public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 92,
-      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
+      "line": 97,
+      "declaration": "public var errorDescription: String? {"
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+      "line": 112,
+      "declaration": "public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
       "line": 113,
+      "declaration": "public let kind: PTNetworkDecoderKind"
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+      "line": 116,
+      "declaration": "public init(kind: PTNetworkDecoderKind,"
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+      "line": 122,
+      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+      "line": 143,
       "declaration": "public static func ptModel<T: Decodable & Sendable>(_ type: T.Type,"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 144,
+      "line": 174,
       "declaration": "public static func codable<T: Decodable & Sendable>(_ type: T.Type) -> PTNetworkResponseDecoder<T> {"
     },
     {
@@ -33621,67 +33795,67 @@
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 244,
+      "line": 252,
       "declaration": "public static func status(for kind: Kind) -> Status {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 248,
+      "line": 256,
       "declaration": "public init() {}"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 253,
+      "line": 261,
       "declaration": "open func request(completion: @escaping PTActionTask) {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 257,
+      "line": 265,
       "declaration": "public func currentStatus() -> Status { status }"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 259,
+      "line": 267,
       "declaration": "public nonisolated static func completeRequest(_ completion: @escaping @MainActor @Sendable () -> Void) {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 268,
+      "line": 276,
       "declaration": "public nonisolated static func makeCompletionOnce(_ completion: @escaping PTActionTask) -> PTActionTask {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 281,
+      "line": 289,
       "declaration": "public func requestStatus() async -> Status {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 310,
+      "line": 337,
       "declaration": "public func requestAuthorizationState() async -> PTPermissionAuthorizationState {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 316,
+      "line": 343,
       "declaration": "public func request() async -> PTPermissionResult {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 326,
+      "line": 353,
       "declaration": "open func openSettingPage() {"
     },
     {
       "target": "PToolsPermissionCore",
       "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
-      "line": 331,
+      "line": 358,
       "declaration": "open func openSettings() {"
     },
     {
@@ -39989,6 +40163,24 @@
       "path": "PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift",
       "line": 216,
       "declaration": "public func distributeSudokuViews(fixedLineSpacing: CGFloat,"
+    },
+    {
+      "target": "PToolsUIFoundation",
+      "path": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+      "line": 14,
+      "declaration": "public enum PTUIKitSceneResolver {"
+    },
+    {
+      "target": "PToolsUIFoundation",
+      "path": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+      "line": 17,
+      "declaration": "public static func connectedWindowScenes() -> [UIWindowScene] {"
+    },
+    {
+      "target": "PToolsUIFoundation",
+      "path": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+      "line": 33,
+      "declaration": "public static func activeWindow(in scene: UIWindowScene? = nil) -> UIWindow? {"
     },
     {
       "target": "PToolsVariantCore",
@@ -46863,55 +47055,55 @@
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 566,
+      "line": 567,
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 569,
+      "line": 570,
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?, previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?, resolvedSettings: AVCaptureResolvedPhotoSettings, bracketSettings: AVCaptureBracketedStillImageSettings?, error: Error?) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 572,
+      "line": 573,
       "declaration": "public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 585,
+      "line": 586,
       "declaration": "public func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection]) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 609,
+      "line": 610,
       "declaration": "public func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 718,
+      "line": 719,
       "declaration": "public func saveVideoToAlbum() {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 752,
+      "line": 753,
       "declaration": "public func resetCameraView() {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 833,
+      "line": 834,
       "declaration": "public func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "line": 845,
+      "line": 846,
       "declaration": "public func preview(_ collector: C7Collector, fliter image: C7Image) {"
     },
     {
@@ -46929,14 +47121,20 @@
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
-      "line": 39,
+      "line": 34,
       "declaration": "public func play() {"
     },
     {
       "target": "PooToolsHarbethKit",
       "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
-      "line": 44,
+      "line": 45,
       "declaration": "public func pause() {"
+    },
+    {
+      "target": "PooToolsHarbethKit",
+      "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+      "line": 53,
+      "declaration": "public func stop() {"
     },
     {
       "target": "PooToolsHarbethKit",
@@ -56139,235 +56337,289 @@
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 190,
-      "declaration": "public struct RequestKey: Hashable, Sendable {"
+      "line": 195,
+      "declaration": "public struct PTNetworkRequestIdentity: Sendable, Hashable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 215,
-      "declaration": "public struct PTNetworkConfig: Sendable {"
+      "line": 196,
+      "declaration": "public let namespace: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 216,
-      "declaration": "public var requestTimeout: TimeInterval = 20"
+      "line": 197,
+      "declaration": "public let url: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 217,
-      "declaration": "public var downloadRequestTimeout: TimeInterval = 5"
+      "line": 198,
+      "declaration": "public let method: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 218,
-      "declaration": "public var resourceTimeout: TimeInterval = 3600"
+      "line": 199,
+      "declaration": "public let bodyIdentity: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 220,
-      "declaration": "public var serverAddress: String = \"\""
+      "line": 200,
+      "declaration": "public let headersIdentity: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 221,
-      "declaration": "public var serverAddress_dev: String = \"\""
+      "line": 201,
+      "declaration": "public let responseType: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 222,
-      "declaration": "public var socketAddress: String = \"\""
+      "line": 203,
+      "declaration": "public init(request: URLRequest,"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 223,
-      "declaration": "public var socketAddress_dev: String = \"\""
+      "line": 219,
+      "declaration": "public var canonicalRepresentation: String {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 225,
-      "declaration": "public var userToken: String = \"\""
+      "declaration": "public struct RequestKey: Hashable, Sendable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 226,
-      "declaration": "public var retryTimes: Int = 3"
+      "line": 248,
+      "declaration": "public struct PTNetworkConfig: Sendable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 227,
-      "declaration": "public var retryDelay: TimeInterval = 1.5"
+      "line": 249,
+      "declaration": "public var requestTimeout: TimeInterval = 20"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 228,
-      "declaration": "public var retryAPIStatusCode: Int = 502"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 230,
-      "declaration": "public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 231,
-      "declaration": "public var networkCacheExpiration: String = \"600\""
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 232,
-      "declaration": "public var networkDedupOption: PTNetworkDedupPolicy = .custom(\"auto\")"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 236,
-      "declaration": "public var requestIdentityIgnoredHeaders: Set<String> = []"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 238,
-      "declaration": "public var maxDiskSize: Int64 = 100 * 1024 * 1024"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 239,
-      "declaration": "public var cleanThreshold: Double = 0.7"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 240,
-      "declaration": "public var cleanCachePreSec: TimeInterval = 60"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 241,
-      "declaration": "public var logMaxCount: Double = 3000"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 243,
-      "declaration": "public var waitsForConnectivity: Bool = true"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 245,
-      "declaration": "public init() {}"
+      "line": 250,
+      "declaration": "public var downloadRequestTimeout: TimeInterval = 5"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 251,
-      "declaration": "public struct PTNetworkRequestEnvironment: Sendable {"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 252,
-      "declaration": "public let serverAddress: String"
+      "declaration": "public var resourceTimeout: TimeInterval = 3600"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 253,
-      "declaration": "public let socketAddress: String"
+      "declaration": "public var serverAddress: String = \"\""
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 254,
-      "declaration": "public let userToken: String"
+      "declaration": "public var serverAddress_dev: String = \"\""
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 255,
-      "declaration": "public let requestTimeout: TimeInterval"
+      "declaration": "public var socketAddress: String = \"\""
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 256,
-      "declaration": "public let downloadRequestTimeout: TimeInterval"
-    },
-    {
-      "target": "PooToolsNetwork",
-      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 257,
-      "declaration": "public let resourceTimeout: TimeInterval"
+      "declaration": "public var socketAddress_dev: String = \"\""
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 258,
-      "declaration": "public let cachePolicy: PTNetworkCachePolicy"
+      "declaration": "public var userToken: String = \"\""
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 259,
-      "declaration": "public let cacheExpiration: String"
+      "declaration": "public var retryTimes: Int = 3"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 260,
-      "declaration": "public let dedupPolicy: PTNetworkDedupPolicy"
+      "declaration": "public var retryDelay: TimeInterval = 1.5"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 261,
-      "declaration": "public let waitsForConnectivity: Bool"
+      "declaration": "public var retryAPIStatusCode: Int = 502"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 263,
-      "declaration": "public init(configuration: PTNetworkConfig) {"
+      "declaration": "public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 280,
-      "declaration": "public typealias PTNetworkConfiguration = PTNetworkConfig"
+      "line": 264,
+      "declaration": "public var networkCacheExpiration: String = \"600\""
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 265,
+      "declaration": "public var networkDedupOption: PTNetworkDedupPolicy = .custom(\"auto\")"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 269,
+      "declaration": "public var requestIdentityIgnoredHeaders: Set<String> = []"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 271,
+      "declaration": "public var maxDiskSize: Int64 = 100 * 1024 * 1024"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 272,
+      "declaration": "public var cleanThreshold: Double = 0.7"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 273,
+      "declaration": "public var cleanCachePreSec: TimeInterval = 60"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 274,
+      "declaration": "public var logMaxCount: Double = 3000"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 276,
+      "declaration": "public var waitsForConnectivity: Bool = true"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 278,
+      "declaration": "public init() {}"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 284,
+      "declaration": "public struct PTNetworkRequestEnvironment: Sendable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 285,
-      "declaration": "public actor RequestDeduplicator {"
+      "declaration": "public let serverAddress: String"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
       "line": 286,
+      "declaration": "public let socketAddress: String"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 287,
+      "declaration": "public let userToken: String"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 288,
+      "declaration": "public let requestTimeout: TimeInterval"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 289,
+      "declaration": "public let downloadRequestTimeout: TimeInterval"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 290,
+      "declaration": "public let resourceTimeout: TimeInterval"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 291,
+      "declaration": "public let cachePolicy: PTNetworkCachePolicy"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 292,
+      "declaration": "public let cacheExpiration: String"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 293,
+      "declaration": "public let dedupPolicy: PTNetworkDedupPolicy"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 294,
+      "declaration": "public let waitsForConnectivity: Bool"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 296,
+      "declaration": "public init(configuration: PTNetworkConfig) {"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 313,
+      "declaration": "public typealias PTNetworkConfiguration = PTNetworkConfig"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 318,
+      "declaration": "public actor RequestDeduplicator {"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 319,
       "declaration": "public static let shared = RequestDeduplicator()"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 301,
+      "line": 334,
       "declaration": "public func execute<T: Sendable>("
     },
     {
@@ -56637,19 +56889,25 @@
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
-      "line": 217,
+      "line": 226,
+      "declaration": "public init(network: Network = .share,"
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+      "line": 232,
       "declaration": "public init(network: Network = .share) {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
-      "line": 221,
+      "line": 237,
       "declaration": "public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
-      "line": 250,
+      "line": 281,
       "declaration": "public func execute<Output: Sendable>(_ request: PTNetworkRequest,"
     },
     {
@@ -60598,480 +60856,588 @@
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 86,
+      "declaration": "public enum PTTreePickerTextOverflowPolicy: String, Sendable {"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 95,
       "declaration": "public enum PTDatePickerConfigurationError: Error, Sendable, Equatable {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 92,
+      "line": 101,
       "declaration": "public struct PTPickerStyle: Sendable {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 96,
+      "line": 105,
       "declaration": "public var toolbarBackgroundColor: UIColor = .secondarySystemBackground"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 98,
+      "line": 107,
       "declaration": "public var containerBackgroundColor: UIColor = .clear"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 101,
+      "line": 110,
       "declaration": "public var cancelText: String = \"取消\""
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 102,
+      "line": 111,
       "declaration": "public var cancelTextColor: UIColor = .systemGray"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 103,
+      "line": 112,
       "declaration": "public var cancelTextFont: UIFont = .systemFont(ofSize: 16)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 106,
+      "line": 115,
       "declaration": "public var confirmText: String = \"確認\""
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 107,
+      "line": 116,
       "declaration": "public var confirmTextColor: UIColor = .systemBlue"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 108,
+      "line": 117,
       "declaration": "public var confirmTextFont: UIFont = .systemFont(ofSize: 16)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 111,
+      "line": 120,
       "declaration": "public var titleTextColor: UIColor = .label"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 112,
+      "line": 121,
       "declaration": "public var titleTextFont: UIFont = .systemFont(ofSize: 16, weight: .medium)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 115,
+      "line": 124,
       "declaration": "public var pickerTextColor: UIColor = .label"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 116,
+      "line": 125,
       "declaration": "public var pickerTextFont: UIFont = .systemFont(ofSize: 16, weight: .medium)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 117,
+      "line": 126,
       "declaration": "public var pickerRowHeight: CGFloat = 44.0"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 119,
-      "declaration": "public var pickerBackgroundColor: UIColor = .systemBackground"
-    },
-    {
-      "target": "PooToolsPicker",
-      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 124,
-      "declaration": "public var visualStyle: PTVisualStyle = .automatic"
-    },
-    {
-      "target": "PooToolsPicker",
-      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 126,
-      "declaration": "public var toolBarTopBottomSpacing:CGFloat = 2.5"
-    },
-    {
-      "target": "PooToolsPicker",
-      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 128,
-      "declaration": "public var containerCornerRaidus:CGFloat = 16"
-    },
-    {
-      "target": "PooToolsPicker",
-      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 129,
-      "declaration": "public var pickerContainerCornerRaidus:CGFloat = 16"
+      "line": 131,
+      "declaration": "public var treePickerTextOverflowPolicy: PTTreePickerTextOverflowPolicy = .wrapThenExpand"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 132,
-      "declaration": "public static var shared = PTPickerStyle()"
+      "declaration": "public var treePickerMaximumLines: Int = 3"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 133,
+      "declaration": "public var treePickerMinimumReadableFontScale: CGFloat = 0.86"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 134,
-      "declaration": "public init() {}"
+      "declaration": "public var treePickerHorizontalInset: CGFloat = 4"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 135,
+      "declaration": "public var treePickerColumnSpacing: CGFloat = 4"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 136,
+      "declaration": "public var treePickerMinimumColumnWidth: CGFloat = 48"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 137,
+      "declaration": "public var treePickerTextHorizontalPadding: CGFloat = 6"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 138,
-      "declaration": "open class PTBasePickerView: UIView {"
+      "declaration": "public var treePickerTextVerticalPadding: CGFloat = 4"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 139,
+      "declaration": "public var treePickerMetricSampleLimit: Int = 12"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 140,
+      "declaration": "public var treePickerMaximumDepth: Int = 64"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 141,
-      "declaration": "public let backgroundView = UIView()"
+      "declaration": "public var treePickerMaximumRowHeight: CGFloat = 96"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 143,
-      "declaration": "public let containerView = UIView()"
+      "line": 142,
+      "declaration": "public var treePickerFullNameButtonTitle: String = NSLocalizedString("
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 145,
-      "declaration": "public let toolbarView = UIView()"
-    },
-    {
-      "target": "PooToolsPicker",
-      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 147,
-      "declaration": "public let pickerContainer = UIView()"
+      "line": 146,
+      "declaration": "public var treePickerFullNameAlertTitle: String = NSLocalizedString("
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
       "line": 150,
+      "declaration": "public var treePickerCloseButtonTitle: String = NSLocalizedString("
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 155,
+      "declaration": "public var pickerBackgroundColor: UIColor = .systemBackground"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 160,
+      "declaration": "public var visualStyle: PTVisualStyle = .automatic"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 162,
+      "declaration": "public var toolBarTopBottomSpacing:CGFloat = 2.5"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 164,
+      "declaration": "public var containerCornerRaidus:CGFloat = 16"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 165,
+      "declaration": "public var pickerContainerCornerRaidus:CGFloat = 16"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 168,
+      "declaration": "public static var shared = PTPickerStyle()"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 170,
+      "declaration": "public init() {}"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 174,
+      "declaration": "open class PTBasePickerView: UIView {"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 177,
+      "declaration": "public let backgroundView = UIView()"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 179,
+      "declaration": "public let containerView = UIView()"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 181,
+      "declaration": "public let toolbarView = UIView()"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 183,
+      "declaration": "public let pickerContainer = UIView()"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 186,
       "declaration": "public let titleLabel = UIButton(type: .custom)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 151,
+      "line": 187,
       "declaration": "public let cancelButton = UIButton(type: .custom)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 152,
+      "line": 188,
       "declaration": "public let confirmButton = UIButton(type: .custom)"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 172,
+      "line": 208,
       "declaration": "public var showsToolbarWhenEmbedded = false {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 188,
+      "line": 224,
       "declaration": "public var onCancel: (@MainActor @Sendable () -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 190,
+      "line": 226,
       "declaration": "public var pickerStyle: PTPickerStyle = PTPickerStyle.shared {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 196,
+      "line": 232,
       "declaration": "public init(style: PTPickerStyle? = nil) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 334,
+      "line": 370,
       "declaration": "public func resetTitleLabelwidth() {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 454,
+      "line": 429,
+      "declaration": "open func pickerStyleDidChange() {}"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 496,
       "declaration": "open var canConfirm: Bool { true }"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 464,
+      "line": 506,
       "declaration": "public func show() {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 473,
+      "line": 515,
       "declaration": "public func show(in hostView: UIView, animated: Bool = true) -> Bool {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 517,
+      "line": 559,
       "declaration": "public func dismiss(animated: Bool) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 549,
+      "line": 591,
       "declaration": "public class PTStringPickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerViewDataSource {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 557,
+      "line": 599,
       "declaration": "public var onSelectionChanged: (@MainActor @Sendable ([PTPickerResult]) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 559,
+      "line": 601,
       "declaration": "public var singleResultBlock: ((_ result: PTPickerResult) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 560,
+      "line": 602,
       "declaration": "public var multiResultBlock: ((_ results: [PTPickerResult]) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 571,
+      "line": 613,
       "declaration": "public var selectedIndex: Int { selectedRows.first ?? -1 }"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 573,
+      "line": 615,
       "declaration": "public var selectedIndices: [Int] { selectedRows }"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 575,
+      "line": 617,
       "declaration": "public var currentResults: [PTPickerResult] {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 611,
+      "line": 653,
       "declaration": "public func configure(title: String, data: [PTPickerStringModel], defaultIndex: Int = 0) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 618,
+      "line": 660,
       "declaration": "public func configure(title: String, multiData: [[PTPickerStringModel]], defaultIndices: [Int]? = nil) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 632,
+      "line": 674,
       "declaration": "public func show(title: String, data: [PTPickerStringModel], defaultIndex: Int = 0, completion: @escaping (PTPickerResult) -> Void) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 638,
+      "line": 680,
       "declaration": "public func show(title: String, multiData: [[PTPickerStringModel]], defaultIndices: [Int]? = nil, completion: @escaping ([PTPickerResult]) -> Void) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 647,
+      "line": 689,
       "declaration": "public func selectRow(_ row: Int, inComponent component: Int, animated: Bool = false, notifySelectionChanged: Bool = true) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 687,
+      "line": 729,
       "declaration": "public func numberOfComponents(in pickerView: UIPickerView) -> Int { dataSource.count }"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 689,
+      "line": 731,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 693,
+      "line": 735,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 697,
+      "line": 739,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 704,
+      "line": 746,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 716,
+      "line": 758,
       "declaration": "public class PTDatePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerViewDataSource {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 762,
+      "line": 804,
       "declaration": "public var onSelectionChanged: (@MainActor @Sendable (Date, String) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 770,
+      "line": 812,
       "declaration": "public var currentSelectedDate: Date? {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 774,
+      "line": 816,
       "declaration": "public var resultBlock: ((_ date: Date, _ dateString: String) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 826,
+      "line": 868,
       "declaration": "public func configure(title: String,"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 857,
+      "line": 899,
       "declaration": "public func show(title: String,"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1114,
+      "line": 1156,
       "declaration": "public func numberOfComponents(in pickerView: UIPickerView) -> Int {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1118,
+      "line": 1160,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1133,
+      "line": 1175,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1137,
+      "line": 1179,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1157,
+      "line": 1199,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1207,
+      "line": 1301,
       "declaration": "public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerViewDataSource {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1218,
+      "line": 1319,
       "declaration": "public var selectedIndices: [Int] { selectedRows }"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1221,
+      "line": 1322,
       "declaration": "public var currentResults: [PTPickerResult] {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1231,
+      "line": 1332,
       "declaration": "public var resultBlock: ((_ results: [PTPickerResult]) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1236,
+      "line": 1337,
+      "declaration": "public var onFullNameRequested: (@MainActor @Sendable (String) -> Void)?"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1342,
       "declaration": "public var onSelectionChanged: (@MainActor @Sendable ([PTPickerResult]) -> Void)?"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1277,
+      "line": 1412,
       "declaration": "public func configure(title: String, treeData: [PTTreePickerModel], defaultIndices: [Int]? = nil) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1287,
+      "line": 1424,
       "declaration": "public func show(title: String, treeData: [PTTreePickerModel], defaultIndices: [Int]? = nil, completion: @escaping ([PTPickerResult]) -> Void) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1296,
+      "line": 1433,
       "declaration": "public func selectRow(_ row: Int, inComponent component: Int, animated: Bool = false, notifySelectionChanged: Bool = true) {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1377,
+      "line": 1666,
       "declaration": "public func numberOfComponents(in pickerView: UIPickerView) -> Int {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1381,
+      "line": 1670,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1385,
+      "line": 1674,
+      "declaration": "public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {"
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1682,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1389,
+      "line": 1687,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {"
     },
     {
       "target": "PooToolsPicker",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1396,
+      "line": 1698,
       "declaration": "public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {"
     },
     {
@@ -83505,163 +83871,163 @@
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 24,
+      "line": 27,
       "declaration": "public enum PTSceneContext {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 28,
+      "line": 31,
       "declaration": "public struct Scope: Hashable, Sendable {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 29,
+      "line": 32,
       "declaration": "public let persistentIdentifier: String"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 31,
+      "line": 34,
       "declaration": "public init(persistentIdentifier: String) {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 74,
+      "line": 81,
       "declaration": "public static func connectedWindowScenes() -> [UIWindowScene] {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 90,
+      "line": 101,
       "declaration": "public static func windows(in scene: UIWindowScene) -> [UIWindow] {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 94,
+      "line": 105,
       "declaration": "public static func activeWindow(in scene: UIWindowScene? = nil) -> UIWindow? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 101,
+      "line": 112,
       "declaration": "public static func windowScene(for view: UIView?) -> UIWindowScene? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 108,
+      "line": 119,
       "declaration": "public static func windowScene(for viewController: UIViewController?) -> UIWindowScene? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 124,
+      "line": 135,
       "declaration": "public static func window(for view: UIView?) -> UIWindow? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 134,
+      "line": 145,
       "declaration": "public static func window(for viewController: UIViewController?) -> UIWindow? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 154,
+      "line": 165,
       "declaration": "public static func rootViewController(in scene: UIWindowScene? = nil) -> UIViewController? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 158,
+      "line": 169,
       "declaration": "public static func currentViewController(in scene: UIWindowScene? = nil) -> UIViewController? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 165,
+      "line": 176,
       "declaration": "public static func scope(for scene: UIWindowScene?) -> Scope? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 175,
+      "line": 186,
       "declaration": "public protocol PTSceneContextProviding {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 185,
+      "line": 196,
       "declaration": "public struct PTDefaultSceneContextProvider: PTSceneContextProviding {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 186,
+      "line": 197,
       "declaration": "public init() {}"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 188,
+      "line": 199,
       "declaration": "public func activeWindow(in scene: UIWindowScene? = nil) -> UIWindow? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 192,
+      "line": 203,
       "declaration": "public func rootViewController(in scene: UIWindowScene? = nil) -> UIViewController? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 196,
+      "line": 207,
       "declaration": "public func currentViewController(in scene: UIWindowScene? = nil) -> UIViewController? {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 205,
+      "line": 216,
       "declaration": "public enum PTMainActorBridge {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 207,
+      "line": 218,
       "declaration": "public static func perform(_ operation: @escaping @MainActor @Sendable () -> Void) -> Task<Void, Never> {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 215,
+      "line": 226,
       "declaration": "public static func after(_ delay: TimeInterval,"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 243,
+      "line": 254,
       "declaration": "public final class PTMemoryWarningCoordinator: NSObject {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 244,
+      "line": 255,
       "declaration": "public static let shared = PTMemoryWarningCoordinator()"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 264,
+      "line": 275,
       "declaration": "public func register(_ handler: @escaping @MainActor () -> Void) -> UUID {"
     },
     {
       "target": "ptools",
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 270,
+      "line": 281,
       "declaration": "public func unregister(_ token: UUID) {"
     },
     {

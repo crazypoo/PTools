@@ -1,14 +1,14 @@
-# SwiftPM one-pass audit 6.0.0
+# SwiftPM one-pass audit 6.0.1
 
-- source revision: 402216bd4881cb54a662143977c464064c604b92
-- source inputs digest: 95ddea559218dd0dd6177af12320a49752eb535fd204d16c32151c1472c1b667
+- source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+- source inputs digest: 9cf5a077539e9eee89b789cb21747f26f3aba491a94b09acddc663c2644c3fce
 - working tree: DIRTY
 - live manifest provenance: report/spm/onepass/manifest.provenance.json
 
 - manifest: 0
 - package description: 0
 - target graph: 0
-- symbol ownership: 1
+- symbol ownership: 0
 - conditional compilation: 0
 - resources: 0
 - API surface: 0

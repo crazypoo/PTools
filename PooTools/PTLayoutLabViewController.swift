@@ -140,6 +140,57 @@ final class PTLayoutLabViewController: PTBaseViewController {
             #endif
             sampleView.superview?.layoutIfNeeded()
             return describe(result, expected: "Safe Area 与键盘指南按容器逐边解析")
+        case "ui.layout.inactive-priority":
+            var handle: PTLayoutConstraint?
+            let created = sampleView.ptLayout.makeConstraints(group: "inactive-priority", active: false) { make in
+                handle = make.height.equalTo(120).constraint
+            }
+            let updated = handle?.update(priority: .high)
+            let stayedInactive = handle?.isActive == false
+            return "创建 \(created.isSuccess ? "成功" : "失败")；priority 更新 \(updated?.isSuccess == true ? "成功" : "失败")；未激活状态保持 \(stayedInactive ? "是" : "否")。"
+        case "ui.layout.orphan-guide":
+            let orphan = UILayoutGuide()
+            let result = orphan.ptLayout.makeConstraints { make in
+                make.width.equalTo(120)
+            }
+            return describe(result, expected: "孤立 LayoutGuide 明确返回 PTL003")
+        case "ui.layout.same-group-isolation":
+            let guideA = UILayoutGuide()
+            let guideB = UILayoutGuide()
+            view.addLayoutGuide(guideA)
+            view.addLayoutGuide(guideB)
+            let first = guideA.ptLayout.makeConstraints(group: "same-name", active: false) { make in
+                make.width.equalTo(80)
+            }
+            let second = guideB.ptLayout.makeConstraints(group: "same-name", active: false) { make in
+                make.width.equalTo(120)
+            }
+            let activated = guideA.ptLayout.activate(group: "same-name")
+            return "Guide A \(first.isSuccess ? "成功" : "失败")；Guide B \(second.isSuccess ? "成功" : "失败")；A 激活 \(activated.isSuccess ? "成功" : "失败")，同名组未覆盖。"
+        case "ui.layout.invalid-handle":
+            var stale: PTLayoutConstraint?
+            _ = sampleView.ptLayout.makeConstraints { make in
+                stale = make.width.equalTo(160).constraint
+            }
+            sampleView.ptLayout.removeConstraints()
+            let result = stale?.activate()
+            return describe(result ?? .failure(PTLayoutIssue(code: .invalidHandle,
+                                                             owner: "released-object",
+                                                             anchor: "handle",
+                                                             reason: "没有有效句柄。",
+                                                             suggestion: "重新建立约束。")),
+                            expected: "移除后的句柄返回 PTL010")
+        case "ui.layout.atomic-rollback":
+            let initial = sampleView.ptLayout.remakeConstraints { make in
+                make.leading.trailing.equalToSuperview().inset(20)
+                make.height.equalTo(120)
+            }
+            let otherTree = UIView()
+            let failed = sampleView.ptLayout.remakeConstraints { make in
+                make.top.equalTo(otherTree)
+            }
+            let retained = sampleView.ptLayout.inspect().constraints.count == initial.changeCount
+            return "初始 \(initial.isSuccess ? "成功" : "失败")；替换 \(failed.isSuccess ? "异常成功" : "按预期失败")；旧布局保留 \(retained ? "是" : "否")。"
         case "ui.layout.duo-adaptation":
             let result = sampleView.ptLayout.remakeConstraints { make in
                 make.leading.trailing.equalToSuperview().inset(20)

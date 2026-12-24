@@ -1,6 +1,6 @@
 # PooTools 发布流程
 
-本文件只描述 6.0.0 SwiftPM-only 的稳定流程。正式版本事实由根目录 `VERSION`、同名 Git tag
+本文件只描述 6.x SwiftPM-only 的稳定流程。正式版本事实由根目录 `VERSION`、同名 Git tag
 和 `CHANGELOG.md` 共同验证；`Package.swift` 与 Xcode 工程维护 iOS 17+ / Swift 6+ 构建契约。
 5.x CocoaPods 发布资料仅作为历史回溯，不是 V6 的交付入口。
 

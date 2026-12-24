@@ -107,16 +107,6 @@
       "url" : "https://github.com/pocketsvg/PocketSVG.git"
     },
     {
-      "identity" : "swift-protobuf",
-      "requirement" : {
-        "exact" : [
-          "1.37.0"
-        ]
-      },
-      "type" : "sourceControl",
-      "url" : "https://github.com/apple/swift-protobuf.git"
-    },
-    {
       "identity" : "swift-jwt",
       "requirement" : {
         "exact" : [
@@ -2170,7 +2160,6 @@
       "path" : "PooToolsSource",
       "product_dependencies" : [
         "SnapKit",
-        "IQKeyboardManagerSwift",
         "Kingfisher",
         "Lottie"
       ],
@@ -3532,7 +3521,8 @@
         "PooToolsAll"
       ],
       "sources" : [
-        "PTBasePickerView.swift"
+        "PTBasePickerView.swift",
+        "PTTreePickerLayoutMetrics.swift"
       ],
       "target_dependencies" : [
         "ptools",
@@ -4136,7 +4126,6 @@
       "name" : "PooToolsInput",
       "path" : "PooToolsSource/Input",
       "product_dependencies" : [
-        "PhoneNumberKit",
         "SnapKit"
       ],
       "product_memberships" : [
@@ -5147,7 +5136,8 @@
         "PTRichTextMedia.swift",
         "PTRichTextMediaController.swift",
         "PTRichTextRoundedBackground.swift",
-        "PTUIFoundationSnapKitEX.swift"
+        "PTUIFoundationSnapKitEX.swift",
+        "PTUIKitSceneResolver.swift"
       ],
       "target_dependencies" : [
         "PToolsCore"
@@ -5719,6 +5709,19 @@
       "type" : "test"
     },
     {
+      "c99name" : "PToolsPickerTests",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsPickerTests",
+      "path" : "Tests/PToolsPickerTests",
+      "sources" : [
+        "PTTreePickerLayoutMetricsTests.swift"
+      ],
+      "target_dependencies" : [
+        "PooToolsPicker"
+      ],
+      "type" : "test"
+    },
+    {
       "c99name" : "PToolsPhotoPickerTests",
       "module_type" : "SwiftTarget",
       "name" : "PToolsPhotoPickerTests",
@@ -6010,10 +6013,12 @@
         "Alamofire"
       ],
       "sources" : [
+        "PTNetworkPhaseDTests.swift",
         "PTNetworkQualityTests.swift"
       ],
       "target_dependencies" : [
         "PooToolsNetwork",
+        "PToolsNetworkCore",
         "PToolsModelCore",
         "PToolsCore"
       ],
@@ -6368,6 +6373,7 @@
         "PToolsForm",
         "PToolsDocuments",
         "PToolsConfiguration",
+        "PToolsAudio",
         "PToolsWidgetCore",
         "PooToolsSplitView",
         "PToolsOverlay",
@@ -6502,6 +6508,19 @@
         "PTHTTPTypes.swift"
       ],
       "type" : "library"
+    },
+    {
+      "c99name" : "PToolsHTTPFilePortalTests",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsHTTPFilePortalTests",
+      "path" : "Tests/PToolsHTTPFilePortalTests",
+      "sources" : [
+        "PTHTTPFilePortalTokenPolicyTests.swift"
+      ],
+      "target_dependencies" : [
+        "PToolsHTTPFilePortal"
+      ],
+      "type" : "test"
     },
     {
       "c99name" : "PToolsHTTPFilePortal",
@@ -6994,7 +7013,8 @@
         "PToolsStudioProtocolCore",
         "PToolsDebugInspectorCore",
         "PToolsDebugInspectorUI",
-        "PToolsDebugNetworkCore"
+        "PToolsDebugNetworkCore",
+        "PToolsUIFoundation"
       ],
       "type" : "library"
     },
@@ -7789,6 +7809,7 @@
       "sources" : [
         "PTBackflowContractsTests.swift",
         "PTCoreContractTests.swift",
+        "PTPerformanceBaselineTests.swift",
         "PTTimeSchedulerBackflowTests.swift"
       ],
       "target_dependencies" : [
@@ -7912,6 +7933,7 @@
         "PTMainActorBridge.swift",
         "PTMotionPolicy.swift",
         "PTPaginationMachine.swift",
+        "PTPerformanceBaseline.swift",
         "PTResourceBudget.swift",
         "PTSessionScope.swift",
         "PTSingleFlight.swift",
@@ -8033,6 +8055,7 @@
       ],
       "sources" : [
         "PTLayoutCore.swift",
+        "PTLayoutEngine.swift",
         "PTLayoutGrouping.swift",
         "PTLayoutPerformance.swift"
       ],
@@ -8199,9 +8222,23 @@
         "PTAudio.swift"
       ],
       "target_dependencies" : [
-        "PTMicPermission"
+        "PTMicPermission",
+        "PToolsLogging"
       ],
       "type" : "library"
+    },
+    {
+      "c99name" : "PToolsApplicationLinksTests",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsApplicationLinksTests",
+      "path" : "Tests/PToolsApplicationLinksTests",
+      "sources" : [
+        "PTApplicationLinksContractTests.swift"
+      ],
+      "target_dependencies" : [
+        "PToolsApplicationLinks"
+      ],
+      "type" : "test"
     },
     {
       "c99name" : "PToolsApplicationLinks",

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7BFFB8965A0894C873993059"
+               BlueprintIdentifier = "CF2EA005E30D6C2FB128EAEB"
                BuildableName = "SPMConsumer_PTSpeechPermission.app"
                BlueprintName = "SPMConsumer_PTSpeechPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7BFFB8965A0894C873993059"
+            BlueprintIdentifier = "CF2EA005E30D6C2FB128EAEB"
             BuildableName = "SPMConsumer_PTSpeechPermission.app"
             BlueprintName = "SPMConsumer_PTSpeechPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7BFFB8965A0894C873993059"
+            BlueprintIdentifier = "CF2EA005E30D6C2FB128EAEB"
             BuildableName = "SPMConsumer_PTSpeechPermission.app"
             BlueprintName = "SPMConsumer_PTSpeechPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7BFFB8965A0894C873993059"
+            BlueprintIdentifier = "CF2EA005E30D6C2FB128EAEB"
             BuildableName = "SPMConsumer_PTSpeechPermission.app"
             BlueprintName = "SPMConsumer_PTSpeechPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

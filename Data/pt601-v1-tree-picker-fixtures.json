@@ -1,0 +1,26 @@
+{
+  "schema": "PT601-V1-TreePickerFixture/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "runtimeEvidence": "PENDING_JAX",
+  "snapKitRegression": "PENDING_JAX",
+  "fixtures": [
+    { "id": "PT601-V1-051", "kind": "tail-reproduction", "input": "三列省市区 + 超长末级名称", "expected": "完整文字由 wrap/scaleDown/expand 策略处理，默认不使用尾部省略" },
+    { "id": "PT601-V1-052", "kind": "overflow-policy", "input": "wrapThenExpand", "expected": "默认可读换行；超出上限时显示完整名称入口" },
+    { "id": "PT601-V1-053", "kind": "column-allocation", "input": "2、3、4 列及窄宽容器", "expected": "列宽总和不超过可用宽度，最小列宽有界" },
+    { "id": "PT601-V1-054", "kind": "row-height", "input": "短名、长名、Dynamic Type", "expected": "rowHeight 随测量变化但受 treePickerMaximumRowHeight 限制" },
+    { "id": "PT601-V1-055", "kind": "full-name-fallback", "input": "末级名称超过最大行数", "expected": "显示完整名称辅助按钮并返回完整选择路径" },
+    { "id": "PT601-V1-056", "kind": "reuse-reset", "input": "长名→短名→长名复用同一 row view", "expected": "text、font、lines、accessibilityLabel 每次完整重置" },
+    { "id": "PT601-V1-057", "kind": "result-identity", "input": "RegionModel with id and name", "expected": "PTPickerResult.originalModel/value/index 语义不改变" },
+    { "id": "PT601-V1-058", "kind": "selection-reload", "input": "父级切换、默认索引、重测量", "expected": "有效选中行恢复，后代列只按当前路径重建" },
+    { "id": "PT601-V1-059", "kind": "additive-style", "input": "legacy PTPickerStyle + tree-only fields", "expected": "普通/日期 Picker 使用既有 pickerLabel 渲染" },
+    { "id": "PT601-V1-060", "kind": "container-safe-area", "input": "embedded 与 presented 两种容器", "expected": "Picker 内部布局不依赖屏幕坐标，工具栏/辅助按钮保持在容器内" },
+    { "id": "PT601-V1-061", "kind": "dynamic-type", "input": "content size category 变化", "expected": "font、列宽、行高缓存失效并保留 selection" },
+    { "id": "PT601-V1-062", "kind": "localization-rtl", "input": "英文、中文、RTL、emoji 名称", "expected": "文本与可访问性标签完整，RTL 不改变业务结果" },
+    { "id": "PT601-V1-063", "kind": "tree-anomalies", "input": "空树、无子节点、64+ 层深树", "expected": "空树不可确认；深树在最大深度边界停止，避免无限遍历" },
+    { "id": "PT601-V1-064", "kind": "bounded-metrics", "input": "大量节点及超长文本", "expected": "测量采样受 treePickerMetricSampleLimit 限制" },
+    { "id": "PT601-V1-065", "kind": "callback-accessibility", "input": "选择、完整名称按钮、确认", "expected": "onSelectionChanged 与完整路径回调语义稳定，row/accessory 有标识" },
+    { "id": "PT601-V1-066", "kind": "ordinary-picker-regression", "input": "PTStringPickerView / PTDatePickerView", "expected": "共享基础样式未改变旧 pickerLabel 与 rowHeight 入口" },
+    { "id": "PT601-V1-067", "kind": "demo", "input": "PTFuncNameViewController tree demo", "expected": "正常省市区、四级路径、长短名称交替样例可读" },
+    { "id": "PT601-V1-068", "kind": "tests", "input": "PTTreePickerLayoutMetricsTests", "expected": "列宽分配覆盖三列和四列零宽边界" }
+  ]
+}

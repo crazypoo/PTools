@@ -6,7 +6,7 @@
 
 ## Current status
 
-`5.67.1` keeps the production tree on `.snp`. No high-risk Base, navigation, tab bar, collection, media, or editor module is migrated by this recovery change.
+`6.0.1` keeps the production tree on `.snp`. No high-risk Base, navigation, tab bar, collection, media, or editor module is migrated by this V1 change.
 
 The standalone engine is available for opt-in consumers, but each consumer must have:
 
@@ -34,7 +34,7 @@ Only small standalone demos or new, isolated UIKit views may be added here. A mi
 
 | Module/file | Runtime test | Visual evidence | Rollback point | Status |
 | --- | --- | --- | --- | --- |
-| None in 5.67.1 | — | — | — | opt-in only |
+| None in 6.0.1 | — | — | — | opt-in only |
 
 ## Platform boundary
 

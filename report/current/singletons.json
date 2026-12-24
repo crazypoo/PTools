@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/report_singletons.rb",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
-  "generated_at": "2026-12-24T08:39:02Z",
-  "shared_call_count": 1505,
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "generated_at": "2026-12-24T12:27:23Z",
+  "shared_call_count": 1507,
   "declarations": [
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -241,7 +241,7 @@
     },
     {
       "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-      "line": 244,
+      "line": 255,
       "declaration": "public static let shared = PTMemoryWarningCoordinator()",
       "name": "shared",
       "category": "A",
@@ -790,7 +790,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 286,
+      "line": 319,
       "declaration": "public static let shared = RequestDeduplicator()",
       "name": "shared",
       "category": "C",
@@ -880,7 +880,7 @@
     },
     {
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 83,
+      "line": 84,
       "declaration": "public static let shared = PTAudioSessionCoordinator()",
       "name": "shared",
       "category": "C",
@@ -889,7 +889,7 @@
     },
     {
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "line": 199,
+      "line": 200,
       "declaration": "public static let shared = PTAudioSessionCoordinator()",
       "name": "shared",
       "category": "C",
@@ -1069,7 +1069,7 @@
     },
     {
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 132,
+      "line": 168,
       "declaration": "public static var shared = PTPickerStyle()",
       "name": "shared",
       "category": "D",
@@ -1258,11 +1258,11 @@
     }
   ],
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T08:39:02Z",
+  "generatedAt": "2026-12-24T12:27:23Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceVersion": "6.0.0",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_singletons.rb",
-  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
+  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
 }

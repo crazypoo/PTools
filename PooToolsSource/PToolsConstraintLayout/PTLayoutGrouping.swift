@@ -34,6 +34,10 @@ public struct PTLayoutGroupNamespace {
                            file: StaticString = #fileID,
                            line: UInt = #line) -> PTLayoutResult {
         guard views.count > 1 else { return .success(PTLayoutChanges(count: 0)) }
+        if let validationIssue = validateBatch(file: file, line: line, spacing: spacing) {
+            PTLayoutDiagnostics.report(validationIssue, ownerView: views.first)
+            return .failure(validationIssue)
+        }
         guard let parent = commonSuperview() else {
             let owner = views.first.map { String(describing: type(of: $0)) } ?? "UIView"
             let issue = PTLayoutIssue(code: .noCommonAncestor,
@@ -82,6 +86,21 @@ public struct PTLayoutGroupNamespace {
         guard let first = views.first, views.count > 1 else {
             return .success(PTLayoutChanges(count: 0))
         }
+        if let issue = validateBatch(file: file, line: line) {
+            PTLayoutDiagnostics.report(issue, ownerView: views.first)
+            return .failure(issue)
+        }
+        guard commonSuperview() != nil else {
+            let issue = PTLayoutIssue(code: .noCommonAncestor,
+                                      owner: String(describing: type(of: first)),
+                                      anchor: "ptLayoutGroup",
+                                      fileID: String(describing: file),
+                                      line: line,
+                                      reason: "批量 equalSizes 的 View 没有共同祖先。",
+                                      suggestion: "把所有 View 放入同一合法层级后再比较尺寸。")
+            PTLayoutDiagnostics.report(issue, ownerView: first)
+            return .failure(issue)
+        }
         var preparedGroups: [PTLayoutConstraintGroup] = []
         for view in views.dropFirst() {
             let group = view.ptLayout.prepareConstraints(file: file, line: line) { make in
@@ -92,6 +111,51 @@ public struct PTLayoutGroupNamespace {
             preparedGroups.append(group)
         }
         return PTLayoutEngine.activateAtomically(preparedGroups)
+    }
+
+    private func validateBatch(file: StaticString,
+                               line: UInt,
+                               spacing: CGFloat? = nil) -> PTLayoutIssue? {
+        if let spacing, !spacing.isFinite {
+            return PTLayoutIssue(code: .invalidValue,
+                                 owner: String(describing: type(of: views[0])),
+                                 anchor: "ptLayoutGroup",
+                                 fileID: String(describing: file),
+                                 line: line,
+                                 reason: "批量布局的 spacing 必须是有限数值。",
+                                 suggestion: "不要传入 NaN 或无穷大的 spacing。")
+        }
+        let ids = views.map(ObjectIdentifier.init)
+        guard Set(ids).count == ids.count else {
+            return PTLayoutIssue(code: .invalidConstraint,
+                                 owner: String(describing: type(of: views[0])),
+                                 anchor: "ptLayoutGroup",
+                                 fileID: String(describing: file),
+                                 line: line,
+                                 reason: "批量布局不能重复使用同一个 View。",
+                                 suggestion: "为每个位置传入不同的 View。")
+        }
+        for (index, view) in views.enumerated() {
+            for other in views.dropFirst(index + 1) where isAncestor(view, of: other) || isAncestor(other, of: view) {
+                return PTLayoutIssue(code: .invalidConstraint,
+                                     owner: String(describing: type(of: view)),
+                                     anchor: "ptLayoutGroup",
+                                     fileID: String(describing: file),
+                                     line: line,
+                                     reason: "批量排列不支持祖先与后代 View 混排，避免产生自约束或隐式层级语义。",
+                                     suggestion: "仅传入同一布局层级中的并列 View。")
+            }
+        }
+        return nil
+    }
+
+    private func isAncestor(_ ancestor: UIView, of view: UIView) -> Bool {
+        var cursor = view.superview
+        while let current = cursor {
+            if current === ancestor { return true }
+            cursor = current.superview
+        }
+        return false
     }
 
     private func commonSuperview() -> UIView? {
@@ -157,6 +221,10 @@ public enum PTLayoutAnimation {
                                layoutContainer: UIView? = nil,
                                changes: @MainActor @escaping () -> PTLayoutResult,
                                completion: (@MainActor (Bool) -> Void)? = nil) {
+        guard duration.isFinite, duration >= 0 else {
+            completion?(false)
+            return
+        }
         let resolvedDuration = UIAccessibility.isReduceMotionEnabled ? 0 : max(0, duration)
         var result: PTLayoutResult = .success(PTLayoutChanges(count: 0))
         // English: Resolve the pre-animation layout in the caller-provided container.

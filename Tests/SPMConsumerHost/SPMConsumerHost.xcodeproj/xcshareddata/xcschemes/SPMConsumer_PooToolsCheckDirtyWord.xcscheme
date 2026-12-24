@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1E8F7D4CC10ADB077F0BCA20"
+               BlueprintIdentifier = "E60C3145F688CE29B1DC755C"
                BuildableName = "SPMConsumer_PooToolsCheckDirtyWord.app"
                BlueprintName = "SPMConsumer_PooToolsCheckDirtyWord"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E8F7D4CC10ADB077F0BCA20"
+            BlueprintIdentifier = "E60C3145F688CE29B1DC755C"
             BuildableName = "SPMConsumer_PooToolsCheckDirtyWord.app"
             BlueprintName = "SPMConsumer_PooToolsCheckDirtyWord"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E8F7D4CC10ADB077F0BCA20"
+            BlueprintIdentifier = "E60C3145F688CE29B1DC755C"
             BuildableName = "SPMConsumer_PooToolsCheckDirtyWord.app"
             BlueprintName = "SPMConsumer_PooToolsCheckDirtyWord"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E8F7D4CC10ADB077F0BCA20"
+            BlueprintIdentifier = "E60C3145F688CE29B1DC755C"
             BuildableName = "SPMConsumer_PooToolsCheckDirtyWord.app"
             BlueprintName = "SPMConsumer_PooToolsCheckDirtyWord"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

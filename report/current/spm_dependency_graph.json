@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_spm_dependency_graph.rb",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
-  "generated_at": "2026-12-24T08:39:02Z",
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "generated_at": "2026-12-24T12:27:23Z",
   "package": "ptools",
   "tools_version": {
     "_version": "6.0.0"
@@ -2301,31 +2301,6 @@
     {
       "sourceControl": [
         {
-          "identity": "swift-protobuf",
-          "location": {
-            "remote": [
-              {
-                "urlString": "https://github.com/apple/swift-protobuf.git"
-              }
-            ]
-          },
-          "productFilter": null,
-          "requirement": {
-            "exact": [
-              "1.37.0"
-            ]
-          },
-          "traits": [
-            {
-              "name": "default"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "sourceControl": [
-        {
           "identity": "swift-syntax",
           "location": {
             "remote": [
@@ -2354,7 +2329,7 @@
   ],
   "core_dependency_budget": {
     "target": "ptools",
-    "direct_third_party_count": 4,
+    "direct_third_party_count": 3,
     "baseline_5_8": 18,
     "target_end_5_8": 6,
     "target_end_5_9": 3,
@@ -3837,6 +3812,39 @@
       ]
     },
     {
+      "name": "PToolsApplicationLinksTests",
+      "type": "test",
+      "path": "Tests/PToolsApplicationLinksTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PToolsApplicationLinks",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsApplicationLinks",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+
+      ]
+    },
+    {
       "name": "PToolsAudio",
       "type": "regular",
       "path": "PooToolsSource/PToolsAudio",
@@ -3854,6 +3862,17 @@
           "declaration": {
             "byName": [
               "PTMicPermission",
+              null
+            ]
+          }
+        },
+        {
+          "name": "PToolsLogging",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsLogging",
               null
             ]
           }
@@ -5318,6 +5337,17 @@
           }
         },
         {
+          "name": "PToolsUIFoundation",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsUIFoundation",
+              null
+            ]
+          }
+        },
+        {
           "name": "PooToolsDEBUG",
           "kind": "internal",
           "package": null,
@@ -5956,6 +5986,46 @@
           "declaration": {
             "byName": [
               "PToolsHTTPServer",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+        {
+          "kind": {
+            "enableUpcomingFeature": {
+              "_0": "StrictConcurrency"
+            }
+          },
+          "tool": "swift"
+        }
+      ]
+    },
+    {
+      "name": "PToolsHTTPFilePortalTests",
+      "type": "test",
+      "path": "Tests/PToolsHTTPFilePortalTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PToolsHTTPFilePortal",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsHTTPFilePortal",
               null
             ]
           }
@@ -6734,6 +6804,7 @@
       "type": "test",
       "path": "Tests/PToolsNetworkTests",
       "sources": [
+        "PTNetworkPhaseDTests.swift",
         "PTNetworkQualityTests.swift"
       ],
       "resources": [
@@ -6758,6 +6829,17 @@
           "declaration": {
             "byName": [
               "PToolsModelCore",
+              null
+            ]
+          }
+        },
+        {
+          "name": "PToolsNetworkCore",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsNetworkCore",
               null
             ]
           }
@@ -7367,6 +7449,46 @@
       ],
       "swift_settings": [
 
+      ]
+    },
+    {
+      "name": "PToolsPickerTests",
+      "type": "test",
+      "path": "Tests/PToolsPickerTests",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PooToolsPicker",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PooToolsPicker",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+        {
+          "kind": {
+            "enableUpcomingFeature": {
+              "_0": "StrictConcurrency"
+            }
+          },
+          "tool": "swift"
+        }
       ]
     },
     {
@@ -10347,17 +10469,6 @@
         }
       ],
       "third_party_dependencies": [
-        {
-          "name": "PhoneNumberKit",
-          "kind": "third_party",
-          "package": null,
-          "declaration": {
-            "byName": [
-              "PhoneNumberKit",
-              null
-            ]
-          }
-        },
         {
           "name": "SnapKit",
           "kind": "third_party",
@@ -13398,19 +13509,6 @@
       ],
       "third_party_dependencies": [
         {
-          "name": "IQKeyboardManagerSwift",
-          "kind": "third_party",
-          "package": "IQKeyboardManager",
-          "declaration": {
-            "product": [
-              "IQKeyboardManagerSwift",
-              "IQKeyboardManager",
-              null,
-              null
-            ]
-          }
-        },
-        {
           "name": "Kingfisher",
           "kind": "third_party",
           "package": null,
@@ -13526,11 +13624,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:39:02Z",
+  "generatedAt": "2026-12-24T12:27:23Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceVersion": "6.0.0",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_spm_dependency_graph.rb",
-  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
+  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
 }

@@ -15,12 +15,7 @@ public final class C7CollectorVideo: C7Collector {
     public var player: AVPlayer!
     public private(set) var videoOutput: AVPlayerItemVideoOutput!
     
-    lazy var displayLink: CADisplayLink = {
-        let displayLink = CADisplayLink(target: self, selector: #selector(readBuffer(_:)))
-        displayLink.add(to: .current, forMode: RunLoop.Mode.default)
-        displayLink.isPaused = true
-        return displayLink
-    }()
+    private var displayLink: CADisplayLink?
     
     public convenience init(player: AVPlayer, delegate: C7CollectorImageDelegate) {
         self.init(delegate: delegate)
@@ -37,13 +32,28 @@ public final class C7CollectorVideo: C7Collector {
 extension C7CollectorVideo {
     
     public func play() {
+        if displayLink == nil {
+            let link = CADisplayLink(target: self, selector: #selector(readBuffer(_:)))
+            link.add(to: .current, forMode: RunLoop.Mode.default)
+            link.isPaused = true
+            displayLink = link
+        }
         player.play()
-        displayLink.isPaused = false
+        displayLink?.isPaused = false
     }
     
     public func pause() {
         player.pause()
-        displayLink.isPaused = true
+        displayLink?.isPaused = true
+    }
+
+    /// Stops playback and releases the display-link run-loop ownership before
+    /// the camera owner drops this collector. Keeping teardown explicit avoids
+    /// touching MainActor-isolated properties from `deinit` under Swift 6.
+    public func stop() {
+        player.pause()
+        displayLink?.invalidate()
+        displayLink = nil
     }
 }
 

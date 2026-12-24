@@ -198,6 +198,51 @@ public struct PTApplicationDescriptor: Sendable, Equatable, Hashable {
     }
 }
 
+// English: Validation is structural only; it does not claim that a third-party
+// application currently exists or that its scheme is registered on a device.
+// Español: La validación solo comprueba la estructura; no afirma que la aplicación
+// de terceros exista ni que el esquema esté registrado en el dispositivo.
+// 中文：这里只验证描述器结构，不宣称第三方应用当前存在或设备已注册对应 scheme。
+public enum PTApplicationCatalogIssue: Sendable, Equatable, Hashable {
+    case emptyIdentifier(index: Int)
+    case duplicateIdentifier(String)
+    case invalidScheme(String)
+    case invalidFallback(String)
+}
+
+public enum PTApplicationCatalogValidator {
+    public static func validate(_ descriptors: [PTApplicationDescriptor]) -> [PTApplicationCatalogIssue] {
+        var issues: [PTApplicationCatalogIssue] = []
+        var identifiers = Set<String>()
+        for (index, descriptor) in descriptors.enumerated() {
+            let identifier = descriptor.identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+            if identifier.isEmpty {
+                issues.append(.emptyIdentifier(index: index))
+            } else if !identifiers.insert(identifier).inserted {
+                issues.append(.duplicateIdentifier(identifier))
+            }
+
+            let scheme = descriptor.scheme.trimmingCharacters(in: .whitespacesAndNewlines)
+            let schemeValue = scheme.hasSuffix(":") ? String(scheme.dropLast()) : ""
+            let isValidScheme = !schemeValue.isEmpty
+                && scheme.hasSuffix(":")
+                && schemeValue.allSatisfy { $0.isLetter || $0.isNumber || $0 == "+" || $0 == "-" || $0 == "." }
+            if !isValidScheme { issues.append(.invalidScheme(descriptor.identifier)) }
+
+            let fallback = descriptor.fallbackURL.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !fallback.isEmpty {
+                guard let url = URL(string: fallback),
+                      let fallbackScheme = url.scheme?.lowercased(),
+                      !fallbackScheme.isEmpty else {
+                    issues.append(.invalidFallback(descriptor.identifier))
+                    continue
+                }
+            }
+        }
+        return issues
+    }
+}
+
 /// A scene-independent link router. The caller remains injected and owned by the host.
 /// Un router independiente de Scene; el host inyecta y posee el caller.
 /// 与 Scene 无关的链接路由器，由宿主注入并持有 caller。

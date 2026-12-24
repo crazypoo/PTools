@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FD544E3C580590BF5FEDE1FC"
+               BlueprintIdentifier = "941063A27277694CC60A2B1B"
                BuildableName = "SPMConsumer_PTCalendarPermission.app"
                BlueprintName = "SPMConsumer_PTCalendarPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FD544E3C580590BF5FEDE1FC"
+            BlueprintIdentifier = "941063A27277694CC60A2B1B"
             BuildableName = "SPMConsumer_PTCalendarPermission.app"
             BlueprintName = "SPMConsumer_PTCalendarPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FD544E3C580590BF5FEDE1FC"
+            BlueprintIdentifier = "941063A27277694CC60A2B1B"
             BuildableName = "SPMConsumer_PTCalendarPermission.app"
             BlueprintName = "SPMConsumer_PTCalendarPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FD544E3C580590BF5FEDE1FC"
+            BlueprintIdentifier = "941063A27277694CC60A2B1B"
             BuildableName = "SPMConsumer_PTCalendarPermission.app"
             BlueprintName = "SPMConsumer_PTCalendarPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

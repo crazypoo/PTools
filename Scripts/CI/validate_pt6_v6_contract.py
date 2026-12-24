@@ -31,9 +31,9 @@ def run(command: list[str]) -> tuple[int, str]:
 
 def main() -> int:
     failures: list[str] = []
-    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "6.0.0":
-        failures.append(f"VERSION must be 6.0.0, got {version}")
+    current_version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    if current_version != "6.0.1":
+        failures.append(f"VERSION must be the PT601 current release 6.0.1, got {current_version}")
 
     package = (ROOT / "Package.swift").read_text(encoding="utf-8", errors="replace")
     project = (ROOT / "PooTools.xcodeproj/project.pbxproj").read_text(encoding="utf-8", errors="replace")
@@ -104,7 +104,7 @@ def main() -> int:
             print(f"FAIL [PT6_V6_CONTRACT] {failure}", file=sys.stderr)
         return 1
 
-    print("PASS [PT6_V6_CONTRACT] version=6.0.0 native-ptmodel=closed legacy-codecs=removed canonical-network=closed")
+    print(f"PASS [PT6_V6_CONTRACT] version={current_version} native-ptmodel=closed legacy-codecs=removed canonical-network=closed")
     print("NOTE: Xcode consumer builds and real-device evidence remain with Jax")
     return 0
 

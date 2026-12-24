@@ -83,12 +83,27 @@ run_gate() {
   else
     failure_code="$(grep -Eo 'FAIL \[[A-Z0-9_]+\]' "$log_path" | head -1 | sed -E 's/.*\[([^]]+)\].*/\1/' || true)"
   fi
+  if [[ -z "$failure_code" ]] && rg -q 'BLOCKED_ENV' "$log_path" 2>/dev/null; then
+    failure_code="BLOCKED_ENV"
+  fi
+  if [[ -z "$failure_code" ]] && rg -q 'NOT_RUN' "$log_path" 2>/dev/null; then
+    failure_code="NOT_RUN"
+  fi
   if [[ -z "$failure_code" ]]; then
     failure_code="$gate_id"_FAILURE
   fi
+  # Keep environment limitations distinguishable from product failures.  The
+  # summary treats blocked_env/not_run as non-passing states; neither is a
+  # green skip.
   if [[ "$exit_code" -eq 0 ]]; then
     status="pass"
     printf '[QUALITY][%s] PASS\n' "$gate_id"
+  elif rg -q 'BLOCKED_ENV' "$log_path" 2>/dev/null; then
+    status="blocked_env"
+    printf '[QUALITY][%s][BLOCKED_ENV] NOT RUN IN THIS ENVIRONMENT\n' "$gate_id" >&2
+  elif rg -q 'NOT_RUN' "$log_path" 2>/dev/null; then
+    status="not_run"
+    printf '[QUALITY][%s][NOT_RUN] NOT RUN\n' "$gate_id" >&2
   else
     status="fail"
     printf '[QUALITY][%s][%s] FAIL\n' "$gate_id" "$failure_code" >&2
@@ -132,6 +147,13 @@ run_named_gate() {
     tests)
       run_gate TESTS bash -c '
         set -euo pipefail
+        # host-test is Foundation-only. UIKit targets are simulator-only and
+        # must never be attempted through a host swift test invocation.
+        printf "host-test=Foundation-only; UIKit targets=ios-simulator-only; runtime=PENDING_JAX\\n"
+        if ! command -v xcrun >/dev/null 2>&1; then
+          echo "BLOCKED_ENV [QUALITY_TESTS] iOS Simulator SDK is unavailable"
+          exit 2
+        fi
         # English: XCTest targets are not standalone --test-product artifacts; use the supported SwiftPM test filter.
         # Español: Los targets XCTest no son productos --test-product; selecciónalos con --filter.
         # 中文：XCTest target 并非可直接 --test-product 选择的产品，使用 SwiftPM 支持的 --filter。
@@ -177,6 +199,7 @@ run_named_gate() {
         python3 Scripts/Governance/validate_module_freeze.py
         python3 Scripts/Governance/validate_public_api_freeze.py
         python3 Scripts/Governance/validate_deprecated_d03_types_products.py
+        python3 Scripts/CI/validate_pt601_v1_phase_f_contract.py
         python3 Scripts/CI/validate_pt6_v6_contract.py
         python3 Scripts/CI/validate_pt6_demo_direct_dependencies.py
         python3 Scripts/CI/generate_pt6_api_diff_evidence.py
@@ -196,6 +219,7 @@ run_named_gate() {
         python3 Scripts/CI/generate_pt6_close_audit.py
         bash Scripts/validate_spm_module_contract.sh --check
         bash Scripts/validate_spm_distribution_contract.sh
+        python3 Scripts/CI/validate_pt601_v1_phase_f_contract.py
         python3 Scripts/CI/validate_pt6_v6_contract.py
         python3 Scripts/CI/generate_pt6_api_diff_evidence.py
         git diff --check

@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 4eb621ff583cb9ffb6f12a5a605ef81a31e18888
-Generated at: 2026-12-24T17:00:27+08:00 -->
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Generated at: 2026-12-24T17:15:13+08:00 -->
 # Data Asset Inventory
 
-- Version: `6.0.0`
-- Records: `303`
+- Version: `6.0.1`
+- Records: `311`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +31,14 @@ Generated at: 2026-12-24T17:00:27+08:00 -->
 | Data/pt6-v5-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-v6-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-v6-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-constraint-layout-fixtures.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-network-model-permission-links-fixtures.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-performance-fixtures.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-product-coverage.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-risk-inventory.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt601-v1-tree-picker-fixtures.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |

@@ -1,4 +1,6 @@
-# PT6 V6 baseline
+# 历史基线：PT6 V6 baseline（6.0.0）
+
+> 当前 6.0.1 V1 不覆盖或篡改本历史 baseline；当前证据见 `docs/PT601/`。
 
 本文件是 `PT6-V6-001` 的人工可审计入口；机器可读数据见 `Data/pt6-v6-baseline.json`。
 

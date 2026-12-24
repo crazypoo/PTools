@@ -1,5 +1,1 @@
 source,line,ownerTarget,requiredTarget,currentImport,symbolName,severity,status,fixStrategy,fixCommit,buildEvidence
-PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift,281,PToolsDebugStudioBridge,ptools,Darwin;Foundation;PToolsDebugInspectorCore;PToolsDebugInspectorUI;PToolsDebugStorageCore;PToolsStudioProtocolCore;PooToolsDEBUG;UIKit;ptools,PTSceneContext,high,open,explicit-import-without-manifest-dependency,,pending-isolated-consumer
-PooToolsSource/Overlay/PTOverlayPresentation.swift,55,PToolsOverlay,ptools,UIKit;ptools,PTSceneContext,high,open,explicit-import-without-manifest-dependency,,pending-isolated-consumer
-PooToolsSource/PToolsAudio/PTAudio.swift,361,PToolsAudio,ptools,AVFoundation;Foundation;PTMicPermission,PTNSLogConsole,high,open,add-direct-import-or-use-native-api,,pending-isolated-consumer
-PooToolsSource/PToolsAudio/PTAudio.swift,526,PToolsAudio,ptools,AVFoundation;Foundation;PTMicPermission,PTNSLogConsole,high,open,add-direct-import-or-use-native-api,,pending-isolated-consumer

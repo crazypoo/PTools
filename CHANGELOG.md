@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 6.0.1 (candidate; tag pending Jax)
+
+- `6.0.1`：PT601-V1-001～128 完成全仓可靠性与发布闭环：HTTP Portal token、ConstraintLayout 事务、TreePicker 长名称、SwiftPM ownership、场景解析、生命周期门禁、产品覆盖矩阵、性能量测协议和 6.0.1 status ledger。Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 验证，未提前宣称 GA。
+
+## 6.0.0
+
 - `6.0.0`：PT6-V6-001～088 收口原生 `Codable/PTModel`、typed Network facade、Demo、SwiftPM consumer、模块文档和 release evidence。SmartCodable、KakaJSON、Network legacy adapters 与旧 fixture 已从 active manifest 移除；独立 consumer/build、Archive、真机和正式 tag 仍由 Jax 决定，`not_run`/`blocked` 不会被当作通过。
 
 - `6.0.0-dev`：PT6-CLOSE 正在收口 SwiftPM-only 主线；PTools Podspec、PTools CocoaPods 声明和 CocoaPods 专用构建门禁不再作为当前交付入口。Demo 仍可使用其余第三方 Pods。

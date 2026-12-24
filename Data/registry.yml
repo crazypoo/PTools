@@ -17,6 +17,46 @@ assets:
     kind: source_of_truth
     generator: Scripts/Example/validate_demo_coverage.py
     owner: example
+  - id: pt601.layout_fixtures
+    path: Data/pt601-v1-constraint-layout-fixtures.json
+    kind: evidence_fixture
+    generator: Scripts/CI/validate_pt601_v1_layout_contract.py
+    owner: layout
+  - id: pt601.tree_picker_fixtures
+    path: Data/pt601-v1-tree-picker-fixtures.json
+    kind: evidence_fixture
+    generator: Scripts/CI/validate_pt601_v1_tree_picker_contract.py
+    owner: picker
+  - id: pt601.phase_d_fixtures
+    path: Data/pt601-v1-network-model-permission-links-fixtures.json
+    kind: evidence_fixture
+    generator: Scripts/CI/validate_pt601_v1_phase_d_contract.py
+    owner: network-model-permission-links
+  - id: pt601.risk_inventory
+    path: Data/pt601-v1-risk-inventory.json
+    kind: evidence_fixture
+    generator: Scripts/CI/generate_pt601_v1_risk_inventory.py
+    owner: robustness
+  - id: pt601.product_coverage
+    path: Data/pt601-v1-product-coverage.json
+    kind: evidence_fixture
+    generator: Scripts/CI/generate_pt601_v1_product_coverage.py
+    owner: product-coverage
+  - id: pt601.performance_fixtures
+    path: Data/pt601-v1-performance-fixtures.json
+    kind: evidence_fixture
+    generator: Scripts/CI/validate_pt601_v1_phase_e_contract.py
+    owner: performance
+  - id: pt601.status_ledger
+    path: Data/pt601-v1-status.json
+    kind: evidence_fixture
+    generator: Scripts/CI/generate_pt601_v1_status.py
+    owner: release-closure
+  - id: pt601.live_manifest_snapshot
+    path: report/spm/onepass/manifest.json
+    kind: generated_snapshot
+    generator: Scripts/CI/capture_pt601_v1_live_manifest.py
+    owner: build
   - id: package.dependencies
     path: Package.resolved
     kind: source_of_truth

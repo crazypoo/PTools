@@ -47,4 +47,32 @@ final class PTPermissionQualityTests: XCTestCase {
         XCTAssertEqual(results[1], PTPermissionSettings.applicationURL)
         XCTAssertEqual(results[2], URL(string: "ptools-settings-test://custom"))
     }
+
+    func testConcurrentRequestsShareOneSystemPrompt() async {
+        let permission = PTCountingPermission()
+        async let first = permission.request()
+        async let second = permission.request()
+        let results = await [first, second]
+
+        XCTAssertEqual(permission.requestCount, 1)
+        XCTAssertEqual(results.map(\.status), [.authorized, .authorized])
+    }
+}
+
+@MainActor
+private final class PTCountingPermission: PToolsPermissionCore.PTPermission {
+    private var current: Status = .notDetermined
+    private(set) var requestCount = 0
+
+    override var kind: Kind { .camera }
+    override var status: Status { current }
+
+    override func request(completion: @escaping PTActionTask) {
+        requestCount += 1
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(20))
+            current = .authorized
+            completion()
+        }
+    }
 }

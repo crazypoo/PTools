@@ -12,6 +12,8 @@
 - [5.36 P2 Modern Extensions 指南](guides/PTOOLS_P2_MODERN_EXTENSIONS.md)
 - [Example 页面与回归入口](guides/EXAMPLE.md)
 - [5.x 到 6.0 迁移](migration/MIGRATION_6.md)
+- [PT601-V1 实施追踪与证据分层](PT601/PT601_V1_TRACKING.md)
+- [PT601-V1 阶段 F 发布收口](PT601/PT601_V1_PHASE_F_STATUS.md)
 - [6.0.0 版本历史唯一入口](PT6/PT6_VERSION_HISTORY.md)
 - [V6 release contract](PT6/PT6_V6_RELEASE_CONTRACT.md)
 - [V6 模块指南边界](PT6/PT6_V6_MODULE_GUIDES.md)

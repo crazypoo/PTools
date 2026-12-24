@@ -12,6 +12,9 @@ import UIKit
 #if canImport(PToolsCore)
 import PToolsCore
 #endif
+#if canImport(PToolsUIFoundation)
+import PToolsUIFoundation
+#endif
 
 @MainActor public func deviceSafeAreaInsets() -> UIEdgeInsets {
     PTSceneContext.activeWindow()?.safeAreaInsets ?? .zero
@@ -45,6 +48,9 @@ public enum PTSceneContext {
         isResolvingActiveWindow = true
         defer { isResolvingActiveWindow = false }
 
+#if canImport(PToolsUIFoundation)
+        return PTUIKitSceneResolver.activeWindow(in: scene)
+#else
         let scenes = scene.map { [$0] } ?? connectedWindowScenes().filter {
             $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive
         }
@@ -63,6 +69,7 @@ public enum PTSceneContext {
             .first { window in
                 !window.isHidden && window.alpha > 0.01 && window.rootViewController != nil
             }
+#endif
     }
 
     @MainActor
@@ -72,6 +79,9 @@ public enum PTSceneContext {
     // Español: Mantén el descubrimiento de escenas en un solo lugar para que los módulos UI no elijan una escena arbitraria.
     // 中文：将场景发现集中到一个入口，避免 UI 模块随意选择某个已连接场景。
     public static func connectedWindowScenes() -> [UIWindowScene] {
+#if canImport(PToolsUIFoundation)
+        return PTUIKitSceneResolver.connectedWindowScenes()
+#else
         UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .sorted { lhs, rhs in
@@ -82,6 +92,7 @@ public enum PTSceneContext {
                 }
                 return lhs.session.persistentIdentifier < rhs.session.persistentIdentifier
             }
+#endif
     }
 
     // English: Return windows owned by an explicit scene; callers should use this for scene-scoped UI state.

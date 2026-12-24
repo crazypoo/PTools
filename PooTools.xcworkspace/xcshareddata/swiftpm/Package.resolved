@@ -1,5 +1,5 @@
 {
-  "originHash" : "e375b33cad0d0a6ff400b64020f02124a64a48c2e3c7dc61bc027c2eaadecd1c",
+  "originHash" : "54c90dd646ee3bae0bfe80465ef39a7422d21a253952fc1c88a0a91adc300c57",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -65,33 +65,6 @@
       }
     },
     {
-      "identity" : "iqkeyboardmanager",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardManager.git",
-      "state" : {
-        "revision" : "0972dd6eded87c930fb6ad36b3c5ecd620f06894",
-        "version" : "8.0.3"
-      }
-    },
-    {
-      "identity" : "iqkeyboardnotification",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardNotification.git",
-      "state" : {
-        "revision" : "efa705d7200edd95b6e31e65e25171f7e897f995",
-        "version" : "1.0.7"
-      }
-    },
-    {
-      "identity" : "iqkeyboardreturnmanager",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardReturnManager.git",
-      "state" : {
-        "revision" : "495f694a6e62e431d776b4926a18fc26c62db317",
-        "version" : "1.0.6"
-      }
-    },
-    {
       "identity" : "iqkeyboardtoolbar",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hackiftekhar/IQKeyboardToolbar.git",
@@ -116,15 +89,6 @@
       "state" : {
         "revision" : "723784a2197121bb76a940cc6d79fd2fa6c23f43",
         "version" : "1.0.9"
-      }
-    },
-    {
-      "identity" : "iqtextview",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQTextView.git",
-      "state" : {
-        "revision" : "76f514eba5218bdf67659168ba227c77da5f75fe",
-        "version" : "1.0.5"
       }
     },
     {
@@ -161,15 +125,6 @@
       "state" : {
         "revision" : "0cb03fd7564d27345bcd96144b811e56212949c6",
         "version" : "4.6.0"
-      }
-    },
-    {
-      "identity" : "phonenumberkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/PhoneNumberKit/PhoneNumberKit.git",
-      "state" : {
-        "revision" : "52bd68dffa07ec7fc42b9851911c59e9d57fc906",
-        "version" : "5.0.0"
       }
     },
     {

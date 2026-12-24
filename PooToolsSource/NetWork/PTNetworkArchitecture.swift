@@ -14,6 +14,7 @@ import PToolsNetworkModelCore
 // 中文：独立 SwiftPM 编译时，显式导入 Core 聚合 target。
 #if SWIFT_PACKAGE
 import ptools
+import PToolsNetworkCore
 #endif
 #endif
 
@@ -213,12 +214,43 @@ public actor PTNetworkAuthRefreshCoordinator {
 public actor PTNetworkExecutor {
     public static let shared = PTNetworkExecutor(network: .share)
     private let network: Network
+#if SWIFT_PACKAGE
+    // English: Optional headless transport seam. The legacy facade remains the default;
+    // hosts can inject the Foundation-only transport when they explicitly own policies.
+    // Español: Seam opcional headless. La fachada heredada sigue siendo predeterminada;
+    // el host puede inyectar el transporte Foundation-only cuando posee las políticas.
+    // 中文：可选的 headless 传输 seam。默认仍走旧门面；宿主明确拥有策略时可注入 Foundation-only transport。
+    private let transport: (any PTNetworkTransport)?
+#endif
 
+#if SWIFT_PACKAGE
+    public init(network: Network = .share,
+                transport: (any PTNetworkTransport)? = nil) {
+        self.network = network
+        self.transport = transport
+    }
+#else
     public init(network: Network = .share) {
         self.network = network
     }
+#endif
 
     public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse {
+#if SWIFT_PACKAGE
+        if let transport {
+            let headlessRequest = PTNetworkTransportRequest(
+                url: request.url,
+                method: request.method,
+                headers: request.headers,
+                body: request.body,
+                timeout: network.requestEnvironment.requestTimeout)
+            let response = try await transport.send(headlessRequest).validatedStatus()
+            return PTNetworkResponse(request: request,
+                                     statusCode: response.statusCode,
+                                     headers: response.headers,
+                                     data: response.data)
+        }
+#endif
         var urlRequest = URLRequest(url: request.url)
         urlRequest.httpMethod = request.method
         request.headers.forEach { urlRequest.setValue($0.value, forHTTPHeaderField: $0.key) }

@@ -47,8 +47,9 @@ public extension Double {
             return self
         }
         let base = inch.rawValue
-        let screenWidth = Double(UIScreen.main.bounds.width)
-        let screenHeight = Double(UIScreen.main.bounds.height)
+        let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds
+        let screenWidth = Double(bounds.width)
+        let screenHeight = Double(bounds.height)
         // English: Keep the legacy screen-based API compatible, but never subtract one safe-area edge from the other.
         // Español: Mantén compatible la API basada en pantalla, pero no restes un borde seguro del otro.
         // 中文：保留旧版屏幕 API 的兼容性，但不能用左边减右边计算安全宽度。
@@ -62,8 +63,9 @@ public extension Double {
             return self
         }
         let base = inch.rawValue
-        let screenWidth = Double(UIScreen.main.bounds.width)
-        let screenHeight = Double(UIScreen.main.bounds.height)
+        let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds
+        let screenWidth = Double(bounds.width)
+        let screenHeight = Double(bounds.height)
         // English: The old overload is retained for source compatibility; use autoHeight(in:) for view-local layout.
         // Español: Se conserva la sobrecarga antigua; usa autoHeight(in:) para el diseño local de una vista.
         // 中文：旧重载仅用于源码兼容；View 布局请使用 autoHeight(in:)。

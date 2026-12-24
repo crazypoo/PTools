@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T15:19:35+08:00",
+  "generated_at": "2026-12-24T17:15:13+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
   "tests": [
     {
       "action": "KEEP",
@@ -41,6 +41,17 @@
       "canonical": true,
       "file_count": 1,
       "files": [
+        "Tests/PToolsApplicationLinksTests/PTApplicationLinksContractTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsApplicationLinksTests",
+      "target": "PToolsApplicationLinksTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
         "Tests/PToolsBannerTests/PTBannerQueueTests.swift"
       ],
       "level": "CONTRACT",
@@ -72,10 +83,11 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 3,
+      "file_count": 4,
       "files": [
         "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift",
         "Tests/PooToolsCoreTests/PTCoreContractTests.swift",
+        "Tests/PooToolsCoreTests/PTPerformanceBaselineTests.swift",
         "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
       ],
       "level": "CONTRACT",
@@ -238,6 +250,17 @@
       "canonical": true,
       "file_count": 1,
       "files": [
+        "Tests/PToolsHTTPFilePortalTests/PTHTTPFilePortalTokenPolicyTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsHTTPFilePortalTests",
+      "target": "PToolsHTTPFilePortalTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
         "Tests/PToolsHTTPServerTests/PTHTTPParserTests.swift"
       ],
       "level": "CONTRACT",
@@ -329,10 +352,11 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 3,
+      "file_count": 4,
       "files": [
         "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
       ],
       "level": "CONTRACT",
@@ -342,10 +366,11 @@
     {
       "action": "KEEP",
       "canonical": true,
-      "file_count": 3,
+      "file_count": 4,
       "files": [
         "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
         "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
       ],
       "level": "CONTRACT",
@@ -387,6 +412,17 @@
       "level": "CONTRACT",
       "path": "Tests/PToolsPhotoPickerTests",
       "target": "PToolsPhotoPickerTests"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "file_count": 1,
+      "files": [
+        "Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift"
+      ],
+      "level": "CONTRACT",
+      "path": "Tests/PToolsPickerTests",
+      "target": "PToolsPickerTests"
     },
     {
       "action": "KEEP",
@@ -506,5 +542,5 @@
       "target": "PooToolsMotionTests"
     }
   ],
-  "version": "6.0.0"
+  "version": "6.0.1"
 }

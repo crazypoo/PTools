@@ -3283,6 +3283,9 @@
     "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift": [
       "PToolsConstraintLayout"
     ],
+    "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": [
+      "PToolsConstraintLayout"
+    ],
     "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift": [
       "PToolsConstraintLayout"
     ],
@@ -3338,6 +3341,9 @@
       "PToolsCore"
     ],
     "PooToolsSource/PToolsCore/PTPaginationMachine.swift": [
+      "PToolsCore"
+    ],
+    "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift": [
       "PToolsCore"
     ],
     "PooToolsSource/PToolsCore/PTResourceBudget.swift": [
@@ -3751,6 +3757,9 @@
     "PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift": [
       "PToolsUIFoundation"
     ],
+    "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift": [
+      "PToolsUIFoundation"
+    ],
     "PooToolsSource/PToolsVariantCore/PTVariantSelectionEngine.swift": [
       "PToolsVariantCore"
     ],
@@ -3866,6 +3875,9 @@
       "PooToolsPhotoPicker"
     ],
     "PooToolsSource/Picker/PTBasePickerView.swift": [
+      "PooToolsPicker"
+    ],
+    "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift": [
       "PooToolsPicker"
     ],
     "PooToolsSource/Ping/ICMP.swift": [
@@ -4333,6 +4345,9 @@
     "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift": [
       "PToolsApplicationInfrastructureTests"
     ],
+    "Tests/PToolsApplicationLinksTests/PTApplicationLinksContractTests.swift": [
+      "PToolsApplicationLinksTests"
+    ],
     "Tests/PToolsBannerTests/PTBannerQueueTests.swift": [
       "PToolsBannerTests"
     ],
@@ -4426,6 +4441,9 @@
     "Tests/PToolsFontTests/PTFontRuntimeTests.swift": [
       "PToolsFontRuntimeTests"
     ],
+    "Tests/PToolsHTTPFilePortalTests/PTHTTPFilePortalTokenPolicyTests.swift": [
+      "PToolsHTTPFilePortalTests"
+    ],
     "Tests/PToolsHTTPServerTests/PTHTTPParserTests.swift": [
       "PToolsHTTPServerTests"
     ],
@@ -4498,6 +4516,9 @@
     "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift": [
       "PToolsNetworkTests"
     ],
+    "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift": [
+      "PToolsNetworkRuntimeTests"
+    ],
     "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift": [
       "PToolsNetworkRuntimeTests"
     ],
@@ -4518,6 +4539,9 @@
     ],
     "Tests/PToolsPhotoPickerTests/PTMediaSelectionProjectionTests.swift": [
       "PToolsPhotoPickerTests"
+    ],
+    "Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift": [
+      "PToolsPickerTests"
     ],
     "Tests/PToolsPlatformTests/PTPlatformTests.swift": [
       "PToolsPlatformTests"
@@ -4603,6 +4627,9 @@
     "Tests/PooToolsCoreTests/PTCoreContractTests.swift": [
       "PToolsCoreTests"
     ],
+    "Tests/PooToolsCoreTests/PTPerformanceBaselineTests.swift": [
+      "PToolsCoreTests"
+    ],
     "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift": [
       "PToolsCoreTests"
     ],
@@ -4613,5 +4640,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1537
+  "source_count": 1546
 }

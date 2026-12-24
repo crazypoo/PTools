@@ -11,16 +11,20 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 基础边界，其他功能按需安装。
 
 PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION` 和正式 Git tag 为准；当前版本为 `6.0.0`，真机/宿主回归与发布证据仍由 Jax 验收。
+以 `VERSION` 和正式 Git tag 为准；当前版本为 `6.0.1`，真机/宿主回归与发布证据仍由 Jax 验收。
 
-### 6.0.0 V6 release boundary
+### 6.0.1 V1 release boundary
 
-6.0.0 的主线分发只使用 Swift Package Manager；新代码按实际能力显式导入 canonical product，
+6.0.1 的主线分发只使用 Swift Package Manager；新代码按实际能力显式导入 canonical product，
 例如网络使用 `import PooToolsNetwork`，模型使用 `PToolsModelCore`/`PToolsModel`，安全能力使用
 `import PooToolsSecurity`。`PooToolsNetWork`、`PooToolsDataEncrypt`、SmartCodable、KakaJSON、
 `PToolsNetworkLegacyAdapters` 和旧 umbrella 兼容入口不属于 6.0 live contract。
 独立 consumer 的 `not_run`/`blocked` 不代表通过；当前边界请按 [V6 release contract](docs/PT6/PT6_V6_RELEASE_CONTRACT.md)、
-[V6 migration guide](docs/PT6/PT6_V6_MIGRATION_GUIDE.md) 和 [V6 实施状态](docs/PT6/PT6_V6_001_088_IMPLEMENTATION_STATUS.md) 查看。
+[V6 migration guide](docs/PT6/PT6_V6_MIGRATION_GUIDE.md)、[PT601-V1 tracking](docs/PT601/PT601_V1_TRACKING.md)
+和 [PT601-V1 release checklist](docs/PT601/PT601_V1_PHASE_F_STATUS.md) 查看。
+
+PT601-V1 已完成源码与静态门禁闭环；Xcode consumer、Archive、真机、视觉和性能证据继续由 Jax
+在目标环境填写，未把 `PENDING_JAX` 冒充为正式 GA。
 
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 
@@ -34,7 +38,7 @@ PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线�
 
 `5.67.4` 统一了系统导航容器与 `PTNavBar` 的自定义标题布局：两者现在共享同一套可用区域、标题尺寸和安全降级解析逻辑，保留 `setCustomTitleView(_:fillSpace:)`、`.auto/.fixed/.fill` 和 SnapKit `.snp` 兼容入口。标题视图会在按钮、安全区、分屏和窗口尺寸变化后幂等刷新；迁移说明见 [导航标题布局指南](docs/guides/PTNAVIGATION_TITLE_LAYOUT_574.md)。
 
-`5.67.1` 修复独立 `PToolsConstraintLayout` 的自动布局掩码、最终常量、句柄归属、remake 事务、首次 update、Safe Area 和非法属性校验，并加入真实 iOS Simulator XCTest 门禁；旧 `.snp` 入口继续保持兼容，生产模块仍需按 opt-in 清单逐步迁移。接入与迁移请参阅 [PTLayout 5.67 兼容指南](docs/guides/PTLAYOUT_567_COMPATIBILITY.md) 和 [迁移清单](docs/guides/PTLAYOUT_MIGRATION_CHECKLIST.md)。
+`6.0.1` 继续修复独立 `PToolsConstraintLayout` 的自动布局掩码、最终常量、句柄归属、remake 事务、首次 update、Safe Area 和非法属性校验，并加入可追溯的静态 fixture 门禁；旧 `.snp` 入口继续保持兼容，生产模块仍需按 opt-in 清单逐步迁移。接入与迁移请参阅 [PTLayout 6.0.1 V1 指南](docs/guides/PTLAYOUT_6_0_1_CONSTRAINT_LAYOUT_GUIDE.md) 和 [迁移清单](docs/guides/PTLAYOUT_MIGRATION_CHECKLIST.md)。
 
 `5.66.1` 修复 `PTSearchViewController` 清空输入框后列表被错误清空的问题；点击 clear button 会恢复调用方提供的完整未筛选数据，并保留搜索过程中的结果状态隔离。
 
@@ -384,6 +388,7 @@ Debug 和 PTInstruments 不会自动进入 Core 运行路径；测试环境显�
 - [CocoaPods / SwiftPM 包矩阵](docs/architecture/PACKAGE_MATRIX.md)
 - [直接依赖矩阵](docs/architecture/DEPENDENCY_MATRIX.md)
 - [5.x 到 6.0 迁移](docs/migration/MIGRATION_6.md)
+- [PT601-V1 实施追踪](docs/PT601/PT601_V1_TRACKING.md)
 - [6.0.0 版本历史唯一入口](docs/PT6/PT6_VERSION_HISTORY.md)
 - [V6 模块指南边界](docs/PT6/PT6_V6_MODULE_GUIDES.md)
 - [V6 文档保留规则](docs/PT6/PT6_V6_DOCUMENTATION_RETENTION.md)

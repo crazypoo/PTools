@@ -30,6 +30,15 @@
   canonical: true
   action: "KEEP"
 -
+  target: "PToolsApplicationLinksTests"
+  path: "Tests/PToolsApplicationLinksTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsApplicationLinksTests/PTApplicationLinksContractTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsBannerTests"
   path: "Tests/PToolsBannerTests"
   level: "CONTRACT"
@@ -60,10 +69,11 @@
   target: "PToolsCoreTests"
   path: "Tests/PooToolsCoreTests"
   level: "CONTRACT"
-  file_count: 3
+  file_count: 4
   files:
     - "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift"
     - "Tests/PooToolsCoreTests/PTCoreContractTests.swift"
+    - "Tests/PooToolsCoreTests/PTPerformanceBaselineTests.swift"
     - "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
   canonical: true
   action: "KEEP"
@@ -195,6 +205,15 @@
   canonical: true
   action: "KEEP"
 -
+  target: "PToolsHTTPFilePortalTests"
+  path: "Tests/PToolsHTTPFilePortalTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsHTTPFilePortalTests/PTHTTPFilePortalTokenPolicyTests.swift"
+  canonical: true
+  action: "KEEP"
+-
   target: "PToolsHTTPServerTests"
   path: "Tests/PToolsHTTPServerTests"
   level: "CONTRACT"
@@ -277,10 +296,11 @@
   target: "PToolsNetworkRuntimeTests"
   path: "Tests/PToolsNetworkTests"
   level: "CONTRACT"
-  file_count: 3
+  file_count: 4
   files:
     - "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift"
+    - "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
   canonical: true
   action: "KEEP"
@@ -288,10 +308,11 @@
   target: "PToolsNetworkTests"
   path: "Tests/PToolsNetworkTests"
   level: "CONTRACT"
-  file_count: 3
+  file_count: 4
   files:
     - "Tests/PToolsNetworkTests/PTNetworkHTMLResponseTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkModelPathTests.swift"
+    - "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift"
     - "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
   canonical: true
   action: "KEEP"
@@ -323,6 +344,15 @@
     - "Tests/PToolsPhotoPickerTests/PTMediaPickerRemainingPlanTests.swift"
     - "Tests/PToolsPhotoPickerTests/PTMediaSelectionPolicyTests.swift"
     - "Tests/PToolsPhotoPickerTests/PTMediaSelectionProjectionTests.swift"
+  canonical: true
+  action: "KEEP"
+-
+  target: "PToolsPickerTests"
+  path: "Tests/PToolsPickerTests"
+  level: "CONTRACT"
+  file_count: 1
+  files:
+    - "Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift"
   canonical: true
   action: "KEEP"
 -

@@ -1,0 +1,3613 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT601-V1-001..128",
+  "currentVersion": "6.0.1",
+  "targetVersion": "6.0.1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+  "workingTree": "DIRTY",
+  "generatedAt": "2026-12-24T21:51:40+08:00",
+  "protectedTag": "6.0.0",
+  "protectedTagRevision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "counts": {
+    "tasks": 128,
+    "CODE_DONE": 90,
+    "NO_CHANGE_VERIFIED": 38,
+    "TODO": 0,
+    "BLOCKED": 0
+  },
+  "phaseCounts": {
+    "A": {
+      "tasks": 21,
+      "CODE_DONE": 14,
+      "NO_CHANGE_VERIFIED": 7,
+      "TODO": 0,
+      "BLOCKED": 0
+    },
+    "B": {
+      "tasks": 33,
+      "CODE_DONE": 31,
+      "NO_CHANGE_VERIFIED": 2,
+      "TODO": 0,
+      "BLOCKED": 0
+    },
+    "C": {
+      "tasks": 18,
+      "CODE_DONE": 17,
+      "NO_CHANGE_VERIFIED": 1,
+      "TODO": 0,
+      "BLOCKED": 0
+    },
+    "D": {
+      "tasks": 17,
+      "CODE_DONE": 8,
+      "NO_CHANGE_VERIFIED": 9,
+      "TODO": 0,
+      "BLOCKED": 0
+    },
+    "E": {
+      "tasks": 27,
+      "CODE_DONE": 10,
+      "NO_CHANGE_VERIFIED": 17,
+      "TODO": 0,
+      "BLOCKED": 0
+    },
+    "F": {
+      "tasks": 12,
+      "CODE_DONE": 10,
+      "NO_CHANGE_VERIFIED": 2,
+      "TODO": 0,
+      "BLOCKED": 0
+    }
+  },
+  "validationPolicy": {
+    "staticAndHostEvidence": "IMPLEMENTER",
+    "xcodeConsumerArchiveDevicePerformance": "PENDING_JAX",
+    "publish": "requires separate authorization"
+  },
+  "tasks": [
+    {
+      "id": "PT601-V1-001",
+      "sequence": 1,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-002",
+      "sequence": 2,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-003",
+      "sequence": 3,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-004",
+      "sequence": 4,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-005",
+      "sequence": 5,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-006",
+      "sequence": 6,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-007",
+      "sequence": 7,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-008",
+      "sequence": 8,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-009",
+      "sequence": 9,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-010",
+      "sequence": 10,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-011",
+      "sequence": 11,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-012",
+      "sequence": 12,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-013",
+      "sequence": 13,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-014",
+      "sequence": 14,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-015",
+      "sequence": 15,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-016",
+      "sequence": 16,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-017",
+      "sequence": 17,
+      "phase": "A",
+      "scope": "P0 HTTP security, baseline and dependency ownership",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-018",
+      "sequence": 18,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-019",
+      "sequence": 19,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-020",
+      "sequence": 20,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-021",
+      "sequence": 21,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-022",
+      "sequence": 22,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-023",
+      "sequence": 23,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-024",
+      "sequence": 24,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-025",
+      "sequence": 25,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-026",
+      "sequence": 26,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-027",
+      "sequence": 27,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-028",
+      "sequence": 28,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-029",
+      "sequence": 29,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-030",
+      "sequence": 30,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-031",
+      "sequence": 31,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-032",
+      "sequence": 32,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-033",
+      "sequence": 33,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-034",
+      "sequence": 34,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-035",
+      "sequence": 35,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-036",
+      "sequence": 36,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-037",
+      "sequence": 37,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-038",
+      "sequence": 38,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-039",
+      "sequence": 39,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-040",
+      "sequence": 40,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-041",
+      "sequence": 41,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-042",
+      "sequence": 42,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-043",
+      "sequence": 43,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-044",
+      "sequence": 44,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-045",
+      "sequence": 45,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-046",
+      "sequence": 46,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-047",
+      "sequence": 47,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-048",
+      "sequence": 48,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-049",
+      "sequence": 49,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-050",
+      "sequence": 50,
+      "phase": "B",
+      "scope": "P0/P1 PToolsConstraintLayout native engine",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift",
+        "PooTools/PTLayoutLabViewController.swift",
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_B_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_b_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-051",
+      "sequence": 51,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-052",
+      "sequence": 52,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-053",
+      "sequence": 53,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-054",
+      "sequence": 54,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-055",
+      "sequence": 55,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-056",
+      "sequence": 56,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-057",
+      "sequence": 57,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-058",
+      "sequence": 58,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-059",
+      "sequence": 59,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-060",
+      "sequence": 60,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-061",
+      "sequence": 61,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-062",
+      "sequence": 62,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-063",
+      "sequence": 63,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-064",
+      "sequence": 64,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-065",
+      "sequence": 65,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-066",
+      "sequence": 66,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-067",
+      "sequence": 67,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-068",
+      "sequence": 68,
+      "phase": "C",
+      "scope": "P0/P1 PTTreePickerView long-name rendering",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+        "PooTools/PTFuncNameViewController.swift",
+        "Data/pt601-v1-tree-picker-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_C_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_c_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-069",
+      "sequence": 69,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-070",
+      "sequence": 70,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-071",
+      "sequence": 71,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-072",
+      "sequence": 72,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-073",
+      "sequence": 73,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-074",
+      "sequence": 74,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-075",
+      "sequence": 75,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-076",
+      "sequence": 76,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-077",
+      "sequence": 77,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-078",
+      "sequence": 78,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-079",
+      "sequence": 79,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-080",
+      "sequence": 80,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-081",
+      "sequence": 81,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-082",
+      "sequence": 82,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-083",
+      "sequence": 83,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-084",
+      "sequence": 84,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-085",
+      "sequence": 85,
+      "phase": "D",
+      "scope": "P1 network, model, permission, links and debug ownership",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift",
+        "Data/pt601-v1-network-model-permission-links-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_D_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-086",
+      "sequence": 86,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-087",
+      "sequence": 87,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-088",
+      "sequence": 88,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-089",
+      "sequence": 89,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-090",
+      "sequence": 90,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-091",
+      "sequence": 91,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-092",
+      "sequence": 92,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-093",
+      "sequence": 93,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-094",
+      "sequence": 94,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-095",
+      "sequence": 95,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-096",
+      "sequence": 96,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-097",
+      "sequence": 97,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-098",
+      "sequence": 98,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-099",
+      "sequence": 99,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-100",
+      "sequence": 100,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-101",
+      "sequence": 101,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-102",
+      "sequence": 102,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-103",
+      "sequence": 103,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-104",
+      "sequence": 104,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-105",
+      "sequence": 105,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-106",
+      "sequence": 106,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-107",
+      "sequence": 107,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-108",
+      "sequence": 108,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-109",
+      "sequence": 109,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-110",
+      "sequence": 110,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-111",
+      "sequence": 111,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-112",
+      "sequence": 112,
+      "phase": "E",
+      "scope": "P1/P2 lifecycle, Swift 6, scene and performance",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/Inspector/MainThreadOperation.swift",
+        "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+        "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
+        "Data/pt601-v1-risk-inventory.json",
+        "Data/pt601-v1-product-coverage.json",
+        "Data/pt601-v1-performance-fixtures.json"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_E_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-113",
+      "sequence": 113,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-114",
+      "sequence": 114,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-115",
+      "sequence": 115,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-116",
+      "sequence": 116,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-117",
+      "sequence": 117,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-118",
+      "sequence": 118,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-119",
+      "sequence": 119,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-120",
+      "sequence": 120,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-121",
+      "sequence": 121,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-122",
+      "sequence": 122,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-123",
+      "sequence": 123,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-124",
+      "sequence": 124,
+      "phase": "F",
+      "scope": "P0/P1 documentation, scripts, CI and release closure",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/generate_pt601_v1_baseline.py",
+        "Scripts/CI/generate_pt601_v1_status.py",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+        "Data/pt601-v1-status.json",
+        "docs/PT601/PT601_V1_TRACKING.md"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_F_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-125",
+      "sequence": 125,
+      "phase": "A",
+      "scope": "P0 SwiftPM symbol ownership closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-126",
+      "sequence": 126,
+      "phase": "A",
+      "scope": "P0 SwiftPM symbol ownership closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-127",
+      "sequence": 127,
+      "phase": "A",
+      "scope": "P0 SwiftPM symbol ownership closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    },
+    {
+      "id": "PT601-V1-128",
+      "sequence": 128,
+      "phase": "A",
+      "scope": "P0 SwiftPM symbol ownership closure",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+      "sourceInputsDigest": "23183f075e485cf36ec9494954ae6a0437dea0f63213ee986f394dd392fc871e",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "Package.swift",
+        "Package.resolved"
+      ],
+      "evidence": [
+        "docs/PT601/PT601_V1_PHASE_A_STATUS.md",
+        "Scripts/CI/validate_pt601_v1_phase_a_contract.py"
+      ],
+      "staticStatus": "STATIC_PASS",
+      "testsStatus": "STATIC_PASS",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Implementation/evidence status is separate from Xcode, consumer, Archive, device and performance validation."
+    }
+  ]
+}

@@ -1,0 +1,3530 @@
+{
+  "schema": "PT601-V1-ProductCoverage/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceDigest": "6c5591becde42de573b2358f94ff8be8dcf97e027e1e30bf849911a8ba541854",
+  "graphSourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "libraryProductCount": 167,
+  "executableProductCount": 3,
+  "products": [
+    {
+      "product": "PTBluetoothPermission",
+      "kind": "library",
+      "targets": [
+        "PTBluetoothPermission"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTCalendarPermission",
+      "kind": "library",
+      "targets": [
+        "PTCalendarPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTCameraPermission",
+      "kind": "library",
+      "targets": [
+        "PTCameraPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTContactsPermission",
+      "kind": "library",
+      "targets": [
+        "PTContactsPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTFaceIDPermission",
+      "kind": "library",
+      "targets": [
+        "PTFaceIDPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTHealthPermission",
+      "kind": "library",
+      "targets": [
+        "PTHealthPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTLocationPermission",
+      "kind": "library",
+      "targets": [
+        "PTLocationPermission"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTMediaPermission",
+      "kind": "library",
+      "targets": [
+        "PTMediaPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTMicPermission",
+      "kind": "library",
+      "targets": [
+        "PTMicPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTModelBenchmark",
+      "kind": "executable",
+      "targets": [
+        "PTModelBenchmark"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTModelOnlyFixture",
+      "kind": "executable",
+      "targets": [
+        "PTModelOnlyFixture"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTMotionPermission",
+      "kind": "library",
+      "targets": [
+        "PTMotionPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTNotificationPermission",
+      "kind": "library",
+      "targets": [
+        "PTNotificationPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTRemindersPermission",
+      "kind": "library",
+      "targets": [
+        "PTRemindersPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTSiriPermission",
+      "kind": "library",
+      "targets": [
+        "PTSiriPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTSpeechPermission",
+      "kind": "library",
+      "targets": [
+        "PTSpeechPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PTTrackingPermission",
+      "kind": "library",
+      "targets": [
+        "PTTrackingPermission"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAccessibility",
+      "kind": "library",
+      "targets": [
+        "PToolsAccessibility"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAcknowledgements",
+      "kind": "library",
+      "targets": [
+        "PToolsAcknowledgements"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAcknowledgementsCore",
+      "kind": "library",
+      "targets": [
+        "PToolsAcknowledgementsCore"
+      ],
+      "sourceFileCount": 9,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsActivities",
+      "kind": "library",
+      "targets": [
+        "PToolsActivities"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAppIntegrity",
+      "kind": "library",
+      "targets": [
+        "PToolsAppIntegrity"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAppIntents",
+      "kind": "library",
+      "targets": [
+        "PToolsAppIntents"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsApplicationLinks",
+      "kind": "library",
+      "targets": [
+        "PToolsApplicationLinks"
+      ],
+      "sourceFileCount": 166,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAudio",
+      "kind": "library",
+      "targets": [
+        "PToolsAudio"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAuth",
+      "kind": "library",
+      "targets": [
+        "PToolsAuth"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsAuthCore",
+      "kind": "library",
+      "targets": [
+        "PToolsAuthCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsBackgroundTasks",
+      "kind": "library",
+      "targets": [
+        "PToolsBackgroundTasks"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsBluetooth",
+      "kind": "library",
+      "targets": [
+        "PToolsBluetooth"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsConfiguration",
+      "kind": "library",
+      "targets": [
+        "PToolsConfiguration"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsConnectivity",
+      "kind": "library",
+      "targets": [
+        "PToolsConnectivity"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsConstraintLayout",
+      "kind": "library",
+      "targets": [
+        "PToolsConstraintLayout"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsContentState",
+      "kind": "library",
+      "targets": [
+        "PToolsContentState"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsCore",
+      "kind": "library",
+      "targets": [
+        "PToolsCore"
+      ],
+      "sourceFileCount": 22,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDatabase",
+      "kind": "library",
+      "targets": [
+        "PToolsDatabase"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDatabaseCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDatabaseCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDate",
+      "kind": "library",
+      "targets": [
+        "PToolsDate"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugConsoleCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugConsoleCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugConsoleUI",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugConsoleUI"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugCore"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugInspectorCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugInspectorCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugInspectorLegacyUI",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugInspectorLegacyUI"
+      ],
+      "sourceFileCount": 305,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugInspectorUI",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugInspectorUI"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugInventoryCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugInventoryCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugMetricsCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugMetricsCore"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugMetricsUI",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugMetricsUI"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugNetworkCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugNetworkCore"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugStorageCore",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugStorageCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDebugStudioBridge",
+      "kind": "library",
+      "targets": [
+        "PToolsDebugStudioBridge"
+      ],
+      "sourceFileCount": 8,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDeepLink",
+      "kind": "library",
+      "targets": [
+        "PToolsDeepLink"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDevice",
+      "kind": "library",
+      "targets": [
+        "PToolsDevice"
+      ],
+      "sourceFileCount": 14,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsDocuments",
+      "kind": "library",
+      "targets": [
+        "PToolsDocuments"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsFeedback",
+      "kind": "library",
+      "targets": [
+        "PToolsFeedback"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsFontCatalogCore",
+      "kind": "library",
+      "targets": [
+        "PToolsFontCatalogCore"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsForm",
+      "kind": "library",
+      "targets": [
+        "PToolsForm"
+      ],
+      "sourceFileCount": 8,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsHTTPFilePortal",
+      "kind": "library",
+      "targets": [
+        "PToolsHTTPFilePortal"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsHTTPServer",
+      "kind": "library",
+      "targets": [
+        "PToolsHTTPServer"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsLogging",
+      "kind": "library",
+      "targets": [
+        "PToolsLogging"
+      ],
+      "sourceFileCount": 8,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsMap",
+      "kind": "library",
+      "targets": [
+        "PToolsMap"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsMapCore",
+      "kind": "library",
+      "targets": [
+        "PToolsMapCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsModel",
+      "kind": "library",
+      "targets": [
+        "PToolsModel"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsModelCombine",
+      "kind": "library",
+      "targets": [
+        "PToolsModelCombine"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsModelCore",
+      "kind": "library",
+      "targets": [
+        "PToolsModelCore"
+      ],
+      "sourceFileCount": 18,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsModelUIKit",
+      "kind": "library",
+      "targets": [
+        "PToolsModelUIKit"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsNetworkCore",
+      "kind": "library",
+      "targets": [
+        "PToolsNetworkCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsNetworkModelCore",
+      "kind": "library",
+      "targets": [
+        "PToolsNetworkModelCore"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsNotifications",
+      "kind": "library",
+      "targets": [
+        "PToolsNotifications"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsObservability",
+      "kind": "library",
+      "targets": [
+        "PToolsObservability"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsObservabilityCore",
+      "kind": "library",
+      "targets": [
+        "PToolsObservabilityCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsOverlay",
+      "kind": "library",
+      "targets": [
+        "PToolsOverlay"
+      ],
+      "sourceFileCount": 6,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsPermissionCore",
+      "kind": "library",
+      "targets": [
+        "PToolsPermissionCore"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsPermissionUI",
+      "kind": "library",
+      "targets": [
+        "PToolsPermissionUI"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsRealtime",
+      "kind": "library",
+      "targets": [
+        "PToolsRealtime"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsRealtimeCore",
+      "kind": "library",
+      "targets": [
+        "PToolsRealtimeCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsRouteCore",
+      "kind": "library",
+      "targets": [
+        "PToolsRouteCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSecurityCore",
+      "kind": "library",
+      "targets": [
+        "PToolsSecurityCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSimulation",
+      "kind": "library",
+      "targets": [
+        "PToolsSimulation"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSimulationCore",
+      "kind": "library",
+      "targets": [
+        "PToolsSimulationCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsStorage",
+      "kind": "library",
+      "targets": [
+        "PToolsStorage"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsStorageCore",
+      "kind": "library",
+      "targets": [
+        "PToolsStorageCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsStoreKit",
+      "kind": "library",
+      "targets": [
+        "PToolsStoreKit"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsStudioProtocolCore",
+      "kind": "library",
+      "targets": [
+        "PToolsStudioProtocolCore"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSymbols",
+      "kind": "library",
+      "targets": [
+        "PToolsSymbols"
+      ],
+      "sourceFileCount": 9,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSync",
+      "kind": "library",
+      "targets": [
+        "PToolsSync"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsSyncCore",
+      "kind": "library",
+      "targets": [
+        "PToolsSyncCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsTheme",
+      "kind": "library",
+      "targets": [
+        "PToolsTheme"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsTransfer",
+      "kind": "library",
+      "targets": [
+        "PToolsTransfer"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsTransferCore",
+      "kind": "library",
+      "targets": [
+        "PToolsTransferCore"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsUIFoundation",
+      "kind": "library",
+      "targets": [
+        "PToolsUIFoundation"
+      ],
+      "sourceFileCount": 17,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsVariantCore",
+      "kind": "library",
+      "targets": [
+        "PToolsVariantCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsWeb",
+      "kind": "library",
+      "targets": [
+        "PToolsWeb"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsWebBridge",
+      "kind": "library",
+      "targets": [
+        "PToolsWebBridge"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsWebCore",
+      "kind": "library",
+      "targets": [
+        "PToolsWebCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PToolsWidgetCore",
+      "kind": "library",
+      "targets": [
+        "PToolsWidgetCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsAll",
+      "kind": "library",
+      "targets": [
+        "PTBluetoothPermission",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTContactsPermission",
+        "PTFaceIDPermission",
+        "PTHealthPermission",
+        "PTLocationPermission",
+        "PTMediaPermission",
+        "PTMicPermission",
+        "PTMotionPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PTSiriPermission",
+        "PTSpeechPermission",
+        "PTTrackingPermission",
+        "PToolsAccessibility",
+        "PToolsActivities",
+        "PToolsAppIntents",
+        "PToolsAudio",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConfiguration",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsContentState",
+        "PToolsDate",
+        "PToolsDeepLink",
+        "PToolsDocuments",
+        "PToolsFeedback",
+        "PToolsForm",
+        "PToolsHTTPFilePortal",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsModel",
+        "PToolsModelCombine",
+        "PToolsModelCore",
+        "PToolsModelUIKit",
+        "PToolsNotifications",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsPermissionUI",
+        "PToolsRouteCore",
+        "PToolsSimulation",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsSymbols",
+        "PToolsTheme",
+        "PToolsWidgetCore",
+        "PooToolsBankCard",
+        "PooToolsBanner",
+        "PooToolsBioID",
+        "PooToolsCalendar",
+        "PooToolsCheckBox",
+        "PooToolsCheckDirtyWord",
+        "PooToolsCheckUpdate",
+        "PooToolsChinesePinyin",
+        "PooToolsCircle",
+        "PooToolsCodeView",
+        "PooToolsContact",
+        "PooToolsCountry",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsDEBUGTrackingEyes",
+        "PooToolsGuide",
+        "PooToolsHandSign",
+        "PooToolsHarbethKit",
+        "PooToolsHeartRate",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsInstructions",
+        "PooToolsKeyChain",
+        "PooToolsKeyboard",
+        "PooToolsLaunchTimeProfiler",
+        "PooToolsLayout",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsLocation",
+        "PooToolsMediaCore",
+        "PooToolsMediaViewer",
+        "PooToolsMessageKit",
+        "PooToolsMotion",
+        "PooToolsNetwork",
+        "PooToolsNetworkSpeedTest",
+        "PooToolsOSSKitSpeech",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPagingControl",
+        "PooToolsPhoneInfo",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsPing",
+        "PooToolsPopover",
+        "PooToolsProgressBar",
+        "PooToolsRateView",
+        "PooToolsRouter",
+        "PooToolsSVG",
+        "PooToolsScanQRCode",
+        "PooToolsScrollBanner",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsSegmented",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSmartScreenshot",
+        "PooToolsSocketKit",
+        "PooToolsSpeedPanel",
+        "PooToolsSplitView",
+        "PooToolsStepCount",
+        "PooToolsStepper",
+        "PooToolsTelephony",
+        "PooToolsTipsView",
+        "PooToolsVideoEditor",
+        "PooToolsVision",
+        "PooToolsWhatsNewsKit",
+        "PooToolsiOS17Tips",
+        "ptools"
+      ],
+      "sourceFileCount": 436,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsBankCard",
+      "kind": "library",
+      "targets": [
+        "PooToolsBankCard"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsBanner",
+      "kind": "library",
+      "targets": [
+        "PooToolsBanner"
+      ],
+      "sourceFileCount": 5,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsBioID",
+      "kind": "library",
+      "targets": [
+        "PooToolsBioID"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCalendar",
+      "kind": "library",
+      "targets": [
+        "PooToolsCalendar"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCheckBox",
+      "kind": "library",
+      "targets": [
+        "PooToolsCheckBox"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCheckDirtyWord",
+      "kind": "library",
+      "targets": [
+        "PooToolsCheckDirtyWord"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCheckUpdate",
+      "kind": "library",
+      "targets": [
+        "PooToolsCheckUpdate"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsChinesePinyin",
+      "kind": "library",
+      "targets": [
+        "PooToolsChinesePinyin"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCircle",
+      "kind": "library",
+      "targets": [
+        "PooToolsCircle"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCodeView",
+      "kind": "library",
+      "targets": [
+        "PooToolsCodeView"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsContact",
+      "kind": "library",
+      "targets": [
+        "PooToolsContact"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCountry",
+      "kind": "library",
+      "targets": [
+        "PooToolsCountry"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsCustomerLabel",
+      "kind": "library",
+      "targets": [
+        "PooToolsCustomerLabel"
+      ],
+      "sourceFileCount": 7,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsDEBUG",
+      "kind": "library",
+      "targets": [
+        "PooToolsDEBUG"
+      ],
+      "sourceFileCount": 14,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsDEBUGTrackingEyes",
+      "kind": "library",
+      "targets": [
+        "PooToolsDEBUGTrackingEyes"
+      ],
+      "sourceFileCount": 6,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsFilterCamera",
+      "kind": "library",
+      "targets": [
+        "PooToolsFilterCamera"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsGuide",
+      "kind": "library",
+      "targets": [
+        "PooToolsGuide"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsHandSign",
+      "kind": "library",
+      "targets": [
+        "PooToolsHandSign"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsHarbethKit",
+      "kind": "library",
+      "targets": [
+        "PooToolsHarbethKit"
+      ],
+      "sourceFileCount": 10,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsHeartRate",
+      "kind": "library",
+      "targets": [
+        "PooToolsHeartRate"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsHud",
+      "kind": "library",
+      "targets": [
+        "PooToolsHud"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsImageEditor",
+      "kind": "library",
+      "targets": [
+        "PooToolsImageEditor"
+      ],
+      "sourceFileCount": 19,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsImagePicker",
+      "kind": "library",
+      "targets": [
+        "PooToolsImagePicker"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsInput",
+      "kind": "library",
+      "targets": [
+        "PooToolsInput"
+      ],
+      "sourceFileCount": 16,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsInstructions",
+      "kind": "library",
+      "targets": [
+        "PooToolsInstructions"
+      ],
+      "sourceFileCount": 6,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsKeyChain",
+      "kind": "library",
+      "targets": [
+        "PooToolsKeyChain"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsKeyboard",
+      "kind": "library",
+      "targets": [
+        "PooToolsKeyboard"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsLaunchTimeProfiler",
+      "kind": "library",
+      "targets": [
+        "PooToolsLaunchTimeProfiler"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsLayout",
+      "kind": "library",
+      "targets": [
+        "PooToolsLayout"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsLivePhoto",
+      "kind": "library",
+      "targets": [
+        "PooToolsLivePhoto"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsLoading",
+      "kind": "library",
+      "targets": [
+        "PooToolsLoading"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsLocation",
+      "kind": "library",
+      "targets": [
+        "PooToolsLocation"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsMediaCore",
+      "kind": "library",
+      "targets": [
+        "PooToolsMediaCore"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsMediaViewer",
+      "kind": "library",
+      "targets": [
+        "PooToolsMediaViewer"
+      ],
+      "sourceFileCount": 7,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsMessageKit",
+      "kind": "library",
+      "targets": [
+        "PooToolsMessageKit"
+      ],
+      "sourceFileCount": 19,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsMotion",
+      "kind": "library",
+      "targets": [
+        "PooToolsMotion"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsNetwork",
+      "kind": "library",
+      "targets": [
+        "PooToolsNetwork"
+      ],
+      "sourceFileCount": 10,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsNetworkSpeedTest",
+      "kind": "library",
+      "targets": [
+        "PooToolsNetworkSpeedTest"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsOSSKitSpeech",
+      "kind": "library",
+      "targets": [
+        "PooToolsOSSKitSpeech"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPDF",
+      "kind": "library",
+      "targets": [
+        "PooToolsPDF"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPageControl",
+      "kind": "library",
+      "targets": [
+        "PooToolsPageControl"
+      ],
+      "sourceFileCount": 6,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPagingControl",
+      "kind": "library",
+      "targets": [
+        "PooToolsPagingControl"
+      ],
+      "sourceFileCount": 10,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPhoneInfo",
+      "kind": "library",
+      "targets": [
+        "PooToolsPhoneInfo"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPhotoPicker",
+      "kind": "library",
+      "targets": [
+        "PooToolsPhotoPicker"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPicker",
+      "kind": "library",
+      "targets": [
+        "PooToolsPicker"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPing",
+      "kind": "library",
+      "targets": [
+        "PooToolsPing"
+      ],
+      "sourceFileCount": 5,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsPopover",
+      "kind": "library",
+      "targets": [
+        "PooToolsPopover"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsProgressBar",
+      "kind": "library",
+      "targets": [
+        "PooToolsProgressBar"
+      ],
+      "sourceFileCount": 4,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsRateView",
+      "kind": "library",
+      "targets": [
+        "PooToolsRateView"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsRouter",
+      "kind": "library",
+      "targets": [
+        "PooToolsRouter"
+      ],
+      "sourceFileCount": 20,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSVG",
+      "kind": "library",
+      "targets": [
+        "PooToolsSVG"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsScanQRCode",
+      "kind": "library",
+      "targets": [
+        "PooToolsScanQRCode"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsScrollBanner",
+      "kind": "library",
+      "targets": [
+        "PooToolsScrollBanner"
+      ],
+      "sourceFileCount": 5,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSearch",
+      "kind": "library",
+      "targets": [
+        "PooToolsSearch"
+      ],
+      "sourceFileCount": 14,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSearchBar",
+      "kind": "library",
+      "targets": [
+        "PooToolsSearchBar"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSecurity",
+      "kind": "library",
+      "targets": [
+        "PooToolsSecurity"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSegmented",
+      "kind": "library",
+      "targets": [
+        "PooToolsSegmented"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsShare",
+      "kind": "library",
+      "targets": [
+        "PooToolsShare"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSlider",
+      "kind": "library",
+      "targets": [
+        "PooToolsSlider"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSmartScreenshot",
+      "kind": "library",
+      "targets": [
+        "PooToolsSmartScreenshot"
+      ],
+      "sourceFileCount": 7,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSocketKit",
+      "kind": "library",
+      "targets": [
+        "PooToolsSocketKit"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSpeedPanel",
+      "kind": "library",
+      "targets": [
+        "PooToolsSpeedPanel"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsSplitView",
+      "kind": "library",
+      "targets": [
+        "PooToolsSplitView"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsStepCount",
+      "kind": "library",
+      "targets": [
+        "PooToolsStepCount"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsStepper",
+      "kind": "library",
+      "targets": [
+        "PooToolsStepper"
+      ],
+      "sourceFileCount": 3,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsTelephony",
+      "kind": "library",
+      "targets": [
+        "PooToolsTelephony"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsTipsView",
+      "kind": "library",
+      "targets": [
+        "PooToolsTipsView"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsVideoCache",
+      "kind": "library",
+      "targets": [
+        "ptools"
+      ],
+      "sourceFileCount": 30,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsVideoEditor",
+      "kind": "library",
+      "targets": [
+        "PooToolsVideoEditor"
+      ],
+      "sourceFileCount": 34,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsVision",
+      "kind": "library",
+      "targets": [
+        "PooToolsVision"
+      ],
+      "sourceFileCount": 2,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsWebKit",
+      "kind": "library",
+      "targets": [
+        "PooToolsWebKit"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsWhatsNewsKit",
+      "kind": "library",
+      "targets": [
+        "PooToolsWhatsNewsKit"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "PooToolsiOS17Tips",
+      "kind": "library",
+      "targets": [
+        "PooToolsiOS17Tips"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "pt-acknowledgements",
+      "kind": "executable",
+      "targets": [
+        "PTAcknowledgementsGenerator"
+      ],
+      "sourceFileCount": 1,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    },
+    {
+      "product": "ptools",
+      "kind": "library",
+      "targets": [
+        "ptools"
+      ],
+      "sourceFileCount": 30,
+      "coverage": {
+        "publicEntry": "STATIC_GRAPH",
+        "dependency": "STATIC_GRAPH",
+        "lifecycle": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "scene": "STATIC_REVIEW_REQUIRED_RUNTIME_PENDING",
+        "privacy": "STATIC_GRAPH",
+        "resource": "STATIC_GRAPH",
+        "boundary": "STATIC_GRAPH",
+        "tests": "STATIC_GRAPH"
+      },
+      "status": "STATIC_PASS",
+      "runtimeEvidence": "PENDING_JAX"
+    }
+  ],
+  "runtimeEvidence": "PENDING_JAX"
+}

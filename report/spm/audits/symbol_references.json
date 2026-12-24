@@ -3620,7 +3620,7 @@
   {
     "symbolName": "PTMediaSaveService",
     "referencePath": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-    "line": 810,
+    "line": 811,
     "ownerTarget": "PooToolsHarbethKit",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Harbeth;Photos;ptools",
@@ -3665,7 +3665,7 @@
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-    "line": 657,
+    "line": 658,
     "ownerTarget": "PooToolsHarbethKit",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Harbeth;Photos;ptools",
@@ -3674,7 +3674,7 @@
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-    "line": 737,
+    "line": 738,
     "ownerTarget": "PooToolsHarbethKit",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Harbeth;Photos;ptools",
@@ -3683,7 +3683,7 @@
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-    "line": 745,
+    "line": 746,
     "ownerTarget": "PooToolsHarbethKit",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Harbeth;Photos;ptools",
@@ -6455,55 +6455,55 @@
   {
     "symbolName": "getCurrentVC",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 162,
+    "line": 173,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTSceneContext",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 17,
+    "line": 20,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTSceneContext",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 189,
+    "line": 200,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTSceneContext",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 193,
+    "line": 204,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTSceneContext",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 197,
+    "line": 208,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTUtils",
     "referencePath": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
-    "line": 162,
+    "line": 173,
     "ownerTarget": "ptools",
     "requiredModule": "ptools",
-    "currentImports": "PToolsCore;UIKit",
+    "currentImports": "PToolsCore;PToolsUIFoundation;UIKit",
     "ownerCandidates": "ptools"
   },
   {
@@ -9879,15 +9879,6 @@
     "ownerTarget": "PooToolsDEBUG",
     "requiredModule": "ptools",
     "currentImports": "PToolsUIFoundation;SnapKit;UIKit;ptools",
-    "ownerCandidates": "ptools"
-  },
-  {
-    "symbolName": "PTSceneContext",
-    "referencePath": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
-    "line": 281,
-    "ownerTarget": "PToolsDebugStudioBridge",
-    "requiredModule": "ptools",
-    "currentImports": "Darwin;Foundation;PToolsDebugInspectorCore;PToolsDebugInspectorUI;PToolsDebugStorageCore;PToolsStudioProtocolCore;PooToolsDEBUG;UIKit;ptools",
     "ownerCandidates": "ptools"
   },
   {
@@ -13968,15 +13959,6 @@
     "ownerCandidates": "ptools"
   },
   {
-    "symbolName": "PTSceneContext",
-    "referencePath": "PooToolsSource/Overlay/PTOverlayPresentation.swift",
-    "line": 55,
-    "ownerTarget": "PToolsOverlay",
-    "requiredModule": "ptools",
-    "currentImports": "UIKit;ptools",
-    "ownerCandidates": "ptools"
-  },
-  {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/PDF/PTPDFManager.swift",
     "line": 121,
@@ -14046,24 +14028,6 @@
     "ownerTarget": "PToolsAcknowledgements",
     "requiredModule": "ptools",
     "currentImports": "PToolsAcknowledgementsCore;PooToolsSearch;SnapKit;UIKit;ptools",
-    "ownerCandidates": "ptools"
-  },
-  {
-    "symbolName": "PTNSLogConsole",
-    "referencePath": "PooToolsSource/PToolsAudio/PTAudio.swift",
-    "line": 361,
-    "ownerTarget": "PToolsAudio",
-    "requiredModule": "ptools",
-    "currentImports": "AVFoundation;Foundation;PTMicPermission",
-    "ownerCandidates": "ptools"
-  },
-  {
-    "symbolName": "PTNSLogConsole",
-    "referencePath": "PooToolsSource/PToolsAudio/PTAudio.swift",
-    "line": 526,
-    "ownerTarget": "PToolsAudio",
-    "requiredModule": "ptools",
-    "currentImports": "AVFoundation;Foundation;PTMicPermission",
     "ownerCandidates": "ptools"
   },
   {
@@ -17903,7 +17867,7 @@
   {
     "symbolName": "addSubviews",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 228,
+    "line": 264,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17912,7 +17876,7 @@
   {
     "symbolName": "addSubviews",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 238,
+    "line": 274,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17921,7 +17885,16 @@
   {
     "symbolName": "addSubviews",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 290,
+    "line": 326,
+    "ownerTarget": "PooToolsPicker",
+    "requiredModule": "ptools",
+    "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
+    "ownerCandidates": "ptools"
+  },
+  {
+    "symbolName": "addSubviews",
+    "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
+    "line": 1378,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17930,7 +17903,7 @@
   {
     "symbolName": "stringIsEmpty",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 335,
+    "line": 371,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17939,7 +17912,7 @@
   {
     "symbolName": "PTSceneContext",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 465,
+    "line": 507,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17948,7 +17921,7 @@
   {
     "symbolName": "PTFeedbackCenter",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 459,
+    "line": 501,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "PToolsCore",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17957,7 +17930,7 @@
   {
     "symbolName": "PTFeedbackCenter",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 654,
+    "line": 696,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "PToolsCore",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17966,7 +17939,7 @@
   {
     "symbolName": "PTFeedbackCenter",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 710,
+    "line": 752,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "PToolsCore",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17975,7 +17948,7 @@
   {
     "symbolName": "PTFeedbackCenter",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 1200,
+    "line": 1242,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "PToolsCore",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17984,7 +17957,7 @@
   {
     "symbolName": "PTFeedbackCenter",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 1360,
+    "line": 1490,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "PToolsCore",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -17993,7 +17966,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 292,
+    "line": 328,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",
@@ -18002,7 +17975,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/Picker/PTBasePickerView.swift",
-    "line": 298,
+    "line": 334,
     "ownerTarget": "PooToolsPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;PToolsCore;SnapKit;UIKit;ptools",

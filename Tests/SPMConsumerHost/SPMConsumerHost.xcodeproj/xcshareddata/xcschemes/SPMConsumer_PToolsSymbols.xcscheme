@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "46B22058D35B16D434A0E4BD"
+               BlueprintIdentifier = "55D42DDA4D77B915A845DB17"
                BuildableName = "SPMConsumer_PToolsSymbols.app"
                BlueprintName = "SPMConsumer_PToolsSymbols"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "46B22058D35B16D434A0E4BD"
+            BlueprintIdentifier = "55D42DDA4D77B915A845DB17"
             BuildableName = "SPMConsumer_PToolsSymbols.app"
             BlueprintName = "SPMConsumer_PToolsSymbols"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "46B22058D35B16D434A0E4BD"
+            BlueprintIdentifier = "55D42DDA4D77B915A845DB17"
             BuildableName = "SPMConsumer_PToolsSymbols.app"
             BlueprintName = "SPMConsumer_PToolsSymbols"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "46B22058D35B16D434A0E4BD"
+            BlueprintIdentifier = "55D42DDA4D77B915A845DB17"
             BuildableName = "SPMConsumer_PToolsSymbols.app"
             BlueprintName = "SPMConsumer_PToolsSymbols"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

@@ -1158,7 +1158,23 @@
   },
   {
     "dependencies": [
-      "PTMicPermission"
+      "PToolsApplicationLinks"
+    ],
+    "name": "PToolsApplicationLinksTests",
+    "path": "Tests/PToolsApplicationLinksTests",
+    "product_memberships": [],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "Tests/PToolsApplicationLinksTests/PTApplicationLinksContractTests.swift"
+    ],
+    "swift_settings": [],
+    "type": "test"
+  },
+  {
+    "dependencies": [
+      "PTMicPermission",
+      "PToolsLogging"
     ],
     "name": "PToolsAudio",
     "path": "PooToolsSource/PToolsAudio",
@@ -1495,9 +1511,10 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 3,
+    "source_count": 4,
     "sources": [
       "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift",
+      "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
       "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
       "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift"
     ],
@@ -1644,7 +1661,7 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 21,
+    "source_count": 22,
     "sources": [
       "PooToolsSource/PToolsCore/PTAsyncUtilities.swift",
       "PooToolsSource/PToolsCore/PTBackflowContracts.swift",
@@ -1661,6 +1678,7 @@
       "PooToolsSource/PToolsCore/PTMainActorBridge.swift",
       "PooToolsSource/PToolsCore/PTMotionPolicy.swift",
       "PooToolsSource/PToolsCore/PTPaginationMachine.swift",
+      "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift",
       "PooToolsSource/PToolsCore/PTResourceBudget.swift",
       "PooToolsSource/PToolsCore/PTSessionScope.swift",
       "PooToolsSource/PToolsCore/PTSingleFlight.swift",
@@ -1689,10 +1707,11 @@
     "path": "Tests/PooToolsCoreTests",
     "product_memberships": [],
     "resources": [],
-    "source_count": 3,
+    "source_count": 4,
     "sources": [
       "Tests/PooToolsCoreTests/PTBackflowContractsTests.swift",
       "Tests/PooToolsCoreTests/PTCoreContractTests.swift",
+      "Tests/PooToolsCoreTests/PTPerformanceBaselineTests.swift",
       "Tests/PooToolsCoreTests/PTTimeSchedulerBackflowTests.swift"
     ],
     "swift_settings": [],
@@ -2656,6 +2675,7 @@
       "PToolsDebugNetworkCore",
       "PToolsDebugStorageCore",
       "PToolsStudioProtocolCore",
+      "PToolsUIFoundation",
       "PooToolsDEBUG"
     ],
     "name": "PToolsDebugStudioBridge",
@@ -3184,6 +3204,30 @@
     "type": "regular"
   },
   {
+    "dependencies": [
+      "PToolsHTTPFilePortal"
+    ],
+    "name": "PToolsHTTPFilePortalTests",
+    "path": "Tests/PToolsHTTPFilePortalTests",
+    "product_memberships": [],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "Tests/PToolsHTTPFilePortalTests/PTHTTPFilePortalTokenPolicyTests.swift"
+    ],
+    "swift_settings": [
+      {
+        "kind": {
+          "enableUpcomingFeature": {
+            "_0": "StrictConcurrency"
+          }
+        },
+        "tool": "swift"
+      }
+    ],
+    "type": "test"
+  },
+  {
     "dependencies": [],
     "name": "PToolsHTTPServer",
     "path": "PooToolsSource/PToolsHTTPServer",
@@ -3274,6 +3318,7 @@
       "PToolsForm",
       "PToolsDocuments",
       "PToolsConfiguration",
+      "PToolsAudio",
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsOverlay",
@@ -3751,14 +3796,16 @@
     "dependencies": [
       "PToolsCore",
       "PToolsModelCore",
+      "PToolsNetworkCore",
       "PooToolsNetwork"
     ],
     "name": "PToolsNetworkRuntimeTests",
     "path": "Tests/PToolsNetworkTests",
     "product_memberships": [],
     "resources": [],
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
+      "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
       "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift"
     ],
     "swift_settings": [],
@@ -4131,6 +4178,30 @@
       "Tests/PToolsPhotoPickerTests/PTMediaSelectionProjectionTests.swift"
     ],
     "swift_settings": [],
+    "type": "test"
+  },
+  {
+    "dependencies": [
+      "PooToolsPicker"
+    ],
+    "name": "PToolsPickerTests",
+    "path": "Tests/PToolsPickerTests",
+    "product_memberships": [],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift"
+    ],
+    "swift_settings": [
+      {
+        "kind": {
+          "enableUpcomingFeature": {
+            "_0": "StrictConcurrency"
+          }
+        },
+        "tool": "swift"
+      }
+    ],
     "type": "test"
   },
   {
@@ -4982,7 +5053,7 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 16,
+    "source_count": 17,
     "sources": [
       "PooToolsSource/PToolsUIFoundation/PTRichText.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift",
@@ -4999,7 +5070,8 @@
       "PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichTextMediaController.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichTextRoundedBackground.swift",
-      "PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift"
+      "PooToolsSource/PToolsUIFoundation/PTUIFoundationSnapKitEX.swift",
+      "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift"
     ],
     "swift_settings": [
       {
@@ -6808,9 +6880,10 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
-      "PooToolsSource/Picker/PTBasePickerView.swift"
+      "PooToolsSource/Picker/PTBasePickerView.swift",
+      "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"
     ],
     "swift_settings": [
       {

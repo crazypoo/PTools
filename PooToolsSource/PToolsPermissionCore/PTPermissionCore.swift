@@ -238,6 +238,14 @@ open class PTPermission: PTPermissionRequesting {
     open var settingsURL: URL? { PTPermissionSettings.applicationURL }
     open var canBePresentWithCustomInterface: Bool { true }
 
+    // English: Coalesce concurrent authorization requests so one UI prompt and one
+    // system callback serve all callers. The task is MainActor-owned and never crosses
+    // the public boundary as a UIKit object.
+    // Español: Agrupa solicitudes concurrentes para que una sola alerta y callback del
+    // sistema atiendan a todos los llamadores.
+    // 中文：合并并发权限请求，让一次系统弹窗和一次回调服务所有调用方。
+    private var inFlightStatusTask: Task<Status, Never>?
+
     // English: Provide a safe fallback for compatibility UIs when the concrete permission target is not linked.
     // Español: Proporciona una alternativa segura para las UI compatibles cuando no se enlaza el target de permiso concreto.
     // 中文：当具体权限 target 未链接时，为兼容 UI 提供安全的兜底状态。
@@ -279,6 +287,25 @@ open class PTPermission: PTPermissionRequesting {
     }
 
     public func requestStatus() async -> Status {
+        if status != .notDetermined {
+            return status
+        }
+
+        if let inFlightStatusTask {
+            return await inFlightStatusTask.value
+        }
+
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return Status.notSupported }
+            return await self.requestStatusOnce()
+        }
+        inFlightStatusTask = task
+        let result = await task.value
+        inFlightStatusTask = nil
+        return result
+    }
+
+    private func requestStatusOnce() async -> Status {
         if status != .notDetermined {
             return status
         }

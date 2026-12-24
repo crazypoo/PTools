@@ -1,4 +1,7 @@
-# PTLayout Lab 5.67.0 Demo Catalog
+# 历史文档：PTLayout Lab 5.67.0 Demo Catalog
+
+> 本文件保留 5.67.x 的 Demo 目录证据，不再作为当前目录维护。当前 PT601-V1 Demo 入口请查看
+> [PTLayout 6.0.1 V1 Demo Catalog](PTLAYOUT_6_0_1_DEMO_CATALOG.md)。
 
 <!-- English: Stable IDs are the contract used by the Example catalog and UI automation. -->
 <!-- Español: Los IDs estables son el contrato del catálogo Example y de la automatización UI. -->

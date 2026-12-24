@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E0A56F9C3252694061D7B884"
+               BlueprintIdentifier = "9F6925145CA2CECDB69B9A3C"
                BuildableName = "SPMConsumer_PToolsHTTPServer.app"
                BlueprintName = "SPMConsumer_PToolsHTTPServer"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E0A56F9C3252694061D7B884"
+            BlueprintIdentifier = "9F6925145CA2CECDB69B9A3C"
             BuildableName = "SPMConsumer_PToolsHTTPServer.app"
             BlueprintName = "SPMConsumer_PToolsHTTPServer"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E0A56F9C3252694061D7B884"
+            BlueprintIdentifier = "9F6925145CA2CECDB69B9A3C"
             BuildableName = "SPMConsumer_PToolsHTTPServer.app"
             BlueprintName = "SPMConsumer_PToolsHTTPServer"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E0A56F9C3252694061D7B884"
+            BlueprintIdentifier = "9F6925145CA2CECDB69B9A3C"
             BuildableName = "SPMConsumer_PToolsHTTPServer.app"
             BlueprintName = "SPMConsumer_PToolsHTTPServer"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

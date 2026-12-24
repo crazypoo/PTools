@@ -1,13 +1,18 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.0`（来自 `VERSION`，SwiftPM-only V6 收尾线）
+> 当前代码基线：`6.0.1`（来自 `VERSION`，SwiftPM-only PT601-V1 可靠性收尾线）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为当前 V6 候选基线，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为受保护历史基线，`6.0.1` 为当前 PT601-V1 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
 
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。
 
-## PTools 6.0 PT6-001～200 主线
+## PTools 6.0.1 PT601-V1-001～128 主线
+
+- ✅ A～F 已完成源码、静态审计、ConstraintLayout/TreePicker fixture、SwiftPM ownership、风险与产品覆盖矩阵、性能协议和发布脚本收口。
+- ⬜ Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 完成；`PENDING_JAX` 不计为发布通过。
+
+## PTools 6.0 PT6-001～200 历史主线
 
 - ✅ A～E（PT6-001～170）已完成源码、静态审计、隐私资源、迁移矩阵、Demo registry 和完整文档治理；consumer/宿主/Archive 证据仍留在 F 阶段。
 - ⬜ F（PT6-171～200）待完成 iOS Xcode consumer、宿主、Archive、最终隐私报告和发布前证据；真机验证由 Jax 负责。

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_sendable_exceptions.rb",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
-  "generated_at": "2026-12-24T08:39:02Z",
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "generated_at": "2026-12-24T12:27:23Z",
   "generated_from": "PooToolsSource/**/*.swift",
   "allowlist": [
     "PooToolsSource/Category/AVExport+PTEX.swift",
@@ -177,7 +177,7 @@
     {
       "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
       "line": 15,
-      "declaration": "final class MainThreadAsyncOperation: MainThreadOperation, @unchecked Sendable {",
+      "declaration": "final class MainThreadAsyncOperation: MainThreadOperation, @unchecked Sendable {}",
       "allowlisted": true
     },
     {
@@ -428,11 +428,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:39:02Z",
+  "generatedAt": "2026-12-24T12:27:23Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceVersion": "6.0.0",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_sendable_exceptions.rb",
-  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
+  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
 }

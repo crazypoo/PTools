@@ -238,7 +238,13 @@ public actor PTHTTPFilePortal {
             cookieToken(from: request.headers.firstValue(for: "Cookie")),
             allowQueryBootstrap ? request.query["token"] : nil
         ].compactMap { $0 }
-        return candidates.contains { constantTimeEqual($0, sessionToken) && isValidSessionToken($0) }
+        // Validate untrusted candidates before allocating comparison buffers.
+        // This keeps query/header input bounded and rejects malformed tokens
+        // before comparing them with the configured secret.
+        return candidates.contains { candidate in
+            guard isValidSessionToken(candidate) else { return false }
+            return constantTimeEqual(candidate, sessionToken)
+        }
     }
 
     private func safeURL(for relativePath: String) -> URL? {
@@ -349,20 +355,13 @@ public actor PTHTTPFilePortal {
     }
 
     private func isValidSessionToken(_ token: String) -> Bool {
-        guard token.utf8.count >= 32, let expiresAt = configuration.sessionTokenExpiresAt else { return false }
-        let now = Date()
-        return expiresAt > now && expiresAt <= now.addingTimeInterval(24 * 60 * 60)
+        PTHTTPFilePortalTokenPolicy.isValid(token,
+                                            expiresAt: configuration.sessionTokenExpiresAt,
+                                            now: Date())
     }
 
     private func constantTimeEqual(_ lhs: String, _ rhs: String) -> Bool {
-        let left = Array(lhs.utf8)
-        let right = Array(rhs.utf8)
-        let count = max(left.count, right.count)
-        var difference = UInt8(left.count ^ right.count)
-        for index in 0..<count {
-            difference |= (index < left.count ? left[index] : 0) ^ (index < right.count ? right[index] : 0)
-        }
-        return difference == 0
+        PTHTTPFilePortalTokenPolicy.constantTimeEqual(lhs, rhs)
     }
 
     private func validateConfiguration() throws {
@@ -397,6 +396,42 @@ public actor PTHTTPFilePortal {
         <script>async function refresh(){let r=await fetch('/api/files');let a=await r.json();list.innerHTML=a.map(x=>'<li><a href="/download/'+encodeURIComponent(x.path)+'">'+x.name+'</a> ('+x.byteCount+')</li>').join()}\(uploadScript)refresh()</script>
         </body></html>
         """
+    }
+}
+
+// English: Keep bearer-token policy bounded and independently testable without
+// exposing another public API surface.
+// Español: Mantiene acotada la política de tokens y permite probarla de forma
+// independiente sin exponer otra superficie pública.
+// 中文：限制 bearer token 的预算，并允许独立测试，不新增公开 API。
+internal enum PTHTTPFilePortalTokenPolicy {
+    static let minimumByteCount = 32
+    static let maximumByteCount = 4 * 1024
+    static let maximumLifetime: TimeInterval = 24 * 60 * 60
+
+    static func isValid(_ token: String, expiresAt: Date?, now: Date) -> Bool {
+        let byteCount = token.utf8.count
+        guard byteCount >= minimumByteCount,
+              byteCount <= maximumByteCount,
+              let expiresAt,
+              expiresAt > now,
+              expiresAt <= now.addingTimeInterval(maximumLifetime) else {
+            return false
+        }
+        return true
+    }
+
+    static func constantTimeEqual(_ lhs: String, _ rhs: String) -> Bool {
+        let left = Array(lhs.utf8)
+        let right = Array(rhs.utf8)
+        let count = max(left.count, right.count)
+        var difference = UInt64(left.count ^ right.count)
+        for index in 0..<count {
+            let leftByte = index < left.count ? left[index] : 0
+            let rightByte = index < right.count ? right[index] : 0
+            difference |= UInt64(leftByte ^ rightByte)
+        }
+        return difference == 0
     }
 }
 

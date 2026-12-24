@@ -50,7 +50,9 @@ digraph PToolsSwiftPM {
   "PToolsApplicationInfrastructureTests" -> "PToolsWebBridge";
   "PToolsApplicationInfrastructureTests" -> "PToolsWebCore";
   "PToolsApplicationLinks";
+  "PToolsApplicationLinksTests" -> "PToolsApplicationLinks";
   "PToolsAudio" -> "PTMicPermission";
+  "PToolsAudio" -> "PToolsLogging";
   "PToolsAuth" -> "PToolsAuthCore";
   "PToolsAuth" -> "PToolsStorage";
   "PToolsAuth" -> "PToolsStorageCore";
@@ -103,6 +105,7 @@ digraph PToolsSwiftPM {
   "PToolsDebugStudioBridge" -> "PToolsDebugNetworkCore";
   "PToolsDebugStudioBridge" -> "PToolsDebugStorageCore";
   "PToolsDebugStudioBridge" -> "PToolsStudioProtocolCore";
+  "PToolsDebugStudioBridge" -> "PToolsUIFoundation";
   "PToolsDebugStudioBridge" -> "PooToolsDEBUG";
   "PToolsDebugStudioBridgeTests" -> "PToolsDebugStudioBridge";
   "PToolsDebugStudioBridgeTests" -> "PooToolsDEBUG";
@@ -131,6 +134,7 @@ digraph PToolsSwiftPM {
   "PToolsForm" -> "PooToolsStepper";
   "PToolsForm" -> "ptools";
   "PToolsHTTPFilePortal" -> "PToolsHTTPServer";
+  "PToolsHTTPFilePortalTests" -> "PToolsHTTPFilePortal";
   "PToolsHTTPServer";
   "PToolsHTTPServerTests" -> "PToolsHTTPServer";
   "PToolsListTests" -> "ptools";
@@ -158,6 +162,7 @@ digraph PToolsSwiftPM {
   "PToolsNetworkModelCore" -> "PToolsModelCore";
   "PToolsNetworkRuntimeTests" -> "PToolsCore";
   "PToolsNetworkRuntimeTests" -> "PToolsModelCore";
+  "PToolsNetworkRuntimeTests" -> "PToolsNetworkCore";
   "PToolsNetworkRuntimeTests" -> "PooToolsNetwork";
   "PToolsNetworkTests" -> "PToolsModelCore";
   "PToolsNetworkTests" -> "PToolsNetworkModelCore";
@@ -187,6 +192,7 @@ digraph PToolsSwiftPM {
   "PToolsPermissionUI" -> "PToolsUIFoundation";
   "PToolsPhotoPickerTests" -> "PooToolsPhotoPicker";
   "PToolsPhotoPickerTests" -> "ptools";
+  "PToolsPickerTests" -> "PooToolsPicker";
   "PToolsPlatformTests" -> "PToolsBackgroundTasks";
   "PToolsPlatformTests" -> "PToolsConnectivity";
   "PToolsPlatformTests" -> "PToolsDeepLink";

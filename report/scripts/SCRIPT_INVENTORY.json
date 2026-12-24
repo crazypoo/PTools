@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:00:27+08:00",
+  "generated_at": "2026-12-24T17:15:13+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
   "scripts": [
     {
@@ -99,6 +99,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/build_spm_consumer_matrix.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/capture_pt601_v1_live_manifest.py",
       "status": "ACTIVE"
     },
     {
@@ -252,6 +261,42 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/final_pt6_v6_scan.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt601_v1_baseline.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt601_v1_product_coverage.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt601_v1_risk_inventory.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt601_v1_status.py",
       "status": "ACTIVE"
     },
     {
@@ -630,6 +675,69 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/validate_p1_ios_targets.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_layout_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_phase_a.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_phase_d_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_phase_e_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_phase_f_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_status_ledger.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
       "status": "ACTIVE"
     },
     {
@@ -2190,6 +2298,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
-  "version": "6.0.0"
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "version": "6.0.1"
 }

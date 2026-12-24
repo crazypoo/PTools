@@ -1,0 +1,21 @@
+{
+  "schema": "PT601-V1-PerformanceFixture/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "runtimeEvidence": "PENDING_JAX",
+  "measurementPolicy": {
+    "warmupIterations": 3,
+    "measurementIterations": 10,
+    "sameDeviceRequired": true,
+    "sameBuildConfigurationRequired": true,
+    "medianAndP95Required": true,
+    "missingSamplesAreNotPass": true
+  },
+  "scenarios": [
+    { "id": "cold-start", "owner": "host-app", "metric": "launch.ms", "baseline": null, "current": null, "status": "PENDING_JAX" },
+    { "id": "collection-scroll", "owner": "PTCollectionView", "metric": "scroll.frame-ms", "baseline": null, "current": null, "status": "PENDING_JAX" },
+    { "id": "constraint-layout", "owner": "PToolsConstraintLayout", "metric": "layout.transaction-ms", "baseline": null, "current": null, "status": "PENDING_JAX" },
+    { "id": "image-decode", "owner": "PToolsMediaCore", "metric": "decode.ms", "baseline": null, "current": null, "status": "PENDING_JAX" },
+    { "id": "camera-animation", "owner": "C7Collector", "metric": "camera.frame-ms", "baseline": null, "current": null, "status": "PENDING_JAX" },
+    { "id": "message-list", "owner": "MessageKit", "metric": "message.layout-ms", "baseline": null, "current": null, "status": "PENDING_JAX" }
+  ]
+}

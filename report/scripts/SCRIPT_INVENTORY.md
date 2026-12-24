@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 4eb621ff583cb9ffb6f12a5a605ef81a31e18888
-Generated at: 2026-12-24T17:00:27+08:00 -->
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Generated at: 2026-12-24T17:15:13+08:00 -->
 # Script Inventory
 
-- Version: `6.0.0`
-- Records: `243`
+- Version: `6.0.1`
+- Records: `255`
 
 | path | language | domain | status | canonical | action |
 | --- | --- | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ Generated at: 2026-12-24T17:00:27+08:00 -->
 | Scripts/CI/audit_spm_symbol_ownership.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/audit_spm_target_graph.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/build_spm_consumer_matrix.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/capture_pt601_v1_live_manifest.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/capture_pt6_p0_baseline.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/capture_pt6_v5_baseline.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_devicekit_removed.sh | sh | CI | ACTIVE | True | KEEP |
@@ -37,6 +38,10 @@ Generated at: 2026-12-24T17:00:27+08:00 -->
 | Scripts/CI/check_yd1688_spm_products.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/classify_pt6_matrix_gate.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/final_pt6_v6_scan.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt601_v1_baseline.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt601_v1_product_coverage.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt601_v1_risk_inventory.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt601_v1_status.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_api_diff_evidence.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_close_audit.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_docs_path_migration.py | py | CI | ACTIVE | True | KEEP |
@@ -79,6 +84,13 @@ Generated at: 2026-12-24T17:00:27+08:00 -->
 | Scripts/CI/validate_layout_no_snapkit_dependency.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_layout_source_ownership.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_p1_ios_targets.sh | sh | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_layout_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_phase_a.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_phase_d_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_phase_e_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_phase_f_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_status_ledger.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt601_v1_tree_picker_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_api_diff_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_consumer_negative_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_consumer_release_contract.py | py | CI | ACTIVE | True | KEEP |

@@ -364,7 +364,6 @@ let package = Package(
         .package(url: "https://github.com/PhoneNumberKit/PhoneNumberKit.git", from: "5.0.0"),
         .package(url: "https://github.com/yangKJ/Harbeth.git", exact: "3.0.0"),
         .package(url: "https://github.com/pocketsvg/PocketSVG.git", from: "2.7.0"),
-        .package(url: "https://github.com/apple/swift-protobuf.git", exact: "1.37.0"),
         .package(url: "https://github.com/Kitura/Swift-JWT.git", exact: "4.0.0"),
         // English: Keep SwiftSyntax isolated to the SwiftPM macro product; Core remains Foundation-only.
         // Español: Mantiene SwiftSyntax aislado en el producto de macros SwiftPM; Core sigue usando solo Foundation.
@@ -791,7 +790,7 @@ let package = Package(
         // 中文：Audio 协调 AVFoundation，但不替代完整媒体播放器。
         .target(
             name: "PToolsAudio",
-            dependencies: ["PTMicPermission"],
+            dependencies: ["PTMicPermission", "PToolsLogging"],
             path: "PooToolsSource/PToolsAudio",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
@@ -975,7 +974,6 @@ let package = Package(
                 "PToolsDevice",
                 "PToolsFontCatalogCore",
                 "SnapKit",
-                .product(name: "IQKeyboardManagerSwift", package: "IQKeyboardManager"),
                 "Kingfisher",
                 "PToolsSymbols",
                 .product(name: "Lottie", package: "lottie-ios"),
@@ -1113,7 +1111,9 @@ let package = Package(
         // Español: Instructions usa el host de overlay compartido en lugar de una ventana de terceros.
         // 中文：Instructions 使用共享 Overlay 容器，不再创建第三方引导窗口。
         .target(name: "PooToolsInstructions", dependencies: ["PToolsOverlay", "SnapKit"], path: "PooToolsSource/Instructions", swiftSettings: [.define("POOTOOLS_INSTRUCTIONS"), .enableUpcomingFeature("StrictConcurrency")]),
-        .target(name: "PooToolsInput", dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PhoneNumberKit", "SnapKit"], path: "PooToolsSource/Input", swiftSettings: [.define("POOTOOLS_INPUT")]),
+        // PhoneNumberKit remains an optional host dependency. PooToolsInput no
+        // longer forces it when the input module does not import its APIs.
+        .target(name: "PooToolsInput", dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "SnapKit"], path: "PooToolsSource/Input", swiftSettings: [.define("POOTOOLS_INPUT")]),
         .target(name: "PooToolsKeyboard", dependencies: ["ptools", "SnapKit"], path: "PooToolsSource/Keyboard", swiftSettings: [.define("POOTOOLS_CUSTOMERNUMBERKEYWORD")]),
         .target(name: "PooToolsKeyChain", dependencies: ["ptools", "PToolsSecurityCore"], path: "PooToolsSource/KeyChain", swiftSettings: [.define("POOTOOLS_KEYCHAIN")]),
         .target(name: "PooToolsMotion", dependencies: ["ptools", "PTMotionPermission"], path: "PooToolsSource/Motion", swiftSettings: [.define("POOTOOLS_MOTION")]),
@@ -1148,7 +1148,16 @@ let package = Package(
         .target(name: "PooToolsMessageKit", dependencies: ["ptools", "PToolsSymbols", "PooToolsCustomerLabel", "PooToolsProgressBar", "PooToolsNetwork", "SnapKit"], path: "PooToolsSource/MessageKit", swiftSettings: [.define("POOTOOLS_MESSAGEKIT")]),
         .target(name: "PooToolsSocketKit", dependencies: ["ptools", "PooToolsNetwork", "PToolsLogging"], path: "PooToolsSource/SocketKit", swiftSettings: [.define("POOTOOLS_SOCKETKIT")]),
         .target(name: "PooToolsTipsView", dependencies: ["ptools", "PToolsOverlay"], path: "PooToolsSource/TipsView", swiftSettings: [.define("POOTOOLS_TIPSVIEW")]),
-        .target(name: "PooToolsPicker", dependencies: ["ptools", "PToolsCore", "SnapKit"], path: "PooToolsSource/Picker", swiftSettings: [.define("POOTOOLS_PICKER")]),
+        // English: Keep the picker source list explicit so newly added tree-picker metrics are
+        // visible to Xcode's local-package build as well as command-line SwiftPM.
+        // Español: Mantiene explícita la lista de fuentes del picker para que las métricas
+        // nuevas del selector jerárquico sean visibles tanto en Xcode como en SwiftPM.
+        // 中文：显式声明 Picker 源文件，确保新增的 TreePicker 测量辅助类型同时进入 Xcode 本地包和 SwiftPM 构建。
+        .target(name: "PooToolsPicker",
+                dependencies: ["ptools", "PToolsCore", "SnapKit"],
+                path: "PooToolsSource/Picker",
+                sources: ["PTBasePickerView.swift", "PTTreePickerLayoutMetrics.swift"],
+                swiftSettings: [.define("POOTOOLS_PICKER")]),
 
         // ==========================================
         // 调试工具模块 (DEBUG)
@@ -1256,7 +1265,7 @@ let package = Package(
         ),
         .target(
             name: "PToolsDebugStudioBridge",
-            dependencies: ["PooToolsDEBUG", "PToolsDebugStorageCore", "PToolsStudioProtocolCore", "PToolsDebugInspectorCore", "PToolsDebugInspectorUI", "PToolsDebugNetworkCore"],
+            dependencies: ["PooToolsDEBUG", "PToolsDebugStorageCore", "PToolsStudioProtocolCore", "PToolsDebugInspectorCore", "PToolsDebugInspectorUI", "PToolsDebugNetworkCore", "PToolsUIFoundation"],
             path: "PooToolsSource/DebugStudioBridge",
             swiftSettings: [.define("POOTOOLS_DEBUG_STUDIO_BRIDGE")]
         ),
@@ -1362,9 +1371,14 @@ let package = Package(
         // 中文：将传输和取消测试放入仅 iOS 的产品，避免阻断 Foundation XCTest。
         .testTarget(
             name: "PToolsNetworkRuntimeTests",
-            dependencies: ["PooToolsNetwork", "PToolsModelCore", "PToolsCore", "Alamofire"],
+            dependencies: ["PooToolsNetwork", "PToolsNetworkCore", "PToolsModelCore", "PToolsCore", "Alamofire"],
             path: "Tests/PToolsNetworkTests",
-            sources: ["PTNetworkQualityTests.swift"]
+            sources: ["PTNetworkQualityTests.swift", "PTNetworkPhaseDTests.swift"]
+        ),
+        .testTarget(
+            name: "PToolsApplicationLinksTests",
+            dependencies: ["PToolsApplicationLinks"],
+            path: "Tests/PToolsApplicationLinksTests"
         ),
         .testTarget(
             name: "PToolsMessageKitTests",
@@ -1411,6 +1425,14 @@ let package = Package(
             name: "PToolsPhotoPickerTests",
             dependencies: ["PooToolsPhotoPicker", "ptools"],
             path: "Tests/PToolsPhotoPickerTests"
+        ),
+        .testTarget(
+            name: "PToolsPickerTests",
+            dependencies: ["PooToolsPicker"],
+            path: "Tests/PToolsPickerTests",
+            swiftSettings: [
+                .enableUpcomingFeature("StrictConcurrency")
+            ]
         ),
         .testTarget(
             name: "PToolsPermissionTests",
@@ -1511,6 +1533,17 @@ let package = Package(
             name: "PToolsHTTPServerTests",
             dependencies: ["PToolsHTTPServer"],
             path: "Tests/PToolsHTTPServerTests",
+            swiftSettings: [
+                .enableUpcomingFeature("StrictConcurrency")
+            ]
+        ),
+        // English: Exercise bounded portal-token validation without live credentials or sockets.
+        // Español: Verifica la validación acotada de tokens del portal sin credenciales ni sockets reales.
+        // 中文：在不使用真实凭证或 socket 的情况下验证文件门户 token 边界。
+        .testTarget(
+            name: "PToolsHTTPFilePortalTests",
+            dependencies: ["PToolsHTTPFilePortal"],
+            path: "Tests/PToolsHTTPFilePortalTests",
             swiftSettings: [
                 .enableUpcomingFeature("StrictConcurrency")
             ]

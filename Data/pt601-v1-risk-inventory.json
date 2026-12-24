@@ -1,0 +1,3758 @@
+{
+  "schema": "PT601-V1-RiskInventory/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceDigest": "4c25191720a221aa8b0800c1a5a0e228bb81eb8554e3251474a68b179fc10ebf",
+  "sourceFileCount": 1444,
+  "counts": {
+    "continuation": 41,
+    "detached-task": 43,
+    "display-link": 56,
+    "force-failure": 149,
+    "global-application": 41,
+    "global-screen": 26,
+    "precondition-failure": 6,
+    "throwing-continuation": 30,
+    "timer": 10,
+    "unchecked-sendable": 65
+  },
+  "recordCount": 467,
+  "records": [
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
+      "line": 54,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertController.swift",
+      "line": 31,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
+      "line": 208,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift",
+      "line": 176,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift",
+      "line": 439,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift",
+      "line": 53,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift",
+      "line": 99,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift",
+      "line": 181,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertTipsIcon.swift",
+      "line": 268,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
+      "line": 133,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "layer.borderWidth = 1 / max(UIScreen.main.scale, 1)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTDynamicNotificationView.swift",
+      "line": 65,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTMapActionSheet.swift",
+      "line": 128,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify scene/extension safety",
+      "source": "return UIApplication.shared.canOpenURL(url)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ActionsheetAndAlert/PTPopoverMenuContent.swift",
+      "line": 77,
+      "owner": "ActionsheetAndAlert",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Animation/PTCoinAnimation.swift",
+      "line": 42,
+      "owner": "Animation",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Animation/PTGroupBuyAvatarView.swift",
+      "line": 53,
+      "owner": "Animation",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Animation/PTListAnimation.swift",
+      "line": 319,
+      "owner": "Animation",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Animation/PTListAnimation.swift",
+      "line": 339,
+      "owner": "Animation",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Animation/PTWaterWaveView.swift",
+      "line": 14,
+      "owner": "Animation",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "lazy var displayLink : CADisplayLink = {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Animation/PTWaterWaveView.swift",
+      "line": 15,
+      "owner": "Animation",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let dLink = CADisplayLink(target: self, selector: #selector(self.getCurrentWave))"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Animation/PTWaterWaveView.swift",
+      "line": 85,
+      "owner": "Animation",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/AppDelegate/PTAppDelegate.swift",
+      "line": 17,
+      "owner": "AppDelegate",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.delegate as? PTAppDelegate"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/AppDelegate/PTAppWindowsDelegate.swift",
+      "line": 73,
+      "owner": "AppDelegate",
+      "followUp": "verify scene/extension safety",
+      "source": "let environment = UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/AppDelegate/PTAppWindowsDelegate.swift",
+      "line": 125,
+      "owner": "AppDelegate",
+      "followUp": "verify scene/extension safety",
+      "source": "let environment = UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/AppDelegate/PTAppWindowsDelegate.swift",
+      "line": 146,
+      "owner": "AppDelegate",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.delegate as? PTAppWindowsDelegate"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/AppStore/PTAppStoreFunction.swift",
+      "line": 43,
+      "owner": "AppStore",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.open(url, options: [:], completionHandler: nil)"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 28,
+      "owner": "ApplicationFunction",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "async let sdSizeTask = Task.detached(priority: .background) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 36,
+      "owner": "ApplicationFunction",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "async let kfSizeTask = Task.detached(priority: .background) {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 62,
+      "owner": "ApplicationFunction",
+      "followUp": "verify exactly-once resume",
+      "source": "async let sdFlagTask: Bool = await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 89,
+      "owner": "ApplicationFunction",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return await Task.detached(priority: .background) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "line": 129,
+      "owner": "ApplicationFunction",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Banner/PTBannerHandle.swift",
+      "line": 36,
+      "owner": "Banner",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTBaseButton.swift",
+      "line": 48,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTBaseViewController+Navigation.swift",
+      "line": 23,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required public init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTBaseViewController+Navigation.swift",
+      "line": 149,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "public required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTBaseViewController.swift",
+      "line": 901,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTBaseWebViewController.swift",
+      "line": 106,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Base/PTBaseWebViewController.swift",
+      "line": 173,
+      "owner": "Base",
+      "followUp": "verify scene/extension safety",
+      "source": "if UIApplication.shared.canOpenURL(url) {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Base/PTBaseWebViewController.swift",
+      "line": 174,
+      "owner": "Base",
+      "followUp": "verify scene/extension safety",
+      "source": "await UIApplication.shared.open(url)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTEmptyDataSetView.swift",
+      "line": 115,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTGAnimationImageView.swift",
+      "line": 113,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTNavigationBarManager+Components.swift",
+      "line": 4,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// CADisplayLink retains its target. Keep the manager weakly referenced so a"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTNavigationBarManager+Components.swift",
+      "line": 15,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@objc func tick(_ link: CADisplayLink) {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTNavigationBarManager+Components.swift",
+      "line": 59,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: proxy,"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTNavigationBarManager.swift",
+      "line": 159,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTNavigationBarManagerSupport.swift",
+      "line": 115,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) is unavailable\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Base/PTTabBarItemView.swift",
+      "line": 318,
+      "owner": "Base",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "public required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift",
+      "line": 893,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@objc func tick(_ link: CADisplayLink) {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift",
+      "line": 1371,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let link = CADisplayLink(target: proxy, selector: #selector(PTTabBarDragDisplayProxy.tick(_:)))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift",
+      "line": 1390,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "func advanceSelectionDrag(_ link: CADisplayLink) {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Base/PTTabBarView.swift",
+      "line": 357,
+      "owner": "Base",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "var selectionDragDisplayLink: CADisplayLink?"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
+      "line": 320,
+      "owner": "Base",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
+      "line": 526,
+      "owner": "Base",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Button/PTLayoutButton.swift",
+      "line": 417,
+      "owner": "Button",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 23,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSystemTextureBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "line": 27,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSystemImageBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 24,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSystemPixelBufferBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 34,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTCaptureSessionLifecycleGate: @unchecked Sendable {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+      "line": 18,
+      "owner": "C7Collector",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+      "line": 36,
+      "owner": "C7Collector",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let link = CADisplayLink(target: self, selector: #selector(readBuffer(_:)))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/C7Collector/C7CollectorVideo.swift",
+      "line": 72,
+      "owner": "C7Collector",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@MainActor @objc func readBuffer(_ sender: CADisplayLink) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 20,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTC7FilterBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 24,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTC7VideoCompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "line": 49,
+      "owner": "C7Collector",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTC7VideoFilterCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
+      "line": 837,
+      "owner": "C7Collector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/C7Collector/PTFilterImageCell.swift",
+      "line": 63,
+      "owner": "C7Collector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/C7Collector/PTHarBethFilter.swift",
+      "line": 44,
+      "owner": "C7Collector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/C7Collector/PTTakePictureReviewer.swift",
+      "line": 114,
+      "owner": "C7Collector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 17,
+      "owner": "Calendar",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSendableEventStoreBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 21,
+      "owner": "Calendar",
+      "followUp": "verify lock/actor invariant",
+      "source": "public struct PTSendableEventArrayBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "line": 29,
+      "owner": "Calendar",
+      "followUp": "verify lock/actor invariant",
+      "source": "public struct PTSendableReminderArrayBox: @unchecked Sendable {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/CallMessageMail/PTCallMessageMailFunction.swift",
+      "line": 81,
+      "owner": "CallMessageMail",
+      "followUp": "verify scene/extension safety",
+      "source": "let application = UIApplication.shared"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Category/AVExport+PTEX.swift",
+      "line": 13,
+      "owner": "Category",
+      "followUp": "verify lock/actor invariant",
+      "source": "public struct PTAssetExportResult: @unchecked Sendable {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/AVExport+PTEX.swift",
+      "line": 43,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/AutoScale+PTEX.swift",
+      "line": 50,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/AutoScale+PTEX.swift",
+      "line": 66,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/CGFloat+PTEX.swift",
+      "line": 25,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "@MainActor static let kScreenScale: CGFloat = UIScreen.main.scale"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/CGRect+PTEX.swift",
+      "line": 78,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "self == (PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds)"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/Device+PTEX.swift",
+      "line": 268,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "return UIApplication.shared.canOpenURL(url)"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/FileManager+PTEX.swift",
+      "line": 816,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Category/NSImage+PTEX.swift",
+      "line": 191,
+      "owner": "Category",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// Factors send to CADisplayLink.frameInterval"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 21,
+      "owner": "Category",
+      "followUp": "verify lock/actor invariant",
+      "source": "public struct PTSendableAVAsset: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 45,
+      "owner": "Category",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSendableExportSession: @unchecked Sendable {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 103,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "// 🌟 修复 2：将 progressHandler 标记为 @Sendable，并使用 withCheckedContinuation"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 108,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "let safeResult = await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 211,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 243,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 302,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { (continuation: CheckedContinuation<UIImage?, Never>) in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "line": 410,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 37,
+      "owner": "Category",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTVideoAssetSendableBox: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 233,
+      "owner": "Category",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "line": 280,
+      "owner": "Category",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/Category/Timer+PTEX.swift",
+      "line": 23,
+      "owner": "Category",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: repeats, block: block)"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/UIApplication+PTEX.swift",
+      "line": 34,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/UIApplication+PTEX.swift",
+      "line": 139,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "if UIApplication.shared.supportsAlternateIcons {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/UIApplication+PTEX.swift",
+      "line": 146,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.setAlternateIconName(name) { error in"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/UIApplication+PTEX.swift",
+      "line": 161,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.perform(#selector(NSXPCConnection.suspend))"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/UIImage+PTEX+GIF.swift",
+      "line": 221,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let maximumFramesPerSecond = UIScreen.main.maximumFramesPerSecond"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Category/UIImage+PTEX.swift",
+      "line": 1274,
+      "owner": "Category",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Category/UILabel+PTEX.swift",
+      "line": 51,
+      "owner": "Category",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink? {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Category/UILabel+PTEX.swift",
+      "line": 53,
+      "owner": "Category",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "objc_getAssociatedObject(self, &AssociatedKey.displayLink) as? CADisplayLink"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Category/UILabel+PTEX.swift",
+      "line": 87,
+      "owner": "Category",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(updateValue))"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
+      "line": 25,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "UIScreen.main.bounds.size"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
+      "line": 39,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "CGSize(width: UIScreen.main.nativeBounds.width / UIScreen.main.nativeScale,"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
+      "line": 40,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "height: UIScreen.main.nativeBounds.height / UIScreen.main.nativeScale)"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
+      "line": 69,
+      "owner": "Category",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "if UIScreen.main.isCaptured {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Category/UIScrollView+PTRefreshEX.swift",
+      "line": 272,
+      "owner": "Category",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/Category/UIView+PTEX+Constraints.swift",
+      "line": 129,
+      "owner": "Category",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"SnapKit did not create the compatibility constraint\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Category/UIViewController+PTEX.swift",
+      "line": 362,
+      "owner": "Category",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.requestSceneSessionDestruction(session, options: nil)"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Colors/UIImage+PTColorEX.swift",
+      "line": 157,
+      "owner": "Colors",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/Contact/PTContact.swift",
+      "line": 58,
+      "owner": "Contact",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Core/OSSVoice.swift",
+      "line": 162,
+      "owner": "Core",
+      "followUp": "verify lock/actor invariant",
+      "source": "public class OSSVoice: AVSpeechSynthesisVoice, @unchecked Sendable {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "line": 168,
+      "owner": "Core",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "line": 234,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: priority) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "line": 241,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .background) {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Core/PTGifManager.swift",
+      "line": 76,
+      "owner": "Core",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "fileprivate var timer: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Core/PTGifManager.swift",
+      "line": 120,
+      "owner": "Core",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "timer = CADisplayLink(target: self, selector: #selector(updateImageView))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Core/PTLifecycleBag.swift",
+      "line": 15,
+      "owner": "Core",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLinks: [CADisplayLink] = []"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Core/PTLifecycleBag.swift",
+      "line": 40,
+      "owner": "Core",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "public func store(_ displayLink: CADisplayLink) {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 398,
+      "owner": "Core",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 459,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let gifResult = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 473,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let image = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 487,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let image = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 667,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "guard let gifResult = await Task.detached(priority: .userInitiated, operation: {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "line": 874,
+      "owner": "Core",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Core/PTMarcos_swift.swift",
+      "line": 72,
+      "owner": "Core",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "@MainActor public let kSCREEN_BOUNDS = UIScreen.main.bounds"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Core/PTMarcos_swift.swift",
+      "line": 78,
+      "owner": "Core",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "@MainActor public let kSCREEN_SCALE = UIScreen.main.scale"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTMediaImagePreprocessor.swift",
+      "line": 96,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "line": 126,
+      "owner": "Core",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "line": 243,
+      "owner": "Core",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSystemCGImageBox: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Core/PTUpdateTipsViewController.swift",
+      "line": 115,
+      "owner": "Core",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Core/PTUpdateTipsViewController.swift",
+      "line": 190,
+      "owner": "Core",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+      "line": 85,
+      "owner": "Core",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.connectedScenes"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DarkMode/PTDarkFollowSystemFooter.swift",
+      "line": 42,
+      "owner": "DarkMode",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DarkMode/PTDarkModeHeader.swift",
+      "line": 161,
+      "owner": "DarkMode",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/DarkMode/PTDarkModePickerView.swift",
+      "line": 294,
+      "owner": "DarkMode",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"不支持从 NSCoder 创建时间选择器\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DarkMode/PTDarkSmartFooter.swift",
+      "line": 120,
+      "owner": "DarkMode",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Debug/PTBaseViewController+Debug.swift",
+      "line": 27,
+      "owner": "Debug",
+      "followUp": "verify scene/extension safety",
+      "source": "let environment = UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Debug/PTDebugFunction.swift",
+      "line": 559,
+      "owner": "Debug",
+      "followUp": "verify scene/extension safety",
+      "source": "switch UIApplication.shared.inferredEnvironment_PT {"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Debug/PTInstruments.swift",
+      "line": 119,
+      "owner": "Debug",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let screen = window?.windowScene?.screen ?? UIScreen.main"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Debug/PTInstruments.swift",
+      "line": 897,
+      "owner": "Debug",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Debug/PTInstruments.swift",
+      "line": 904,
+      "owner": "Debug",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let screen = window?.windowScene?.screen ?? UIScreen.main"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Debug/PTInstruments.swift",
+      "line": 911,
+      "owner": "Debug",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let link = CADisplayLink(target: self, selector: #selector(tick(_:)))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Debug/PTInstruments.swift",
+      "line": 924,
+      "owner": "Debug",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@objc private func tick(_ link: CADisplayLink) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugColor/PTColorPickPlugin.swift",
+      "line": 150,
+      "owner": "DebugColor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugColor/PTColorPickPlugin.swift",
+      "line": 239,
+      "owner": "DebugColor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/DebugColor/PTColorPickPlugin.swift",
+      "line": 286,
+      "owner": "DebugColor",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "layer.contentsScale = UIScreen.main.scale"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugColor/PTColorPickPlugin.swift",
+      "line": 328,
+      "owner": "DebugColor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugCrash/PTCrashDetailViewController.swift",
+      "line": 109,
+      "owner": "DebugCrash",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "line": 19,
+      "owner": "DebugCrash",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSafeExceptionBox: @unchecked Sendable {"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/DebugCrash/PTDebugUserInfo.swift",
+      "line": 72,
+      "owner": "DebugCrash",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "let screen = UIScreen.main"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "line": 94,
+      "owner": "DebugLibs",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let result = await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "line": 223,
+      "owner": "DebugLibs",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let metadata = await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+      "line": 31,
+      "owner": "DebugNetwork",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/DebugNetwork/PTNetworkHelper.swift",
+      "line": 59,
+      "owner": "DebugNetwork",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "measurementsTimer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(updateSpeedLabels), userInfo: nil, repeats: true)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugNetwork/PTNetworkWatcherCell.swift",
+      "line": 85,
+      "owner": "DebugNetwork",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugNetwork/PTNetworkWatcherCell.swift",
+      "line": 114,
+      "owner": "DebugNetwork",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugNetwork/PTNetworkWatcherDetailViewController.swift",
+      "line": 156,
+      "owner": "DebugNetwork",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugPerformance/PTDebugSnapshotViewController.swift",
+      "line": 44,
+      "owner": "DebugPerformance",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/DebugPerformance/PTFPSTool.swift",
+      "line": 23,
+      "owner": "DebugPerformance",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink : CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/DebugPerformance/PTFPSTool.swift",
+      "line": 42,
+      "owner": "DebugPerformance",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(displayLinkTick(link:)))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/DebugPerformance/PTFPSTool.swift",
+      "line": 49,
+      "owner": "DebugPerformance",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "func displayLinkTick(link:CADisplayLink) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceChartCell.swift",
+      "line": 37,
+      "owner": "DebugPerformance",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 128,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "if PTPerformanceLeakDetector.callback != nil, !superViewWasNil, UIApplication.shared.applicationState == .active {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 149,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.applicationState == .active,"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 440,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "guard UIApplication.shared.applicationState == .active else { return }"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 472,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "if UIApplication.shared.applicationState != .active || PTPerformanceLeakDetector.lastBackgroundedDate > startTime {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 673,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "let new = controller ?? UIApplication.shared.lvcdActiveMainKeyWindow?.rootViewController"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift",
+      "line": 679,
+      "owner": "DebugPerformance",
+      "followUp": "verify scene/extension safety",
+      "source": "let new = controller ?? UIApplication.shared.lvcdActiveMainKeyWindow?.rootViewController"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugPerformance/PTPerformanceSegmentCell.swift",
+      "line": 44,
+      "owner": "DebugPerformance",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugRuler/PTViewRulerPlugin.swift",
+      "line": 90,
+      "owner": "DebugRuler",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DebugRuler/PTViewRulerPlugin.swift",
+      "line": 264,
+      "owner": "DebugRuler",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "line": 84,
+      "owner": "DebugStudioBridge",
+      "followUp": "verify scene/extension safety",
+      "source": "if UIApplication.shared.applicationState != .active {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "line": 194,
+      "owner": "DebugStudioBridge",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let records = await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "line": 206,
+      "owner": "DebugStudioBridge",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let records = await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "line": 77,
+      "owner": "DebugStudioBridge",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class PTStudioCertificatePinDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DevMask/PTDevMaskView.swift",
+      "line": 160,
+      "owner": "DevMask",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/DevMask/PTDevMaskView.swift",
+      "line": 205,
+      "owner": "DevMask",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/DevMask/SpringMotionView-iOS.swift",
+      "line": 46,
+      "owner": "DevMask",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/DevMask/SpringMotionView-iOS.swift",
+      "line": 55,
+      "owner": "DevMask",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(updatePosition))"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Guide/PTGuidePageHUD.swift",
+      "line": 159,
+      "owner": "Guide",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+      "line": 24,
+      "owner": "HeartRate",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTHeartRateSampleBufferBox: @unchecked Sendable {"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+      "line": 260,
+      "owner": "HeartRate",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "timer = Timer.scheduledTimer(timeInterval: 1.0,"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/Hud/PTProgressHUD.swift",
+      "line": 412,
+      "owner": "Hud",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "hideTimer = Timer.scheduledTimer(withTimeInterval: safeDelay, repeats: false) { [weak self] _ in"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/Hud/PTProgressHUD.swift",
+      "line": 433,
+      "owner": "Hud",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "graceTimer = Timer.scheduledTimer(timeInterval: graceTime, target: self, selector: #selector(handleGraceTimer), userInfo: nil, repeats: false)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTAdjustSliderView.swift",
+      "line": 112,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTAdjustToolCell.swift",
+      "line": 61,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTCutViewController.swift",
+      "line": 292,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTCutViewController.swift",
+      "line": 1013,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift",
+      "line": 934,
+      "owner": "ImageEditor",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let resultData = try? await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTEditImageViewController.swift",
+      "line": 636,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTEditInputViewController.swift",
+      "line": 171,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTEditToolsCell.swift",
+      "line": 60,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTImageCutRatioCell.swift",
+      "line": 68,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTStickerManager.swift",
+      "line": 120,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/ImageEditor/PTStickerManager.swift",
+      "line": 248,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"PTBaseStickerView.state must be implemented by a concrete sticker\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTStickerManager.swift",
+      "line": 418,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ImageEditor/PTStickerManager.swift",
+      "line": 1040,
+      "owner": "ImageEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 138,
+      "owner": "ImagePicker",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 163,
+      "owner": "ImagePicker",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 182,
+      "owner": "ImagePicker",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "line": 500,
+      "owner": "ImagePicker",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let copiedURL = try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Input/PTInputBoxView.swift",
+      "line": 128,
+      "owner": "Input",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Input/UIView+PTEXShake.swift",
+      "line": 75,
+      "owner": "Input",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Inspector/Animation.swift",
+      "line": 112,
+      "owner": "Inspector",
+      "followUp": "verify exactly-once resume",
+      "source": "// 使用 withCheckedContinuation 将基于回调的旧 API 转换为 async/await"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Inspector/Animation.swift",
+      "line": 113,
+      "owner": "Inspector",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/BaseControl.swift",
+      "line": 69,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/BaseFormControl.swift",
+      "line": 79,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/BaseView.swift",
+      "line": 25,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ColorPreviewControl.swift",
+      "line": 78,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelTableViewCodeCell.swift",
+      "line": 35,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController.swift",
+      "line": 47,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ElementInspectorViewController.swift",
+      "line": 194,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/ElementNameView.swift",
+      "line": 94,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "$0.layer.borderWidth = 1 / UIScreen.main.scale"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/HierarchyInspectorSearchView.swift",
+      "line": 32,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "private(set) lazy var separatorView = SeparatorView(style: .medium, thickness: UIScreen.main.scale)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewCell.swift",
+      "line": 21,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewHeaderView.swift",
+      "line": 46,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/Icon.swift",
+      "line": 33,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/IconButton.swift",
+      "line": 55,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ImagePreviewControl.swift",
+      "line": 89,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/InspectorAppearance.swift",
+      "line": 31,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "var highlightLayerBorderWidth: CGFloat = 2 / UIScreen.main.scale"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/InspectorAppearance.swift",
+      "line": 33,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "var wireframeLayerBorderWidth: CGFloat = 1 / UIScreen.main.scale"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/InspectorElementSectionViewController.swift",
+      "line": 63,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/InspectorHighlightView.swift",
+      "line": 192,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/InspectorHighlightView.swift",
+      "line": 376,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "borderWidth = 4 / UIScreen.main.scale"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/InspectorHighlightView.swift",
+      "line": 380,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "borderWidth = 2 / UIScreen.main.scale"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/LayerView.swift",
+      "line": 77,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/LengthMeasurementView+ArrowView.swift",
+      "line": 41,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/LengthMeasurementView.swift",
+      "line": 55,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift",
+      "line": 28,
+      "owner": "Inspector",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink? {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift",
+      "line": 75,
+      "owner": "Inspector",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(refresh))"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "line": 15,
+      "owner": "Inspector",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class MainThreadAsyncOperation: MainThreadOperation, @unchecked Sendable {}"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "line": 15,
+      "owner": "Inspector",
+      "followUp": "verify lock/actor invariant",
+      "source": "class MainThreadOperation: Operation, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/OptionListControl.swift",
+      "line": 85,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/SectionHeader.swift",
+      "line": 174,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init?(coder:) not implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/SegmentedControl.swift",
+      "line": 62,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/Inspector/SeparatorView.swift",
+      "line": 40,
+      "owner": "Inspector",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "var thicknesInPixels: CGFloat { thickness / UIScreen.main.scale }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/SeparatorView.swift",
+      "line": 65,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/StepperControl.swift",
+      "line": 80,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/TextFieldControl.swift",
+      "line": 74,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/TextViewControl.swift",
+      "line": 82,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ToggleControl.swift",
+      "line": 62,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ToggleControl.swift",
+      "line": 112,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementThumbnailView.swift",
+      "line": 54,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/ViewHierarchyThumbnailViewController.swift",
+      "line": 22,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Inspector/WireframeView.swift",
+      "line": 33,
+      "owner": "Inspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Instructions/PTInstructionCoordinator.swift",
+      "line": 38,
+      "owner": "Instructions",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/Instructions/PTInstructionCoordinator.swift",
+      "line": 449,
+      "owner": "Instructions",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Instructions/PTInstructionCoordinator.swift",
+      "line": 480,
+      "owner": "Instructions",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let link = CADisplayLink(target: self, selector: #selector(trackTarget))"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
+      "line": 41,
+      "owner": "KeyChain",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class PTKeychainService: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Keyboard/PTNumberKeyBoard.swift",
+      "line": 115,
+      "owner": "Keyboard",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTAutoScrollLabel.swift",
+      "line": 182,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// 使用弱引用代理解决 CADisplayLink 的循环引用问题"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTAutoScrollLabel.swift",
+      "line": 183,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let displayLink = CADisplayLink(target: WeakTargetProxy(target: self), selector: #selector(WeakTargetProxy.onUpdate))"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/Label/PTAutoScrollLabel.swift",
+      "line": 188,
+      "owner": "Label",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "timer = Timer.scheduledTimer(withTimeInterval: scrollInterval, repeats: true) { [weak self] _ in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTAutoScrollLabel.swift",
+      "line": 235,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private weak var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTAutoScrollLabel.swift",
+      "line": 286,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// MARK: - WeakTargetProxy (解决 CADisplayLink 内存泄漏)"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 49,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// MARK: - 弱引用代理 (解决 CADisplayLink 内存泄漏)"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 50,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "/// 专门用于打破 CADisplayLink 循环引用的代理类"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 60,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@objc func step(displaylink: CADisplayLink) {"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 99,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var timer: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 172,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "timer = CADisplayLink(target: proxy, selector: #selector(WeakDisplayLinkProxy.step(displaylink:)))"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 181,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// 修复了参数类型错误，现为 CADisplayLink"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Label/PTCountingLabel.swift",
+      "line": 182,
+      "owner": "Label",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "@objc private func updateValue(timer: CADisplayLink) {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift",
+      "line": 298,
+      "owner": "LaunchTimeProfiler",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift",
+      "line": 346,
+      "owner": "LaunchTimeProfiler",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/LaunchTimeProfiler/PTLaunchProfiler.swift",
+      "line": 472,
+      "owner": "LaunchTimeProfiler",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Line/PTImaginaryLineView.swift",
+      "line": 36,
+      "owner": "Line",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 24,
+      "owner": "LivePhoto",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class AVContext: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 44,
+      "owner": "LivePhoto",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTAVSendableBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 51,
+      "owner": "LivePhoto",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class ProgressState: @unchecked Sendable {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 199,
+      "owner": "LivePhoto",
+      "followUp": "verify exactly-once resume",
+      "source": "let pairedVideoURL: URL? = await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 210,
+      "owner": "LivePhoto",
+      "followUp": "verify exactly-once resume",
+      "source": "let livePhoto = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<PHLivePhoto, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 244,
+      "owner": "LivePhoto",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "line": 577,
+      "owner": "LivePhoto",
+      "followUp": "verify exactly-once resume",
+      "source": "// 若需兼容更低版本，可替换回 copyCGImage 配合 withCheckedThrowingContinuation"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 125,
+      "owner": "Loading",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 211,
+      "owner": "Loading",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// 引入 CADisplayLink 来驱动动画"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 212,
+      "owner": "Loading",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 220,
+      "owner": "Loading",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 260,
+      "owner": "Loading",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// CADisplayLink 默认在主线程回调，因此直接更新逻辑即可"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 316,
+      "owner": "Loading",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(refreshCricle))"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
+      "line": 420,
+      "owner": "LocalConsole",
+      "followUp": "verify scene/extension safety",
+      "source": "if UIApplication.shared.inferredEnvironment_PT == .appStore {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
+      "line": 531,
+      "owner": "LocalConsole",
+      "followUp": "verify scene/extension safety",
+      "source": "for window in UIApplication.shared.currentWindows ?? [] {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
+      "line": 556,
+      "owner": "LocalConsole",
+      "followUp": "verify scene/extension safety",
+      "source": "let shouldRestoreVisibility = UIApplication.shared.inferredEnvironment_PT != .appStore"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
+      "line": 1448,
+      "owner": "LocalConsole",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "dynamicReportTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/LocalConsole/LocalConsole.swift",
+      "line": 1676,
+      "owner": "LocalConsole",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/LocalConsole/ResizeController.swift",
+      "line": 615,
+      "owner": "LocalConsole",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
+      "line": 13,
+      "owner": "MXMetricKitManager",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserBottom.swift",
+      "line": 229,
+      "owner": "MediaViewer",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
+      "line": 399,
+      "owner": "MediaViewer",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "line": 26,
+      "owner": "MediaViewer",
+      "followUp": "verify lock/actor invariant",
+      "source": "public class PTMediaBrowserController: PTBaseViewController, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "line": 322,
+      "owner": "MediaViewer",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserNav.swift",
+      "line": 57,
+      "owner": "MediaViewer",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/MessageKit/PTChatFileCell.swift",
+      "line": 41,
+      "owner": "MessageKit",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "size = await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/MessageKit/PTChatMediaCell.swift",
+      "line": 282,
+      "owner": "MessageKit",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let cached = await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/MessageKit/PTChatView.swift",
+      "line": 917,
+      "owner": "MessageKit",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.applicationState == .active,"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/Motion/PTDeviceMotionSession.swift",
+      "line": 178,
+      "owner": "Motion",
+      "followUp": "verify scene/extension safety",
+      "source": "if stopInBackground && UIApplication.shared.applicationState == .background {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "line": 88,
+      "owner": "Motion",
+      "followUp": "verify lock/actor invariant",
+      "source": "public class PTMotion: NSObject, @unchecked Sendable,CMHeadphoneMotionManagerDelegate {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 14,
+      "owner": "NFC",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTNFCSessionAndTagSendableBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 19,
+      "owner": "NFC",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTNFCSessionSendableBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "line": 23,
+      "owner": "NFC",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTNFCSessionAndNDEFSendableBox: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "line": 153,
+      "owner": "NetWork",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class Network: @unchecked Sendable {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "line": 311,
+      "owner": "NetWork",
+      "followUp": "verify scene/extension safety",
+      "source": "let environment = UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "line": 330,
+      "owner": "NetWork",
+      "followUp": "verify scene/extension safety",
+      "source": "let environment = UIApplication.shared.inferredEnvironment_PT"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 22,
+      "owner": "NetWork",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class NetworkReachability: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 61,
+      "owner": "NetWork",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class PTNetWorkStatus: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 398,
+      "owner": "NetWork",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .background) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 439,
+      "owner": "NetWork",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 448,
+      "owner": "NetWork",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 457,
+      "owner": "NetWork",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "line": 466,
+      "owner": "NetWork",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .background) {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/NetWork/NetworkUploads.swift",
+      "line": 186,
+      "owner": "NetWork",
+      "followUp": "verify exactly-once resume",
+      "source": "// 使用 withCheckedThrowingContinuation 将基于闭包的回调转换为 Swift 的 async/await"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/NetWork/NetworkUploads.swift",
+      "line": 187,
+      "owner": "NetWork",
+      "followUp": "verify exactly-once resume",
+      "source": "let urlAsset: AVURLAsset = try await withCheckedThrowingContinuation { cont in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/NotificationPermission/PTPermissionNotification.swift",
+      "line": 50,
+      "owner": "NotificationPermission",
+      "followUp": "verify exactly-once resume",
+      "source": "let snapshot = await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/NotificationPermission/PTPermissionNotification.swift",
+      "line": 69,
+      "owner": "NotificationPermission",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 135,
+      "owner": "OSSKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "/// 使用 @unchecked Sendable 搭配内部状态锁机制，完全适配 Swift 6 并发模型。"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 136,
+      "owner": "OSSKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "public class OSSSpeech: NSObject, @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 410,
+      "owner": "OSSKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "// 【Swift 6 规范】定义一个内部引用类型容器来持有状态，并标记为 @unchecked Sendable"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "line": 412,
+      "owner": "OSSKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class ConverterState: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/OSSKit/OSSUtterance.swift",
+      "line": 27,
+      "owner": "OSSKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "public class OSSUtterance: AVSpeechUtterance, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/OSSKit/OSSUtterance.swift",
+      "line": 77,
+      "owner": "OSSKit",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PToolsAcknowledgements/PTAcknowledgementDetailViewController.swift",
+      "line": 30,
+      "owner": "PToolsAcknowledgements",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) is unavailable\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PToolsAcknowledgements/PTAcknowledgementsSearchViewController.swift",
+      "line": 149,
+      "owner": "PToolsAcknowledgements",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) is unavailable\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "line": 88,
+      "owner": "PToolsActivities",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTActivityKitSendableBox<Value>: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "line": 257,
+      "owner": "PToolsActivities",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+      "line": 246,
+      "owner": "PToolsAppIntegrity",
+      "followUp": "verify exactly-once resume",
+      "source": "let keyID: String = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<String, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+      "line": 272,
+      "owner": "PToolsAppIntegrity",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+      "line": 283,
+      "owner": "PToolsAppIntegrity",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+      "line": 294,
+      "owner": "PToolsAppIntegrity",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
+      "line": 544,
+      "owner": "PToolsAudio",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
+      "line": 552,
+      "owner": "PToolsAudio",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+      "line": 61,
+      "owner": "PToolsBackgroundTasks",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTBackgroundTaskCompletionGate: @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsBluetooth/PTBluetooth.swift",
+      "line": 319,
+      "owner": "PToolsBluetooth",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 492,
+      "owner": "PToolsCore",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "let task = Task.detached { [weak self, operation] in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 551,
+      "owner": "PToolsCore",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 559,
+      "owner": "PToolsCore",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "line": 609,
+      "owner": "PToolsCore",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+      "line": 39,
+      "owner": "PToolsDatabase",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTSQLiteHandle: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 68,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTHTTPNetworkConnectionTransport: @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 100,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 231,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 651,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 302,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify lock/actor invariant",
+      "source": "public struct PTTLSIdentity: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 308,
+      "owner": "PToolsHTTPServer",
+      "followUp": "verify lock/actor invariant",
+      "source": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 65,
+      "owner": "PToolsLogging",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "self.worker = Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 68,
+      "owner": "PToolsLogging",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "self.timer = Task.detached(priority: .utility) { [continuation = streamPair.continuation] in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "line": 98,
+      "owner": "PToolsLogging",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return await Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTMemoryLogDestination.swift",
+      "line": 18,
+      "owner": "PToolsLogging",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTMemoryLogDestination.swift",
+      "line": 222,
+      "owner": "PToolsLogging",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "self.worker = Task.detached(priority: .utility) {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsLogging/File/PTLogFileWriter.swift",
+      "line": 20,
+      "owner": "PToolsLogging",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsMap/PTMap.swift",
+      "line": 155,
+      "owner": "PToolsMap",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+      "line": 201,
+      "owner": "PToolsPermissionCore",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.open(targetURL, options: [:]) { didOpen in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+      "line": 313,
+      "owner": "PToolsPermissionCore",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { [weak self] continuation in"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsPermissionUI/PTPermissionUI.swift",
+      "line": 59,
+      "owner": "PToolsPermissionUI",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.open(targetURL, options: [:]) { didOpen in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 44,
+      "owner": "PToolsSecurityCore",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class PTSecurityKeychainEngine: @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsSimulationCore/PTSimulationCore.swift",
+      "line": 69,
+      "owner": "PToolsSimulationCore",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 96,
+      "owner": "PToolsStorage",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 203,
+      "owner": "PToolsStorage",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTStorageUndoLog: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "line": 13,
+      "owner": "PToolsTransfer",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "line": 68,
+      "owner": "PToolsTransfer",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "line": 91,
+      "owner": "PToolsTransfer",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 15,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify lock/actor invariant",
+      "source": "final class PTTextMatcherCache: @unchecked Sendable {"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 76,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "displayScale: CGFloat = UIScreen.main.scale,"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 77,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify scene/extension safety",
+      "source": "contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) {"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 313,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "displayScale: UIScreen.main.scale,"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "line": 314,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify scene/extension safety",
+      "source": "contentSizeCategory: UIApplication.shared.preferredContentSizeCategory.rawValue)"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift",
+      "line": 18,
+      "owner": "PToolsUIFoundation",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.connectedScenes"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PToolsWeb/PTWeb.swift",
+      "line": 28,
+      "owner": "PToolsWeb",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError(\"init(coder:) is unavailable\") }"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsWeb/PTWeb.swift",
+      "line": 59,
+      "owner": "PToolsWeb",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.canOpenURL(url) {"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/PToolsWeb/PTWeb.swift",
+      "line": 60,
+      "owner": "PToolsWeb",
+      "followUp": "verify scene/extension safety",
+      "source": "await UIApplication.shared.open(url)"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 11,
+      "owner": "PToolsWebBridge",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 126,
+      "owner": "PToolsWebBridge",
+      "followUp": "verify exactly-once resume",
+      "source": "let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 167,
+      "owner": "PToolsWebBridge",
+      "followUp": "verify exactly-once resume",
+      "source": "let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/PageControl/PTPageControllable.swift",
+      "line": 111,
+      "owner": "PageControl",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/PageControl/PTPageControllable.swift",
+      "line": 238,
+      "owner": "PageControl",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let link = CADisplayLink(target: proxy, selector: #selector(PTPageControlDisplayLinkProxy.tick))"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermission.swift",
+      "line": 141,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"This method must be overridden.\")"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermission.swift",
+      "line": 145,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"This method must be overridden.\")"
+    },
+    {
+      "category": "precondition-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermission.swift",
+      "line": 149,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "preconditionFailure(\"This method must be overridden.\")"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PermissionCore/PTPermission.swift",
+      "line": 300,
+      "owner": "PermissionCore",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { [weak self] continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermissionCell.swift",
+      "line": 159,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermissionHeader.swift",
+      "line": 59,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermissionSettingCell.swift",
+      "line": 165,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PermissionCore/PTPermissionSettingHeader.swift",
+      "line": 48,
+      "owner": "PermissionCore",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibAlbumListViewController.swift",
+      "line": 100,
+      "owner": "PhotoPicker",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibCell.swift",
+      "line": 394,
+      "owner": "PhotoPicker",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibCell.swift",
+      "line": 496,
+      "owner": "PhotoPicker",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibCell.swift",
+      "line": 519,
+      "owner": "PhotoPicker",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError() }"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "line": 19,
+      "owner": "PhotoPicker",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
+      "line": 246,
+      "owner": "PhotoPicker",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "required init?(coder: NSCoder) { fatalError(\"init(coder:) has not been implemented\") }"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
+      "line": 40,
+      "owner": "PhotoPicker",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
+      "line": 107,
+      "owner": "PhotoPicker",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { (continuation: CheckedContinuation<(UIImage?, PHAsset?), Never>) in"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Popover/PTPopover.swift",
+      "line": 223,
+      "owner": "Popover",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/Popover/PTPopover.swift",
+      "line": 660,
+      "owner": "Popover",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "let displayLink = CADisplayLink(target: DisplayLinkProxy { [weak self, weak record] in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ProgressBar/PTCircularProgressView.swift",
+      "line": 47,
+      "owner": "ProgressBar",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ProgressBar/PTMediaBrowserLoadingView.swift",
+      "line": 106,
+      "owner": "ProgressBar",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
+      "line": 71,
+      "owner": "ProgressBar",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "private var displayLink: CADisplayLink?"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
+      "line": 80,
+      "owner": "ProgressBar",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
+      "line": 96,
+      "owner": "ProgressBar",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "/// 优化：处理视图被意外移除父视图时的场景，防止 CADisplayLink 导致内存泄漏"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
+      "line": 210,
+      "owner": "ProgressBar",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "// MARK: - CADisplayLink (用于动画时的实时回调)"
+    },
+    {
+      "category": "display-link",
+      "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
+      "line": 214,
+      "owner": "ProgressBar",
+      "followUp": "verify run-loop ownership and teardown",
+      "source": "displayLink = CADisplayLink(target: self, selector: #selector(updateProgressFromPresentationLayer))"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 75,
+      "owner": "QRCodeScan",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTScanCGImageBox: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 258,
+      "owner": "QRCodeScan",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 565,
+      "owner": "QRCodeScan",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .userInitiated) { [weak self] in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/RateView/PTRateView.swift",
+      "line": 64,
+      "owner": "RateView",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/ScreenShot/PTSnapShotKitProtocol.swift",
+      "line": 96,
+      "owner": "ScreenShot",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 78,
+      "owner": "Security",
+      "followUp": "verify lock/actor invariant",
+      "source": "internal final class PTSecurityKeychainClientStore: @unchecked Sendable, PTSecurityKeychainClient {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Segmented/PTSegmentView.swift",
+      "line": 203,
+      "owner": "Segmented",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Segmented/PTSegmentView.swift",
+      "line": 515,
+      "owner": "Segmented",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/SideMenuControl/PTSideMenuControl.swift",
+      "line": 785,
+      "owner": "SideMenuControl",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/SideMenuControl/PTSideMenuControl.swift",
+      "line": 1164,
+      "owner": "SideMenuControl",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/SideMenuControl/PTSideMenuControl.swift",
+      "line": 1173,
+      "owner": "SideMenuControl",
+      "followUp": "verify exactly-once resume",
+      "source": "await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/SignView/PTEasySignatureView.swift",
+      "line": 95,
+      "owner": "SignView",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-screen",
+      "path": "PooToolsSource/SignView/PTEasySignatureView.swift",
+      "line": 251,
+      "owner": "SignView",
+      "followUp": "verify scene/view-local context or document device-wide use",
+      "source": "UIGraphicsBeginImageContextWithOptions(bounds.size, false, UIScreen.main.scale)"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/SignView/PTSignView.swift",
+      "line": 148,
+      "owner": "SignView",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 365,
+      "owner": "SocketKit",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 478,
+      "owner": "SocketKit",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 493,
+      "owner": "SocketKit",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "line": 504,
+      "owner": "SocketKit",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/SpeedPanel/PTSpeedPanel.swift",
+      "line": 75,
+      "owner": "SpeedPanel",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/SpeedPanel/PTSpeedPanel.swift",
+      "line": 165,
+      "owner": "SpeedPanel",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "let timer = Timer.scheduledTimer(timeInterval: 0.005, repeats: true) { [weak self] _ in"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/SpeedPanel/PTSpeedPanel.swift",
+      "line": 183,
+      "owner": "SpeedPanel",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "let timer = Timer.scheduledTimer(timeInterval: 0.005, repeats: true) { [weak self] _ in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Stepper/PTStepper.swift",
+      "line": 182,
+      "owner": "Stepper",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Stepper/PTStepperCellsCollection.swift",
+      "line": 133,
+      "owner": "Stepper",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Stepper/PTStepperCellsCollection.swift",
+      "line": 247,
+      "owner": "Stepper",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/Stepper/PTStepperView.swift",
+      "line": 295,
+      "owner": "Stepper",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "timer",
+      "path": "PooToolsSource/TipsView/PTTipsView.swift",
+      "line": 818,
+      "owner": "TipsView",
+      "followUp": "verify owner, pause/resume and invalidation",
+      "source": "self.dismissTimer = Timer.scheduledTimer(withTimeInterval: duration, repeats: false) { [weak self = self] _ in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/TouchInspector/TouchInspectorWindow.swift",
+      "line": 47,
+      "owner": "TouchInspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/TouchInspector/TouchOverlayView.swift",
+      "line": 38,
+      "owner": "TouchInspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/TouchInspector/TouchOverlayView.swift",
+      "line": 72,
+      "owner": "TouchInspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/TouchInspector/TouchOverlayView.swift",
+      "line": 108,
+      "owner": "TouchInspector",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+      "line": 11,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "class CompositionInstruction: AVMutableVideoCompositionInstruction, @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+      "line": 49,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/Compositor.swift",
+      "line": 12,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "// ⭐️ 核心改进 1：声明为 @unchecked Sendable。"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/Compositor.swift",
+      "line": 15,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "public final class Compositor: NSObject, AVVideoCompositing, @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/Exporter.swift",
+      "line": 19,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "struct PTSystemAVAssetBox: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/LineButton.swift",
+      "line": 46,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/LineButton.swift",
+      "line": 120,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorBaseFloatingViewController.swift",
+      "line": 44,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorFilterControl.swift",
+      "line": 65,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorHandleLayer.swift",
+      "line": 51,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsCell.swift",
+      "line": 48,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsCropControl.swift",
+      "line": 94,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsSlider.swift",
+      "line": 100,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsSpeedControl.swift",
+      "line": 39,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+      "line": 16,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+      "line": 38,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimmingControl.swift",
+      "line": 82,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1036,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1539,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTC7SafeBox:@unchecked Sendable {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1548,
+      "owner": "VideoEditor",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1573,
+      "owner": "VideoEditor",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "line": 1608,
+      "owner": "VideoEditor",
+      "followUp": "verify exactly-once resume",
+      "source": "return try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorVideoTimeLineView.swift",
+      "line": 26,
+      "owner": "VideoEditor",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 15,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "private final class PTVideoExportCancellationState: @unchecked Sendable {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 69,
+      "owner": "VideoEditor",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTSafeAudioExportBox: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 232,
+      "owner": "VideoEditor",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .background) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 30,
+      "owner": "Vision",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTObservationBox: @unchecked Sendable {"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 62,
+      "owner": "Vision",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 98,
+      "owner": "Vision",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 118,
+      "owner": "Vision",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "// 2. 修复原代码中的阻塞 Bug：使用 Task.detached 将沉重的 OCR 计算推入后台"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 119,
+      "owner": "Vision",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "throwing-continuation",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 164,
+      "owner": "Vision",
+      "followUp": "verify exactly-once resume",
+      "source": "try await withCheckedThrowingContinuation { continuation in"
+    },
+    {
+      "category": "detached-task",
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "line": 73,
+      "owner": "Vision",
+      "followUp": "verify cancellation and Sendable capture",
+      "source": "return try await Task.detached(priority: .userInitiated) {"
+    },
+    {
+      "category": "unchecked-sendable",
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "line": 175,
+      "owner": "Vision",
+      "followUp": "verify lock/actor invariant",
+      "source": "private struct PTVisionCGImageBox: @unchecked Sendable {"
+    },
+    {
+      "category": "continuation",
+      "path": "PooToolsSource/WebKit/PTHTMLHeightCalculator.swift",
+      "line": 73,
+      "owner": "WebKit",
+      "followUp": "verify exactly-once resume",
+      "source": "return await withCheckedContinuation { continuation in"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/WhatsNewsKit/PTWhatsNewsViewController.swift",
+      "line": 196,
+      "owner": "WhatsNewsKit",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "force-failure",
+      "path": "PooToolsSource/WhatsNewsKit/PTWhatsNewsViewController.swift",
+      "line": 370,
+      "owner": "WhatsNewsKit",
+      "followUp": "verify intentional programmer-invariant failure",
+      "source": "fatalError(\"init(coder:) has not been implemented\")"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/WhereIsMyEye/PTEyeTrackingManager.swift",
+      "line": 312,
+      "owner": "WhereIsMyEye",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.isIdleTimerDisabled = false"
+    },
+    {
+      "category": "global-application",
+      "path": "PooToolsSource/WhereIsMyEye/PTEyeTrackingManager.swift",
+      "line": 317,
+      "owner": "WhereIsMyEye",
+      "followUp": "verify scene/extension safety",
+      "source": "UIApplication.shared.isIdleTimerDisabled = true"
+    }
+  ],
+  "runtimeEvidence": "PENDING_JAX"
+}

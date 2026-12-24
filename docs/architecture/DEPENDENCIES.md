@@ -16,12 +16,21 @@
 - 第三方依赖的版本、revision 和实际解析状态以 `Package.swift`、`Podfile.lock` 和自动报告为准。
 - 不为了解决外部 Pods 的 Swift 6 警告修改 Pods 源码或把依赖错误归因于 PTools Core。
 
+### Optional host integrations (6.0.1 V1)
+
+`PhoneNumberKit` and `IQKeyboardManager` remain supported recommendations for
+host applications, but they are not required target dependencies of the PTools
+modules that do not import their APIs. A host that needs phone parsing or
+keyboard-toolbar behavior adds the corresponding SwiftPM product directly to
+its own application target. This keeps ordinary PTools consumers from paying
+for either integration while preserving the existing Demo/host usage contract.
+
 ## Direct dependency groups
 
 | 模块 | CocoaPods | SwiftPM | 主要直接依赖 | 不应直接带入 |
 | --- | --- | --- | --- | --- |
 | Logging | `PooTools/Logging` | `PToolsLogging` | Foundation、OSLog、文件日志后端 | UIKit、Debug UI、外部日志后端、Network、媒体 |
-| Core / UIKit Base | `PooTools/Core` | `ptools` | PToolsLogging、PToolsUIFoundation、PToolsDevice、SnapKit、IQKeyboardManager、Kingfisher、SmartCodable、KakaJSON、Lottie | Network、PhotoKit 浏览器、Debug UI |
+| Core / UIKit Base | `PooTools/Core` | `ptools` | PToolsLogging、PToolsUIFoundation、PToolsDevice、SnapKit、Kingfisher、Lottie | Network、PhotoKit 浏览器、Debug UI |
 | Overlay | `PooTools/Overlay` | `PToolsOverlay` | Core、UIFoundation、Logging | Banner 业务、Network、媒体 |
 | Banner | `PooTools/Banner` | `PooToolsBanner` | Overlay、Symbols、Logging、UIKit | Core 反向依赖、第三方通知条 |
 | Network | `PooTools/NetWork` | `PooToolsNetwork` | Core、Loading、Alamofire | PhotoPicker、MediaViewer、VideoEditor |
@@ -66,10 +75,9 @@ Feature 模块只能使用这些入口，不应重新创建 `CGImageSource`、�
 | PToolsLogging | Core / Debug | PTLogger、OSLog、文件日志和内存日志 | 低 | PTools 自有实现；不得重新引入外部日志后端 |
 | PToolsDevice | Core / Foundation | 设备身份、目录和动态能力状态 | 低 | Foundation、Apple 公开系统 API |
 | PTRichText | Core / UI Foundation | Foundation `AttributedString` 值模型、UIKit 桥接和安全匹配 | 低 | PTools 自有实现；继续收敛 UIKit 与 Foundation 边界 |
-| IQKeyboardManager | Core / UI | 键盘避让兼容 | 中 | `keyboardLayoutGuide` 和通知 |
+| IQKeyboardManager | Host opt-in | 键盘避让兼容 | 中 | `keyboardLayoutGuide` 和通知；由宿主直接接入 |
 | Kingfisher | Core / Image | 图片缓存和加载 | 中 | `PTLoadImageFunction` + URLSession/cache |
-| SmartCodable | Core / Network | 类型化模型解析 | 中 | Foundation Codable 或独立 Serialization |
-| KakaJSON | optional legacy adapter | 历史动态模型解析 | 高 | 新代码使用 Codable/PTModel；不得进入默认并发核心 |
+| PhoneNumberKit | Host opt-in | 电话号码解析 | 中 | 由宿主按需直接添加；PooToolsInput 不强制拉入 |
 | Lottie | UI / Debug | 动画资源播放 | 中 | UIKit / Core Animation |
 | Alamofire | Network | 上传、下载和请求适配 | 中 | URLSession 统一执行器 |
 | CryptoSwift | Demo-only SPM | Demo 历史加密示例 | 高 | PTools 使用 `PTSecurity` 的 CryptoKit/Security.framework 入口 |

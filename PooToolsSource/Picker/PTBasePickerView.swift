@@ -80,6 +80,15 @@ public enum PTDatePickerMode: Sendable {
     case yw
 }
 
+/// EN: Controls how tree-picker rows preserve readable long names.
+/// ES: Controla cómo las filas del selector jerárquico conservan nombres largos legibles.
+/// 中文：控制 TreePicker 如何保持长名称可读。
+public enum PTTreePickerTextOverflowPolicy: String, Sendable {
+    case wrap
+    case scaleDown
+    case wrapThenExpand
+}
+
 /// EN: Describes an invalid date-picker configuration.
 /// ES: Describe una configuración no válida del selector de fechas.
 /// 中文：描述日期 Picker 的无效配置。
@@ -115,6 +124,33 @@ public struct PTPickerStyle: Sendable {
     public var pickerTextColor: UIColor = .label
     public var pickerTextFont: UIFont = .systemFont(ofSize: 16, weight: .medium)
     public var pickerRowHeight: CGFloat = 44.0
+
+    // English: Tree-only additive style knobs; ordinary/date pickers keep the legacy renderer.
+    // Español: Opciones aditivas solo para TreePicker; los selectores normales/de fecha mantienen su renderer legado.
+    // 中文：仅 TreePicker 使用的增量样式配置；普通/日期 Picker 保持旧 renderer。
+    public var treePickerTextOverflowPolicy: PTTreePickerTextOverflowPolicy = .wrapThenExpand
+    public var treePickerMaximumLines: Int = 3
+    public var treePickerMinimumReadableFontScale: CGFloat = 0.86
+    public var treePickerHorizontalInset: CGFloat = 4
+    public var treePickerColumnSpacing: CGFloat = 4
+    public var treePickerMinimumColumnWidth: CGFloat = 48
+    public var treePickerTextHorizontalPadding: CGFloat = 6
+    public var treePickerTextVerticalPadding: CGFloat = 4
+    public var treePickerMetricSampleLimit: Int = 12
+    public var treePickerMaximumDepth: Int = 64
+    public var treePickerMaximumRowHeight: CGFloat = 96
+    public var treePickerFullNameButtonTitle: String = NSLocalizedString(
+        "PT TreePicker Full Name",
+        value: "查看完整名称",
+        comment: "Tree picker full-name accessory")
+    public var treePickerFullNameAlertTitle: String = NSLocalizedString(
+        "PT TreePicker Full Name Title",
+        value: "完整名称",
+        comment: "Tree picker full-name alert title")
+    public var treePickerCloseButtonTitle: String = NSLocalizedString(
+        "PT TreePicker Close",
+        value: "关闭",
+        comment: "Tree picker close button")
     
     public var pickerBackgroundColor: UIColor = .systemBackground
 
@@ -384,7 +420,13 @@ open class PTBasePickerView: UIView {
         cancelWidthConstraint?.update(offset: cancelButton.sizeFor(height: buttonHeight).width + buttonClearGlassOffset)
         confirmWidthConstraint?.update(offset: confirmButton.sizeFor(height: buttonHeight).width + buttonClearGlassOffset)
         resetTitleLabelwidth()
+        pickerStyleDidChange()
     }
+
+    /// EN: Subclasses can invalidate content-specific layout metrics after style updates.
+    /// ES: Las subclases pueden invalidar métricas específicas después de cambiar el estilo.
+    /// 中文：子类可在样式更新后失效内容专用的布局测量缓存。
+    open func pickerStyleDidChange() {}
 
     private func updateToolbarVisibility() {
         guard isUIConfigured else { return }
@@ -1204,10 +1246,69 @@ public class PTDatePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
 }
 
 @MainActor
+private final class PTTreePickerRowView: UIView {
+    let label = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        label.textAlignment = .center
+        label.backgroundColor = .clear
+        label.clipsToBounds = true
+        label.isAccessibilityElement = false
+        addSubview(label)
+        label.snp.makeConstraints { make in
+            make.edges.equalToSuperview().inset(UIEdgeInsets(top: 2, left: 2, bottom: 2, right: 2))
+        }
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { nil }
+
+    func configure(text: String?,
+                   style: PTPickerStyle,
+                   accessibilityLabel: String?) {
+        label.text = text
+        label.textAlignment = .center
+        label.textColor = style.pickerTextColor
+        label.font = style.pickerTextFont
+        label.backgroundColor = .clear
+        label.adjustsFontForContentSizeCategory = true
+        label.adjustsFontSizeToFitWidth = style.treePickerTextOverflowPolicy == .scaleDown
+        label.minimumScaleFactor = min(max(style.treePickerMinimumReadableFontScale, 0.5), 1)
+        label.numberOfLines = style.treePickerTextOverflowPolicy == .scaleDown
+            ? 1
+            : max(1, style.treePickerMaximumLines)
+        label.lineBreakMode = .byCharWrapping
+        let horizontalPadding = style.treePickerTextHorizontalPadding.isFinite
+            ? max(0, style.treePickerTextHorizontalPadding)
+            : 0
+        let verticalPadding = style.treePickerTextVerticalPadding.isFinite
+            ? max(0, style.treePickerTextVerticalPadding)
+            : 0
+        label.snp.updateConstraints { make in
+            make.edges.equalToSuperview().inset(UIEdgeInsets(top: verticalPadding,
+                                                              left: horizontalPadding,
+                                                              bottom: verticalPadding,
+                                                              right: horizontalPadding))
+        }
+        accessibilityIdentifier = "pt.treePicker.row"
+        self.accessibilityLabel = accessibilityLabel
+        isAccessibilityElement = true
+    }
+}
+
+@MainActor
 public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerViewDataSource {
     
     // MARK: - Properties
     private let pickerView = UIPickerView()
+    private let fullNameButton = UIButton(type: .system)
+    private var fullNameButtonHeightConstraint: Constraint?
+    private var columnWidths: [CGFloat] = []
+    private var calculatedRowHeight: CGFloat = 44
+    private var metricsKey: String?
+    private var isPickerReady = false
+    private var isReloadingForMetrics = false
     
     /// 動態維護的列數據：二維數組，每一項代表目前 UI 上顯示的一列數據
     private var currentColumns: [[PTTreePickerModel]] = []
@@ -1229,6 +1330,11 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
 
     /// 選擇完成後的回調：返回所有選中的層級結果
     public var resultBlock: ((_ results: [PTPickerResult]) -> Void)?
+
+    /// EN: Optional host hook for presenting a complete selected path when the wheel cannot fit it.
+    /// ES: Hook opcional para que el host presente la ruta completa cuando la rueda no puede mostrarla.
+    /// 中文：当滚轮无法完整容纳文字时，宿主可通过此回调展示完整路径。
+    public var onFullNameRequested: (@MainActor @Sendable (String) -> Void)?
 
     /// EN: Emits a stable snapshot after a valid tree selection.
     /// ES: Emite una instantánea estable después de una selección válida.
@@ -1262,11 +1368,40 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
     private func setupPicker() {
         pickerView.delegate = self
         pickerView.dataSource = self
-        
-        pickerContainer.addSubview(pickerView)
+
+        fullNameButton.setTitle(pickerStyle.treePickerFullNameButtonTitle, for: .normal)
+        fullNameButton.titleLabel?.numberOfLines = 1
+        fullNameButton.accessibilityIdentifier = "pt.treePicker.fullName"
+        fullNameButton.addTarget(self, action: #selector(showFullName), for: .touchUpInside)
+        fullNameButton.isHidden = true
+
+        pickerContainer.addSubviews([pickerView, fullNameButton])
         pickerView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+            make.top.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(fullNameButton.snp.top).offset(-2)
         }
+        fullNameButton.snp.makeConstraints { make in
+            make.leading.trailing.bottom.equalToSuperview()
+            fullNameButtonHeightConstraint = make.height.equalTo(0).constraint
+        }
+        isPickerReady = true
+        pickerStyleDidChange()
+        invalidateTreeLayoutMetrics(reload: false)
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        let previousKey = metricsKey
+        ensureLayoutMetrics()
+        guard isPickerReady, previousKey != nil, previousKey != metricsKey, !isReloadingForMetrics else { return }
+        reloadPickerKeepingSelection()
+        updateFullNameAccessory()
+    }
+
+    public override func pickerStyleDidChange() {
+        guard isPickerReady else { return }
+        invalidateTreeLayoutMetrics(reload: true)
+        updateFullNameAccessory()
     }
     
     // MARK: - Public Methods
@@ -1279,8 +1414,10 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         resetTitleLabelwidth()
         resultBlock = nil
         buildInitialColumns(from: treeData, defaultIndices: defaultIndices)
+        invalidateTreeLayoutMetrics(reload: false)
         pickerView.reloadAllComponents()
         restorePickerSelection()
+        updateFullNameAccessory()
         updateConfirmButtonState()
     }
 
@@ -1309,7 +1446,8 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         var currentLevel = rootData
         var colIndex = 0
 
-        while !currentLevel.isEmpty {
+        let maximumDepth = max(1, pickerStyle.treePickerMaximumDepth)
+        while !currentLevel.isEmpty, currentColumns.count < maximumDepth {
             currentColumns.append(currentLevel)
             let requestedRow = defaultIndices.flatMap { $0.indices.contains(colIndex) ? $0[colIndex] : nil } ?? 0
             let safeRow = min(max(requestedRow, 0), currentLevel.count - 1)
@@ -1329,7 +1467,6 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         guard currentColumns.indices.contains(component),
               currentColumns[component].indices.contains(row) else { return }
 
-        let oldComponentCount = currentColumns.count
         selectedRows[component] = row
         if currentColumns.count > component + 1 {
             currentColumns.removeSubrange((component + 1)..<currentColumns.count)
@@ -1337,29 +1474,181 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         }
 
         var nextChildren = currentColumns[component][row].pickerChildren
-        while !nextChildren.isEmpty {
+        let maximumDepth = max(1, pickerStyle.treePickerMaximumDepth)
+        while !nextChildren.isEmpty, currentColumns.count < maximumDepth {
             currentColumns.append(nextChildren)
             selectedRows.append(0)
             nextChildren = nextChildren[0].pickerChildren
         }
 
-        if oldComponentCount != currentColumns.count {
-            pickerView.reloadAllComponents()
-            restorePickerSelection()
-        } else if component + 1 < currentColumns.count {
-            for affectedComponent in (component + 1)..<currentColumns.count {
-                pickerView.reloadComponent(affectedComponent)
-                pickerView.selectRow(selectedRows[affectedComponent],
-                                     inComponent: affectedComponent,
-                                     animated: !PTUIAccessibility.reduceMotionEnabled)
-            }
-        }
+        invalidateTreeLayoutMetrics(reload: false)
+        reloadPickerKeepingSelection()
 
         updateConfirmButtonState()
+        updateFullNameAccessory()
         if notifySelectionChanged {
             PTFeedbackCenter.shared.emit(.selectionChanged)
             onSelectionChanged?(currentResults)
         }
+    }
+
+    private func invalidateTreeLayoutMetrics(reload: Bool) {
+        metricsKey = nil
+        columnWidths.removeAll(keepingCapacity: true)
+        calculatedRowHeight = max(1, pickerStyle.pickerRowHeight)
+        if reload {
+            reloadPickerKeepingSelection()
+        }
+    }
+
+    private func reloadPickerKeepingSelection() {
+        guard isPickerReady, !isReloadingForMetrics else { return }
+        isReloadingForMetrics = true
+        defer { isReloadingForMetrics = false }
+        ensureLayoutMetrics()
+        pickerView.reloadAllComponents()
+        restorePickerSelection()
+    }
+
+    private func ensureLayoutMetrics() {
+        guard !currentColumns.isEmpty else {
+            columnWidths = []
+            calculatedRowHeight = max(1, pickerStyle.pickerRowHeight)
+            metricsKey = "empty"
+            return
+        }
+        let width = pickerView.bounds.width > 0 ? pickerView.bounds.width : bounds.width
+        let visibleHeight = pickerView.bounds.height
+        let font = pickerStyle.pickerTextFont
+        let sampledTexts = currentColumns.enumerated().map { component, column in
+            sampledTexts(in: column, component: component)
+        }
+        let textKey = sampledTexts.flatMap { $0 }.joined(separator: "\u{1F}|")
+        let key = [
+            String(Int(width * 100)),
+            String(Int(visibleHeight * 100)),
+            String(Int(font.pointSize * 100)),
+            font.fontName,
+            String(Int(pickerStyle.pickerRowHeight * 100)),
+            pickerStyle.treePickerTextOverflowPolicy.rawValue,
+            String(pickerStyle.treePickerMaximumLines),
+            String(Int(pickerStyle.treePickerMinimumColumnWidth * 100)),
+            String(Int(pickerStyle.treePickerColumnSpacing * 100)),
+            String(Int(pickerStyle.treePickerHorizontalInset * 100)),
+            String(Int(pickerStyle.treePickerTextHorizontalPadding * 100)),
+            String(Int(pickerStyle.treePickerTextVerticalPadding * 100)),
+            String(pickerStyle.treePickerMetricSampleLimit),
+            String(Int(pickerStyle.treePickerMaximumRowHeight * 100)),
+            traitCollection.preferredContentSizeCategory.rawValue,
+            effectiveUserInterfaceLayoutDirection == .rightToLeft ? "rtl" : "ltr",
+            textKey
+        ].joined(separator: "|")
+        guard metricsKey != key else { return }
+
+        let safeCount = max(1, currentColumns.count)
+        let fallbackWidth = max(1, width / CGFloat(safeCount))
+        let preferredWidths = sampledTexts.map {
+            PTTreePickerTextMetrics.preferredWidth(for: $0,
+                                                   font: font,
+                                                   horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
+                                                   sampleLimit: pickerStyle.treePickerMetricSampleLimit)
+        }
+        let horizontalInset = pickerStyle.treePickerHorizontalInset.isFinite
+            ? max(0, pickerStyle.treePickerHorizontalInset)
+            : 0
+        let usableWidth = max(0, width - horizontalInset * 2)
+        let allocationWidth = usableWidth > 0 ? usableWidth : max(0, fallbackWidth * CGFloat(safeCount))
+        let allocated = PTTreePickerColumnAllocator.allocate(
+            preferredWidths: preferredWidths,
+            availableWidth: allocationWidth,
+            minimumWidth: pickerStyle.treePickerMinimumColumnWidth,
+            spacing: pickerStyle.treePickerColumnSpacing)
+        columnWidths = allocated.map { max(1, $0) }
+
+        var maximumHeight = max(1, pickerStyle.pickerRowHeight)
+        for (index, texts) in sampledTexts.enumerated() where columnWidths.indices.contains(index) {
+            maximumHeight = max(maximumHeight,
+                               PTTreePickerTextMetrics.rowHeight(
+                                for: texts,
+                                font: font,
+                                width: columnWidths[index],
+                                baseHeight: pickerStyle.pickerRowHeight,
+                                maximumLines: pickerStyle.treePickerMaximumLines,
+                                horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
+                                verticalPadding: pickerStyle.treePickerTextVerticalPadding,
+                                sampleLimit: pickerStyle.treePickerMetricSampleLimit))
+        }
+        let maximumConfiguredHeight = pickerStyle.treePickerMaximumRowHeight.isFinite
+            ? max(pickerStyle.pickerRowHeight, pickerStyle.treePickerMaximumRowHeight)
+            : maximumHeight
+        let visibleHeightLimit = visibleHeight > 0 ? visibleHeight : CGFloat.greatestFiniteMagnitude
+        calculatedRowHeight = min(maximumHeight, maximumConfiguredHeight, visibleHeightLimit)
+        metricsKey = key
+    }
+
+    private func sampledTexts(in column: [PTTreePickerModel], component: Int) -> [String] {
+        guard !column.isEmpty else { return [] }
+        let limit = max(1, pickerStyle.treePickerMetricSampleLimit)
+        var indices = Set<Int>()
+        indices.insert(0)
+        indices.insert(column.count - 1)
+        if selectedRows.indices.contains(component),
+           column.indices.contains(selectedRows[component]) {
+            indices.insert(selectedRows[component])
+        }
+        for index in column.indices.prefix(limit) {
+            indices.insert(index)
+            if indices.count >= limit { break }
+        }
+        return indices.sorted().prefix(limit).map { column[$0].pickerDisplayText }
+    }
+
+    private func updateFullNameAccessory() {
+        guard isPickerReady else { return }
+        ensureLayoutMetrics()
+        guard pickerStyle.treePickerTextOverflowPolicy == .wrapThenExpand,
+              let leaf = currentResults.last?.value,
+              !leaf.isEmpty,
+              let width = columnWidths.last else {
+            fullNameButton.isHidden = true
+            fullNameButtonHeightConstraint?.update(offset: 0)
+            return
+        }
+        let needsExpansion = PTTreePickerTextMetrics.requiresExpansion(
+            text: leaf,
+            font: pickerStyle.pickerTextFont,
+            width: width,
+            maximumLines: pickerStyle.treePickerMaximumLines,
+            horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
+            verticalPadding: pickerStyle.treePickerTextVerticalPadding)
+        fullNameButton.isHidden = !needsExpansion
+        fullNameButton.setTitle(needsExpansion ? pickerStyle.treePickerFullNameButtonTitle : nil, for: .normal)
+        fullNameButtonHeightConstraint?.update(offset: needsExpansion ? 36 : 0)
+        fullNameButton.accessibilityLabel = needsExpansion ? pickerStyle.treePickerFullNameButtonTitle : nil
+    }
+
+    @objc private func showFullName() {
+        let path = currentResults.map(\.value).joined(separator: " / ")
+        guard !path.isEmpty else { return }
+        if let onFullNameRequested {
+            onFullNameRequested(path)
+            return
+        }
+        guard let presenter = nearestViewController() else { return }
+        let alert = UIAlertController(title: titleLabel.currentTitle ?? pickerStyle.treePickerFullNameAlertTitle,
+                                      message: path,
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: pickerStyle.treePickerCloseButtonTitle, style: .cancel))
+        presenter.present(alert, animated: true)
+    }
+
+    private func nearestViewController() -> UIViewController? {
+        var responder: UIResponder? = self
+        while let next = responder?.next {
+            if let controller = next as? UIViewController { return controller }
+            responder = next
+        }
+        return nil
     }
 
     private func updateConfirmButtonState() {
@@ -1381,16 +1670,29 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
     public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
         currentColumns.indices.contains(component) ? currentColumns[component].count : 0
     }
+
+    public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
+        ensureLayoutMetrics()
+        guard columnWidths.indices.contains(component) else {
+            return max(1, pickerView.bounds.width / CGFloat(max(1, currentColumns.count)))
+        }
+        return columnWidths[component]
+    }
     
     public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat {
-        return pickerStyle.pickerRowHeight
+        ensureLayoutMetrics()
+        return calculatedRowHeight
     }
     
     public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
         let text = currentColumns.indices.contains(component) && currentColumns[component].indices.contains(row)
             ? currentColumns[component][row].pickerDisplayText
             : nil
-        return pickerLabel(reusing: view, text: text)
+        let rowView = (view as? PTTreePickerRowView) ?? PTTreePickerRowView(frame: .zero)
+        rowView.configure(text: text,
+                          style: pickerStyle,
+                          accessibilityLabel: text)
+        return rowView
     }
     
     public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {

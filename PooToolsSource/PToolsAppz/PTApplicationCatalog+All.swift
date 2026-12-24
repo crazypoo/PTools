@@ -1044,4 +1044,9 @@ public extension PTApplicationCatalog {
     static func descriptor(identifier: String) -> PTApplicationDescriptor? {
         all.first { $0.identifier == identifier }
     }
+
+    /// Structural catalog check for CI and consumer fixtures. Availability remains a host/device concern.
+    static var validationIssues: [PTApplicationCatalogIssue] {
+        PTApplicationCatalogValidator.validate(all)
+    }
 }

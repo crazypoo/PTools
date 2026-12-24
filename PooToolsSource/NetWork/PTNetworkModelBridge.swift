@@ -50,6 +50,65 @@ public struct PTModelNetworkResponse<Model: Sendable>: Sendable {
     }
 }
 
+// English: Make the two JSON representations an explicit boundary instead of
+// relying on a same-named type alias at each call site. Exact model JSON keeps
+// numeric lexemes; the Core representation preserves the historical Int64/Double contract.
+// Español: Expone el límite entre las dos representaciones JSON para no depender de alias
+// con el mismo nombre. El modelo exacto conserva lexemas numéricos; Core mantiene el contrato histórico.
+// 中文：显式定义两种 JSON 表示之间的边界，避免调用方依赖同名 typealias。精确模型 JSON 保留数字字面量；Core 表示保持历史 Int64/Double 契约。
+public enum PTNetworkJSONValueBridge {
+#if SWIFT_PACKAGE
+    // English: Qualify the two module-owned JSON types because both dependencies export
+    // a public symbol named PTJSONValue.
+    // Español: Califica los dos tipos JSON de sus módulos porque ambas dependencias exportan
+    // un símbolo público llamado PTJSONValue.
+    // 中文：两个依赖模块都导出名为 PTJSONValue 的公共符号，这里显式限定模块归属。
+    public static func decodeExact(
+        _ data: Data,
+        duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast,
+        limits: PTModelLimits = .init()
+    ) throws -> PToolsModelCore.PTJSONValue {
+        try PToolsModelCore.PTJSONValue(data: data,
+                        duplicateKeyPolicy: duplicateKeyPolicy,
+                        limits: limits)
+    }
+
+    public static func decodeCore(_ data: Data) throws -> PToolsCore.PTCoreJSONValue {
+        try JSONDecoder().decode(PToolsCore.PTCoreJSONValue.self, from: data)
+    }
+
+    public static func encodeExact(_ value: PToolsModelCore.PTJSONValue) throws -> Data {
+        try value.jsonData(sortedKeys: true)
+    }
+
+    public static func encodeCore(_ value: PToolsCore.PTCoreJSONValue) throws -> Data {
+        try JSONEncoder().encode(value)
+    }
+#else
+    public static func decodeExact(
+        _ data: Data,
+        duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast,
+        limits: PTModelLimits = .init()
+    ) throws -> PTJSONValue {
+        try PTJSONValue(data: data,
+                        duplicateKeyPolicy: duplicateKeyPolicy,
+                        limits: limits)
+    }
+
+    public static func decodeCore(_ data: Data) throws -> PTCoreJSONValue {
+        try JSONDecoder().decode(PTCoreJSONValue.self, from: data)
+    }
+
+    public static func encodeExact(_ value: PTJSONValue) throws -> Data {
+        try value.jsonData(sortedKeys: true)
+    }
+
+    public static func encodeCore(_ value: PTCoreJSONValue) throws -> Data {
+        try JSONEncoder().encode(value)
+    }
+#endif
+}
+
 public enum PTNetworkDecoderKind: String, Sendable, Codable {
     case ptModel
     case codable

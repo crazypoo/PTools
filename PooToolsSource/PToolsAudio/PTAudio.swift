@@ -10,6 +10,7 @@ import AVFoundation
 // Español: Reutiliza el servicio canónico de permiso del micrófono en lugar de abrir una segunda ruta de autorización.
 // 中文：复用统一的麦克风权限服务，避免音频模块再维护一套授权路径。
 import PTMicPermission
+import PToolsLogging
 #endif
 
 public enum PTAudioSessionCategory: String, Codable, Hashable, Sendable {
@@ -358,9 +359,9 @@ extension PTAudioRecorder: AVAudioRecorderDelegate {
 
     public func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
         guard self.recorder === recorder else { return }
-        PTNSLogConsole("Audio recording failed: \(error?.localizedDescription ?? \"unknown\")",
-                       levelType: .error,
-                       loggerType: .media)
+        PTLogger.error("Audio recording failed: \(error?.localizedDescription ?? \"unknown\")",
+                       category: .media,
+                       privacy: .privateData)
         _ = stop()
     }
 }
@@ -523,9 +524,9 @@ extension PTAudioPlayer: AVAudioPlayerDelegate {
 
     public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
         guard self.player === player else { return }
-        PTNSLogConsole("Audio playback failed: \(error?.localizedDescription ?? \"unknown\")",
-                       levelType: .error,
-                       loggerType: .media)
+        PTLogger.error("Audio playback failed: \(error?.localizedDescription ?? \"unknown\")",
+                       category: .media,
+                       privacy: .privateData)
         stop()
     }
 }

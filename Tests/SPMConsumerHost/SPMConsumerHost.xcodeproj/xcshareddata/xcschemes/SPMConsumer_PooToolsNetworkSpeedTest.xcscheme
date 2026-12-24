@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BBA77125273BABE3DFF1546F"
+               BlueprintIdentifier = "97584BABE1C4246150B02EB3"
                BuildableName = "SPMConsumer_PooToolsNetworkSpeedTest.app"
                BlueprintName = "SPMConsumer_PooToolsNetworkSpeedTest"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BBA77125273BABE3DFF1546F"
+            BlueprintIdentifier = "97584BABE1C4246150B02EB3"
             BuildableName = "SPMConsumer_PooToolsNetworkSpeedTest.app"
             BlueprintName = "SPMConsumer_PooToolsNetworkSpeedTest"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BBA77125273BABE3DFF1546F"
+            BlueprintIdentifier = "97584BABE1C4246150B02EB3"
             BuildableName = "SPMConsumer_PooToolsNetworkSpeedTest.app"
             BlueprintName = "SPMConsumer_PooToolsNetworkSpeedTest"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BBA77125273BABE3DFF1546F"
+            BlueprintIdentifier = "97584BABE1C4246150B02EB3"
             BuildableName = "SPMConsumer_PooToolsNetworkSpeedTest.app"
             BlueprintName = "SPMConsumer_PooToolsNetworkSpeedTest"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

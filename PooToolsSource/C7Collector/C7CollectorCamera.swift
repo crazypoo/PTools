@@ -539,6 +539,7 @@ extension C7CollectorCamera {
     
     public func stopRunning() {
         lifecycleGate.invalidate()
+        avPlayer?.stop()
         removeSessionObservers()
         let session = self.captureSession
         sessionQueue.async {

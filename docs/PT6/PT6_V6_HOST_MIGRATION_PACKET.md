@@ -1,4 +1,7 @@
-# PTools 6.0.0 V6 外部宿主迁移包
+# 历史基线：PTools 6.0.0 V6 外部宿主迁移包
+
+> 本包保留 6.0.0 宿主迁移证据。6.0.1 V1 只在 PTools 仓库内收口，外部宿主验证仍由 Jax
+> 按 `docs/PT601/PT601_V1_TRACKING.md` 的证据分层执行。
 
 本文件替代旧阶段的宿主迁移说明，适用于 PT6-V6-081～088。PTools 只交付 canonical
 SwiftPM product、迁移映射和静态证据，不直接修改 NeonOcean_iOS、CrazyDashboard 或

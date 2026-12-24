@@ -1,4 +1,7 @@
-# PTLayout 3.0 / PTools 5.67.0
+# 历史文档：PTLayout 3.0 / PTools 5.67.0
+
+> 本文件保留 5.67.x 的历史兼容证据，不再作为当前 6.0.1 V1 指南维护。当前入口请查看
+> [PTLayout 6.0.1 V1 原生约束引擎指南](PTLAYOUT_6_0_1_CONSTRAINT_LAYOUT_GUIDE.md)。
 
 <!-- English: This guide documents the native product boundary and its evidence level. -->
 <!-- Español: Esta guía documenta el límite del producto nativo y su nivel de evidencia. -->

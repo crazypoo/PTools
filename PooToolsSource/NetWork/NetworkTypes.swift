@@ -187,6 +187,41 @@ enum PTRequestIdentityPolicy {
     }
 }
 
+// English: Public, deterministic request identity for custom transports, cache adapters,
+// and observability consumers. Authentication and locale headers stay protected by default.
+// Español: Identidad pública y determinista para transports, cachés y observabilidad;
+// las cabeceras de autenticación y locale permanecen protegidas por defecto.
+// 中文：为自定义 transport、缓存适配器和可观测性消费者提供公开、确定性的请求身份；认证与语言请求头默认受保护。
+public struct PTNetworkRequestIdentity: Sendable, Hashable {
+    public let namespace: String
+    public let url: String
+    public let method: String
+    public let bodyIdentity: String
+    public let headersIdentity: String
+    public let responseType: String
+
+    public init(request: URLRequest,
+                responseTypeName: String = "Never",
+                namespace: String = "global",
+                ignoringHeaders: Set<String> = []) {
+        self.namespace = namespace
+        self.url = request.url?.absoluteString ?? ""
+        self.method = (request.httpMethod ?? "GET").uppercased()
+        self.bodyIdentity = request.httpBody?.sortedJSONData()?.base64EncodedString()
+            ?? request.httpBody?.base64EncodedString()
+            ?? ""
+        let headers = PTRequestIdentityPolicy.headerIdentity(in: request,
+                                                             ignoring: ignoringHeaders)
+        self.headersIdentity = Data(headers.utf8).base64EncodedString()
+        self.responseType = responseTypeName
+    }
+
+    public var canonicalRepresentation: String {
+        [namespace, method, url, bodyIdentity, headersIdentity, responseType]
+            .joined(separator: "\n")
+    }
+}
+
 public struct RequestKey: Hashable, Sendable {
     let namespace: String
     let url: String
@@ -198,17 +233,15 @@ public struct RequestKey: Hashable, Sendable {
     init<T>(request: URLRequest,
             responseType: T.Type = Never.self,
             namespace: String = "global") {
-        self.namespace = namespace
-        self.url = request.url?.absoluteString ?? ""
-        self.method = request.httpMethod ?? ""
-        // English: Swift's hashValue is randomized per process; stable body and header snapshots keep request identity deterministic.
-        // Español: Swift's hashValue cambia entre procesos; las instantáneas estables del cuerpo y las cabeceras mantienen la identidad determinista.
-        // 中文：Swift 的 hashValue 在不同进程中会变化；稳定的请求体和请求头快照保证请求身份确定。
-        let body = request.httpBody?.sortedJSONData() ?? Data()
-        self.paramsHash = body.base64EncodedString()
-        let headers = PTRequestIdentityPolicy.headerIdentity(in: request)
-        self.headersHash = Data(headers.utf8).base64EncodedString()
-        self.responseType = String(reflecting: responseType)
+        let identity = PTNetworkRequestIdentity(request: request,
+                                                responseTypeName: String(reflecting: responseType),
+                                                namespace: namespace)
+        self.namespace = identity.namespace
+        self.url = identity.url
+        self.method = identity.method
+        self.paramsHash = identity.bodyIdentity
+        self.headersHash = identity.headersIdentity
+        self.responseType = identity.responseType
     }
 }
 

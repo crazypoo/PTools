@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3F9B012464EB97B71A345717"
+               BlueprintIdentifier = "E36353293750BFD4EE863CD9"
                BuildableName = "SPMConsumer_PooToolsFilterCamera.app"
                BlueprintName = "SPMConsumer_PooToolsFilterCamera"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F9B012464EB97B71A345717"
+            BlueprintIdentifier = "E36353293750BFD4EE863CD9"
             BuildableName = "SPMConsumer_PooToolsFilterCamera.app"
             BlueprintName = "SPMConsumer_PooToolsFilterCamera"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F9B012464EB97B71A345717"
+            BlueprintIdentifier = "E36353293750BFD4EE863CD9"
             BuildableName = "SPMConsumer_PooToolsFilterCamera.app"
             BlueprintName = "SPMConsumer_PooToolsFilterCamera"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F9B012464EB97B71A345717"
+            BlueprintIdentifier = "E36353293750BFD4EE863CD9"
             BuildableName = "SPMConsumer_PooToolsFilterCamera.app"
             BlueprintName = "SPMConsumer_PooToolsFilterCamera"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

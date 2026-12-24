@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_accessibility.rb",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
-  "generated_at": "2026-12-24T08:39:02Z",
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "generated_at": "2026-12-24T12:27:23Z",
   "counts": {
     "reduce_motion": 84,
-    "accessibility": 379,
+    "accessibility": 385,
     "reduce_transparency": 16,
-    "dynamic_type": 28
+    "dynamic_type": 29
   },
   "locations": [
     {
@@ -1748,7 +1748,7 @@
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutGrouping.swift",
-      "line": 160
+      "line": 228
     },
     {
       "rule": "accessibility",
@@ -2068,37 +2068,72 @@
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 225
+      "line": 261
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 321
+      "line": 357
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 325
+      "line": 361
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 330
+      "line": 366
     },
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 418
+      "line": 460
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 491
+      "line": 533
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 535
+      "line": 577
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1269
+    },
+    {
+      "rule": "dynamic_type",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1275
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1294
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1295
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1374
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1627
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "line": 1694
     },
     {
       "rule": "accessibility",
@@ -2547,11 +2582,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:39:02Z",
+  "generatedAt": "2026-12-24T12:27:23Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceVersion": "6.0.0",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_accessibility.rb",
-  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
+  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
 }

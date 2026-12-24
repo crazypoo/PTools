@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4ACD2A27F144E1D9D6C12769"
+               BlueprintIdentifier = "622DE504923727955949130D"
                BuildableName = "SPMConsumer_PooToolsWhatsNewsKit.app"
                BlueprintName = "SPMConsumer_PooToolsWhatsNewsKit"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4ACD2A27F144E1D9D6C12769"
+            BlueprintIdentifier = "622DE504923727955949130D"
             BuildableName = "SPMConsumer_PooToolsWhatsNewsKit.app"
             BlueprintName = "SPMConsumer_PooToolsWhatsNewsKit"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4ACD2A27F144E1D9D6C12769"
+            BlueprintIdentifier = "622DE504923727955949130D"
             BuildableName = "SPMConsumer_PooToolsWhatsNewsKit.app"
             BlueprintName = "SPMConsumer_PooToolsWhatsNewsKit"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4ACD2A27F144E1D9D6C12769"
+            BlueprintIdentifier = "622DE504923727955949130D"
             BuildableName = "SPMConsumer_PooToolsWhatsNewsKit.app"
             BlueprintName = "SPMConsumer_PooToolsWhatsNewsKit"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

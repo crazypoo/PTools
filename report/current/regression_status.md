@@ -3,21 +3,21 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: 402216bd4881cb54a662143977c464064c604b92
-Source version: 6.0.0
-Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Source version: 6.0.1
+Source inputs digest: 2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a
 Generator version: 1
 Generator: Scripts/report_current_summaries.rb
-Generated at: 2026-12-24T08:39:02Z
+Generated at: 2026-12-24T12:27:23Z
 -->
 
 # PTools 当前回归状态
 
 本报告只记录当前基线和验证边界；静态通过不等于真机或真实宿主通过。
 
-- 当前版本源：`VERSION=6.0.0`
-- 最新正式 Git tag：`5.67.3`
-- 当前提交：`402216bd4881cb54a662143977c464064c604b92`
+- 当前版本源：`VERSION=6.0.1`
+- 最新正式 Git tag：`6.0.0`
+- 当前提交：`9194bed5b854db037aab1812ce176667c1f73cc5`
 - 当前状态：`static_and_build_evidence_required`
 
 ## 发布前仍需人工确认

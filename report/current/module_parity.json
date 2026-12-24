@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/CI/generate_pt6_v6_module_parity.py",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
-  "generated_at": "2026-12-24T08:39:02Z",
-  "version": "6.0.0",
+  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "generated_at": "2026-12-24T12:27:23Z",
+  "version": "6.0.1",
   "status": "swiftpm_only_current",
   "active_source": "Package.swift",
   "documentation_source": "docs/_meta/modules.yml",
@@ -377,6 +377,7 @@
     "PToolsAppIntents",
     "PToolsApplicationInfrastructureTests",
     "PToolsApplicationLinks",
+    "PToolsApplicationLinksTests",
     "PToolsAudio",
     "PToolsAuth",
     "PToolsAuthCore",
@@ -425,6 +426,7 @@
     "PToolsFontTests",
     "PToolsForm",
     "PToolsHTTPFilePortal",
+    "PToolsHTTPFilePortalTests",
     "PToolsHTTPServer",
     "PToolsHTTPServerTests",
     "PToolsListTests",
@@ -454,6 +456,7 @@
     "PToolsPermissionTests",
     "PToolsPermissionUI",
     "PToolsPhotoPickerTests",
+    "PToolsPickerTests",
     "PToolsPlatformTests",
     "PToolsRealtime",
     "PToolsRealtimeCore",
@@ -744,11 +747,11 @@
 
   ],
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T08:39:02Z",
+  "generatedAt": "2026-12-24T12:27:23Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceVersion": "6.0.0",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/CI/generate_pt6_v6_module_parity.py",
-  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
+  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
 }

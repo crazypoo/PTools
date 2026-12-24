@@ -91,6 +91,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/capture_pt601_v1_live_manifest.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/capture_pt6_p0_baseline.py"
   language: "py"
   domain: "CI"
@@ -220,6 +228,38 @@
   action: "KEEP"
 -
   path: "Scripts/CI/final_pt6_v6_scan.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt601_v1_baseline.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt601_v1_product_coverage.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt601_v1_risk_inventory.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt601_v1_status.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -557,6 +597,62 @@
 -
   path: "Scripts/CI/validate_p1_ios_targets.sh"
   language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_layout_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_phase_a.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_phase_d_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_phase_e_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_phase_f_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_status_ledger.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt601_v1_tree_picker_contract.py"
+  language: "py"
   domain: "CI"
   status: "ACTIVE"
   canonical: true

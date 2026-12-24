@@ -1,0 +1,27 @@
+{
+  "schema": "PT601-V1-ConstraintLayoutFixture/1",
+  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "runtimeEvidence": "PENDING_JAX",
+  "snapKitComparison": "PENDING_JAX",
+  "fixtures": [
+    {"id": "layout.invalidated-priority-handle", "tasks": ["PT601-V1-019"], "expected": "PTL010"},
+    {"id": "layout.inactive-priority-preserved", "tasks": ["PT601-V1-020", "PT601-V1-021"], "expected": "active mask unchanged"},
+    {"id": "layout.non-finite-offset-inset", "tasks": ["PT601-V1-022", "PT601-V1-037"], "expected": "PTL011; native constants unchanged"},
+    {"id": "layout.reparented-view-and-guide", "tasks": ["PT601-V1-023", "PT601-V1-039"], "expected": "typed hierarchy failure"},
+    {"id": "layout.orphan-first-guide", "tasks": ["PT601-V1-024"], "expected": "PTL003"},
+    {"id": "layout.owner-and-guide-lifetime", "tasks": ["PT601-V1-025", "PT601-V1-026"], "expected": "no stale identity match"},
+    {"id": "layout.same-name-group-owner-isolation", "tasks": ["PT601-V1-027"], "expected": "owner-scoped group lookup"},
+    {"id": "layout.duplicate-group-rejection", "tasks": ["PT601-V1-028"], "expected": "PTL012; no orphan active constraints"},
+    {"id": "layout.atomic-group-switch", "tasks": ["PT601-V1-029"], "expected": "old group restored on invalid new group"},
+    {"id": "layout.batch-activation-rollback", "tasks": ["PT601-V1-030", "PT601-V1-041"], "expected": "native active state and masks unchanged"},
+    {"id": "layout.remake-rollback", "tasks": ["PT601-V1-031"], "expected": "old owner set retained"},
+    {"id": "layout.invalid-handle-activation", "tasks": ["PT601-V1-032", "PT601-V1-033"], "expected": "PTL010; prepare has no native side effects"},
+    {"id": "layout.update-upsert-matrix", "tasks": ["PT601-V1-034", "PT601-V1-035"], "expected": "empty/all/partial matching is deterministic"},
+    {"id": "layout.attribute-legality", "tasks": ["PT601-V1-036"], "expected": "illegal pair rejected before native creation"},
+    {"id": "layout.directional-physical-inset", "tasks": ["PT601-V1-038"], "expected": "signed constants preserve API intent"},
+    {"id": "layout.autoresizing-mask-ownership", "tasks": ["PT601-V1-040", "PT601-V1-043"], "expected": "PTLayout and SnapKit ownership isolated"},
+    {"id": "layout.group-alignment", "tasks": ["PT601-V1-042"], "expected": "frame and CHCR require host evidence"},
+    {"id": "layout.animation-and-diagnostics", "tasks": ["PT601-V1-044", "PT601-V1-045"], "expected": "finite duration; one completion; fresh issue context"},
+    {"id": "layout.profiler-semantics", "tasks": ["PT601-V1-046", "PT601-V1-047"], "expected": "operation counts and installed counts are distinct"}
+  ]
+}

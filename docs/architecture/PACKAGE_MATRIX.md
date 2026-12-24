@@ -3,8 +3,8 @@ AUTO-GENERATED FILE.
 DO NOT EDIT MANUALLY.
 
 Generator: Scripts/generate_package_matrix.rb
-Source revision: e5059d67b1b2ee2b646e8657d717669835aa1d77
-Generated at: 2026-12-23T09:18:12Z
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Generated at: 2026-12-24T11:07:02Z
 Version source: 6.0.0
 -->
 
@@ -75,9 +75,8 @@ The current 6.x distribution is SwiftPM-only. Status C means a maintained SwiftP
 | `PToolsModel` | C | `PToolsModel` | SwiftPM-only; maintained |
 | `PToolsModelCombine` | C | `PToolsModelCombine` | SwiftPM-only; maintained |
 | `PToolsModelCore` | C | `PToolsModelCore` | SwiftPM-only; maintained |
-| `PToolsModelLegacyKakaJSON` | C | `PToolsModelLegacyKakaJSON` | SwiftPM-only; maintained |
-| `PToolsModelLegacySmartCodable` | C | `PToolsModelLegacySmartCodable` | SwiftPM-only; maintained |
 | `PToolsModelUIKit` | C | `PToolsModelUIKit` | SwiftPM-only; maintained |
+| `PToolsNetworkCore` | C | `PToolsNetworkCore` | SwiftPM-only; maintained |
 | `PToolsNetworkModelCore` | C | `PToolsNetworkModelCore` | SwiftPM-only; maintained |
 | `PToolsNotifications` | C | `PToolsNotifications` | SwiftPM-only; maintained |
 | `PToolsObservability` | C | `PToolsObservability` | SwiftPM-only; maintained |
@@ -88,6 +87,7 @@ The current 6.x distribution is SwiftPM-only. Status C means a maintained SwiftP
 | `PToolsRealtime` | C | `PToolsRealtime` | SwiftPM-only; maintained |
 | `PToolsRealtimeCore` | C | `PToolsRealtimeCore` | SwiftPM-only; maintained |
 | `PToolsRouteCore` | C | `PToolsRouteCore` | SwiftPM-only; maintained |
+| `PToolsSecurityCore` | C | `PToolsSecurityCore` | SwiftPM-only; maintained |
 | `PToolsSimulation` | C | `PToolsSimulation` | SwiftPM-only; maintained |
 | `PToolsSimulationCore` | C | `PToolsSimulationCore` | SwiftPM-only; maintained |
 | `PToolsStorage` | C | `PToolsStorage` | SwiftPM-only; maintained |

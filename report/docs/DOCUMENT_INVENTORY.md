@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 402216bd4881cb54a662143977c464064c604b92
-Generated at: 2026-12-24T15:19:35+08:00 -->
+Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Generated at: 2026-12-24T17:15:13+08:00 -->
 # Document Inventory
 
-- Version: `6.0.0`
-- Records: `1167`
+- Version: `6.0.1`
+- Records: `1176`
 
 | path | documentType | language | status | action |
 | --- | --- | --- | --- | --- |
@@ -79,6 +79,13 @@ Generated at: 2026-12-24T15:19:35+08:00 -->
 | docs/PT6/PT6_V6_RETIREMENT_MAP.md | REFERENCE | en | ACTIVE | KEEP |
 | docs/PT6/PT6_V6_ROADMAP.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_VERSION_HISTORY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_A_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_B_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_C_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_D_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_E_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_PHASE_F_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT601/PT601_V1_TRACKING.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/ARCHITECTURE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
@@ -168,6 +175,8 @@ Generated at: 2026-12-24T15:19:35+08:00 -->
 | docs/guides/PTINSTRUCTIONS_GUIDE.md | HOW_TO | zh-Hans | ACTIVE | KEEP |
 | docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
 | docs/guides/PTLAYOUT_567_COMPATIBILITY.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
+| docs/guides/PTLAYOUT_6_0_1_CONSTRAINT_LAYOUT_GUIDE.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
+| docs/guides/PTLAYOUT_6_0_1_DEMO_CATALOG.md | HOW_TO | zh-Hans | ACTIVE | KEEP |
 | docs/guides/PTLAYOUT_DEMO_CATALOG_567.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
 | docs/guides/PTLAYOUT_MIGRATION_CHECKLIST.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
 | docs/guides/PTLAYOUT_OPT_IN_MIGRATION_MANIFEST.md | HOW_TO | zh-Hans+en+es | ACTIVE | KEEP |
