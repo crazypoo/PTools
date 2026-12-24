@@ -61,9 +61,9 @@ public struct PTChatReadReceipt: Hashable, Sendable {
 }
 
 @MainActor
-// SmartCodable's requirements are nonisolated in the legacy decoder; this UI model is only decoded and consumed on MainActor.
-// Los requisitos de SmartCodable no están aislados en el decodificador heredado; este modelo de UI solo se decodifica y consume en MainActor.
-// SmartCodable 的协议要求在旧解码器中是非隔离的；这个 UI 模型只在 MainActor 上解码和使用。
+// This UI model is decoded and consumed on MainActor, while transport models remain Codable value types.
+// Este modelo de UI se decodifica y consume en MainActor; los modelos de transporte siguen siendo valores Codable.
+// 这个 UI 模型只在 MainActor 上解码和使用，传输模型保持 Codable 值类型。
 open class PTChatListModel {
     private let storedDiffIdentifier: String
     private var resolvedDiffIdentifier: String? = nil

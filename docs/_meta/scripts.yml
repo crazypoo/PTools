@@ -219,6 +219,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/final_pt6_v6_scan.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/generate_pt6_api_diff_evidence.py"
   language: "py"
   domain: "CI"
@@ -276,6 +284,30 @@
   action: "KEEP"
 -
   path: "Scripts/CI/generate_pt6_v5_status.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt6_v6_baseline.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt6_v6_module_parity.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/generate_pt6_v6_status.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -364,6 +396,14 @@
   action: "KEEP"
 -
   path: "Scripts/CI/pt6_v5_catalog.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/pt6_v6_catalog.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -643,6 +683,22 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/CI/validate_pt6_v5_final_gate.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/validate_pt6_v6_contract.py"
+  language: "py"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/CI/validate_pt6_xcode_toolchain.sh"
   language: "sh"
   domain: "CI"
@@ -760,7 +816,7 @@
   domain: "Docs"
   status: "ACTIVE"
   canonical: true
-  entrypoint: false
+  entrypoint: true
   action: "KEEP"
 -
   path: "Scripts/Docs/test_version_source_stability.py"
@@ -1099,14 +1155,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/PTModel/audit_model_dependencies.swift"
-  language: "swift"
-  domain: "PTModel"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/PTModel/benchmark_models.swift"
   language: "swift"
   domain: "PTModel"
@@ -1115,39 +1163,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/PTModel/migrate_kakajson.swift"
-  language: "swift"
-  domain: "PTModel"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/PTModel/migrate_smartcodable.swift"
-  language: "swift"
-  domain: "PTModel"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/PTModel/run_benchmarks.sh"
-  language: "sh"
-  domain: "PTModel"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/PTModel/validate_65_to_100.sh"
-  language: "sh"
-  domain: "PTModel"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/PTModel/validate_f1_f3.sh"
   language: "sh"
   domain: "PTModel"
   status: "ACTIVE"

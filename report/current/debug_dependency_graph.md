@@ -3,17 +3,17 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Source revision: 402216bd4881cb54a662143977c464064c604b92
 Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
 Generator version: 1
 Generator: Scripts/report_current_summaries.rb
-Generated at: 2026-12-23T14:38:37Z
+Generated at: 2026-12-24T08:39:02Z
 -->
 
 # PTools 当前 Debug 依赖图
 
-本报告从当前 manifest 和 podspec 过滤 Debug、Console、Inspector、Instrument 相关节点；它不复用旧 milestone 的静态数字。
+本报告从当前 SwiftPM manifest 过滤 Debug、Console、Inspector、Instrument 相关节点；它不复用旧 milestone 的静态数字。
 
 ## SwiftPM
 
@@ -41,13 +41,5 @@ Generated at: 2026-12-23T14:38:37Z
 | `PToolsDebugTests` | `Tests/PToolsDebugTests` | `PToolsDebugConsoleUI`, `PToolsDebugMetricsUI`, `PooToolsDEBUG`, `PooToolsDEBUGTrackingEyes` |
 | `PooToolsDEBUG` | `PooToolsSource` | `PToolsBackgroundTasks`, `PToolsConnectivity`, `PToolsDebugConsoleUI`, `PToolsDebugCore`, `PToolsDebugInspectorLegacyUI`, `PToolsDebugInventoryCore`, `PToolsDebugMetricsCore`, `PToolsDebugMetricsUI`, `PToolsDebugNetworkCore`, `PToolsDebugStorageCore`, `PToolsDeepLink`, `PToolsNotifications`, `PToolsOverlay`, `PToolsRouteCore`, `PToolsStorage`, `PToolsSymbols`, `PooToolsNetwork`, `PooToolsPDF`, `PooToolsSearchBar`, `PooToolsShare`, `ptools` |
 | `PooToolsDEBUGTrackingEyes` | `PooToolsSource/WhereIsMyEye` | `PTCameraPermission`, `PooToolsDEBUG`, `ptools` |
-
-## CocoaPods
-
-| Subspec | Local dependencies |
-| --- | --- |
-| `DEBUG` | `PooTools/BackgroundTasks`, `PooTools/Connectivity`, `PooTools/Core`, `PooTools/DeepLink`, `PooTools/NetWork`, `PooTools/Notifications`, `PooTools/Overlay`, `PooTools/PDF`, `PooTools/RouteCore`, `PooTools/SearchBar`, `PooTools/Share`, `PooTools/Storage`, `PooTools/Symbols` |
-| `DEBUG_StudioBridge` | `PooTools/DEBUG` |
-| `DEBUG_TrackingEyes` | `PooTools/CameraPermission`, `PooTools/Core`, `PooTools/DEBUG` |
 
 Debug 运行时是否创建窗口、采样器、sink 或 observer，仍需通过真实宿主回归确认。

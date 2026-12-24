@@ -1,15 +1,15 @@
 {
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/governance/generate_current_reports.rb",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4",
+  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1",
   "generator": "Scripts/governance/generate_current_reports.rb",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "generatedAt": "2026-12-24T08:39:02Z",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "generated_at": "2026-12-24T08:39:02Z",
   "reportDirectory": "report/current",
   "historicalDirectory": "report/baselines/<version>"
 }

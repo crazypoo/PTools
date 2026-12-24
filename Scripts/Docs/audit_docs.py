@@ -633,7 +633,7 @@ def script_inventory() -> list[dict[str, Any]]:
                 "domain": domain,
                 "status": "LEGACY_REVIEW" if legacy else "ACTIVE",
                 "canonical": not legacy,
-                "entrypoint": rel in {"Scripts/docs/audit_docs.py", "Scripts/Example/validate_demo_coverage.py", "Scripts/CI/check_5_56_1_governance.sh"},
+                "entrypoint": rel in {"Scripts/Docs/audit_docs.py", "Scripts/Example/validate_demo_coverage.py", "Scripts/CI/check_5_56_1_governance.sh"},
                 "action": "KEEP",
             }
         )
@@ -664,7 +664,7 @@ def test_inventory() -> list[dict[str, Any]]:
 
 def write_report(path: Path, payload: dict[str, Any], title: str, rows: list[dict[str, Any]], columns: list[str]) -> None:
     payload = {
-        "generator": "Scripts/docs/audit_docs.py",
+        "generator": "Scripts/Docs/audit_docs.py",
         "source_revision": source_revision(),
         "generated_at": GENERATED_AT,
         "version": VERSION,
@@ -674,7 +674,7 @@ def write_report(path: Path, payload: dict[str, Any], title: str, rows: list[dic
     path.with_suffix(".json").write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     lines = [
         "<!-- AUTO-GENERATED FILE. DO NOT EDIT.",
-        "Generator: Scripts/docs/audit_docs.py",
+        "Generator: Scripts/Docs/audit_docs.py",
         f"Source revision: {payload['source_revision']}",
         f"Generated at: {payload['generated_at']} -->",
         f"# {title}",
@@ -748,9 +748,9 @@ lifecycle:
         {"path": "report/", "action": "GENERATED", "reason": "Regenerate from stable scripts; do not hand edit"},
     ], "Cleanup actions require a generated consumer map; destructive apply is explicit and reviewable.")
     write_yaml(meta / "provenance.yml", [
-        {"generator": "Scripts/docs/audit_docs.py", "outputs": ["docs/_meta", "docs/index", "docs/modules", "report/docs", "report/scripts", "report/data", "report/tests"]},
+        {"generator": "Scripts/Docs/audit_docs.py", "outputs": ["docs/_meta", "docs/index", "docs/modules", "report/docs", "report/scripts", "report/data", "report/tests"]},
         {"source": "Package.swift", "consumers": ["docs/_meta/modules.yml", "report/docs/DOCUMENT_INVENTORY.json", "report/tests/TEST_INVENTORY.json"]},
-        {"source": "VERSION", "consumers": ["Scripts/docs/audit_docs.py", "report/docs/DOCUMENT_INVENTORY.json", "docs/modules/**/README.*.md", "docs/index/*.md"]},
+        {"source": "VERSION", "consumers": ["Scripts/Docs/audit_docs.py", "report/docs/DOCUMENT_INVENTORY.json", "docs/modules/**/README.*.md", "docs/index/*.md"]},
     ], "Generated asset provenance and stable command contract.")
 
 
@@ -761,11 +761,11 @@ def write_governance_docs() -> None:
 
 ## English
 
-`Scripts/docs/audit_docs.py` is the canonical local entry point for documentation, module, script, data-asset, and test inventories. `VERSION` is resolved through `product_version_source: repository:VERSION`; long-lived module guides do not copy the current number.
+`Scripts/Docs/audit_docs.py` is the canonical local entry point for documentation, module, script, data-asset, and test inventories. `VERSION` is resolved through `product_version_source: repository:VERSION`; long-lived module guides do not copy the current number.
 
 ```bash
-python3 Scripts/docs/audit_docs.py --write-all
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --write-all
+python3 Scripts/Docs/audit_docs.py --check
 python3 Scripts/ptools.py repo audit
 python3 Scripts/ptools.py repo duplicates
 python3 Scripts/ptools.py tests audit
@@ -777,7 +777,7 @@ English is the canonical technical source. Chinese and Spanish module guides sha
 
 ## 简体中文
 
-`Scripts/docs/audit_docs.py` 是文档、模块、脚本、数据资产和测试清单的唯一本地治理入口。
+`Scripts/Docs/audit_docs.py` 是文档、模块、脚本、数据资产和测试清单的唯一本地治理入口。
 
 执行 `--write-all` 生成 registry、三语模块指南和报告，执行 `--check` 校验 manifest 漂移、三语文件完整性、链接、版本来源和生成资产。Demo 覆盖率由 `Data/demo-registry.yml` 与 `Scripts/Example/validate_demo_coverage.py` 独立校验。历史计划只有在盘点和决策提炼后才进入 `docs/archive/`，禁止为了减少文件数量直接删除。
 
@@ -785,7 +785,7 @@ English is the canonical technical source. Chinese and Spanish module guides sha
 
 ## Español
 
-`Scripts/docs/audit_docs.py` es la entrada canónica local para los inventarios de documentación, módulos, scripts, datos y tests.
+`Scripts/Docs/audit_docs.py` es la entrada canónica local para los inventarios de documentación, módulos, scripts, datos y tests.
 
 English es la fuente técnica canónica; las guías en chino y español mantienen la misma estructura. `VERSION` es la única fuente de la versión actual y los README guardan su referencia, no el número resuelto. Los informes y guías generados no se editan manualmente: se modifica el registro o el generador.
 
@@ -813,8 +813,8 @@ The applied repository cleanup is recorded in `report/repository/REPOSITORY_CLEA
 The canonical documentation and repository-asset command is:
 
 ```bash
-python3 Scripts/docs/audit_docs.py --write-all
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --write-all
+python3 Scripts/Docs/audit_docs.py --check
 ```
 
 Use existing domain validators for domain-specific contracts. Do not create a new version-named validator when the canonical domain validator can evolve. Version-specific migration scripts are exceptions and must be recorded in `docs/_meta/scripts.yml`.

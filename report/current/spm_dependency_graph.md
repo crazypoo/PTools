@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Source version: 6.0.0
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
+Generator version: 1
 Generator: Scripts/report_spm_dependency_graph.rb
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T04:12:45Z
+Generated at: 2026-12-24T08:39:02Z
 -->
 
 # SwiftPM Dependency Graph
@@ -13,7 +17,7 @@ Generated at: 2026-12-24T04:12:45Z
 - Package: `ptools`
 - Swift tools: `6.0.0`
 - Swift language versions: `6`
-- Target count: `215`
+- Target count: `209`
 - Core direct third-party dependencies: `4` (baseline `18`)
 
 ## Products
@@ -30,9 +34,6 @@ Generated at: 2026-12-24T04:12:45Z
 | `PTMediaPermission` | `PTMediaPermission` |
 | `PTMicPermission` | `PTMicPermission` |
 | `PTModelBenchmark` | `PTModelBenchmark` |
-| `PTModelLegacyKakaJSONFixture` | `PTModelLegacyKakaJSONFixture` |
-| `PTModelLegacySmartCodableFixture` | `PTModelLegacySmartCodableFixture` |
-| `PTModelMixedLegacyFixture` | `PTModelMixedLegacyFixture` |
 | `PTModelOnlyFixture` | `PTModelOnlyFixture` |
 | `PTMotionPermission` | `PTMotionPermission` |
 | `PTNotificationPermission` | `PTNotificationPermission` |
@@ -86,11 +87,8 @@ Generated at: 2026-12-24T04:12:45Z
 | `PToolsModel` | `PToolsModel` |
 | `PToolsModelCombine` | `PToolsModelCombine` |
 | `PToolsModelCore` | `PToolsModelCore` |
-| `PToolsModelLegacyKakaJSON` | `PToolsModelLegacyKakaJSON` |
-| `PToolsModelLegacySmartCodable` | `PToolsModelLegacySmartCodable` |
 | `PToolsModelUIKit` | `PToolsModelUIKit` |
 | `PToolsNetworkCore` | `PToolsNetworkCore` |
-| `PToolsNetworkLegacyAdapters` | `PToolsNetworkLegacyAdapters` |
 | `PToolsNetworkModelCore` | `PToolsNetworkModelCore` |
 | `PToolsNotifications` | `PToolsNotifications` |
 | `PToolsObservability` | `PToolsObservability` |
@@ -212,9 +210,6 @@ Generated at: 2026-12-24T04:12:45Z
 | `PTMediaPermission` | `PooToolsSource/MeidaLibraryPermission` | PToolsPermissionCore | — | 0 source entries / 0 resources |
 | `PTMicPermission` | `PooToolsSource/MicPermission` | PToolsPermissionCore | — | 0 source entries / 0 resources |
 | `PTModelBenchmark` | `Benchmarks/PTModel/Runner` | PToolsModel | — | 0 source entries / 0 resources |
-| `PTModelLegacyKakaJSONFixture` | `Fixtures/PTModelConsumers/KakaJSONLegacyApp` | PToolsModelLegacyKakaJSON | KakaJSON | 0 source entries / 0 resources |
-| `PTModelLegacySmartCodableFixture` | `Fixtures/PTModelConsumers/SmartCodableLegacyApp` | PToolsModelLegacySmartCodable | SmartCodable | 0 source entries / 0 resources |
-| `PTModelMixedLegacyFixture` | `Fixtures/PTModelConsumers/MixedLegacyApp` | PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable | — | 0 source entries / 0 resources |
 | `PTModelOnlyFixture` | `Fixtures/PTModelConsumers/PTModelOnlyApp` | PToolsModel | — | 0 source entries / 0 resources |
 | `PTMotionPermission` | `PooToolsSource/MotionPermission` | PToolsPermissionCore | — | 0 source entries / 0 resources |
 | `PTNotificationPermission` | `PooToolsSource/NotificationPermission` | PToolsPermissionCore | — | 0 source entries / 0 resources |
@@ -292,14 +287,11 @@ Generated at: 2026-12-24T04:12:45Z
 | `PToolsModel` | `PooToolsSource/PToolsModel` | PToolsModelCore, PToolsModelMacroPlugin | — | 0 source entries / 0 resources |
 | `PToolsModelCombine` | `PooToolsSource/PToolsModelCombine` | — | — | 0 source entries / 0 resources |
 | `PToolsModelCore` | `PooToolsSource/PToolsModelCore` | — | — | 0 source entries / 0 resources |
-| `PToolsModelLegacyKakaJSON` | `PooToolsSource/PToolsModelLegacyKakaJSON` | — | KakaJSON | 1 source entries / 0 resources |
-| `PToolsModelLegacySmartCodable` | `PooToolsSource/PToolsModelLegacySmartCodable` | — | SmartCodable | 0 source entries / 0 resources |
 | `PToolsModelMacroPlugin` | `PToolsModelMacros` | — | SwiftCompilerPlugin, SwiftSyntax, SwiftSyntaxBuilder, SwiftSyntaxMacros | 1 source entries / 0 resources |
 | `PToolsModelTests` | `Tests/PToolsModelTests` | PToolsModel, PToolsModelCore, PToolsModelMacroPlugin | SwiftSyntaxMacrosTestSupport | 0 source entries / 0 resources |
 | `PToolsModelUIKit` | `PooToolsSource/PToolsModelUIKit` | PToolsModelCore | — | 0 source entries / 0 resources |
 | `PToolsNavigationTests` | `Tests/PToolsNavigationTests` | PooToolsSplitView, ptools | — | 0 source entries / 0 resources |
 | `PToolsNetworkCore` | `PooToolsSource/PToolsNetworkCore` | — | — | 0 source entries / 0 resources |
-| `PToolsNetworkLegacyAdapters` | `PooToolsSource/NetWork` | PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore | — | 1 source entries / 0 resources |
 | `PToolsNetworkModelCore` | `PooToolsSource` | PToolsCore, PToolsModelCore | — | 3 source entries / 0 resources |
 | `PToolsNetworkRuntimeTests` | `Tests/PToolsNetworkTests` | PToolsCore, PToolsModelCore, PooToolsNetwork | Alamofire | 1 source entries / 0 resources |
 | `PToolsNetworkTests` | `Tests/PToolsNetworkTests` | PToolsModelCore, PToolsNetworkModelCore | — | 1 source entries / 0 resources |

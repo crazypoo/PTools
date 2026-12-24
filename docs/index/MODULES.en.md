@@ -141,11 +141,8 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsModel](../modules/ptools-model/README.en.md) | `PToolsModel` | `—` |
 | [PToolsModelCombine](../modules/ptools-model-combine/README.en.md) | `PToolsModelCombine` | `—` |
 | [PToolsModelCore](../modules/ptools-model-core/README.en.md) | `PToolsModelCore` | `—` |
-| [PToolsModelLegacyKakaJSON](../modules/ptools-model-legacy-kaka-json/README.en.md) | `PToolsModelLegacyKakaJSON` | `—` |
-| [PToolsModelLegacySmartCodable](../modules/ptools-model-legacy-smart-codable/README.en.md) | `PToolsModelLegacySmartCodable` | `—` |
 | [PToolsModelUIKit](../modules/ptools-model-uikit/README.en.md) | `PToolsModelUIKit` | `—` |
 | [PToolsNetworkCore](../modules/ptools-network-core/README.en.md) | `PToolsNetworkCore` | `—` |
-| [PToolsNetworkLegacyAdapters](../modules/ptools-network-legacy-adapters/README.en.md) | `PToolsNetworkLegacyAdapters` | `—` |
 | [PToolsNetworkModelCore](../modules/ptools-network-model-core/README.en.md) | `PToolsNetworkModelCore` | `—` |
 | [PToolsNotifications](../modules/ptools-notifications/README.en.md) | `PToolsNotifications` | `—` |
 | [PToolsObservability](../modules/ptools-observability/README.en.md) | `PToolsObservability` | `—` |

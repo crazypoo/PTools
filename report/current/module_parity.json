@@ -1,8 +1,12 @@
 {
-  "schema_version": 1,
-  "generator": "Scripts/validate_module_parity.sh",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "schema_version": 2,
+  "generator": "Scripts/CI/generate_pt6_v6_module_parity.py",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "generated_at": "2026-12-24T08:39:02Z",
+  "version": "6.0.0",
+  "status": "swiftpm_only_current",
+  "active_source": "Package.swift",
+  "documentation_source": "docs/_meta/modules.yml",
   "spm_products": [
     "PTBluetoothPermission",
     "PTCalendarPermission",
@@ -14,9 +18,6 @@
     "PTMediaPermission",
     "PTMicPermission",
     "PTModelBenchmark",
-    "PTModelLegacyKakaJSONFixture",
-    "PTModelLegacySmartCodableFixture",
-    "PTModelMixedLegacyFixture",
     "PTModelOnlyFixture",
     "PTMotionPermission",
     "PTNotificationPermission",
@@ -70,9 +71,8 @@
     "PToolsModel",
     "PToolsModelCombine",
     "PToolsModelCore",
-    "PToolsModelLegacyKakaJSON",
-    "PToolsModelLegacySmartCodable",
     "PToolsModelUIKit",
+    "PToolsNetworkCore",
     "PToolsNetworkModelCore",
     "PToolsNotifications",
     "PToolsObservability",
@@ -83,6 +83,7 @@
     "PToolsRealtime",
     "PToolsRealtimeCore",
     "PToolsRouteCore",
+    "PToolsSecurityCore",
     "PToolsSimulation",
     "PToolsSimulationCore",
     "PToolsStorage",
@@ -117,15 +118,12 @@
     "PooToolsCustomerLabel",
     "PooToolsDEBUG",
     "PooToolsDEBUGTrackingEyes",
-    "PooToolsDataEncrypt",
     "PooToolsFilterCamera",
-    "PooToolsFlag",
     "PooToolsGuide",
     "PooToolsHandSign",
     "PooToolsHarbethKit",
     "PooToolsHeartRate",
     "PooToolsHud",
-    "PooToolsIAP",
     "PooToolsImageEditor",
     "PooToolsImagePicker",
     "PooToolsInput",
@@ -141,10 +139,8 @@
     "PooToolsMediaViewer",
     "PooToolsMessageKit",
     "PooToolsMotion",
-    "PooToolsNetWork",
     "PooToolsNetwork",
     "PooToolsNetworkSpeedTest",
-    "PooToolsNotificationBanner",
     "PooToolsOSSKitSpeech",
     "PooToolsPDF",
     "PooToolsPageControl",
@@ -172,7 +168,6 @@
     "PooToolsSplitView",
     "PooToolsStepCount",
     "PooToolsStepper",
-    "PooToolsTabbar",
     "PooToolsTelephony",
     "PooToolsTipsView",
     "PooToolsVideoCache",
@@ -184,176 +179,39 @@
     "pt-acknowledgements",
     "ptools"
   ],
-  "aggregate_products": {
-    "spm": [
-      "PooToolsAll"
-    ],
-    "cocoapods": [
-      "InputAll"
-    ]
-  },
-  "compatibility_matches": [
-    {
-      "module": "WebKit",
-      "spm_product": "PooToolsWebKit",
-      "spm_target": "PooToolsWebKit",
-      "pod_subspec": "WebKit",
-      "source_path": "PooToolsSource/WebKit"
-    },
-    {
-      "module": "VideoCache",
-      "spm_product": "PooToolsVideoCache",
-      "spm_target": "ptools",
-      "pod_subspec": "VideoCache",
-      "source_path": "PooToolsSource/Base"
-    },
-    {
-      "module": "FilterCamera",
-      "spm_product": "PooToolsFilterCamera",
-      "spm_target": "PooToolsFilterCamera",
-      "pod_subspec": "FilterCamera",
-      "source_path": "PooToolsSource/C7Collector"
-    }
-  ],
-  "matched": [
-    "Accessibility",
-    "Activities",
-    "AppIntents",
-    "ApplicationLinks",
-    "Audio",
-    "BackgroundTasks",
-    "BankCard",
-    "Banner",
-    "BilogyID",
-    "Bluetooth",
-    "BluetoothPermission",
-    "Calendar",
-    "CalendarPermission",
-    "CameraPermission",
-    "CheckBox",
-    "CheckDirtyWord",
-    "CheckUpdate",
-    "ChinesePinyin",
-    "Circle",
-    "CodeView",
-    "Configuration",
-    "Connectivity",
-    "Contact",
-    "ContactsPermission",
-    "ContentState",
-    "Core",
-    "Country",
-    "CustomerLabel",
-    "CustomerNumberKeyboard",
-    "DEBUG",
-    "DEBUG_TrackingEyes",
-    "DataEncrypt",
-    "DeepLink",
-    "Device",
-    "Documents",
-    "FaceIDPermission",
-    "Feedback",
-    "Form",
-    "Guide",
-    "HTTPFilePortal",
-    "HTTPServer",
-    "HandSign",
-    "HarbethKit",
-    "HealthPermission",
-    "HeartRate",
-    "Hud",
-    "IAP",
-    "ImageEditor",
-    "ImagePicker",
-    "Input",
-    "Instructions",
-    "KeyChain",
-    "LaunchTimeProfiler",
-    "Layout",
-    "LivePhoto",
-    "Loading",
-    "Location",
-    "LocationPermission",
-    "Logging",
-    "MediaCore",
-    "MediaViewer",
-    "MeidaPermission",
-    "MessageKit",
-    "MicPermission",
-    "Model",
-    "ModelCore",
-    "Motion",
-    "MotionPermission",
-    "NetWork",
-    "NetworkSpeedTest",
-    "NotificationPermission",
-    "Notifications",
-    "OSSKitSpeech",
-    "Overlay",
-    "PDF",
-    "PToolsCore",
-    "PToolsModelCombine",
-    "PToolsModelUIKit",
-    "PToolsPermissionCore",
-    "PToolsPermissionUI",
-    "PToolsUIFoundation",
-    "PageControl",
-    "PagingControl",
-    "PhoneInfo",
-    "PhotoPicker",
-    "Picker",
-    "Ping",
-    "Popover",
-    "ProgressBar",
-    "RateView",
-    "RemindersPermission",
-    "RouteCore",
-    "Router",
-    "SVG",
-    "ScanQRCode",
-    "ScrollBanner",
-    "Search",
-    "SearchBar",
-    "Security",
-    "Segmented",
-    "Share",
-    "Simulation",
-    "SimulationCore",
-    "SiriPermission",
-    "Slider",
-    "SmartScreenshot",
-    "SocketKit",
-    "SpeechRecognizerPermission",
-    "SpeedPanel",
-    "SplitView",
-    "StepCount",
-    "Stepper",
-    "Storage",
-    "StorageCore",
-    "Symbols",
-    "Telephony",
-    "Theme",
-    "TipsView",
-    "TrackingPermission",
-    "VideoEditor",
-    "Vision",
-    "WhatsNewsKit",
-    "WidgetCore",
-    "iOS17Tips"
-  ],
-  "spm_only": [
-    "PTAcknowledgementsGenerator",
-    "PTModelBenchmark",
-    "PTModelLegacyKakaJSONFixture",
-    "PTModelLegacySmartCodableFixture",
-    "PTModelMixedLegacyFixture",
-    "PTModelOnlyFixture",
+  "spm_library_products": [
+    "PTBluetoothPermission",
+    "PTCalendarPermission",
+    "PTCameraPermission",
+    "PTContactsPermission",
+    "PTFaceIDPermission",
+    "PTHealthPermission",
+    "PTLocationPermission",
+    "PTMediaPermission",
+    "PTMicPermission",
+    "PTMotionPermission",
+    "PTNotificationPermission",
+    "PTRemindersPermission",
+    "PTSiriPermission",
+    "PTSpeechPermission",
+    "PTTrackingPermission",
+    "PToolsAccessibility",
     "PToolsAcknowledgements",
     "PToolsAcknowledgementsCore",
+    "PToolsActivities",
     "PToolsAppIntegrity",
+    "PToolsAppIntents",
+    "PToolsApplicationLinks",
+    "PToolsAudio",
     "PToolsAuth",
     "PToolsAuthCore",
+    "PToolsBackgroundTasks",
+    "PToolsBluetooth",
+    "PToolsConfiguration",
+    "PToolsConnectivity",
     "PToolsConstraintLayout",
+    "PToolsContentState",
+    "PToolsCore",
     "PToolsDatabase",
     "PToolsDatabaseCore",
     "PToolsDate",
@@ -369,2205 +227,528 @@
     "PToolsDebugNetworkCore",
     "PToolsDebugStorageCore",
     "PToolsDebugStudioBridge",
+    "PToolsDeepLink",
+    "PToolsDevice",
+    "PToolsDocuments",
+    "PToolsFeedback",
     "PToolsFontCatalogCore",
+    "PToolsForm",
+    "PToolsHTTPFilePortal",
+    "PToolsHTTPServer",
+    "PToolsLogging",
     "PToolsMap",
     "PToolsMapCore",
-    "PToolsModelLegacyKakaJSON",
-    "PToolsModelLegacySmartCodable",
-    "PToolsModelMacroPlugin",
+    "PToolsModel",
+    "PToolsModelCombine",
+    "PToolsModelCore",
+    "PToolsModelUIKit",
+    "PToolsNetworkCore",
     "PToolsNetworkModelCore",
+    "PToolsNotifications",
     "PToolsObservability",
     "PToolsObservabilityCore",
+    "PToolsOverlay",
+    "PToolsPermissionCore",
+    "PToolsPermissionUI",
     "PToolsRealtime",
     "PToolsRealtimeCore",
+    "PToolsRouteCore",
+    "PToolsSecurityCore",
+    "PToolsSimulation",
+    "PToolsSimulationCore",
+    "PToolsStorage",
+    "PToolsStorageCore",
     "PToolsStoreKit",
     "PToolsStudioProtocolCore",
+    "PToolsSymbols",
     "PToolsSync",
     "PToolsSyncCore",
+    "PToolsTheme",
     "PToolsTransfer",
     "PToolsTransferCore",
+    "PToolsUIFoundation",
     "PToolsVariantCore",
     "PToolsWeb",
     "PToolsWebBridge",
-    "PToolsWebCore"
+    "PToolsWebCore",
+    "PToolsWidgetCore",
+    "PooToolsAll",
+    "PooToolsBankCard",
+    "PooToolsBanner",
+    "PooToolsBioID",
+    "PooToolsCalendar",
+    "PooToolsCheckBox",
+    "PooToolsCheckDirtyWord",
+    "PooToolsCheckUpdate",
+    "PooToolsChinesePinyin",
+    "PooToolsCircle",
+    "PooToolsCodeView",
+    "PooToolsContact",
+    "PooToolsCountry",
+    "PooToolsCustomerLabel",
+    "PooToolsDEBUG",
+    "PooToolsDEBUGTrackingEyes",
+    "PooToolsFilterCamera",
+    "PooToolsGuide",
+    "PooToolsHandSign",
+    "PooToolsHarbethKit",
+    "PooToolsHeartRate",
+    "PooToolsHud",
+    "PooToolsImageEditor",
+    "PooToolsImagePicker",
+    "PooToolsInput",
+    "PooToolsInstructions",
+    "PooToolsKeyChain",
+    "PooToolsKeyboard",
+    "PooToolsLaunchTimeProfiler",
+    "PooToolsLayout",
+    "PooToolsLivePhoto",
+    "PooToolsLoading",
+    "PooToolsLocation",
+    "PooToolsMediaCore",
+    "PooToolsMediaViewer",
+    "PooToolsMessageKit",
+    "PooToolsMotion",
+    "PooToolsNetwork",
+    "PooToolsNetworkSpeedTest",
+    "PooToolsOSSKitSpeech",
+    "PooToolsPDF",
+    "PooToolsPageControl",
+    "PooToolsPagingControl",
+    "PooToolsPhoneInfo",
+    "PooToolsPhotoPicker",
+    "PooToolsPicker",
+    "PooToolsPing",
+    "PooToolsPopover",
+    "PooToolsProgressBar",
+    "PooToolsRateView",
+    "PooToolsRouter",
+    "PooToolsSVG",
+    "PooToolsScanQRCode",
+    "PooToolsScrollBanner",
+    "PooToolsSearch",
+    "PooToolsSearchBar",
+    "PooToolsSecurity",
+    "PooToolsSegmented",
+    "PooToolsShare",
+    "PooToolsSlider",
+    "PooToolsSmartScreenshot",
+    "PooToolsSocketKit",
+    "PooToolsSpeedPanel",
+    "PooToolsSplitView",
+    "PooToolsStepCount",
+    "PooToolsStepper",
+    "PooToolsTelephony",
+    "PooToolsTipsView",
+    "PooToolsVideoCache",
+    "PooToolsVideoEditor",
+    "PooToolsVision",
+    "PooToolsWebKit",
+    "PooToolsWhatsNewsKit",
+    "PooToolsiOS17Tips",
+    "ptools"
+  ],
+  "spm_targets": [
+    "PTAcknowledgementsGenerator",
+    "PTBluetoothPermission",
+    "PTCalendarPermission",
+    "PTCameraPermission",
+    "PTContactsPermission",
+    "PTFaceIDPermission",
+    "PTHealthPermission",
+    "PTLocationPermission",
+    "PTMediaPermission",
+    "PTMicPermission",
+    "PTModelBenchmark",
+    "PTModelOnlyFixture",
+    "PTMotionPermission",
+    "PTNotificationPermission",
+    "PTRemindersPermission",
+    "PTSiriPermission",
+    "PTSpeechPermission",
+    "PTTrackingPermission",
+    "PToolsAccessibility",
+    "PToolsAcknowledgements",
+    "PToolsAcknowledgementsCore",
+    "PToolsAcknowledgementsCoreTests",
+    "PToolsActivities",
+    "PToolsAdvancedTests",
+    "PToolsAppIntegrity",
+    "PToolsAppIntents",
+    "PToolsApplicationInfrastructureTests",
+    "PToolsApplicationLinks",
+    "PToolsAudio",
+    "PToolsAuth",
+    "PToolsAuthCore",
+    "PToolsBackgroundTasks",
+    "PToolsBannerTests",
+    "PToolsBluetooth",
+    "PToolsBluetoothTests",
+    "PToolsCodeViewTests",
+    "PToolsConfiguration",
+    "PToolsConnectivity",
+    "PToolsConstraintLayout",
+    "PToolsContentState",
+    "PToolsCore",
+    "PToolsCoreTests",
+    "PToolsDatabase",
+    "PToolsDatabaseCore",
+    "PToolsDate",
+    "PToolsDateTests",
+    "PToolsDebugConsoleCore",
+    "PToolsDebugConsoleCoreTests",
+    "PToolsDebugConsoleUI",
+    "PToolsDebugCore",
+    "PToolsDebugCoreTests",
+    "PToolsDebugInspectorCore",
+    "PToolsDebugInspectorCoreTests",
+    "PToolsDebugInspectorLegacyUI",
+    "PToolsDebugInspectorUI",
+    "PToolsDebugInventoryCore",
+    "PToolsDebugInventoryCoreTests",
+    "PToolsDebugMetricsCore",
+    "PToolsDebugMetricsUI",
+    "PToolsDebugNetworkCore",
+    "PToolsDebugNetworkCoreTests",
+    "PToolsDebugStorageCore",
+    "PToolsDebugStorageCoreTests",
+    "PToolsDebugStudioBridge",
+    "PToolsDebugStudioBridgeTests",
+    "PToolsDebugTests",
+    "PToolsDeepLink",
+    "PToolsDevice",
+    "PToolsDeviceTests",
+    "PToolsDocuments",
+    "PToolsFeedback",
+    "PToolsFontCatalogCore",
+    "PToolsFontRuntimeTests",
+    "PToolsFontTests",
+    "PToolsForm",
+    "PToolsHTTPFilePortal",
+    "PToolsHTTPServer",
+    "PToolsHTTPServerTests",
+    "PToolsListTests",
+    "PToolsLogging",
+    "PToolsLoggingTests",
+    "PToolsMap",
+    "PToolsMapCore",
+    "PToolsMediaTests",
+    "PToolsMessageKitTests",
+    "PToolsModel",
+    "PToolsModelCombine",
+    "PToolsModelCore",
+    "PToolsModelMacroPlugin",
+    "PToolsModelTests",
+    "PToolsModelUIKit",
+    "PToolsNavigationTests",
+    "PToolsNetworkCore",
+    "PToolsNetworkModelCore",
+    "PToolsNetworkRuntimeTests",
+    "PToolsNetworkTests",
+    "PToolsNotifications",
+    "PToolsObservability",
+    "PToolsObservabilityCore",
+    "PToolsOverlay",
+    "PToolsP2Tests",
+    "PToolsPermissionCore",
+    "PToolsPermissionTests",
+    "PToolsPermissionUI",
+    "PToolsPhotoPickerTests",
+    "PToolsPlatformTests",
+    "PToolsRealtime",
+    "PToolsRealtimeCore",
+    "PToolsRichTextTests",
+    "PToolsRouteCore",
+    "PToolsScrollBannerTests",
+    "PToolsSecurityCore",
+    "PToolsSecurityTests",
+    "PToolsSimulation",
+    "PToolsSimulationCore",
+    "PToolsSocketKitTests",
+    "PToolsStorage",
+    "PToolsStorageCore",
+    "PToolsStoreKit",
+    "PToolsStudioProtocolCore",
+    "PToolsStudioProtocolCoreTests",
+    "PToolsSymbols",
+    "PToolsSymbolsTests",
+    "PToolsSync",
+    "PToolsSyncCore",
+    "PToolsTheme",
+    "PToolsTransfer",
+    "PToolsTransferCore",
+    "PToolsUIFoundation",
+    "PToolsUIFoundationTests",
+    "PToolsVariantCore",
+    "PToolsWeb",
+    "PToolsWebBridge",
+    "PToolsWebCore",
+    "PToolsWidgetCore",
+    "PooToolsBankCard",
+    "PooToolsBanner",
+    "PooToolsBioID",
+    "PooToolsCalendar",
+    "PooToolsCheckBox",
+    "PooToolsCheckDirtyWord",
+    "PooToolsCheckUpdate",
+    "PooToolsChinesePinyin",
+    "PooToolsCircle",
+    "PooToolsCodeView",
+    "PooToolsContact",
+    "PooToolsCountry",
+    "PooToolsCustomerLabel",
+    "PooToolsDEBUG",
+    "PooToolsDEBUGTrackingEyes",
+    "PooToolsFilterCamera",
+    "PooToolsGuide",
+    "PooToolsHandSign",
+    "PooToolsHarbethKit",
+    "PooToolsHeartRate",
+    "PooToolsHud",
+    "PooToolsImageEditor",
+    "PooToolsImagePicker",
+    "PooToolsInput",
+    "PooToolsInstructions",
+    "PooToolsKeyChain",
+    "PooToolsKeyboard",
+    "PooToolsLaunchTimeProfiler",
+    "PooToolsLayout",
+    "PooToolsLivePhoto",
+    "PooToolsLoading",
+    "PooToolsLocation",
+    "PooToolsMediaCore",
+    "PooToolsMediaViewer",
+    "PooToolsMessageKit",
+    "PooToolsMotion",
+    "PooToolsMotionTests",
+    "PooToolsNetwork",
+    "PooToolsNetworkSpeedTest",
+    "PooToolsOSSKitSpeech",
+    "PooToolsPDF",
+    "PooToolsPageControl",
+    "PooToolsPagingControl",
+    "PooToolsPhoneInfo",
+    "PooToolsPhotoPicker",
+    "PooToolsPicker",
+    "PooToolsPing",
+    "PooToolsPopover",
+    "PooToolsProgressBar",
+    "PooToolsRateView",
+    "PooToolsRouter",
+    "PooToolsSVG",
+    "PooToolsScanQRCode",
+    "PooToolsScrollBanner",
+    "PooToolsSearch",
+    "PooToolsSearchBar",
+    "PooToolsSecurity",
+    "PooToolsSegmented",
+    "PooToolsShare",
+    "PooToolsSlider",
+    "PooToolsSmartScreenshot",
+    "PooToolsSocketKit",
+    "PooToolsSpeedPanel",
+    "PooToolsSplitView",
+    "PooToolsStepCount",
+    "PooToolsStepper",
+    "PooToolsTelephony",
+    "PooToolsTipsView",
+    "PooToolsVideoEditor",
+    "PooToolsVision",
+    "PooToolsWebKit",
+    "PooToolsWhatsNewsKit",
+    "PooToolsiOS17Tips",
+    "ptools"
+  ],
+  "canonical_module_ids": [
+    "application-links",
+    "filter-camera",
+    "poo-tools-all",
+    "poo-tools-bank-card",
+    "poo-tools-banner",
+    "poo-tools-bio-id",
+    "poo-tools-calendar",
+    "poo-tools-check-box",
+    "poo-tools-check-dirty-word",
+    "poo-tools-check-update",
+    "poo-tools-chinese-pinyin",
+    "poo-tools-circle",
+    "poo-tools-code-view",
+    "poo-tools-contact",
+    "poo-tools-country",
+    "poo-tools-customer-label",
+    "poo-tools-debug",
+    "poo-tools-debugtracking-eyes",
+    "poo-tools-guide",
+    "poo-tools-hand-sign",
+    "poo-tools-harbeth-kit",
+    "poo-tools-heart-rate",
+    "poo-tools-hud",
+    "poo-tools-image-editor",
+    "poo-tools-image-picker",
+    "poo-tools-input",
+    "poo-tools-instructions",
+    "poo-tools-key-chain",
+    "poo-tools-keyboard",
+    "poo-tools-launch-time-profiler",
+    "poo-tools-layout",
+    "poo-tools-live-photo",
+    "poo-tools-loading",
+    "poo-tools-location",
+    "poo-tools-media-core",
+    "poo-tools-media-viewer",
+    "poo-tools-message-kit",
+    "poo-tools-motion",
+    "poo-tools-network",
+    "poo-tools-network-speed-test",
+    "poo-tools-osskit-speech",
+    "poo-tools-page-control",
+    "poo-tools-paging-control",
+    "poo-tools-pdf",
+    "poo-tools-phone-info",
+    "poo-tools-photo-picker",
+    "poo-tools-picker",
+    "poo-tools-ping",
+    "poo-tools-popover",
+    "poo-tools-progress-bar",
+    "poo-tools-rate-view",
+    "poo-tools-router",
+    "poo-tools-scan-qrcode",
+    "poo-tools-scroll-banner",
+    "poo-tools-search",
+    "poo-tools-search-bar",
+    "poo-tools-security",
+    "poo-tools-segmented",
+    "poo-tools-share",
+    "poo-tools-slider",
+    "poo-tools-smart-screenshot",
+    "poo-tools-socket-kit",
+    "poo-tools-speed-panel",
+    "poo-tools-split-view",
+    "poo-tools-step-count",
+    "poo-tools-stepper",
+    "poo-tools-svg",
+    "poo-tools-telephony",
+    "poo-tools-tips-view",
+    "poo-tools-video-editor",
+    "poo-tools-vision",
+    "poo-tools-whats-news-kit",
+    "poo-toolsi-os17-tips",
+    "ptbluetooth-permission",
+    "ptcalendar-permission",
+    "ptcamera-permission",
+    "ptcontacts-permission",
+    "ptface-idpermission",
+    "pthealth-permission",
+    "ptlocation-permission",
+    "ptmedia-permission",
+    "ptmic-permission",
+    "ptmotion-permission",
+    "ptnotification-permission",
+    "ptools",
+    "ptools-accessibility",
+    "ptools-acknowledgements",
+    "ptools-acknowledgements-core",
+    "ptools-activities",
+    "ptools-app-integrity",
+    "ptools-app-intents",
+    "ptools-audio",
+    "ptools-auth",
+    "ptools-auth-core",
+    "ptools-background-tasks",
+    "ptools-bluetooth",
+    "ptools-configuration",
+    "ptools-connectivity",
+    "ptools-constraint-layout",
+    "ptools-content-state",
+    "ptools-core",
+    "ptools-database",
+    "ptools-database-core",
+    "ptools-date",
+    "ptools-debug-console-core",
+    "ptools-debug-console-ui",
+    "ptools-debug-core",
+    "ptools-debug-inspector-core",
+    "ptools-debug-inspector-legacy-ui",
+    "ptools-debug-inspector-ui",
+    "ptools-debug-inventory-core",
+    "ptools-debug-metrics-core",
+    "ptools-debug-metrics-ui",
+    "ptools-debug-network-core",
+    "ptools-debug-storage-core",
+    "ptools-debug-studio-bridge",
+    "ptools-deep-link",
+    "ptools-device",
+    "ptools-documents",
+    "ptools-feedback",
+    "ptools-font-catalog-core",
+    "ptools-form",
+    "ptools-httpfile-portal",
+    "ptools-httpserver",
+    "ptools-logging",
+    "ptools-map",
+    "ptools-map-core",
+    "ptools-model",
+    "ptools-model-combine",
+    "ptools-model-core",
+    "ptools-model-uikit",
+    "ptools-network-core",
+    "ptools-network-model-core",
+    "ptools-notifications",
+    "ptools-observability",
+    "ptools-observability-core",
+    "ptools-overlay",
+    "ptools-permission-core",
+    "ptools-permission-ui",
+    "ptools-realtime",
+    "ptools-realtime-core",
+    "ptools-route-core",
+    "ptools-security-core",
+    "ptools-simulation",
+    "ptools-simulation-core",
+    "ptools-storage",
+    "ptools-storage-core",
+    "ptools-storekit",
+    "ptools-studio-protocol-core",
+    "ptools-symbols",
+    "ptools-sync",
+    "ptools-sync-core",
+    "ptools-theme",
+    "ptools-transfer",
+    "ptools-transfer-core",
+    "ptools-uifoundation",
+    "ptools-variant-core",
+    "ptools-web",
+    "ptools-web-bridge",
+    "ptools-web-core",
+    "ptools-widget-core",
+    "ptreminders-permission",
+    "ptsiri-permission",
+    "ptspeech-permission",
+    "pttracking-permission",
+    "video-cache",
+    "webkit"
+  ],
+  "spm_only": [
+
   ],
   "pod_only": [
-    "Acknowledgements",
-    "AcknowledgementsCore",
-    "AppIntegrity",
-    "Auth",
-    "AuthCore",
-    "ConstraintLayout",
-    "DEBUG_StudioBridge",
-    "Database",
-    "DatabaseCore",
-    "Date",
-    "Flag",
-    "GCDWebServer",
-    "InputAll",
-    "MXMetricManagerKit",
-    "Map",
-    "MapCore",
-    "ModelLegacyKakaJSON",
-    "ModelLegacySmartCodable",
-    "NFCKit",
-    "NotificationBanner",
-    "Observability",
-    "ObservabilityCore",
-    "PopoverKit",
-    "Realtime",
-    "RealtimeCore",
-    "SecuritySuite",
-    "StoreKit",
-    "Sync",
-    "SyncCore",
-    "Tabbar",
-    "Transfer",
-    "TransferCore",
-    "VariantCore",
-    "Web",
-    "WebBridge",
-    "WebCore",
-    "ZipArchive"
+
   ],
   "source_drift": [
-    {
-      "module": "Core",
-      "spm": [
-        "ActionsheetAndAlert",
-        "Animation",
-        "AppDelegate",
-        "AppStore",
-        "ApplicationFunction",
-        "Badge",
-        "Base",
-        "BlackMagic",
-        "Blur",
-        "Button",
-        "Category",
-        "Colors",
-        "Core",
-        "DarkMode",
-        "FloatPanel",
-        "Font/PTFont.swift",
-        "Font/PTFontDescriptor.swift",
-        "Font/PTFontRuntime.swift",
-        "Foundation",
-        "Language",
-        "Line",
-        "Log",
-        "PermissionCore",
-        "PhotoLibraryPermission",
-        "Protocol",
-        "Rotation",
-        "SideMenuControl",
-        "StatusBar",
-        "Switch",
-        "iCloud"
-      ],
-      "cocoapods": [
-        "ActionsheetAndAlert",
-        "Animation",
-        "AppDelegate",
-        "AppStore",
-        "ApplicationFunction",
-        "Badge",
-        "Base",
-        "BlackMagic",
-        "Blur",
-        "Button",
-        "Category",
-        "Colors",
-        "Core",
-        "DarkMode",
-        "FloatPanel",
-        "Font",
-        "Foundation",
-        "Language",
-        "Line",
-        "Log",
-        "PToolsFontCore",
-        "PToolsPermissionCore",
-        "PToolsTransferCore",
-        "PermissionCore",
-        "PhotoLibraryPermission",
-        "Protocol",
-        "Rotation",
-        "SideMenuControl",
-        "StatusBar",
-        "Switch",
-        "iCloud"
-      ]
-    },
-    {
-      "module": "DEBUG",
-      "spm": [
-        "DEBUGLocation",
-        "Debug",
-        "DebugCategory",
-        "DebugColor",
-        "DebugCrash",
-        "DebugFile",
-        "DebugLibs",
-        "DebugNetwork",
-        "DebugPerformance",
-        "DebugRuler",
-        "DebugUserDefault",
-        "DevMask",
-        "LocalConsole",
-        "TouchInspector"
-      ],
-      "cocoapods": [
-        "DEBUGLocation",
-        "Debug",
-        "DebugCategory",
-        "DebugColor",
-        "DebugCrash",
-        "DebugFile",
-        "DebugLibs",
-        "DebugNetwork",
-        "DebugPerformance",
-        "DebugRuler",
-        "DebugUserDefault",
-        "DevMask",
-        "Inspector",
-        "LocalConsole",
-        "PToolsDebugConsoleUI",
-        "PToolsDebugCore",
-        "PToolsDebugInventoryCore",
-        "PToolsDebugMetricsCore",
-        "PToolsDebugMetricsUI",
-        "TouchInspector"
-      ]
-    },
-    {
-      "module": "MeidaPermission",
-      "spm": [
-        "MeidaLibraryPermission"
-      ],
-      "cocoapods": [
 
-      ]
-    },
-    {
-      "module": "NetWork",
-      "spm": [
-        "NetWork"
-      ],
-      "cocoapods": [
-        "NetWork",
-        "NetWorkModelCore"
-      ]
-    }
   ],
   "dependency_drift": [
-    {
-      "module": "Banner",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
 
-      ]
-    },
-    {
-      "module": "CheckUpdate",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "Hud",
-        "Loading",
-        "NetWork"
-      ],
-      "cocoapods": [
-        "NetWork"
-      ]
-    },
-    {
-      "module": "CheckUpdate",
-      "field": "third_party_dependencies",
-      "spm": [
-        "Swift-JWT"
-      ],
-      "cocoapods": [
-        "SwiftJWT"
-      ]
-    },
-    {
-      "module": "Configuration",
-      "field": "internal_dependencies",
-      "spm": [
-        "Storage",
-        "StorageCore"
-      ],
-      "cocoapods": [
-        "Storage"
-      ]
-    },
-    {
-      "module": "ContentState",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Core",
-      "field": "internal_dependencies",
-      "spm": [
-        "ApplicationLinks",
-        "Device",
-        "Logging",
-        "PToolsConstraintLayout",
-        "PToolsCore",
-        "PToolsDate",
-        "PToolsFontCatalogCore",
-        "PToolsPermissionCore",
-        "PToolsTransferCore",
-        "PToolsUIFoundation",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Date",
-        "Device",
-        "Logging",
-        "PToolsCore",
-        "PToolsPermissionCore",
-        "PToolsUIFoundation",
-        "Symbols",
-        "TransferCore"
-      ]
-    },
-    {
-      "module": "Core",
-      "field": "third_party_dependencies",
-      "spm": [
-        "IQKeyboardManager",
-        "Kingfisher",
-        "SnapKit",
-        "lottie-ios"
-      ],
-      "cocoapods": [
-        "IQKeyboardManagerSwift",
-        "IQKeyboardToolbarManager",
-        "Kingfisher",
-        "SnapKit",
-        "lottie-ios"
-      ]
-    },
-    {
-      "module": "CustomerLabel",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "CustomerNumberKeyboard",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "DEBUG",
-      "field": "internal_dependencies",
-      "spm": [
-        "BackgroundTasks",
-        "Connectivity",
-        "Core",
-        "DeepLink",
-        "NetWork",
-        "Notifications",
-        "Overlay",
-        "PDF",
-        "PToolsDebugConsoleUI",
-        "PToolsDebugCore",
-        "PToolsDebugInspectorLegacyUI",
-        "PToolsDebugInventoryCore",
-        "PToolsDebugMetricsCore",
-        "PToolsDebugMetricsUI",
-        "PToolsDebugNetworkCore",
-        "PToolsDebugStorageCore",
-        "RouteCore",
-        "SearchBar",
-        "Share",
-        "Storage",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "BackgroundTasks",
-        "Connectivity",
-        "Core",
-        "DeepLink",
-        "NetWork",
-        "Notifications",
-        "Overlay",
-        "PDF",
-        "RouteCore",
-        "SearchBar",
-        "Share",
-        "Storage",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "DEBUG",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Documents",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Form",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Guide",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "HandSign",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "HarbethKit",
-      "field": "internal_dependencies",
-      "spm": [
-        "CameraPermission",
-        "Core",
-        "Hud",
-        "Loading",
-        "MediaViewer",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "CameraPermission",
-        "Core",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "HarbethKit",
-      "field": "third_party_dependencies",
-      "spm": [
-        "Harbeth",
-        "SnapKit"
-      ],
-      "cocoapods": [
-        "Harbeth"
-      ]
-    },
-    {
-      "module": "HeartRate",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit",
-        "lottie-ios"
-      ],
-      "cocoapods": [
-        "lottie-ios"
-      ]
-    },
-    {
-      "module": "Hud",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "ImageEditor",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "HarbethKit",
-        "MediaCore",
-        "PToolsCore",
-        "PhotoPicker",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Core",
-        "HarbethKit",
-        "MediaCore",
-        "PhotoPicker",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "ImageEditor",
-      "field": "third_party_dependencies",
-      "spm": [
-        "Harbeth",
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "ImagePicker",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Input",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsCore",
-        "PToolsUIFoundation"
-      ],
-      "cocoapods": [
-        "Core",
-        "PToolsUIFoundation"
-      ]
-    },
-    {
-      "module": "Instructions",
-      "field": "internal_dependencies",
-      "spm": [
-        "Overlay"
-      ],
-      "cocoapods": [
-        "Core",
-        "Overlay"
-      ]
-    },
-    {
-      "module": "Instructions",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "LaunchTimeProfiler",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Loading",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Location",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "LocationPermission",
-        "Storage",
-        "StorageCore"
-      ],
-      "cocoapods": [
-        "Core",
-        "LocationPermission",
-        "Storage"
-      ]
-    },
-    {
-      "module": "MediaViewer",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "LivePhoto",
-        "MediaCore",
-        "PToolsUIFoundation",
-        "PageControl",
-        "ProgressBar"
-      ],
-      "cocoapods": [
-        "Core",
-        "LivePhoto",
-        "MediaCore",
-        "PageControl",
-        "ProgressBar"
-      ]
-    },
-    {
-      "module": "MediaViewer",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "MeidaPermission",
-      "field": "internal_dependencies",
-      "spm": [
-        "PToolsPermissionCore"
-      ],
-      "cocoapods": [
-        "MeidaPermission"
-      ]
-    },
-    {
-      "module": "MessageKit",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "CustomerLabel",
-        "NetWork",
-        "ProgressBar",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Core",
-        "CustomerLabel",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "MessageKit",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Model",
-      "field": "internal_dependencies",
-      "spm": [
-        "ModelCore",
-        "PToolsModelMacroPlugin"
-      ],
-      "cocoapods": [
-        "ModelCore"
-      ]
-    },
-    {
-      "module": "NetWork",
-      "field": "internal_dependencies",
-      "spm": [
-        "Connectivity",
-        "Core",
-        "Loading",
-        "ModelCore",
-        "PToolsCore",
-        "PToolsModelLegacyKakaJSON",
-        "PToolsModelLegacySmartCodable",
-        "PToolsNetworkModelCore",
-        "PToolsTransferCore"
-      ],
-      "cocoapods": [
-        "Connectivity",
-        "Core",
-        "Loading",
-        "ModelCore",
-        "ModelLegacyKakaJSON",
-        "ModelLegacySmartCodable",
-        "TransferCore"
-      ]
-    },
-    {
-      "module": "PDF",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "PageControl",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsCore"
-      ],
-      "cocoapods": [
-        "Core"
-      ]
-    },
-    {
-      "module": "PagingControl",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "PhotoPicker",
-      "field": "internal_dependencies",
-      "spm": [
-        "CameraPermission",
-        "Core",
-        "ImagePicker",
-        "Loading",
-        "MediaCore",
-        "PToolsCore",
-        "PToolsUIFoundation",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Core",
-        "ImagePicker",
-        "Loading",
-        "MediaCore",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "PhotoPicker",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Picker",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsCore"
-      ],
-      "cocoapods": [
-        "Core"
-      ]
-    },
-    {
-      "module": "Picker",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Ping",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Popover",
-      "field": "internal_dependencies",
-      "spm": [
-        "Overlay",
-        "PToolsCore",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Overlay",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "ProgressBar",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "RateView",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core"
-      ],
-      "cocoapods": [
-        "PToolsUIFoundation"
-      ]
-    },
-    {
-      "module": "SVG",
-      "field": "third_party_dependencies",
-      "spm": [
-        "Kingfisher",
-        "PocketSVG"
-      ],
-      "cocoapods": [
-        "PocketSVG",
-        "Protobuf",
-        "SVGAPlayer"
-      ]
-    },
-    {
-      "module": "ScanQRCode",
-      "field": "internal_dependencies",
-      "spm": [
-        "CameraPermission",
-        "Core",
-        "ImagePicker",
-        "PToolsCore",
-        "PhotoPicker"
-      ],
-      "cocoapods": [
-        "CameraPermission",
-        "Core",
-        "PhotoPicker"
-      ]
-    },
-    {
-      "module": "ScanQRCode",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "ScrollBanner",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsUIFoundation",
-        "PageControl"
-      ],
-      "cocoapods": [
-        "Core",
-        "PageControl"
-      ]
-    },
-    {
-      "module": "ScrollBanner",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Search",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsCore",
-        "PToolsUIFoundation",
-        "SearchBar"
-      ],
-      "cocoapods": [
-        "Core",
-        "PToolsUIFoundation",
-        "SearchBar"
-      ]
-    },
-    {
-      "module": "Search",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Segmented",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "Slider",
-      "field": "internal_dependencies",
-      "spm": [
-
-      ],
-      "cocoapods": [
-        "PToolsUIFoundation"
-      ]
-    },
-    {
-      "module": "Stepper",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "TipsView",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "Overlay"
-      ],
-      "cocoapods": [
-        "Core"
-      ]
-    },
-    {
-      "module": "VideoEditor",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "HarbethKit",
-        "Loading",
-        "MediaCore",
-        "PToolsCore",
-        "ProgressBar",
-        "Symbols"
-      ],
-      "cocoapods": [
-        "Core",
-        "HarbethKit",
-        "Loading",
-        "MediaCore",
-        "ProgressBar",
-        "Symbols"
-      ]
-    },
-    {
-      "module": "VideoEditor",
-      "field": "third_party_dependencies",
-      "spm": [
-        "Harbeth",
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "WhatsNewsKit",
-      "field": "internal_dependencies",
-      "spm": [
-        "Core",
-        "PToolsUIFoundation"
-      ],
-      "cocoapods": [
-        "Core"
-      ]
-    },
-    {
-      "module": "WhatsNewsKit",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    },
-    {
-      "module": "WidgetCore",
-      "field": "internal_dependencies",
-      "spm": [
-        "DeepLink",
-        "RouteCore",
-        "Storage",
-        "StorageCore"
-      ],
-      "cocoapods": [
-        "DeepLink",
-        "RouteCore",
-        "Storage"
-      ]
-    },
-    {
-      "module": "iOS17Tips",
-      "field": "third_party_dependencies",
-      "spm": [
-        "SnapKit"
-      ],
-      "cocoapods": [
-
-      ]
-    }
   ],
   "settings_drift": [
-    {
-      "module": "Accessibility",
-      "spm": {
-        "defines": [
 
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Activities",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_ACTIVITIES",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "AppIntents",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_APPINTENTS",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "ApplicationLinks",
-      "spm": {
-        "defines": [
-          "POOTOOLS_APPLICATION_LINKS"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_APPLICATION_LINKS",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Audio",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_AUDIO",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "BackgroundTasks",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_BACKGROUND_TASKS",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Banner",
-      "spm": {
-        "defines": [
-          "POOTOOLS_BANNER",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_BANNER",
-          "POOTOOLS_COCOAPODS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Bluetooth",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "BluetoothPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_BLUETOOTH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_BLUETOOTH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "CalendarPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_CALENDAR",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_CALENDAR",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "CameraPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_CAMERA",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_CAMERA",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Configuration",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_CONFIGURATION"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Connectivity",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_CONNECTIVITY"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "ContactsPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_CONTACTS",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_CONTACTS",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "ContentState",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Core",
-      "spm": {
-        "defines": [
-          "POOTOOLS_APPLICATION_LINKS",
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_LAUNCHTIMEPROFILER",
-          "POOTOOLS_PICKER",
-          "POOTOOLS_SPLIT_CORE",
-          "POOTOOLS_SPLIT_PERMISSION_CORE",
-          "POOTOOLS_SPLIT_UIFOUNDATION",
-          "POOTOOLS_TABBAR",
-          "POOTOOLS_VIDEOCACHE"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_EMBED_TRANSFER_CORE",
-          "POOTOOLS_SPLIT_CORE",
-          "POOTOOLS_SPLIT_PERMISSION_CORE",
-          "POOTOOLS_SPLIT_UIFOUNDATION"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "DeepLink",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_DEEPLINK"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Device",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Documents",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "FaceIDPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_FACEIDPERMISSION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_FACEIDPERMISSION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Feedback",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_FEEDBACK"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Form",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "HTTPFilePortal",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "HTTPServer",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "HealthPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_HEALTH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_HEALTH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Instructions",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_INSTRUCTIONS"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_INSTRUCTIONS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "LocationPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_LOCATION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_LOCATION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Logging",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_LOGGING"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "MediaCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "MeidaPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_MEDIA",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "MicPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_MIC",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_MIC",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Model",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_MODEL"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "ModelCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_MODEL_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "MotionPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_MOTION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_MOTION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "NotificationPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_NOTIFICATION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_NOTIFICATION",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Notifications",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_NOTIFICATIONS"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Overlay",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_OVERLAY"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_OVERLAY"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsModelCombine",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsModelUIKit",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsPermissionCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsPermissionUI",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "PToolsUIFoundation",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Popover",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_POPOVER"
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_POPOVER"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "RemindersPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_REMINDERS",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_REMINDERS",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "RouteCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_ROUTE_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Simulation",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "SimulationCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "SiriPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_SIRI",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_SIRI",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "SpeechRecognizerPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_SPEECH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_SPEECH",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "SplitView",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_SPLITVIEW"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Storage",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_STORAGE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "StorageCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_STORAGE_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Symbols",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "Theme",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "TrackingPermission",
-      "spm": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_PERMISSION_TRACKING",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_EMBED_PERMISSION_CORE",
-          "POOTOOLS_PERMISSION_TRACKING",
-          "POOTOOLS_SPLIT_PERMISSION_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    },
-    {
-      "module": "WidgetCore",
-      "spm": {
-        "defines": [
-
-        ],
-        "upcoming_features": [
-          "StrictConcurrency"
-        ]
-      },
-      "cocoapods": {
-        "defines": [
-          "POOTOOLS_COCOAPODS",
-          "POOTOOLS_WIDGET_CORE"
-        ],
-        "upcoming_features": [
-
-        ]
-      }
-    }
   ],
-  "status": "baseline",
-  "fingerprint": "8f71addd427ab75136a5d7f0c2b4a68a7bc9a9913f521090ed31c50c39132224",
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T08:39:02Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
   "sourceVersion": "6.0.0",
-  "generatorVersion": "Scripts/validate_module_parity.sh",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  "generatorVersion": "Scripts/CI/generate_pt6_v6_module_parity.py",
+  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
 }

@@ -92,3 +92,5 @@ PooToolsSource/SocketKit/PTWebSocketClient.swift
 # Solo para el delegado de descarga URLSession: el controlador protege continuation y estado con un lock.
 # 仅用于 URLSession 下载代理：控制器通过锁保护 continuation 和任务状态。
 PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift
+# MainActor-only UIKit controller retained as a compatibility bridge for legacy @Sendable callback slots.
+PooToolsSource/MediaViewer/PTMediaBrowserController.swift

@@ -37,7 +37,7 @@ if rg -n "try!|as!|nonisolated\(unsafe\)" \
     fail "canonical Network/Socket/Security files contain a forbidden unsafe construct"
 fi
 
-if rg -n "CryptoSwift|IOSSecuritySuite|SocketRocket|Alamofire|KakaJSON" PooToolsSource/Security/PTSecurity.swift; then
+if rg -n "CryptoSwift|IOSSecuritySuite|SocketRocket|Alamofire" PooToolsSource/Security/PTSecurity.swift; then
     fail "PTSecurity exposes a legacy third-party type"
 fi
 

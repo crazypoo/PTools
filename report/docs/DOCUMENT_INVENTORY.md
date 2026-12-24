@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/docs/audit_docs.py
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T10:25:41+08:00 -->
+Generator: Scripts/Docs/audit_docs.py
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T15:19:35+08:00 -->
 # Document Inventory
 
 - Version: `6.0.0`
-- Records: `1163`
+- Records: `1167`
 
 | path | documentType | language | status | action |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Example/P2/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | Fixtures/PTModelConsumers/README.md | REFERENCE | en | ACTIVE | KEEP |
 | Fixtures/PTModelConsumers/SwiftPMConsumer/README.md | REFERENCE | en | ACTIVE | KEEP |
-| PTools_to_YD1688_Integration_Compatibility_Report.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | PooToolsSource/PToolsLogging/README.md | REFERENCE | zh-Hans+en+es | ACTIVE | KEEP |
 | README.md | ROOT | zh-Hans+en+es | ACTIVE | KEEP |
 | RELEASE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
@@ -55,11 +54,31 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md | REFERENCE | en | ACTIVE | KEEP |
 | docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RC_READINESS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_RELEASE_FINAL_REPORT.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RELEASE_POLICY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V5_HOST_APP_MIGRATION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V5_JAX_DEVICE_VALIDATION_CHECKLIST.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V5_RELEASE_CLOSURE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_001_088_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_ARCHITECTURE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_BASELINE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_DEMO_GUIDE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_DEVICE_HANDOFF.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_DOCUMENTATION_RETENTION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_EVIDENCE_INDEX.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_HOST_MIGRATION_PACKET.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_MIGRATION_GUIDE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_MODULE_GUIDES.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_PRIVACY_SECURITY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_PTMODEL_CAPABILITY_MATRIX.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_RELEASE_CONTRACT.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_RETIREMENT_MAP.md | REFERENCE | en | ACTIVE | KEEP |
+| docs/PT6/PT6_V6_ROADMAP.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_VERSION_HISTORY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/ARCHITECTURE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
@@ -85,6 +104,7 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | docs/architecture/PTOOLS_PLATFORM_INFRASTRUCTURE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/PTOOLS_SYMBOL_GUIDELINES.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/PTOOLS_WEBSOCKET_GUIDE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
+| docs/archive/PTools_to_YD1688_Integration_Compatibility_Report.md | ARCHIVE | zh-Hans | ARCHIVED | KEEP |
 | docs/archive/README.md | ARCHIVE | zh-Hans+en+es | ARCHIVED | KEEP |
 | docs/audits/APPLICATION_INFRASTRUCTURE_LIFECYCLE_5_62.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/audits/APPLICATION_INFRASTRUCTURE_SECURITY_5_62.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
@@ -400,12 +420,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | docs/modules/model-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/model-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/model-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/model-legacy-kaka-json/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/model-legacy-kaka-json/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/model-legacy-kaka-json/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/model-legacy-smart-codable/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/model-legacy-smart-codable/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/model-legacy-smart-codable/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/model/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/model/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/model/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -836,12 +850,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | docs/modules/ptools-model-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-model-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-model-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-kaka-json/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-kaka-json/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-kaka-json/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-smart-codable/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-smart-codable/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/ptools-model-legacy-smart-codable/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/ptools-model-uikit/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-model-uikit/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-model-uikit/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -851,9 +859,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | docs/modules/ptools-network-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-network-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-network-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
-| docs/modules/ptools-network-legacy-adapters/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
-| docs/modules/ptools-network-legacy-adapters/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
-| docs/modules/ptools-network-legacy-adapters/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -1121,7 +1126,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/baselines/5.9/singletons.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/accessibility.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/cache_inventory.md | GENERATED | zh-Hans | GENERATED | KEEP |
-| report/current/cocoapods_subspec_graph.md | GENERATED | en | GENERATED | KEEP |
 | report/current/concurrency.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/concurrency_exceptions_v2.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/debug_dependency_graph.md | GENERATED | zh-Hans | GENERATED | KEEP |
@@ -1132,15 +1136,14 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/current/duo_device_acceptance.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |
 | report/current/duo_findings_closed.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/duo_geometry_allowlist.md | GENERATED | zh-Hans | GENERATED | KEEP |
-| report/current/duo_test_matrix.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |
+| report/current/duo_test_matrix.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/duo_test_matrix_template.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/large_files.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/mainactor_heavy_work.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/mainactor_runtime_validation.md | GENERATED | en | GENERATED | KEEP |
 | report/current/messagekit_upgrade.md | GENERATED | en | GENERATED | KEEP |
 | report/current/messagekit_validation.md | GENERATED | en | GENERATED | KEEP |
-| report/current/module_parity.md | GENERATED | en | GENERATED | KEEP |
-| report/current/module_parity_resolution.md | GENERATED | zh-Hans | GENERATED | KEEP |
+| report/current/module_parity.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/public_api.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/regression_status.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/current/sendable_exceptions.md | GENERATED | zh-Hans | GENERATED | KEEP |
@@ -1157,7 +1160,8 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/pt6/swift6/concurrency.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/pt6/swift6/sendable_exceptions.md | GENERATED | zh-Hans | GENERATED | KEEP |
 | report/releases/5.67.0/PTLayout_release_gate.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |
-| report/releases/5.67.1/PTLayout_release_gate.md | GENERATED | zh-Hans+en+es | GENERATED | REVIEW_DUPLICATE |
+| report/releases/5.67.1/PTLayout_release_gate.md | GENERATED | zh-Hans+en+es | GENERATED | KEEP |
+| report/releases/6.0.0/PTLayout_release_gate.md | GENERATED | zh-Hans+en+es | GENERATED | REVIEW_DUPLICATE |
 | report/repository/AUTOMATION_ASSET_MERGE_MANIFEST.md | GENERATED | en | GENERATED | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.md | GENERATED | en | GENERATED | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.md | GENERATED | en | GENERATED | KEEP |

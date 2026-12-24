@@ -53,11 +53,6 @@ let package = Package(
         // 中文：公开不依赖第三方的 PTModel 契约和转换核心。
         .library(name: "PToolsModelCore", targets: ["PToolsModelCore"]),
         .library(name: "PToolsModel", targets: ["PToolsModel"]),
-        // English: Keep legacy model adapters optional so new clients do not pull third-party codecs.
-        // Español: Mantiene opcionales los adaptadores heredados para que los clientes nuevos no arrastren codecs de terceros.
-        // 中文：将旧模型适配器保持为可选，避免新项目被迫引入第三方 codec。
-        .library(name: "PToolsModelLegacySmartCodable", targets: ["PToolsModelLegacySmartCodable"]),
-        .library(name: "PToolsModelLegacyKakaJSON", targets: ["PToolsModelLegacyKakaJSON"]),
         // English: Publish the Foundation-only response bridge so typed Network consumers do not depend on an internal target.
         // Español: Publica el puente de respuestas basado solo en Foundation para que los consumidores de Network no dependan de un target interno.
         // 中文：公开仅依赖 Foundation 的响应桥接层，避免类型化 Network 调用方依赖内部 target。
@@ -66,10 +61,6 @@ let package = Package(
         // Español: Publica un transporte URLSession basado solo en Foundation, sin UIKit, Alamofire, HUD ni codecs heredados.
         // 中文：公开仅依赖 Foundation 的 URLSession transport，不引入 UIKit、Alamofire、HUD 或旧 codec。
         .library(name: "PToolsNetworkCore", targets: ["PToolsNetworkCore"]),
-        // English: Keep SmartCodable and KakaJSON adapters opt-in and outside the default Network product.
-        // Español: Mantiene los adaptadores SmartCodable y KakaJSON como opt-in fuera del producto Network predeterminado。
-        // 中文：将 SmartCodable 和 KakaJSON 适配器设为显式 opt-in，不进入默认 Network product。
-        .library(name: "PToolsNetworkLegacyAdapters", targets: ["PToolsNetworkLegacyAdapters"]),
         // English: Publish the shared Foundation/Security query boundary used by both keychain facades.
         // Español: Publica el límite compartido Foundation/Security usado por ambas fachadas de Keychain.
         // 中文：公开由两个 Keychain 门面共享的 Foundation/Security 查询边界。
@@ -87,12 +78,6 @@ let package = Package(
         // Español: Publica un runner reproducible de benchmarks PTModel sin dependencias de UIKit.
         // 中文：公开一个不依赖 UIKit 的可复现 PTModel 基准测试入口。
         .executable(name: "PTModelBenchmark", targets: ["PTModelBenchmark"]),
-        // English: Publish small opt-in consumer executables to compile the legacy boundary in isolation.
-        // Español: Publica ejecutables pequeños y opt-in para compilar el límite heredado de forma aislada.
-        // 中文：公开小型可选 Consumer 可执行目标，单独验证旧版兼容边界。
-        .executable(name: "PTModelLegacySmartCodableFixture", targets: ["PTModelLegacySmartCodableFixture"]),
-        .executable(name: "PTModelLegacyKakaJSONFixture", targets: ["PTModelLegacyKakaJSONFixture"]),
-        .executable(name: "PTModelMixedLegacyFixture", targets: ["PTModelMixedLegacyFixture"]),
         .executable(name: "PTModelOnlyFixture", targets: ["PTModelOnlyFixture"]),
         // English: Run dependency collection and strict license validation on the macOS build host.
         // Español: Ejecuta la recopilación y validación estricta en el host macOS de compilación.
@@ -365,8 +350,6 @@ let package = Package(
         .package(url: "https://github.com/SnapKit/SnapKit.git", exact: "5.7.1"),
         .package(url: "https://github.com/hackiftekhar/IQKeyboardManager.git", exact: "8.0.3"),
         .package(url: "https://github.com/onevcat/Kingfisher.git", exact: "8.9.0"),
-        .package(url: "https://github.com/iAmMccc/SmartCodable.git", from: "4.0.0"),
-        .package(url: "https://github.com/kakaopensource/KakaJSON.git", exact: "1.1.2"),
         .package(url: "https://github.com/airbnb/lottie-ios.git", from: "4.4.0"),
         
         // English: Keep feature dependencies explicit and reproducible.
@@ -461,9 +444,9 @@ let package = Package(
                 .enableUpcomingFeature("StrictConcurrency")
             ]
         ),
-        // English: PTModelCore has no UIKit, SmartCodable, KakaJSON, or runtime reflection dependency.
-        // Español: PTModelCore no depende de UIKit, SmartCodable, KakaJSON ni reflexión en tiempo de ejecución.
-        // 中文：PTModelCore 不依赖 UIKit、SmartCodable、KakaJSON 或运行时反射。
+        // English: PTModelCore has no UIKit, third-party codec, or runtime reflection dependency.
+        // Español: PTModelCore no depende de UIKit, codecs de terceros ni reflexión en tiempo de ejecución.
+        // 中文：PTModelCore 不依赖 UIKit、第三方 codec 或运行时反射。
         .target(
             name: "PToolsModelCore",
             path: "PooToolsSource/PToolsModelCore",
@@ -497,19 +480,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "PToolsModelLegacySmartCodable",
-            dependencies: ["SmartCodable"],
-            path: "PooToolsSource/PToolsModelLegacySmartCodable",
-            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
-        ),
-        .target(
-            name: "PToolsModelLegacyKakaJSON",
-            dependencies: ["KakaJSON"],
-            path: "PooToolsSource/PToolsModelLegacyKakaJSON",
-            sources: ["PTLegacyKakaJSONAdapter.swift"],
-            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
-        ),
-        .target(
             name: "PToolsModelUIKit",
             dependencies: ["PToolsModelCore"],
             path: "PooToolsSource/PToolsModelUIKit",
@@ -527,27 +497,6 @@ let package = Package(
             swiftSettings: [
                 .enableUpcomingFeature("StrictConcurrency")
             ]
-        ),
-        .executableTarget(
-            name: "PTModelLegacySmartCodableFixture",
-            dependencies: [
-                "PToolsModelLegacySmartCodable",
-                .product(name: "SmartCodable", package: "SmartCodable")
-            ],
-            path: "Fixtures/PTModelConsumers/SmartCodableLegacyApp"
-        ),
-        .executableTarget(
-            name: "PTModelLegacyKakaJSONFixture",
-            dependencies: [
-                "PToolsModelLegacyKakaJSON",
-                .product(name: "KakaJSON", package: "KakaJSON")
-            ],
-            path: "Fixtures/PTModelConsumers/KakaJSONLegacyApp"
-        ),
-        .executableTarget(
-            name: "PTModelMixedLegacyFixture",
-            dependencies: ["PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON"],
-            path: "Fixtures/PTModelConsumers/MixedLegacyApp"
         ),
         .executableTarget(
             name: "PTModelOnlyFixture",
@@ -1106,13 +1055,6 @@ let package = Package(
         .target(
             name: "PToolsNetworkCore",
             path: "PooToolsSource/PToolsNetworkCore",
-            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
-        ),
-        .target(
-            name: "PToolsNetworkLegacyAdapters",
-            dependencies: ["PToolsNetworkModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON"],
-            path: "PooToolsSource/NetWork",
-            sources: ["PTNetworkLegacyAdapters.swift"],
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
         .target(

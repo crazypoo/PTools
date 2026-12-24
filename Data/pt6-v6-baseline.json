@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-V6-001..088",
+  "version": "6.0.0",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+  "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+  "workingTree": "DIRTY",
+  "generatedAt": "2026-12-24T16:00:42+08:00",
+  "host": {
+    "platform": "macOS-27.4-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "xcode": "Xcode 27.3\nBuild version 27C47",
+    "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+    "iosSimulatorSDK": "27.3"
+  },
+  "documentation": {
+    "canonicalRoot": "docs/",
+    "trackedLegacyDocsCount": 88,
+    "trackedCanonicalDocsCount": 977,
+    "caseOnlyRenameRequired": true
+  },
+  "validationPolicy": {
+    "static": "implementer",
+    "unitAndConsumerBuild": "NOT_RUN unless explicitly executed",
+    "deviceArchiveSigning": "PENDING_JAX",
+    "publish": "requires separate authorization"
+  }
+}

@@ -1,4 +1,7 @@
-# PT6-V5 宿主 App 迁移手册
+# PT6-V5 宿主 App 迁移手册（历史）
+
+> 本文件是历史迁移资料，当前 6.0.0 入口以 [`PT6_V6_MIGRATION_GUIDE.md`](PT6_V6_MIGRATION_GUIDE.md)、
+> [`PT6_V6_MODULE_GUIDES.md`](PT6_V6_MODULE_GUIDES.md) 和 [`PT6_HOST_MIGRATION_PACKET.md`](PT6_HOST_MIGRATION_PACKET.md) 为准。
 
 版本：`PTools 6.0.0`  
 范围：YD1688、NeonOcean_iOS、CrazyDashboard 只迁移 PTools 依赖和 import；PTools 仓库不直接修改宿主仓库。

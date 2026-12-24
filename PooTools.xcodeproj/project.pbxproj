@@ -3579,7 +3579,6 @@
 				D20000000000000000000001 /* Alamofire */,
 				D20000000000000000000002 /* CryptoSwift */,
 				D20000000000000000000003 /* IQKeyboardToolbarManager */,
-				D20000000000000000000004 /* SmartCodable */,
 				D20000000000000000000005 /* SnapKit */,
 			);
 			productName = PooTools;
@@ -3620,7 +3619,6 @@
 				D00000000000000000000001 /* XCRemoteSwiftPackageReference "https://github.com/Alamofire/Alamofire.git" */,
 				D00000000000000000000002 /* XCRemoteSwiftPackageReference "https://github.com/krzyzanowskim/CryptoSwift.git" */,
 				D00000000000000000000003 /* XCRemoteSwiftPackageReference "https://github.com/hackiftekhar/IQKeyboardToolbarManager.git" */,
-				D00000000000000000000004 /* XCRemoteSwiftPackageReference "https://github.com/iAmMccc/SmartCodable.git" */,
 				D00000000000000000000005 /* XCRemoteSwiftPackageReference "https://github.com/SnapKit/SnapKit.git" */,
 				3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */,
 			);
@@ -4079,14 +4077,6 @@
 				version = 1.1.5;
 			};
 		};
-		D00000000000000000000004 /* XCRemoteSwiftPackageReference "https://github.com/iAmMccc/SmartCodable.git" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/iAmMccc/SmartCodable.git";
-			requirement = {
-				kind = exactVersion;
-				version = 4.4.4;
-			};
-		};
 		D00000000000000000000005 /* XCRemoteSwiftPackageReference "https://github.com/SnapKit/SnapKit.git" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
@@ -4117,11 +4107,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D00000000000000000000003 /* XCRemoteSwiftPackageReference "https://github.com/hackiftekhar/IQKeyboardToolbarManager.git" */;
 			productName = IQKeyboardToolbarManager;
-		};
-		D20000000000000000000004 /* SmartCodable */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D00000000000000000000004 /* XCRemoteSwiftPackageReference "https://github.com/iAmMccc/SmartCodable.git" */;
-			productName = SmartCodable;
 		};
 		D20000000000000000000005 /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;

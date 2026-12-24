@@ -133,32 +133,6 @@
       "statusReason": "independent iOS consumer build required"
     },
     {
-      "product": "PToolsModelLegacySmartCodable",
-      "targets": [
-        "PToolsModelLegacySmartCodable"
-      ],
-      "modules": [
-        "PToolsModelLegacySmartCodable"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelLegacySmartCodable",
-      "status": "not_run",
-      "statusReason": "independent iOS consumer build required"
-    },
-    {
-      "product": "PToolsModelLegacyKakaJSON",
-      "targets": [
-        "PToolsModelLegacyKakaJSON"
-      ],
-      "modules": [
-        "PToolsModelLegacyKakaJSON"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsModelLegacyKakaJSON",
-      "status": "not_run",
-      "statusReason": "independent iOS consumer build required"
-    },
-    {
       "product": "PToolsNetworkModelCore",
       "targets": [
         "PToolsNetworkModelCore"
@@ -181,19 +155,6 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsNetworkCore",
-      "status": "not_run",
-      "statusReason": "independent iOS consumer build required"
-    },
-    {
-      "product": "PToolsNetworkLegacyAdapters",
-      "targets": [
-        "PToolsNetworkLegacyAdapters"
-      ],
-      "modules": [
-        "PToolsNetworkLegacyAdapters"
-      ],
-      "kind": "library",
-      "targetName": "SPMConsumer_PToolsNetworkLegacyAdapters",
       "status": "not_run",
       "statusReason": "independent iOS consumer build required"
     },
@@ -253,39 +214,6 @@
       "product": "PTModelBenchmark",
       "targets": [
         "PTModelBenchmark"
-      ],
-      "modules": [],
-      "kind": "executable",
-      "targetName": "",
-      "status": "not_applicable",
-      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
-    },
-    {
-      "product": "PTModelLegacySmartCodableFixture",
-      "targets": [
-        "PTModelLegacySmartCodableFixture"
-      ],
-      "modules": [],
-      "kind": "executable",
-      "targetName": "",
-      "status": "not_applicable",
-      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
-    },
-    {
-      "product": "PTModelLegacyKakaJSONFixture",
-      "targets": [
-        "PTModelLegacyKakaJSONFixture"
-      ],
-      "modules": [],
-      "kind": "executable",
-      "targetName": "",
-      "status": "not_applicable",
-      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
-    },
-    {
-      "product": "PTModelMixedLegacyFixture",
-      "targets": [
-        "PTModelMixedLegacyFixture"
       ],
       "modules": [],
       "kind": "executable",

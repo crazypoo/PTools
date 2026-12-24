@@ -387,58 +387,6 @@
   },
   {
     "dependencies": [
-      "PToolsModelLegacyKakaJSON"
-    ],
-    "name": "PTModelLegacyKakaJSONFixture",
-    "path": "Fixtures/PTModelConsumers/KakaJSONLegacyApp",
-    "product_memberships": [
-      "PTModelLegacyKakaJSONFixture"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "Fixtures/PTModelConsumers/KakaJSONLegacyApp/main.swift"
-    ],
-    "swift_settings": [],
-    "type": "executable"
-  },
-  {
-    "dependencies": [
-      "PToolsModelLegacySmartCodable"
-    ],
-    "name": "PTModelLegacySmartCodableFixture",
-    "path": "Fixtures/PTModelConsumers/SmartCodableLegacyApp",
-    "product_memberships": [
-      "PTModelLegacySmartCodableFixture"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "Fixtures/PTModelConsumers/SmartCodableLegacyApp/main.swift"
-    ],
-    "swift_settings": [],
-    "type": "executable"
-  },
-  {
-    "dependencies": [
-      "PToolsModelLegacyKakaJSON",
-      "PToolsModelLegacySmartCodable"
-    ],
-    "name": "PTModelMixedLegacyFixture",
-    "path": "Fixtures/PTModelConsumers/MixedLegacyApp",
-    "product_memberships": [
-      "PTModelMixedLegacyFixture"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "Fixtures/PTModelConsumers/MixedLegacyApp/main.swift"
-    ],
-    "swift_settings": [],
-    "type": "executable"
-  },
-  {
-    "dependencies": [
       "PToolsModel"
     ],
     "name": "PTModelOnlyFixture",
@@ -1606,7 +1554,6 @@
       "PToolsCore",
       "PToolsAcknowledgements",
       "PToolsNetworkModelCore",
-      "PToolsNetworkLegacyAdapters",
       "PToolsStorage",
       "PToolsTheme",
       "PToolsAccessibility",
@@ -3597,7 +3544,6 @@
       "PToolsModelCore",
       "PToolsModel",
       "PToolsNetworkModelCore",
-      "PToolsNetworkLegacyAdapters",
       "PToolsModelUIKit",
       "PTModelBenchmark",
       "PTModelOnlyFixture",
@@ -3632,60 +3578,6 @@
       "PooToolsSource/PToolsModelCore/PTModelTypes.swift",
       "PooToolsSource/PToolsModelCore/PTStaticFieldScanner.swift",
       "PooToolsSource/PToolsModelCore/PTStaticJSONWriter.swift"
-    ],
-    "swift_settings": [
-      {
-        "kind": {
-          "enableUpcomingFeature": {
-            "_0": "StrictConcurrency"
-          }
-        },
-        "tool": "swift"
-      }
-    ],
-    "type": "regular"
-  },
-  {
-    "dependencies": [],
-    "name": "PToolsModelLegacyKakaJSON",
-    "path": "PooToolsSource/PToolsModelLegacyKakaJSON",
-    "product_memberships": [
-      "PToolsModelLegacyKakaJSON",
-      "PToolsNetworkLegacyAdapters",
-      "PTModelLegacyKakaJSONFixture",
-      "PTModelMixedLegacyFixture"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJSONAdapter.swift"
-    ],
-    "swift_settings": [
-      {
-        "kind": {
-          "enableUpcomingFeature": {
-            "_0": "StrictConcurrency"
-          }
-        },
-        "tool": "swift"
-      }
-    ],
-    "type": "regular"
-  },
-  {
-    "dependencies": [],
-    "name": "PToolsModelLegacySmartCodable",
-    "path": "PooToolsSource/PToolsModelLegacySmartCodable",
-    "product_memberships": [
-      "PToolsModelLegacySmartCodable",
-      "PToolsNetworkLegacyAdapters",
-      "PTModelLegacySmartCodableFixture",
-      "PTModelMixedLegacyFixture"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "PooToolsSource/PToolsModelLegacySmartCodable/PTLegacySmartCodableAdapter.swift"
     ],
     "swift_settings": [
       {
@@ -3828,34 +3720,6 @@
   },
   {
     "dependencies": [
-      "PToolsModelLegacyKakaJSON",
-      "PToolsModelLegacySmartCodable",
-      "PToolsNetworkModelCore"
-    ],
-    "name": "PToolsNetworkLegacyAdapters",
-    "path": "PooToolsSource/NetWork",
-    "product_memberships": [
-      "PToolsNetworkLegacyAdapters"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift"
-    ],
-    "swift_settings": [
-      {
-        "kind": {
-          "enableUpcomingFeature": {
-            "_0": "StrictConcurrency"
-          }
-        },
-        "tool": "swift"
-      }
-    ],
-    "type": "regular"
-  },
-  {
-    "dependencies": [
       "PToolsCore",
       "PToolsModelCore"
     ],
@@ -3863,7 +3727,6 @@
     "path": "PooToolsSource",
     "product_memberships": [
       "PToolsNetworkModelCore",
-      "PToolsNetworkLegacyAdapters",
       "PToolsRealtime",
       "PooToolsNetwork",
       "PooToolsCheckUpdate",

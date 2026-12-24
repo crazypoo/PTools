@@ -34,8 +34,8 @@ No se crea un target por cada funcionalidad. Se amplía el target de dominio exi
 ## Canonical commands
 
 ```bash
-python3 Scripts/docs/audit_docs.py --write-all
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --write-all
+python3 Scripts/Docs/audit_docs.py --check
 python3 Scripts/ptools.py tests audit
 bash Scripts/CI/check_5_56_1_governance.sh
 ```

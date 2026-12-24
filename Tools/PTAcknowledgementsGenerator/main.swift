@@ -356,7 +356,11 @@ private struct PTAcknowledgementsGenerator {
     }
 
     private static func resolveLicenseDocuments(_ root: URL) -> [PTLicenseDocument] {
-        let names = Set(["license", "licence", "copying", "notice", "license.md", "licence.md", "copying.md", "notice.md"])
+        let names = Set([
+            "license", "licence", "copying", "notice",
+            "license.md", "licence.md", "copying.md", "notice.md",
+            "license.txt", "licence.txt", "copying.txt", "notice.txt"
+        ])
         guard let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey], options: [.skipsHiddenFiles]) else { return [] }
         var documents: [PTLicenseDocument] = []
         for case let fileURL as URL in enumerator {

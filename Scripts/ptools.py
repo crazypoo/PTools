@@ -30,15 +30,15 @@ def dispatch(arguments: argparse.Namespace) -> int:
     action = arguments.action
 
     if group == "docs" and action == "audit":
-        return run([sys.executable, "Scripts/docs/audit_docs.py", "--check"])
+        return run([sys.executable, "Scripts/Docs/audit_docs.py", "--check"])
     if group == "docs" and action == "generate":
-        return run([sys.executable, "Scripts/docs/audit_docs.py", "--write-all"])
+        return run([sys.executable, "Scripts/Docs/audit_docs.py", "--write-all"])
     if group == "repo" and action == "audit":
         return run([sys.executable, "Scripts/Governance/audit_repository.py", "--write-all"])
     if group == "repo" and action == "duplicates":
         return run([sys.executable, "Scripts/Governance/find_duplicates.py", "--write-all"])
     if group == "repo" and action == "cleanup":
-        return run([sys.executable, "Scripts/docs/apply_cleanup.py", *arguments.extra])
+        return run([sys.executable, "Scripts/Docs/apply_cleanup.py", *arguments.extra])
     if group == "tests" and action == "audit":
         return run([sys.executable, "Scripts/Governance/audit_tests.py", "--write"])
     if group == "privacy" and action == "validate":

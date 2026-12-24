@@ -1,7 +1,7 @@
 # PT6 documentation path migration
 
 - Canonical root: `docs/`
-- Source revision: `cf460c81864b6fd0a1c7bbc843239cf228518250`
+- Source revision: `402216bd4881cb54a662143977c464064c604b92`
 - Legacy index entries: `88`
 - Mappings: `88`
 - Content conflicts: `0`

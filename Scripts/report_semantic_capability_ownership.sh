@@ -8,8 +8,9 @@ cd "$repo_root"
 # English: Refresh the semantic ownership report from the checked-in manifest.
 # Español: Actualiza el informe de propiedad semántica desde el manifiesto versionado.
 # 中文：根据仓库内版本化的清单刷新语义能力归属报告。
-mkdir -p report/current
-ruby -rjson - "$repo_root/Scripts/semantic_capability_ownership.json" "$repo_root/report/current/semantic_capability_ownership.json" <<'RUBY'
+report_dir="${PTOOLS_REPORT_DIR:-$repo_root/report/current}"
+mkdir -p "$report_dir"
+ruby -rjson - "$repo_root/Scripts/semantic_capability_ownership.json" "$report_dir/semantic_capability_ownership.json" <<'RUBY'
 require "json"
 require "open3"
 require "time"
@@ -17,7 +18,7 @@ require "time"
 manifest_path, output_path = ARGV
 manifest = JSON.parse(File.read(manifest_path))
 source_files = Dir.glob("PooToolsSource/**/*.swift").sort
-allowed_classifications = %w[MERGE_BACKEND_NOW CANONICAL\ +\ COMPAT LAYERED KEEP_DISTINCT SPECIALIZED_EXCEPTION REMOVE_6]
+allowed_classifications = %w[MERGE_BACKEND_NOW CANONICAL CANONICAL\ +\ COMPAT LAYERED KEEP_DISTINCT SPECIALIZED_EXCEPTION REMOVE_6]
 
 owners = manifest.fetch("owners").map do |entry|
   classification = entry.fetch("classification")

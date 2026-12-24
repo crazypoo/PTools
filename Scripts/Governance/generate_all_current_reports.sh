@@ -41,10 +41,12 @@ ruby Scripts/report_singletons.rb
 ruby Scripts/report_accessibility.rb
 ruby Scripts/report_public_api.rb
 ruby Scripts/report_spm_dependency_graph.rb
+python3 Scripts/CI/generate_pt6_v6_module_parity.py
 bash Scripts/validate_file_size_gate.sh
 bash Scripts/validate_spm_module_contract.sh --update
 bash Scripts/validate_spm_distribution_contract.sh
 bash Scripts/validate_dependency_direction.sh
+bash Scripts/report_semantic_capability_ownership.sh
 python3 Scripts/Governance/generate_runtime_validation_report.py
 ruby Scripts/report_current_summaries.rb
 ruby Scripts/Governance/generate_current_reports.rb

@@ -1,8 +1,12 @@
 # PTools Swift Package Manager 兼容与 YD1688 迁移修复方案
 
-> **历史计划，已由 `PT6-V3-001～060` supersede。** 当前 6.0.0 产品、入口和 44/44 映射以 `Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md`、`Scripts/CI/yd1688_spm_products.json` 和 `Docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md` 为准；本文件中的 42 项候选、旧兼容 product 和旧 DataEncrypt/Network 表述仅保留为迁移背景。
+> **历史计划，已由 `PT6-V6-001～088` supersede。** 当前 6.0.0 产品、入口和 consumer 证据以
+> `docs/PT6/PT6_V6_RELEASE_CONTRACT.md`、`docs/PT6/PT6_V6_MIGRATION_GUIDE.md`、
+> `Tests/SPMConsumerFixtures/ProductImportMatrix.json` 和 `docs/PT6/PT6_V6_001_088_IMPLEMENTATION_STATUS.md`
+> 为准；本文件中的旧兼容 product、旧 DataEncrypt/Network 表述和 42 项候选仅保留为历史迁移背景，
+> 不构成当前 API 或待办清单。
 
-> 状态：**42/42 静态映射通过；用户报告 PTools 在 SPM 下构建成功（构建目标和配置未明确）；42 产品完整矩阵 / 真机验收待验证**。方案落点：`crazypoo/PTools@master`；参考使用方：`crazypoo/YD1688@main`。本文件是当前有效的待办与验收清单，不是迁移完成证明。
+> 状态：**历史静态映射记录**。当前 consumer、真机和宿主验收请以 V6 状态台账为准；本文件不是当前有效的待办或发布证明。
 
 ## 目标与边界
 

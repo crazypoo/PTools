@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/docs/audit_docs.py
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T10:25:41+08:00 -->
+Generator: Scripts/Docs/audit_docs.py
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T15:19:35+08:00 -->
 # Data Asset Inventory
 
 - Version: `6.0.0`
-- Records: `300`
+- Records: `303`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,8 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Data/pt6-v3-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-v5-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-v5-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-v6-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-v6-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
@@ -257,7 +259,6 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/baselines/5.9/singletons.json | REPORT | json | True | False | KEEP |
 | report/current/accessibility.json | REPORT | json | True | False | KEEP |
 | report/current/cache_inventory.json | REPORT | json | True | False | KEEP |
-| report/current/cocoapods_subspec_graph.json | REPORT | json | True | False | KEEP |
 | report/current/concurrency.json | REPORT | json | True | False | KEEP |
 | report/current/dependency_direction.json | REPORT | json | True | False | KEEP |
 | report/current/duo_audit_metadata.json | REPORT | json | True | False | KEEP |
@@ -273,6 +274,7 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/current/sendable_exceptions.json | REPORT | json | True | False | KEEP |
 | report/current/singletons.json | REPORT | json | True | False | KEEP |
 | report/current/spm_dependency_graph.json | REPORT | json | True | False | KEEP |
+| report/current/swift6_contract.json | REPORT | json | True | False | KEEP |
 | report/data/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/docs/DOCUMENT_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/docs/PT6_DOCS_PATH_MIGRATION.json | REPORT | json | True | False | KEEP |
@@ -293,6 +295,7 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | report/pt6-p1/gates/index.json | REPORT | json | True | False | KEEP |
 | report/pt6-v5/platform-matrix.json | REPORT | json | True | False | KEEP |
 | report/pt6-v5/task-evidence.json | REPORT | json | True | False | KEEP |
+| report/pt6-v6/task-evidence.json | REPORT | json | True | False | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.json | REPORT | json | True | False | KEEP |
 | report/repository/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |

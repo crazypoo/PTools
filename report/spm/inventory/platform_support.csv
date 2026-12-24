@@ -9,9 +9,6 @@ PTLocationPermission,PTLocationPermission,"{""library"": [""automatic""]}",ios;m
 PTMediaPermission,PTMediaPermission,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PTMicPermission,PTMicPermission,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PTModelBenchmark,PTModelBenchmark,"{""executable"": null}",ios;macos;tvos;watchos;visionos,yes
-PTModelLegacyKakaJSONFixture,PTModelLegacyKakaJSONFixture,"{""executable"": null}",ios;macos;tvos;watchos;visionos,yes
-PTModelLegacySmartCodableFixture,PTModelLegacySmartCodableFixture,"{""executable"": null}",ios;macos;tvos;watchos;visionos,yes
-PTModelMixedLegacyFixture,PTModelMixedLegacyFixture,"{""executable"": null}",ios;macos;tvos;watchos;visionos,yes
 PTModelOnlyFixture,PTModelOnlyFixture,"{""executable"": null}",ios;macos;tvos;watchos;visionos,yes
 PTMotionPermission,PTMotionPermission,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PTNotificationPermission,PTNotificationPermission,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
@@ -65,11 +62,8 @@ PToolsMapCore,PToolsMapCore,"{""library"": [""automatic""]}",ios;macos;tvos;watc
 PToolsModel,PToolsModel,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsModelCombine,PToolsModelCombine,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsModelCore,PToolsModelCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
-PToolsModelLegacyKakaJSON,PToolsModelLegacyKakaJSON,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
-PToolsModelLegacySmartCodable,PToolsModelLegacySmartCodable,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsModelUIKit,PToolsModelUIKit,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsNetworkCore,PToolsNetworkCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
-PToolsNetworkLegacyAdapters,PToolsNetworkLegacyAdapters,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsNetworkModelCore,PToolsNetworkModelCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsNotifications,PToolsNotifications,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsObservability,PToolsObservability,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes

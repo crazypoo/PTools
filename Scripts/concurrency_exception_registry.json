@@ -666,6 +666,17 @@
       "owner": "Security",
       "replacementPlan": "Remove the injectable store when security tests can use a target-local dependency provider without shared mutation.",
       "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "symbol": "PTMediaBrowserController",
+      "category": "MAIN_ACTOR_ONLY",
+      "systemType": "UIKit, debug UI, lifecycle, metric or proxy object",
+      "reason": "The media browser is a MainActor-bound UIKit controller and only retains the unchecked conformance for legacy @Sendable callback slots.",
+      "protection": "Creation, mutation and callbacks are confined to MainActor; background work returns values only.",
+      "owner": "MediaViewer",
+      "replacementPlan": "Migrate the remaining callback slots to actor-aware signatures and remove the compatibility conformance in a later 6.x maintenance release.",
+      "removeIn": "6.1.0"
     }
   ]
 }

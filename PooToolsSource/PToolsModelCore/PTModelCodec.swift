@@ -1,9 +1,9 @@
 //
 //  PTModelCodec.swift
 //
-// English: Codable-compatible model conversion without SmartCodable or KakaJSON dependencies.
-// Español: Conversión compatible con Codable sin dependencias de SmartCodable ni KakaJSON.
-// 中文：不依赖 SmartCodable 和 KakaJSON 的 Codable 兼容模型转换。
+// English: Codable-compatible model conversion without third-party codec dependencies.
+// Español: Conversión compatible con Codable sin dependencias de codecs de terceros.
+// 中文：不依赖第三方 codec 的 Codable 兼容模型转换。
 //
 
 import Foundation

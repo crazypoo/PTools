@@ -28,9 +28,9 @@ Network / Media / Navigation / Permission / Feature modules
 Debug / PTInstruments adapters and Example host
 ```
 
-`PooTools.podspec` 的 `default_subspec` 是 `Core`。SwiftPM 通过 `PToolsCore`、
-`PToolsUIFoundation`、`PToolsPermissionCore` 和 `PToolsPermissionUI` 提供分层 target，
-`ptools` 继续作为兼容 umbrella；CocoaPods 和 Xcode 保留公开 source membership。
+6.0.0 的 active 分发是 SwiftPM。SwiftPM 通过 `PToolsCore`、`PToolsUIFoundation`、
+`PToolsPermissionCore` 和 `PToolsPermissionUI` 提供分层 target；consumer 必须直接声明实际使用的
+product。历史 CocoaPods source membership 只用于 5.x 追溯，不属于当前 release contract。
 
 ## 3. Dependency Direction
 
@@ -52,7 +52,7 @@ Core 的长期 canonical 入口包括：
 | 视频缩略图 | `PTVideoThumbnailService` | `AVAsset`、FileManager 旧方法转发 |
 | 媒体保存 | `PTMediaSaveService` | UIImage、PHPhotoLibrary 和管理器入口转发 |
 | 空状态 | `PTUnavailableManager.render` | Base 和 Collection 只做适配 |
-| 网络请求 | Network request context / executor | Any、KakaJSON、callback 保留在兼容层 |
+| 网络请求 | `PTNetworkRequest` / `PTNetworkExecutor` / typed decoder | 6.0.0 不发布第三方 codec 或 legacy adapter |
 | 列表身份 | 稳定存储的 `PTDiffableModel.diffId` | 旧模型协议不再生成随机 ID |
 
 ## 5. Permission Boundary

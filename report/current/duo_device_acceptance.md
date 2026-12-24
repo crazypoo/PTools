@@ -3,12 +3,12 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Source revision: 402216bd4881cb54a662143977c464064c604b92
 Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
 Generator version: 1
 Generator: manual Duo validation record maintained with the repository gates
-Generated at: 2026-12-23T14:38:37Z
+Generated at: 2026-12-24T08:39:02Z
 -->
 
 # iPhone Duo 设备验收记录 / Aceptación de dispositivo / Device acceptance

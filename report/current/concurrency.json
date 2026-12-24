@@ -2,13 +2,12 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
-  "generated_at": "2026-12-24T05:45:05Z",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "generated_at": "2026-12-24T08:39:02Z",
   "counts": {
     "main_queue_async": 24,
     "task_detached": 42,
-    "unchecked_sendable": 60,
-    "nonisolated_unsafe": 1
+    "unchecked_sendable": 62
   },
   "locations": [
     {
@@ -278,13 +277,13 @@
     {
       "rule": "task_detached",
       "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
-      "line": 193,
+      "line": 194,
       "text": "let records = await Task.detached(priority: .utility) {"
     },
     {
       "rule": "task_detached",
       "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
-      "line": 205,
+      "line": 206,
       "text": "let records = await Task.detached(priority: .utility) {"
     },
     {
@@ -302,13 +301,13 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 312,
+      "line": 306,
       "text": "DispatchQueue.main.async { self.updateIndicators() }"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 498,
+      "line": 492,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in"
     },
     {
@@ -402,6 +401,12 @@
       "text": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {"
     },
     {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "line": 26,
+      "text": "public class PTMediaBrowserController: PTBaseViewController, @unchecked Sendable {"
+    },
+    {
       "rule": "task_detached",
       "path": "PooToolsSource/MessageKit/PTChatFileCell.swift",
       "line": 41,
@@ -452,7 +457,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 150,
+      "line": 153,
       "text": "public final class Network: @unchecked Sendable {"
     },
     {
@@ -638,7 +643,7 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 424,
+      "line": 430,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: workItem)"
     },
     {
@@ -678,10 +683,10 @@
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in"
     },
     {
-      "rule": "nonisolated_unsafe",
+      "rule": "unchecked_sendable",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 149,
-      "text": "nonisolated(unsafe) static var keychainClient: any PTSecurityKeychainClient = PTSecuritySystemKeychainClient()"
+      "line": 78,
+      "text": "internal final class PTSecurityKeychainClientStore: @unchecked Sendable, PTSecurityKeychainClient {"
     },
     {
       "rule": "unchecked_sendable",
@@ -773,5 +778,13 @@
       "line": 175,
       "text": "private struct PTVisionCGImageBox: @unchecked Sendable {"
     }
-  ]
+  ],
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T08:39:02Z",
+  "repository": "crazypoo/PTools",
+  "branch": "master",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+  "sourceVersion": "6.0.0",
+  "generatorVersion": "Scripts/report_concurrency.rb",
+  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
 }

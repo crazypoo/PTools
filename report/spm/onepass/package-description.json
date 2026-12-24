@@ -32,29 +32,6 @@
       "url" : "https://github.com/onevcat/Kingfisher.git"
     },
     {
-      "identity" : "smartcodable",
-      "requirement" : {
-        "range" : [
-          {
-            "lower_bound" : "4.0.0",
-            "upper_bound" : "5.0.0"
-          }
-        ]
-      },
-      "type" : "sourceControl",
-      "url" : "https://github.com/iAmMccc/SmartCodable.git"
-    },
-    {
-      "identity" : "kakajson",
-      "requirement" : {
-        "exact" : [
-          "1.1.2"
-        ]
-      },
-      "type" : "sourceControl",
-      "url" : "https://github.com/kakaopensource/KakaJSON.git"
-    },
-    {
       "identity" : "lottie-ios",
       "requirement" : {
         "range" : [
@@ -300,28 +277,6 @@
       }
     },
     {
-      "name" : "PToolsModelLegacySmartCodable",
-      "targets" : [
-        "PToolsModelLegacySmartCodable"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PToolsModelLegacyKakaJSON",
-      "targets" : [
-        "PToolsModelLegacyKakaJSON"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
       "name" : "PToolsNetworkModelCore",
       "targets" : [
         "PToolsNetworkModelCore"
@@ -336,17 +291,6 @@
       "name" : "PToolsNetworkCore",
       "targets" : [
         "PToolsNetworkCore"
-      ],
-      "type" : {
-        "library" : [
-          "automatic"
-        ]
-      }
-    },
-    {
-      "name" : "PToolsNetworkLegacyAdapters",
-      "targets" : [
-        "PToolsNetworkLegacyAdapters"
       ],
       "type" : {
         "library" : [
@@ -402,33 +346,6 @@
       "name" : "PTModelBenchmark",
       "targets" : [
         "PTModelBenchmark"
-      ],
-      "type" : {
-        "executable" : null
-      }
-    },
-    {
-      "name" : "PTModelLegacySmartCodableFixture",
-      "targets" : [
-        "PTModelLegacySmartCodableFixture"
-      ],
-      "type" : {
-        "executable" : null
-      }
-    },
-    {
-      "name" : "PTModelLegacyKakaJSONFixture",
-      "targets" : [
-        "PTModelLegacyKakaJSONFixture"
-      ],
-      "type" : {
-        "executable" : null
-      }
-    },
-    {
-      "name" : "PTModelMixedLegacyFixture",
-      "targets" : [
-        "PTModelMixedLegacyFixture"
       ],
       "type" : {
         "executable" : null
@@ -6109,7 +6026,6 @@
       "path" : "PooToolsSource",
       "product_memberships" : [
         "PToolsNetworkModelCore",
-        "PToolsNetworkLegacyAdapters",
         "PToolsRealtime",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
@@ -6178,24 +6094,6 @@
       "target_dependencies" : [
         "PToolsCore",
         "PToolsModelCore"
-      ],
-      "type" : "library"
-    },
-    {
-      "c99name" : "PToolsNetworkLegacyAdapters",
-      "module_type" : "SwiftTarget",
-      "name" : "PToolsNetworkLegacyAdapters",
-      "path" : "PooToolsSource/NetWork",
-      "product_memberships" : [
-        "PToolsNetworkLegacyAdapters"
-      ],
-      "sources" : [
-        "PTNetworkLegacyAdapters.swift"
-      ],
-      "target_dependencies" : [
-        "PToolsNetworkModelCore",
-        "PToolsModelLegacySmartCodable",
-        "PToolsModelLegacyKakaJSON"
       ],
       "type" : "library"
     },
@@ -6300,44 +6198,6 @@
       "type" : "macro"
     },
     {
-      "c99name" : "PToolsModelLegacySmartCodable",
-      "module_type" : "SwiftTarget",
-      "name" : "PToolsModelLegacySmartCodable",
-      "path" : "PooToolsSource/PToolsModelLegacySmartCodable",
-      "product_dependencies" : [
-        "SmartCodable"
-      ],
-      "product_memberships" : [
-        "PToolsModelLegacySmartCodable",
-        "PToolsNetworkLegacyAdapters",
-        "PTModelLegacySmartCodableFixture",
-        "PTModelMixedLegacyFixture"
-      ],
-      "sources" : [
-        "PTLegacySmartCodableAdapter.swift"
-      ],
-      "type" : "library"
-    },
-    {
-      "c99name" : "PToolsModelLegacyKakaJSON",
-      "module_type" : "SwiftTarget",
-      "name" : "PToolsModelLegacyKakaJSON",
-      "path" : "PooToolsSource/PToolsModelLegacyKakaJSON",
-      "product_dependencies" : [
-        "KakaJSON"
-      ],
-      "product_memberships" : [
-        "PToolsModelLegacyKakaJSON",
-        "PToolsNetworkLegacyAdapters",
-        "PTModelLegacyKakaJSONFixture",
-        "PTModelMixedLegacyFixture"
-      ],
-      "sources" : [
-        "PTLegacyKakaJSONAdapter.swift"
-      ],
-      "type" : "library"
-    },
-    {
       "c99name" : "PToolsModelCore",
       "module_type" : "SwiftTarget",
       "name" : "PToolsModelCore",
@@ -6346,7 +6206,6 @@
         "PToolsModelCore",
         "PToolsModel",
         "PToolsNetworkModelCore",
-        "PToolsNetworkLegacyAdapters",
         "PToolsModelUIKit",
         "PTModelBenchmark",
         "PTModelOnlyFixture",
@@ -7948,7 +7807,6 @@
         "PToolsCore",
         "PToolsAcknowledgements",
         "PToolsNetworkModelCore",
-        "PToolsNetworkLegacyAdapters",
         "PToolsStorage",
         "PToolsTheme",
         "PToolsAccessibility",
@@ -8892,61 +8750,6 @@
       ],
       "target_dependencies" : [
         "PToolsModel"
-      ],
-      "type" : "executable"
-    },
-    {
-      "c99name" : "PTModelMixedLegacyFixture",
-      "module_type" : "SwiftTarget",
-      "name" : "PTModelMixedLegacyFixture",
-      "path" : "Fixtures/PTModelConsumers/MixedLegacyApp",
-      "product_memberships" : [
-        "PTModelMixedLegacyFixture"
-      ],
-      "sources" : [
-        "main.swift"
-      ],
-      "target_dependencies" : [
-        "PToolsModelLegacySmartCodable",
-        "PToolsModelLegacyKakaJSON"
-      ],
-      "type" : "executable"
-    },
-    {
-      "c99name" : "PTModelLegacySmartCodableFixture",
-      "module_type" : "SwiftTarget",
-      "name" : "PTModelLegacySmartCodableFixture",
-      "path" : "Fixtures/PTModelConsumers/SmartCodableLegacyApp",
-      "product_dependencies" : [
-        "SmartCodable"
-      ],
-      "product_memberships" : [
-        "PTModelLegacySmartCodableFixture"
-      ],
-      "sources" : [
-        "main.swift"
-      ],
-      "target_dependencies" : [
-        "PToolsModelLegacySmartCodable"
-      ],
-      "type" : "executable"
-    },
-    {
-      "c99name" : "PTModelLegacyKakaJSONFixture",
-      "module_type" : "SwiftTarget",
-      "name" : "PTModelLegacyKakaJSONFixture",
-      "path" : "Fixtures/PTModelConsumers/KakaJSONLegacyApp",
-      "product_dependencies" : [
-        "KakaJSON"
-      ],
-      "product_memberships" : [
-        "PTModelLegacyKakaJSONFixture"
-      ],
-      "sources" : [
-        "main.swift"
-      ],
-      "target_dependencies" : [
-        "PToolsModelLegacyKakaJSON"
       ],
       "type" : "executable"
     },

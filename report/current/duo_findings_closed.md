@@ -3,17 +3,18 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Source revision: 402216bd4881cb54a662143977c464064c604b92
 Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
 Generator version: 1
-Generator: current-report-normalizer
-Generated at: 2026-12-23T14:38:37Z
+Generator: Scripts/audit_duo_uikit_coverage.py
+Generated at: 2026-12-24T08:39:02Z
 -->
-Source revision: be6cf4b34b62ce2c36f7639993c3eac176fd9ecb
-Generated at: 2026-10-24T11:12:53.132022+00:00
+Generator: Scripts/audit_duo_uikit_coverage.py
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T08:30:04.648590+00:00
 Audit rule version: 5.69.0-duo-2026-10-24-r4
-Source manifest hash: 94c1e59b766ece9262682fde24122d12c890cba2c87e2cf367c113fc1db6bb39
+Source manifest hash: 50e3963653fc1d3f39c92d670e1192c4a37a80bec38e3df57a9e669832463389
 
 # iPhone Duo Findings Closure / Hallazgos / 审计项闭环
 
@@ -29,7 +30,7 @@ Source manifest hash: 94c1e59b766ece9262682fde24122d12c890cba2c87e2cf367c113fc1d
 | `DUO-N02` | `PooToolsSource/PhotoPicker/PTMediaLibViewController.swift` | `fixed` | `pass_static` | `pending_device` | fakeNav 使用真实 pullbar frame、本地 safe area 和幂等 inset 更新 |
 | `DUO-N03` | `PooToolsSource/Base/PTBaseWebViewController.swift` | `fixed` | `pass_static` | `pending_device` | WebView top constraint 使用实测局部导航边界 |
 | `DUO-N04` | `PooToolsSource/MediaViewer/PTMediaBrowserCell.swift` | `fixed` | `pass_static` | `pending_device` | 零尺寸时延后解码而不是读取主屏 |
-| `DUO-N05` | `PooToolsSource/LocalConsole/LocalConsole.swift` | `fixed` | `pass_static` | `pending_device` | 控制台方向和起始位置使用宿主 bounds |
+| `DUO-N05` | `PooToolsSource/LocalConsole/LocalConsole.swift` | `needs-review` | `needs-review` | `pending_device` | 控制台方向和起始位置使用宿主 bounds; missing: windowsBySceneID |
 | `DUO-N06` | `PooToolsSource/Inspector/ViewHierarchyRoot.swift` | `fixed` | `pass_static` | `pending_device` | Inspector 根节点跟随被检查 Window |
 | `DUO-N07` | `PooToolsSource/QRCodeScan/PTScanQRController.swift` | `fixed` | `pass_static` | `pending_device` | 扫码控件使用宿主 safe area |
 | `DUO-N08` | `PooToolsSource/DebugNetwork/PTNetworkWatcherViewController.swift` | `fixed` | `pass_static` | `pending_device` | Debug overlay 使用当前控制器宿主 |

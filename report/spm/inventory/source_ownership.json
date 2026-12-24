@@ -4,17 +4,8 @@
     "Benchmarks/PTModel/Runner/main.swift": [
       "PTModelBenchmark"
     ],
-    "Fixtures/PTModelConsumers/KakaJSONLegacyApp/main.swift": [
-      "PTModelLegacyKakaJSONFixture"
-    ],
-    "Fixtures/PTModelConsumers/MixedLegacyApp/main.swift": [
-      "PTModelMixedLegacyFixture"
-    ],
     "Fixtures/PTModelConsumers/PTModelOnlyApp/main.swift": [
       "PTModelOnlyFixture"
-    ],
-    "Fixtures/PTModelConsumers/SmartCodableLegacyApp/main.swift": [
-      "PTModelLegacySmartCodableFixture"
     ],
     "PToolsModelMacros/PTModelMacros.swift": [
       "PToolsModelMacroPlugin"
@@ -2662,9 +2653,6 @@
     "PooToolsSource/NetWork/PTNetworkArchitecture.swift": [
       "PooToolsNetwork"
     ],
-    "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift": [
-      "PToolsNetworkLegacyAdapters"
-    ],
     "PooToolsSource/NetWork/PTNetworkModelBridge.swift": [
       "PToolsNetworkModelCore"
     ],
@@ -3606,12 +3594,6 @@
     ],
     "PooToolsSource/PToolsModelCore/PTStaticJSONWriter.swift": [
       "PToolsModelCore"
-    ],
-    "PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJSONAdapter.swift": [
-      "PToolsModelLegacyKakaJSON"
-    ],
-    "PooToolsSource/PToolsModelLegacySmartCodable/PTLegacySmartCodableAdapter.swift": [
-      "PToolsModelLegacySmartCodable"
     ],
     "PooToolsSource/PToolsModelUIKit/PTModelUIKit.swift": [
       "PToolsModelUIKit"
@@ -4631,5 +4613,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1543
+  "source_count": 1537
 }

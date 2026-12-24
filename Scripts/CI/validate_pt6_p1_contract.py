@@ -28,8 +28,8 @@ def main() -> int:
         failures.append(f"VERSION changed unexpectedly: {version}")
     if "PToolsSecurityCore" not in package:
         failures.append("PToolsSecurityCore is missing from Package.swift")
-    if "PTNetworkLegacyAdapters.swift" not in package:
-        failures.append("PTNetworkLegacyAdapters.swift is not registered")
+    if "PTNetworkLegacyAdapters" in package or (ROOT / "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift").exists():
+        failures.append("retired PTNetworkLegacyAdapters boundary remains")
     if re.search(r'name: "PToolsNetworkModelCore"[\s\S]{0,260}PToolsModelLegacy', package):
         failures.append("PToolsNetworkModelCore still depends on a legacy model adapter")
     for pod in ("FLEX", "InAppViewDebugger", "LookinServer"):
@@ -38,7 +38,7 @@ def main() -> int:
 
     required = (
         "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
-        "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
         "docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md",
         "docs/PT6/PT6_P1_001_060_IMPLEMENTATION_STATUS.md",
         "Data/pt6-p1-status.json",
@@ -74,7 +74,7 @@ def main() -> int:
             print(f"FAIL [PT6_P1_CONTRACT] {failure}", file=sys.stderr)
         return 1
 
-    print("PASS [PT6_P1_CONTRACT] version=6.0.0 typed-network-core=isolated photo-picker=instance-scoped security=shared-query-core debug-pods=Debug-only")
+    print("PASS [PT6_P1_CONTRACT] version=6.0.0 typed-network-core=isolated legacy-network-adapters=removed photo-picker=instance-scoped security=shared-query-core debug-pods=Debug-only")
     print("NOTE: simulator, Archive, permission prompts and real-device validation remain with Jax")
     return 0
 

@@ -15,7 +15,7 @@ version="$(tr -d '[:space:]' < VERSION)"
   exit 1
 }
 
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --check
 
 required_files=(
   docs/_meta/modules.yml

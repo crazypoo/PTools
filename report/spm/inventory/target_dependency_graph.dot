@@ -10,10 +10,6 @@ digraph PToolsSwiftPM {
   "PTMediaPermission" -> "PToolsPermissionCore";
   "PTMicPermission" -> "PToolsPermissionCore";
   "PTModelBenchmark" -> "PToolsModel";
-  "PTModelLegacyKakaJSONFixture" -> "PToolsModelLegacyKakaJSON";
-  "PTModelLegacySmartCodableFixture" -> "PToolsModelLegacySmartCodable";
-  "PTModelMixedLegacyFixture" -> "PToolsModelLegacyKakaJSON";
-  "PTModelMixedLegacyFixture" -> "PToolsModelLegacySmartCodable";
   "PTModelOnlyFixture" -> "PToolsModel";
   "PTMotionPermission" -> "PToolsPermissionCore";
   "PTNotificationPermission" -> "PToolsPermissionCore";
@@ -150,8 +146,6 @@ digraph PToolsSwiftPM {
   "PToolsModel" -> "PToolsModelMacroPlugin";
   "PToolsModelCombine";
   "PToolsModelCore";
-  "PToolsModelLegacyKakaJSON";
-  "PToolsModelLegacySmartCodable";
   "PToolsModelMacroPlugin";
   "PToolsModelTests" -> "PToolsModel";
   "PToolsModelTests" -> "PToolsModelCore";
@@ -160,9 +154,6 @@ digraph PToolsSwiftPM {
   "PToolsNavigationTests" -> "PooToolsSplitView";
   "PToolsNavigationTests" -> "ptools";
   "PToolsNetworkCore";
-  "PToolsNetworkLegacyAdapters" -> "PToolsModelLegacyKakaJSON";
-  "PToolsNetworkLegacyAdapters" -> "PToolsModelLegacySmartCodable";
-  "PToolsNetworkLegacyAdapters" -> "PToolsNetworkModelCore";
   "PToolsNetworkModelCore" -> "PToolsCore";
   "PToolsNetworkModelCore" -> "PToolsModelCore";
   "PToolsNetworkRuntimeTests" -> "PToolsCore";

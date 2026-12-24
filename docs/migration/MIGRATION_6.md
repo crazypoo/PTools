@@ -3,8 +3,8 @@
 本文只覆盖 `PooTools.podspec` `default_subspec` 声明的 Core 及其直接扩展边界。目标平台为
 iOS 17+，语言模式为 Swift 6+。
 
-> **6.0.0 当前状态**：V3 收口已完成。PTools 自有 deprecated/renamed 公开入口、兼容 wrapper、
-> 旧网络拼写、旧 DataEncrypt 入口和 PTools CocoaPods 分发入口均已移除；新代码必须直接使用
+> **6.0.0 当前状态**：V6 收口已完成。PTools 自有 deprecated/renamed 公开入口、兼容 wrapper、
+> 旧网络拼写、旧 DataEncrypt 入口、SmartCodable/KakaJSON adapter 和 PTools CocoaPods 分发入口均已移除；新代码必须直接使用
 > 当前 SwiftPM manifest 中的 canonical product/module。本文中描述 5.x 保留入口的段落是历史迁移背景，
 > 不能作为 6.0.0 的可用 API 清单。
 
@@ -72,7 +72,7 @@ CocoaPods 兼容维护线，旧宿主可在维护分支或正式 tag 上继续�
 - 跨 actor 只传 `Data`、`URL`、字符串、数字、枚举和不可变快照。
 - PhotoKit、AVFoundation、CoreNFC 等系统对象只通过窄范围包装器跨边界。
 - `@unchecked Sendable` 必须登记在 `Scripts/unchecked_sendable_allowlist.txt`；业务模型不得新增。
-- 6.0 新代码不得使用 Network 的 `Any`、KakaJSON 或 callback 入口；若旧宿主仍需维持行为，只能显式选择 optional legacy adapter product，不能进入新的并发执行器。
+- 6.0 新代码不得使用 Network 的 `Any`、第三方 model codec 或旧 callback facade；旧宿主必须迁移到 typed Codable/PTModel response path，不能重新引入 legacy adapter product。
 
 ## 4. Network
 

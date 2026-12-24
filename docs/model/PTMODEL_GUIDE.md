@@ -1,8 +1,8 @@
-# PTModel 5.58.0 使用指南
+# PTModel 6.0.0 使用指南
 
-> 5.60 Quick Start、CocoaPods Static Schema 和 legacy 迁移示例分别见 [`PTMODEL_NETWORK_QUICKSTART_5_60.md`](PTMODEL_NETWORK_QUICKSTART_5_60.md) 与 [`PTMODEL_LEGACY_CODABLE_COCOAPODS_5_60.md`](PTMODEL_LEGACY_CODABLE_COCOAPODS_5_60.md)。
+> 当前 6.0.0 的迁移入口见 [`PT6_V6_MIGRATION_GUIDE.md`](../PT6/PT6_V6_MIGRATION_GUIDE.md)；5.x Quick Start 和旧模型文档只保留为历史背景。
 
-## 5.60 Annotation map
+## 6.0 Annotation map
 
 | 场景 | API | 说明 |
 | --- | --- | --- |
@@ -24,10 +24,9 @@
 
 ## 目标
 
-`PToolsModelCore` 是 iOS 17+ / Swift 6 的 Foundation-only 模型边界。它不依赖
-SmartCodable、KakaJSON、UIKit 或运行时反射，现阶段与旧 Core 并存，方便逐步迁移。
-SwiftPM 用户还可以通过 `PToolsModel` 使用 `@PTModel` / `@PTSubclass`；CocoaPods
-使用 `ModelCore` 时采用同一套手写 `PTModelSchema`，不把 SwiftSyntax 带入业务 target。
+`PToolsModelCore` 是 iOS 17+ / Swift 6 的 Foundation-only 模型边界，不依赖第三方 model codec、
+UIKit 或运行时反射。SwiftPM 用户还可以通过 `PToolsModel` 使用 `@PTModel` / `@PTSubclass`；
+手写 `PTModelSchema` 与普通 `Codable` 模型共用同一套 canonical value boundary。
 
 ## 一行式转换
 
@@ -223,8 +222,8 @@ let recovery = PTFieldRecovery<Int>(
 ```
 
 `PTDecodeTrace` 记录 missing、null、invalid、default 和 ignored 决策；需要长期保存时可以
-使用 actor-backed `PTModelDiagnosticStore`。Core 不接收 UIKit、Combine 或第三方 model
-codec；SmartCodable、KakaJSON 只通过显式 Legacy adapter 产品接入。
+使用 actor-backed `PTModelDiagnosticStore`。Core 不接收 UIKit、Combine 或第三方 model codec；
+6.0.0 不再发布 SmartCodable、KakaJSON 或对应 Legacy adapter 产品。
 
 ### Network 类型化响应
 
@@ -238,9 +237,10 @@ let (_, user) = try await PTNetworkExecutor.shared.execute(
 )
 ```
 
-`PTNetworkResponsePayload` 同时提供 `data`、`metadata`、`url` 和懒加载的 `string` / `utf8String`。旧 callback、SmartCodable 和 KakaJSON 入口不在本轮删除。
+`PTNetworkResponsePayload` 同时提供 `data`、`metadata`、`url` 和懒加载的 `string` / `utf8String`。
+6.0.0 的新请求只使用 typed `PTNetworkResponseDecoder`；旧 callback 或第三方 codec 代码必须在宿主侧迁移。
 
-5.60.0 的完整实战入口见 [PTModel + Network Quick Start](PTMODEL_NETWORK_QUICKSTART_5_60.md)。普通 Nested Model、Response Envelope 和 JSON Stringified Model 的区别见
+历史 5.60.0 实战入口见 [PTModel + Network Quick Start](PTMODEL_NETWORK_QUICKSTART_5_60.md)。普通 Nested Model、Response Envelope 和 JSON Stringified Model 的区别见
 [Nested JSON 语义](PTMODEL_NETWORK_NESTED_JSON_5_60.md)。
 
 包装响应不自动猜测 `data`、`result` 或 `payload`，请显式传入 `modelPath`：
@@ -281,11 +281,9 @@ let user = try decoder.decode(User.self, from: data)
 
 ## 迁移边界
 
-5.58.0 不修改 `PTBaseModel`、Network 旧入口或 SmartCodable/KakaJSON 依赖。新代码可先依赖
-`PToolsModelCore`，确认行为后再迁移业务模型；旧模型继续通过原有 Core 路径运行。
-Network 的 `PTNetworkResponseDecoder` 继续提供 `Sendable` 泛型路径；
-`PTNetworkLegacyResponseDecoder` 明确标记为 MainActor 兼容层，让旧的引用模型不跨
-transport actor 传播。
+6.0.0 不再为 SmartCodable、KakaJSON 或 Network legacy facade 提供发布产品。新代码直接依赖
+`PToolsModelCore`/`PToolsModel` 和 `PToolsNetworkModelCore`/`PooToolsNetwork`；模型、decoder、
+encoder 和 response payload 通过 typed value boundary 跨 actor。
 
 ## 基准与迁移清单
 
@@ -293,7 +291,6 @@ transport actor 传播。
 JSON 编码/解码指标。`Scripts/PTModel/benchmark_models.swift` 是同一 runner 的
 Swift 脚本入口，不维护第二套基准实现。
 
-`Scripts/PTModel/migrate_smartcodable.swift` 和
-`Scripts/PTModel/migrate_kakajson.swift` 只生成文件、行号和匹配类型的 JSON 清单，
-不会自动改写源码。审阅清单后，将调用方迁移到 `PToolsModelCore`/`PToolsModel`，
-或明确登记为 legacy adapter，再重新运行清单。
+旧 codec migration script 已从 6.0.0 active toolchain 退役。需要迁移时使用
+[`PT6_V6_MIGRATION_GUIDE.md`](../PT6/PT6_V6_MIGRATION_GUIDE.md) 的人工检查清单，并以
+[`PT6_V6_RETIREMENT_MAP.md`](../PT6/PT6_V6_RETIREMENT_MAP.md) 的 canonical replacement 为准。

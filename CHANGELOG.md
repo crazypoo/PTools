@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `6.0.0`：开始执行 PT6-P0-001～040 发布收尾；补齐基线 digest、大小写文档门禁、PooToolsNetwork consumer 契约、Demo 直接依赖审计、PTSecurity 策略冲突测试和证据驱动状态台账。独立 consumer/build、Archive、真机和正式 tag 仍由 Jax 决定，`not_run`/`blocked` 不会被当作通过。
+- `6.0.0`：PT6-V6-001～088 收口原生 `Codable/PTModel`、typed Network facade、Demo、SwiftPM consumer、模块文档和 release evidence。SmartCodable、KakaJSON、Network legacy adapters 与旧 fixture 已从 active manifest 移除；独立 consumer/build、Archive、真机和正式 tag 仍由 Jax 决定，`not_run`/`blocked` 不会被当作通过。
 
 - `6.0.0-dev`：PT6-CLOSE 正在收口 SwiftPM-only 主线；PTools Podspec、PTools CocoaPods 声明和 CocoaPods 专用构建门禁不再作为当前交付入口。Demo 仍可使用其余第三方 Pods。
 
@@ -418,7 +418,7 @@
 
 ## 5.56.1 — 2026-09-28
 
-- 建立 `Scripts/docs/audit_docs.py` 统一盘点文档、模块、脚本、JSON/YAML 数据资产和测试 target。
+- 建立 `Scripts/Docs/audit_docs.py` 统一盘点文档、模块、脚本、JSON/YAML 数据资产和测试 target。
 - 新增 canonical module/script/data/test registry、三语文档索引、模块使用指南和生成报告，来源对齐 `Package.swift` 与 `PooTools.podspec`。
 - 增加 ACTIVE / ARCHIVED / GENERATED / DELETED 生命周期规则、术语表、provenance、测试执行分层和 GitHub Governance workflow。
 - 版本事实推进到 `5.56.1`；不复制历史计划，不修改第三方源码，正式 tag 仍需完成完整宿主与真机验收。

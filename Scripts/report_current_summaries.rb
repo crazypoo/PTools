@@ -33,9 +33,7 @@ def write_markdown(path, generator, source_revision, generated_at, lines)
 end
 
 spm_path = File.join(current_dir, "spm_dependency_graph.json")
-pods_path = File.join(current_dir, "cocoapods_subspec_graph.json")
 spm = JSON.parse(File.read(spm_path))
-pods = JSON.parse(File.read(pods_path))
 
 write_markdown(
   File.join(current_dir, "dependency_graph.md"),
@@ -45,18 +43,16 @@ write_markdown(
   [
     "# PTools 当前依赖图",
     "",
-    "本报告合并当前 SwiftPM target 图和 CocoaPods subspec 图；详细机器数据保留在同目录的 JSON 报告。",
+    "本报告只合并当前 SwiftPM target/product 图；5.x CocoaPods parity 资料属于 historical report。",
     "",
     "- SwiftPM target 数量：`#{spm.fetch("targets").length}`",
     "- SwiftPM product 数量：`#{spm.fetch("products").length}`",
-    "- CocoaPods subspec 数量：`#{pods.fetch("subspec_count")}`",
-    "- CocoaPods 默认 subspec：`#{pods.fetch("default_subspec")}`",
-    "- 当前 podspec 版本：`#{pods.fetch("version")}`",
+    "- Active distribution：`SwiftPM-only`",
     "",
     "## 机器报告",
     "",
     "- [`spm_dependency_graph.json`](spm_dependency_graph.json)",
-    "- [`cocoapods_subspec_graph.json`](cocoapods_subspec_graph.json)",
+    "- [`module_parity.md`](module_parity.md)",
     "- [`module_parity.md`](module_parity.md)",
     "- [`dependency_direction.md`](dependency_direction.md)"
   ]
@@ -65,10 +61,6 @@ write_markdown(
 debug_targets = spm.fetch("targets").select do |target|
   target.fetch("name").match?(/Debug|Instrument|Console|Inspector/i)
 end
-debug_subspecs = pods.fetch("subspecs").select do |subspec|
-  subspec.fetch("short_name").match?(/DEBUG|Instrument|Console|Inspector/i)
-end
-
 write_markdown(
   File.join(current_dir, "debug_dependency_graph.md"),
   "Scripts/report_current_summaries.rb",
@@ -77,7 +69,7 @@ write_markdown(
   [
     "# PTools 当前 Debug 依赖图",
     "",
-    "本报告从当前 manifest 和 podspec 过滤 Debug、Console、Inspector、Instrument 相关节点；它不复用旧 milestone 的静态数字。",
+    "本报告从当前 SwiftPM manifest 过滤 Debug、Console、Inspector、Instrument 相关节点；它不复用旧 milestone 的静态数字。",
     "",
     "## SwiftPM",
     "",
@@ -88,16 +80,6 @@ write_markdown(
       "| `#{target.fetch("name")}` | `#{target["path"] || "—"}` | #{dependencies.empty? ? "—" : dependencies} |"
     end,
     ("| None | — | — |" if debug_targets.empty?),
-    "",
-    "## CocoaPods",
-    "",
-    "| Subspec | Local dependencies |",
-    "| --- | --- |",
-    *debug_subspecs.map do |subspec|
-      dependencies = subspec.fetch("local_dependencies", []).map { |name| "`#{name}`" }.join(", ")
-      "| `#{subspec.fetch("short_name")}` | #{dependencies.empty? ? "—" : dependencies} |"
-    end,
-    ("| None | — |" if debug_subspecs.empty?),
     "",
     "Debug 运行时是否创建窗口、采样器、sink 或 observer，仍需通过真实宿主回归确认。"
   ].compact
@@ -122,7 +104,7 @@ write_markdown(
     "",
     "本报告只记录当前基线和验证边界；静态通过不等于真机或真实宿主通过。",
     "",
-    "- 当前 podspec 版本：`#{version}`",
+    "- 当前版本源：`VERSION=#{version}`",
     "- 最新正式 Git tag：`#{latest_tag || "none"}`",
     "- 当前提交：`#{source_revision}`",
     "- 当前状态：`static_and_build_evidence_required`",
@@ -130,7 +112,6 @@ write_markdown(
     "## 发布前仍需人工确认",
     "",
     "- [ ] PooTools-Example iOS Simulator Debug / Release",
-    "- [ ] CocoaPods Core 与目标 subspec lint",
     "- [ ] 真机多 Scene、权限、媒体和导航回归",
     "- [ ] PTInstruments CPU、内存、FPS、hitch 和长会话基线",
     "- [ ] 至少一个真实宿主项目完成迁移回归",

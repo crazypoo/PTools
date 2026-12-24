@@ -1,4 +1,7 @@
-# PT6-P0-001～040 实施状态
+# PT6-P0-001～040 实施状态（历史）
+
+> 本文件是 P0 历史证据，已由 `PT6-V6-001～088` supersede。当前状态以
+> [`PT6_V6_001_088_IMPLEMENTATION_STATUS.md`](PT6_V6_001_088_IMPLEMENTATION_STATUS.md) 为准。
 
 - 版本：`6.0.0`
 - 生成时间：`2026-12-23T20:07:42+08:00`（Asia/Shanghai）

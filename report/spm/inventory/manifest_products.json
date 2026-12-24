@@ -108,33 +108,6 @@
     }
   },
   {
-    "name": "PTModelLegacyKakaJSONFixture",
-    "targets": [
-      "PTModelLegacyKakaJSONFixture"
-    ],
-    "type": {
-      "executable": null
-    }
-  },
-  {
-    "name": "PTModelLegacySmartCodableFixture",
-    "targets": [
-      "PTModelLegacySmartCodableFixture"
-    ],
-    "type": {
-      "executable": null
-    }
-  },
-  {
-    "name": "PTModelMixedLegacyFixture",
-    "targets": [
-      "PTModelMixedLegacyFixture"
-    ],
-    "type": {
-      "executable": null
-    }
-  },
-  {
     "name": "PTModelOnlyFixture",
     "targets": [
       "PTModelOnlyFixture"
@@ -716,28 +689,6 @@
     }
   },
   {
-    "name": "PToolsModelLegacyKakaJSON",
-    "targets": [
-      "PToolsModelLegacyKakaJSON"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PToolsModelLegacySmartCodable",
-    "targets": [
-      "PToolsModelLegacySmartCodable"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
     "name": "PToolsModelUIKit",
     "targets": [
       "PToolsModelUIKit"
@@ -752,17 +703,6 @@
     "name": "PToolsNetworkCore",
     "targets": [
       "PToolsNetworkCore"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
-    "name": "PToolsNetworkLegacyAdapters",
-    "targets": [
-      "PToolsNetworkLegacyAdapters"
     ],
     "type": {
       "library": [

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EE55BBEF2BD272DB1FD8A293"
+               BlueprintIdentifier = "5D484A665217F5F98E77B45E"
                BuildableName = "SPMConsumer_PToolsAccessibility.app"
                BlueprintName = "SPMConsumer_PToolsAccessibility"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EE55BBEF2BD272DB1FD8A293"
+            BlueprintIdentifier = "5D484A665217F5F98E77B45E"
             BuildableName = "SPMConsumer_PToolsAccessibility.app"
             BlueprintName = "SPMConsumer_PToolsAccessibility"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EE55BBEF2BD272DB1FD8A293"
+            BlueprintIdentifier = "5D484A665217F5F98E77B45E"
             BuildableName = "SPMConsumer_PToolsAccessibility.app"
             BlueprintName = "SPMConsumer_PToolsAccessibility"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EE55BBEF2BD272DB1FD8A293"
+            BlueprintIdentifier = "5D484A665217F5F98E77B45E"
             BuildableName = "SPMConsumer_PToolsAccessibility.app"
             BlueprintName = "SPMConsumer_PToolsAccessibility"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

@@ -68,7 +68,7 @@ python3 Scripts/Example/validate_demo_coverage.py --check
 当前基线的完整文档审计：
 
 ```sh
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --check
 ```
 
 当前结果为 `PASS: documentation governance (281 module entries, 1168 documents)`。本阶段已用 canonical generator 重建 registry、三语模块指南、文档/脚本/数据/测试 inventories，并保留原有模块专属 API 说明，避免生成过程丢失既有迁移事实。

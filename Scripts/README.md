@@ -3,8 +3,8 @@
 The canonical documentation and repository-asset command is:
 
 ```bash
-python3 Scripts/docs/audit_docs.py --write-all
-python3 Scripts/docs/audit_docs.py --check
+python3 Scripts/Docs/audit_docs.py --write-all
+python3 Scripts/Docs/audit_docs.py --check
 ```
 
 Use existing domain validators for domain-specific contracts. Do not create a new version-named validator when the canonical domain validator can evolve. Version-specific migration scripts are exceptions and must be recorded in `docs/_meta/scripts.yml`.

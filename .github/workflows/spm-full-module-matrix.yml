@@ -78,9 +78,9 @@ jobs:
       - name: Validate PT6 consumer release contract
         if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: python3 Scripts/CI/validate_pt6_consumer_release_contract.py
-      - name: Validate PT6 V3 active contract
+      - name: Validate PT6 V6 active contract
         if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
-        run: python3 Scripts/CI/validate_pt6_v3_contract.py
+        run: python3 Scripts/CI/validate_pt6_v6_contract.py
       - name: Validate PT6 API diff contract
         if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: python3 Scripts/CI/validate_pt6_api_diff_contract.py

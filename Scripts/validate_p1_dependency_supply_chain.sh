@@ -13,7 +13,7 @@ if rg -n 'branch:' Package.swift; then
   exit 1
 fi
 
-for required in 'Swift-JWT.git", exact:' 'KakaJSON.git", exact:'; do
+for required in 'Swift-JWT.git", exact:'; do
   rg -n -- "$required" Package.swift >/dev/null || {
     printf 'FAIL: missing reproducible dependency policy for %s\n' "$required" >&2
     exit 1

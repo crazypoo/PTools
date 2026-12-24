@@ -161,9 +161,17 @@ def main() -> int:
     redactor = text(ROOT / "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift") if (ROOT / "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift").is_file() else ""
     if "PTNetworkSensitiveKeyRegistry" not in redactor or "redact" not in redactor.lower():
         failures.append("PTNetworkRedactor does not expose the expected sensitive-key redaction contract")
-    bridge = text(ROOT / "PooToolsSource/PToolsWebBridge/PTWebBridge.swift") if (ROOT / "PooToolsSource/PToolsWebBridge/PTWebBridge.swift").is_file() else ""
-    if "allowedOrigins" not in bridge or "payloadTooLarge" not in bridge:
-        failures.append("PTWebBridge origin and payload limits are not visible to the static gate")
+    bridge_path = ROOT / "PooToolsSource/PToolsWebBridge/PTWebBridge.swift"
+    web_core_path = ROOT / "PooToolsSource/PToolsWebCore/PTWebCore.swift"
+    bridge = text(bridge_path) if bridge_path.is_file() else ""
+    web_core = text(web_core_path) if web_core_path.is_file() else ""
+    # The policy owns the allow-list and byte limit; the bridge must consume the
+    # policy instead of duplicating literals.  Keeping both sides in the gate
+    # prevents a harmless refactor from being mistaken for a security regression.
+    if "allowedOrigins" not in web_core or "maxPayloadBytes" not in web_core:
+        failures.append("PTWebSecurityPolicy origin and payload contracts are missing")
+    if "policy.allows(origin:" not in bridge or "payloadTooLarge" not in bridge:
+        failures.append("PTWebBridge does not enforce the shared origin and payload policy")
 
     hits = secret_hits()
     if hits:

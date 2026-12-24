@@ -1,9 +1,9 @@
 $ ruby Scripts/compare_public_api.rb api-baseline/5.64.4/public_api.json report/current/public_api.json --allow-removals-file=api-baseline/removals_6.0.0-dev.txt
 Public API comparison
   old=8870
-  new=10442
-  added=1780
-  removed=208
+  new=10452
+  added=1806
+  removed=224
 Added declarations:
 + open|func|@discardableResult open func retryResourceLoad() -> Bool
 + open|func|@nonobjc open func didChangeMessageLayout(_ context: PTChatLayoutContext)
@@ -41,6 +41,7 @@ Added declarations:
 + public|actor|PTEventDeduplicator
 + public|actor|PTInMemoryChatMessagePersistence
 + public|actor|PTLeaseCoordinator
++ public|actor|PTNetworkRequestLifecycle
 + public|actor|PTNonIdempotentAdmission
 + public|actor|PTResourceDiagnostics
 + public|actor|PTResourcePressureCoordinator
@@ -189,6 +190,8 @@ Added declarations:
 + public|enum|PTMediaTemporaryFile
 + public|enum|PTMotionDecision
 + public|enum|PTMotionOverride
++ public|enum|PTNetworkAuthRefreshError
++ public|enum|PTNetworkRequestLifecycleError
 + public|enum|PTNetworkTransportError
 + public|enum|PTRefreshTransitionPhase
 + public|enum|PTRepeatingScheduleStrategy
@@ -277,6 +280,7 @@ Added declarations:
 + public|func|public func allows(method: PTWebMethod) -> Bool
 + public|func|public func allows(navigation url: URL) -> Bool
 + public|func|public func allows(origin: String) -> Bool
++ public|func|public func append(contentsOf mutations: [PTSyncMutation]) async throws
 + public|func|public func appendToURL(_ baseURLString: String) -> URL?
 + public|func|public func appending(to baseURL: URL) -> URL?
 + public|func|public func appending(to baseURLString: String) -> URL?
@@ -290,11 +294,14 @@ Added declarations:
 + public|func|public func applyTabBarAppearance(_ appearance: PTTabBarAppearance, adoptMediaAppearance: Bool)
 + public|func|public func approvePairing(peerID: String, token: String, fingerprintHex: String) throws
 + public|func|public func aspectRatio(_ ratio: CGFloat, priority: PTLayoutPriority, file: StaticString, line: UInt) -> PTLayoutConstraint
++ public|func|public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?)
++ public|func|public func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?)
 + public|func|public func automaticSelection() -> [Int: String]
 + public|func|public func availableContentWidth(containerWidth: CGFloat) -> CGFloat
 + public|func|public func begin() -> PTAsyncOperationToken
 + public|func|public func begin() -> PTLoadGenerationToken
 + public|func|public func begin(accountID: String?, conversationID: String?) -> PTSessionToken
++ public|func|public func begin(resourceKey: String) -> PTNetworkRequestTicket
 + public|func|public func begin(stableID: String) -> PTBindingToken
 + public|func|public func beginGeneration() -> PTLoadGenerationToken
 + public|func|public func beginPagination() -> NSNumber?
@@ -347,8 +354,8 @@ Added declarations:
 + public|func|public func dividedBy(_ value: CGFloat) -> Self
 + public|func|public func download(fileUrl: String, saveFilePath: String, progress: FileDownloadProgress?) async throws -> URL
 + public|func|public func download(fileUrl: String, saveFilePath: String, queue: DispatchQueue?, progress: FileDownloadProgress?, success: FileDownloadSuccess?, fail: FileDownloadFail?)
-+ public|func|public func download(from sourceURL: URL, to destinationURL: URL, headers: [String: String], allowsResume: Bool, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy, configuration: PTTransferDownloadConfiguration, progress: PTTransferProgressHandler?) async throws -> URL
-+ public|func|public func downloadResult(from sourceURL: URL, to destinationURL: URL, headers: [String: String], allowsResume: Bool, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy, configuration: PTTransferDownloadConfiguration, progress: PTTransferProgressHandler?) async throws -> PTTransferDownloadResult
++ public|func|public func download(from sourceURL: URL, to destinationURL: URL, headers: [String: String], allowsResume: Bool, checksum: String?, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy, configuration: PTTransferDownloadConfiguration, progress: PTTransferProgressHandler?) async throws -> URL
++ public|func|public func downloadResult(from sourceURL: URL, to destinationURL: URL, headers: [String: String], allowsResume: Bool, checksum: String?, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy, configuration: PTTransferDownloadConfiguration, progress: PTTransferProgressHandler?) async throws -> PTTransferDownloadResult
 + public|func|public func dumpConstraints() -> [[String: String]]
 + public|func|public func end(_ token: PTAsyncOperationToken)
 + public|func|public func end(_ token: PTBindingToken)
@@ -370,6 +377,7 @@ Added declarations:
 + public|func|public func inset(_ value: CGFloat) -> Self
 + public|func|public func inset(_ value: UIEdgeInsets) -> Self
 + public|func|public func inspect() -> PTLayoutInspection
++ public|func|public func invalidate(resourceKey: String)
 + public|func|public func invalidate(themeIdentifier: String?, localeIdentifier: String?, contentSizeCategory: String?)
 + public|func|public func invalidateAll()
 + public|func|public func invalidateCache()
@@ -377,6 +385,7 @@ Added declarations:
 + public|func|public func invalidateGeneration()
 + public|func|public func invalidateRuntimeLayout()
 + public|func|public func invalidateSkeletonLayout()
++ public|func|public func isCurrent(_ ticket: PTNetworkRequestTicket) -> Bool
 + public|func|public func isCurrent(_ token: PTAsyncOperationToken) -> Bool
 + public|func|public func isCurrent(_ token: PTBindingToken) -> Bool
 + public|func|public func isCurrent(_ token: PTLoadGenerationToken) -> Bool
@@ -473,6 +482,7 @@ Added declarations:
 + public|func|public func register(typeID: String, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult
 + public|func|public func registerCustomMessage(typeID: String, cellIdentifier: String) -> PTChatCustomMessageRegistrationResult
 + public|func|public func registerSkeletonTemplate(_ provider: any PTSkeletonTemplateProviding.Type, forReuseIdentifier identifier: String)
++ public|func|public func registerTemporaryURLForCleanup(_ url: URL)
 + public|func|public func registration(for typeID: PTChatCustomMessageTypeID) -> Registration?
 + public|func|public func registration(for typeID: String) -> Registration?
 + public|func|public func relative(to reference: Self) -> Self
@@ -634,6 +644,7 @@ Added declarations:
 + public|init|public init(configuration: Configuration, clock: any PTClock, handler: @escaping @Sendable ([Event]) async -> Void)
 + public|init|public init(configuration: PTAcknowledgementsConfiguration, dataSource: any PTAcknowledgementsDataSource, additionalEntries: [PTAcknowledgement])
 + public|init|public init(configuration: PTPaginationConfiguration)
++ public|init|public init(configuration: WKWebViewConfiguration, policy: PTWebSecurityPolicy)
 + public|init|public init(containerWidth: CGFloat, visibleRect: CGRect, layoutDirection: UIUserInterfaceLayoutDirection, contentSizeCategory: UIContentSizeCategory, configurationRevision: UInt64)
 + public|init|public init(content: PTCollectionSkeletonContent, shapes: [PTSkeletonShape])
 + public|init|public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?, itemAnimationOverride: PTTabBarItemAnimationStyle?)
@@ -645,6 +656,7 @@ Added declarations:
 + public|init|public init(date: Date)
 + public|init|public init(defaultFont: UIFont?, defaultTextColor: UIColor?, themeIdentifier: String, locale: Locale, allowsExternalResources: Bool)
 + public|init|public init(delegate: C7CollectorImageDelegate, cameraConfig: C7CameraConfig, filterConfig: PTCameraFilterConfig)
++ public|init|public init(downloadURL: URL?, uploadURL: URL?, uploadPayloadSize: Int, maximumDownloadBytes: Int64, timeout: TimeInterval)
 + public|init|public init(endpoint: URL, credentials: PTStudioPairingCredentials) throws
 + public|init|public init(entry: PTAcknowledgement)
 + public|init|public init(events: [PTStudioEnvelope])
@@ -665,8 +677,10 @@ Added declarations:
 + public|init|public init(id: PTTransferID, source: PTTransferSource, destination: URL?, checksum: String?, executionMode: PTTransferExecutionMode, priority: PTTransferPriority, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy, headers: [String: String], allowsResume: Bool, downloadConfiguration: PTTransferDownloadConfiguration)
 + public|init|public init(id: String, itemCountMode: PTCollectionSkeletonItemCountMode, layoutOverride: PTCollectionSkeletonLayout?, header: PTSkeletonSupplementaryDescriptor?, footer: PTSkeletonSupplementaryDescriptor?, defaultItem: PTSkeletonItemDescriptor, itemProvider: PTSkeletonItemProvider?, supplementaryProvider: PTSkeletonSupplementaryProvider?)
 + public|init|public init(id: String, parentID: String?, kind: String, name: String, detail: String?, frame: PTStudioRect?, attributes: [String: String], previewBase64: String?)
++ public|init|public init(id: UUID, accountID: String?, key: String, payload: Data, idempotencyKey: String?, createdAt: Date, retryCount: Int, nextRetryAt: Date?, lastError: String?, state: PTSyncMutationState)
 + public|init|public init(id: UUID, generation: UInt64)
 + public|init|public init(id: UUID, issuedAt: Date)
++ public|init|public init(id: UUID, resourceKey: String, generation: UInt64)
 + public|init|public init(id: UUID, sessionID: UUID, domain: PTStudioDiagnosticDomain, operation: String, targetID: String?, arguments: [String: String])
 + public|init|public init(id: UUID, sessionID: UUID, success: Bool, message: String?, entries: [PTStudioDiagnosticEntry])
 + public|init|public init(id: UUID, url: URL, ownerID: UUID, expiresAt: Date)
@@ -709,7 +723,8 @@ Added declarations:
 + public|init|public init(messages: [PTChatMessageValue], conflicts: [PTChatIdentityConflict], ignored: Int)
 + public|init|public init(method: String, url: String, requestHeaders: [String: String], responseHeaders: [String: String], requestBody: PTStudioBodySnapshot, responseBody: PTStudioBodySnapshot?, status: Int?, durationSeconds: Double?, completion: String?, errorDomain: String?, errorCode: Int?, redirectCount: Int, fetchSource: String?, recordSequence: UInt64, startedAt: Date)
 + public|init|public init(minimum: Decimal, maximum: Decimal)
-+ public|init|public init(minimumCharacters: Int, debounceInterval: Duration, searchWhileTyping: Bool, searchOnReturn: Bool, clearOnCancel: Bool, clearOnEmptyKeyword: Bool, keepsPreviousResultsWhileLoading: Bool, showsCancelButton: Bool, dismissKeyboardOnScroll: Bool, dismissKeyboardOnSelection: Bool, automaticallyShowsHistory: Bool, automaticallyShowsSuggestions: Bool, enablesPagination: Bool, enablesRefresh: Bool, paginationPageSize: Int, historyMaximumCount: Int, mode: PTSearchMode, placement: PTSearchPlacement, visualStyle: PTSearchVisualStyle, searchBarHeight: CGFloat)
++ public|init|public init(minimumCharacters: Int, debounceInterval: Duration, searchWhileTyping: Bool, searchOnReturn: Bool, clearOnCancel: Bool, clearOnEmptyKeyword: Bool, keepsPreviousResultsWhileLoading: Bool, showsCancelButton: Bool, dismissKeyboardOnScroll: Bool, dismissKeyboardOnSelection: Bool, automaticallyShowsHistory: Bool, automaticallyShowsSuggestions: Bool, persistsHistory: Bool, enablesPagination: Bool, enablesRefresh: Bool, paginationPageSize: Int, historyMaximumCount: Int, mode: PTSearchMode, placement: PTSearchPlacement, visualStyle: PTSearchVisualStyle)
++ public|init|public init(minimumCharacters: Int, debounceInterval: Duration, searchWhileTyping: Bool, searchOnReturn: Bool, clearOnCancel: Bool, clearOnEmptyKeyword: Bool, keepsPreviousResultsWhileLoading: Bool, showsCancelButton: Bool, dismissKeyboardOnScroll: Bool, dismissKeyboardOnSelection: Bool, automaticallyShowsHistory: Bool, automaticallyShowsSuggestions: Bool, persistsHistory: Bool, enablesPagination: Bool, enablesRefresh: Bool, paginationPageSize: Int, historyMaximumCount: Int, mode: PTSearchMode, placement: PTSearchPlacement, visualStyle: PTSearchVisualStyle, searchBarHeight: CGFloat)
 + public|init|public init(nanoseconds: UInt64)
 + public|init|public init(now: @escaping @Sendable () -> Date)
 + public|init|public init(now: @escaping @Sendable () -> UInt64, sleeper: @escaping @Sendable (UInt64) async throws -> Void)
@@ -726,6 +741,7 @@ Added declarations:
 + public|init|public init(policy: PTCachePolicy, now: @escaping () -> Date
 + public|init|public init(policy: PTEventDeduplicationPolicy, clock: any PTClock)
 + public|init|public init(policy: PTNetworkPrivacyPolicy, maximumPreviewBytes: Int, includeURLPath: Bool)
++ public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)?, allowsReadFallback: Bool)
 + public|init|public init(query: PTDatabaseQuery, sort: [PTDatabaseSort], cursor: [PTDatabaseValue], limit: Int)
 + public|init|public init(range: NSRange, layout: PTTextFragmentLayoutSpec)
 + public|init|public init(rawKey: String, optionIDs: [Int: String], identifier: String, price: Decimal, stock: Int)
@@ -763,14 +779,17 @@ Added declarations:
 + public|init|public init(stableID: String, offset: Double)
 + public|init|public init(stableID: String, scopeID: UUID, bindingGeneration: UInt64, typeID: PTChatCustomMessageTypeID)
 + public|init|public init(status: PTChatReadStatus, readAt: TimeInterval?, version: UInt64?, readCount: Int?, recipientCount: Int?)
++ public|init|public init(store: any PTSyncMutationStore, remote: any PTSyncRemoteAdapter, policy: PTSyncConflictPolicy, retryLimit: Int, retryPolicy: PTSyncRetryPolicy?, conflictResolver: (any PTSyncConflictResolver)?, connectivity: (any PTConnectivityProviding)?, accountID: String?)
 + public|init|public init(style: PTCollectionScrollStyle, paging: PTCollectionPagingConfiguration, infinite: PTCollectionInfiniteConfiguration, autoScroll: PTCollectionAutoScrollConfiguration)
 + public|init|public init(style: PTCollectionSkeletonAnimationStyle, direction: PTCollectionSkeletonDirection, duration: TimeInterval, autoreverses: Bool, repeatCount: Float)
++ public|init|public init(suiteName: String?, key: String, maximumCount: Int, persistenceEnabled: Bool)
 + public|init|public init(text: String?, image: UIImage?, color: UIColor, font: UIFont, height: CGFloat, spacing: CGFloat, accessibilityText: String?)
 + public|init|public init(timestamp: TimeInterval, gravity: PTDeviceMotionVector, userAcceleration: PTDeviceMotionVector, rotationRate: PTDeviceMotionVector, attitude: PTDeviceMotionQuaternion, relativeAttitude: PTDeviceMotionQuaternion)
 + public|init|public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?, itemAnimationOverride: PTTabBarItemAnimationStyle?)
 + public|init|public init(title: String, titleColor: UIColor, titleFont: UIFont, image: Any?, imageSize:CGSize, iCloudDocumentName:String, highlightColor: UIColor, itemAlignment: UIControl.ContentHorizontalAlignment, itemLayout:PTSheetButtonStyle, contentEdgeValue:CGFloat, contentImageSpace:CGFloat)
 + public|init|public init(totalBytes: Int64, preview: String?, truncated: Bool, redacted: Bool)
 + public|init|public init(typeID: PTChatCustomMessageTypeID, cellIdentifier: String)
++ public|init|public init(url: String, data: Data?, metadata: PTResponseMetadata, requestID: UUID?, generation: UInt64, attempt: Int)
 + public|init|public init(url: URL, method: String, headers: [String: String], body: Data?, timeout: TimeInterval)
 + public|init|public init(value: PTFieldValue<Value>, origin: PTFieldMergeOrigin)
 + public|init|public init(value: PTFieldValue<Value>, version: UInt64, isPending: Bool)
@@ -936,6 +955,7 @@ Added declarations:
 + public|let|maximum
 + public|let|maximumBatchSize
 + public|let|maximumCost
++ public|let|maximumDownloadBytes
 + public|let|maximumPreviewBytes
 + public|let|memoryBytes
 + public|let|messageID
@@ -975,6 +995,7 @@ Added declarations:
 + public|let|pageSize
 + public|let|pending
 + public|let|pendingRequests
++ public|let|persistenceEnabled
 + public|let|pixelSize
 + public|let|playButtonImage
 + public|let|playButtonImageSize
@@ -1015,6 +1036,7 @@ Added declarations:
 + public|let|requestedPage
 + public|let|resolvedRevision
 + public|let|resource
++ public|let|resourceKey
 + public|let|responseBody
 + public|let|responseHeaders
 + public|let|retained
@@ -1028,6 +1050,7 @@ Added declarations:
 + public|let|scopeID
 + public|let|secondAttribute
 + public|let|sectionCount
++ public|let|securityPolicy
 + public|let|selected
 + public|let|selectionAnimationConfiguration
 + public|let|sendStatus
@@ -1096,6 +1119,7 @@ Added declarations:
 + public|protocol|PTNetworkTransport
 + public|protocol|PTSkeletonTemplateProviding
 + public|protocol|PTStudioTransport
++ public|protocol|PTSyncBatchMutationStore
 + public|protocol|PTWallClock
 + public|struct|Applications
 + public|struct|Configuration
@@ -1204,6 +1228,7 @@ Added declarations:
 + public|struct|PTMotionEnvironment
 + public|struct|PTMotionPolicy
 + public|struct|PTNavigationBarGeometry
++ public|struct|PTNetworkRequestTicket
 + public|struct|PTNetworkStudioCapabilities
 + public|struct|PTNetworkTransportRequest
 + public|struct|PTNetworkTransportResponse
@@ -1678,6 +1703,7 @@ Added declarations:
 + public|var|pausesWhenNotVisible
 + public|var|pausesWhileInteracting
 + public|var|pendingCount
++ public|var|persistsHistory
 + public|var|placeholderAtt
 + public|var|placeholderColorOverride
 + public|var|placeholderFontOverride
@@ -1785,7 +1811,7 @@ Added declarations:
 + public|var|web
 + public|var|x
 + public|var|y
-Allowlisted removals: 208
+Allowlisted removals: 224
 Removed declarations:
 - open|var|change
 - open|var|dataSourceData
@@ -1844,6 +1870,10 @@ Removed declarations:
 - public|class|socketGobalUrl
 - public|enum|PTEncryptionError
 - public|enum|PTImagePicker
+- public|enum|PTLegacyKakaJSONAdapter
+- public|enum|PTLegacyKakaJSONError
+- public|enum|PTLegacySmartCodableAdapter
+- public|enum|PTLegacySmartCodableError
 - public|enum|PTPhoneFeedbackControl
 - public|enum|PTSegmentControlModelSubType
 - public|enum|PTSegmentControlModelType
@@ -1876,6 +1906,8 @@ Removed declarations:
 - public|func|public func gobalWebImageLoadOption(maxCount:Int?, retryInterval:TimeInterval?) -> KingfisherOptionsInfo
 - public|func|public func hasPurchased(_ productID: String) -> Bool
 - public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])
+- public|func|public func kj_modelKey(from property: KakaJSON.Property) -> ModelPropertyKey
+- public|func|public func kj_modelValue(from jsonValue: Any?, _ property: KakaJSON.Property) -> Any?
 - public|func|public func makeItems() -> [PTSegmentItem]
 - public|func|public func mediasShow()
 - public|func|public func outPutLog()
@@ -1908,22 +1940,31 @@ Removed declarations:
 - public|func|public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)
 - public|init|public init(_ info: [AnyHashable: Any]?)
 - public|init|public init(_ type: T?)
+- public|init|public init(configuration: WKWebViewConfiguration)
 - public|init|public init(content: PTTabBarItemContent, title: String, appearance: PTTabBarAppearance, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?)
+- public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)
+- public|init|public init(downloadURL: URL?, uploadURL: URL?, uploadPayloadSize: Int, timeout: TimeInterval)
 - public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry)
 - public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry, themeAdapter: PTFormThemeAdapter)
 - public|init|public init(id: AnyHashable, content: PTSegmentContent, badge: PTSegmentBadge?, accessibilityLabel: String?, badgeDescriptor: PTSegmentBadgeDescriptor?)
 - public|init|public init(id: PTFormFieldID, kind: PTFormFieldKind, title: String, value: PTFormValue, isEnabled: Bool, dependency: PTFormDependency?, rules: [PTFormValidationRule], validators: [PTFormValidator], isReadOnly: Bool, pickerOptions: [PTFormPickerOption], subtitle: String?, placeholder: String?, configuration: PTFormFieldConfiguration?, visibility: PTFormVisibilityRule?, accessibility: PTFormAccessibilityConfiguration?, rendererIdentifier: String?)
 - public|init|public init(id: PTFormFieldID, kind: PTFormFieldKind, title: String, value: PTFormValue, isEnabled: Bool, dependency: PTFormDependency?, rules: [PTFormValidationRule], validators: [PTFormValidator], isReadOnly: Bool, pickerOptions: [String], subtitle: String?, placeholder: String?, configuration: PTFormFieldConfiguration?, visibility: PTFormVisibilityRule?, accessibility: PTFormAccessibilityConfiguration?, rendererIdentifier: String?)
 - public|init|public init(id: PTTransferID, source: PTTransferSource, destination: URL?, checksum: String?, executionMode: PTTransferExecutionMode, priority: PTTransferPriority, retryPolicy: PTTransferRetryPolicy, policy: PTTransferPolicy)
+- public|init|public init(id: UUID, key: String, payload: Data, idempotencyKey: String?, createdAt: Date, retryCount: Int, nextRetryAt: Date?, lastError: String?, state: PTSyncMutationState)
 - public|init|public init(loadImageShowValueFont: UIFont, tab26BottomSpacing: CGFloat, tab26Mode: Bool, tabBottomSpacing: CGFloat, tabContentSpacing: CGFloat, tabSelectedFont: UIFont, tabSelectedMetail: Bool, tabSelectedMetailColor: UIColor, tabSelectedMetailLRSpacing: CGFloat, tabTopSpacing: CGFloat, tabbarBar26LRSpacing: CGFloat, tabbarBorderColor: UIColor, tabbarBorderWidth: CGFloat, tabbarBottomLeft: CGFloat, tabbarBottomRight: CGFloat, tabbarCapsule: Bool, tabbarCenterBGColor: UIColor, tabbarCenterButtonSize: CGFloat, tabbarCenterInsideOffset: CGFloat, tabbarCenterMetail: Bool, tabbarCenterName: String, tabbarCenterNameColor: UIColor, tabbarCenterNameContentSpacing: CGFloat, tabbarCenterNameFont: UIFont, tabbarCorner: UIRectCorner, tabbarMetailMode: Bool, tabbarMiniSize: CGFloat, tabbarRadius: CGFloat, tabbarShowValueLabel: Bool, tabbarTopLeft: CGFloat, tabbarTopRight: CGFloat, tabbarValueLabelColor: UIColor, tabItemContentInsets: UIEdgeInsets, tabItemContentOffset: UIOffset, tabSelectedMetailInsets: UIEdgeInsets?, tabSelectedMetailStyle: PTVisualStyle?)
 - public|init|public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int)
+- public|init|public init(minimumCharacters: Int, debounceInterval: Duration, searchWhileTyping: Bool, searchOnReturn: Bool, clearOnCancel: Bool, clearOnEmptyKeyword: Bool, keepsPreviousResultsWhileLoading: Bool, showsCancelButton: Bool, dismissKeyboardOnScroll: Bool, dismissKeyboardOnSelection: Bool, automaticallyShowsHistory: Bool, automaticallyShowsSuggestions: Bool, enablesPagination: Bool, enablesRefresh: Bool, paginationPageSize: Int, historyMaximumCount: Int, mode: PTSearchMode, placement: PTSearchPlacement, visualStyle: PTSearchVisualStyle)
 - public|init|public init(numberOfCodes:Int, numberOfLines:Int, changeTimes:TimeInterval)
+- public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)?)
 - public|init|public init(section: PTSection, row: PTRows, indexPath: IndexPath)
 - public|init|public init(service: String)
 - public|init|public init(sessionID: String, startedAt: Date)
+- public|init|public init(store: any PTSyncMutationStore, remote: any PTSyncRemoteAdapter, policy: PTSyncConflictPolicy, retryLimit: Int, retryPolicy: PTSyncRetryPolicy?, conflictResolver: (any PTSyncConflictResolver)?, connectivity: (any PTConnectivityProviding)?)
+- public|init|public init(suiteName: String?, key: String, maximumCount: Int)
 - public|init|public init(text: String?, backgroundColor: UIColor, textColor: UIColor, font: UIFont, showsDotWhenEmpty: Bool)
 - public|init|public init(title: String, content: PTTabBarItemContent, viewController: UIViewController, contentInsets: UIEdgeInsets?, contentOffset: UIOffset?)
 - public|init|public init(title: String, titleColor: UIColor, titleFont: UIFont, image: Any?, imageSize:CGSize, iCloudDocumentName:String, heightlightColor: UIColor, itemAlignment: UIControl.ContentHorizontalAlignment, itemLayout:PTSheetButtonStyle, contentEdgeValue:CGFloat, contentImageSpace:CGFloat)
+- public|init|public init(url: String, data: Data?, metadata: PTResponseMetadata)
 - public|let|Gobal_device_info
 - public|let|Gobal_device_isSimulator
 - public|let|Gobal_group_of_all_X_device
@@ -1944,6 +1985,7 @@ Removed declarations:
 - public|protocol|PTSocketManagerDelegate
 - public|struct|FontName
 - public|struct|PTAlbumObject
+- public|struct|PTNetworkLegacyResponseDecoder
 - public|struct|PTPhotoObject
 - public|struct|PTSegmentBadge
 - public|struct|PTSendableDictionaryBox
@@ -1996,4 +2038,4 @@ Removed declarations:
 - public|var|socketState
 - public|var|tabSelectedMetailLRSpacing
 
-removed=208 approved=208 unexpected=0 stale=0
+removed=224 approved=224 unexpected=0 stale=0

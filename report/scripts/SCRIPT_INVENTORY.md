@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
-Generator: Scripts/docs/audit_docs.py
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T10:25:41+08:00 -->
+Generator: Scripts/Docs/audit_docs.py
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T15:19:35+08:00 -->
 # Script Inventory
 
 - Version: `6.0.0`
-- Records: `243`
+- Records: `245`
 
 | path | language | domain | status | canonical | action |
 | --- | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Scripts/CI/check_popovers_removed.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/check_yd1688_spm_products.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/classify_pt6_matrix_gate.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/final_pt6_v6_scan.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_api_diff_evidence.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_close_audit.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_docs_path_migration.py | py | CI | ACTIVE | True | KEEP |
@@ -44,6 +45,9 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Scripts/CI/generate_pt6_p1_status.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_v3_status.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_pt6_v5_status.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_v6_baseline.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_v6_module_parity.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/generate_pt6_v6_status.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_consumer_fixtures.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_consumer_host.rb | rb | CI | ACTIVE | True | KEEP |
 | Scripts/CI/generate_spm_onepass_reports.py | py | CI | ACTIVE | True | KEEP |
@@ -55,6 +59,7 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Scripts/CI/pt6_swiftpm.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/pt6_swiftpm_env.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/pt6_v5_catalog.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/pt6_v6_catalog.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/quality_gate.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/run_pt6_p0_gates.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/run_pt6_p1_gates.py | py | CI | ACTIVE | True | KEEP |
@@ -89,6 +94,8 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Scripts/CI/validate_pt6_public_api_identity.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_rc_readiness.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_v3_contract.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_v5_final_gate.py | py | CI | ACTIVE | True | KEEP |
+| Scripts/CI/validate_pt6_v6_contract.py | py | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_pt6_xcode_toolchain.sh | sh | CI | ACTIVE | True | KEEP |
 | Scripts/CI/validate_ptlayout_5_67_release.sh | sh | CI | LEGACY_REVIEW | False | KEEP |
 | Scripts/CI/validate_ptlayout_migration_scope.py | py | CI | ACTIVE | True | KEEP |
@@ -146,13 +153,8 @@ Generated at: 2026-12-24T10:25:41+08:00 -->
 | Scripts/Governance/validate_ui_singleton_ownership.py | py | Governance | ACTIVE | True | KEEP |
 | Scripts/MessageKitCoreChecks.swift | swift | Scripts | ACTIVE | True | KEEP |
 | Scripts/Migration/cleanup_example_source_membership.rb | rb | Migration | ACTIVE | True | KEEP |
-| Scripts/PTModel/audit_model_dependencies.swift | swift | PTModel | ACTIVE | True | KEEP |
 | Scripts/PTModel/benchmark_models.swift | swift | PTModel | ACTIVE | True | KEEP |
-| Scripts/PTModel/migrate_kakajson.swift | swift | PTModel | ACTIVE | True | KEEP |
-| Scripts/PTModel/migrate_smartcodable.swift | swift | PTModel | ACTIVE | True | KEEP |
 | Scripts/PTModel/run_benchmarks.sh | sh | PTModel | ACTIVE | True | KEEP |
-| Scripts/PTModel/validate_65_to_100.sh | sh | PTModel | ACTIVE | True | KEEP |
-| Scripts/PTModel/validate_f1_f3.sh | sh | PTModel | ACTIVE | True | KEEP |
 | Scripts/Privacy/validate_privacy_accessed_api.sh | sh | Privacy | ACTIVE | True | KEEP |
 | Scripts/Symbols/symbol-diff.sh | sh | Symbols | ACTIVE | True | KEEP |
 | Scripts/Symbols/update-symbols.sh | sh | Symbols | ACTIVE | True | KEEP |

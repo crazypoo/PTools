@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Source version: 6.0.0
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
+Generator version: 1
 Generator: Scripts/validate_file_size_gate.sh
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T05:49:22Z
+Generated at: 2026-12-24T08:39:02Z
 -->
 
 # 当前文件尺寸门禁
@@ -19,10 +23,10 @@ Generated at: 2026-12-24T05:49:22Z
 | --- | ---: | --- |
 | `PooToolsSource/ActionsheetAndAlert/PTCustomerAlertController.swift` | 1217 | warning |
 | `PooToolsSource/Base/PTBaseTabBarViewController.swift` | 1020 | warning |
-| `PooToolsSource/Base/PTCollectionView.swift` | 2572 | hard_limit_allowlisted |
-| `PooToolsSource/Base/PTNavigationBarManager.swift` | 2006 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTCollectionView.swift` | 2589 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTNavigationBarManager.swift` | 2003 | hard_limit_allowlisted |
 | `PooToolsSource/Base/PTTabBarSelectionCoordinator.swift` | 1966 | architecture_exception |
-| `PooToolsSource/Base/PTTabBarView.swift` | 2303 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTTabBarView.swift` | 2304 | hard_limit_allowlisted |
 | `PooToolsSource/Category/String+PTEX.swift` | 1878 | architecture_exception |
 | `PooToolsSource/Category/UIImage+PTEX.swift` | 1393 | warning |
 | `PooToolsSource/Category/UIScrollView+PTRefreshEX.swift` | 1804 | architecture_exception |

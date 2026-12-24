@@ -1,8 +1,11 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.0`（来自 `VERSION`，SwiftPM-only 迁移线）
+> 当前代码基线：`6.0.0`（来自 `VERSION`，SwiftPM-only V6 收尾线）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为当前迁移基线，真机/宿主回归与发布证据仍需完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为当前 V6 候选基线，真机/宿主回归与发布证据仍需由 Jax 完成。
+
+当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
+章节保留为历史时间线，不代表新的 6.0.0 API 计划。
 
 ## PTools 6.0 PT6-001～200 主线
 
@@ -363,7 +366,7 @@
 
 ## 5.56.1 文档、脚本、数据资产与测试治理
 
-- ✅ 以 `Scripts/docs/audit_docs.py` 建立文档、模块、脚本、JSON/YAML 数据资产和测试 target 的统一盘点入口。
+- ✅ 以 `Scripts/Docs/audit_docs.py` 建立文档、模块、脚本、JSON/YAML 数据资产和测试 target 的统一盘点入口。
 - ✅ 建立 `docs/_meta` canonical registry、三语文档索引、正式模块三语使用指南和 `report/*` 生成清单。
 - ✅ 建立 ACTIVE / ARCHIVED / GENERATED / DELETED 生命周期、术语表、provenance、测试执行 lane 和 GitHub Governance workflow。
 - ✅ 保留历史计划的 Git 追溯能力，不机械复制或删除；版本推进到 `5.56.1`。

@@ -54,7 +54,7 @@ fi
 # English: The new Security facade must not leak legacy third-party types.
 # Español: La nueva fachada Security no debe filtrar tipos heredados de terceros.
 # 中文：新的 Security 门面不得泄漏旧第三方类型。
-if rg -n "CryptoSwift|IOSSecuritySuite|SocketRocket|Alamofire|KakaJSON" PooToolsSource/Security/PTSecurity.swift; then
+if rg -n "CryptoSwift|IOSSecuritySuite|SocketRocket|Alamofire" PooToolsSource/Security/PTSecurity.swift; then
     fail "PTSecurity exposes a legacy third-party type"
 fi
 

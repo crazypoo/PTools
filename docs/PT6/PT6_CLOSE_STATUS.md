@@ -1,8 +1,8 @@
-# PT6-CLOSE-001～100 实施状态
+# PT6-CLOSE-001～100 实施状态（历史）
 
-> **历史记录，已被 `PT6-V3-001～060` supersede。** 本文件保留 close 阶段的审计轨迹；其中描述
+> **历史记录，已被 `PT6-V6-001～088` supersede。** 本文件保留 close 阶段的审计轨迹；其中描述
 > 的旧 Pod、旧兼容入口和“下一阶段”不代表 PTools 6.0.0 当前状态。当前状态以
-> `PT6_V3_001_060_IMPLEMENTATION_STATUS.md` 和 `Data/pt6-v3-status.json` 为准。
+> `PT6_V6_001_088_IMPLEMENTATION_STATUS.md` 和 `Data/pt6-v6-status.json` 为准。
 
 基线：`master` / `0d5ce4e08f4aded18204974372897353a710fa3f`  
 当前阶段：已完成历史阶段 A；后续已由 PT6-V3-001～060 收口

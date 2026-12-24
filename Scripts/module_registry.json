@@ -44,26 +44,6 @@
       "category": "network-foundation"
     },
     {
-      "name": "PToolsNetworkLegacyAdapters",
-      "module_id": "ptools-network-legacy-adapters",
-      "canonical_slug": "ptools-network-legacy-adapters",
-      "aliases": [],
-      "spm_product": "PToolsNetworkLegacyAdapters",
-      "spm_target": "PToolsNetworkLegacyAdapters",
-      "pod_subspec": "",
-      "source_path": "PooToolsSource/NetWork",
-      "dependencies": [
-        "PToolsNetworkModelCore",
-        "PToolsModelLegacySmartCodable",
-        "PToolsModelLegacyKakaJSON"
-      ],
-      "compile_flags": [
-        "StrictConcurrency"
-      ],
-      "resources": [],
-      "category": "network-compatibility"
-    },
-    {
       "name": "PToolsCore",
       "spm_product": "PToolsCore",
       "spm_target": "PToolsCore",
@@ -1033,30 +1013,6 @@
     },
     {
       "kind": "spm_only",
-      "module": "PTModelLegacyKakaJSONFixture",
-      "reason": "SwiftPM-only regression fixture for the legacy KakaJSON model adapter; it is a test product and has no shipped CocoaPods subspec.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "INTENTIONAL"
-    },
-    {
-      "kind": "spm_only",
-      "module": "PTModelLegacySmartCodableFixture",
-      "reason": "SwiftPM-only regression fixture for the legacy SmartCodable model adapter; it is a test product and has no shipped CocoaPods subspec.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "INTENTIONAL"
-    },
-    {
-      "kind": "spm_only",
-      "module": "PTModelMixedLegacyFixture",
-      "reason": "SwiftPM-only regression fixture covering mixed legacy model decoding; it is a test product and has no shipped CocoaPods subspec.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "INTENTIONAL"
-    },
-    {
-      "kind": "spm_only",
       "module": "PTModelOnlyFixture",
       "reason": "SwiftPM-only regression fixture for the model facade; it is a test product and has no shipped CocoaPods subspec.",
       "owner": "model-core",
@@ -1088,43 +1044,11 @@
       "classification": "LEGACY"
     },
     {
-      "kind": "spm_only",
-      "module": "PToolsModelLegacyKakaJSON",
-      "reason": "SwiftPM exposes the explicit KakaJSON compatibility product under its long name; CocoaPods keeps the shorter ModelLegacyKakaJSON subspec for source compatibility.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "LEGACY"
-    },
-    {
-      "kind": "spm_only",
-      "module": "PToolsModelLegacySmartCodable",
-      "reason": "SwiftPM exposes the explicit SmartCodable compatibility product under its long name; CocoaPods keeps the shorter ModelLegacySmartCodable subspec for source compatibility.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "LEGACY"
-    },
-    {
       "kind": "pod_only",
       "module": "Date",
       "reason": "CocoaPods uses the shorter Date subspec name while SwiftPM exposes the canonical PToolsDate product.",
       "owner": "packaging",
       "expiration": "2026-12-31",
-      "classification": "LEGACY"
-    },
-    {
-      "kind": "pod_only",
-      "module": "ModelLegacyKakaJSON",
-      "reason": "CocoaPods uses the shorter ModelLegacyKakaJSON subspec name while SwiftPM exposes the canonical PToolsModelLegacyKakaJSON product.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
-      "classification": "LEGACY"
-    },
-    {
-      "kind": "pod_only",
-      "module": "ModelLegacySmartCodable",
-      "reason": "CocoaPods uses the shorter ModelLegacySmartCodable subspec name while SwiftPM exposes the canonical PToolsModelLegacySmartCodable product.",
-      "owner": "model-core",
-      "expiration": "2027-03-31",
       "classification": "LEGACY"
     },
     {

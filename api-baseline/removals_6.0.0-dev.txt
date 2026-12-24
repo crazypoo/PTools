@@ -1,6 +1,22 @@
 # PT6-CLOSE-070 reviewed public API removals.
 # These entries are the intentional 6.0 SwiftPM-only closure removals when compared with the latest frozen 5.x API baseline.
 # They cover deleted compatibility facades, legacy IAP/network/banner/picker APIs, and signatures superseded by canonical APIs.
+public|enum|PTLegacyKakaJSONAdapter
+public|enum|PTLegacyKakaJSONError
+public|enum|PTLegacySmartCodableAdapter
+public|enum|PTLegacySmartCodableError
+public|func|public func kj_modelKey(from property: KakaJSON.Property) -> ModelPropertyKey
+public|func|public func kj_modelValue(from jsonValue: Any?, _ property: KakaJSON.Property) -> Any?
+public|init|public init(configuration: WKWebViewConfiguration)
+public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)
+public|init|public init(downloadURL: URL?, uploadURL: URL?, uploadPayloadSize: Int, timeout: TimeInterval)
+public|init|public init(id: UUID, key: String, payload: Data, idempotencyKey: String?, createdAt: Date, retryCount: Int, nextRetryAt: Date?, lastError: String?, state: PTSyncMutationState)
+public|init|public init(minimumCharacters: Int, debounceInterval: Duration, searchWhileTyping: Bool, searchOnReturn: Bool, clearOnCancel: Bool, clearOnEmptyKeyword: Bool, keepsPreviousResultsWhileLoading: Bool, showsCancelButton: Bool, dismissKeyboardOnScroll: Bool, dismissKeyboardOnSelection: Bool, automaticallyShowsHistory: Bool, automaticallyShowsSuggestions: Bool, enablesPagination: Bool, enablesRefresh: Bool, paginationPageSize: Int, historyMaximumCount: Int, mode: PTSearchMode, placement: PTSearchPlacement, visualStyle: PTSearchVisualStyle)
+public|init|public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)?)
+public|init|public init(store: any PTSyncMutationStore, remote: any PTSyncRemoteAdapter, policy: PTSyncConflictPolicy, retryLimit: Int, retryPolicy: PTSyncRetryPolicy?, conflictResolver: (any PTSyncConflictResolver)?, connectivity: (any PTConnectivityProviding)?)
+public|init|public init(suiteName: String?, key: String, maximumCount: Int)
+public|init|public init(url: String, data: Data?, metadata: PTResponseMetadata)
+public|struct|PTNetworkLegacyResponseDecoder
 public|class|Controller
 public|class|PTCoreUserDefultsWrapper
 public|class|PTCycleScrollView

@@ -52,8 +52,6 @@ public struct PTModelNetworkResponse<Model: Sendable>: Sendable {
 
 public enum PTNetworkDecoderKind: String, Sendable, Codable {
     case ptModel
-    case smartCodable
-    case kakaJSON
     case codable
 }
 

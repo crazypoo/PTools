@@ -145,7 +145,7 @@ if [[ "$requested_scope" == "all" ]]; then
 fi
 
 python3 "$repo_root/Scripts/Example/validate_demo_coverage.py" --check
-python3 "$repo_root/Scripts/docs/audit_docs.py" --check
+python3 "$repo_root/Scripts/Docs/audit_docs.py" --check
 git -C "$repo_root" diff --check
 if [[ "$package_blocked" -ne 0 ]]; then
     echo "BLOCKED: application infrastructure package checks require iOS/Xcode host"

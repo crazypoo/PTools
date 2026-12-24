@@ -1,4 +1,9 @@
-# PT6-CLOSE-091～100 RC / GA Readiness
+# PT6-CLOSE-091～100 RC / GA Readiness（历史）
+
+> 本文件是历史 RC/GA 规则与外部宿主责任记录。当前 V6 状态、阻塞和授权边界以
+> [`PT6_V6_001_088_IMPLEMENTATION_STATUS.md`](PT6_V6_001_088_IMPLEMENTATION_STATUS.md)、
+> [`PT6_RELEASE_FINAL_REPORT.md`](PT6_RELEASE_FINAL_REPORT.md) 和
+> [`PT6_V6_RELEASE_CONTRACT.md`](PT6_V6_RELEASE_CONTRACT.md) 为准。
 
 当前代码仍处于 PT6-CLOSE 收尾阶段。PTools 6.0 的代码侧合同、SwiftPM consumer 入口、迁移文档和回滚规则可以提前准备，但没有完整 runtime/host 证据时不能切换正式版本、创建 tag 或宣称 GA。
 

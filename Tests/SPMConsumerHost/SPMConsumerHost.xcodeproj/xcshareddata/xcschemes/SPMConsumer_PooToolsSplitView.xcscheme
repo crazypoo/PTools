@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "32DD7AE456714588A1F5386E"
+               BlueprintIdentifier = "54D05576DF1B28425C9C74F2"
                BuildableName = "SPMConsumer_PooToolsSplitView.app"
                BlueprintName = "SPMConsumer_PooToolsSplitView"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "32DD7AE456714588A1F5386E"
+            BlueprintIdentifier = "54D05576DF1B28425C9C74F2"
             BuildableName = "SPMConsumer_PooToolsSplitView.app"
             BlueprintName = "SPMConsumer_PooToolsSplitView"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "32DD7AE456714588A1F5386E"
+            BlueprintIdentifier = "54D05576DF1B28425C9C74F2"
             BuildableName = "SPMConsumer_PooToolsSplitView.app"
             BlueprintName = "SPMConsumer_PooToolsSplitView"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "32DD7AE456714588A1F5386E"
+            BlueprintIdentifier = "54D05576DF1B28425C9C74F2"
             BuildableName = "SPMConsumer_PooToolsSplitView.app"
             BlueprintName = "SPMConsumer_PooToolsSplitView"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

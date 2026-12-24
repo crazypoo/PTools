@@ -1,4 +1,8 @@
-# PT6-V5 发布收尾与候选冻结说明
+# PT6-V5 发布收尾与候选冻结说明（历史）
+
+> 本文件保留 V5 时间线和阻塞记录；当前 6.0.0 cleanup 与 release handoff 以
+> [`PT6_V6_001_088_IMPLEMENTATION_STATUS.md`](PT6_V6_001_088_IMPLEMENTATION_STATUS.md) 和
+> [`PT6_V6_RELEASE_CONTRACT.md`](PT6_V6_RELEASE_CONTRACT.md) 为准。
 
 版本：`PTools 6.0.0`  
 计划：`PT6-V5-001～144`  

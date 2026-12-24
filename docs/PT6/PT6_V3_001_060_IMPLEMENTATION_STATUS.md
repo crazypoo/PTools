@@ -1,4 +1,8 @@
-# PTools 6.0.0 — PT6-V3-001～060 实施进度
+# PTools 6.0.0 — PT6-V3-001～060 实施进度（历史）
+
+> 本文件是 V3 历史证据，已由 `PT6-V6-001～088` supersede。当前 6.0.0 状态以
+> [`PT6_V6_001_088_IMPLEMENTATION_STATUS.md`](PT6_V6_001_088_IMPLEMENTATION_STATUS.md) 为准；
+> 本文件不得作为 active product、dependency 或 release gate 输入。
 
 更新时间：2026-12-23（Asia/Shanghai）  
 范围：`PTools` 主仓库当前工作树  
@@ -53,8 +57,8 @@
 
 ```text
 bash Scripts/CI/run_spm_onepass_audit.sh --inventory-only          PASS
-python3 Scripts/docs/audit_docs.py --write-all                    PASS
-python3 Scripts/docs/audit_docs.py --check                        PASS
+python3 Scripts/Docs/audit_docs.py --write-all                    PASS
+python3 Scripts/Docs/audit_docs.py --check                        PASS
 python3 Scripts/CI/validate_pt6_v3_contract.py                    PASS
 python3 Scripts/CI/validate_pt6_documentation_gate.py              PASS
 python3 Scripts/CI/validate_pt6_consumer_release_contract.py       PASS

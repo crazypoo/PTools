@@ -6,80 +6,108 @@
 //  Copyright © 2024 crazypoo. All rights reserved.
 //
 
-import UIKit
-import SmartCodable
 import ptools
 
-class LXSiwftBaseModel: SmartCodable {
-    var code:String = ""
-    var tip:String = ""
-    required init() {}
+// English: Demo models use the public Codable/PTModel contract directly.
+// Español: Los modelos de Demo usan directamente el contrato público Codable/PTModel.
+// 中文：Demo 模型直接使用公开的 Codable/PTModel 契约，不再依赖第三方 model codec。
+
+// MARK: - Popover
+
+struct LXSiwftBaseModel: PTCodableModelProtocol {
+    var code: String = ""
+    var tip: String = ""
+
+    init() {}
 }
 
-//MARK: Popover
-class LXHomePopoverModel:LXSiwftBaseModel {
-    var image:String = ""
-    var couponId:String = ""
-    required init(from decoder: any Decoder) throws {
-        fatalError("init(from:) has not been implemented")
-    }
-    
-    required init() {
-        fatalError("init() has not been implemented")
-    }
+struct LXHomePopoverModel: PTCodableModelProtocol {
+    var code: String = ""
+    var tip: String = ""
+    var image: String = ""
+    var couponId: String = ""
+
+    init() {}
 }
 
-class LXHomePopoverMainModel:LXSiwftBaseModel {
-    @SmartFlat var msg:LXHomePopoverModel?
+struct LXHomePopoverMainModel: PTCodableModelProtocol {
+    var code: String = ""
+    var tip: String = ""
+    var msg: LXHomePopoverModel?
+
+    init() {}
 }
 
-//MARK: 首頁Banner
-class YDSBaseModelEX: PTCodableModelProtocol, @unchecked Sendable {
-    var code:String = ""
-    var tips:String = ""
-    var error:String = ""
-    var status:Int = 0
-    var timestamp:String = ""
-    var path:String = ""
-    required init() {}
+// MARK: - 首页 Banner
+
+struct YDSBaseModelEX: PTCodableModelProtocol {
+    var code: String = ""
+    var tips: String = ""
+    var error: String = ""
+    var status: Int = 0
+    var timestamp: String = ""
+    var path: String = ""
+
+    init() {}
 }
 
-class YDSBaseResultModel: PTCodableModelProtocol, @unchecked Sendable {
+struct YDSBaseResultModel: PTCodableModelProtocol {
     var pages: Int = 0
     var startRow: String = ""
     var endRow: String = ""
     var recordsFiltered: String = ""
     var recordsTotal: Int = 0
     var pageNum: String = ""
-    required init() {}
+
+    init() {}
 }
 
-/*
- 继承用聪明子分类
- */
-//@SmartSubclass
-class YDSBaseModel: YDSBaseModelEX,@unchecked Sendable {
-    var msg:String = ""
+struct YDSBaseModel: PTCodableModelProtocol {
+    var code: String = ""
+    var tips: String = ""
+    var error: String = ""
+    var status: Int = 0
+    var timestamp: String = ""
+    var path: String = ""
+    var msg: String = ""
+
+    init() {}
 }
 
-//@SmartSubclass
-class YDSHomeBannerMainModel:YDSBaseModel, @unchecked Sendable {
-    @SmartAny var result:YDSHomeBannerResultModel?
+struct YDSHomeBannerMainModel: PTCodableModelProtocol {
+    var code: String = ""
+    var tips: String = ""
+    var error: String = ""
+    var status: Int = 0
+    var timestamp: String = ""
+    var path: String = ""
+    var msg: String = ""
+    var result: YDSHomeBannerResultModel?
+
+    init() {}
 }
 
-//@SmartSubclass
-class YDSHomeBannerResultModel:YDSBaseResultModel, @unchecked Sendable {
-    @SmartAny var data:[YDSHomeBannerModel] = []
+struct YDSHomeBannerResultModel: PTCodableModelProtocol {
+    var pages: Int = 0
+    var startRow: String = ""
+    var endRow: String = ""
+    var recordsFiltered: String = ""
+    var recordsTotal: Int = 0
+    var pageNum: String = ""
+    var data: [YDSHomeBannerModel] = []
+
+    init() {}
 }
 
-class YDSHomeBannerModel: SmartCodable {
-    var id:String = ""
-    var content:String = ""
-    var name:String = ""
-    var pic:String = ""
-    var createdDate:String = ""
-    ///1商品2消息3网址4其他5开屏6商品7兑换码
-    var type:Int = 0
-    var sort:Int = 0
-    required init() {}
+struct YDSHomeBannerModel: PTCodableModelProtocol {
+    var id: String = ""
+    var content: String = ""
+    var name: String = ""
+    var pic: String = ""
+    var createdDate: String = ""
+    /// 1 商品、2 消息、3 网址、4 其他、5 开屏、6 商品、7 兑换码。
+    var type: Int = 0
+    var sort: Int = 0
+
+    init() {}
 }

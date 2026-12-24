@@ -7,7 +7,9 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import subprocess
 import sys
+from datetime import datetime, timezone
 
 
 def parse_args() -> argparse.Namespace:
@@ -84,6 +86,11 @@ def main() -> int:
                 )
 
     payload = {
+        "generator": "Scripts/CI/validate_swift6_contract.py",
+        "source_revision": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=args.source_root.parent, text=True
+        ).strip(),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "schema_version": 1,
         "source_files": len(source_files),
         "unchecked_sendable_files": sorted(unchecked_files),

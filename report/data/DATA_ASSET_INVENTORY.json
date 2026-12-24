@@ -183,6 +183,24 @@
     {
       "action": "KEEP",
       "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-v6-baseline.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-v6-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
       "format": "yml",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
@@ -2238,15 +2256,6 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
-      "path": "report/current/cocoapods_subspec_graph.json",
-      "source_of_truth": false
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "json",
-      "generated": true,
-      "kind": "REPORT",
       "path": "report/current/concurrency.json",
       "source_of_truth": false
     },
@@ -2374,6 +2383,15 @@
       "generated": true,
       "kind": "REPORT",
       "path": "report/current/spm_dependency_graph.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/current/swift6_contract.json",
       "source_of_truth": false
     },
     {
@@ -2562,6 +2580,15 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/pt6-v6/task-evidence.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/repository/DATA_ASSET_INVENTORY.json",
       "source_of_truth": false
     },
@@ -2701,8 +2728,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-24T10:25:41+08:00",
-  "generator": "Scripts/docs/audit_docs.py",
-  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "generated_at": "2026-12-24T15:19:35+08:00",
+  "generator": "Scripts/Docs/audit_docs.py",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
   "version": "6.0.0"
 }

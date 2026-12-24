@@ -1,10 +1,14 @@
 <!--
+Current report metadata.
 AUTO-GENERATED FILE.
-DO NOT EDIT MANUALLY.
-
+Repository: crazypoo/PTools
+Branch: master
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Source version: 6.0.0
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
+Generator version: 1
 Generator: Scripts/report_concurrency.rb
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T05:45:05Z
+Generated at: 2026-12-24T08:39:02Z
 -->
 
 # PTools 当前 Swift 6 并发扫描
@@ -14,9 +18,8 @@ Generated at: 2026-12-24T05:45:05Z
 | 规则 | 数量 |
 | --- | ---: |
 | main_queue_async | 24 |
-| nonisolated_unsafe | 1 |
 | task_detached | 42 |
-| unchecked_sendable | 60 |
+| unchecked_sendable | 62 |
 
 ## 约束
 

@@ -141,11 +141,8 @@ generated: true
 | [PToolsModel](../modules/ptools-model/README.zh-Hans.md) | `PToolsModel` | `—` |
 | [PToolsModelCombine](../modules/ptools-model-combine/README.zh-Hans.md) | `PToolsModelCombine` | `—` |
 | [PToolsModelCore](../modules/ptools-model-core/README.zh-Hans.md) | `PToolsModelCore` | `—` |
-| [PToolsModelLegacyKakaJSON](../modules/ptools-model-legacy-kaka-json/README.zh-Hans.md) | `PToolsModelLegacyKakaJSON` | `—` |
-| [PToolsModelLegacySmartCodable](../modules/ptools-model-legacy-smart-codable/README.zh-Hans.md) | `PToolsModelLegacySmartCodable` | `—` |
 | [PToolsModelUIKit](../modules/ptools-model-uikit/README.zh-Hans.md) | `PToolsModelUIKit` | `—` |
 | [PToolsNetworkCore](../modules/ptools-network-core/README.zh-Hans.md) | `PToolsNetworkCore` | `—` |
-| [PToolsNetworkLegacyAdapters](../modules/ptools-network-legacy-adapters/README.zh-Hans.md) | `PToolsNetworkLegacyAdapters` | `—` |
 | [PToolsNetworkModelCore](../modules/ptools-network-model-core/README.zh-Hans.md) | `PToolsNetworkModelCore` | `—` |
 | [PToolsNotifications](../modules/ptools-notifications/README.zh-Hans.md) | `PToolsNotifications` | `—` |
 | [PToolsObservability](../modules/ptools-observability/README.zh-Hans.md) | `PToolsObservability` | `—` |

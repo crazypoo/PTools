@@ -163,6 +163,22 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Data/pt6-v6-baseline.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Data/pt6-v6-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Data/registry.yml"
   kind: "SOURCE_OF_TRUTH"
   format: "yml"
@@ -1987,14 +2003,6 @@
   consumer: "repository"
   action: "KEEP"
 -
-  path: "report/current/cocoapods_subspec_graph.json"
-  kind: "REPORT"
-  format: "json"
-  generated: true
-  source_of_truth: false
-  consumer: "repository"
-  action: "KEEP"
--
   path: "report/current/concurrency.json"
   kind: "REPORT"
   format: "json"
@@ -2108,6 +2116,14 @@
   action: "KEEP"
 -
   path: "report/current/spm_dependency_graph.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/current/swift6_contract.json"
   kind: "REPORT"
   format: "json"
   generated: true
@@ -2268,6 +2284,14 @@
   action: "KEEP"
 -
   path: "report/pt6-v5/task-evidence.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-v6/task-evidence.json"
   kind: "REPORT"
   format: "json"
   generated: true

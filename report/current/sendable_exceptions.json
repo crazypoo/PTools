@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_sendable_exceptions.rb",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "generated_at": "2026-12-24T08:39:02Z",
   "generated_from": "PooToolsSource/**/*.swift",
   "allowlist": [
     "PooToolsSource/Category/AVExport+PTEX.swift",
@@ -42,8 +42,16 @@
     "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
     "PooToolsSource/OSSKit/OSSSpeech.swift",
     "PooToolsSource/OSSKit/OSSUtterance.swift",
+    "PooToolsSource/KeyChain/PTKeychainService.swift",
+    "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+    "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+    "PooToolsSource/PToolsStorage/PTStorage.swift",
+    "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+    "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+    "PooToolsSource/Security/PTSecurity.swift",
     "PooToolsSource/SocketKit/PTWebSocketClient.swift",
-    "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift"
+    "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+    "PooToolsSource/MediaViewer/PTMediaBrowserController.swift"
   ],
   "declarations": [
     {
@@ -62,6 +70,12 @@
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
       "line": 24,
       "declaration": "private struct PTSystemPixelBufferBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 34,
+      "declaration": "private final class PTCaptureSessionLifecycleGate: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -138,14 +152,8 @@
     },
     {
       "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "line": 16,
+      "line": 19,
       "declaration": "private struct PTSafeExceptionBox: @unchecked Sendable {",
-      "allowlisted": true
-    },
-    {
-      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "line": 20,
-      "declaration": "private struct PTSafeSignalPointerBox: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -182,7 +190,7 @@
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
       "line": 41,
       "declaration": "public final class PTKeychainService: @unchecked Sendable {",
-      "allowlisted": false
+      "allowlisted": true
     },
     {
       "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
@@ -206,6 +214,12 @@
       "path": "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
       "line": 13,
       "declaration": "public final class MetricsManager: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "line": 26,
+      "declaration": "public class PTMediaBrowserController: PTBaseViewController, @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -258,7 +272,7 @@
     },
     {
       "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
-      "line": 392,
+      "line": 412,
       "declaration": "final class ConverterState: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -275,6 +289,12 @@
       "allowlisted": true
     },
     {
+      "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+      "line": 61,
+      "declaration": "private final class PTBackgroundTaskCompletionGate: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
       "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
       "line": 39,
       "declaration": "private final class PTSQLiteHandle: @unchecked Sendable {",
@@ -288,14 +308,26 @@
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 300,
+      "line": 302,
       "declaration": "public struct PTTLSIdentity: @unchecked Sendable {",
       "allowlisted": true
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 306,
+      "line": 308,
       "declaration": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 44,
+      "declaration": "public final class PTSecurityKeychainEngine: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 203,
+      "declaration": "private final class PTStorageUndoLog: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -311,9 +343,27 @@
       "allowlisted": true
     },
     {
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 11,
+      "declaration": "private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
       "line": 19,
       "declaration": "private struct PTSafeMediaBox<T>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 75,
+      "declaration": "private struct PTScanCGImageBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 78,
+      "declaration": "internal final class PTSecurityKeychainClientStore: @unchecked Sendable, PTSecurityKeychainClient {",
       "allowlisted": true
     },
     {
@@ -354,7 +404,13 @@
     },
     {
       "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
-      "line": 50,
+      "line": 15,
+      "declaration": "private final class PTVideoExportCancellationState: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 69,
       "declaration": "private struct PTSafeAudioExportBox: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -372,11 +428,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
+  "generatedAt": "2026-12-24T08:39:02Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
   "sourceVersion": "6.0.0",
   "generatorVersion": "Scripts/report_sendable_exceptions.rb",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  "sourceInputsDigest": "4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1"
 }

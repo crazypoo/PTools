@@ -19,7 +19,7 @@ SYSTEM_MODULES = {
     "SwiftUI", "TipKit", "UIKit", "YCSymbolTracker",
 }
 REMOTE_SPM_PRODUCTS = {
-    "Alamofire", "CryptoSwift", "IQKeyboardToolbarManager", "SmartCodable", "SnapKit",
+    "Alamofire", "CryptoSwift", "IQKeyboardToolbarManager", "SnapKit",
 }
 
 

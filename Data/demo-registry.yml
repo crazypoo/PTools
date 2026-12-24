@@ -742,17 +742,12 @@ modules:
   canonical_module_id: null
   demos:
 -
-  module_id: "ptools-model-legacy-kaka-json"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos:
--
-  module_id: "ptools-model-legacy-smart-codable"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos:
--
   module_id: "ptools-model-uikit"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-network-core"
   coverage: "documentation"
   canonical_module_id: null
   demos:
@@ -811,16 +806,6 @@ modules:
   canonical_module_id: null
   demos:
     - "navigation.route-value-lab"
--
-  module_id: "ptools-network-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos:
--
-  module_id: "ptools-network-legacy-adapters"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos:
 -
   module_id: "ptools-security-core"
   coverage: "documentation"

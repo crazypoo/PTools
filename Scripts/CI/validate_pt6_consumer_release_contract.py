@@ -44,7 +44,7 @@ def main() -> int:
         "Scripts/CI/build_spm_consumer_matrix.sh",
         "Scripts/CI/validate_spm_release_gate.py",
         "Scripts/CI/validate_pt6_consumer_negative_contract.py",
-        "Scripts/CI/validate_pt6_p0_contract.py",
+        "Scripts/CI/validate_pt6_v6_contract.py",
         "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
         ".github/workflows/spm-full-module-matrix.yml",
         "Scripts/public_api_freeze.json",
@@ -123,6 +123,10 @@ def main() -> int:
         failures.append("workflow must attribute skipped/cancelled upstream jobs before artifact validation")
     if "validate_pt6_consumer_release_contract.py" not in workflow:
         failures.append("workflow must execute the static consumer contract validator")
+    if "validate_pt6_v6_contract.py" not in workflow:
+        failures.append("workflow must execute the current PT6 V6 contract")
+    if "validate_pt6_v3_contract.py" in workflow or "validate_pt6_p0_contract.py" in workflow or "validate_pt6_p1_contract.py" in workflow:
+        failures.append("workflow still executes a superseded PT6 P0/P1/V3 contract")
     if "test_spm_report_roundtrip.sh" not in workflow:
         failures.append("workflow must execute the artifact round-trip validator")
     if "--allow-not-run" in workflow:

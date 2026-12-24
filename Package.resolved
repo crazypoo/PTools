@@ -128,15 +128,6 @@
       }
     },
     {
-      "identity" : "kakajson",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/kakaopensource/KakaJSON.git",
-      "state" : {
-        "revision" : "88d8587a90b8efaac9228baee3a759c25f8a6dd3",
-        "version" : "1.1.2"
-      }
-    },
-    {
       "identity" : "kingfisher",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/onevcat/Kingfisher.git",
@@ -188,15 +179,6 @@
       "state" : {
         "revision" : "890a94e60c59cdf055b4d549dd246f60c6b25b5e",
         "version" : "2.8.0"
-      }
-    },
-    {
-      "identity" : "smartcodable",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/iAmMccc/SmartCodable.git",
-      "state" : {
-        "revision" : "ad1b36d983b676295f9e44fb2dc7d33200f3c873",
-        "version" : "4.4.4"
       }
     },
     {

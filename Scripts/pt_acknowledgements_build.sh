@@ -27,6 +27,9 @@ if [[ -f "$PODFILE_LOCK" ]]; then
   args+=(--podfile-lock "$PODFILE_LOCK")
   input_count=$((input_count + 1))
 fi
+if [[ -d "$ROOT_DIR/.build/checkouts" ]]; then
+  args+=(--checkout-root "$ROOT_DIR/.build/checkouts")
+fi
 if [[ -n "${PT_ACK_OVERRIDES:-}" && -f "$PT_ACK_OVERRIDES" ]]; then
   args+=(--overrides "$PT_ACK_OVERRIDES")
 fi

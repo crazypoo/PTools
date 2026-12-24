@@ -60,7 +60,7 @@
 - 已完成 UserDefaults、Info.plist、ATS、Debug network、WebBridge、错误导出、凭据扫描、许可证和第三方 notice 的宿主责任审计；默认 Core 不隐式带 Debug/Inspector/抓包或额外 capability。
 - 已补齐 6.0 SwiftPM product/import/migration matrix、YD1688 42 条直接映射、Example Demo/host boundary、local fake data 规则和三语文档索引入口。
 - 新增 `Scripts/CI/validate_pt6_privacy_contract.py` 与 `Scripts/CI/validate_pt6_documentation_gate.py`；二者只证明静态合同，不把 consumer `not_run`、Archive、真机或真实宿主标为 `VERIFIED`。
-- `python3 Scripts/docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
+- `python3 Scripts/Docs/audit_docs.py --check` 已通过（281 个 module entries、1168 个文档资产）；新生成的三语模块指南和 inventories 已纳入治理。详见 `docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md`。
 
 ### F：PT6-171～200
 
@@ -128,4 +128,4 @@
 - 未执行全量 iOS Simulator Debug/Release consumer matrix；因此没有把任何产品标为 `VERIFIED`。
 - 未执行真机、宿主业务路径、archive、隐私最终报告或正式发布 tag。
 - D 阶段定向 `swift test` 尝试因 SwiftPM 外部依赖 repository cache 并发抓取竞态中止；已完成 parser、静态覆盖和 `git diff --check`，没有将该单测结果标为通过。
-- E 阶段完整 `Scripts/docs/audit_docs.py --check` 已通过；F 阶段的静态合同和迁移包已落地，仍未执行的是 consumer/host/archive/真机类验收及正式发布授权。
+- E 阶段完整 `Scripts/Docs/audit_docs.py --check` 已通过；F 阶段的静态合同和迁移包已落地，仍未执行的是 consumer/host/archive/真机类验收及正式发布授权。

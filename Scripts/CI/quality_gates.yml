@@ -8,7 +8,7 @@ gates:
     script: Scripts/validate_document_versions.sh
     workflowJob: version-governance
   - id: DOCS
-    script: Scripts/docs/audit_docs.py
+    script: Scripts/Docs/audit_docs.py
     workflowJob: docs-governance
   - id: EXAMPLE
     script: Scripts/Example/validate_demo_coverage.py --check
@@ -29,13 +29,10 @@ gates:
     script: Scripts/validate_xcode_source_warnings.sh
     workflowJob: strict-concurrency
   - id: SPM
-    script: Scripts/validate_spm_module_contract.sh --check && Scripts/validate_spm_distribution_contract.sh && python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
+    script: Scripts/validate_spm_module_contract.sh --check && Scripts/validate_spm_distribution_contract.sh && python3 Scripts/CI/validate_pt6_v6_contract.py
     workflowJob: spm
-  - id: PT6_P0
-    script: python3 Scripts/CI/validate_pt6_p0_contract.py && python3 Scripts/CI/generate_pt6_api_diff_evidence.py
-    workflowJob: governance
-  - id: PT6_P1
-    script: python3 Scripts/CI/validate_pt6_p1_contract.py
+  - id: PT6_V6
+    script: python3 Scripts/CI/validate_pt6_v6_contract.py && python3 Scripts/CI/validate_pt6_consumer_release_contract.py && python3 Scripts/CI/validate_pt6_api_diff_contract.py
     workflowJob: governance
   - id: XCODE
     script: xcodebuild

@@ -1,18 +1,18 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Example/validate_demo_coverage.py
-Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
-Generated at: 2026-12-24T10:25:41+08:00 -->
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T15:19:35+08:00 -->
 # PTools Demo Coverage
 
 - Version: `6.0.0`
-- Modules: `172`
+- Modules: `169`
 - Runnable modules without direct demos: `48` (ratchet baseline: `51`)
 - Factory: `@MainActor registry + compatibility detail host fallback`
 
 | Coverage | Count |
 | --- | ---: |
 | `compatibility_alias` | 2 |
-| `documentation` | 40 |
+| `documentation` | 37 |
 | `entitlement_required` | 1 |
 | `extension_required` | 3 |
 | `physical_device_required` | 5 |

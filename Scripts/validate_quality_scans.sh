@@ -296,10 +296,10 @@ if [[ -n "$new_forceful_operations" ]]; then
   exit 1
 fi
 
-# English: Include the architecture-closure contracts in the normal quality gate.
-# Español: Incluye los contratos de cierre arquitectónico en la puerta de calidad normal.
-# 中文：将架构收口契约纳入常规质量门禁。
-bash Scripts/validate_p1_architecture_closure.sh
+# English: The V6 contract is the only active PT6 architecture/release gate.
+# Español: El contrato V6 es la única puerta activa de arquitectura/lanzamiento de PT6.
+# 中文：V6 contract 是 PT6 当前唯一生效的架构与发布门禁。
+python3 Scripts/CI/validate_pt6_v6_contract.py
 
 # English: Include Phase P cache, MainActor-heavy-work, and extraction contracts in the normal quality gate.
 # Español: Incluye los contratos de caché, trabajo pesado de MainActor y extracción de la Fase P en la puerta normal.

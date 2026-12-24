@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T10:25:41+08:00",
-  "generator": "Scripts/docs/audit_docs.py",
+  "generated_at": "2026-12-24T15:19:35+08:00",
+  "generator": "Scripts/Docs/audit_docs.py",
   "scripts": [
     {
       "action": "KEEP",
@@ -251,6 +251,15 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/final_pt6_v6_scan.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/generate_pt6_api_diff_evidence.py",
       "status": "ACTIVE"
     },
@@ -315,6 +324,33 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/generate_pt6_v5_status.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_v6_baseline.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_v6_module_parity.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_v6_status.py",
       "status": "ACTIVE"
     },
     {
@@ -414,6 +450,15 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/pt6_v5_catalog.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/pt6_v6_catalog.py",
       "status": "ACTIVE"
     },
     {
@@ -727,6 +772,24 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_v5_final_gate.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_v6_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/validate_pt6_xcode_toolchain.sh",
       "status": "ACTIVE"
@@ -852,7 +915,7 @@
       "action": "KEEP",
       "canonical": true,
       "domain": "Docs",
-      "entrypoint": false,
+      "entrypoint": true,
       "language": "py",
       "path": "Scripts/Docs/audit_docs.py",
       "status": "ACTIVE"
@@ -1241,34 +1304,7 @@
       "domain": "PTModel",
       "entrypoint": false,
       "language": "swift",
-      "path": "Scripts/PTModel/audit_model_dependencies.swift",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "PTModel",
-      "entrypoint": false,
-      "language": "swift",
       "path": "Scripts/PTModel/benchmark_models.swift",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "PTModel",
-      "entrypoint": false,
-      "language": "swift",
-      "path": "Scripts/PTModel/migrate_kakajson.swift",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "PTModel",
-      "entrypoint": false,
-      "language": "swift",
-      "path": "Scripts/PTModel/migrate_smartcodable.swift",
       "status": "ACTIVE"
     },
     {
@@ -1278,24 +1314,6 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/PTModel/run_benchmarks.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "PTModel",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/PTModel/validate_65_to_100.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "PTModel",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/PTModel/validate_f1_f3.sh",
       "status": "ACTIVE"
     },
     {
@@ -2190,6 +2208,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
   "version": "6.0.0"
 }

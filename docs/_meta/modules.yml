@@ -2007,36 +2007,6 @@
   canonical_slug: "ptools-model-core"
   aliases: []
 -
-  id: "ptools-model-legacy-kaka-json"
-  name: "PToolsModelLegacyKakaJSON"
-  swiftpm_product: "PToolsModelLegacyKakaJSON"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "ptools-model-legacy-kaka-json"
-  aliases: []
--
-  id: "ptools-model-legacy-smart-codable"
-  name: "PToolsModelLegacySmartCodable"
-  swiftpm_product: "PToolsModelLegacySmartCodable"
-  cocoapods_subspec: ""
-  source: ""
-  category: "unclassified"
-  status: "review"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies: []
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "ptools-model-legacy-smart-codable"
-  aliases: []
--
   id: "ptools-model-uikit"
   name: "PToolsModelUIKit"
   swiftpm_product: "PToolsModelUIKit"
@@ -2068,24 +2038,6 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "ptools-network-core"
-  aliases: []
--
-  id: "ptools-network-legacy-adapters"
-  name: "PToolsNetworkLegacyAdapters"
-  swiftpm_product: "PToolsNetworkLegacyAdapters"
-  cocoapods_subspec: ""
-  source: "PooToolsSource/NetWork"
-  category: "network-compatibility"
-  status: "stable"
-  minimum_ios: "17.0"
-  swift: "6+"
-  dependencies:
-    - "PToolsNetworkModelCore"
-    - "PToolsModelLegacySmartCodable"
-    - "PToolsModelLegacyKakaJSON"
-  owner: "PTools maintainers"
-  docs: true
-  canonical_slug: "ptools-network-legacy-adapters"
   aliases: []
 -
   id: "ptools-network-model-core"

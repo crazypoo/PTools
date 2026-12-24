@@ -1,0 +1,2023 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-V6-001..088",
+  "version": "6.0.0",
+  "generatedAt": "2026-12-24T16:39:48+08:00",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+  "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+  "workingTree": "DIRTY",
+  "tasks": [
+    {
+      "taskID": "PT6-V6-001",
+      "phase": "A",
+      "title": "建立 V6 基线",
+      "scope": "固定 VERSION、HEAD、工具链、工作树与输入摘要",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Data/pt6-v6-baseline.json",
+        "Scripts/CI/generate_pt6_v6_baseline.py"
+      ],
+      "evidence": [
+        "PT6 V6 baseline captured at HEAD 402216bd4881cb54a662143977c464064c604b92"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-002",
+      "phase": "A",
+      "title": "统一 docs 根目录",
+      "scope": "将 tracked Docs/ 迁移到 canonical docs/ 并验证 case-only collision",
+      "priority": "P0",
+      "implementation": "BLOCKED",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/normalize_docs_case.sh",
+        "report/docs/PT6_DOCS_PATH_MIGRATION.json"
+      ],
+      "evidence": [
+        "88 tracked Docs/ mappings generated; 0 content conflicts"
+      ],
+      "blockers": [
+        "Current Work Mode denies .git/index.lock creation; Jax must stage the case-only rename on a writable Git checkout"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-003",
+      "phase": "A",
+      "title": "统一 Network fixture 拼写",
+      "scope": "PooToolsNetWork 只保留负向契约，Consumer fixture 使用 PooToolsNetwork",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        "Canonical PooToolsNetwork fixture/scheme regenerated; retired PooToolsNetWork remains negative-only"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-004",
+      "phase": "A",
+      "title": "补齐发布证据入口",
+      "scope": "补齐 V6 release、migration、architecture、privacy、consumer 文档入口",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_BASELINE.md",
+        "docs/PT6/PT6_V6_RELEASE_CONTRACT.md",
+        "docs/PT6/PT6_V6_MIGRATION_GUIDE.md",
+        "docs/PT6/PT6_V6_ARCHITECTURE.md",
+        "docs/PT6/PT6_V6_PRIVACY_SECURITY.md"
+      ],
+      "evidence": [
+        "V6 baseline, release, migration, architecture and privacy entry documents added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-005",
+      "phase": "A",
+      "title": "修复大小写路径引用",
+      "scope": "治理脚本和 workflow 统一引用 Scripts/Docs 与 canonical docs/",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        ".github/workflows/ptools-governance.yml",
+        "Scripts/CI/check_5_56_1_governance.sh",
+        "Scripts/CI/quality_gate.sh"
+      ],
+      "evidence": [
+        "Active Scripts/Docs path references normalized"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-006",
+      "phase": "A",
+      "title": "收紧隐私静态门禁",
+      "scope": "由 PTWebSecurityPolicy 拥有 origin/payload 契约，Bridge 只消费策略",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_privacy_contract.py"
+      ],
+      "evidence": [
+        "Static gate now checks PTWebSecurityPolicy ownership and bridge policy consumption"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-007",
+      "phase": "A",
+      "title": "WebBridge 回归证据",
+      "scope": "保留 origin、payload、generation、main-frame 负向路径的静态/测试证据",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTWebCore/PTWebBridge origin, payload, generation and main-frame contracts remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-008",
+      "phase": "A",
+      "title": "生成 manifest provenance",
+      "scope": "用 live dump-package 记录 manifest 与环境来源",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "report/spm/onepass/manifest.json",
+        "report/spm/onepass/manifest.provenance.json"
+      ],
+      "evidence": [
+        "Live dump-package manifest and provenance regenerated"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-009",
+      "phase": "A",
+      "title": "移除 V5 gate 例外",
+      "scope": "禁止旧版本 gate 继续要求已删除的 legacy products/dependencies",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_p1_contract.py",
+        "Scripts/CI/quality_gates.yml"
+      ],
+      "evidence": [
+        "V6 governance no longer requires removed legacy products"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-010",
+      "phase": "A",
+      "title": "重算 API diff",
+      "scope": "以当前 6.0.0 public API report 作为候选输入，区分预期移除",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "report/current/public_api.json",
+        "Scripts/public_api_classification.json",
+        "api-baseline/removals_6.0.0-dev.txt",
+        "report/pt6-p0/api-diff-evidence.json"
+      ],
+      "evidence": [
+        "Current public API report/classification regenerated and 224 removals reviewed with 0 unexpected/stale entries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-011",
+      "phase": "A",
+      "title": "安全与生命周期复核",
+      "scope": "检查 legacy boundary、异步生命周期、隐私和敏感数据出口",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_PRIVACY_SECURITY.md"
+      ],
+      "evidence": [
+        "Active source scan and privacy/security contract pass; lifecycle/device evidence remains Jax-owned"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-012",
+      "phase": "A",
+      "title": "拆分工具链测试",
+      "scope": "区分 host static、SwiftPM、consumer、Xcode/device 责任",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Data/pt6-v6-baseline.json",
+        "Scripts/CI/generate_pt6_v6_status.py"
+      ],
+      "evidence": [
+        "Ledger separates static, unit, consumer and device status axes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-013",
+      "phase": "A",
+      "title": "清理旧构建产物",
+      "scope": "清理旧 fixture、scheme、锁文件残留与已删除 target 引用",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.resolved",
+        "PooTools.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        "Old generated fixtures, schemes and lock pins removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-014",
+      "phase": "A",
+      "title": "确认核心依赖边界",
+      "scope": "确认 PTModelCore、NetworkModelCore、WebCore 的依赖方向",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Package target graph keeps PTModelCore and NetworkModelCore Foundation-first boundaries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-015",
+      "phase": "A",
+      "title": "固定 host 映射",
+      "scope": "记录 Demo/Consumer/Xcode host 到 canonical product 的映射",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Tests/SPMConsumerFixtures/Generated/ProductIndex.json"
+      ],
+      "evidence": [
+        "Live product index is the current host mapping source"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-016",
+      "phase": "B",
+      "title": "建立 PTModel 能力基线",
+      "scope": "按能力矩阵标记现有 Codable/PTModel 实现与证据",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_PTMODEL_CAPABILITY_MATRIX.md"
+      ],
+      "evidence": [
+        "V6 PTModel capability matrix added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-017",
+      "phase": "B",
+      "title": "固定 canonical API",
+      "scope": "统一 PTModelDecoder、PTModelEncoder、PTStaticCodec 和 Network typed facade",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTModelDecoder/PTModelEncoder/PTStaticCodec and typed Network facade identified as canonical"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-018",
+      "phase": "B",
+      "title": "JSON 转换能力",
+      "scope": "验证 Data、String、Dictionary、PTJSONValue 的双向边界",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTJSONValue/PTModelCodec and existing core tests cover JSON conversion boundaries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-019",
+      "phase": "B",
+      "title": "精度与 coercion",
+      "scope": "固定整数、浮点、Decimal/number raw representation 和 compatible policy",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTJSONNumber raw representation and compatible/strict policy remain in ModelCore"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-020",
+      "phase": "B",
+      "title": "missing/null/default",
+      "scope": "固定缺失、null、invalid 与默认值恢复语义",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTFieldRecovery/PTModelPolicy and macro defaults provide missing/null/invalid semantics"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-021",
+      "phase": "B",
+      "title": "keys/aliases/collision",
+      "scope": "固定 key mapping、path、alias 和 duplicate key policy",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTKey/PTPath schema mapping and duplicate-key policy remain covered"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-022",
+      "phase": "B",
+      "title": "flat model",
+      "scope": "固定 PTFlat 静态字段展开与回写语义",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTFlat static field scanner and macro golden fixture remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-023",
+      "phase": "B",
+      "title": "typed/stringified value",
+      "scope": "固定 PTAnyJSONValueBridge 与 PTStringifiedValue 的显式边界",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTAnyJSONValueBridge/PTStringifiedValue are explicit typed boundaries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-024",
+      "phase": "B",
+      "title": "inheritance/generic",
+      "scope": "固定 PTStaticClassModel、PTSubclass 和 generic model 的编码解码",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTStaticClassModel/PTSubclass and generic macro fixtures remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-025",
+      "phase": "B",
+      "title": "recursive collections",
+      "scope": "固定 nested object、array、dictionary、optional recursion",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Nested object, array, dictionary and optional model tests remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-026",
+      "phase": "B",
+      "title": "lossy collections",
+      "scope": "固定 skipInvalid、default、preserveIndexAsNil 策略",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTLossyCollectionStrategy and raw collection decode paths remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-027",
+      "phase": "B",
+      "title": "Foundation codecs",
+      "scope": "固定 Date、URL、Data、UUID、CGFloat 等 Foundation codec",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTModelFoundationCodecs remains the Foundation codec boundary"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-028",
+      "phase": "B",
+      "title": "transform/validate lifecycle",
+      "scope": "固定 decode/encode transform、validate phase 与失败路径",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTTransform/PTValidate annotation lifecycle remains in schema codec"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-029",
+      "phase": "B",
+      "title": "polymorphism/extras",
+      "scope": "固定 discriminator registry 与 opt-in extras round-trip",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Polymorphism registry and explicit extras round-trip remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-030",
+      "phase": "B",
+      "title": "patch/diff/migration",
+      "scope": "固定 update、patch、diff、migration API 的 value semantics",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTModelRuntime patch/diff/migration APIs and property tests remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-031",
+      "phase": "B",
+      "title": "macro/Codable interop",
+      "scope": "固定 PTModel macro、manual PTStaticModel 和普通 Codable 互操作",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Macro and manual Codable/PTStaticModel fallback fixtures remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-032",
+      "phase": "B",
+      "title": "Swift 6 Sendable",
+      "scope": "固定 model/decoder/encoder/session 的 Sendable 边界",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Model core public value/session types retain Sendable annotations"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-033",
+      "phase": "B",
+      "title": "streaming/resource limits",
+      "scope": "固定 chunk decoder、byte sink、depth/bytes/collection limits",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Chunk decoder, byte sinks, scanner limits and cleanup tests remain present"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-034",
+      "phase": "B",
+      "title": "performance evidence",
+      "scope": "保留 deterministic benchmark 与 concurrent 1,000 task 指标入口",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Benchmark runner and manifest retain P99/concurrency measurement entry points"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-035",
+      "phase": "B",
+      "title": "能力矩阵 gate",
+      "scope": "能力矩阵必须有实现文件、测试或明确不适用证据",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_PTMODEL_CAPABILITY_MATRIX.md",
+        "Scripts/CI/validate_pt6_v6_contract.py"
+      ],
+      "evidence": [
+        "Capability matrix and V6 contract gate added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-036",
+      "phase": "C",
+      "title": "迁移 Demo Popover",
+      "scope": "移除 SmartCodable property wrapper，使用原生 Codable value model",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "PooTools/PTTestNewModel.swift"
+      ],
+      "evidence": [
+        "Popover Demo models migrated to native Codable structs"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-037",
+      "phase": "C",
+      "title": "迁移 Demo Banner",
+      "scope": "移除 SmartAny/继承 codec，使用 native Codable banner envelope",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "PooTools/PTTestNewModel.swift"
+      ],
+      "evidence": [
+        "Banner envelope/result/data models migrated to native Codable structs"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-038",
+      "phase": "C",
+      "title": "强化 PTModel Demo",
+      "scope": "Demo 展示 canonical PTModel API 与 network root/path/list/diagnostics",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PTModelNetworkDemoViewController already uses canonical PTNetworkResponseDecoder/PTModel paths"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-039",
+      "phase": "C",
+      "title": "删除 SmartCodable adapter",
+      "scope": "删除 adapter source、target、product、fixture 和 direct dependency",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift",
+        "PooToolsSource/PToolsModelLegacySmartCodable/PTLegacySmartCodableAdapter.swift"
+      ],
+      "evidence": [
+        "SmartCodable target/product/source/fixture removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-040",
+      "phase": "C",
+      "title": "删除 KakaJSON adapter",
+      "scope": "删除 adapter source、target、product、fixture 和 direct dependency",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift",
+        "PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJSONAdapter.swift",
+        "PooToolsSource/PToolsModelLegacyKakaJSON/PTBaseModelLegacyKakaJSON.swift"
+      ],
+      "evidence": [
+        "KakaJSON target/product/source/fixture removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-041",
+      "phase": "C",
+      "title": "删除 Network legacy adapter",
+      "scope": "删除 PTNetworkLegacyAdapters 与 legacy decoder facade",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift",
+        "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift"
+      ],
+      "evidence": [
+        "Network legacy adapter target/source removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-042",
+      "phase": "C",
+      "title": "删除 retired decoder cases",
+      "scope": "PTNetworkDecoderKind 只保留 ptModel/codable canonical cases",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift"
+      ],
+      "evidence": [
+        "PTNetworkDecoderKind now retains only ptModel/codable"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-043",
+      "phase": "C",
+      "title": "固定 canonical Network API",
+      "scope": "Network 只走 typed Codable/PTModel response path",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Network+TypedRequest and NetworkModelBridge are canonical typed entry points"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-044",
+      "phase": "C",
+      "title": "保留合法模型",
+      "scope": "保留 PTNetworkModelCore、PTModelCore 与合法 response snapshots",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "PToolsNetworkModelCore and response snapshot sources retained"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-045",
+      "phase": "C",
+      "title": "删除旧 library products",
+      "scope": "manifest 不再发布三个 legacy library products",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        "Three legacy library products removed from manifest"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-046",
+      "phase": "C",
+      "title": "删除旧 executable fixtures",
+      "scope": "manifest 不再发布三个 legacy executable fixtures",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift"
+      ],
+      "evidence": [
+        "Three legacy executable fixture products removed from manifest"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-047",
+      "phase": "C",
+      "title": "删除旧 SwiftPM packages",
+      "scope": "Package.swift/resolved 不再包含 SmartCodable/KakaJSON pins",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.swift",
+        "Package.resolved",
+        "PooTools.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ],
+      "evidence": [
+        "SmartCodable/KakaJSON package declarations and pins removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-048",
+      "phase": "C",
+      "title": "移除 Demo direct codec",
+      "scope": "PooTools Example Xcode project 不再直接链接 SmartCodable",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "PooTools.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        "Demo Xcode direct SmartCodable package dependency removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-049",
+      "phase": "C",
+      "title": "更新 locks",
+      "scope": "Package.resolved、workspace lock、Podfile 旧注释与产品引用一致",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Package.resolved",
+        "PooTools.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "Podfile"
+      ],
+      "evidence": [
+        "lock/comment residue removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-050",
+      "phase": "C",
+      "title": "退役旧工具",
+      "scope": "移除旧 model migration/audit/fixture gates",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/PTModel/migrate_smartcodable.swift",
+        "Scripts/PTModel/migrate_kakajson.swift",
+        "Scripts/PTModel/validate_65_to_100.sh",
+        "Scripts/PTModel/validate_f1_f3.sh"
+      ],
+      "evidence": [
+        "obsolete model migration/audit gates retired"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-051",
+      "phase": "C",
+      "title": "建立 retirement map",
+      "scope": "记录 removed product/symbol 到 PTModel/Network canonical replacement",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_RETIREMENT_MAP.md"
+      ],
+      "evidence": [
+        "Removed products, decoder cases, fixtures and spelling map to canonical 6.0.0 replacements"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-052",
+      "phase": "C",
+      "title": "编写 migration guide",
+      "scope": "给 5.x consumer 提供 6.0.0 Codable/PTModel/Network 迁移说明",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_MIGRATION_GUIDE.md"
+      ],
+      "evidence": [
+        "5.x model/network consumer migration guide added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-053",
+      "phase": "C",
+      "title": "zero dependency gate",
+      "scope": "active shipped source、manifest、registry、fixture 不得残留旧 codec 依赖",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_v6_contract.py",
+        "Scripts/module_registry.json",
+        "Scripts/dependency_freeze.json"
+      ],
+      "evidence": [
+        "active manifest/registry/source scan has zero retired codec imports"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-054",
+      "phase": "D",
+      "title": "文档 inventory",
+      "scope": "以 canonical docs/ 重新生成文档资产清单",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "report/docs/DOCUMENT_INVENTORY.json",
+        "report/docs/DOCUMENT_INVENTORY.md",
+        "docs/_meta/modules.yml",
+        "docs/index/MODULES.en.md",
+        "docs/index/MODULES.es.md",
+        "docs/index/MODULES.zh-Hans.md"
+      ],
+      "evidence": [
+        "Scripts/Docs/audit_docs.py --write-all and --check pass; inventory regenerated from canonical docs/"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-055",
+      "phase": "D",
+      "title": "唯一 VERSION_HISTORY",
+      "scope": "只保留一个当前版本历史入口，其余为历史引用",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_VERSION_HISTORY.md",
+        "CHANGELOG.md"
+      ],
+      "evidence": [
+        "VERSION is the only version source; one V6 current version-history entry now points historical detail to CHANGELOG"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-056",
+      "phase": "D",
+      "title": "模型文档收敛",
+      "scope": "model guide 只描述 Codable/PTModel，不再把旧 codec 当 active path",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/model/PTMODEL_GUIDE.md"
+      ],
+      "evidence": [
+        "PTModel guide now describes only Codable/PTModel and typed Network paths; retired codec products are documented as removed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-057",
+      "phase": "D",
+      "title": "合并 release reports",
+      "scope": "合并 V1～V5 结论为 PT6_RELEASE_FINAL_REPORT",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_RELEASE_FINAL_REPORT.md"
+      ],
+      "evidence": [
+        "Final report consolidates CLOSE/P0/P1/V3/V5 history and points current status to the V6 ledger"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-058",
+      "phase": "D",
+      "title": "迁移文档收敛",
+      "scope": "旧迁移文档标记历史，当前迁移指向 6.0.0 guide",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/migration/YD1688_PTools_SPM_Parity_Plan.md",
+        "docs/PT6/PT6_V5_HOST_APP_MIGRATION.md",
+        "docs/PT6/PT6_V5_RELEASE_CLOSURE.md"
+      ],
+      "evidence": [
+        "Historical migration/release docs are explicitly superseded and link to the current V6 migration/contract"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-059",
+      "phase": "D",
+      "title": "清理旧审计",
+      "scope": "删除/归档不再执行的 host process 与 legacy audit 入口",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/modules/model-legacy-kaka-json",
+        "docs/modules/model-legacy-smart-codable",
+        "docs/modules/ptools-model-legacy-kaka-json",
+        "docs/modules/ptools-model-legacy-smart-codable",
+        "docs/modules/ptools-network-legacy-adapters"
+      ],
+      "evidence": [
+        "Retired generated legacy module guides removed from active docs; historical decisions remain in V6 retirement/retention docs"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-060",
+      "phase": "D",
+      "title": "模块 guides",
+      "scope": "canonical modules 具备当前入口、依赖、验证责任说明",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_MODULE_GUIDES.md"
+      ],
+      "evidence": [
+        "Current module guide contract records canonical model/network products, dependency ownership and validation responsibility"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-061",
+      "phase": "D",
+      "title": "README/RELEASE/Demo",
+      "scope": "主 README、release guide、Demo guide 指向当前 6.0.0 入口",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "README.md",
+        "docs/README.md",
+        "docs/maintainers/RELEASE.md",
+        "docs/PT6/PT6_V6_DEMO_GUIDE.md"
+      ],
+      "evidence": [
+        "README, release guide and Demo guide now point to the V6 6.0.0 contract and migration entry"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-062",
+      "phase": "D",
+      "title": "architecture/privacy quality",
+      "scope": "补齐当前架构、质量门禁和隐私安全证据索引",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_EVIDENCE_INDEX.md",
+        "docs/PT6/PT6_V6_ARCHITECTURE.md",
+        "docs/PT6/PT6_V6_PRIVACY_SECURITY.md"
+      ],
+      "evidence": [
+        "Current architecture, privacy/security, quality and evidence owners are indexed without replacing runtime/device evidence"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-063",
+      "phase": "D",
+      "title": "report retention",
+      "scope": "报告保留规则区分 current evidence 与 historical report",
+      "priority": "P2",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_DOCUMENTATION_RETENTION.md"
+      ],
+      "evidence": [
+        "Retention policy separates current rules, historical reports and generated evidence"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-064",
+      "phase": "D",
+      "title": "license/notice",
+      "scope": "确认移除依赖后许可证与 NOTICE 不再列旧 codec",
+      "priority": "P1",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "LICENSE, third-party notices and acknowledgement guide contain no removed SmartCodable/KakaJSON dependency entry"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-065",
+      "phase": "D",
+      "title": "required paths",
+      "scope": "生成器与 required-path gate 只引用当前路径",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/Example/generate_demo_registry.py",
+        "Data/demo-registry.yml"
+      ],
+      "evidence": [
+        "Generators and current required-path documentation assets use canonical docs/ and live module identities"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-066",
+      "phase": "D",
+      "title": "historical cleanup validation",
+      "scope": "验证历史文档可追溯但不进入 active gate",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_CLOSE_STATUS.md",
+        "docs/PT6/PT6_RC_READINESS.md",
+        "docs/PT6/PT6_V6_DOCUMENTATION_RETENTION.md"
+      ],
+      "evidence": [
+        "Historical docs remain traceable and are marked superseded; active V6 gates do not consume historical task ledgers"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-067",
+      "phase": "D",
+      "title": "future roadmap",
+      "scope": "建立 6.0.0 之后的 ROADMAP，不把 V6 cleanup 延伸为 6.1 API",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "ROADMAP.md",
+        "docs/PT6/PT6_V6_ROADMAP.md"
+      ],
+      "evidence": [
+        "6.x roadmap is separate from V6 cleanup and explicitly forbids turning cleanup into a 6.1 API"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-068",
+      "phase": "E",
+      "title": "generated fixtures",
+      "scope": "重新生成 manifest、fixture、scheme 与 provenance",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj",
+        "Scripts/CI/generate_spm_consumer_fixtures.py",
+        "Scripts/CI/generate_spm_consumer_host.rb",
+        "report/spm/onepass"
+      ],
+      "evidence": [
+        "Live SwiftPM one-pass inventory regenerated: targets=209, products=170, sources=1537, anomalies=0, cycles=0; generated consumer products=170"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-069",
+      "phase": "E",
+      "title": "registry freeze",
+      "scope": "module/product registry 与 live manifest 对齐并冻结",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/module_registry.json",
+        "docs/_meta/modules.yml",
+        "report/current/module_parity.json",
+        "Scripts/CI/generate_pt6_v6_module_parity.py"
+      ],
+      "evidence": [
+        "Module freeze and V6 module parity pass: products=170, libraries=167, targets=209; registry has no retired active product"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-070",
+      "phase": "E",
+      "title": "remove old allowlists",
+      "scope": "删除旧 codec/legacy product allowlist 例外",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/dependency_freeze.json",
+        "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
+        "Scripts/validate_p1_dependency_supply_chain.sh"
+      ],
+      "evidence": [
+        "SmartCodable/KakaJSON and retired product allowlist decisions removed from active dependency gates"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-071",
+      "phase": "E",
+      "title": "remove old gates",
+      "scope": "workflow/quality gate 只执行 V6 current contracts",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        ".github/workflows/ptools-governance.yml",
+        ".github/workflows/spm-full-module-matrix.yml",
+        "Scripts/CI/quality_gates.yml",
+        "Scripts/validate_quality_scans.sh"
+      ],
+      "evidence": [
+        "Active workflow and visible quality gate now use PT6 V6 contracts; old P0/P1 identifiers are historical only"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-072",
+      "phase": "E",
+      "title": "SPM/Pods overlap",
+      "scope": "重算依赖 ownership，确认旧 codec 不再由 Pod/SwiftPM 交叉拥有",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/Governance/generate_all_current_reports.sh",
+        "Scripts/report_current_summaries.rb",
+        "report/current/spm_dependency_graph.json",
+        "report/current/dependency_direction.json"
+      ],
+      "evidence": [
+        "Current reports pass SwiftPM-only distribution and dependency-direction checks with violations=0 and allowlisted=0"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-073",
+      "phase": "E",
+      "title": "negative retirement gate",
+      "scope": "旧 product/import/path 必须在 negative contract 中失败",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/NegativeContracts.json",
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py"
+      ],
+      "evidence": [
+        "Negative consumer contract retains retired import/product rejection while canonical PooToolsNetwork remains positive"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-074",
+      "phase": "E",
+      "title": "test assets",
+      "scope": "测试 target 与 fixture 只使用 canonical product",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj"
+      ],
+      "evidence": [
+        "Generated test assets and schemes contain only current canonical products; demo coverage check passes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-075",
+      "phase": "E",
+      "title": "headless consumer",
+      "scope": "保留 Foundation-only PTModel/Network consumer evidence",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "report/spm/onepass/manifest.json",
+        "report/spm/onepass/all_findings.csv",
+        "Scripts/CI/run_spm_onepass_audit.sh"
+      ],
+      "evidence": [
+        "Foundation-oriented headless inventory completed with diagnostics=0 and no graph anomalies; Xcode build remains NOT_RUN"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-076",
+      "phase": "E",
+      "title": "full matrix",
+      "scope": "生成 Debug/Release consumer matrix 入口，不宣称未执行的 build 通过",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/xcshareddata/xcschemes"
+      ],
+      "evidence": [
+        "Debug/Release consumer scheme matrix regenerated for 167 library products; actual Xcode consumer build intentionally left NOT_RUN"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-077",
+      "phase": "E",
+      "title": "release privacy/debug",
+      "scope": "确认 release/debug 资源和隐私 manifest 入口一致",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_privacy_contract.py",
+        "report/current/governance.json",
+        "docs/PT6/PT6_V6_PRIVACY_SECURITY.md"
+      ],
+      "evidence": [
+        "Privacy, debug/release boundary and current governance reports pass static checks; runtime/device evidence remains Jax-owned"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-078",
+      "phase": "E",
+      "title": "acknowledgements",
+      "scope": "移除依赖后更新 acknowledgements provenance",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/pt_acknowledgements_build.sh",
+        "Tools/PTAcknowledgementsGenerator/main.swift",
+        ".build/pt6-swiftpm/ack-output/PTAcknowledgements.json"
+      ],
+      "evidence": [
+        "Acknowledgements manifest generated with 25 entries and strict validation passes using local checkout license provenance"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-079",
+      "phase": "E",
+      "title": "reproducible measurements",
+      "scope": "保留版本、工具链、输入摘要和 benchmark measurement 约束",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Data/pt6-v6-baseline.json",
+        "report/spm/onepass/manifest.provenance.json",
+        "Scripts/CI/generate_pt6_v6_status.py"
+      ],
+      "evidence": [
+        "VERSION, source revision, sourceInputsDigest, manifest provenance and benchmark entry points are retained; no floating release claim added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-080",
+      "phase": "E",
+      "title": "ledger/report",
+      "scope": "生成最终 V6 status ledger 与阶段汇总",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Data/pt6-v6-status.json",
+        "docs/PT6/PT6_V6_001_088_IMPLEMENTATION_STATUS.md",
+        "report/pt6-v6/task-evidence.json"
+      ],
+      "evidence": [
+        "V6 machine-readable ledger and human-readable stage report regenerated after Phase E evidence updates"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-081",
+      "phase": "F",
+      "title": "final scan",
+      "scope": "执行 active source/manifest/docs/security final scan",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "BLOCKED_ENV",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "Scripts/CI/final_pt6_v6_scan.py"
+      ],
+      "evidence": [
+        "Active source, manifest, privacy, docs content, demo coverage and API diff scan are clean; strict Git index scan is blocked by case-only Docs/ and PooToolsNetWork paths"
+      ],
+      "blockers": [
+        "Run case-only rename in a writable checkout, then rerun final_pt6_v6_scan.py"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-082",
+      "phase": "F",
+      "title": "Demo startup guide",
+      "scope": "说明 Demo 依赖、Scheme、网络/权限验证边界",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_DEMO_GUIDE.md"
+      ],
+      "evidence": [
+        "Demo dependency, scheme, canonical model/network entry and runtime/device validation responsibility are documented"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-083",
+      "phase": "F",
+      "title": "Jax device handoff",
+      "scope": "明确真机、签名、Archive、权限和多 Scene 待 Jax 验证",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_DEVICE_HANDOFF.md"
+      ],
+      "evidence": [
+        "Jax-owned checklist covers Xcode Debug/Release, Archive/signing, consumer schemes, permissions, media, BLE, Face ID, multi Scene and device evidence format"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-084",
+      "phase": "F",
+      "title": "host migration",
+      "scope": "给 YD1688/外部 consumer 的 canonical migration packet",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_HOST_MIGRATION_PACKET.md"
+      ],
+      "evidence": [
+        "Canonical migration packet added for NeonOcean_iOS, CrazyDashboard and YD1688 without modifying external host repositories"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-085",
+      "phase": "F",
+      "title": "version history",
+      "scope": "记录 V6 cleanup 时间线与移除项，不修改历史事实",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_VERSION_HISTORY.md",
+        "CHANGELOG.md"
+      ],
+      "evidence": [
+        "V6 cleanup timeline records removed codec/network products while preserving historical version detail"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-086",
+      "phase": "F",
+      "title": "6.x roadmap",
+      "scope": "确认 6.0.0 后只规划新需求，不回填本次清理为新 API",
+      "priority": "P1",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_V6_ROADMAP.md",
+        "ROADMAP.md"
+      ],
+      "evidence": [
+        "6.x roadmap explicitly separates future requirements from the completed 6.0.0 cleanup and does not add a new API"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-087",
+      "phase": "F",
+      "title": "final report",
+      "scope": "生成 PT6 release final report 与 machine-readable evidence",
+      "priority": "P0",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [
+        "docs/PT6/PT6_RELEASE_FINAL_REPORT.md",
+        "docs/PT6/PT6_V6_EVIDENCE_INDEX.md",
+        "Data/pt6-v6-status.json"
+      ],
+      "evidence": [
+        "Final report, evidence index and machine-readable status ledger now include all 88 V6 tasks and explicit Jax handoff boundaries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V6-088",
+      "phase": "F",
+      "title": "publish authorization",
+      "scope": "仅在独立授权后发布/tag/推送；本轮不自动执行",
+      "priority": "P0",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+      "sourceInputsDigest": "28f69430f46f5987b0b43baa8c5c876fe82b40cd1bfe30a3fccd5d91263c00de",
+      "changedFiles": [],
+      "evidence": [
+        "Publish authorization was intentionally not exercised; no commit, tag, GitHub release or push was created"
+      ],
+      "blockers": [],
+      "notes": ""
+    }
+  ],
+  "summary": {
+    "implementation": {
+      "CODE_DONE": 61,
+      "NO_CHANGE_VERIFIED": 26,
+      "BLOCKED": 1,
+      "TODO": 0,
+      "IN_PROGRESS": 0
+    },
+    "static": {
+      "PASS": 86,
+      "FAIL": 0,
+      "BLOCKED_ENV": 2,
+      "NOT_RUN": 0
+    },
+    "unit": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 88
+    },
+    "consumerBuild": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 88
+    },
+    "device": {
+      "PENDING_JAX": 88,
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 0
+    }
+  }
+}

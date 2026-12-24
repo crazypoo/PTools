@@ -3,15 +3,17 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
+Source revision: 402216bd4881cb54a662143977c464064c604b92
 Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
+Source inputs digest: 4ac39d6a48ffeeea2dcd1e0190153b4820960f6a1920488c3d0c9bd317cdeda1
 Generator version: 1
-Generator: current-report-normalizer
-Generated at: 2026-12-23T14:38:37Z
+Generator: Scripts/audit_duo_uikit_coverage.py
+Generated at: 2026-12-24T08:39:02Z
 -->
-Source revision: be6cf4b34b62ce2c36f7639993c3eac176fd9ecb
-Source manifest hash: 94c1e59b766ece9262682fde24122d12c890cba2c87e2cf367c113fc1db6bb39
+Generator: Scripts/audit_duo_uikit_coverage.py
+Source revision: 402216bd4881cb54a662143977c464064c604b92
+Generated at: 2026-12-24T08:30:04.648590+00:00
+Source manifest hash: 50e3963653fc1d3f39c92d670e1192c4a37a80bec38e3df57a9e669832463389
 Audit rule version: 5.69.0-duo-2026-10-24-r4
 
 # iPhone Duo Test Matrix Template / Plantilla / 测试矩阵模板

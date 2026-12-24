@@ -10,18 +10,17 @@
 PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限和调试工具库。Core 是默认
 基础边界，其他功能按需安装。
 
-PTools 支持中文、粤语、英文和西班牙语资源。当前开发代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION` 和正式 Git tag 为准；当前迁移目标为 `6.0.0`，真机/宿主回归与发布证据仍由 Jax 验收。
+PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线为 iOS 17+ / Swift 6+，版本事实
+以 `VERSION` 和正式 Git tag 为准；当前版本为 `6.0.0`，真机/宿主回归与发布证据仍由 Jax 验收。
 
-### 6.0.0 P0 release boundary
+### 6.0.0 V6 release boundary
 
 6.0.0 的主线分发只使用 Swift Package Manager；新代码按实际能力显式导入 canonical product，
-例如网络使用 `import PooToolsNetwork`，安全能力使用 `import PooToolsSecurity`。`PooToolsNetWork`、
-`PooToolsDataEncrypt`、旧 `PooTools` umbrella 和 `PTDataEncryption` 不属于 6.0 live contract。
-Demo 仍保留非重叠 CocoaPods（例如 SVGAPlayer、Swinject、KTVHTTPCache、FlagKit、SwiftLint），
-但 Alamofire、SmartCodable、SnapKit、CryptoSwift 和 IQKeyboardToolbarManager 只从 SwiftPM 解析。
-独立 consumer 的 `not_run`/`blocked` 不代表通过；请按 [P0 实施状态](docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md)
-和 [P0 安全契约](docs/PT6/PT6_P0_SECURITY_CONTRACT.md) 查看当前证据。
+例如网络使用 `import PooToolsNetwork`，模型使用 `PToolsModelCore`/`PToolsModel`，安全能力使用
+`import PooToolsSecurity`。`PooToolsNetWork`、`PooToolsDataEncrypt`、SmartCodable、KakaJSON、
+`PToolsNetworkLegacyAdapters` 和旧 umbrella 兼容入口不属于 6.0 live contract。
+独立 consumer 的 `not_run`/`blocked` 不代表通过；当前边界请按 [V6 release contract](docs/PT6/PT6_V6_RELEASE_CONTRACT.md)、
+[V6 migration guide](docs/PT6/PT6_V6_MIGRATION_GUIDE.md) 和 [V6 实施状态](docs/PT6/PT6_V6_001_088_IMPLEMENTATION_STATUS.md) 查看。
 
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 
@@ -385,6 +384,10 @@ Debug 和 PTInstruments 不会自动进入 Core 运行路径；测试环境显�
 - [CocoaPods / SwiftPM 包矩阵](docs/architecture/PACKAGE_MATRIX.md)
 - [直接依赖矩阵](docs/architecture/DEPENDENCY_MATRIX.md)
 - [5.x 到 6.0 迁移](docs/migration/MIGRATION_6.md)
+- [6.0.0 版本历史唯一入口](docs/PT6/PT6_VERSION_HISTORY.md)
+- [V6 模块指南边界](docs/PT6/PT6_V6_MODULE_GUIDES.md)
+- [V6 文档保留规则](docs/PT6/PT6_V6_DOCUMENTATION_RETENTION.md)
+- [6.x 路线图](docs/PT6/PT6_V6_ROADMAP.md)
 - [测试矩阵](docs/maintainers/TEST_MATRIX.md)
 - [发布流程](docs/maintainers/RELEASE.md)
 - [质量与验收](docs/maintainers/QUALITY.md)

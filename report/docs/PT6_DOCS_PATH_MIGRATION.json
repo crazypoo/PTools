@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "canonicalRoot": "docs/",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generatedAt": "2026-12-23T20:07:02+08:00",
+  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
+  "generatedAt": "2026-12-24T15:39:49+08:00",
   "legacyIndexCount": 88,
   "mappingCount": 88,
   "conflictCount": 0,
@@ -18,7 +18,7 @@
     {
       "source": "Docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
       "destination": "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
-      "sourceSha256": "ce9b86ae6ff71bf9779d7f70547dd0f989769d528ea99a8371f0c8a78a70b938",
+      "sourceSha256": "10bf131e27eda0a7a97cf60fbc1788f3b2445022c653c854ecad291d49df4c51",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
@@ -42,7 +42,7 @@
     {
       "source": "Docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
       "destination": "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
-      "sourceSha256": "a406b3daa362886b5b72c32619d9abe68cc2b870dfa03a77530043427c64f193",
+      "sourceSha256": "cefe479cac8d0cfc436b028a3ac4154a2aadd5a331e4bb4f922e5c2a6daf6a75",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
@@ -90,7 +90,7 @@
     {
       "source": "Docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md",
       "destination": "docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md",
-      "sourceSha256": "3767430501cd82f3e0107bcfb1e5658d2251757ef5afe3b22f2ed8ee2b4580bd",
+      "sourceSha256": "6e251e9725c539e15058d50824877dfb3e3a902c5453318e4a95e1d1de523ad4",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
@@ -122,7 +122,7 @@
     {
       "source": "Docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md",
       "destination": "docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md",
-      "sourceSha256": "86f773b99f621d8ecf2fe07433bb168156c119129b2adc918f5c26beca8a885f",
+      "sourceSha256": "03203909be8da4eef747b7c607c456a5c4ab1951372d3e227c4c4f10e6c86946",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
@@ -130,7 +130,7 @@
     {
       "source": "Docs/PT6/PT6_RC_READINESS.md",
       "destination": "docs/PT6/PT6_RC_READINESS.md",
-      "sourceSha256": "bb5f3037fcd4530d635281260275a1dbc09b3b1d8c608ac318fa99f6d0c981fa",
+      "sourceSha256": "d6c3273a3edeb05c3d709ceb07f5f90421e34a184956f4feaf326787a654a632",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
@@ -146,7 +146,7 @@
     {
       "source": "Docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
       "destination": "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
-      "sourceSha256": "65a1d81044b21b369c3b717ef74e47d673f1c4317dbe71ed5b2ffcd2b33dd5d7",
+      "sourceSha256": "9f7d3a9502e81ea4f27b23a3c73054d3380b2629b297601857f26da189d75973",
       "destinationSha256": null,
       "sameContent": null,
       "action": "add_lowercase"
