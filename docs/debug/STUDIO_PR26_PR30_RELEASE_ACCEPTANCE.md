@@ -5,7 +5,7 @@ This PR is a code-bearing incremental split, not an assertion that PTools 6.0 or
 ## PR26: Build and governance
 - SwiftPM exposes independently compiled Inspector UI and Storage Core targets; legacy `PooToolsDEBUG` remains the 5.x facade.
 - CocoaPods DEBUG aggregates Foundation Console/Storage sources once; DEBUG_StudioBridge includes the Inspector UI leaf source once.
-- A Linux Quality smoke job checks physical SwiftPM source ownership. `Scripts/validate_instruments_5_11.sh` guards against duplicate declarations and missing exported APIs.
+- A Linux Quality smoke job checks physical SwiftPM source ownership. `Scripts/validate_instruments.sh` guards against duplicate declarations and missing exported APIs.
 - Required XCTest filters include StorageCore, DebugCore, InspectorCore, InventoryCore, NetworkCore, and StudioProtocolCore, and the existing iOS Debug/Bridge simulator compile gate remains.
 
 **Unresolved:** Complete generated-report reconciliation (`Scripts/Governance/generate_all_current_reports.sh --write` followed by `--check`), public API freeze classification and macOS CocoaPods/Swift 6 validation. Do not waive CI, edit generated files manually, or claim those jobs passed without their logs.

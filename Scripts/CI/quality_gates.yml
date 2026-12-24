@@ -23,7 +23,7 @@ gates:
     script: Scripts/CI/quality_gate.sh tests
     workflowJob: unit-tests
   - id: PTMODEL_NETWORK
-    script: Scripts/validate_560_ptmodel_network.sh
+    script: Scripts/validate_ptmodel_network.sh
     workflowJob: unit-tests
   - id: CONCURRENCY
     script: Scripts/validate_xcode_source_warnings.sh

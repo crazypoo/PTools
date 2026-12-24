@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Docs/audit_docs.py
-Source revision: 402216bd4881cb54a662143977c464064c604b92
-Generated at: 2026-12-24T15:19:35+08:00 -->
+Source revision: 4eb621ff583cb9ffb6f12a5a605ef81a31e18888
+Generated at: 2026-12-24T17:00:27+08:00 -->
 # Data Asset Inventory
 
 - Version: `6.0.0`
@@ -200,7 +200,7 @@ Generated at: 2026-12-24T15:19:35+08:00 -->
 | PooToolsSource/Resource/Symbols.xcassets/Panel/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooToolsSource/Resource/Symbols.xcassets/Panel/identityPanel.imageset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | PooToolsSource/Resource/Symbols.xcassets/empty.imageset/Contents.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
-| Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json | FIXTURE | json | False | False | KEEP |
+| Scripts/CI/fixtures/PTLayoutFailureInjectionCases.json | FIXTURE | json | False | False | KEEP |
 | Scripts/CI/quality_gates.yml | DEV_TOOL | yml | False | False | KEEP |
 | Scripts/CI/yd1688_spm_products.json | DEV_TOOL | json | False | False | KEEP |
 | Scripts/Governance/cache_governance.json | DEV_TOOL | json | False | False | KEEP |
@@ -245,6 +245,7 @@ Generated at: 2026-12-24T15:19:35+08:00 -->
 | report/architecture/API_COMPATIBILITY_BASELINE.json | REPORT | json | True | False | KEEP |
 | report/architecture/FUNCTION_DUPLICATION_AUDIT.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.10/public_api.json | REPORT | json | True | False | KEEP |
+| report/baselines/5.61/ptools_5_61_runtime_safety.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.8/dependency_direction.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.8/file_size.json | REPORT | json | True | False | KEEP |
 | report/baselines/5.8/module_parity.json | REPORT | json | True | False | KEEP |
@@ -268,7 +269,6 @@ Generated at: 2026-12-24T15:19:35+08:00 -->
 | report/current/large_files.json | REPORT | json | True | False | KEEP |
 | report/current/mainactor_heavy_work.json | REPORT | json | True | False | KEEP |
 | report/current/module_parity.json | REPORT | json | True | False | KEEP |
-| report/current/ptools_5_61_runtime_safety.json | REPORT | json | True | False | KEEP |
 | report/current/public_api.json | REPORT | json | True | False | KEEP |
 | report/current/semantic_capability_ownership.json | REPORT | json | True | False | KEEP |
 | report/current/sendable_exceptions.json | REPORT | json | True | False | KEEP |

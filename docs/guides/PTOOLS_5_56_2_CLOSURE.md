@@ -52,4 +52,4 @@ PTools 5.56.2 cierra las rutas de Form, Documents, feedback semántico y carga a
 - `swift build --target PToolsForm --triple arm64-apple-ios17.0-simulator`
 - `swift build --target PToolsDocuments --triple arm64-apple-ios17.0-simulator`
 - Xcode workspace Debug / Release Simulator build
-- `bash Scripts/CI/check_5_56_1_governance.sh`
+- `bash Scripts/CI/check_repository_governance.sh`

@@ -98,19 +98,19 @@ bash Scripts/CI/check_p0_platform_modules.sh
 bash Scripts/CI/check_p1_advanced_modules.sh
 bash Scripts/CI/check_p2_modern_modules.sh
 bash Scripts/validate_document_versions.sh
-bash Scripts/validate_logging_foundation_5_20.sh
-bash Scripts/validate_logging_5_21.sh
-bash Scripts/validate_logging_5_22.sh
-bash Scripts/validate_519_package_tests_docs.sh
+bash Scripts/validate_logging_foundation.sh
+bash Scripts/validate_logging_migration.sh
+bash Scripts/validate_logging_dependency_boundary.sh
+bash Scripts/validate_package_tests_docs.sh
 bash Scripts/report_duplicate_entries.sh >/dev/null
 bash Scripts/validate_network_security.sh
-bash Scripts/validate_socketrocket_removal_5_27.sh
-bash Scripts/validate_515_media.sh
-bash Scripts/validate_516_permission.sh
-bash Scripts/validate_517_ui.sh
-bash Scripts/validate_debug_instruments_5_18.sh
+bash Scripts/validate_socketrocket_removal.sh
+bash Scripts/validate_media.sh
+bash Scripts/validate_permission.sh
+bash Scripts/validate_ui_components.sh
+bash Scripts/validate_debug_instruments.sh
 bash Scripts/validate_swifterswift_removal.sh
-bash Scripts/validate_symbols_5_24.sh
+bash Scripts/validate_symbols.sh
 bash Scripts/validate_duo_adaptive_bars.sh
 
 printf 'Release metadata OK: development=%s\n' "$version"

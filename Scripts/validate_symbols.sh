@@ -17,7 +17,7 @@ active_paths=(
   Scripts
 )
 
-if rg -n --hidden --glob '!Pods/**' --glob '!build/**' --glob '!Scripts/validate_symbols_5_24.sh' 'SafeSFSymbols|safeSFSymbols' "${active_paths[@]}"; then
+if rg -n --hidden --glob '!Pods/**' --glob '!build/**' --glob '!Scripts/validate_symbols.sh' 'SafeSFSymbols|safeSFSymbols' "${active_paths[@]}"; then
   printf 'FAIL: SafeSFSymbols remains in an active source, package, or CI path\n' >&2
   exit 1
 fi

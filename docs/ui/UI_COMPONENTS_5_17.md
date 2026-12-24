@@ -21,7 +21,7 @@
 | Loading | PTools UI | Core | show / hide / deinit | static + scene | PooTools Example | podspec | 收口到 overlay contract |
 | HUD | PTools UI | Core / ProgressBar | show / hide / timer | static + scene | PooTools Example | podspec | 收口到 overlay contract |
 | Share | PTools UI | CustomerLabel | present / dismiss | static + iPad | PooTools Example | podspec | 保留兼容入口 |
-| SearchBar | PTools UI | Core / PTLoadImageFunction | debounce / cancel / reuse | `validate_517_ui.sh` + visual | DebugNetwork | this file | 保留 typed handler，兼容 delegate |
+| SearchBar | PTools UI | Core / PTLoadImageFunction | debounce / cancel / reuse | `validate_ui_components.sh` + visual | DebugNetwork | this file | 保留 typed handler，兼容 delegate |
 | Stepper | PTools UI | Core | value / accessibility | static + visual | PooTools Example | podspec | 保留兼容入口 |
 | BankCard | PTools UI | Core | input / validation | static + keyboard | PooTools Example | podspec | 保留兼容入口 |
 | CheckBox | PTools UI | Core | control state / reuse | static + VoiceOver | PooTools Example | podspec | 保留兼容入口 |
@@ -65,7 +65,7 @@
 1. MainActor 隔离、Auto Layout、safe area、Dynamic Type、RTL、VoiceOver、Dark Mode、旋转和 size class。
 2. 可复用视图的异步任务、Timer、DisplayLink、observer 和动画在 `prepareForReuse`、隐藏、离屏和释放时结束。
 3. 多 Scene 入口使用 `PTSceneContext`；展示型 UI 不再直接读取全局 `keyWindow` 或 `AppWindows`。
-4. 运行 `bash Scripts/validate_517_ui.sh`，再执行 Xcode Simulator Debug / Release；静态通过不替代真实宿主视觉和交互回归。
+4. 运行 `bash Scripts/validate_ui_components.sh`，再执行 Xcode Simulator Debug / Release；静态通过不替代真实宿主视觉和交互回归。
 
 ## 已收口的 canonical 入口
 

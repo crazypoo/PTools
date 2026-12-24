@@ -11,10 +11,10 @@ case "$mode" in
   *) printf 'Usage: %s [--write|--check]\n' "$0" >&2; exit 64 ;;
 esac
 
-# English: Generate one worktree-aware safety report for the 5.61.0 release gate.
+# English: Generate one worktree-aware safety report for the current runtime-safety release gate.
 # Español: Genera un informe de seguridad consciente del árbol de trabajo para la puerta 5.61.0.
-# 中文：为 5.61.0 发布门禁生成感知当前工作树的安全报告。
-ruby -rjson -rdigest - "${mode}" "$repo_root/Scripts/fatal_error_allowlist.json" "$repo_root/report/current/ptools_5_61_runtime_safety.json" <<'RUBY'
+# 中文：为 当前运行时安全发布门禁生成感知当前工作树的安全报告。
+ruby -rjson -rdigest - "${mode}" "$repo_root/Scripts/fatal_error_allowlist.json" "$repo_root/report/current/ptools_runtime_safety.json" <<'RUBY'
 require "fileutils"
 require "json"
 require "open3"
@@ -80,7 +80,7 @@ report = {
   # English: Identify the generator so release validation can verify provenance.
   # Español: Identifica el generador para que la validación de publicación pueda verificar la procedencia.
   # 中文：记录生成器，便于发布校验验证报告来源。
-  "generator" => "Scripts/report_5_61_runtime_safety.sh",
+  "generator" => "Scripts/report_runtime_safety.sh",
   "schema_version" => 1,
   "baseline" => File.read(File.join(repo_root, "VERSION")).strip,
   "source_revision" => source_revision,

@@ -27,6 +27,23 @@
       "format": "yml",
       "generatedBy": "",
       "owner": "PTools maintainers",
+      "path": ".github/workflows/bluetooth-isolated.yml",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "ci",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "yml",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
       "path": ".github/workflows/device-catalog-watch.yml",
       "recordCount": null,
       "replacement": "",
@@ -44,6 +61,25 @@
       "format": "yml",
       "generatedBy": "",
       "owner": "PTools maintainers",
+      "path": ".github/workflows/pt-tabbar-adaptive.yml",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "ci",
+      "consumedBy": [
+        "Data/pt6-v6-status.json",
+        "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "yml",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
       "path": ".github/workflows/ptools-governance.yml",
       "recordCount": null,
       "replacement": "",
@@ -55,7 +91,9 @@
       "action": "KEEP",
       "category": "ci",
       "consumedBy": [
-        "docs/_meta/data-assets.yml"
+        "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml",
+        "docs/debug/STUDIO_PR21_PR25_SPLIT_ACCEPTANCE.md"
       ],
       "duplicateScore": 0.0,
       "format": "yml",
@@ -78,7 +116,47 @@
       "format": "yml",
       "generatedBy": "",
       "owner": "PTools maintainers",
+      "path": ".github/workflows/refresh-current-reports-pr46.yml",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "ci",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "yml",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
       "path": ".github/workflows/release-validation.yml",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "ci",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+        "docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "yml",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": ".github/workflows/spm-full-module-matrix.yml",
       "recordCount": null,
       "replacement": "",
       "schema": "",
@@ -123,7 +201,238 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/docs/audit_docs.py",
+        "docs/PT6/PT6_V6_PTMODEL_CAPABILITY_MATRIX.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Benchmarks/PTModel/manifest.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Data/registry.yml",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/Example/generate_demo_registry.py",
+        "Scripts/Example/validate_demo_coverage.py",
+        "Scripts/validate_duo_adaptive_bars.sh",
+        "Scripts/validate_ptmodel_network.sh",
+        "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+        "docs/PT6/PT6_EXAMPLE_HOST_BOUNDARY.md",
+        "docs/PT6/PT6_V6_HOST_MIGRATION_PACKET.md",
+        "docs/_meta/data-assets.yml",
+        "docs/guides/EXAMPLE.md",
+        "docs/maintenance/DOCUMENTATION_AND_ASSET_GOVERNANCE.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "yml",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/demo-registry.yml",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "docs/PT6/PT6_CLOSE_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-close-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Scripts/CI/capture_pt6_p0_baseline.py",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-p0-baseline.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-p0-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_p1_status.py",
+        "Scripts/CI/validate_pt6_p1_contract.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-p1-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-v3-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/capture_pt6_v5_baseline.py",
+        "docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-v5-baseline.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_v5_status.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/PT6/PT6_V5_RELEASE_CLOSURE.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-v5-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_v6_baseline.py",
+        "docs/PT6/PT6_V6_BASELINE.md",
+        "docs/PT6/PT6_V6_EVIDENCE_INDEX.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-v6-baseline.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_v6_status.py",
+        "docs/PT6/PT6_CLOSE_STATUS.md",
+        "docs/PT6/PT6_RELEASE_FINAL_REPORT.md",
+        "docs/PT6/PT6_V6_DEVICE_HANDOFF.md",
+        "docs/PT6/PT6_V6_EVIDENCE_INDEX.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Data/pt6-v6-status.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/Docs/audit_docs.py",
         "Scripts/Governance/audit_repository.py",
         "docs/_meta/cleanup.yml",
         "docs/_meta/data-assets.yml"
@@ -162,6 +471,24 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Fixtures/Acknowledgements/PTAcknowledgements.sample.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -213,6 +540,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -230,6 +558,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -247,6 +576,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -264,6 +594,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -281,6 +612,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -298,6 +630,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -315,6 +648,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -332,6 +666,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -349,6 +684,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -366,6 +702,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -884,6 +1221,48 @@
       "generatedBy": "",
       "owner": "PTools maintainers",
       "path": "PooTools/camera.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/Font/generate-font-catalog.py",
+        "Scripts/Font/update-font-catalog.sh",
+        "Scripts/Font/validate-font-catalog.py",
+        "Scripts/Font/verify-generated-fonts.sh",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "Tools/PTFontGen/main.swift",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "PooToolsSource/Font/Resources/FontCatalog/FontCatalog.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/Font/update-font-catalog.sh",
+        "docs/_meta/data-assets.yml",
+        "docs/font/PTFONT_GUIDE.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "PooToolsSource/Font/Resources/FontCatalog/FontCatalog.pending.json",
       "recordCount": null,
       "replacement": "",
       "schema": "",
@@ -2954,8 +3333,29 @@
     },
     {
       "action": "KEEP",
+      "category": "fixture",
+      "consumedBy": [
+        "Scripts/CI/validate_layout_negative_fixtures.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/CI/fixtures/PTLayoutFailureInjectionCases.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
       "category": "ci",
       "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_p0_status.py",
         "Scripts/Governance/audit_repository.py",
         "docs/_meta/data-assets.yml"
       ],
@@ -2974,7 +3374,81 @@
       "action": "KEEP",
       "category": "dev_tool",
       "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/check_yd1688_spm_products.py",
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_v3_contract.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "Scripts/Governance/validate_deprecated_d03_types_products.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/PT6/PT6_CONSUMER_RELEASE_AUDIT.md",
+        "docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/PT6/PT6_V5_HOST_APP_MIGRATION.md",
+        "docs/PT6/PT6_V6_HOST_MIGRATION_PACKET.md",
+        "docs/_meta/data-assets.yml",
+        "docs/migration/YD1688_PTools_SPM_Parity_Plan.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/CI/yd1688_spm_products.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/Governance/validate_cache_governance.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/Governance/cache_governance.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/PT6/PT6_001_200_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/Governance/lifecycle_resource_allowlist.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
         "Data/registry.yml",
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "Scripts/validate_quality_scans.sh",
         "docs/_meta/data-assets.yml",
         "docs/architecture/CONCURRENCY.md"
@@ -2994,15 +3468,225 @@
       "action": "KEEP",
       "category": "dev_tool",
       "consumedBy": [
-        "Data/registry.yml",
-        "Scripts/docs/audit_docs.py",
-        "Scripts/generate_package_matrix.rb",
-        "Scripts/validate_module_parity.sh",
-        "Scripts/validate_swifterswift_removal.sh",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "Scripts/Governance/validate_dependency_freeze.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "Scripts/report_runtime_safety.sh",
+        "Scripts/validate_runtime_safety_release.sh",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
         "docs/_meta/data-assets.yml",
-        "docs/architecture/PACKAGE_MATRIX.md",
+        "docs/governance/DEPENDENCY_FREEZE_6.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/dependency_freeze.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/Governance/generate_deprecated_audit.py",
+        "Scripts/Governance/validate_deprecated_audit.py",
+        "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/deprecated_6_audit_baseline.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/Governance/generate_deprecated_audit.py",
+        "Scripts/Governance/validate_deprecated_audit.py",
+        "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
+        "docs/PT6/PT6_DEPRECATED_D01_AUDIT.md",
+        "docs/PT6/PT6_DEPRECATED_D02_NAMING.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/deprecated_6_authoritative_ledger.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/Governance/generate_deprecated_audit.py",
+        "Scripts/Governance/generate_deprecated_freeze_manifest.py",
+        "Scripts/Governance/validate_deprecated_audit.py",
+        "Scripts/Governance/validate_deprecated_freeze.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/deprecated_6_freeze_manifest.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/CI/validate_pt6_api_diff_contract.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/Governance/generate_deprecated_6_manifest.py",
+        "Scripts/Governance/generate_deprecated_audit.py",
+        "Scripts/Governance/validate_deprecated_audit.py",
+        "Scripts/Governance/validate_deprecated_manifest.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml",
+        "docs/governance/DEPRECATED_6.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/deprecated_6_removal_manifest.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/Governance/validate_deprecated_d05_scene_ownership.py",
+        "docs/PT6/PT6_DEPRECATED_001_100_IMPLEMENTATION_STATUS.md",
+        "docs/PT6/PT6_DEPRECATED_D05_SCENE_OWNERSHIP.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/deprecated_d05_scene_ownership.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/audit_duo_uikit_coverage.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/duo_geometry_review_registry.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/report_runtime_safety.sh",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/fatal_error_allowlist.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/Governance/validate_module_freeze.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/module_freeze.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Data/registry.yml",
+        "Scripts/CI/final_pt6_v6_scan.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_v6_contract.py",
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/Example/generate_demo_registry.py",
+        "Scripts/Example/validate_demo_coverage.py",
+        "Scripts/Governance/generate_deprecated_6_manifest.py",
+        "Scripts/Governance/validate_module_freeze.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "Scripts/deprecated_6_removal_manifest.json",
+        "Scripts/module_freeze.json",
+        "Scripts/report_runtime_safety.sh",
+        "Scripts/validate_application_infrastructure.sh",
+        "Scripts/validate_runtime_safety_release.sh",
+        "Scripts/validate_swifterswift_removal.sh",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/_meta/data-assets.yml",
         "docs/architecture/PTOOLS_P1_ADVANCED_CAPABILITIES.md",
-        "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md"
+        "docs/audits/SWIFTERSWIFT_USAGE_AUDIT.md",
+        "docs/debug/STUDIO_PR16_PR20_MODULE_MIGRATION.md",
+        "docs/debug/STUDIO_PR21_PR25_SPLIT_ACCEPTANCE.md",
+        "docs/governance/MODULE_FREEZE_6.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
@@ -3019,8 +3703,10 @@
       "action": "KEEP",
       "category": "dev_tool",
       "consumedBy": [
-        "Scripts/validate_519_package_tests_docs.sh",
+        "Scripts/Governance/generate_deprecated_audit.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "Scripts/validate_naming_debt.sh",
+        "Scripts/validate_package_tests_docs.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3038,7 +3724,12 @@
       "action": "KEEP",
       "category": "dev_tool",
       "consumedBy": [
+        "Data/pt6-p1-status.json",
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/generate_pt6_p1_status.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "Scripts/validate_p1_performance_registry.sh",
+        "docs/PT6/PT6_P1_001_060_IMPLEMENTATION_STATUS.md",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3074,6 +3765,51 @@
       "action": "KEEP",
       "category": "dev_tool",
       "consumedBy": [
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/validate_pt6_api_diff_contract.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/Governance/generate_public_api_classification.py",
+        "Scripts/Governance/validate_public_api_freeze.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/public_api_classification.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/CI/validate_pt6_api_diff_contract.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_rc_readiness.py",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/public_api_freeze.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
         "Scripts/Governance/audit_repository.py",
         "docs/_meta/data-assets.yml"
       ],
@@ -3090,9 +3826,156 @@
     },
     {
       "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "Scripts/report_semantic_capability_ownership.sh",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/semantic_capability_ownership.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "dev_tool",
+      "consumedBy": [
+        "Scripts/Governance/validate_deprecated_d05_scene_ownership.py",
+        "Scripts/Governance/validate_ui_singleton_ownership.py",
+        "docs/_meta/data-assets.yml",
+        "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Scripts/ui_singleton_ownership.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "fixture",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/validate_pt6_docs_path_case.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Tests/Fixtures/PT6DocsPathCase/expected.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "DUPLICATE_REVIEW",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/docs/audit_docs.py",
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/build_spm_consumer_matrix.sh",
+        "Scripts/CI/final_pt6_v6_scan.py",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "Scripts/CI/generate_spm_onepass_reports.py",
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_v3_contract.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "Scripts/CI/validate_pt6_v6_contract.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 1.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Tests/SPMConsumerFixtures/Generated/ProductIndex.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py",
+        "Scripts/CI/validate_pt6_p0_contract.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Tests/SPMConsumerFixtures/NegativeContracts.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/final_pt6_v6_scan.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_v3_contract.py",
+        "Scripts/CI/validate_pt6_v6_contract.py",
+        "Scripts/audit_duo_uikit_coverage.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml",
+        "docs/guides/SPM_PRODUCT_MODULE_IMPORT_MATRIX.md",
+        "docs/migration/YD1688_PTools_SPM_Parity_Plan.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "Scripts/Docs/audit_docs.py",
         "Scripts/Governance/audit_repository.py",
         "docs/_meta/cleanup.yml",
         "docs/_meta/data-assets.yml",
@@ -3114,7 +3997,7 @@
       "category": "ci",
       "consumedBy": [
         "ROADMAP.md",
-        "Scripts/docs/audit_docs.py",
+        "Scripts/Docs/audit_docs.py",
         "Scripts/Governance/audit_repository.py",
         "docs/_meta/data-assets.yml"
       ],
@@ -3133,7 +4016,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/validate_519_package_tests_docs.sh",
+        "Scripts/validate_package_tests_docs.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3171,6 +4054,23 @@
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "",
+      "owner": "PTools maintainers",
+      "path": "api-baseline/5.64.4/public_api.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": true,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "source_of_truth",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
       "format": "yml",
       "generatedBy": "",
       "owner": "PTools maintainers",
@@ -3185,8 +4085,10 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py"
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/deprecated_6_authoritative_ledger.json"
       ],
       "duplicateScore": 0.0,
       "format": "yml",
@@ -3203,7 +4105,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
+        "Scripts/CI/check_repository_governance.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3221,7 +4123,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
+        "Scripts/CI/check_repository_governance.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3240,7 +4142,7 @@
       "category": "source_of_truth",
       "consumedBy": [
         "Data/registry.yml",
-        "Scripts/CI/check_5_56_1_governance.sh",
+        "Scripts/CI/check_repository_governance.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3258,10 +4160,18 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
+        "Data/demo-registry.yml",
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
         "Data/registry.yml",
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/CI/generate_pt6_v6_module_parity.py",
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/Example/generate_demo_registry.py",
+        "Scripts/Example/validate_demo_coverage.py",
         "Scripts/Governance/audit_repository.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml",
         "docs/_meta/provenance.yml"
       ],
@@ -3280,7 +4190,7 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
+        "Scripts/CI/check_repository_governance.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
@@ -3298,8 +4208,9 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/Docs/audit_docs.py",
         "Scripts/README.md",
         "docs/_meta/data-assets.yml"
       ],
@@ -3318,8 +4229,9 @@
       "action": "KEEP",
       "category": "source_of_truth",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/Docs/audit_docs.py",
+        "Scripts/deprecated_6_authoritative_ledger.json",
         "docs/_meta/data-assets.yml",
         "docs/maintainers/TEST_GOVERNANCE.md"
       ],
@@ -3342,7 +4254,41 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/architecture/API_COMPATIBILITY_BASELINE.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/architecture/FUNCTION_DUPLICATION_AUDIT.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.10/public_api.json",
       "recordCount": null,
@@ -3359,7 +4305,24 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/baselines/5.61/ptools_5_61_runtime_safety.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/dependency_direction.json",
       "recordCount": null,
@@ -3376,7 +4339,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/file_size.json",
       "recordCount": null,
@@ -3393,7 +4356,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/module_parity.json",
       "recordCount": null,
@@ -3406,13 +4369,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_58_contracts.sh",
-        "Scripts/validate_59_contracts.sh",
+        "Scripts/validate_repository_contracts.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/public_api.json",
       "recordCount": null,
@@ -3429,7 +4391,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/public_api_generated.json",
       "recordCount": null,
@@ -3446,7 +4408,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.8/sendable_exceptions.json",
       "recordCount": null,
@@ -3463,7 +4425,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/accessibility.json",
       "recordCount": null,
@@ -3480,7 +4442,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/cache_inventory.json",
       "recordCount": null,
@@ -3497,7 +4459,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/cocoapods_subspec_graph.json",
       "recordCount": null,
@@ -3514,7 +4476,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/concurrency.json",
       "recordCount": null,
@@ -3527,12 +4489,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_59_contracts.sh",
+        "Scripts/validate_repository_contracts.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/public_api.json",
       "recordCount": null,
@@ -3549,7 +4511,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/baselines/5.9/singletons.json",
       "recordCount": null,
@@ -3562,11 +4524,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
+        "Data/pt6-v5-status.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/accessibility.json",
       "recordCount": null,
@@ -3579,11 +4542,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
+        "Data/pt6-v5-status.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/cache_inventory.json",
       "recordCount": null,
@@ -3596,29 +4560,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_module_parity.sh",
+        "Data/pt6-v5-status.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
-      "owner": "PTools maintainers",
-      "path": "report/current/cocoapods_subspec_graph.json",
-      "recordCount": null,
-      "replacement": "",
-      "schema": "",
-      "sourceOfTruth": false,
-      "stableIDs": []
-    },
-    {
-      "action": "KEEP",
-      "category": "report",
-      "consumedBy": [
-        "docs/_meta/data-assets.yml"
-      ],
-      "duplicateScore": 0.0,
-      "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/concurrency.json",
       "recordCount": null,
@@ -3631,12 +4578,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_dependency_direction.sh",
+        "Data/pt6-v6-status.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/dependency_direction.json",
       "recordCount": null,
@@ -3649,11 +4596,85 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
+        "Scripts/validate_duo_adaptive_bars.sh",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/duo_audit_metadata.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Scripts/audit_duo_uikit_coverage.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/duo_finding_evidence.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Scripts/audit_duo_uikit_coverage.py",
+        "Scripts/validate_duo_adaptive_bars.sh",
+        "docs/_meta/data-assets.yml",
+        "docs/guides/PTIPHONE_DUO_ADAPTIVE_BARS.md"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/duo_global_geometry_hits.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v6-status.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/governance.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/large_files.json",
       "recordCount": null,
@@ -3666,11 +4687,12 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
+        "Data/pt6-v5-status.json",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/mainactor_heavy_work.json",
       "recordCount": null,
@@ -3683,12 +4705,16 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_module_parity.sh",
-        "docs/_meta/data-assets.yml"
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/final_pt6_v6_scan.py",
+        "Scripts/Governance/validate_module_freeze.py",
+        "Scripts/module_freeze.json",
+        "docs/_meta/data-assets.yml",
+        "docs/governance/MODULE_FREEZE_6.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/module_parity.json",
       "recordCount": null,
@@ -3701,17 +4727,35 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_api_diff_evidence.py",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/validate_pt6_api_diff_contract.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_public_api_identity.py",
+        "Scripts/CI/validate_pt6_rc_readiness.py",
+        "Scripts/Governance/generate_public_api_classification.py",
+        "Scripts/Governance/validate_public_api_freeze.py",
         "Scripts/p1_public_api_intent.json",
-        "Scripts/validate_59_contracts.sh",
+        "Scripts/public_api_classification.json",
+        "Scripts/public_api_freeze.json",
         "Scripts/validate_api_baseline.sh",
         "Scripts/validate_deprecated_inventory.sh",
         "Scripts/validate_docs.sh",
         "Scripts/validate_p1_public_api_intent.sh",
-        "docs/_meta/data-assets.yml"
+        "Scripts/validate_repository_contracts.sh",
+        "docs/PT6/PT6_DOCUMENTATION_MIGRATION_AUDIT.md",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/PT6/PT6_V6_EVIDENCE_INDEX.md",
+        "docs/_meta/data-assets.yml",
+        "docs/governance/PUBLIC_API_6_FREEZE.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/public_api.json",
       "recordCount": null,
@@ -3728,7 +4772,24 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/semantic_capability_ownership.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/sendable_exceptions.json",
       "recordCount": null,
@@ -3741,12 +4802,14 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_lifecycle_5_9.sh",
-        "docs/_meta/data-assets.yml"
+        "Scripts/Governance/validate_ui_singleton_ownership.py",
+        "Scripts/validate_lifecycle.sh",
+        "docs/_meta/data-assets.yml",
+        "docs/architecture/PTOOLS_5_60_UI_OWNERSHIP.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/singletons.json",
       "recordCount": null,
@@ -3759,13 +4822,14 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/validate_dependency_direction.sh",
-        "Scripts/validate_module_parity.sh",
-        "docs/_meta/data-assets.yml"
+        "Data/pt6-v6-status.json",
+        "Scripts/generate_package_matrix.rb",
+        "docs/_meta/data-assets.yml",
+        "docs/architecture/PACKAGE_MATRIX.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/current/spm_dependency_graph.json",
       "recordCount": null,
@@ -3778,13 +4842,31 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/current/swift6_contract.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/Docs/audit_docs.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/data/DATA_ASSET_INVENTORY.json",
       "recordCount": null,
@@ -3797,16 +4879,62 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/Docs/audit_docs.py",
         "docs/_meta/data-assets.yml",
         "docs/_meta/provenance.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/docs/DOCUMENT_INVENTORY.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_docs_path_migration.py",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/docs/PT6_DOCS_PATH_MIGRATION.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/example/DEMO_COVERAGE.json",
       "recordCount": null,
       "replacement": "",
       "schema": "",
@@ -3821,7 +4949,321 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/PTLayout_crash_safety.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/PTLayout_diagnostic_coverage.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/PTLayout_performance_comparison.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/iphone26_validation_5.67.1.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/runtime_parity_5.67.1.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Scripts/CI/run_ptlayout_visual_regression.sh",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/layout/visual_regression_5.67.1.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6/swift6/concurrency.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6/swift6/sendable_exceptions.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6/swift6/swift6_contract.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/PT6/PT6_CLOSE_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-close/PT6_CLOSE_AUDIT.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_api_diff_evidence.py",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-p0/api-diff-evidence.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v3-status.json",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-p0/gates/index.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-p1-status.json",
+        "Scripts/CI/generate_pt6_p1_architecture_evidence.py",
+        "Scripts/CI/generate_pt6_p1_status.py",
+        "docs/PT6/PT6_P1_001_060_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-p1/architecture-evidence.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Scripts/CI/generate_pt6_p1_status.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-p1/gates/index.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-v5/platform-matrix.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/generate_pt6_v5_status.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/PT6/PT6_V5_RELEASE_CLOSURE.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-v5/task-evidence.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/generate_pt6_v6_status.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/pt6-v6/task-evidence.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/repository/DATA_ASSET_INVENTORY.json",
       "recordCount": null,
@@ -3838,7 +5280,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/repository/DUPLICATE_CANDIDATES.json",
       "recordCount": null,
@@ -3855,7 +5297,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/repository/SCRIPT_INVENTORY.json",
       "recordCount": null,
@@ -3872,7 +5314,7 @@
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/repository/TEST_INVENTORY.json",
       "recordCount": null,
@@ -3885,13 +5327,16 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/CI/generate_pt6_p0_status.py",
+        "Scripts/Docs/audit_docs.py",
         "docs/_meta/data-assets.yml"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/scripts/SCRIPT_INVENTORY.json",
       "recordCount": null,
@@ -3904,15 +5349,223 @@
       "action": "KEEP",
       "category": "report",
       "consumedBy": [
-        "Scripts/CI/check_5_56_1_governance.sh",
-        "Scripts/docs/audit_docs.py",
+        "Data/pt6-v5-baseline.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/audits/symbol_declarations.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/audits/symbol_references.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/inventory/manifest_products.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/audit_spm_conditional_compilation.py",
+        "Scripts/CI/audit_spm_resources.py",
+        "Scripts/CI/audit_spm_symbol_ownership.py",
+        "Scripts/CI/generate_spm_onepass_reports.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/inventory/manifest_targets.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Scripts/CI/audit_spm_symbol_ownership.py",
+        "Scripts/CI/generate_spm_onepass_reports.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/inventory/source_ownership.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/onepass/api_surface.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-p0-status.json",
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/final_pt6_v6_scan.py",
+        "Scripts/CI/generate_pt6_v3_status.py",
+        "Scripts/CI/run_pt6_p0_gates.py",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "Scripts/CI/validate_pt6_p0_contract.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md",
+        "docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/onepass/manifest.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Data/pt6-v5-status.json",
+        "Data/pt6-v6-status.json",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/onepass/manifest.provenance.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 0.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/onepass/package-description.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "DUPLICATE_REVIEW",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/_meta/data-assets.yml"
+      ],
+      "duplicateScore": 1.0,
+      "format": "json",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
+      "owner": "PTools maintainers",
+      "path": "report/spm/onepass/product_import_map.json",
+      "recordCount": null,
+      "replacement": "",
+      "schema": "",
+      "sourceOfTruth": false,
+      "stableIDs": []
+    },
+    {
+      "action": "KEEP",
+      "category": "report",
+      "consumedBy": [
+        "Data/pt6-v5-baseline.json",
+        "Scripts/CI/check_repository_governance.sh",
+        "Scripts/Docs/audit_docs.py",
         "docs/_meta/data-assets.yml",
         "docs/_meta/provenance.yml",
         "docs/maintainers/TEST_GOVERNANCE.md"
       ],
       "duplicateScore": 0.0,
       "format": "json",
-      "generatedBy": "Scripts/docs/audit_docs.py",
+      "generatedBy": "Scripts/Docs/audit_docs.py",
       "owner": "PTools maintainers",
       "path": "report/tests/TEST_INVENTORY.json",
       "recordCount": null,

@@ -6,7 +6,7 @@ The patch sequence intentionally preserves existing network capture behavior and
 - Add a fast Linux `debug-core-manifest` job in `.github/workflows/quality.yml` to catch invalid SwiftPM target paths, duplicate capture source ownership and forbidden UIKit imports before waiting on macOS runners.
 - Add `PToolsDebugNetworkCoreTests` to `Scripts/CI/quality_gate.sh tests` and preserve the existing iOS build, CocoaPods and Swift 6 jobs.
 - Document the deliberate SPM-only Network Core vs CocoaPods DEBUG aggregate in `Scripts/module_registry.json`. No additional CocoaPods library or duplicate Pod source is introduced.
-- `Scripts/validate_instruments_5_11.sh` checks target uniqueness, legacy re-export, and Bridge ownership.
+- `Scripts/validate_instruments.sh` checks target uniqueness, legacy re-export, and Bridge ownership.
 
 **Still required:** Reconcile generated reports and public API inventory through:
 ```sh

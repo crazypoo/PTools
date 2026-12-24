@@ -25,6 +25,10 @@ require_text() {
 }
 
 require_text PooToolsSource/NetWork/PTNetworkArchitecture.swift "public actor PTNetworkExecutor" "canonical Network executor"
+require_text PooToolsSource/NetWork/PTNetworkArchitecture.swift "public struct PTNetworkRequest" "typed Network request contract"
+require_text PooToolsSource/NetWork/NetworkSupport.swift "Cache-Control" "HTTP cache metadata"
+require_text PooToolsSource/NetWork/Network.swift "authRefreshCoordinator" "coalesced authentication refresh"
+require_text PooToolsSource/SocketKit/PTWebSocketClient.swift "URLSessionWebSocketTask" "native URLSession WebSocket transport"
 require_text PooToolsSource/NetWork/NetworkTypes.swift "public struct PTRetryPolicy" "typed retry policy"
 require_text PooToolsSource/SocketKit/PTWebSocketClient.swift "public actor PTWebSocketClient" "native WebSocket client"
 require_text PooToolsSource/Security/PTSecurity.swift "public enum PTSecurity" "native Security facade"

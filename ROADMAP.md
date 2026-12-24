@@ -276,7 +276,7 @@
 - ✅ P1 UIKit：用户可触发的泛型出列、文档选择器和 iOS 18 zoom 回调移除直接 fatal 崩溃；init(coder:) 保留项按 programmatic-only/abstract contract 分类。
 - ✅ P1 Adaptive Navigation：新增 `PTSplitViewController`，支持 double/triple column、compact column/push、regular secondary、Inspector、状态恢复和 Router 桥接；`.automatic`/`.navigationPush` 使用真实可见导航栈，不按设备类型分支。
 - ✅ P2 Demo / 文档：Example 的 SplitView 入口改为 root-container，全量覆盖 iPhone compact、iPad regular、Router、状态保存/恢复和 Inspector 运行态；补齐 5.61.0 架构、迁移和模块指南。
-- ✅ Quality：新增语义能力归属 manifest、工作树 runtime safety report、fatalError allowlist 和 `validate_5_61_release.sh`。
+- ✅ Quality：新增语义能力归属 manifest、工作树 runtime safety report、fatalError allowlist 和 `validate_runtime_safety_release.sh`。
 - ⬜ 宿主/真机/Instruments：HeartRate、真实测速服务、Ping、iPad Stage Manager、Storage、SplitView resize 和长会话证据需由集成方补充；未完成前不创建正式 `5.61.0` tag。
 
 ## 5.60.0 Unified Architecture / PTModel / Network Usability
@@ -599,7 +599,7 @@ PTools 面向 iOS 17+ / Swift 6+。5.x 的主要治理范围是 `PooTools.podspe
 - ✅ Loading/HUD/TipsView 收敛场景窗口、重复展示、空配置、Timer、DisplayLink、动画和离屏生命周期。
 - ✅ Picker、Alert、Scene、MainActor 和 WebKit 的 canonical contract 纳入 5.17 静态门禁；WebKit 增加旧导航回调隔离、外部 scheme 取消和内容进程恢复。
 - ✅ ZipArchive、GCDWebServer、Instructions、Flag、PopoverKit 和 NotificationBanner 作为外部适配器登记边界；ApplicationLinks 已吸收原 Appz 能力为 PTools 原生实现，不再依赖第三方源码。
-- ✅ 质量门禁接入 `Scripts/validate_517_ui.sh`，保持 iOS 17+、Swift 6+、公开 API 和三套入口兼容。
+- ✅ 质量门禁接入 `Scripts/validate_ui_components.sh`，保持 iOS 17+、Swift 6+、公开 API 和三套入口兼容。
 - [ ] 在真实宿主和设备完成键盘、Stage Manager、VoiceOver、Dynamic Type、Dark Mode、WebKit 进程恢复、外部服务、轮播/分页和所有 42 个模块的视觉回归。
 
 ## 5.18.0 Debug / Instruments
@@ -609,7 +609,7 @@ PTools 面向 iOS 17+ / Swift 6+。5.x 的主要治理范围是 `PooTools.podspe
 - ✅ `PTInstrumentSession` 使用固定容量环形缓冲，超过容量覆盖最旧记录并累计 `droppedCount`；CPU、memory、disk、threads、FPS 和主线程卡顿采样均可取消。
 - ✅ `.pttrace` 增加显式导入、只读回放、轨迹对比和 `PTInstrumentRecorder.liveSnapshot()`；Dashboard 以固定节奏批量刷新，减少 UI 压力。
 - ✅ LocalConsole 的窗口初始化、Scene 几何、安全区和关闭路径继续保持可逆，异常初始化不再触发 `fatalError`。
-- ✅ 新增 `Scripts/validate_debug_instruments_5_18.sh` 并接入质量扫描；PooTools Debug Simulator Debug 构建通过。
+- ✅ 新增 `Scripts/validate_debug_instruments.sh` 并接入质量扫描；PooTools Debug Simulator Debug 构建通过。
 - [ ] 在真实设备完成 CPU、内存、FPS、Hitch、主线程卡顿、磁盘、线程和 30–60 分钟录制的中位数/峰值对比。
 - [ ] 在多 Scene、分屏、旋转、键盘、Scene disconnect 和真实宿主中完成 Debug window 与 Hook install/uninstall 回归。
 
@@ -685,7 +685,7 @@ PTools 面向 iOS 17+ / Swift 6+。5.x 的主要治理范围是 `PooTools.podspe
 - ✅ 修复 `PTHealthKit` 的冗余条件转换，并移除 `PTBiometricsManager` 对 `LAContext` 的 detached 捕获。
 - ✅ 将图片颜色计算、Vision 识别和视频封面处理改为先创建 `Data`/`CGImage`/系统对象快照，再进入后台工作；业务回调继续回到 MainActor。
 - ✅ 将 Debug 窗口的 `UIWindow.lastTouch` 改为锁保护的值类型状态；`PTLanguage`、路由、动画配置等已有 actor/锁边界继续登记，不新增 `nonisolated(unsafe)`。
-- ✅ 新增 [`CONCURRENCY.md`](docs/architecture/CONCURRENCY.md) 和 `validate_concurrency_5_19.sh`，统一记录 actor isolation、non-Sendable capture、MainActor、全局状态和 detached 使用规则。
+- ✅ 新增 [`CONCURRENCY.md`](docs/architecture/CONCURRENCY.md) 和 `validate_concurrency.sh`，统一记录 actor isolation、non-Sendable capture、MainActor、全局状态和 detached 使用规则。
 - ✅ 将根目录 `_config.yml` 作为 GitHub Pages 文档配置使用，补充站点信息和源码排除清单；不把它误用为 iOS 构建配置。
 - ✅ 合并历史架构收口文档到当前架构、质量和并发文档，避免重复事实源；保留公开 API、iOS 17+ / Swift 6+ 和第三方依赖兼容策略。
 - ✅ 已创建正式 `5.19.2` tag；后续导航标题修复和回归记录归入 `5.19.3` 开发线。

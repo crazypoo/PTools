@@ -184,10 +184,10 @@ run_named_gate() {
         python3 Scripts/Governance/validate_cache_governance.py
         python3 Scripts/Governance/validate_lifecycle_resources.py
         python3 Scripts/Governance/validate_haptic_backend.py
-        bash Scripts/validate_559_debugnetwork.sh
+        bash Scripts/validate_debugnetwork.sh
         # Runtime XCTest/device execution belongs to the external validation owner for PT6-V6.
         # Keep the governance gate deterministic by checking the PTModel/Network static contract here.
-        PT6_SKIP_RUNTIME_VALIDATION=1 bash Scripts/validate_560_ptmodel_network.sh
+        PT6_SKIP_RUNTIME_VALIDATION=1 bash Scripts/validate_ptmodel_network.sh
       '
       ;;
     spm)

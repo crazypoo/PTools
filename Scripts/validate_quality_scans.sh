@@ -62,7 +62,7 @@ ruby Scripts/report_sendable_exceptions.rb >/dev/null
 ruby Scripts/report_cache_inventory.rb >/dev/null
 ruby Scripts/report_singletons.rb >/dev/null
 ruby Scripts/report_accessibility.rb >/dev/null
-bash Scripts/validate_concurrency_5_19.sh
+bash Scripts/validate_concurrency.sh
 
 # English: Keep the SwiftPM module and distribution contracts in the regular quality gate.
 # Español: Mantén los contratos de módulos y distribución SwiftPM en la puerta de calidad habitual.
@@ -166,24 +166,24 @@ bash Scripts/validate_spm_distribution_contract.sh
 bash Scripts/CI/check_p0_platform_modules.sh
 bash Scripts/CI/check_p1_advanced_modules.sh
 bash Scripts/CI/check_p2_modern_modules.sh
-bash Scripts/validate_logging_foundation_5_20.sh
-bash Scripts/validate_logging_5_21.sh
-bash Scripts/validate_logging_5_22.sh
-bash Scripts/validate_519_package_tests_docs.sh
+bash Scripts/validate_logging_foundation.sh
+bash Scripts/validate_logging_migration.sh
+bash Scripts/validate_logging_dependency_boundary.sh
+bash Scripts/validate_package_tests_docs.sh
 bash Scripts/validate_deprecated_inventory.sh
 bash Scripts/validate_dependency_direction.sh
-bash Scripts/validate_core_boundary_5_12.sh
-bash Scripts/validate_ui_5_13_contract.sh
-bash Scripts/validate_debug_foundation_5_10.sh
-bash Scripts/validate_instruments_5_11.sh
-bash Scripts/validate_debug_instruments_5_18.sh
+bash Scripts/validate_core_boundary.sh
+bash Scripts/validate_ui_contract.sh
+bash Scripts/validate_debug_foundation.sh
+bash Scripts/validate_instruments.sh
+bash Scripts/validate_debug_instruments.sh
 bash Scripts/validate_permission_source_contract.sh
 bash Scripts/validate_swifterswift_removal.sh
-bash Scripts/validate_symbols_5_24.sh
-bash Scripts/validate_attributedstring_absorption_5_25.sh
-bash Scripts/validate_swiftdate_removal_5_26.sh
-bash Scripts/validate_socketrocket_removal_5_27.sh
-bash Scripts/validate_gcdwebserver_removal_5_28.sh
+bash Scripts/validate_symbols.sh
+bash Scripts/validate_attributedstring_absorption.sh
+bash Scripts/validate_swiftdate_removal.sh
+bash Scripts/validate_socketrocket_removal.sh
+bash Scripts/validate_gcdwebserver_removal.sh
 bash Scripts/CI/check_jx_paging_removed.sh
 # English: Keep the native Popover implementation free of the removed third-party dependency and duplicate overlay infrastructure.
 # Español: Mantén el Popover nativo libre de la dependencia eliminada y de infraestructura overlay duplicada.
@@ -306,9 +306,9 @@ python3 Scripts/CI/validate_pt6_v6_contract.py
 # 中文：将 Phase P 的缓存、MainActor 重活和文件拆分契约纳入常规质量门禁。
 bash Scripts/validate_p2_performance_closure.sh
 bash Scripts/validate_network_security.sh
-bash Scripts/validate_515_media.sh
-bash Scripts/validate_516_permission.sh
-bash Scripts/validate_517_ui.sh
-bash Scripts/validate_search_5_18_1.sh
+bash Scripts/validate_media.sh
+bash Scripts/validate_permission.sh
+bash Scripts/validate_ui_components.sh
+bash Scripts/validate_search.sh
 
 printf 'PASS: Swift 6 safety scans\n'

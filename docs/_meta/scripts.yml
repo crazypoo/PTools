@@ -3,7 +3,7 @@
 # 中文：由仓库治理的 canonical 输入生成，请勿手工修改生成字段。
 # Canonical script inventory generated from Scripts/ and root compatibility scripts.
 -
-  path: "Scripts/CI/audit_layout_567.py"
+  path: "Scripts/CI/audit_layout.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -107,14 +107,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/check_5_56_1_governance.sh"
-  language: "sh"
-  domain: "CI"
-  status: "LEGACY_REVIEW"
-  canonical: false
-  entrypoint: true
-  action: "KEEP"
--
   path: "Scripts/CI/check_devicekit_removed.sh"
   language: "sh"
   domain: "CI"
@@ -201,6 +193,14 @@
   status: "ACTIVE"
   canonical: true
   entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/CI/check_repository_governance.sh"
+  language: "sh"
+  domain: "CI"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: true
   action: "KEEP"
 -
   path: "Scripts/CI/check_yd1688_spm_products.py"
@@ -507,7 +507,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_api_contract_567.py"
+  path: "Scripts/CI/validate_layout_api_contract.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -515,7 +515,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_demo_catalog_567.py"
+  path: "Scripts/CI/validate_layout_demo_catalog.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -523,7 +523,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_migration_coverage_567.py"
+  path: "Scripts/CI/validate_layout_migration_coverage.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -531,7 +531,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_negative_fixtures_567.py"
+  path: "Scripts/CI/validate_layout_negative_fixtures.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -539,7 +539,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_no_snapkit_dependency_567.py"
+  path: "Scripts/CI/validate_layout_no_snapkit_dependency.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -547,7 +547,7 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_layout_source_ownership_567.py"
+  path: "Scripts/CI/validate_layout_source_ownership.py"
   language: "py"
   domain: "CI"
   status: "ACTIVE"
@@ -707,16 +707,16 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_ptlayout_5_67_release.sh"
-  language: "sh"
+  path: "Scripts/CI/validate_ptlayout_migration_scope.py"
+  language: "py"
   domain: "CI"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/CI/validate_ptlayout_migration_scope.py"
-  language: "py"
+  path: "Scripts/CI/validate_ptlayout_release.sh"
+  language: "sh"
   domain: "CI"
   status: "ACTIVE"
   canonical: true
@@ -1267,14 +1267,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/report_5_61_runtime_safety.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/report_accessibility.rb"
   language: "rb"
   domain: "Scripts"
@@ -1331,6 +1323,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/report_runtime_safety.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/report_semantic_capability_ownership.sh"
   language: "sh"
   domain: "Scripts"
@@ -1363,102 +1363,6 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_514_network_security.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_515_media.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_516_permission.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_517_ui.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_519_package_tests_docs.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_559_debugnetwork.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_560_ptmodel_network.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_58_contracts.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_592_quality.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_59_contracts.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "ACTIVE"
-  canonical: true
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_5_61_release.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
-  entrypoint: false
-  action: "KEEP"
--
-  path: "Scripts/validate_5_61_splitview_demo.sh"
-  language: "sh"
-  domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
-  entrypoint: false
-  action: "KEEP"
--
   path: "Scripts/validate_acknowledgements.sh"
   language: "sh"
   domain: "Scripts"
@@ -1483,11 +1387,11 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_attributedstring_absorption_5_25.sh"
+  path: "Scripts/validate_attributedstring_absorption.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1531,19 +1435,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_concurrency_5_19.sh"
+  path: "Scripts/validate_concurrency.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_core_boundary_5_12.sh"
+  path: "Scripts/validate_core_boundary.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1563,19 +1467,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_debug_foundation_5_10.sh"
+  path: "Scripts/validate_debug_foundation.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_debug_instruments_5_18.sh"
+  path: "Scripts/validate_debug_instruments.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1587,11 +1491,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_dependencies_5_9_6.sh"
+  path: "Scripts/validate_debugnetwork.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_dependencies.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1643,19 +1555,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_gcdwebserver_removal_5_28.sh"
+  path: "Scripts/validate_gcdwebserver_removal.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_instruments_5_11.sh"
+  path: "Scripts/validate_instruments.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1667,11 +1579,11 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_lifecycle_5_9.sh"
+  path: "Scripts/validate_lifecycle.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1683,27 +1595,27 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_logging_5_21.sh"
+  path: "Scripts/validate_logging_dependency_boundary.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_logging_5_22.sh"
+  path: "Scripts/validate_logging_foundation.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_logging_foundation_5_20.sh"
+  path: "Scripts/validate_logging_migration.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1715,11 +1627,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_migration_5_9_7.sh"
+  path: "Scripts/validate_media.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_migration.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1803,7 +1723,31 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/validate_package_tests_docs.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_permission.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/validate_permission_source_contract.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_ptmodel_network.sh"
   language: "sh"
   domain: "Scripts"
   status: "ACTIVE"
@@ -1827,6 +1771,14 @@
   entrypoint: false
   action: "KEEP"
 -
+  path: "Scripts/validate_regression_harness.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
   path: "Scripts/validate_release.sh"
   language: "sh"
   domain: "Scripts"
@@ -1843,19 +1795,43 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_search_5_18_1.sh"
+  path: "Scripts/validate_repository_contracts.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_socketrocket_removal_5_27.sh"
+  path: "Scripts/validate_runtime_safety_release.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_search.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_socketrocket_removal.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_splitview_demo.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1883,11 +1859,11 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_swiftdate_removal_5_26.sh"
+  path: "Scripts/validate_swiftdate_removal.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1899,11 +1875,11 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_symbols_5_24.sh"
+  path: "Scripts/validate_symbols.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -
@@ -1931,11 +1907,19 @@
   entrypoint: false
   action: "KEEP"
 -
-  path: "Scripts/validate_ui_5_13_contract.sh"
+  path: "Scripts/validate_ui_components.sh"
   language: "sh"
   domain: "Scripts"
-  status: "LEGACY_REVIEW"
-  canonical: false
+  status: "ACTIVE"
+  canonical: true
+  entrypoint: false
+  action: "KEEP"
+-
+  path: "Scripts/validate_ui_contract.sh"
+  language: "sh"
+  domain: "Scripts"
+  status: "ACTIVE"
+  canonical: true
   entrypoint: false
   action: "KEEP"
 -

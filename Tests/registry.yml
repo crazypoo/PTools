@@ -149,3 +149,136 @@ targets:
     pr: true
     nightly: true
     release: true
+  - id: p-tools-acknowledgements-core
+    target: PToolsAcknowledgementsCoreTests
+    path: Tests/PToolsAcknowledgementsCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-application-infrastructure
+    target: PToolsApplicationInfrastructureTests
+    path: Tests/PToolsApplicationInfrastructureTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-bluetooth
+    target: PToolsBluetoothTests
+    path: Tests/PToolsBluetoothTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-console-core
+    target: PToolsDebugConsoleCoreTests
+    path: Tests/PToolsDebugConsoleCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-core
+    target: PToolsDebugCoreTests
+    path: Tests/PToolsDebugCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-inspector-core
+    target: PToolsDebugInspectorCoreTests
+    path: Tests/PToolsDebugInspectorCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-inventory-core
+    target: PToolsDebugInventoryCoreTests
+    path: Tests/PToolsDebugInventoryCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-network-core
+    target: PToolsDebugNetworkCoreTests
+    path: Tests/PToolsDebugNetworkCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-storage-core
+    target: PToolsDebugStorageCoreTests
+    path: Tests/PToolsDebugStorageCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-debug-studio-bridge
+    target: PToolsDebugStudioBridgeTests
+    path: Tests/PToolsDebugStudioBridgeTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-font-runtime
+    target: PToolsFontRuntimeTests
+    path: Tests/PToolsFontTests
+    type: [runtime]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-font
+    target: PToolsFontTests
+    path: Tests/PToolsFontTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-message-kit
+    target: PToolsMessageKitTests
+    path: Tests/PToolsMessageKitTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-model
+    target: PToolsModelTests
+    path: Tests/PToolsModelTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-network-runtime
+    target: PToolsNetworkRuntimeTests
+    path: Tests/PToolsNetworkTests
+    type: [runtime]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-photo-picker
+    target: PToolsPhotoPickerTests
+    path: Tests/PToolsPhotoPickerTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-security
+    target: PToolsSecurityTests
+    path: Tests/PToolsSecurityTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: p-tools-studio-protocol-core
+    target: PToolsStudioProtocolCoreTests
+    path: Tests/PToolsStudioProtocolCoreTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true
+  - id: poo-tools-motion
+    target: PooToolsMotionTests
+    path: Tests/PooToolsMotionTests
+    type: [contract]
+    pr: true
+    nightly: true
+    release: true

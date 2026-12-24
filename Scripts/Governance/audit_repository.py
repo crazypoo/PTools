@@ -26,7 +26,7 @@ EXCLUDED = {".git", "Pods", ".build", "build", "DerivedData"}
 SCRIPT_SUFFIXES = {".sh", ".py", ".rb", ".swift"}
 DATA_SUFFIXES = {".json", ".jsonl", ".yml", ".yaml"}
 TEST_SUFFIXES = {".swift", ".m", ".mm"}
-VERSIONED_NAME = re.compile(r"(?:^|[_-])(?:5(?:[._]\d+)+)(?:[_-]|\.|$)")
+VERSIONED_NAME = re.compile(r"(?:^|[_-])5(?:[._]\d+|\d{1,2})(?=[_.-]|$)")
 _FILE_CACHE: dict[tuple[str, ...] | None, list[Path]] = {}
 _TEXT_CACHE: dict[str, str] | None = None
 
@@ -274,7 +274,7 @@ def duplicate_rows() -> list[dict[str, Any]]:
 def write_cleanup_manifests(scripts: list[dict[str, Any]], assets: list[dict[str, Any]], tests: list[dict[str, Any]], duplicates: list[dict[str, Any]]) -> None:
     repository_rows = [
         {"area": "Docs", "old": "historical plan files", "canonical": "docs/archive/ or Git history", "action": "KEEP", "consumers": "No current plan files remain in the active tree"},
-        {"area": "Scripts", "old": "Scripts/report_public_api_5_9.rb", "canonical": "Scripts/report_public_api.rb", "action": "MERGED_AND_REPOINTED", "consumers": "validate_59_contracts.sh; validate_quality_scans.sh; API baseline documentation"},
+        {"area": "Scripts", "old": "Scripts/report_public_api_5_9.rb", "canonical": "Scripts/report_public_api.rb", "action": "MERGED_AND_REPOINTED", "consumers": "validate_repository_contracts.sh; validate_quality_scans.sh; API baseline documentation"},
         {"area": "Scripts", "old": "Scripts/report_*_5_9.rb", "canonical": "Scripts/report_*.rb", "action": "MERGED_AND_REPOINTED", "consumers": "quality and lifecycle validators"},
         {"area": "Scripts", "old": "paapidetect.sh + paapi.txt", "canonical": "Scripts/Privacy/validate_privacy_accessed_api.sh + paapi.txt", "action": "MOVED_AND_REPOINTED", "consumers": "none; router entry added"},
         {"area": "Scripts", "old": "Scripts/report_public_api_5_8.rb; Scripts/generate_58_reports.sh", "canonical": "Git history and Scripts/ptools.py reports regenerate-5.8", "action": "DELETED_AFTER_CONSUMER_SCAN", "consumers": "none"},

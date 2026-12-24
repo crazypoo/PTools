@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument("--execution-report", help="optional runtime mapping report; does not mark cases passed")
 args = parser.parse_args()
-fixture = root / "Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json"
+fixture = root / "Scripts/CI/fixtures/PTLayoutFailureInjectionCases.json"
 cases = json.loads(fixture.read_text(encoding="utf-8"))
 expected = [f"F{index:02d}" for index in range(1, 57)]
 actual = [case.get("id") for case in cases]

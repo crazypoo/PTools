@@ -11,7 +11,7 @@ rg -n -i "CocoaLumberjack|CocoaLumberjackSwift|DDLog|DDFileLogger|DDOSLogger|DDL
   PooToolsSource Package.swift PooTools.podspec Package.resolved Podfile.lock
 ```
 
-5.22.2 的实现路径扫描结果为零。专用门禁位于 `Scripts/validate_logging_5_22.sh`，迁移文档和本报告不作为源码零引用门禁的扫描范围。
+5.22.2 的实现路径扫描结果为零。专用门禁位于 `Scripts/validate_logging_dependency_boundary.sh`，迁移文档和本报告不作为源码零引用门禁的扫描范围。
 
 ## 结果分类
 

@@ -23,7 +23,7 @@
 ## 审计命令
 
 ```bash
-bash Scripts/validate_gcdwebserver_removal_5_28.sh
+bash Scripts/validate_gcdwebserver_removal.sh
 pod install --no-repo-update
 swift package dump-package
 ```

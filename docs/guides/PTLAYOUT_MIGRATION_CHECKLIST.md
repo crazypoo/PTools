@@ -50,10 +50,11 @@ The following remain outside PTLayout ownership and need a row in the inventory 
 Run:
 
 ```text
-python3 Scripts/CI/audit_layout_567.py
-python3 Scripts/CI/validate_layout_negative_fixtures_567.py
+python3 Scripts/CI/audit_layout.py
+python3 Scripts/CI/validate_layout_negative_fixtures.py
 bash Scripts/CI/run_ptlayout_differential_tests.sh
-bash Scripts/CI/validate_ptlayout_5_67_release.sh
+# Set both report paths to the files generated for the candidate being reviewed.
+bash Scripts/CI/validate_ptlayout_release.sh "$PTLAYOUT_EXECUTION_REPORT" "$PTLAYOUT_VISUAL_REPORT"
 ```
 
 The static scripts do not replace Xcode Simulator, CocoaPods consumer, accessibility, visual, or physical-device validation.

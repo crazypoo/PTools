@@ -4,7 +4,7 @@ Scope: incremental, source-compatible migration on a dedicated feature branch. F
 
 ## PR16 — independent build and test gates
 - `Scripts/CI/quality_gate.sh tests` runs standalone Core, InventoryCore, InspectorCore and StudioProtocolCore XCTest filters, plus iOS simulator compile coverage for the Debug and Studio Bridge tests.
-- `Scripts/validate_instruments_5_11.sh` verifies the new source ownership/SwiftPM/CocoaPods mappings and rejects UIKit imports in the Foundation-only modules.
+- `Scripts/validate_instruments.sh` verifies the new source ownership/SwiftPM/CocoaPods mappings and rejects UIKit imports in the Foundation-only modules.
 - `Scripts/module_registry.json` documents deliberate SwiftPM target vs CocoaPods aggregate subspec differences. Regenerate all `report/current` audit artifacts before acceptance.
 
 ## PR18 — Debug ownership

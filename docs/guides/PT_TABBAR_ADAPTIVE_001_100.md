@@ -289,7 +289,7 @@ The test gate requires nonzero executed cases, zero failures and skips, and evid
 
 ## Round 7: distribution runner prerequisite
 
-The distribution job of [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) passed the initial Swift 6/iOS 17 configuration checks, Core directory ownership and Example ownership, then failed in `Scripts/validate_core_boundary_5_12.sh` because `rg` was missing. Its subsequent CocoaPods preparation and lint steps were skipped. The iPhone/iPad jobs were later cancelled without compilation results.
+The distribution job of [48964809340](https://github.com/crazypoo/PTools/actions/runs/48964809340) passed the initial Swift 6/iOS 17 configuration checks, Core directory ownership and Example ownership, then failed in `Scripts/validate_core_boundary.sh` because `rg` was missing. Its subsequent CocoaPods preparation and lint steps were skipped. The iPhone/iPad jobs were later cancelled without compilation results.
 
 Commit `1372b16e6741a37573077b7ed01302f957511abd` moves the existing `prepare_quality_environment.sh` tool bootstrap before the distribution contracts. The historical Core boundary gate is neither disabled nor relaxed. CocoaPods lint still runs against the local checkout after contract checks pass.
 

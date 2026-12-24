@@ -9,7 +9,7 @@ Source revision: f903ce58e855a57a32a4c867b67b22a6cb02359f -->
 | area | old | canonical | action | consumers |
 | --- | --- | --- | --- | --- |
 | Docs | historical plan files | docs/archive/ or Git history | KEEP | No current plan files remain in the active tree |
-| Scripts | Scripts/report_public_api_5_9.rb | Scripts/report_public_api.rb | MERGED_AND_REPOINTED | validate_59_contracts.sh; validate_quality_scans.sh; API baseline documentation |
+| Scripts | Scripts/report_public_api_5_9.rb | Scripts/report_public_api.rb | MERGED_AND_REPOINTED | validate_repository_contracts.sh; validate_quality_scans.sh; API baseline documentation |
 | Scripts | Scripts/report_*_5_9.rb | Scripts/report_*.rb | MERGED_AND_REPOINTED | quality and lifecycle validators |
 | Scripts | paapidetect.sh + paapi.txt | Scripts/Privacy/validate_privacy_accessed_api.sh + paapi.txt | MOVED_AND_REPOINTED | none; router entry added |
 | Scripts | Scripts/report_public_api_5_8.rb; Scripts/generate_58_reports.sh | Git history and Scripts/ptools.py reports regenerate-5.8 | DELETED_AFTER_CONSUMER_SCAN | none |

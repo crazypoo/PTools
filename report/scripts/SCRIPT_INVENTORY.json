@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:19:35+08:00",
+  "generated_at": "2026-12-24T17:00:27+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
   "scripts": [
     {
@@ -8,7 +8,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/audit_layout_567.py",
+      "path": "Scripts/CI/audit_layout.py",
       "status": "ACTIVE"
     },
     {
@@ -121,15 +121,6 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
-      "domain": "CI",
-      "entrypoint": true,
-      "language": "sh",
-      "path": "Scripts/CI/check_5_56_1_governance.sh",
-      "status": "LEGACY_REVIEW"
-    },
-    {
-      "action": "KEEP",
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
@@ -225,6 +216,15 @@
       "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/check_popovers_removed.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": true,
+      "language": "sh",
+      "path": "Scripts/CI/check_repository_governance.sh",
       "status": "ACTIVE"
     },
     {
@@ -575,7 +575,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_api_contract_567.py",
+      "path": "Scripts/CI/validate_layout_api_contract.py",
       "status": "ACTIVE"
     },
     {
@@ -584,7 +584,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_demo_catalog_567.py",
+      "path": "Scripts/CI/validate_layout_demo_catalog.py",
       "status": "ACTIVE"
     },
     {
@@ -593,7 +593,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_migration_coverage_567.py",
+      "path": "Scripts/CI/validate_layout_migration_coverage.py",
       "status": "ACTIVE"
     },
     {
@@ -602,7 +602,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_negative_fixtures_567.py",
+      "path": "Scripts/CI/validate_layout_negative_fixtures.py",
       "status": "ACTIVE"
     },
     {
@@ -611,7 +611,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_no_snapkit_dependency_567.py",
+      "path": "Scripts/CI/validate_layout_no_snapkit_dependency.py",
       "status": "ACTIVE"
     },
     {
@@ -620,7 +620,7 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
-      "path": "Scripts/CI/validate_layout_source_ownership_567.py",
+      "path": "Scripts/CI/validate_layout_source_ownership.py",
       "status": "ACTIVE"
     },
     {
@@ -796,20 +796,20 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "CI",
       "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/CI/validate_ptlayout_5_67_release.sh",
-      "status": "LEGACY_REVIEW"
+      "language": "py",
+      "path": "Scripts/CI/validate_ptlayout_migration_scope.py",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
-      "language": "py",
-      "path": "Scripts/CI/validate_ptlayout_migration_scope.py",
+      "language": "sh",
+      "path": "Scripts/CI/validate_ptlayout_release.sh",
       "status": "ACTIVE"
     },
     {
@@ -1426,15 +1426,6 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/report_5_61_runtime_safety.sh",
-      "status": "LEGACY_REVIEW"
-    },
-    {
-      "action": "KEEP",
       "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
@@ -1502,6 +1493,15 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/report_runtime_safety.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/report_semantic_capability_ownership.sh",
       "status": "ACTIVE"
     },
@@ -1538,114 +1538,6 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_514_network_security.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_515_media.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_516_permission.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_517_ui.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_519_package_tests_docs.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_559_debugnetwork.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_560_ptmodel_network.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_58_contracts.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_592_quality.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_59_contracts.sh",
-      "status": "ACTIVE"
-    },
-    {
-      "action": "KEEP",
-      "canonical": false,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_5_61_release.sh",
-      "status": "LEGACY_REVIEW"
-    },
-    {
-      "action": "KEEP",
-      "canonical": false,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
-      "path": "Scripts/validate_5_61_splitview_demo.sh",
-      "status": "LEGACY_REVIEW"
-    },
-    {
-      "action": "KEEP",
-      "canonical": true,
-      "domain": "Scripts",
-      "entrypoint": false,
-      "language": "sh",
       "path": "Scripts/validate_acknowledgements.sh",
       "status": "ACTIVE"
     },
@@ -1669,12 +1561,12 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_attributedstring_absorption_5_25.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_attributedstring_absorption.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1723,21 +1615,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_concurrency_5_19.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_concurrency.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_core_boundary_5_12.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_core_boundary.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1759,21 +1651,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_debug_foundation_5_10.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_debug_foundation.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_debug_instruments_5_18.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_debug_instruments.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1786,12 +1678,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_dependencies_5_9_6.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_debugnetwork.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_dependencies.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1849,21 +1750,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_gcdwebserver_removal_5_28.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_gcdwebserver_removal.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_instruments_5_11.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_instruments.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1876,12 +1777,12 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_lifecycle_5_9.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_lifecycle.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1894,30 +1795,30 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_logging_5_21.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_logging_dependency_boundary.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_logging_5_22.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_logging_foundation.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_logging_foundation_5_20.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_logging_migration.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -1930,12 +1831,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_migration_5_9_7.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_media.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_migration.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -2033,7 +1943,34 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/validate_package_tests_docs.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_permission.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/validate_permission_source_contract.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_ptmodel_network.sh",
       "status": "ACTIVE"
     },
     {
@@ -2060,6 +1997,15 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/validate_regression_harness.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/validate_release.sh",
       "status": "ACTIVE"
     },
@@ -2074,21 +2020,48 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_search_5_18_1.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_repository_contracts.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_socketrocket_removal_5_27.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_runtime_safety_release.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_search.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_socketrocket_removal.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_splitview_demo.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -2119,12 +2092,12 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_swiftdate_removal_5_26.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_swiftdate_removal.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -2137,12 +2110,12 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_symbols_5_24.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_symbols.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -2173,12 +2146,21 @@
     },
     {
       "action": "KEEP",
-      "canonical": false,
+      "canonical": true,
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
-      "path": "Scripts/validate_ui_5_13_contract.sh",
-      "status": "LEGACY_REVIEW"
+      "path": "Scripts/validate_ui_components.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/validate_ui_contract.sh",
+      "status": "ACTIVE"
     },
     {
       "action": "KEEP",
@@ -2208,6 +2190,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "source_revision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
   "version": "6.0.0"
 }

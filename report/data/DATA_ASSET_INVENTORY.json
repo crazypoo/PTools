@@ -1725,7 +1725,7 @@
       "format": "json",
       "generated": false,
       "kind": "FIXTURE",
-      "path": "Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json",
+      "path": "Scripts/CI/fixtures/PTLayoutFailureInjectionCases.json",
       "source_of_truth": false
     },
     {
@@ -2130,6 +2130,15 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/baselines/5.61/ptools_5_61_runtime_safety.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/baselines/5.8/dependency_direction.json",
       "source_of_truth": false
     },
@@ -2329,15 +2338,6 @@
       "generated": true,
       "kind": "REPORT",
       "path": "report/current/module_parity.json",
-      "source_of_truth": false
-    },
-    {
-      "action": "KEEP",
-      "consumer": "repository",
-      "format": "json",
-      "generated": true,
-      "kind": "REPORT",
-      "path": "report/current/ptools_5_61_runtime_safety.json",
       "source_of_truth": false
     },
     {
@@ -2728,8 +2728,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-24T15:19:35+08:00",
+  "generated_at": "2026-12-24T17:00:27+08:00",
   "generator": "Scripts/Docs/audit_docs.py",
-  "source_revision": "402216bd4881cb54a662143977c464064c604b92",
+  "source_revision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
   "version": "6.0.0"
 }

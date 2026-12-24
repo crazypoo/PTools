@@ -11,7 +11,7 @@ python3 Scripts/ptools.py repo audit
 python3 Scripts/ptools.py repo duplicates
 python3 Scripts/ptools.py tests audit
 bash Scripts/Example/validate_demo_coverage.py --check
-bash Scripts/CI/check_5_56_1_governance.sh
+bash Scripts/CI/check_repository_governance.sh
 ```
 
 English is the canonical technical source. Chinese and Spanish module guides share the same generated registry and section structure. Generated reports and module guides must not be hand-edited; change the registry or generator instead.

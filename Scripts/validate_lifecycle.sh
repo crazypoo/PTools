@@ -37,4 +37,4 @@ ruby -rjson -e '
   abort "FAIL: singleton report did not include .share declarations" unless entries.any? { |entry| entry["name"] == "share" }
 '
 
-printf 'PASS: 5.9.3 lifecycle window and singleton gates\n'
+printf 'PASS: lifecycle window and singleton gates\n'

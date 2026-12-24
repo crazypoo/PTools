@@ -37,7 +37,7 @@ GATES: list[tuple[str, list[str]]] = [
     ("p0_contract", ["python3", "Scripts/CI/validate_pt6_p0_contract.py"]),
     ("consumer_release", ["python3", "Scripts/CI/validate_pt6_consumer_release_contract.py"]),
     ("v3_contract", ["python3", "Scripts/CI/validate_pt6_v3_contract.py", "--manifest-json", "report/spm/onepass/manifest.json"]),
-    ("governance", ["bash", "Scripts/CI/check_5_56_1_governance.sh"]),
+    ("governance", ["bash", "Scripts/CI/check_repository_governance.sh"]),
     ("git_diff_check", ["bash", "-lc", "git diff --check"]),
     (
         "security_typecheck",

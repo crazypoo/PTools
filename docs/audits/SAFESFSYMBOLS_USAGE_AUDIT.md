@@ -26,7 +26,7 @@
 
 ```text
 bash Scripts/Symbols/verify-generated-symbols.sh
-bash Scripts/validate_symbols_5_24.sh
+bash Scripts/validate_symbols.sh
 ```
 
 新增静态符号调用、SafeSFSymbols 活动依赖或 `PToolsSymbols` 内的符号强制解包都会使门禁失败。

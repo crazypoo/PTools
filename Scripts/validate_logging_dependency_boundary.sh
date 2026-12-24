@@ -2,9 +2,9 @@
 
 set -euo pipefail
 
-# English: Enforce the final logging dependency and compatibility boundary across 5.x.
-# Español: Refuerza el límite final de dependencias y compatibilidad de logging en 5.x.
-# 中文：强制执行 5.x 日志依赖和兼容层的最终边界。
+# English: Enforce the final logging dependency and compatibility boundary on the current SwiftPM line.
+# Español: Refuerza el límite final de dependencias y compatibilidad de logging en la línea SwiftPM actual.
+# 中文：强制执行 当前 SwiftPM 日志依赖和兼容层的最终边界。
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"

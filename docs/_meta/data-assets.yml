@@ -1531,7 +1531,7 @@
   consumer: "repository"
   action: "KEEP"
 -
-  path: "Scripts/CI/fixtures/PTLayoutFailureInjectionCases_567.json"
+  path: "Scripts/CI/fixtures/PTLayoutFailureInjectionCases.json"
   kind: "FIXTURE"
   format: "json"
   generated: false
@@ -1891,6 +1891,14 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "report/baselines/5.61/ptools_5_61_runtime_safety.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "report/baselines/5.8/dependency_direction.json"
   kind: "REPORT"
   format: "json"
@@ -2068,14 +2076,6 @@
   action: "KEEP"
 -
   path: "report/current/module_parity.json"
-  kind: "REPORT"
-  format: "json"
-  generated: true
-  source_of_truth: false
-  consumer: "repository"
-  action: "KEEP"
--
-  path: "report/current/ptools_5_61_runtime_safety.json"
   kind: "REPORT"
   format: "json"
   generated: true

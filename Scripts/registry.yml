@@ -53,7 +53,7 @@ scripts:
     owner: ci
     status: active
   - id: ci.ptmodel_network
-    path: Scripts/validate_560_ptmodel_network.sh
+    path: Scripts/validate_ptmodel_network.sh
     category: gate
     owner: ci
     status: active

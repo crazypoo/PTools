@@ -624,7 +624,7 @@ def script_inventory() -> list[dict[str, Any]]:
     for path in sorted(files):
         rel = relative(path)
         stem = path.stem
-        legacy = bool(re.search(r"(?:_5_|_5\.|5_\d|5\.\d)", stem))
+        legacy = bool(re.search(r"(?:^|_)5(?:[_\.]\d+|\d{1,2})(?=[_\.]|$)", stem))
         domain = path.parent.name if path.parent != ROOT else "root"
         records.append(
             {
@@ -633,7 +633,7 @@ def script_inventory() -> list[dict[str, Any]]:
                 "domain": domain,
                 "status": "LEGACY_REVIEW" if legacy else "ACTIVE",
                 "canonical": not legacy,
-                "entrypoint": rel in {"Scripts/Docs/audit_docs.py", "Scripts/Example/validate_demo_coverage.py", "Scripts/CI/check_5_56_1_governance.sh"},
+                "entrypoint": rel in {"Scripts/Docs/audit_docs.py", "Scripts/Example/validate_demo_coverage.py", "Scripts/CI/check_repository_governance.sh"},
                 "action": "KEEP",
             }
         )
@@ -770,7 +770,7 @@ python3 Scripts/ptools.py repo audit
 python3 Scripts/ptools.py repo duplicates
 python3 Scripts/ptools.py tests audit
 bash Scripts/Example/validate_demo_coverage.py --check
-bash Scripts/CI/check_5_56_1_governance.sh
+bash Scripts/CI/check_repository_governance.sh
 ```
 
 English is the canonical technical source. Chinese and Spanish module guides share the same generated registry and section structure. Generated reports and module guides must not be hand-edited; change the registry or generator instead.

@@ -72,7 +72,7 @@ El núcleo de texto enriquecido solo almacena valores, atributos semánticos e i
 
 每次修改依赖或日志入口都必须执行：
 
-- `bash Scripts/validate_logging_5_22.sh`
+- `bash Scripts/validate_logging_dependency_boundary.sh`
 - `bash Scripts/validate_quality_scans.sh`
 - `swift package dump-package`
 - `pod ipc spec PooTools.podspec`

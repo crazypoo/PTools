@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# English: Validate the 5.9.2 iOS test targets, benchmark fixtures, and regression harness inventory.
+# English: Validate the iOS test targets, benchmark fixtures, and regression harness inventory.
 # Español: Valida los objetivos de prueba de iOS, los fixtures de benchmark y el inventario del harness de regresión de 5.9.2.
 # 中文：校验 5.9.2 的 iOS 测试目标、基准夹具和回归 harness 清单。
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -73,4 +73,4 @@ if [[ ! -f "report/baselines/5.9/quality_5.9.2.md" ]]; then
   exit 1
 fi
 
-printf 'PASS: 5.9.2 quality target and harness contracts\n'
+printf 'PASS: quality target and harness contracts\n'

@@ -14,9 +14,9 @@ bash Scripts/validate_docs.sh
 bash Scripts/validate_document_versions.sh
 bash Scripts/validate_build_entries.sh
 bash Scripts/validate_quality_scans.sh
-bash Scripts/validate_debug_instruments_5_18.sh
-bash Scripts/validate_517_ui.sh
-bash Scripts/validate_519_package_tests_docs.sh
+bash Scripts/validate_debug_instruments.sh
+bash Scripts/validate_ui_components.sh
+bash Scripts/validate_package_tests_docs.sh
 swift package dump-package
 git diff --check
 ```

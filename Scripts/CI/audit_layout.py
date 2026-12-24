@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LAYOUT = ROOT / "PooToolsSource" / "PToolsConstraintLayout"
 REPORT = ROOT / "report" / "layout"
-FIXTURES = ROOT / "Scripts" / "CI" / "fixtures" / "PTLayoutFailureInjectionCases_567.json"
+FIXTURES = ROOT / "Scripts" / "CI" / "fixtures" / "PTLayoutFailureInjectionCases.json"
 
 
 def text(path: Path) -> str:

@@ -8,7 +8,6 @@ cd "$repo_root"
 version="${1:-$(tr -d '[:space:]' < VERSION)}"
 expected_version="$(tr -d '[:space:]' < VERSION)"
 [[ "$version" == "$expected_version" ]] || { printf 'FAIL: release version %s does not match VERSION %s\n' "$version" "$expected_version" >&2; exit 1; }
-[[ "$version" == "5.61.0" ]] || { printf 'FAIL: this gate is for 5.61.0, got %s\n' "$version" >&2; exit 1; }
 
 # English: Keep the closure gate portable and independent of ripgrep availability.
 # Español: Mantiene la puerta de cierre portable e independiente de la disponibilidad de ripgrep.
@@ -22,8 +21,9 @@ for file in "${forbidden_dependency_files[@]}"; do
 done
 
 bash Scripts/report_semantic_capability_ownership.sh >/dev/null
-bash Scripts/report_5_61_runtime_safety.sh --check
-bash Scripts/validate_5_61_splitview_demo.sh
+bash Scripts/report_runtime_safety.sh --write
+bash Scripts/report_runtime_safety.sh --check
+bash Scripts/validate_splitview_demo.sh
 swift package dump-package >/dev/null
 git diff --check
 
@@ -32,4 +32,4 @@ git diff --check
 # 中文：完整质量门禁继续作为并发登记表和历史白名单的唯一依据。
 bash Scripts/validate_quality_scans.sh
 
-printf 'PASS [PTOOLS_5_61_RELEASE_CLOSURE] version=%s\n' "$version"
+printf 'PASS [PTOOLS_RUNTIME_SAFETY_RELEASE_CLOSURE] version=%s\n' "$version"

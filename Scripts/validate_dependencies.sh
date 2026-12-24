@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# English: Validate reproducible dependency pins and the 5.9.6 supply-chain decisions.
+# English: Validate reproducible dependency pins and the recorded supply-chain decisions.
 # Español: Valida las versiones reproducibles y las decisiones de cadena de suministro de 5.9.6.
 # 中文：校验可复现的依赖固定方式和 5.9.6 供应链决策。
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -55,4 +55,4 @@ require_match 'canImport\(Bugly\)' PooTools/AppDelegate.swift
 require_match 'PooTools/Core' docs/architecture/DEPENDENCIES.md
 [[ -f report/baselines/5.9/dependency_supply_chain_5.9.6.md ]] || fail 'dependency report is missing'
 
-printf 'PASS: 5.9.6 dependency ownership and reproducibility checks\n'
+printf 'PASS: dependency ownership and reproducibility checks\n'

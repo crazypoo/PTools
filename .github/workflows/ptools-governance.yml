@@ -19,7 +19,7 @@ jobs:
       - name: Audit documentation and repository assets
         run: python3 Scripts/Docs/audit_docs.py --check
       - name: Run governance gate
-        run: bash Scripts/CI/check_5_56_1_governance.sh
+        run: bash Scripts/CI/check_repository_governance.sh
       - name: Validate SwiftPM manifest
         run: |
           source Scripts/CI/pt6_swiftpm_env.sh

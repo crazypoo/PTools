@@ -40,7 +40,7 @@ SwiftPM 继续使用 `ptools` 或按需使用 `PToolsLogging` product；CocoaPod
 ```bash
 swift package resolve
 pod install --no-repo-update
-bash Scripts/validate_logging_5_22.sh
+bash Scripts/validate_logging_dependency_boundary.sh
 ```
 
 如果宿主仍然显式声明旧日志依赖，应在宿主自己的迁移提交中移除，不要通过编译宏重新接回 PTools 的已删除兼容路径。

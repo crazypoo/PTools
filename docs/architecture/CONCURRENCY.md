@@ -45,7 +45,7 @@ MainActor 注册表、MainActor 配置和锁保护调试快照四种边界。新
 ## 验证入口
 
 ```bash
-bash Scripts/validate_concurrency_5_19.sh
+bash Scripts/validate_concurrency.sh
 bash Scripts/validate_quality_scans.sh
 xcodebuild -workspace PooTools.xcworkspace -scheme PooTools-Example \
   -configuration Debug -sdk iphonesimulator \
