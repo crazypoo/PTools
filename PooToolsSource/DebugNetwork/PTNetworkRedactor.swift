@@ -10,13 +10,21 @@ public struct PTNetworkSensitiveKeyRegistry: Sendable, Codable, Equatable {
     public init(keys: Set<String> = [
         "authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key",
         "api_key", "token", "access_token", "refresh_token", "password", "passwd",
-        "secret", "session", "code"
+        "secret", "session", "code", "email", "phone", "mobile", "address",
+        "user_id", "device_id", "latitude", "longitude"
     ]) {
-        self.keys = Set(keys.map { $0.lowercased() })
+        self.keys = Set(keys.map(Self.normalize))
     }
 
     public func contains(_ key: String) -> Bool {
-        keys.contains(key.lowercased())
+        let normalized = Self.normalize(key)
+        return keys.contains { normalized == $0 || normalized.contains($0) }
+    }
+
+    private static func normalize(_ value: String) -> String {
+        value.trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+            .replacingOccurrences(of: "-", with: "_")
     }
 }
 
@@ -57,8 +65,8 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
     public func redact(_ error: PTNetworkCaptureError) -> PTNetworkCaptureError {
         PTNetworkCaptureError(domain: error.domain,
                               code: error.code,
-                              description: error.description.replacingOccurrences(of: "token", with: replacement, options: .caseInsensitive),
-                              failureReason: error.failureReason?.replacingOccurrences(of: "token", with: replacement, options: .caseInsensitive))
+                              description: redactText(error.description),
+                              failureReason: error.failureReason.map(redactText))
     }
 
     public func redact(_ body: PTNetworkBodyCapture, mimeType: String? = nil) -> PTNetworkBodyCapture {
@@ -72,21 +80,23 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
                               capturedBytes: capturedBytes,
                               totalBytes: totalBytes)
         case let .file(url, preview, totalBytes):
-            return .file(url: url,
+            return .file(url: redact(url),
                          preview: preview.map { redact($0, mimeType: mimeType) },
                          totalBytes: totalBytes)
         }
     }
 
     public func redact(_ url: URL) -> URL {
-        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              let queryItems = components.queryItems else {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             return url
         }
-        components.queryItems = queryItems.map { item in
+        components.user = nil
+        components.password = nil
+        components.queryItems = (components.queryItems ?? []).map { item in
             guard registry.contains(item.name) else { return item }
             return URLQueryItem(name: item.name, value: replacement)
         }
+        if components.fragment != nil { components.fragment = replacement }
         return components.url ?? url
     }
 
@@ -97,10 +107,30 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
     }
 
     public func redact(_ data: Data, mimeType: String?) -> Data {
-        guard let mimeType, mimeType.localizedCaseInsensitiveContains("json") else { return data }
-        guard var object = try? JSONSerialization.jsonObject(with: data) else { return data }
-        redactJSON(&object)
-        return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? data
+        guard let mimeType else { return data }
+        if mimeType.localizedCaseInsensitiveContains("json") {
+            guard var object = try? JSONSerialization.jsonObject(with: data) else { return data }
+            redactJSON(&object)
+            return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? data
+        }
+        guard mimeType.localizedCaseInsensitiveContains("text") || mimeType.localizedCaseInsensitiveContains("urlencoded"),
+              let text = String(data: data, encoding: .utf8) else { return data }
+        return Data(redactText(text).utf8)
+    }
+
+    private func redactText(_ value: String) -> String {
+        var result = value
+        let patterns: [(String, String)] = [
+            (#"(?im)((?:authorization|cookie|set-cookie)\s*:\s*)[^\r\n]+"#, "$1\(replacement)"),
+            (#"(?i)\bBearer\s+[^\s,;&]+"#, "Bearer \(replacement)"),
+            (#"(?i)\b((?:access_token|refresh_token|token|api[_-]?key|password|passwd|secret|session|email|phone|mobile|user[_-]?id|device[_-]?id)\s*[:=]\s*)[^\s,;&]+"#, "$1\(replacement)")
+        ]
+        for (pattern, replacementTemplate) in patterns {
+            guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+            let range = NSRange(result.startIndex..<result.endIndex, in: result)
+            result = regex.stringByReplacingMatches(in: result, range: range, withTemplate: replacementTemplate)
+        }
+        return result
     }
 
     private func redactJSON(_ value: inout Any) {

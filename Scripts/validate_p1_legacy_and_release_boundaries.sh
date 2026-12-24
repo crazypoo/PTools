@@ -59,7 +59,9 @@ rg -q --fixed-strings 'PTInstrumentRedactor' PooToolsSource/Debug/PTInstruments.
   || fail "Debug instrumentation redaction boundary is missing"
 rg -q --fixed-strings 'public enum PTMediaPickerOutcomeStatus' PooToolsSource/PhotoPicker/PTMediaLibListModel.swift \
   || fail "PhotoPicker typed outcome status is missing"
-rg -q --fixed-strings 'private func emitOutcome' PooToolsSource/PhotoPicker/PTMediaLibViewController.swift \
-  || fail "PhotoPicker terminal outcome gate is missing"
+if ! rg -q --fixed-strings 'private func dispatchTerminalOutcome' PooToolsSource/PhotoPicker/PTMediaLibViewController.swift \
+  && ! rg -q --fixed-strings 'private func emitOutcome' PooToolsSource/PhotoPicker/PTMediaLibViewController.swift; then
+  fail "PhotoPicker terminal outcome gate is missing"
+fi
 
 printf 'PASS: P1 legacy, PhotoPicker, Security and Debug/Release boundaries\n'

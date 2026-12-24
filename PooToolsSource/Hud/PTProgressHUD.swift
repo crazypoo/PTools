@@ -244,7 +244,7 @@ public class PTProgressHUD: UIView {
         hideTimer?.invalidate()
         hideTimer = nil
     }
-    
+
     // MARK: - UI 布局设置
     
     private func setupViews() {
@@ -404,11 +404,15 @@ public class PTProgressHUD: UIView {
     public func hide(animated: Bool, afterDelay delay: TimeInterval) {
         // 每次调用前先清理旧的定时器（防止多次调用导致时间错乱）
         hideTimer?.invalidate()
+        let safeDelay = delay.isFinite ? max(0, delay) : 0
+        presentationGeneration &+= 1
+        let generation = presentationGeneration
         
         // 创建新的定时器
-        hideTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+        hideTimer = Timer.scheduledTimer(withTimeInterval: safeDelay, repeats: false) { [weak self] _ in
             PTGCDManager.shared.runOnMain { [weak self] in
-                self?.hide(animated: animated)
+                guard let self, self.presentationGeneration == generation else { return }
+                self.hide(animated: animated)
             }
         }
     }

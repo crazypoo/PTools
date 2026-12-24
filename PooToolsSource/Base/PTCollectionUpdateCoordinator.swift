@@ -73,6 +73,20 @@ final class PTCollectionUpdateCoordinator {
         pendingOperations.count + (isExecuting ? 1 : 0)
     }
 
+    // English: Drop queued work when the owning collection is released; an
+    // already-running UIKit update is allowed to finish through its completion gate.
+    // Español: Descarta el trabajo en cola cuando se libera la colección; una
+    // actualización UIKit ya iniciada termina mediante su puerta de finalización.
+    // 中文：列表释放时丢弃尚未执行的更新；已经开始的 UIKit 更新仍通过完成门正常收口。
+    func cancelPending() {
+        pendingOperations.forEach { operation in
+            operation.body = nil
+            operation.contentBody = nil
+            operation.completions.removeAll()
+        }
+        pendingOperations.removeAll()
+    }
+
     func enqueue(name: String,
                  kind: PTCollectionUpdateKind = .structure,
                  sections: [Int] = [],

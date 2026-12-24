@@ -31360,7 +31360,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|init|public init(keys: Set<String> = [ \"authorization\", \"proxy-authorization\", \"cookie\", \"set-cookie\", \"x-api-key\", \"api_key\", \"token\", \"access_token\", \"refresh_token\", \"password\", \"passwd\", \"secret\", \"session\", \"code\" ])@14",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|init|public init(keys: Set<String> = [ \"authorization\", \"proxy-authorization\", \"cookie\", \"set-cookie\", \"x-api-key\", \"api_key\", \"token\", \"access_token\", \"refresh_token\", \"password\", \"passwd\", \"secret\", \"session\", \"code\", \"email\", \"phone\", \"mobile\", \"address\", \"user_id\", \"device_id\", \"latitude\", \"longitude\" ])@15",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31369,7 +31369,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func contains(_ key: String) -> Bool@18",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func contains(_ key: String) -> Bool@19",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31378,7 +31378,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|struct|public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable@23",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|struct|public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable@31",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31387,7 +31387,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|var|public var registry: PTNetworkSensitiveKeyRegistry@24",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|var|public var registry: PTNetworkSensitiveKeyRegistry@32",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31396,7 +31396,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|var|public var replacement: String@25",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|var|public var replacement: String@33",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31405,7 +31405,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|init|public init(registry: PTNetworkSensitiveKeyRegistry = .init(), replacement: String = \"[REDACTED]\")@27",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|init|public init(registry: PTNetworkSensitiveKeyRegistry = .init(), replacement: String = \"[REDACTED]\")@35",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31414,7 +31414,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ request: PTNetworkRequestSnapshot) -> PTNetworkRequestSnapshot@34",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ request: PTNetworkRequestSnapshot) -> PTNetworkRequestSnapshot@42",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31423,7 +31423,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ response: PTNetworkCaptureResponseSnapshot) -> PTNetworkCaptureResponseSnapshot@43",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ response: PTNetworkCaptureResponseSnapshot) -> PTNetworkCaptureResponseSnapshot@51",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31432,7 +31432,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ redirect: PTNetworkRedirectSnapshot) -> PTNetworkRedirectSnapshot@50",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ redirect: PTNetworkRedirectSnapshot) -> PTNetworkRedirectSnapshot@58",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31441,7 +31441,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ error: PTNetworkCaptureError) -> PTNetworkCaptureError@57",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ error: PTNetworkCaptureError) -> PTNetworkCaptureError@65",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31450,7 +31450,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ body: PTNetworkBodyCapture, mimeType: String? = nil) -> PTNetworkBodyCapture@64",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ body: PTNetworkBodyCapture, mimeType: String? = nil) -> PTNetworkBodyCapture@72",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31459,7 +31459,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ url: URL) -> URL@81",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ url: URL) -> URL@89",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31468,7 +31468,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ headers: [String: String]) -> [String: String]@93",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ headers: [String: String]) -> [String: String]@103",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31477,7 +31477,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ data: Data, mimeType: String?) -> Data@99",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|func|public func redact(_ data: Data, mimeType: String?) -> Data@109",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -31486,7 +31486,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|enum|public enum PTNetworkRedactor@128",
+      "symbol": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift|public|enum|public enum PTNetworkRedactor@158",
       "module": "DebugNetwork",
       "category": "experimental",
       "replacement": null,
@@ -42349,7 +42349,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|struct|public struct PTKeychainQuery: Sendable, Hashable@20",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|struct|public struct PTKeychainQuery: Sendable, Hashable@21",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42358,7 +42358,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let service: String@21",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let service: String@22",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42367,7 +42367,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let account: String@22",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let account: String@23",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42376,7 +42376,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let synchronizable: Bool@23",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let synchronizable: Bool@24",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42385,7 +42385,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let accessGroup: String?@24",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|let|public let accessGroup: String?@25",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42394,7 +42394,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)@29",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)@30",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42403,7 +42403,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: Sendable@40",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|class|public final class PTKeychainService: @unchecked Sendable@41",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42412,7 +42412,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()@43",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|init|public init()@44",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42421,7 +42421,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>@46",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>@47",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42430,7 +42430,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>@76",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError>@79",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42439,7 +42439,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>@95",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError>@100",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -42448,7 +42448,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError>@107",
+      "symbol": "PooToolsSource/KeyChain/PTKeychainService.swift|public|func|public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError>@114",
       "module": "KeyChain",
       "category": "canonical",
       "replacement": null,
@@ -51682,7 +51682,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|enum|public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable@41",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|enum|public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable@38",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51691,7 +51691,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var errorDescription: String?@75",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var errorDescription: String?@72",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51700,7 +51700,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var errorCode: Int@102",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var errorCode: Int@99",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51709,7 +51709,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public final class Network: @unchecked Sendable@153",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public final class Network: @unchecked Sendable@150",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51718,7 +51718,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|init|public init(configuration: PTNetworkConfig = PTNetworkConfig(), plugins: [NetworkPlugin] = [PTNetworkCachePlugin()], protocolClasses: [AnyClass] = [], credentialProvider: (any PTCredentialProvider)? = nil, headerProvider: (any PTRequestHeaderProvider)? = nil, endpointResolver: (any PTEndpointResolver)? = nil, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil)@187",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|init|public init(configuration: PTNetworkConfig = PTNetworkConfig(), plugins: [NetworkPlugin] = [PTNetworkCachePlugin()], protocolClasses: [AnyClass] = [], credentialProvider: (any PTCredentialProvider)? = nil, headerProvider: (any PTRequestHeaderProvider)? = nil, endpointResolver: (any PTEndpointResolver)? = nil, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil)@184",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51727,7 +51727,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var plugins: [NetworkPlugin]@198",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var plugins: [NetworkPlugin]@195",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51736,7 +51736,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var pluginRegistry: PTNetworkPluginRegistry@210",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var pluginRegistry: PTNetworkPluginRegistry@207",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51745,7 +51745,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|func|public func register(plugin: NetworkPlugin)@217",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|func|public func register(plugin: NetworkPlugin)@214",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51754,7 +51754,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var config: PTNetworkConfig@248",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var config: PTNetworkConfig@245",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51763,7 +51763,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var requestEnvironment: PTNetworkRequestEnvironment@264",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|var|public var requestEnvironment: PTNetworkRequestEnvironment@261",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51772,7 +51772,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|@MainActor public class func globalURL() async -> String@304",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|@MainActor public class func globalURL() async -> String@301",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51781,7 +51781,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|@MainActor public class func socketGlobalURL() async -> String@323",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|@MainActor public class func socketGlobalURL() async -> String@320",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51790,7 +51790,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public class func requestIPInfoSnapshot(ipAddress: String,@358",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public class func requestIPInfoSnapshot(ipAddress: String,@355",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -51799,7 +51799,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil)@370",
+      "symbol": "PooToolsSource/NetWork/Network.swift|public|class|public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil)@379",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -52933,178 +52933,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponsePayload: Sendable@17",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let url: URL?@18",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let data: Data@19",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let metadata: PTResponseMetadata@20",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init())@22",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: String, data: Data, metadata: PTResponseMetadata = .init())@28",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var string: String?@32",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var utf8String: String?@39",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTModelNetworkResponse<Model: Sendable>: Sendable@45",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let payload: PTNetworkResponsePayload@46",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let model: Model@47",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(payload: PTNetworkResponsePayload, model: Model)@49",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecoderKind: String, Sendable, Codable@55",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable@62",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var errorDescription: String?@71",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable@86",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let kind: PTNetworkDecoderKind@87",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output)@91",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output@96",
-      "module": "NetWork",
-      "category": "canonical",
-      "replacement": null,
-      "owner": "NetWork",
-      "since": "5.0.0",
-      "removeIn": null
-    },
-    {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkLegacyResponseDecoder<Output>@194",
+      "symbol": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|struct|public struct PTNetworkLegacyResponseDecoder<Output>@59",
       "module": "NetWork",
       "category": "compatibility",
       "replacement": "See migration manifest",
@@ -53113,7 +52942,25 @@
       "removeIn": "6.0.0"
     },
     {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)@197",
+      "symbol": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|init|public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output)@62",
+      "module": "NetWork",
+      "category": "compatibility",
+      "replacement": "See migration manifest",
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": "6.0.0"
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output@66",
+      "module": "NetWork",
+      "category": "compatibility",
+      "replacement": "See migration manifest",
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": "6.0.0"
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponsePayload: Sendable@15",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -53122,7 +52969,160 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output@201",
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let url: URL?@16",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let data: Data@17",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let metadata: PTResponseMetadata@18",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init())@20",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(url: String, data: Data, metadata: PTResponseMetadata = .init())@26",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var string: String?@30",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var utf8String: String?@37",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTModelNetworkResponse<Model: Sendable>: Sendable@43",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let payload: PTNetworkResponsePayload@44",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let model: Model@45",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(payload: PTNetworkResponsePayload, model: Model)@47",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecoderKind: String, Sendable, Codable@53",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|enum|public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable@60",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|var|public var errorDescription: String?@69",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|struct|public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable@84",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|let|public let kind: PTNetworkDecoderKind@85",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|init|public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output)@89",
+      "module": "NetWork",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "NetWork",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/NetWork/PTNetworkModelBridge.swift|public|func|public func decode(_ payload: PTNetworkResponsePayload) throws -> Output@94",
       "module": "NetWork",
       "category": "canonical",
       "replacement": null,
@@ -79366,7 +79366,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|enum|public enum PTDeepLinkError: Error, Sendable, Equatable@20",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|enum|public enum PTDeepLinkError: Error, Sendable, Equatable@28",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79375,7 +79375,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|enum|public enum PTDeepLinkParser@27",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|enum|public enum PTDeepLinkParser@35",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79384,7 +79384,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|struct|public struct PTDeepLinkContract: Sendable, Equatable@94",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|struct|public struct PTDeepLinkContract: Sendable, Equatable@105",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79393,7 +79393,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|let|public let configuration: PTDeepLinkConfiguration@95",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|let|public let configuration: PTDeepLinkConfiguration@106",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79402,7 +79402,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|init|public init(configuration: PTDeepLinkConfiguration)@97",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|init|public init(configuration: PTDeepLinkConfiguration)@108",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79411,7 +79411,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|func|public func request(from url: URL) throws -> PTRouteRequest@101",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|func|public func request(from url: URL) throws -> PTRouteRequest@112",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -79420,7 +79420,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|func|public func request(from userActivity: NSUserActivity) throws -> PTRouteRequest@105",
+      "symbol": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift|public|func|public func request(from userActivity: NSUserActivity) throws -> PTRouteRequest@116",
       "module": "PToolsDeepLink",
       "category": "canonical",
       "replacement": null,
@@ -84496,7 +84496,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(rootDirectory: URL, allowsUpload: Bool = true, allowsDownload: Bool = true, allowsDelete: Bool = false, allowsCreateDirectory: Bool = false, allowsRename: Bool = false, allowedFileExtensions: Set<String> = [], maximumUploadBytes: Int64 = 256 * 1024 * 1024, sessionToken: String? = nil)@24",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|var|public var sessionTokenExpiresAt: Date?@20",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84505,7 +84505,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|actor|public actor PTHTTPFilePortal@37",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|var|public var allowsOverwrite: Bool@21",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84514,7 +84514,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let server: PTHTTPServer@38",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(rootDirectory: URL, allowsUpload: Bool = false, allowsDownload: Bool = true, allowsDelete: Bool = false, allowsCreateDirectory: Bool = false, allowsRename: Bool = false, allowedFileExtensions: Set<String> = [], maximumUploadBytes: Int64 = 256 * 1024 * 1024, sessionToken: String? = nil, sessionTokenExpiresAt: Date? = nil, allowsOverwrite: Bool = false)@27",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84523,7 +84523,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let configuration: PTHTTPFilePortalConfiguration@39",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(rootDirectory: URL, allowsUpload: Bool, allowsDownload: Bool, allowsDelete: Bool, allowsCreateDirectory: Bool, allowsRename: Bool, allowedFileExtensions: Set<String>, maximumUploadBytes: Int64, sessionToken: String?)@47",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84532,7 +84532,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(configuration: PTHTTPFilePortalConfiguration, serverConfiguration: PTHTTPServerConfiguration = PTHTTPServerConfiguration(bindScope: .localNetwork))@44",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|actor|public actor PTHTTPFilePortal@75",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84541,7 +84541,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func start() async throws -> PTHTTPServerEndpoint@52",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let server: PTHTTPServer@76",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84550,7 +84550,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func stop() async@61",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let configuration: PTHTTPFilePortalConfiguration@77",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84559,7 +84559,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func forceStop() async@62",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(configuration: PTHTTPFilePortalConfiguration, serverConfiguration: PTHTTPServerConfiguration = PTHTTPServerConfiguration())@83",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84568,7 +84568,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func metrics() async -> PTHTTPServerMetrics@63",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func start() async throws -> PTHTTPServerEndpoint@92",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84577,7 +84577,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|struct|public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable@221",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func stop() async@102",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84586,7 +84586,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let name: String@222",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func forceStop() async@103",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84595,7 +84595,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let path: String@223",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|func|public func metrics() async -> PTHTTPServerMetrics@104",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84604,7 +84604,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let isDirectory: Bool@224",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|struct|public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable@403",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84613,7 +84613,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let byteCount: Int64@225",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let name: String@404",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84622,7 +84622,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(name: String, path: String, isDirectory: Bool, byteCount: Int64)@227",
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let path: String@405",
+      "module": "PToolsHTTPFilePortal",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPFilePortal",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let isDirectory: Bool@406",
+      "module": "PToolsHTTPFilePortal",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPFilePortal",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|let|public let byteCount: Int64@407",
+      "module": "PToolsHTTPFilePortal",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPFilePortal",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift|public|init|public init(name: String, path: String, isDirectory: Bool, byteCount: Int64)@409",
       "module": "PToolsHTTPFilePortal",
       "category": "canonical",
       "replacement": null,
@@ -84919,7 +84946,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(maximumRequestLineBytes: Int = 8 * 1024, maximumHeaderBytes: Int = 32 * 1024, maximumHeaderCount: Int = 100, maximumHeaderLineBytes: Int = 8 * 1024, maximumChunkCount: Int = 100_000, maximumTrailerBytes: Int = 8 * 1024)@17",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var maximumTrailerCount: Int@14",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84928,7 +84955,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|struct|public struct PTHTTPParserError: Error, LocalizedError, Sendable, Equatable@27",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(maximumRequestLineBytes: Int = 8 * 1024, maximumHeaderBytes: Int = 32 * 1024, maximumHeaderCount: Int = 100, maximumHeaderLineBytes: Int = 8 * 1024, maximumChunkCount: Int = 100_000, maximumTrailerBytes: Int = 8 * 1024, maximumTrailerCount: Int = 100)@19",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84937,7 +84964,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|let|public let status: PTHTTPStatus@28",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(maximumRequestLineBytes: Int, maximumHeaderBytes: Int, maximumHeaderCount: Int, maximumHeaderLineBytes: Int, maximumChunkCount: Int, maximumTrailerBytes: Int)@34",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84946,7 +84973,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|let|public let message: String@29",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|struct|public struct PTHTTPParserError: Error, LocalizedError, Sendable, Equatable@45",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84955,7 +84982,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(status: PTHTTPStatus = .badRequest, message: String)@31",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|let|public let status: PTHTTPStatus@46",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84964,7 +84991,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var errorDescription: String?@36",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|let|public let message: String@47",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84973,7 +85000,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|struct|public struct PTHTTPParser: Sendable@39",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(status: PTHTTPStatus = .badRequest, message: String)@49",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84982,7 +85009,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(limits: PTHTTPParserLimits = PTHTTPParserLimits(), maximumBodyBytes: Int64 = 10 * 1024 * 1024, bodyFileThreshold: Int64 = 1 * 1024 * 1024, remoteEndpoint: String? = nil)@71",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var errorDescription: String?@54",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -84991,7 +85018,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var isFailed: Bool@78",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|struct|public struct PTHTTPParser: Sendable@57",
+      "module": "PToolsHTTPServer",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPServer",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|init|public init(limits: PTHTTPParserLimits = PTHTTPParserLimits(), maximumBodyBytes: Int64 = 10 * 1024 * 1024, bodyFileThreshold: Int64 = 1 * 1024 * 1024, remoteEndpoint: String? = nil)@89",
+      "module": "PToolsHTTPServer",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPServer",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var isFailed: Bool@96",
+      "module": "PToolsHTTPServer",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsHTTPServer",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift|public|var|public var isAwaitingHeaders: Bool@101",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85135,7 +85189,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|func|public func currentMetrics() -> PTHTTPServerMetrics@256",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|func|public func currentMetrics() -> PTHTTPServerMetrics@260",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85144,7 +85198,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|enum|public enum PTHTTPSymlinkPolicy: Sendable, Equatable@656",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|enum|public enum PTHTTPSymlinkPolicy: Sendable, Equatable@664",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85153,7 +85207,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPRange: Sendable, Equatable@661",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPRange: Sendable, Equatable@669",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85162,7 +85216,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let offset: UInt64@662",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let offset: UInt64@670",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85171,7 +85225,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let length: UInt64@663",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let length: UInt64@671",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85180,7 +85234,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(offset: UInt64, length: UInt64)@665",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(offset: UInt64, length: UInt64)@673",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85189,7 +85243,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPStaticFileHandler: Sendable@686",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPStaticFileHandler: Sendable@694",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85198,7 +85252,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let root: URL@687",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let root: URL@695",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85207,7 +85261,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let indexFile: String?@688",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let indexFile: String?@696",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85216,7 +85270,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let symlinkPolicy: PTHTTPSymlinkPolicy@689",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let symlinkPolicy: PTHTTPSymlinkPolicy@697",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85225,7 +85279,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(root: URL, indexFile: String? = \"index.html\", symlinkPolicy: PTHTTPSymlinkPolicy = .deny)@691",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(root: URL, indexFile: String? = \"index.html\", symlinkPolicy: PTHTTPSymlinkPolicy = .deny)@699",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85234,7 +85288,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|func|public func handle(request: PTHTTPRequest) async throws -> PTHTTPResponse@697",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|func|public func handle(request: PTHTTPRequest) async throws -> PTHTTPResponse@705",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85243,7 +85297,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPURLEncodedForm: Sendable, Equatable@758",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPURLEncodedForm: Sendable, Equatable@766",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85252,7 +85306,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let values: [String: [String]]@759",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let values: [String: [String]]@767",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85261,7 +85315,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(values: [String: [String]])@761",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(values: [String: [String]])@769",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85270,7 +85324,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPMultipartPart: Sendable, Equatable@769",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|struct|public struct PTHTTPMultipartPart: Sendable, Equatable@777",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85279,7 +85333,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let headers: PTHTTPHeaders@770",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let headers: PTHTTPHeaders@778",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85288,7 +85342,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let body: Data@771",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|let|public let body: Data@779",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85297,7 +85351,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(headers: PTHTTPHeaders, body: Data)@773",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|init|public init(headers: PTHTTPHeaders, body: Data)@781",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85306,7 +85360,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|enum|public enum PTHTTPMultipartParser@779",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift|public|enum|public enum PTHTTPMultipartParser@787",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85396,7 +85450,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPHeaders: Sendable, Equatable@85",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPHeaders: Sendable, Equatable@87",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85405,7 +85459,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ values: [String: String] = [:])@88",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ values: [String: String] = [:])@90",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85414,7 +85468,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(values: [(String, String)])@92",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(values: [(String, String)])@94",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85423,7 +85477,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var all: [(String, String)]@96",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var all: [(String, String)]@98",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85432,7 +85486,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func firstValue(for name: String) -> String?@98",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func firstValue(for name: String) -> String?@100",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85441,7 +85495,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func values(for name: String) -> [String]@102",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func values(for name: String) -> [String]@104",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85450,7 +85504,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func contains(_ name: String) -> Bool@106",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func contains(_ name: String) -> Bool@108",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85459,7 +85513,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|subscript|public subscript(name: String) -> String?@108",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|subscript|public subscript(name: String) -> String?@110",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85468,7 +85522,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func setting(_ value: String, for name: String) -> Self@110",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func setting(_ value: String, for name: String) -> Self@112",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85477,7 +85531,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func appending(_ value: String, for name: String) -> Self@116",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func appending(_ value: String, for name: String) -> Self@118",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85486,7 +85540,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func removing(_ name: String) -> Self@122",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func removing(_ name: String) -> Self@124",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85495,7 +85549,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPQuery: Sendable, Equatable@138",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPQuery: Sendable, Equatable@140",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85504,7 +85558,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let values: [String: [String]]@139",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let values: [String: [String]]@141",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85513,7 +85567,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ values: [String: [String]] = [:])@141",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ values: [String: [String]] = [:])@143",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85522,7 +85576,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|subscript|public subscript(_ key: String) -> String?@145",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|subscript|public subscript(_ key: String) -> String?@147",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85531,7 +85585,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func all(_ key: String) -> [String]@147",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func all(_ key: String) -> [String]@149",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85540,7 +85594,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPRequestBody: Sendable, Equatable@164",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPRequestBody: Sendable, Equatable@166",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85549,7 +85603,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var byteCount: Int64@169",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var byteCount: Int64@171",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85558,7 +85612,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPRequest: Sendable@178",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPRequest: Sendable@180",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85567,7 +85621,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let id: UUID@179",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let id: UUID@181",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85576,7 +85630,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let method: PTHTTPMethod@180",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let method: PTHTTPMethod@182",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85585,7 +85639,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let scheme: String@181",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let scheme: String@183",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85594,7 +85648,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let authority: String?@182",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let authority: String?@184",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85603,7 +85657,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let path: String@183",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let path: String@185",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85612,7 +85666,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let query: PTHTTPQuery@184",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let query: PTHTTPQuery@186",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85621,7 +85675,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let headers: PTHTTPHeaders@185",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let headers: PTHTTPHeaders@187",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85630,7 +85684,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let body: PTHTTPRequestBody@186",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let body: PTHTTPRequestBody@188",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85639,7 +85693,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let httpVersion: String@187",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let httpVersion: String@189",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85648,7 +85702,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let remoteEndpoint: String?@188",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let remoteEndpoint: String?@190",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85657,7 +85711,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let parameters: [String: String]@189",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let parameters: [String: String]@191",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85666,7 +85720,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let trailers: PTHTTPHeaders@190",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let trailers: PTHTTPHeaders@192",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85675,7 +85729,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(id: UUID = UUID(), method: PTHTTPMethod, scheme: String = \"http\", authority: String? = nil, path: String, query: PTHTTPQuery = PTHTTPQuery(), headers: PTHTTPHeaders = PTHTTPHeaders(), body: PTHTTPRequestBody = .empty, httpVersion: String = \"HTTP/1.1\", remoteEndpoint: String? = nil, parameters: [String: String] = [:], trailers: PTHTTPHeaders = PTHTTPHeaders())@195",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(id: UUID = UUID(), method: PTHTTPMethod, scheme: String = \"http\", authority: String? = nil, path: String, query: PTHTTPQuery = PTHTTPQuery(), headers: PTHTTPHeaders = PTHTTPHeaders(), body: PTHTTPRequestBody = .empty, httpVersion: String = \"HTTP/1.1\", remoteEndpoint: String? = nil, parameters: [String: String] = [:], trailers: PTHTTPHeaders = PTHTTPHeaders())@197",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85684,7 +85738,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPFileBody: Sendable, Equatable@211",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPFileBody: Sendable, Equatable@213",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85693,7 +85747,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let url: URL@212",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let url: URL@214",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85702,7 +85756,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let offset: UInt64@213",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let offset: UInt64@215",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85711,7 +85765,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let length: UInt64@214",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let length: UInt64@216",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85720,7 +85774,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let contentType: String@215",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let contentType: String@217",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85729,7 +85783,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let etag: String?@216",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let etag: String?@218",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85738,7 +85792,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let modificationDate: Date?@217",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let modificationDate: Date?@219",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85747,7 +85801,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(url: URL, offset: UInt64 = 0, length: UInt64, contentType: String = \"application/octet-stream\", etag: String? = nil, modificationDate: Date? = nil)@220",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(url: URL, offset: UInt64 = 0, length: UInt64, contentType: String = \"application/octet-stream\", etag: String? = nil, modificationDate: Date? = nil)@222",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85756,7 +85810,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPBodyStream = AsyncThrowingStream<Data, Error>@230",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPBodyStream = AsyncThrowingStream<Data, Error>@232",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85765,7 +85819,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPResponseBody: Sendable@232",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPResponseBody: Sendable@234",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85774,7 +85828,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPResponse: Sendable@241",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPResponse: Sendable@243",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85783,7 +85837,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var status: PTHTTPStatus@242",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var status: PTHTTPStatus@244",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85792,7 +85846,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var headers: PTHTTPHeaders@243",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var headers: PTHTTPHeaders@245",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85801,7 +85855,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var body: PTHTTPResponseBody@244",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var body: PTHTTPResponseBody@246",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85810,7 +85864,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(status: PTHTTPStatus = .ok, headers: PTHTTPHeaders = PTHTTPHeaders(), body: PTHTTPResponseBody = .empty)@246",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(status: PTHTTPStatus = .ok, headers: PTHTTPHeaders = PTHTTPHeaders(), body: PTHTTPResponseBody = .empty)@248",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85819,7 +85873,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPHandler = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse@273",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPHandler = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse@275",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85828,7 +85882,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPNext = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse@274",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|typealias|public typealias PTHTTPNext = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse@276",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85837,7 +85891,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|protocol|public protocol PTHTTPMiddleware: Sendable@276",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|protocol|public protocol PTHTTPMiddleware: Sendable@278",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85846,7 +85900,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPClosureMiddleware: PTHTTPMiddleware@280",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPClosureMiddleware: PTHTTPMiddleware@282",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85855,7 +85909,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ closure: @escaping @Sendable (PTHTTPRequest, @escaping PTHTTPNext) async throws -> PTHTTPResponse)@283",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ closure: @escaping @Sendable (PTHTTPRequest, @escaping PTHTTPNext) async throws -> PTHTTPResponse)@285",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85864,7 +85918,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func handle(request: PTHTTPRequest, next: @escaping PTHTTPNext) async throws -> PTHTTPResponse@287",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func handle(request: PTHTTPRequest, next: @escaping PTHTTPNext) async throws -> PTHTTPResponse@289",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85873,7 +85927,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPBindScope: Sendable, Equatable@292",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPBindScope: Sendable, Equatable@294",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85882,7 +85936,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTTLSIdentity: @unchecked Sendable@300",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTTLSIdentity: @unchecked Sendable@302",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85891,7 +85945,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ value: SecIdentity)@303",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(_ value: SecIdentity)@305",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85900,7 +85954,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPTLSConfiguration: @unchecked Sendable@306",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPTLSConfiguration: @unchecked Sendable@308",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85909,7 +85963,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerConfiguration: Sendable@311",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerConfiguration: Sendable@313",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85918,7 +85972,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var bindScope: PTHTTPBindScope@312",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var bindScope: PTHTTPBindScope@314",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85927,7 +85981,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var port: UInt16@313",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var port: UInt16@315",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85936,7 +85990,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var serviceName: String?@314",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var serviceName: String?@316",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85945,7 +85999,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var serviceType: String?@315",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var serviceType: String?@317",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85954,7 +86008,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var idleTimeout: Duration@316",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var idleTimeout: Duration@318",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85963,7 +86017,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var headerTimeout: Duration@317",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var headerTimeout: Duration@319",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85972,7 +86026,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var handlerTimeout: Duration?@318",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var handlerTimeout: Duration?@320",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85981,7 +86035,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxRequestsPerConnection: Int@319",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxRequestsPerConnection: Int@321",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85990,7 +86044,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxConnections: Int@320",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxConnections: Int@322",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -85999,7 +86053,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxBodyBytes: Int64@321",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var maxBodyBytes: Int64@323",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86008,7 +86062,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var bodyFileThreshold: Int64@322",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var bodyFileThreshold: Int64@324",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86017,7 +86071,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var parserLimits: PTHTTPParserLimits@323",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var parserLimits: PTHTTPParserLimits@325",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86026,7 +86080,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var tls: PTHTTPTLSConfiguration@324",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var tls: PTHTTPTLSConfiguration@326",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86035,7 +86089,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var shutdownGracePeriod: Duration@325",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var shutdownGracePeriod: Duration@327",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86044,7 +86098,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(bindScope: PTHTTPBindScope = .loopback, port: UInt16 = 0, serviceName: String? = nil, serviceType: String? = nil, idleTimeout: Duration = .seconds(30), headerTimeout: Duration = .seconds(10), handlerTimeout: Duration? = nil, maxRequestsPerConnection: Int = 100, maxConnections: Int = 32, maxBodyBytes: Int64 = 10 * 1024 * 1024, bodyFileThreshold: Int64 = 1 * 1024 * 1024, parserLimits: PTHTTPParserLimits = PTHTTPParserLimits(), tls: PTHTTPTLSConfiguration = .disabled, shutdownGracePeriod: Duration = .seconds(3))@332",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(bindScope: PTHTTPBindScope = .loopback, port: UInt16 = 0, serviceName: String? = nil, serviceType: String? = nil, idleTimeout: Duration = .seconds(30), headerTimeout: Duration = .seconds(10), handlerTimeout: Duration? = nil, maxRequestsPerConnection: Int = 100, maxConnections: Int = 32, maxBodyBytes: Int64 = 10 * 1024 * 1024, bodyFileThreshold: Int64 = 1 * 1024 * 1024, parserLimits: PTHTTPParserLimits = PTHTTPParserLimits(), tls: PTHTTPTLSConfiguration = .disabled, shutdownGracePeriod: Duration = .seconds(3))@334",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86053,7 +86107,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerEndpoint: Sendable, Equatable@350",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerEndpoint: Sendable, Equatable@352",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86062,7 +86116,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let port: UInt16@351",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let port: UInt16@353",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86071,7 +86125,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let urls: [URL]@352",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let urls: [URL]@354",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86080,7 +86134,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bonjourName: String?@353",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bonjourName: String?@355",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86089,7 +86143,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(port: UInt16, urls: [URL], bonjourName: String? = nil)@355",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(port: UInt16, urls: [URL], bonjourName: String? = nil)@357",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86098,7 +86152,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPServerState: Sendable, Equatable@362",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPServerState: Sendable, Equatable@364",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86107,7 +86161,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPServerError: Error, LocalizedError, Sendable, Equatable@370",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|enum|public enum PTHTTPServerError: Error, LocalizedError, Sendable, Equatable@372",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86116,7 +86170,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var errorDescription: String?@379",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|var|public var errorDescription: String?@381",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86125,7 +86179,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerMetrics: Sendable, Equatable@390",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPServerMetrics: Sendable, Equatable@392",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86134,7 +86188,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let activeConnections: Int@391",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let activeConnections: Int@393",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86143,7 +86197,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let totalConnections: UInt64@392",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let totalConnections: UInt64@394",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86152,7 +86206,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let totalRequests: UInt64@393",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let totalRequests: UInt64@395",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86161,7 +86215,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bytesReceived: UInt64@394",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bytesReceived: UInt64@396",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86170,7 +86224,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bytesSent: UInt64@395",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let bytesSent: UInt64@397",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86179,7 +86233,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let parseErrors: UInt64@396",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let parseErrors: UInt64@398",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86188,7 +86242,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let activeSSEClients: Int@397",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let activeSSEClients: Int@399",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86197,7 +86251,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(activeConnections: Int = 0, totalConnections: UInt64 = 0, totalRequests: UInt64 = 0, bytesReceived: UInt64 = 0, bytesSent: UInt64 = 0, parseErrors: UInt64 = 0, activeSSEClients: Int = 0)@400",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(activeConnections: Int = 0, totalConnections: UInt64 = 0, totalRequests: UInt64 = 0, bytesReceived: UInt64 = 0, bytesSent: UInt64 = 0, parseErrors: UInt64 = 0, activeSSEClients: Int = 0)@402",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86206,7 +86260,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPSSEEvent: Sendable, Equatable@411",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPSSEEvent: Sendable, Equatable@413",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86215,7 +86269,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let id: String?@412",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let id: String?@414",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86224,7 +86278,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let event: String?@413",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let event: String?@415",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86233,7 +86287,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let data: String@414",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let data: String@416",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86242,7 +86296,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let retry: Duration?@415",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let retry: Duration?@417",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86251,7 +86305,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(data: String, id: String? = nil, event: String? = nil, retry: Duration? = nil)@417",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(data: String, id: String? = nil, event: String? = nil, retry: Duration? = nil)@419",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86260,7 +86314,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPSSEStream: Sendable@435",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|struct|public struct PTHTTPSSEStream: Sendable@437",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86269,7 +86323,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let stream: PTHTTPBodyStream@436",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|let|public let stream: PTHTTPBodyStream@438",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86278,7 +86332,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(bufferingPolicy: AsyncThrowingStream<Data, Error>.Continuation.BufferingPolicy = .bufferingNewest(64))@439",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|init|public init(bufferingPolicy: AsyncThrowingStream<Data, Error>.Continuation.BufferingPolicy = .bufferingNewest(64))@441",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86287,7 +86341,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func send(_ event: PTHTTPSSEEvent)@445",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func send(_ event: PTHTTPSSEEvent)@447",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -86296,7 +86350,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func finish()@446",
+      "symbol": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift|public|func|public func finish()@448",
       "module": "PToolsHTTPServer",
       "category": "canonical",
       "replacement": null,
@@ -90409,7 +90463,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(_ components: [Component] = [])@19",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(_ components: [Component] = [])@20",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90418,7 +90472,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(stringLiteral value: String)@23",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(stringLiteral value: String)@25",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90427,7 +90481,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var description: String@62",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var isValid: Bool@44",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90436,7 +90490,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func appending(_ component: Component) -> PTJSONPath@74",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(from decoder: Decoder) throws@51",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90445,7 +90499,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelAliasConflictPolicy: String, Sendable, Codable@121",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func encode(to encoder: Encoder) throws@61",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90454,7 +90508,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelKeyMapping: Sendable, Codable, Hashable@127",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var description: String@117",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90463,7 +90517,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let decodeKeys: [String]@128",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func appending(_ component: Component) -> PTJSONPath@130",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90472,7 +90526,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let encodeKey: String@129",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelAliasConflictPolicy: String, Sendable, Codable@179",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90481,7 +90535,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(decodeKeys: [String], encodeKey: String? = nil)@131",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelKeyMapping: Sendable, Codable, Hashable@185",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90490,7 +90544,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelKeyNamingStrategy: String, Sendable, Codable, Equatable@140",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let decodeKeys: [String]@186",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90499,7 +90553,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelKeyPolicy: Sendable, Codable, Equatable@149",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let encodeKey: String@187",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90508,7 +90562,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let global: PTModelKeyNamingStrategy@150",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(decodeKeys: [String], encodeKey: String? = nil)@189",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90517,7 +90571,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let model: PTModelKeyNamingStrategy?@151",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelKeyNamingStrategy: String, Sendable, Codable, Equatable@198",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90526,7 +90580,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let superclass: PTModelKeyNamingStrategy?@152",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelKeyPolicy: Sendable, Codable, Equatable@207",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90535,7 +90589,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(global: PTModelKeyNamingStrategy = .exact, model: PTModelKeyNamingStrategy? = nil, superclass: PTModelKeyNamingStrategy? = nil)@156",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let global: PTModelKeyNamingStrategy@208",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90544,7 +90598,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var isExact: Bool@164",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let model: PTModelKeyNamingStrategy?@209",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90553,7 +90607,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func candidates(for field: PTModelFieldDescriptor, inherited: Bool = false) -> [String]@169",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|let|public let superclass: PTModelKeyNamingStrategy?@210",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90562,7 +90616,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func encodedKey(for field: PTModelFieldDescriptor, inherited: Bool = false) -> String@186",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(global: PTModelKeyNamingStrategy = .exact, model: PTModelKeyNamingStrategy? = nil, superclass: PTModelKeyNamingStrategy? = nil)@214",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90571,7 +90625,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTLossyCollectionStrategy: String, Sendable, Codable@233",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var isExact: Bool@222",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90580,7 +90634,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTEmptyObjectStrategy: String, Sendable, Codable@241",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func candidates(for field: PTModelFieldDescriptor, inherited: Bool = false) -> [String]@227",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90589,7 +90643,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTValueCoercionPolicy: Sendable, Codable, Equatable@247",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|func|public func encodedKey(for field: PTModelFieldDescriptor, inherited: Bool = false) -> String@244",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90598,7 +90652,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var stringToNumber: Bool@248",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTLossyCollectionStrategy: String, Sendable, Codable@291",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90607,7 +90661,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var numberToString: Bool@249",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTEmptyObjectStrategy: String, Sendable, Codable@299",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90616,7 +90670,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var boolToInteger: Bool@250",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTValueCoercionPolicy: Sendable, Codable, Equatable@305",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90625,7 +90679,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var yesNoToBool: Bool@251",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var stringToNumber: Bool@306",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90634,7 +90688,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(stringToNumber: Bool = true, numberToString: Bool = true, boolToInteger: Bool = true, yesNoToBool: Bool = true)@256",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var numberToString: Bool@307",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90643,7 +90697,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelFieldState<Value: Sendable>: Sendable@264",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var boolToInteger: Bool@308",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90652,7 +90706,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelCodingSession: Sendable, Equatable@272",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var yesNoToBool: Bool@309",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90661,7 +90715,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init()@275",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init(stringToNumber: Bool = true, numberToString: Bool = true, boolToInteger: Bool = true, yesNoToBool: Bool = true)@314",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90670,7 +90724,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var currentPath: PTJSONPath@279",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTModelFieldState<Value: Sendable>: Sendable@322",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -90679,7 +90733,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTRequired@302",
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|struct|public struct PTModelCodingSession: Sendable, Equatable@330",
+      "module": "PToolsModelCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsModelCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|init|public init()@333",
+      "module": "PToolsModelCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsModelCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|var|public var currentPath: PTJSONPath@337",
+      "module": "PToolsModelCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsModelCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift|public|enum|public enum PTRequired@360",
       "module": "PToolsModelCore",
       "category": "canonical",
       "replacement": null,
@@ -91890,6 +91971,186 @@
       "category": "canonical",
       "replacement": null,
       "owner": "PToolsModelUIKit",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|enum|public enum PTNetworkTransportError: Error, LocalizedError, Sendable, Equatable@12",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|var|public var errorDescription: String?@19",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|struct|public struct PTNetworkTransportRequest: Sendable, Hashable@30",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let url: URL@31",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let method: String@32",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let headers: [String: String]@33",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let body: Data?@34",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let timeout: TimeInterval@35",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|init|public init(url: URL, method: String = \"GET\", headers: [String: String] = [:], body: Data? = nil, timeout: TimeInterval = 60)@41",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|struct|public struct PTNetworkTransportResponse: Sendable@65",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let request: PTNetworkTransportRequest@66",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let url: URL?@67",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let statusCode: Int@68",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let headers: [String: String]@69",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|let|public let data: Data@70",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|init|public init(request: PTNetworkTransportRequest, url: URL?, statusCode: Int, headers: [String: String], data: Data)@76",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|protocol|public protocol PTNetworkTransport: Sendable@85",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|actor|public actor PTURLSessionNetworkTransport: PTNetworkTransport@91",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|init|public init(session: URLSession = .shared)@94",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift|public|func|public func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse@98",
+      "module": "PToolsNetworkCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsNetworkCore",
       "since": "5.0.0",
       "removeIn": null
     },
@@ -94806,6 +95067,105 @@
       "category": "canonical",
       "replacement": null,
       "owner": "PToolsRouteCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|struct|public struct PTSecurityKeychainQuerySpec: Sendable, Hashable@13",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let service: String@14",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let account: String@15",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let synchronizable: Bool@16",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|let|public let accessGroup: String?@17",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|init|public init(service: String, account: String, synchronizable: Bool = false, accessGroup: String? = nil)@22",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|enum|public enum PTSecurityKeychainStatus: Sendable, Equatable@30",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|class|public final class PTSecurityKeychainEngine: @unchecked Sendable@44",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|init|public init()@49",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|func|public func withExclusiveAccess<T>(_ operation: () throws -> T) rethrows -> T@51",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift|public|enum|public enum PTSecurityKeychainQueryBuilder@58",
+      "module": "PToolsSecurityCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsSecurityCore",
       "since": "5.0.0",
       "removeIn": null
     },
@@ -102847,7 +103207,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|init|public init(webView: WKWebView, policy: PTWebSecurityPolicy = .init())@21",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|init|public init(webView: WKWebView, policy: PTWebSecurityPolicy = .init())@22",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102856,7 +103216,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func installBootstrap(methods: Set<String> = [])@30",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func installBootstrap(methods: Set<String> = [])@31",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102865,7 +103225,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func register(method: PTWebMethod, handler: @escaping PTWebHandler)@39",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func register(method: PTWebMethod, handler: @escaping PTWebHandler)@41",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102874,7 +103234,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func unregister(method: PTWebMethod)@44",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func unregister(method: PTWebMethod)@46",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102883,7 +103243,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func allowsNavigation(to url: URL) -> Bool@46",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func allowsNavigation(to url: URL) -> Bool@48",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102892,7 +103252,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func invalidate()@55",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func invalidate()@52",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102901,7 +103261,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data@68",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data@66",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102910,7 +103270,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func callAsyncJavaScript<Arguments: Encodable & Sendable,@91",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func callAsyncJavaScript<Arguments: Encodable & Sendable,@93",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102919,7 +103279,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void)@120",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void)@122",
       "module": "PToolsWebBridge",
       "category": "canonical",
       "replacement": null,
@@ -102928,7 +103288,16 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data@160",
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data@181",
+      "module": "PToolsWebBridge",
+      "category": "compatibility",
+      "replacement": "See migration manifest",
+      "owner": "PToolsWebBridge",
+      "since": "5.0.0",
+      "removeIn": "6.0.0"
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift|public|func|public func handleLegacyPrompt(method: String, payload: Data, origin: String?, isMainFrame: Bool) async throws -> Data@186",
       "module": "PToolsWebBridge",
       "category": "compatibility",
       "replacement": "See migration manifest",
@@ -103117,7 +103486,16 @@
       "removeIn": "6.0.0"
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|init|public init(allowedMethods: Set<String> = [], allowedOrigins: Set<String> = [], mainFrameOnly: Bool = true, timeout: Duration = .seconds(15), maxPayloadBytes: Int = 1_048_576, allowedNavigationSchemes: Set<String> = [\"https\", \"http\"], legacyPromptEnabled: Bool = false)@41",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|let|public let allowLocalAppContent: Bool@35",
+      "module": "PToolsWebCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsWebCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|init|public init(allowedMethods: Set<String> = [], allowedOrigins: Set<String> = [], mainFrameOnly: Bool = true, timeout: Duration = .seconds(15), maxPayloadBytes: Int = 1_048_576, allowedNavigationSchemes: Set<String> = [\"https\"], legacyPromptEnabled: Bool = false, allowLocalAppContent: Bool = false)@43",
       "module": "PToolsWebCore",
       "category": "compatibility",
       "replacement": "See migration manifest",
@@ -103126,7 +103504,16 @@
       "removeIn": "6.0.0"
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|enum|public enum PTWebBridgeError: Error, Sendable, Equatable@52",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|init|public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool)@63",
+      "module": "PToolsWebCore",
+      "category": "compatibility",
+      "replacement": "See migration manifest",
+      "owner": "PToolsWebCore",
+      "since": "5.0.0",
+      "removeIn": "6.0.0"
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|func|public func allows(method: PTWebMethod) -> Bool@74",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -103135,7 +103522,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|typealias|public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse@63",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|func|public func allows(origin: String) -> Bool@78",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -103144,7 +103531,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|struct|public struct PTWebScriptBootstrap: Sendable, Equatable@68",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|func|public func allows(navigation url: URL) -> Bool@86",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -103153,7 +103540,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|let|public let methods: Set<String>@69",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|enum|public enum PTWebBridgeError: Error, Sendable, Equatable@124",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -103162,7 +103549,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|init|public init(methods: Set<String> = [])@70",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|typealias|public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse@135",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -103171,7 +103558,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|func|public func source() -> String@72",
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|struct|public struct PTWebScriptBootstrap: Sendable, Equatable@140",
+      "module": "PToolsWebCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsWebCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|let|public let methods: Set<String>@141",
+      "module": "PToolsWebCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsWebCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|init|public init(methods: Set<String> = [])@142",
+      "module": "PToolsWebCore",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PToolsWebCore",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PToolsWebCore/PTWebCore.swift|public|func|public func source() -> String@144",
       "module": "PToolsWebCore",
       "category": "canonical",
       "replacement": null,
@@ -105781,7 +106195,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|struct|public struct PTMediaPickerOutcome@625",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|enum|public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable@621",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -105790,7 +106204,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let items: [PTResultModel]@626",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|struct|public struct PTMediaPickerOutcome@632",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -105799,7 +106213,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let isOriginal: Bool@627",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let items: [PTResultModel]@633",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -105808,7 +106222,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let failedAssetIndices: [Int]@628",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let isOriginal: Bool@634",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -105817,7 +106231,43 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [])@632",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let failedAssetIndices: [Int]@635",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let status: PTMediaPickerOutcomeStatus@636",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let operationID: UUID@637",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|let|public let errorMessage: String?@638",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift|public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int] = [], status: PTMediaPickerOutcomeStatus? = nil, operationID: UUID = UUID(), errorMessage: String? = nil)@645",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106024,7 +106474,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class PTMediaLibManager: NSObject@430",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class PTMediaLibManager: NSObject@432",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106033,7 +106483,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImage(for asset: PHAsset,@434",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImage(for asset: PHAsset,@436",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106042,7 +106492,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImageData(for asset: PHAsset,@484",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestImageData(for asset: PHAsset,@486",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106051,7 +106501,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchPhoto(in result: PHFetchResult<PHAsset>,@605",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchPhoto(in result: PHFetchResult<PHAsset>,@607",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106060,7 +106510,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions,@678",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions,@680",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106069,7 +106519,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions,@701",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions,@703",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106078,7 +106528,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit?@738",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit?@740",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106087,7 +106537,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID@805",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID@807",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106096,7 +106546,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestVideo(for asset: PHAsset,@831",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift|public|class|public class func requestVideo(for asset: PHAsset,@833",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106168,7 +106618,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var onFinish: ((PTMediaPickerOutcome) -> Void)?@37",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var canSelectAsset: ((PHAsset) -> Bool)?@33",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106177,7 +106627,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var selectionOptions: PTMediaLibSelectionOptions?@42",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var didSelectAsset: ((PHAsset) -> Void)?@34",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106186,7 +106636,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func mediaLibShow()@433",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var didDeselectAsset: ((PHAsset) -> Void)?@35",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106195,7 +106645,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func requestSelectPhoto(viewController: UIViewController? = nil)@490",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var onFinish: ((PTMediaPickerOutcome) -> Void)?@40",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106204,7 +106654,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerControllerDidCancel(_ picker: UIImagePickerController)@637",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|var|public var selectionOptions: PTMediaLibSelectionOptions?@45",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -106213,7 +106663,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any])@641",
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func mediaLibShow()@455",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func requestSelectPhoto(viewController: UIViewController? = nil)@512",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerControllerDidCancel(_ picker: UIImagePickerController)@668",
+      "module": "PhotoPicker",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "PhotoPicker",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift|public|func|public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any])@672",
       "module": "PhotoPicker",
       "category": "canonical",
       "replacement": null,
@@ -113494,7 +113971,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityError: Error, LocalizedError, Sendable@9",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable@12",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113503,7 +113980,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|var|public var errorDescription: String?@20",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|var|public var errorDescription: String?@25",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113512,7 +113989,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityHashAlgorithm: Sendable@35",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurityHashAlgorithm: Sendable@74",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113521,7 +113998,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTKeychainAccessibility: Sendable@41",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTKeychainAccessibility: Sendable@80",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113530,7 +114007,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|struct|public struct PTKeychainOptions: Sendable@55",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|struct|public struct PTKeychainOptions: Sendable@107",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113539,7 +114016,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let service: String@56",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let service: String@108",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113548,7 +114025,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let account: String@57",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let account: String@109",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113557,7 +114034,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let accessibility: PTKeychainAccessibility@58",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let accessibility: PTKeychainAccessibility@110",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113566,7 +114043,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let requiresBiometry: Bool@59",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let requiresBiometry: Bool@111",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113575,7 +114052,7 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false)@64",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let synchronizable: Bool@112",
       "module": "Security",
       "category": "canonical",
       "replacement": null,
@@ -113584,7 +114061,34 @@
       "removeIn": null
     },
     {
-      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurity@72",
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|let|public let accessGroup: String?@113",
+      "module": "Security",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "Security",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility = .whenUnlockedThisDeviceOnly, requiresBiometry: Bool = false, synchronizable: Bool = false, accessGroup: String? = nil)@120",
+      "module": "Security",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "Security",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility, requiresBiometry: Bool)@135",
+      "module": "Security",
+      "category": "canonical",
+      "replacement": null,
+      "owner": "Security",
+      "since": "5.0.0",
+      "removeIn": null
+    },
+    {
+      "symbol": "PooToolsSource/Security/PTSecurity.swift|public|enum|public enum PTSecurity@145",
       "module": "Security",
       "category": "canonical",
       "replacement": null,

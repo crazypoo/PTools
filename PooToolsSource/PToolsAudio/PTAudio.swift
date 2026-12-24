@@ -244,14 +244,37 @@ public final class PTAudioRecorder {
     public private(set) var isRecording = false
     private var recorder: AVAudioRecorder?
     private var amplitudes: [Float] = []
+    private var sessionEventsTask: Task<Void, Never>?
+    private var wasRecordingBeforeInterruption = false
 
-    public init() {}
+    public init() {
+        sessionEventsTask = Task { @MainActor [weak self] in
+            let stream = PTAudioSessionCoordinator.shared.events()
+            for await event in stream {
+                guard !Task.isCancelled else { return }
+                self?.handleSessionEvent(event)
+            }
+        }
+    }
+
+    deinit {
+        sessionEventsTask?.cancel()
+        recorder?.delegate = nil
+    }
 
     @discardableResult
     public func record(to url: URL,
                        configuration: PTAudioRecordingConfiguration = .init()) throws -> Bool {
+        stop()
+#if !os(macOS)
+        try PTAudioSessionCoordinator.shared.configure(.init(category: .record,
+                                                               mode: AVAudioSession.Mode.measurement.rawValue,
+                                                               options: AVAudioSession.CategoryOptions.defaultToSpeaker.rawValue))
+        try PTAudioSessionCoordinator.shared.activate()
+#endif
         let recorder = try AVAudioRecorder(url: url, settings: configuration.settings)
         recorder.isMeteringEnabled = configuration.meteringEnabled
+        recorder.delegate = self
         guard recorder.prepareToRecord(), recorder.record() else { return false }
         self.recorder = recorder
         amplitudes.removeAll(keepingCapacity: true)
@@ -267,9 +290,13 @@ public final class PTAudioRecorder {
     @discardableResult
     public func stop() -> URL? {
         let url = recorder?.url
+        recorder?.delegate = nil
         recorder?.stop()
         recorder = nil
         isRecording = false
+#if !os(macOS)
+        try? PTAudioSessionCoordinator.shared.deactivate()
+#endif
         return url
     }
 
@@ -292,6 +319,49 @@ public final class PTAudioRecorder {
     private static func normalize(decibels: Float) -> Float {
         guard decibels.isFinite else { return 0 }
         return min(max(pow(10, decibels / 20), 0), 1)
+    }
+
+    private func handleSessionEvent(_ event: PTAudioEvent) {
+        switch event {
+        case .interruptionBegan:
+            wasRecordingBeforeInterruption = isRecording
+            if isRecording {
+                recorder?.pause()
+                isRecording = false
+            }
+        case .interruptionEnded(let shouldResume):
+            guard shouldResume, wasRecordingBeforeInterruption,
+                  let recorder, recorder.record() else {
+                wasRecordingBeforeInterruption = false
+                return
+            }
+            isRecording = true
+            wasRecordingBeforeInterruption = false
+        case .mediaServicesReset:
+            _ = stop()
+        case .routeChanged:
+            break
+        }
+    }
+}
+
+extension PTAudioRecorder: AVAudioRecorderDelegate {
+    public func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
+        guard self.recorder === recorder else { return }
+        recorder.delegate = nil
+        self.recorder = nil
+        isRecording = false
+#if !os(macOS)
+        try? PTAudioSessionCoordinator.shared.deactivate()
+#endif
+    }
+
+    public func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
+        guard self.recorder === recorder else { return }
+        PTNSLogConsole("Audio recording failed: \(error?.localizedDescription ?? \"unknown\")",
+                       levelType: .error,
+                       loggerType: .media)
+        _ = stop()
     }
 }
 
@@ -337,16 +407,43 @@ public struct PTAudioPlaybackSnapshot: Codable, Hashable, Sendable {
 public final class PTAudioPlayer {
     public private(set) var state: PTAudioPlaybackState = .idle
     private var player: AVAudioPlayer?
+    private var sessionEventsTask: Task<Void, Never>?
+    private var wasPlayingBeforeInterruption = false
 
-    public init() {}
+    public init() {
+        sessionEventsTask = Task { @MainActor [weak self] in
+            let stream = PTAudioSessionCoordinator.shared.events()
+            for await event in stream {
+                guard !Task.isCancelled else { return }
+                self?.handleSessionEvent(event)
+            }
+        }
+    }
+
+    deinit {
+        sessionEventsTask?.cancel()
+        player?.delegate = nil
+    }
 
     public func load(fileURL: URL) throws {
+        stop()
+#if !os(macOS)
+        try PTAudioSessionCoordinator.shared.configure(.init(category: .playback))
+        try PTAudioSessionCoordinator.shared.activate()
+#endif
         player = try AVAudioPlayer(contentsOf: fileURL)
+        player?.delegate = self
         state = .paused
     }
 
     public func load(data: Data) throws {
+        stop()
+#if !os(macOS)
+        try PTAudioSessionCoordinator.shared.configure(.init(category: .playback))
+        try PTAudioSessionCoordinator.shared.activate()
+#endif
         player = try AVAudioPlayer(data: data)
+        player?.delegate = self
         state = .paused
     }
 
@@ -372,9 +469,13 @@ public final class PTAudioPlayer {
     }
 
     public func stop() {
+        player?.delegate = nil
         player?.stop()
         player?.currentTime = 0
         state = .idle
+#if !os(macOS)
+        try? PTAudioSessionCoordinator.shared.deactivate()
+#endif
     }
 
     public func seek(to time: TimeInterval) {
@@ -388,6 +489,44 @@ public final class PTAudioPlayer {
             state = .finished
         }
         return PTAudioPlaybackSnapshot(state: state, currentTime: current, duration: duration)
+    }
+
+    private func handleSessionEvent(_ event: PTAudioEvent) {
+        switch event {
+        case .interruptionBegan:
+            wasPlayingBeforeInterruption = state == .playing
+            if wasPlayingBeforeInterruption { player?.pause(); state = .paused }
+        case .interruptionEnded(let shouldResume):
+            guard shouldResume, wasPlayingBeforeInterruption, player?.play() == true else {
+                wasPlayingBeforeInterruption = false
+                return
+            }
+            state = .playing
+            wasPlayingBeforeInterruption = false
+        case .mediaServicesReset:
+            player = nil
+            state = .idle
+        case .routeChanged:
+            break
+        }
+    }
+}
+
+extension PTAudioPlayer: AVAudioPlayerDelegate {
+    public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        guard self.player === player else { return }
+        state = flag ? .finished : .idle
+#if !os(macOS)
+        try? PTAudioSessionCoordinator.shared.deactivate()
+#endif
+    }
+
+    public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        guard self.player === player else { return }
+        PTNSLogConsole("Audio playback failed: \(error?.localizedDescription ?? \"unknown\")",
+                       levelType: .error,
+                       loggerType: .media)
+        stop()
     }
 }
 

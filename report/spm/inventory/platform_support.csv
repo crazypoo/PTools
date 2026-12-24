@@ -68,6 +68,8 @@ PToolsModelCore,PToolsModelCore,"{""library"": [""automatic""]}",ios;macos;tvos;
 PToolsModelLegacyKakaJSON,PToolsModelLegacyKakaJSON,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsModelLegacySmartCodable,PToolsModelLegacySmartCodable,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsModelUIKit,PToolsModelUIKit,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PToolsNetworkCore,PToolsNetworkCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PToolsNetworkLegacyAdapters,PToolsNetworkLegacyAdapters,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsNetworkModelCore,PToolsNetworkModelCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsNotifications,PToolsNotifications,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsObservability,PToolsObservability,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
@@ -78,6 +80,7 @@ PToolsPermissionUI,PToolsPermissionUI,"{""library"": [""automatic""]}",ios;macos
 PToolsRealtime,PToolsRealtime,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsRealtimeCore,PToolsRealtimeCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsRouteCore,PToolsRouteCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PToolsSecurityCore,PToolsSecurityCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsSimulation,PToolsSimulation,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsSimulationCore,PToolsSimulationCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsStorage,PToolsStorage,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes

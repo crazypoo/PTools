@@ -18,10 +18,21 @@ public struct PTNetworkResponseSnapshot: Sendable {
     public let url: String
     public let data: Data?
     public let metadata: PTResponseMetadata
+    public let requestID: UUID?
+    public let generation: UInt64
+    public let attempt: Int
 
-    public init(url: String, data: Data?, metadata: PTResponseMetadata) {
+    public init(url: String,
+                data: Data?,
+                metadata: PTResponseMetadata,
+                requestID: UUID? = nil,
+                generation: UInt64 = 0,
+                attempt: Int = 1) {
         self.url = url
         self.data = data
         self.metadata = metadata
+        self.requestID = requestID
+        self.generation = generation
+        self.attempt = max(1, attempt)
     }
 }

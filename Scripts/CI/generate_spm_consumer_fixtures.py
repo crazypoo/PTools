@@ -36,7 +36,24 @@ def module_names(product: dict) -> list[str]:
 
 
 def product_kind(product: dict) -> str:
-    return "library" if "library" in product.get("type", {}) else "executable"
+    product_type = product.get("type", {})
+    if "library" in product_type:
+        return "library"
+    if "executable" in product_type:
+        return "executable"
+    if "macro" in product_type:
+        return "macro"
+    if "plugin" in product_type:
+        return "plugin"
+    return "unknown"
+
+
+def non_library_reason(kind: str) -> str:
+    return {
+        "executable": "SwiftPM executable product; no iOS library import host is generated",
+        "macro": "SwiftPM macro product; compiler-plugin fixture is validated separately",
+        "plugin": "SwiftPM plugin product; host application build is not applicable",
+    }.get(kind, "unknown SwiftPM product type; fail closed")
 
 
 def source_for(product: dict, modules: list[str]) -> str:
@@ -114,6 +131,7 @@ def main() -> int:
             "kind": kind,
             "targetName": f"SPMConsumer_{safe}" if kind == "library" else "",
             "status": "not_run" if kind == "library" else "not_applicable",
+            "statusReason": "independent iOS consumer build required" if kind == "library" else non_library_reason(kind),
         })
 
     (generated_root / "ProductIndex.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")

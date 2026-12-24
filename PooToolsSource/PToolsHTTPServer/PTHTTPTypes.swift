@@ -47,6 +47,7 @@ public struct PTHTTPStatus: RawRepresentable, Hashable, Sendable {
     public static let unauthorized = Self(rawValue: 401, reasonPhrase: nil)
     public static let forbidden = Self(rawValue: 403, reasonPhrase: nil)
     public static let notFound = Self(rawValue: 404, reasonPhrase: nil)
+    public static let conflict = Self(rawValue: 409, reasonPhrase: nil)
     public static let methodNotAllowed = Self(rawValue: 405, reasonPhrase: nil)
     public static let requestTimeout = Self(rawValue: 408, reasonPhrase: nil)
     public static let requestEntityTooLarge = Self(rawValue: 413, reasonPhrase: nil)
@@ -68,6 +69,7 @@ public struct PTHTTPStatus: RawRepresentable, Hashable, Sendable {
         case 401: return "Unauthorized"
         case 403: return "Forbidden"
         case 404: return "Not Found"
+        case 409: return "Conflict"
         case 405: return "Method Not Allowed"
         case 408: return "Request Timeout"
         case 413: return "Content Too Large"

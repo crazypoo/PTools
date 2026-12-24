@@ -69,17 +69,14 @@ public extension CGRect {
 extension CGRect: PTNumberValueAdapterable {
     public typealias PTNumberValueAdapterType = CGRect
     public var adapter: CGRect {
-        let isScreenBounds: Bool = {
-            if Thread.isMainThread {
-                // 如果已经在主线程，使用 assumeIsolated 向编译器担保这是安全的
-                return MainActor.assumeIsolated { self == UIScreen.main.bounds }
-            } else {
-                // 如果在子线程，则同步派发到主线程获取，并同样进行担保
-                return DispatchQueue.main.sync {
-                    MainActor.assumeIsolated { self == UIScreen.main.bounds }
-                }
-            }
-        }()
+        // A value adapter may be called from a worker queue. Never synchronously
+        // hop to MainActor here: layout conversion is a value operation and a
+        // main-queue sync can deadlock a caller that already owns a UI lock.
+        // The active-window check is only a compatibility exemption for the old
+        // "screen bounds are already in points" behavior.
+        let isScreenBounds: Bool = Thread.isMainThread && MainActor.assumeIsolated {
+            self == (PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds)
+        }
 
         /// 不参与屏幕rect
         if isScreenBounds {

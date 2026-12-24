@@ -13,10 +13,12 @@ PToolsModelLegacyKakaJSON,PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJ
 PToolsModelLegacyKakaJSON,PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJSONAdapter.swift,57,dynamic-public-api,review,"public static func decode(_ type: Any.Type, data: Data) throws -> Any {"
 PToolsModelLegacyKakaJSON,PooToolsSource/PToolsModelLegacyKakaJSON/PTLegacyKakaJSONAdapter.swift,68,dynamic-public-api,review,"public static func decodeArray(_ type: Any.Type, string: String) -> [Any] {"
 PToolsModelLegacySmartCodable,PooToolsSource/PToolsModelLegacySmartCodable/PTLegacySmartCodableAdapter.swift,22,dynamic-public-api,review,"public static func decode(_ type: Any.Type, data: Data) throws -> Any {"
-PToolsNetworkModelCore,PooToolsSource/NetWork/PTNetworkModelBridge.swift,206,dynamic-public-api,review,"public static func legacy(_ type: Any.Type,"
+PToolsNetworkLegacyAdapters,PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift,71,dynamic-public-api,review,"public static func legacy(_ type: Any.Type,"
 PToolsOverlay,PooToolsSource/Overlay/PTOverlayGeometry.swift,53,dynamic-public-api,review,"public func register(_ id: PTAnchorID, view: UIView, businessID: AnyHashable? = nil) {"
 PToolsOverlay,PooToolsSource/Overlay/PTOverlayGeometry.swift,69,dynamic-public-api,review,public func businessID(for id: PTAnchorID) -> AnyHashable? {
 PToolsOverlay,PooToolsSource/Overlay/PTOverlayGeometry.swift,92,dynamic-public-api,review,public let businessID: AnyHashable?
+PToolsSecurityCore,PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift,82,dynamic-public-api,review,public static func makeQuery(for spec: PTSecurityKeychainQuerySpec) -> [CFString: Any] {
+PToolsSecurityCore,PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift,97,dynamic-public-api,review,public static func makeCandidates(for spec: PTSecurityKeychainQuerySpec) -> [[CFString: Any]] {
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift,321,dynamic-public-api,review,"public static func image(source: Any,"
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift,383,dynamic-public-api,review,"public static func video(source: Any,"
 PToolsUIFoundation,PooToolsSource/PToolsUIFoundation/PTRichTextMedia.swift,204,dynamic-public-api,review,public var posterSource: Any?
@@ -86,8 +88,8 @@ PooToolsPagingControl,PooToolsSource/SegmentControl/PTSegmentedView.swift,528,dy
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibCameraContainerViewController.swift,121,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,99,dynamic-public-api,review,public let info: [AnyHashable: Any]?
 PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,122,dynamic-public-api,review,public let info: [AnyHashable: Any]?
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,805,dynamic-public-api,review,"public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
-PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibViewController.swift,641,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
+PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibManager.swift,807,dynamic-public-api,review,"public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
+PooToolsPhotoPicker,PooToolsSource/PhotoPicker/PTMediaLibViewController.swift,672,dynamic-public-api,review,"public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
 PooToolsPopover,PooToolsSource/Popover/PTContextMenu.swift,26,dynamic-public-api,review,public let id: AnyHashable
 PooToolsPopover,PooToolsSource/Popover/PTContextMenu.swift,33,dynamic-public-api,review,"public init(id: AnyHashable,"
 PooToolsPopover,PooToolsSource/Popover/PTContextMenu.swift,50,dynamic-public-api,review,public let id: AnyHashable

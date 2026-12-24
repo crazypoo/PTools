@@ -165,7 +165,7 @@ public extension UIButton {
                                                      uniCount: uniCount,
                                                      emptyImage: emptyImage,
                                                      targetSize: targetSize,
-                                                     displayScale: window?.screen.scale ?? UIScreen.main.scale)
+                                                     displayScale: window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1)
         pt_loadCoreImage(
             contentData: contentData,
             configuration: configuration,

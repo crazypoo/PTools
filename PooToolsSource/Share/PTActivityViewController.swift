@@ -180,6 +180,8 @@ open class PTActivityViewController:UIActivityViewController {
     }()
     
     private let activityItems: [Any]
+    private var temporaryURLsForCleanup: Set<URL> = []
+    private var didCleanTemporaryURLs = false
     
     /// 渐入动画时间
     open var fadeInDuration: TimeInterval = 0.3
@@ -351,6 +353,30 @@ open class PTActivityViewController:UIActivityViewController {
         }) { _ in
             self.previewContainer.removeFromSuperview()
         }
+        cleanupTemporaryURLsIfNeeded()
+    }
+
+    /// Register an explicitly owned temporary file. It is removed when the
+    /// share controller leaves the screen, including the user-cancel path.
+    /// Caller-owned documents are never inferred or deleted automatically.
+    public func registerTemporaryURLForCleanup(_ url: URL) {
+        guard url.isFileURL else { return }
+        let temporaryRoot = FileManager.default.temporaryDirectory.standardizedFileURL.path
+        let candidate = url.standardizedFileURL
+        guard candidate.path.hasPrefix(temporaryRoot + "/") else { return }
+        temporaryURLsForCleanup.insert(candidate)
+    }
+
+    private func cleanupTemporaryURLsIfNeeded() {
+        guard !didCleanTemporaryURLs else { return }
+        didCleanTemporaryURLs = true
+        let fileManager = FileManager.default
+        for url in temporaryURLsForCleanup {
+            guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey]),
+                  values.isRegularFile == true else { continue }
+            try? fileManager.removeItem(at: url)
+        }
+        temporaryURLsForCleanup.removeAll(keepingCapacity: false)
     }
     
     open override func viewDidLoad() {

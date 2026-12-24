@@ -22,7 +22,11 @@ import PooToolsProgressBar
 let numberOfVisibleLines = 2
 
 @objcMembers
-public class PTMediaBrowserController: PTBaseViewController {
+@MainActor
+public class PTMediaBrowserController: PTBaseViewController, @unchecked Sendable {
+    // The controller is UI-bound and every mutable member is accessed on the
+    // MainActor. The unchecked conformance is only the bridge required by
+    // legacy @Sendable callback slots whose APIs predate actor isolation.
 
     // English: MediaViewer owns the full-screen canvas so the iOS 27 vertical system rail cannot shrink paging cells.
     // Español: MediaViewer controla el lienzo de pantalla completa para que la barra vertical de iOS 27 no reduzca las celdas paginadas.
@@ -346,6 +350,7 @@ public class PTMediaBrowserController: PTBaseViewController {
         })
     }
     
+    @MainActor
     public override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         guard isBeingDismissed || isMovingFromParent || navigationController?.isBeingDismissed == true else {

@@ -8,6 +8,13 @@
 
 import UIKit
 
+// The progress bar is a separate SwiftPM target from the umbrella `ptools`
+// target. Import the shared scene-context API explicitly for SwiftPM builds;
+// direct source/CocoaPods builds continue to resolve it from the same source target.
+#if SWIFT_PACKAGE
+import ptools
+#endif
+
 // MARK: - CATextLayer 扩展
 extension CATextLayer {
     /// 根据字体和内容自动调整图层大小
@@ -374,7 +381,7 @@ public extension PTFlexibleSteppedProgressBarDelegate {
             let centerPoint = centerPoints[i]
             let textLayer = fetchTextLayer(for: i, dictionary: &textLayers)
             
-            textLayer.contentsScale = UIScreen.main.scale
+            textLayer.contentsScale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
             textLayer.font = centerLayerTextFont
             textLayer.fontSize = centerLayerTextFont.pointSize
             
@@ -397,7 +404,7 @@ public extension PTFlexibleSteppedProgressBarDelegate {
             let centerPoint = centerPoints[i]
             let textLayer = fetchTextLayer(for: i, dictionary: &topTextLayers)
             
-            textLayer.contentsScale = UIScreen.main.scale
+            textLayer.contentsScale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
             textLayer.font = stepTextFont
             textLayer.fontSize = stepTextFont.pointSize
             
@@ -419,7 +426,7 @@ public extension PTFlexibleSteppedProgressBarDelegate {
             let centerPoint = centerPoints[i]
             let textLayer = fetchTextLayer(for: i, dictionary: &bottomTextLayers)
             
-            textLayer.contentsScale = UIScreen.main.scale
+            textLayer.contentsScale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
             textLayer.font = stepTextFont
             textLayer.fontSize = stepTextFont.pointSize
             

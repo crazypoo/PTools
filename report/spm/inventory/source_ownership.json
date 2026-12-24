@@ -2662,6 +2662,9 @@
     "PooToolsSource/NetWork/PTNetworkArchitecture.swift": [
       "PooToolsNetwork"
     ],
+    "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift": [
+      "PToolsNetworkLegacyAdapters"
+    ],
     "PooToolsSource/NetWork/PTNetworkModelBridge.swift": [
       "PToolsNetworkModelCore"
     ],
@@ -3613,6 +3616,9 @@
     "PooToolsSource/PToolsModelUIKit/PTModelUIKit.swift": [
       "PToolsModelUIKit"
     ],
+    "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift": [
+      "PToolsNetworkCore"
+    ],
     "PooToolsSource/PToolsNotifications/PTNotifications.swift": [
       "PToolsNotifications"
     ],
@@ -3639,6 +3645,9 @@
     ],
     "PooToolsSource/PToolsRouteCore/PTRouteCore.swift": [
       "PToolsRouteCore"
+    ],
+    "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift": [
+      "PToolsSecurityCore"
     ],
     "PooToolsSource/PToolsSimulation/PTSimulation.swift": [
       "PToolsSimulation"
@@ -4622,5 +4631,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1540
+  "source_count": 1543
 }

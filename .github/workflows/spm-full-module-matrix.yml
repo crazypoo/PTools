@@ -1,7 +1,6 @@
 name: SwiftPM full module matrix
 
 env:
-  DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
   PT6_EXPECTED_XCODE_VERSION: Xcode 27.3
   PT6_EXPECTED_IOS_SIMULATOR_SDK: "27.3"
 
@@ -30,6 +29,7 @@ jobs:
 
   consumer-matrix:
     needs: inventory
+    if: ${{ always() && needs.inventory.result == 'success' }}
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -50,23 +50,40 @@ jobs:
 
   gate:
     if: always()
-    needs: consumer-matrix
+    needs: [inventory, consumer-matrix]
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         with:
           name: ptools-spm-consumer-matrix
           path: report
+      - name: Attribute upstream cancellation or missing artifact
+        if: always()
+        env:
+          INVENTORY_RESULT: ${{ needs.inventory.result }}
+          CONSUMER_RESULT: ${{ needs.consumer-matrix.result }}
+        run: |
+          python3 Scripts/CI/classify_pt6_matrix_gate.py \
+            --inventory-result "$INVENTORY_RESULT" \
+            --consumer-result "$CONSUMER_RESULT" \
+            --artifact-dir report
       - name: Validate pinned Xcode and iOS Simulator SDK
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: bash Scripts/CI/validate_pt6_xcode_toolchain.sh
       - name: Validate report artifact round trip
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: bash Scripts/CI/test_spm_report_roundtrip.sh
       - name: Validate PT6 consumer release contract
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: python3 Scripts/CI/validate_pt6_consumer_release_contract.py
       - name: Validate PT6 V3 active contract
-        run: python3 Scripts/CI/validate_pt6_v3_contract.py --manifest-json report/spm/onepass/manifest.json
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
+        run: python3 Scripts/CI/validate_pt6_v3_contract.py
       - name: Validate PT6 API diff contract
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: python3 Scripts/CI/validate_pt6_api_diff_contract.py
       - name: Validate SwiftPM release gate
+        if: ${{ needs.inventory.result == 'success' && needs.consumer-matrix.result == 'success' }}
         run: python3 Scripts/CI/validate_spm_release_gate.py

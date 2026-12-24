@@ -18,6 +18,8 @@ public final class PTHTMLHeightCalculator: NSObject {
     // 使用 Continuation 桥接传统 Delegate 到 async/await 体系
     private var activeContinuation: CheckedContinuation<CGFloat, Never>?
     private var activeNavigation: WKNavigation?
+    private var timeoutTask: Task<Void, Never>?
+    private var calculationGeneration: UInt64 = 0
 
     // English: Ignore callbacks from a navigation that was replaced by a newer calculation.
     // Español: Ignora callbacks de una navegación reemplazada por un cálculo más reciente.
@@ -43,7 +45,11 @@ public final class PTHTMLHeightCalculator: NSObject {
         // English: Continuations are safe to finish during teardown, but UIKit/WebKit cleanup is actor-isolated.
         // Español: Las continuaciones pueden finalizarse durante la destrucción, pero la limpieza UIKit/WebKit requiere su actor.
         // 中文：销毁时可以安全结束 continuation，但 UIKit/WebKit 清理必须遵守对应 actor 隔离。
-        activeContinuation?.resume(returning: 0)
+        timeoutTask?.cancel()
+        let continuation = activeContinuation
+        activeContinuation = nil
+        continuation?.resume(returning: 0)
+        webView.stopLoading()
         activeNavigation = nil
     }
 
@@ -55,6 +61,9 @@ public final class PTHTMLHeightCalculator: NSObject {
             webView.frame.size.width = containerWidth
         }
         webView.stopLoading()
+        calculationGeneration &+= 1
+        let generation = calculationGeneration
+        timeoutTask?.cancel()
         // 确保上一个未完成的任务安全释放（防止重复调用挂起）
         activeContinuation?.resume(returning: 0)
         activeContinuation = nil
@@ -64,6 +73,17 @@ public final class PTHTMLHeightCalculator: NSObject {
         return await withCheckedContinuation { continuation in
             self.activeContinuation = continuation
             self.activeNavigation = self.webView.loadHTMLString(processedHTML, baseURL: nil)
+            self.timeoutTask = Task { @MainActor [weak self] in
+                do {
+                    try await Task.sleep(for: .seconds(15))
+                    guard let self,
+                          self.calculationGeneration == generation,
+                          self.activeContinuation != nil else { return }
+                    self.finishCalculation(with: 0)
+                } catch {
+                    // Cancellation is expected when navigation completes or is replaced.
+                }
+            }
         }
     }
     
@@ -140,6 +160,8 @@ extension PTHTMLHeightCalculator: WKNavigationDelegate {
     }
     
     private func finishCalculation(with height: CGFloat) {
+        timeoutTask?.cancel()
+        timeoutTask = nil
         activeContinuation?.resume(returning: height)
         activeContinuation = nil
         activeNavigation = nil

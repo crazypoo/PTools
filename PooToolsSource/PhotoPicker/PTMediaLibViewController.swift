@@ -74,6 +74,7 @@ public class PTMediaLibViewController: PTBaseViewController {
     private var isFinishingSubmission = false
     private let pickerOperationID = UUID()
     private var didEmitTerminalOutcome = false
+    private var dismissalCleanupScheduled = false
 
     private var isSelectOriginal = false
     fileprivate var selectedMediaCount: Int = 0
@@ -151,6 +152,17 @@ public class PTMediaLibViewController: PTBaseViewController {
     // MARK: - Lifecycle
     deinit {
         submissionTask?.cancel()
+        MainActor.gcdRunUnsafely {
+            self.submissionCoordinator.cancelAll()
+        }
+        if isViewLoaded {
+            MainActor.gcdRunUnsafely {
+                self.mediaListView.cancelPendingDownloads()
+            }
+        }
+        MainActor.gcdRunUnsafely {
+            self.pickerSession?.albumRepository.cancelPendingLoads()
+        }
     }
 
     func setPickerAlbum(_ album: PTMediaLibListModel?) {
@@ -184,23 +196,50 @@ public class PTMediaLibViewController: PTBaseViewController {
     public override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         changeStatusBar(type: .Auto)
-        if isBeingDismissed || navigationController?.isBeingDismissed == true {
-            guard !isFinishingSubmission else { return }
-            submissionTask?.cancel()
-            submissionTask = nil
-            submissionCoordinator.cancelAll()
-            mediaListView.cancelPendingDownloads()
-            pickerSession?.albumRepository.cancelPendingLoads()
-            pickerSession?.markCancelled()
-            emitCancelledOutcomeIfNeeded()
+        scheduleCancellationIfPickerIsActuallyLeaving()
+    }
+
+    public override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        // Some sheet transitions do not expose a coordinator in
+        // viewWillDisappear. The final lifecycle callback is safe to use as a
+        // last cleanup boundary, while the terminal guard keeps it idempotent.
+        if isActuallyLeavingPicker {
+            finishCancellationIfNeeded()
         }
     }
 
-    // English: User dismissal cancels in-flight PhotoKit work; only a completed submission may bypass cancellation.
-    // Español: El cierre iniciado por el usuario cancela PhotoKit; solo un envío terminado puede omitir la cancelación.
-    // 中文：用户主动关闭时取消 PhotoKit 任务；只有已完成的提交流程可以跳过取消。
-    private func cancelPickerAndDismiss() {
-        isFinishingSubmission = false
+    private var isActuallyLeavingPicker: Bool {
+        isBeingDismissed ||
+        isMovingFromParent ||
+        navigationController?.isBeingDismissed == true ||
+        navigationController?.isMovingFromParent == true
+    }
+
+    private func scheduleCancellationIfPickerIsActuallyLeaving() {
+        guard isActuallyLeavingPicker, !isFinishingSubmission, !didEmitTerminalOutcome else { return }
+        guard !dismissalCleanupScheduled else { return }
+        dismissalCleanupScheduled = true
+
+        if let coordinator = transitionCoordinator {
+            coordinator.notifyWhenInteractionChanges { [weak self] context in
+                guard !context.isCancelled else {
+                    self?.dismissalCleanupScheduled = false
+                    return
+                }
+                self?.finishCancellationIfNeeded()
+            }
+        } else {
+            finishCancellationIfNeeded()
+        }
+    }
+
+    private func finishCancellationIfNeeded() {
+        guard !isFinishingSubmission, !didEmitTerminalOutcome else {
+            dismissalCleanupScheduled = false
+            return
+        }
+        dismissalCleanupScheduled = false
         submissionTask?.cancel()
         submissionTask = nil
         submissionCoordinator.cancelAll()
@@ -208,22 +247,49 @@ public class PTMediaLibViewController: PTBaseViewController {
         pickerSession?.albumRepository.cancelPendingLoads()
         pickerSession?.markCancelled()
         emitCancelledOutcomeIfNeeded()
+    }
+
+    // English: User dismissal cancels in-flight PhotoKit work; only a completed submission may bypass cancellation.
+    // Español: El cierre iniciado por el usuario cancela PhotoKit; solo un envío terminado puede omitir la cancelación.
+    // 中文：用户主动关闭时取消 PhotoKit 任务；只有已完成的提交流程可以跳过取消。
+    private func cancelPickerAndDismiss() {
+        isFinishingSubmission = false
+        finishCancellationIfNeeded()
         returnFrontVC()
     }
 
     private func emitCancelledOutcomeIfNeeded() {
-        guard !didEmitTerminalOutcome else { return }
-        emitOutcome(PTMediaPickerOutcome(items: [],
-                                         isOriginal: isSelectOriginal,
-                                         status: .cancelled,
-                                         operationID: pickerOperationID,
-                                         errorMessage: "Picker cancelled"))
+        dispatchTerminalOutcome(PTMediaPickerOutcome(items: [],
+                                                      isOriginal: isSelectOriginal,
+                                                      status: .cancelled,
+                                                      operationID: pickerOperationID,
+                                                      errorMessage: "Picker cancelled"),
+                                legacyItems: [])
     }
 
-    private func emitOutcome(_ outcome: PTMediaPickerOutcome) {
+    // English: There is exactly one terminal dispatcher. Typed consumers take
+    // precedence over the compatibility callbacks, so configuring both cannot
+    // execute the business completion twice.
+    // Español: Existe un único despachador terminal. Los consumidores tipados
+    // tienen prioridad sobre los callbacks de compatibilidad.
+    // 中文：所有终态只经过一个分发器；配置新旧两套入口时，类型化回调优先，业务完成不会执行两次。
+    private func dispatchTerminalOutcome(_ outcome: PTMediaPickerOutcome,
+                                         legacyItems: [PTResultModel],
+                                         failedAssets: [PHAsset] = [],
+                                         failedIndices: [Int] = []) {
         guard !didEmitTerminalOutcome else { return }
         didEmitTerminalOutcome = true
-        onFinish?(outcome)
+        selectedHudStatusBlock?(false)
+
+        if let onFinish {
+            onFinish(outcome)
+            return
+        }
+
+        selectImageBlock?(legacyItems, outcome.isOriginal)
+        if !failedAssets.isEmpty {
+            selectImageRequestErrorBlock?(failedAssets, failedIndices)
+        }
     }
 
     // MARK: - UI
@@ -519,11 +585,12 @@ extension PTMediaLibViewController {
             pickerSession?.markCompleted()
             isFinishingSubmission = true
             let finish = { [weak self] in
-                self?.selectImageBlock?([], emptyOriginal)
-                self?.emitOutcome(PTMediaPickerOutcome(items: [],
-                                                       isOriginal: emptyOriginal,
-                                                       status: .success,
-                                                       operationID: self?.pickerOperationID ?? UUID()))
+                guard let self else { return }
+                self.dispatchTerminalOutcome(PTMediaPickerOutcome(items: [],
+                                                                    isOriginal: emptyOriginal,
+                                                                    status: .success,
+                                                                    operationID: self.pickerOperationID),
+                                             legacyItems: [])
                 if let pVC = presentingVC {
                     PTNavigationBarManager.shared.restoreIfNeeded(for: pVC)
                 }
@@ -629,25 +696,24 @@ extension PTMediaLibViewController {
                                        errIndices: [Int],
                                        isOriginal: Bool) {
         let call = { [weak self] in
-            self?.selectedHudStatusBlock?(false)
-            self?.selectImageBlock?(sucModels, isOriginal)
-            if !errAssets.isEmpty {
-                self?.selectImageRequestErrorBlock?(errAssets, errIndices)
-            }
+            guard let self else { return }
             let status: PTMediaPickerOutcomeStatus = errIndices.isEmpty
                 ? .success
                 : (sucModels.isEmpty ? .failure : .partial)
-            self?.emitOutcome(PTMediaPickerOutcome(items: sucModels,
-                                                   isOriginal: isOriginal,
-                                                   failedAssetIndices: errIndices,
-                                                   status: status,
-                                                   operationID: self?.pickerOperationID ?? UUID(),
-                                                   errorMessage: errIndices.isEmpty ? nil : "Some assets could not be loaded"))
+            self.dispatchTerminalOutcome(PTMediaPickerOutcome(items: sucModels,
+                                                               isOriginal: isOriginal,
+                                                               failedAssetIndices: errIndices,
+                                                               status: status,
+                                                               operationID: self.pickerOperationID,
+                                                               errorMessage: errIndices.isEmpty ? nil : "Some assets could not be loaded"),
+                                         legacyItems: sucModels,
+                                         failedAssets: errAssets,
+                                         failedIndices: errIndices)
             // English: Reset the single store after the compatibility callbacks finish.
             // Español: Restablece el store único después de completar los callbacks compatibles.
             // 中文：兼容回调结束后再重置唯一 Store。
-            self?.selectionStore.reset()
-            self?.pickerSession?.markCompleted()
+            self.selectionStore.reset()
+            self.pickerSession?.markCompleted()
         }
 
         guard let vc = viewController,

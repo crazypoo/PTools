@@ -26,8 +26,8 @@ import PToolsModelCore
 #if SWIFT_PACKAGE
 import PToolsNetworkModelCore
 #endif
-#if SWIFT_PACKAGE
-import PToolsModelLegacyKakaJSON
+#if canImport(PToolsNetworkCore)
+import PToolsNetworkCore
 #endif
 private let PTNetworkLocalizationBundle: Bundle = {
     let mainBundle = Bundle.main
@@ -174,6 +174,8 @@ public final class Network: @unchecked Sendable {
     let endpointResolver: (any PTEndpointResolver)?
     private let authRefreshProvider: (any PTNetworkAuthRefreshProvider)?
     private let authRefreshCoordinator = PTNetworkAuthRefreshCoordinator()
+    private let requestLifecycle = PTNetworkRequestLifecycle()
+    private let requestNamespace = UUID().uuidString
 
     // English: New instances snapshot their configuration and plugins; the legacy singleton remains available.
     // Español: Las nuevas instancias capturan su configuración y plugins; el singleton heredado sigue disponible.
@@ -253,8 +255,12 @@ public final class Network: @unchecked Sendable {
         }
         set {
             configLock.lock()
+            let previousToken = _config.userToken
             _config = newValue
             configLock.unlock()
+            if previousToken != newValue.userToken {
+                Task { await self.authRefreshCoordinator.invalidate() }
+            }
         }
     }
 
@@ -357,7 +363,19 @@ public final class Network: @unchecked Sendable {
     // 类型化 IP 响应以不可变值形式跨越请求边界。
     public class func requestIPInfoSnapshot(ipAddress: String,
                                             lang: OSSVoiceEnum = .ChineseSimplified) async throws -> PTIPInfoSnapshot? {
-        let urlStr1 = try await createURLRequest(urlStr: "http://ip-api.com/json/\(ipAddress)?lang=\(lang.rawValue)", needGobal: false)
+        guard !ipAddress.isEmpty,
+              !ipAddress.contains(where: { $0 == "/" || $0 == "?" || $0 == "#" || $0 == "\\" || $0 == "\r" || $0 == "\n" }) else {
+            throw AFError.createURLRequestFailed(error: URLError(.badURL))
+        }
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = "ip-api.com"
+        components.path = "/json/\(ipAddress)"
+        components.queryItems = [URLQueryItem(name: "lang", value: lang.rawValue)]
+        guard let endpoint = components.url, endpoint.scheme?.lowercased() == "https" else {
+            throw AFError.createURLRequestFailed(error: URLError(.badURL))
+        }
+        let urlStr1 = try await createURLRequest(urlStr: endpoint, needGobal: false)
         let apiHeader = prepareRequestHeaders(header: nil, jsonRequest: true)
         let models = try await Network.requestCodableApi(needGobal: false,
                                                          urlStr: urlStr1,
@@ -503,14 +521,28 @@ public final class Network: @unchecked Sendable {
         }
         let realRequest: @Sendable () async throws -> PTNetworkResponseSnapshot = { [weak self] in
             guard let self else { throw PTNetworkError.cancelled }
+            let resourceKey = "\(finalRequest.httpMethod?.uppercased() ?? "GET")|\(finalRequest.url?.absoluteString ?? url)"
+            let ticket = await self.requestLifecycle.begin(resourceKey: resourceKey)
             let response = try await transport()
+            guard await self.requestLifecycle.isCurrent(ticket) else {
+                throw PTNetworkRequestLifecycleError.staleResponse(resourceKey: resourceKey,
+                                                                     generation: ticket.generation)
+            }
             guard !self.isAuthenticationFailure(response),
                   let provider = self.authRefreshProvider,
                   finalRequest.value(forHTTPHeaderField: "PT-Auth-Retry") != "1" else {
-                return response
+                return Self.annotate(response, with: ticket)
+            }
+
+            guard Self.allowsAuthenticationReplay(finalRequest) else {
+                return Self.annotate(response, with: ticket)
             }
 
             let token = try await self.authRefreshCoordinator.refresh(using: provider)
+            guard await self.requestLifecycle.isCurrent(ticket) else {
+                throw PTNetworkRequestLifecycleError.staleResponse(resourceKey: resourceKey,
+                                                                     generation: ticket.generation)
+            }
             self.updateUserToken(token)
             var replayRequest = finalRequest
             replayRequest.setValue("1", forHTTPHeaderField: "PT-Auth-Retry")
@@ -520,16 +552,40 @@ public final class Network: @unchecked Sendable {
             if replayRequest.value(forHTTPHeaderField: "Authorization") != nil {
                 replayRequest.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
             }
-            return try await self.performTransport(url: url,
-                                                   request: replayRequest,
-                                                   uploadBody: uploadBody,
-                                                   plugins: pluginSnapshot,
-                                                   configuration: configurationSnapshot)
+            let replay = try await self.performTransport(url: url,
+                                                         request: replayRequest,
+                                                         uploadBody: uploadBody,
+                                                         plugins: pluginSnapshot,
+                                                         configuration: configurationSnapshot)
+            guard await self.requestLifecycle.isCurrent(ticket) else {
+                throw PTNetworkRequestLifecycleError.staleResponse(resourceKey: resourceKey,
+                                                                     generation: ticket.generation)
+            }
+            return Self.annotate(replay, with: ticket, attempt: 2)
         }
         return try await RequestDeduplicator.shared.executeRaw(
             request: finalRequest,
             policy: policy,
+            namespace: requestNamespace,
             task: realRequest)
+    }
+
+    private static func allowsAuthenticationReplay(_ request: URLRequest) -> Bool {
+        let method = (request.httpMethod ?? "GET").uppercased()
+        let safeMethods = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS", "TRACE"]
+        if safeMethods.contains(method) { return true }
+        return request.value(forHTTPHeaderField: "Idempotency-Key")?.isEmpty == false
+    }
+
+    private static func annotate(_ snapshot: PTNetworkResponseSnapshot,
+                                 with ticket: PTNetworkRequestTicket,
+                                 attempt: Int = 1) -> PTNetworkResponseSnapshot {
+        PTNetworkResponseSnapshot(url: snapshot.url,
+                                  data: snapshot.data,
+                                  metadata: snapshot.metadata,
+                                  requestID: ticket.id,
+                                  generation: ticket.generation,
+                                  attempt: attempt)
     }
 
     private func performTransport(url: String,

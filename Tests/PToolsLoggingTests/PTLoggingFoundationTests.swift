@@ -44,7 +44,14 @@ final class PTLoggingFoundationTests: XCTestCase {
     func testRedactorHandlesSensitiveKeysAndPrivacy() {
         XCTAssertTrue(PTLogRedactor.isSensitiveKey("Authorization"))
         XCTAssertTrue(PTLogRedactor.isSensitiveKey("refresh_token"))
+        XCTAssertTrue(PTLogRedactor.isSensitiveKey("user_id"))
         XCTAssertEqual(PTLogRedactor.redact(message: "secret", privacy: .sensitive), "[REDACTED]")
+
+        let message = PTLogRedactor.redactText("Bearer first token=second token=third Authorization: Bearer fourth")
+        XCTAssertFalse(message.contains("first"))
+        XCTAssertFalse(message.contains("second"))
+        XCTAssertFalse(message.contains("third"))
+        XCTAssertFalse(message.contains("fourth"))
 
         let metadata = PTLogRedactor.redact(metadata: [
             "Authorization": "Bearer secret",

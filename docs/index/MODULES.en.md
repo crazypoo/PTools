@@ -144,6 +144,8 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsModelLegacyKakaJSON](../modules/ptools-model-legacy-kaka-json/README.en.md) | `PToolsModelLegacyKakaJSON` | `—` |
 | [PToolsModelLegacySmartCodable](../modules/ptools-model-legacy-smart-codable/README.en.md) | `PToolsModelLegacySmartCodable` | `—` |
 | [PToolsModelUIKit](../modules/ptools-model-uikit/README.en.md) | `PToolsModelUIKit` | `—` |
+| [PToolsNetworkCore](../modules/ptools-network-core/README.en.md) | `PToolsNetworkCore` | `—` |
+| [PToolsNetworkLegacyAdapters](../modules/ptools-network-legacy-adapters/README.en.md) | `PToolsNetworkLegacyAdapters` | `—` |
 | [PToolsNetworkModelCore](../modules/ptools-network-model-core/README.en.md) | `PToolsNetworkModelCore` | `—` |
 | [PToolsNotifications](../modules/ptools-notifications/README.en.md) | `PToolsNotifications` | `—` |
 | [PToolsObservability](../modules/ptools-observability/README.en.md) | `PToolsObservability` | `—` |
@@ -154,6 +156,7 @@ Every listed SwiftPM product and CocoaPods subspec has a generated tri-lingual u
 | [PToolsRealtime](../modules/ptools-realtime/README.en.md) | `PToolsRealtime` | `—` |
 | [PToolsRealtimeCore](../modules/ptools-realtime-core/README.en.md) | `PToolsRealtimeCore` | `—` |
 | [PToolsRouteCore](../modules/ptools-route-core/README.en.md) | `PToolsRouteCore` | `—` |
+| [PToolsSecurityCore](../modules/ptools-security-core/README.en.md) | `PToolsSecurityCore` | `—` |
 | [PToolsSimulation](../modules/ptools-simulation/README.en.md) | `PToolsSimulation` | `—` |
 | [PToolsSimulationCore](../modules/ptools-simulation-core/README.en.md) | `PToolsSimulationCore` | `—` |
 | [PToolsStorage](../modules/ptools-storage/README.en.md) | `PToolsStorage` | `—` |

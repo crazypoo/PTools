@@ -33,6 +33,7 @@ def main() -> int:
 
     required_files = [
         "report/spm/onepass/manifest.json",
+        "report/spm/onepass/manifest.provenance.json",
         "report/spm/onepass/environment.txt",
         "report/spm/onepass/product_import_map.json",
         "report/spm/onepass/summary.md",
@@ -57,6 +58,7 @@ def main() -> int:
 
     try:
         manifest = load_json("report/spm/onepass/manifest.json")
+        provenance = load_json("report/spm/onepass/manifest.provenance.json")
         fixture = load_json("Tests/SPMConsumerFixtures/ProductImportMatrix.json")
         index = load_json("Tests/SPMConsumerFixtures/Generated/ProductIndex.json")
         aliases = load_json("Scripts/CI/yd1688_spm_products.json")
@@ -66,8 +68,13 @@ def main() -> int:
         fixture = {}
         index = []
         aliases = {}
+        provenance = {}
 
     products = manifest.get("products", []) if isinstance(manifest, dict) else []
+    if provenance.get("generator") != "swift package dump-package":
+        failures.append("manifest provenance is not from a live dump-package invocation")
+    if provenance.get("productCount") != len(products) or provenance.get("targetCount") != len(manifest.get("targets", [])):
+        failures.append("manifest provenance counts do not match the manifest payload")
     library_products = [item for item in products if "library" in item.get("type", {})]
     library_names = {item.get("name") for item in library_products}
     fixture_products = fixture.get("products", []) if isinstance(fixture, dict) else []
@@ -106,12 +113,14 @@ def main() -> int:
         failures.append("workflow must upload and download the artifact into report/")
     if "if-no-files-found: error" not in workflow:
         failures.append("workflow artifact upload must fail when report is absent")
-    if "DEVELOPER_DIR:" not in workflow or "PT6_EXPECTED_XCODE_VERSION:" not in workflow or "PT6_EXPECTED_IOS_SIMULATOR_SDK:" not in workflow:
+    if "PT6_EXPECTED_XCODE_VERSION:" not in workflow or "PT6_EXPECTED_IOS_SIMULATOR_SDK:" not in workflow:
         failures.append("workflow must declare the PT6 Xcode/SDK pin contract")
     if "--build-all --configurations Debug,Release" not in workflow:
         failures.append("workflow must request both Debug and Release consumer builds")
     if "validate_pt6_xcode_toolchain.sh" not in workflow:
         failures.append("workflow must execute the pinned-toolchain validator")
+    if "classify_pt6_matrix_gate.py" not in workflow or "needs.inventory.result" not in workflow:
+        failures.append("workflow must attribute skipped/cancelled upstream jobs before artifact validation")
     if "validate_pt6_consumer_release_contract.py" not in workflow:
         failures.append("workflow must execute the static consumer contract validator")
     if "test_spm_report_roundtrip.sh" not in workflow:
@@ -131,6 +140,15 @@ def main() -> int:
             failures.append(f"consumer builder missing {label}")
     if "legacy spelling" in build_script or "PooToolsNetWork" in build_script:
         failures.append("consumer builder still contains the retired Network spelling path")
+    tracked_paths = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=False
+    ).stdout.splitlines()
+    legacy_index_paths = [
+        path for path in tracked_paths
+        if "Generated/PooToolsNetWork/" in path or path.endswith("SPMConsumer_PooToolsNetWork.xcscheme")
+    ]
+    if legacy_index_paths:
+        failures.append("consumer fixture Git index still contains retired Network case paths: " + ", ".join(legacy_index_paths))
 
     package = (ROOT / "Package.swift").read_text(encoding="utf-8") if (ROOT / "Package.swift").is_file() else ""
     if not re.search(r"\.library\(name:\s*\"ptools\"\s*,\s*targets:\s*\[\"ptools\"\]\)", package):

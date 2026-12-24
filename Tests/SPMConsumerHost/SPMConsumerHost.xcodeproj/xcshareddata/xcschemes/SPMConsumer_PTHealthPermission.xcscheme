@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9C9C9DEC4375717837505CF2"
+               BlueprintIdentifier = "5AAAE28116BD1839539CE873"
                BuildableName = "SPMConsumer_PTHealthPermission.app"
                BlueprintName = "SPMConsumer_PTHealthPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9C9C9DEC4375717837505CF2"
+            BlueprintIdentifier = "5AAAE28116BD1839539CE873"
             BuildableName = "SPMConsumer_PTHealthPermission.app"
             BlueprintName = "SPMConsumer_PTHealthPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9C9C9DEC4375717837505CF2"
+            BlueprintIdentifier = "5AAAE28116BD1839539CE873"
             BuildableName = "SPMConsumer_PTHealthPermission.app"
             BlueprintName = "SPMConsumer_PTHealthPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9C9C9DEC4375717837505CF2"
+            BlueprintIdentifier = "5AAAE28116BD1839539CE873"
             BuildableName = "SPMConsumer_PTHealthPermission.app"
             BlueprintName = "SPMConsumer_PTHealthPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

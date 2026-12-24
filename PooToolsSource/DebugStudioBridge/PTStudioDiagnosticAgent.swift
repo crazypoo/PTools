@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 import Darwin
 #if SWIFT_PACKAGE
+import ptools
 import PToolsStudioProtocolCore
 import PToolsDebugInspectorCore
 import PToolsDebugInspectorUI
@@ -277,7 +278,7 @@ public final class PTStudioDiagnosticAgent {
             ))
             for child in view.subviews { append(child, parentID: value, depth: depth + 1, isWindow: false) }
         }
-        for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
+        for scene in PTSceneContext.connectedWindowScenes() {
             guard scene.activationState == .foregroundActive else { continue }
             for window in scene.windows where !window.isHidden {
                 append(window, parentID: nil, depth: 0, isWindow: true)

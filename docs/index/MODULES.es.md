@@ -144,6 +144,8 @@ Cada producto SwiftPM y subspec de CocoaPods registrado tiene una guía triling�
 | [PToolsModelLegacyKakaJSON](../modules/ptools-model-legacy-kaka-json/README.es.md) | `PToolsModelLegacyKakaJSON` | `—` |
 | [PToolsModelLegacySmartCodable](../modules/ptools-model-legacy-smart-codable/README.es.md) | `PToolsModelLegacySmartCodable` | `—` |
 | [PToolsModelUIKit](../modules/ptools-model-uikit/README.es.md) | `PToolsModelUIKit` | `—` |
+| [PToolsNetworkCore](../modules/ptools-network-core/README.es.md) | `PToolsNetworkCore` | `—` |
+| [PToolsNetworkLegacyAdapters](../modules/ptools-network-legacy-adapters/README.es.md) | `PToolsNetworkLegacyAdapters` | `—` |
 | [PToolsNetworkModelCore](../modules/ptools-network-model-core/README.es.md) | `PToolsNetworkModelCore` | `—` |
 | [PToolsNotifications](../modules/ptools-notifications/README.es.md) | `PToolsNotifications` | `—` |
 | [PToolsObservability](../modules/ptools-observability/README.es.md) | `PToolsObservability` | `—` |
@@ -154,6 +156,7 @@ Cada producto SwiftPM y subspec de CocoaPods registrado tiene una guía triling�
 | [PToolsRealtime](../modules/ptools-realtime/README.es.md) | `PToolsRealtime` | `—` |
 | [PToolsRealtimeCore](../modules/ptools-realtime-core/README.es.md) | `PToolsRealtimeCore` | `—` |
 | [PToolsRouteCore](../modules/ptools-route-core/README.es.md) | `PToolsRouteCore` | `—` |
+| [PToolsSecurityCore](../modules/ptools-security-core/README.es.md) | `PToolsSecurityCore` | `—` |
 | [PToolsSimulation](../modules/ptools-simulation/README.es.md) | `PToolsSimulation` | `—` |
 | [PToolsSimulationCore](../modules/ptools-simulation-core/README.es.md) | `PToolsSimulationCore` | `—` |
 | [PToolsStorage](../modules/ptools-storage/README.es.md) | `PToolsStorage` | `—` |

@@ -54,9 +54,10 @@ RETIRED_IMPORTS = RETIRED_NAMES | {"PooToolsAll"}
 def load_manifest(path: Path | None) -> dict:
     if path is not None:
         return json.loads(path.read_text(encoding="utf-8"))
-    command = [
-        "swift", "package", "--disable-sandbox", "dump-package",
-    ]
+    sys.path.insert(0, str(ROOT / "Scripts/CI"))
+    from pt6_swiftpm import swift_package_command
+
+    command = swift_package_command(ROOT, "dump-package")
     result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(result.stderr or result.stdout)

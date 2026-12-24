@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/docs/audit_docs.py
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Generated at: 2026-12-23T18:00:13+08:00 -->
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T10:25:41+08:00 -->
 # Data Asset Inventory
 
 - Version: `6.0.0`
-- Records: `291`
+- Records: `300`
 
 | path | kind | format | generated | source_of_truth | action |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,10 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | Data/pt6-close-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-p0-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-p0-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-p1-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/pt6-v3-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-v5-baseline.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
+| Data/pt6-v5-status.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Data/registry.yml | SOURCE_OF_TRUTH | yml | False | True | KEEP |
 | Example/Extensions/extension_targets.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
 | Fixtures/Acknowledgements/PTAcknowledgements.sample.json | SOURCE_OF_TRUTH | json | False | True | KEEP |
@@ -284,7 +287,12 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | report/pt6/swift6/sendable_exceptions.json | REPORT | json | True | False | KEEP |
 | report/pt6/swift6/swift6_contract.json | REPORT | json | True | False | KEEP |
 | report/pt6-close/PT6_CLOSE_AUDIT.json | REPORT | json | True | False | KEEP |
+| report/pt6-p0/api-diff-evidence.json | REPORT | json | True | False | KEEP |
 | report/pt6-p0/gates/index.json | REPORT | json | True | False | KEEP |
+| report/pt6-p1/architecture-evidence.json | REPORT | json | True | False | KEEP |
+| report/pt6-p1/gates/index.json | REPORT | json | True | False | KEEP |
+| report/pt6-v5/platform-matrix.json | REPORT | json | True | False | KEEP |
+| report/pt6-v5/task-evidence.json | REPORT | json | True | False | KEEP |
 | report/repository/DATA_ASSET_INVENTORY.json | REPORT | json | True | False | KEEP |
 | report/repository/DUPLICATE_CANDIDATES.json | REPORT | json | True | False | KEEP |
 | report/repository/SCRIPT_INVENTORY.json | REPORT | json | True | False | KEEP |
@@ -297,6 +305,7 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | report/spm/inventory/source_ownership.json | REPORT | json | True | False | KEEP |
 | report/spm/onepass/api_surface.json | REPORT | json | True | False | KEEP |
 | report/spm/onepass/manifest.json | REPORT | json | True | False | KEEP |
+| report/spm/onepass/manifest.provenance.json | REPORT | json | True | False | KEEP |
 | report/spm/onepass/package-description.json | REPORT | json | True | False | KEEP |
 | report/spm/onepass/product_import_map.json | REPORT | json | True | False | KEEP |
 | report/tests/TEST_INVENTORY.json | REPORT | json | True | False | KEEP |

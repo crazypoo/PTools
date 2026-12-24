@@ -26,6 +26,10 @@ public struct PTSearchConfiguration: Sendable, Equatable {
     public var dismissKeyboardOnSelection: Bool
     public var automaticallyShowsHistory: Bool
     public var automaticallyShowsSuggestions: Bool
+    // English: Sensitive search screens can opt out of local history persistence.
+    // Español: Las pantallas de búsqueda sensibles pueden desactivar la persistencia local del historial.
+    // 中文：敏感搜索页面可以关闭本地历史记录持久化。
+    public var persistsHistory: Bool
     public var enablesPagination: Bool
     public var enablesRefresh: Bool
     public var paginationPageSize: Int
@@ -54,6 +58,7 @@ public struct PTSearchConfiguration: Sendable, Equatable {
                 dismissKeyboardOnSelection: Bool = true,
                 automaticallyShowsHistory: Bool = true,
                 automaticallyShowsSuggestions: Bool = false,
+                persistsHistory: Bool = true,
                 enablesPagination: Bool = false,
                 enablesRefresh: Bool = false,
                 paginationPageSize: Int = 20,
@@ -73,6 +78,7 @@ public struct PTSearchConfiguration: Sendable, Equatable {
                   dismissKeyboardOnSelection: dismissKeyboardOnSelection,
                   automaticallyShowsHistory: automaticallyShowsHistory,
                   automaticallyShowsSuggestions: automaticallyShowsSuggestions,
+                  persistsHistory: persistsHistory,
                   enablesPagination: enablesPagination,
                   enablesRefresh: enablesRefresh,
                   paginationPageSize: paginationPageSize,
@@ -95,6 +101,7 @@ public struct PTSearchConfiguration: Sendable, Equatable {
                 dismissKeyboardOnSelection: Bool = true,
                 automaticallyShowsHistory: Bool = true,
                 automaticallyShowsSuggestions: Bool = false,
+                persistsHistory: Bool = true,
                 enablesPagination: Bool = false,
                 enablesRefresh: Bool = false,
                 paginationPageSize: Int = 20,
@@ -115,6 +122,7 @@ public struct PTSearchConfiguration: Sendable, Equatable {
         self.dismissKeyboardOnSelection = dismissKeyboardOnSelection
         self.automaticallyShowsHistory = automaticallyShowsHistory
         self.automaticallyShowsSuggestions = automaticallyShowsSuggestions
+        self.persistsHistory = persistsHistory
         self.enablesPagination = enablesPagination
         self.enablesRefresh = enablesRefresh
         self.paginationPageSize = max(1, paginationPageSize)

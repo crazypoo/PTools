@@ -8,15 +8,19 @@ import SnapKit
 import WebKit
 #if SWIFT_PACKAGE
 import PToolsWebBridge
+import PToolsWebCore
 #endif
 
 @MainActor
-public final class PTWebViewController: UIViewController {
+public final class PTWebViewController: UIViewController, WKNavigationDelegate {
     public let webView: WKWebView
+    public let securityPolicy: PTWebSecurityPolicy
     public private(set) var bridge: PTWebBridge!
 
-    public init(configuration: WKWebViewConfiguration = .init()) {
+    public init(configuration: WKWebViewConfiguration = .init(),
+                policy: PTWebSecurityPolicy = .init()) {
         webView = WKWebView(frame: .zero, configuration: configuration)
+        securityPolicy = policy
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -29,8 +33,14 @@ public final class PTWebViewController: UIViewController {
         webView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
-        bridge = PTWebBridge(webView: webView)
+        webView.navigationDelegate = self
+        bridge = PTWebBridge(webView: webView, policy: securityPolicy)
         bridge.installBootstrap()
+    }
+
+    public override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if isMovingFromParent || isBeingDismissed { webView.stopLoading() }
     }
 
     public override func viewDidDisappear(_ animated: Bool) {
@@ -38,6 +48,18 @@ public final class PTWebViewController: UIViewController {
         if isMovingFromParent || isBeingDismissed {
             bridge.invalidate()
         }
+    }
+
+    public func webView(_ webView: WKWebView,
+                        decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let url = navigationAction.request.url else { return .cancel }
+        if securityPolicy.allows(navigation: url) { return .allow }
+        if let scheme = url.scheme?.lowercased(),
+           !["http", "https", "file"].contains(scheme),
+           UIApplication.shared.canOpenURL(url) {
+            await UIApplication.shared.open(url)
+        }
+        return .cancel
     }
 }
 #endif

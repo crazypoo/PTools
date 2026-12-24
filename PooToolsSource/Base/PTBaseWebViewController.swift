@@ -160,7 +160,9 @@ extension PTBaseWebViewController: WKNavigationDelegate,WKUIDelegate {
     
     public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = navigationAction.request.url,
-              let scheme = url.scheme?.lowercased() else {
+              let scheme = url.scheme?.lowercased(),
+              url.user == nil,
+              url.password == nil else {
             return .cancel
         }
 

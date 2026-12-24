@@ -603,6 +603,48 @@
       }
     },
     {
+      "name" : "PToolsNetworkCore",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "PToolsNetworkCore"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "PToolsNetworkLegacyAdapters",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "PToolsNetworkLegacyAdapters"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "PToolsSecurityCore",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "PToolsSecurityCore"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
       "name" : "PToolsFontCatalogCore",
       "settings" : [
 
@@ -6543,18 +6585,6 @@
             "PToolsModelCore",
             null
           ]
-        },
-        {
-          "byName" : [
-            "PToolsModelLegacySmartCodable",
-            null
-          ]
-        },
-        {
-          "byName" : [
-            "PToolsModelLegacyKakaJSON",
-            null
-          ]
         }
       ],
       "exclude" : [
@@ -6574,6 +6604,101 @@
         "NetWork/PTNetworkModelBridge.swift",
         "NetWork/PTNetworkResponseSelection.swift",
         "NetWorkModelCore/PTNetworkResponseSnapshot.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PToolsNetworkCore",
+      "packageAccess" : true,
+      "path" : "PooToolsSource/PToolsNetworkCore",
+      "resources" : [
+
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "enableUpcomingFeature" : {
+              "_0" : "StrictConcurrency"
+            }
+          },
+          "tool" : "swift"
+        }
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "PToolsNetworkModelCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "PToolsModelLegacySmartCodable",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "PToolsModelLegacyKakaJSON",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PToolsNetworkLegacyAdapters",
+      "packageAccess" : true,
+      "path" : "PooToolsSource/NetWork",
+      "resources" : [
+
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "enableUpcomingFeature" : {
+              "_0" : "StrictConcurrency"
+            }
+          },
+          "tool" : "swift"
+        }
+      ],
+      "sources" : [
+        "PTNetworkLegacyAdapters.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PToolsSecurityCore",
+      "packageAccess" : true,
+      "path" : "PooToolsSource/PToolsSecurityCore",
+      "resources" : [
+
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "enableUpcomingFeature" : {
+              "_0" : "StrictConcurrency"
+            }
+          },
+          "tool" : "swift"
+        }
       ],
       "type" : "regular"
     },
@@ -6605,13 +6730,7 @@
         },
         {
           "byName" : [
-            "PToolsModelLegacySmartCodable",
-            null
-          ]
-        },
-        {
-          "byName" : [
-            "PToolsModelLegacyKakaJSON",
+            "PToolsNetworkCore",
             null
           ]
         },
@@ -6675,7 +6794,12 @@
     },
     {
       "dependencies" : [
-
+        {
+          "byName" : [
+            "PToolsSecurityCore",
+            null
+          ]
+        }
       ],
       "exclude" : [
 
@@ -7797,6 +7921,12 @@
         {
           "byName" : [
             "ptools",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "PToolsSecurityCore",
             null
           ]
         }

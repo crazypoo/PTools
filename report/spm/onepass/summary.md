@@ -1,5 +1,10 @@
 # SwiftPM one-pass audit 6.0.0
 
+- source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+- source inputs digest: be0a01e7344df53641cc806d85893bd54e9cb7161a3389ba826dabe7effe381a
+- working tree: DIRTY
+- live manifest provenance: report/spm/onepass/manifest.provenance.json
+
 - manifest: 0
 - package description: 0
 - target graph: 0

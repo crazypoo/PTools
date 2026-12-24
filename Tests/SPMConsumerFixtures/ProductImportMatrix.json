@@ -12,7 +12,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_ptools",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsLogging",
@@ -24,7 +25,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsLogging",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsCore",
@@ -36,7 +38,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsApplicationLinks",
@@ -48,7 +51,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsApplicationLinks",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsVariantCore",
@@ -60,7 +64,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsVariantCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsConstraintLayout",
@@ -72,7 +77,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsConstraintLayout",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAcknowledgementsCore",
@@ -84,7 +90,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAcknowledgementsCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAcknowledgements",
@@ -96,7 +103,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAcknowledgements",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModelCore",
@@ -108,7 +116,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModelCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModel",
@@ -120,7 +129,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModel",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModelLegacySmartCodable",
@@ -132,7 +142,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModelLegacySmartCodable",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModelLegacyKakaJSON",
@@ -144,7 +155,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModelLegacyKakaJSON",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsNetworkModelCore",
@@ -156,7 +168,47 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsNetworkModelCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
+    },
+    {
+      "product": "PToolsNetworkCore",
+      "targets": [
+        "PToolsNetworkCore"
+      ],
+      "modules": [
+        "PToolsNetworkCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsNetworkCore",
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
+    },
+    {
+      "product": "PToolsNetworkLegacyAdapters",
+      "targets": [
+        "PToolsNetworkLegacyAdapters"
+      ],
+      "modules": [
+        "PToolsNetworkLegacyAdapters"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsNetworkLegacyAdapters",
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
+    },
+    {
+      "product": "PToolsSecurityCore",
+      "targets": [
+        "PToolsSecurityCore"
+      ],
+      "modules": [
+        "PToolsSecurityCore"
+      ],
+      "kind": "library",
+      "targetName": "SPMConsumer_PToolsSecurityCore",
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsFontCatalogCore",
@@ -168,7 +220,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsFontCatalogCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModelUIKit",
@@ -180,7 +233,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModelUIKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsModelCombine",
@@ -192,7 +246,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsModelCombine",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTModelBenchmark",
@@ -202,7 +257,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "PTModelLegacySmartCodableFixture",
@@ -212,7 +268,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "PTModelLegacyKakaJSONFixture",
@@ -222,7 +279,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "PTModelMixedLegacyFixture",
@@ -232,7 +290,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "PTModelOnlyFixture",
@@ -242,7 +301,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "pt-acknowledgements",
@@ -252,7 +312,8 @@
       "modules": [],
       "kind": "executable",
       "targetName": "",
-      "status": "not_applicable"
+      "status": "not_applicable",
+      "statusReason": "SwiftPM executable product; no iOS library import host is generated"
     },
     {
       "product": "PToolsDevice",
@@ -264,7 +325,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDevice",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsConnectivity",
@@ -276,7 +338,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsConnectivity",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsStorageCore",
@@ -288,7 +351,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsStorageCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsStorage",
@@ -300,7 +364,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsStorage",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsRouteCore",
@@ -312,7 +377,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsRouteCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDeepLink",
@@ -324,7 +390,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDeepLink",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsNotifications",
@@ -336,7 +403,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsNotifications",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsBackgroundTasks",
@@ -348,7 +416,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsBackgroundTasks",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsTheme",
@@ -360,7 +429,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsTheme",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAccessibility",
@@ -372,7 +442,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAccessibility",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsContentState",
@@ -384,7 +455,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsContentState",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsForm",
@@ -396,7 +468,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsForm",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsBluetooth",
@@ -408,7 +481,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsBluetooth",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDocuments",
@@ -420,7 +494,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDocuments",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsSimulationCore",
@@ -432,7 +507,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsSimulationCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsSimulation",
@@ -444,7 +520,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsSimulation",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsConfiguration",
@@ -456,7 +533,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsConfiguration",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsFeedback",
@@ -468,7 +546,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsFeedback",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAudio",
@@ -480,7 +559,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAudio",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAppIntents",
@@ -492,7 +572,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAppIntents",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsWidgetCore",
@@ -504,7 +585,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsWidgetCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsActivities",
@@ -516,7 +598,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsActivities",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDate",
@@ -528,7 +611,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDate",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsUIFoundation",
@@ -540,7 +624,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsUIFoundation",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSplitView",
@@ -552,7 +637,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSplitView",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsOverlay",
@@ -564,7 +650,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsOverlay",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsBanner",
@@ -576,7 +663,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsBanner",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPopover",
@@ -588,7 +676,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPopover",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsSymbols",
@@ -600,7 +689,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsSymbols",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsPermissionCore",
@@ -612,7 +702,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsPermissionCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsPermissionUI",
@@ -624,7 +715,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsPermissionUI",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsMediaCore",
@@ -636,7 +728,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsMediaCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsHTTPServer",
@@ -648,7 +741,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsHTTPServer",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsHTTPFilePortal",
@@ -660,7 +754,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsHTTPFilePortal",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDatabaseCore",
@@ -672,7 +767,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDatabaseCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDatabase",
@@ -684,7 +780,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDatabase",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAuthCore",
@@ -696,7 +793,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAuthCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAuth",
@@ -708,7 +806,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAuth",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsSyncCore",
@@ -720,7 +819,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsSyncCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsSync",
@@ -732,7 +832,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsSync",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsTransferCore",
@@ -744,7 +845,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsTransferCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsTransfer",
@@ -756,7 +858,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsTransfer",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsStoreKit",
@@ -768,7 +871,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsStoreKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsObservabilityCore",
@@ -780,7 +884,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsObservabilityCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsObservability",
@@ -792,7 +897,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsObservability",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsWebCore",
@@ -804,7 +910,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsWebCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsWebBridge",
@@ -816,7 +923,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsWebBridge",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsWeb",
@@ -828,7 +936,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsWeb",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsMapCore",
@@ -840,7 +949,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsMapCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsMap",
@@ -852,7 +962,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsMap",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsAppIntegrity",
@@ -864,7 +975,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsAppIntegrity",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsRealtimeCore",
@@ -876,7 +988,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsRealtimeCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsRealtime",
@@ -888,7 +1001,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsRealtime",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCustomerLabel",
@@ -900,7 +1014,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCustomerLabel",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsProgressBar",
@@ -912,7 +1027,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsProgressBar",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPageControl",
@@ -924,7 +1040,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPageControl",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsLoading",
@@ -936,7 +1053,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsLoading",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsHud",
@@ -948,7 +1066,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsHud",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsLivePhoto",
@@ -960,7 +1079,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsLivePhoto",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsShare",
@@ -972,7 +1092,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsShare",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPDF",
@@ -984,7 +1105,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPDF",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSVG",
@@ -996,7 +1118,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSVG",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTCameraPermission",
@@ -1008,7 +1131,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTCameraPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTLocationPermission",
@@ -1020,7 +1144,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTLocationPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTCalendarPermission",
@@ -1032,7 +1157,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTCalendarPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTMotionPermission",
@@ -1044,7 +1170,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTMotionPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTTrackingPermission",
@@ -1056,7 +1183,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTTrackingPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTRemindersPermission",
@@ -1068,7 +1196,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTRemindersPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTSpeechPermission",
@@ -1080,7 +1209,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTSpeechPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTHealthPermission",
@@ -1092,7 +1222,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTHealthPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTFaceIDPermission",
@@ -1104,7 +1235,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTFaceIDPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTContactsPermission",
@@ -1116,7 +1248,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTContactsPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTMicPermission",
@@ -1128,7 +1261,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTMicPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTMediaPermission",
@@ -1140,7 +1274,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTMediaPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTBluetoothPermission",
@@ -1152,7 +1287,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTBluetoothPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTSiriPermission",
@@ -1164,7 +1300,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTSiriPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PTNotificationPermission",
@@ -1176,7 +1313,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PTNotificationPermission",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsNetwork",
@@ -1188,7 +1326,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsNetwork",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSecurity",
@@ -1200,7 +1339,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSecurity",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSearchBar",
@@ -1212,7 +1352,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSearchBar",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSearch",
@@ -1224,7 +1365,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSearch",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsMediaViewer",
@@ -1236,7 +1378,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsMediaViewer",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsVideoCache",
@@ -1248,7 +1391,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsVideoCache",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsImagePicker",
@@ -1260,7 +1404,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsImagePicker",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPhotoPicker",
@@ -1272,7 +1417,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPhotoPicker",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsHarbethKit",
@@ -1284,7 +1430,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsHarbethKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsFilterCamera",
@@ -1296,7 +1443,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsFilterCamera",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsWebKit",
@@ -1308,7 +1456,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsWebKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsImageEditor",
@@ -1320,7 +1469,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsImageEditor",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsVideoEditor",
@@ -1332,7 +1482,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsVideoEditor",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCheckDirtyWord",
@@ -1344,7 +1495,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCheckDirtyWord",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsStepper",
@@ -1356,7 +1508,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsStepper",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsBankCard",
@@ -1368,7 +1521,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsBankCard",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsBioID",
@@ -1380,7 +1534,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsBioID",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCalendar",
@@ -1392,7 +1547,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCalendar",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsTelephony",
@@ -1404,7 +1560,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsTelephony",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCheckBox",
@@ -1416,7 +1573,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCheckBox",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCodeView",
@@ -1428,7 +1586,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCodeView",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCountry",
@@ -1440,7 +1599,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCountry",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsGuide",
@@ -1452,7 +1612,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsGuide",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsInstructions",
@@ -1464,7 +1625,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsInstructions",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsInput",
@@ -1476,7 +1638,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsInput",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsKeyboard",
@@ -1488,7 +1651,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsKeyboard",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsKeyChain",
@@ -1500,7 +1664,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsKeyChain",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsMotion",
@@ -1512,7 +1677,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsMotion",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPhoneInfo",
@@ -1524,7 +1690,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPhoneInfo",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsRateView",
@@ -1536,7 +1703,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsRateView",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsScrollBanner",
@@ -1548,7 +1716,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsScrollBanner",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSegmented",
@@ -1560,7 +1729,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSegmented",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsHandSign",
@@ -1572,7 +1742,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsHandSign",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSlider",
@@ -1584,7 +1755,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSlider",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCheckUpdate",
@@ -1596,7 +1768,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCheckUpdate",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsLayout",
@@ -1608,7 +1781,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsLayout",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsLocation",
@@ -1620,7 +1794,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsLocation",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSmartScreenshot",
@@ -1632,7 +1807,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSmartScreenshot",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPagingControl",
@@ -1644,7 +1820,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPagingControl",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsScanQRCode",
@@ -1656,7 +1833,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsScanQRCode",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsStepCount",
@@ -1668,7 +1846,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsStepCount",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsContact",
@@ -1680,7 +1859,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsContact",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsVision",
@@ -1692,7 +1872,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsVision",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsRouter",
@@ -1704,7 +1885,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsRouter",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPing",
@@ -1716,7 +1898,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPing",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSpeedPanel",
@@ -1728,7 +1911,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSpeedPanel",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsNetworkSpeedTest",
@@ -1740,7 +1924,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsNetworkSpeedTest",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsOSSKitSpeech",
@@ -1752,7 +1937,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsOSSKitSpeech",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsiOS17Tips",
@@ -1764,7 +1950,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsiOS17Tips",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsWhatsNewsKit",
@@ -1776,7 +1963,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsWhatsNewsKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsHeartRate",
@@ -1788,7 +1976,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsHeartRate",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsChinesePinyin",
@@ -1800,7 +1989,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsChinesePinyin",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsCircle",
@@ -1812,7 +2002,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsCircle",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsMessageKit",
@@ -1824,7 +2015,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsMessageKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsSocketKit",
@@ -1836,7 +2028,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsSocketKit",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsTipsView",
@@ -1848,7 +2041,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsTipsView",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsPicker",
@@ -1860,7 +2054,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsPicker",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugCore",
@@ -1872,7 +2067,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugConsoleCore",
@@ -1884,7 +2080,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugConsoleCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugConsoleUI",
@@ -1896,7 +2093,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugConsoleUI",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugMetricsCore",
@@ -1908,7 +2106,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugMetricsCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugMetricsUI",
@@ -1920,7 +2119,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugMetricsUI",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugInspectorCore",
@@ -1932,7 +2132,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugInspectorCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugInspectorUI",
@@ -1944,7 +2145,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugInspectorUI",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugInspectorLegacyUI",
@@ -1956,7 +2158,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugInspectorLegacyUI",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugNetworkCore",
@@ -1968,7 +2171,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugNetworkCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugInventoryCore",
@@ -1980,7 +2184,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugInventoryCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugStorageCore",
@@ -1992,7 +2197,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugStorageCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsDEBUG",
@@ -2004,7 +2210,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsDEBUG",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsStudioProtocolCore",
@@ -2016,7 +2223,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsStudioProtocolCore",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PToolsDebugStudioBridge",
@@ -2028,7 +2236,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PToolsDebugStudioBridge",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsDEBUGTrackingEyes",
@@ -2040,7 +2249,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsDEBUGTrackingEyes",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsLaunchTimeProfiler",
@@ -2052,7 +2262,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsLaunchTimeProfiler",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     },
     {
       "product": "PooToolsAll",
@@ -2185,7 +2396,8 @@
       ],
       "kind": "library",
       "targetName": "SPMConsumer_PooToolsAll",
-      "status": "not_run"
+      "status": "not_run",
+      "statusReason": "independent iOS consumer build required"
     }
   ]
 }

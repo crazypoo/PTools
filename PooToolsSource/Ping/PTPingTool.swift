@@ -119,9 +119,7 @@ open class PTPingTool: NSObject {
 
     deinit {
         NotificationCenter.default.removeObserver(self)
-        // 确保销毁时清理定时器
-//        sendTimer?.invalidate()
-//        checkTimer?.invalidate()
+//        pinger.stop()
     }
 
     public init(hostName: String? = nil) {
@@ -188,7 +186,7 @@ private extension PTPingTool {
 
         if interval.second > 0 {
             // 3. 修复闭包并发捕获：在 Timer 闭包内部声明 @MainActor，确保对 self 的访问安全
-            sendTimer = Timer(timeInterval: interval.second, repeats: true, block: { [weak self, pingType, interval, complete] (_) in
+            let timer = Timer(timeInterval: interval.second, repeats: true, block: { [weak self, pingType, interval, complete] (_) in
                             
                 // 内层的 Task 同样需要声明捕获这些变量
                 Task { @MainActor [weak self, pingType, interval, complete] in
@@ -196,6 +194,8 @@ private extension PTPingTool {
                     self.pingStart(pingType: pingType, interval: interval, complete: complete)
                 }
             })
+            sendTimer = timer
+            RunLoop.main.add(timer, forMode: .common)
         }
     }
 

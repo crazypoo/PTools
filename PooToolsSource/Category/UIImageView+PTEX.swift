@@ -91,7 +91,7 @@ public extension UIImageView {
                                                      uniCount: uniCount,
                                                      emptyImage: emptyImage,
                                                      targetSize: resolvedTargetSize,
-                                                     displayScale: window?.screen.scale ?? UIScreen.main.scale)
+                                                     displayScale: window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1)
         pt_loadCoreImage(
             contentData: contentData,
             configuration: configuration,
@@ -195,7 +195,10 @@ public extension UIImageView {
         animationManager = manager
         syncFactor = 0
         displayOrderIndex = 0
-        cache = NSCache()
+        let frameCache = NSCache<AnyObject, AnyObject>()
+        frameCache.countLimit = 256
+        frameCache.totalCostLimit = 32 * 1024 * 1024
+        cache = frameCache
         haveCache = false
         
         if let source = gifImage.imageSource, let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) {
@@ -229,6 +232,9 @@ public extension UIImageView {
                        showLoader: Bool = true,
                        customLoader: UIView? = nil) -> URLSessionDataTask? {
         let manager_new = manager ?? PTGifManager.defaultManager
+        cancelGifDownload()
+        let loadToken = UUID()
+        gifDownloadToken = loadToken
 
         if let data =  manager_new.remoteCache[url] {
             self.parseDownloadedGif(url: url,
@@ -236,7 +242,8 @@ public extension UIImageView {
                     error: nil,
                     manager: manager_new,
                     loopCount: loopCount,
-                    levelOfIntegrity: levelOfIntegrity)
+                    levelOfIntegrity: levelOfIntegrity,
+                    loadToken: loadToken)
             return nil
         }
         
@@ -246,16 +253,19 @@ public extension UIImageView {
         
         let task = session.dataTask(with: url) { [weak self] data, _, error in
             Task { @MainActor in
+                guard self?.gifDownloadToken == loadToken else { return }
                 loader?.removeFromSuperview()
                 self?.parseDownloadedGif(url: url,
                                         data: data,
                                         error: error,
                                         manager: manager_new,
                                         loopCount: loopCount,
-                                        levelOfIntegrity: levelOfIntegrity)
+                                        levelOfIntegrity: levelOfIntegrity,
+                                        loadToken: loadToken)
+                self?.gifDownloadTask = nil
             }
         }
-        
+        gifDownloadTask = task
         task.resume()
         return task
     }
@@ -280,9 +290,13 @@ public extension UIImageView {
                                     error: Error?,
                                     manager: PTGifManager,
                                     loopCount: Int,
-                                    levelOfIntegrity: PTGifLevelOfIntegrity) {
+                                    levelOfIntegrity: PTGifLevelOfIntegrity,
+                                    loadToken: UUID) {
+        guard gifDownloadToken == loadToken else { return }
         guard let data = data else {
             report(url: url, error: error)
+            gifDownloadTask = nil
+            gifDownloadToken = nil
             return
         }
         
@@ -293,12 +307,24 @@ public extension UIImageView {
             startAnimatingGif()
             gifURLDidFinish?(self)
         } catch {
+            // A bounded parser failure falls back to the platform decoder when
+            // possible instead of retaining a partially decoded animation.
+            image = UIImage(data: data)
             report(url: url, error: error)
         }
+        gifDownloadToken = nil
     }
     
     private func report(url: URL, error: Error?) {
         gifURLDidFail?(self,url,error)
+    }
+
+    func cancelGifDownload() {
+        // The URLSession task itself is returned to the caller, but the view
+        // also owns the latest task so reuse can cancel stale work internally.
+        gifDownloadTask?.cancel()
+        gifDownloadTask = nil
+        gifDownloadToken = nil
     }
 }
 
@@ -447,6 +473,7 @@ public extension UIImageView {
     }
     
     func clear() {
+        cancelGifDownload()
         gifImage?.clear()
         gifImage = nil
         currentImage = nil
@@ -493,7 +520,9 @@ public extension UIImageView {
         
         for (i, order) in displayOrder.enumerated() {
             guard let cgImage = CGImageSourceCreateImageAtIndex(imageSource, order, nil) else { continue }
-            cache.setObject(UIImage(cgImage: cgImage), forKey: i as AnyObject)
+            let image = UIImage(cgImage: cgImage)
+            let cost = max(1, cgImage.width * cgImage.height * 4)
+            cache.setObject(image, forKey: i as AnyObject, cost: cost)
         }
     }
 }
@@ -518,6 +547,8 @@ public extension UIImageView {
         static var displaying: UInt8 = 0
         static var isPlaying: UInt8 = 0
         static var animationManager: UInt8 = 0
+        static var gifDownloadToken: UInt8 = 0
+        static var gifDownloadTask: UInt8 = 0
     }
     
     var gifImage: UIImage? {
@@ -598,6 +629,16 @@ public extension UIImageView {
     private var cache: NSCache<AnyObject, AnyObject>? {
         get { objc_getAssociatedObject(self, &AssociatedKeys.cache) as? NSCache }
         set { objc_setAssociatedObject(self, &AssociatedKeys.cache, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadToken: UUID? {
+        get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadToken) as? UUID }
+        set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadToken, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadTask: URLSessionDataTask? {
+        get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadTask) as? URLSessionDataTask }
+        set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadTask, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
 }
 

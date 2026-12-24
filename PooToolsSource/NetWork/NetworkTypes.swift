@@ -188,13 +188,17 @@ enum PTRequestIdentityPolicy {
 }
 
 public struct RequestKey: Hashable, Sendable {
+    let namespace: String
     let url: String
     let method: String
     let paramsHash: String
     let headersHash: String
     let responseType: String
 
-    init<T>(request: URLRequest, responseType: T.Type = Never.self) {
+    init<T>(request: URLRequest,
+            responseType: T.Type = Never.self,
+            namespace: String = "global") {
+        self.namespace = namespace
         self.url = request.url?.absoluteString ?? ""
         self.method = request.httpMethod ?? ""
         // English: Swift's hashValue is randomized per process; stable body and header snapshots keep request identity deterministic.
@@ -353,13 +357,16 @@ public actor RequestDeduplicator {
     internal func executeRaw(
         request: URLRequest,
         policy: PTNetworkDedupPolicy,
+        namespace: String = "global",
         task: @escaping @Sendable () async throws -> PTNetworkResponseSnapshot
     ) async throws -> PTNetworkResponseSnapshot {
         switch policy {
         case .none:
             return try await task()
         default:
-            let key = RequestKey(request: request, responseType: PTNetworkResponseSnapshot.self)
+            let key = RequestKey(request: request,
+                                 responseType: PTNetworkResponseSnapshot.self,
+                                 namespace: namespace)
             let taskID: UUID
             let sharedTask: Task<PTNetworkResponseSnapshot, Error>
 

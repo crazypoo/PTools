@@ -247,6 +247,10 @@ public actor PTHTTPServer {
     public func forceStop() async {
         for connection in connections.values { await connection.stop() }
         connections.removeAll()
+        if let continuation = startContinuation {
+            continuation.resume(throwing: PTHTTPServerError.cancelled)
+            startContinuation = nil
+        }
         listener = nil
         endpoint = nil
         state = .stopped
@@ -544,10 +548,14 @@ private actor PTHTTPConnection {
         case .sse(let stream):
             await server.startSSEClient()
             do {
-                for try await chunk in stream.stream {
-                    guard !chunk.isEmpty else { continue }
-                    try await sendChunk(chunk)
-                }
+                try await withTaskCancellationHandler(operation: {
+                    for try await chunk in stream.stream {
+                        guard !chunk.isEmpty else { continue }
+                        try await sendChunk(chunk)
+                    }
+                }, onCancel: {
+                    stream.finish()
+                })
                 try await sendData(Data("0\r\n\r\n".utf8))
             } catch {
                 await server.finishSSEClient()
@@ -591,7 +599,7 @@ private actor PTHTTPConnection {
 
     private func armIdleTimeout() {
         idleTask?.cancel()
-        let timeout = configuration.idleTimeout
+        let timeout = parser.isAwaitingHeaders ? configuration.headerTimeout : configuration.idleTimeout
         idleTask = Task { [weak self] in
             do {
                 try await ContinuousClock().sleep(for: timeout)

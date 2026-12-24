@@ -12,6 +12,58 @@
   },
   "modules": [
     {
+      "name": "PToolsSecurityCore",
+      "module_id": "ptools-security-core",
+      "canonical_slug": "ptools-security-core",
+      "aliases": [],
+      "spm_product": "PToolsSecurityCore",
+      "spm_target": "PToolsSecurityCore",
+      "pod_subspec": "",
+      "source_path": "PooToolsSource/PToolsSecurityCore",
+      "dependencies": [],
+      "compile_flags": [
+        "StrictConcurrency"
+      ],
+      "resources": [],
+      "category": "security-foundation"
+    },
+    {
+      "name": "PToolsNetworkCore",
+      "module_id": "ptools-network-core",
+      "canonical_slug": "ptools-network-core",
+      "aliases": [],
+      "spm_product": "PToolsNetworkCore",
+      "spm_target": "PToolsNetworkCore",
+      "pod_subspec": "",
+      "source_path": "PooToolsSource/PToolsNetworkCore",
+      "dependencies": [],
+      "compile_flags": [
+        "StrictConcurrency"
+      ],
+      "resources": [],
+      "category": "network-foundation"
+    },
+    {
+      "name": "PToolsNetworkLegacyAdapters",
+      "module_id": "ptools-network-legacy-adapters",
+      "canonical_slug": "ptools-network-legacy-adapters",
+      "aliases": [],
+      "spm_product": "PToolsNetworkLegacyAdapters",
+      "spm_target": "PToolsNetworkLegacyAdapters",
+      "pod_subspec": "",
+      "source_path": "PooToolsSource/NetWork",
+      "dependencies": [
+        "PToolsNetworkModelCore",
+        "PToolsModelLegacySmartCodable",
+        "PToolsModelLegacyKakaJSON"
+      ],
+      "compile_flags": [
+        "StrictConcurrency"
+      ],
+      "resources": [],
+      "category": "network-compatibility"
+    },
+    {
       "name": "PToolsCore",
       "spm_product": "PToolsCore",
       "spm_target": "PToolsCore",

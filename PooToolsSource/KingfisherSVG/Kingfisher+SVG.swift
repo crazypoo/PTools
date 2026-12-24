@@ -22,10 +22,11 @@ public struct SVGProcessor: @preconcurrency ImageProcessor {
     
     // `identifier` should be the same for processors with the same properties/functionality
     // It will be used when storing and retrieving the image to/from cache.
-    public let identifier = "svgprocessor"
-    var size: CGSize!
+    private let targetWidth: CGFloat
+    private let maximumDimension: CGFloat = 4_096
+    public var identifier: String { "svgprocessor-\(Int(targetWidth))" }
     public init(size: CGSize) {
-        self.size = size
+        self.targetWidth = min(max(size.width.isFinite ? size.width : 1, 1), maximumDimension)
     }
     
     // Convert input data/image to target image and return it.
@@ -35,16 +36,18 @@ public struct SVGProcessor: @preconcurrency ImageProcessor {
         case .image(let image):
             return image
         case .data(let data):
-            if let svgString = String(data: data, encoding: .utf8) {
-                let path = SVGBezierPath.paths(fromSVGString: svgString)
-                let layer = SVGLayer()
-                layer.paths = path
-                let originRect = SVGBoundingRectForPaths(layer.paths)
-                layer.frame = CGRect(x: 0, y: 0, width: size.width, height: size.width * originRect.height / originRect.width)
-                let img = snapshotImage(for: layer)
-                return img
-            }
-            return nil
+            guard data.count <= 4 * 1024 * 1024,
+                  let svgString = String(data: data, encoding: .utf8) else { return nil }
+            let path = SVGBezierPath.paths(fromSVGString: svgString)
+            let layer = SVGLayer()
+            layer.paths = path
+            let originRect = SVGBoundingRectForPaths(layer.paths)
+            guard originRect.width.isFinite, originRect.height.isFinite,
+                  originRect.width > 0, originRect.height > 0 else { return nil }
+            let targetHeight = targetWidth * originRect.height / originRect.width
+            guard targetHeight.isFinite, targetHeight > 0, targetHeight <= maximumDimension else { return nil }
+            layer.frame = CGRect(x: 0, y: 0, width: targetWidth, height: targetHeight)
+            return snapshotImage(for: layer)
         @unknown default:
             return nil
         }
@@ -52,12 +55,12 @@ public struct SVGProcessor: @preconcurrency ImageProcessor {
     
     // Get actual image
     @MainActor func snapshotImage(for view: CALayer) -> UIImage? {
-        UIGraphicsBeginImageContextWithOptions(view.bounds.size, false, UIScreen.main.scale)
-        guard let context = UIGraphicsGetCurrentContext() else { return nil }
-        view.render(in: context)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return image
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: view.bounds.size, format: format).image { context in
+            view.render(in: context.cgContext)
+        }
     }
 }
 
@@ -76,13 +79,13 @@ public extension UIImageView {
             image = placeholder
             return
         }
-        image = placeholder
-        KingfisherManager.shared.retrieveImage(with: url, options: [.processor(processor), .forceRefresh]) {  result in
+        kf.cancelDownloadTask()
+        kf.setImage(with: url,
+                    placeholder: placeholder,
+                    options: [.processor(processor), .forceRefresh]) { result in
             switch result {
             case .success(let value):
-                Task { @MainActor in
-                    self.image = value.image
-                }
+                self.image = value.image
             case .failure(let error):
                 PTNSLogConsole("Image download fail:\(error.localizedDescription)",levelType: .error,loggerType: .media)
             }
@@ -106,13 +109,14 @@ public extension UIButton {
             return
         }
         
-        setImage(placeholder, for: state)
-        KingfisherManager.shared.retrieveImage(with: url, options: [.processor(processor), .forceRefresh]) {  result in
+        kf.cancelDownloadTask()
+        kf.setImage(with: url,
+                    for: state,
+                    placeholder: placeholder,
+                    options: [.processor(processor), .forceRefresh]) { result in
             switch result {
             case .success(let value):
-                Task { @MainActor in
-                    self.setImage(value.image, for: state)
-                }
+                self.setImage(value.image, for: state)
             case .failure(let error):
                 PTNSLogConsole("Image download fail:\(error.localizedDescription)",levelType: .error,loggerType: .media)
             }

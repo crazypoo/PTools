@@ -29,6 +29,7 @@ public final class PTMapService {
     }
 
     public func reverseGeocode(coordinate: PTMapCoordinate) async throws -> [PTMapPlace] {
+        guard coordinate.isValid else { throw PTMapError.failed("Invalid coordinate") }
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         let placemarks = try await geocoder.reverseGeocodeLocation(location)
         return placemarks.map { placemark in
@@ -42,6 +43,7 @@ public final class PTMapService {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = query
         if let region {
+            guard region.isValid else { throw PTMapError.failed("Invalid map region") }
             request.region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: region.center.latitude,
                                                                                 longitude: region.center.longitude),
                                                  span: MKCoordinateSpan(latitudeDelta: region.latitudeDelta,
@@ -67,6 +69,7 @@ public final class PTMapService {
     }
 
     public func route(from start: PTMapCoordinate, to end: PTMapCoordinate, transport: MKDirectionsTransportType = .automobile) async throws -> PTMapRoute {
+        guard start.isValid, end.isValid else { throw PTMapError.failed("Invalid coordinate") }
         let request = MKDirections.Request()
         request.source = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: start.latitude, longitude: start.longitude)))
         request.destination = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: end.latitude, longitude: end.longitude)))
@@ -86,6 +89,7 @@ public final class PTMapService {
     public func routeDetails(from start: PTMapCoordinate,
                              to end: PTMapCoordinate,
                              transport: MKDirectionsTransportType = .automobile) async throws -> PTMapRouteDetails {
+        guard start.isValid, end.isValid else { throw PTMapError.failed("Invalid coordinate") }
         let request = MKDirections.Request()
         request.source = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: start.latitude,
                                                                                               longitude: start.longitude)))
@@ -137,6 +141,11 @@ public final class PTMapService {
 
     #if canImport(UIKit)
     public func snapshot(region: PTMapRegion, size: CGSize) async throws -> UIImage {
+        guard region.isValid, size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              size.width <= 8192, size.height <= 8192 else {
+            throw PTMapError.failed("Invalid map snapshot request")
+        }
         let options = MKMapSnapshotter.Options()
         options.region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: region.center.latitude,
                                                                             longitude: region.center.longitude),
@@ -154,6 +163,7 @@ public final class PTMapService {
     #endif
 
     public func openInAppleMaps(_ place: PTMapPlace) {
+        guard place.coordinate.isValid else { return }
         let item = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude,
                                                                                        longitude: place.coordinate.longitude)))
         item.name = place.name
@@ -163,6 +173,7 @@ public final class PTMapService {
     public func externalMapURL(provider: PTMapExternalProvider,
                                 destination: PTMapCoordinate,
                                 label: String? = nil) -> URL? {
+        guard destination.isValid else { return nil }
         let latitude = destination.latitude
         let longitude = destination.longitude
         switch provider {
@@ -210,7 +221,7 @@ public final class PTMapViewAdapter: NSObject {
 
     public func render(annotations: [PTMapAnnotation], route: PTMapRoute? = nil) {
         mapView.removeAnnotations(mapView.annotations)
-        let values = annotations.map { annotation -> MKPointAnnotation in
+        let values = annotations.filter { $0.coordinate.isValid }.map { annotation -> MKPointAnnotation in
             let value = MKPointAnnotation()
             value.coordinate = CLLocationCoordinate2D(latitude: annotation.coordinate.latitude,
                                                       longitude: annotation.coordinate.longitude)
@@ -220,7 +231,7 @@ public final class PTMapViewAdapter: NSObject {
         }
         mapView.addAnnotations(values)
         mapView.removeOverlays(mapView.overlays)
-        guard let route, !route.coordinates.isEmpty else { return }
+        guard let route, !route.coordinates.isEmpty, route.coordinates.allSatisfy(\.isValid) else { return }
         var coordinates = route.coordinates.map { CLLocationCoordinate2D(latitude: $0.latitude,
                                                                           longitude: $0.longitude) }
         let overlay = MKPolyline(coordinates: &coordinates, count: coordinates.count)

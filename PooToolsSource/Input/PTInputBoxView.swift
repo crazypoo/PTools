@@ -31,7 +31,7 @@ open class PTInputBoxConfiguration {
     /// 单个输入框的高度
     open var inputBoxHeight: CGFloat = 45.0
     /// 单个输入框的边框宽度
-    open var inputBoxBorderWidth: CGFloat = 1.0 / UIScreen.main.scale
+    open var inputBoxBorderWidth: CGFloat = 1.0 / max(PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
     /// 单个输入框的边框圆角
     open var inputBoxCornerRadius: CGFloat = 6.0
     /// 输入框间距

@@ -55,6 +55,7 @@ def main() -> int:
     source_files = swift_files(ROOT / "PooToolsSource")
     consumer_files = swift_files(ROOT / "PooTools") + swift_files(ROOT / "Tests") + swift_files(ROOT / "Macros")
 
+    removed_legacy = 0
     for legacy, canonical in MIGRATIONS.items():
         source_hits: list[tuple[str, int, str]] = []
         for path in source_files:
@@ -65,8 +66,10 @@ def main() -> int:
         for path, line_number, line in source_hits:
             if not any(path == expected_path and needle in line for expected_path, needle in allowed):
                 failures.append(f"{legacy} has an unapproved source reference at {path}:{line_number}: {line}")
+        # PT6-V3 removes the historical spelling instead of retaining a public
+        # wrapper.  Absence is therefore the expected 6.0 closure state.
         if not source_hits:
-            failures.append(f"{legacy} has no retained compatibility adapter to audit")
+            removed_legacy += 1
 
         canonical_hits = []
         for path in source_files:
@@ -85,16 +88,16 @@ def main() -> int:
     action_sheet = (ROOT / "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift").read_text(errors="ignore")
     if "highlightColor: UIColor = .systemGray4" not in action_sheet:
         failures.append("PTActionSheetItem canonical highlightColor initializer is missing")
-    if "@available(*, deprecated, renamed: \"highlightColor\"" not in action_sheet:
-        failures.append("heightlightColor property does not provide a compiler rename fix-it")
+    if "public var highlightColor" not in action_sheet:
+        failures.append("PTActionSheetItem canonical highlightColor property is missing")
 
     if failures:
         for failure in failures:
             print(f"FAIL [DEPRECATED_D02_NAMING] {failure}")
         return 1
 
-    print(f"PASS [DEPRECATED_D02_NAMING] migrations={len(MIGRATIONS)} source_compatibility_only=true")
-    print("NOTE: legacy adapters remain intentionally retained until D09 approval and host evidence")
+    print(f"PASS [DEPRECATED_D02_NAMING] migrations={len(MIGRATIONS)} removed_legacy={removed_legacy} canonical_replacements=true")
+    print("NOTE: PT6-V3 treats retired spellings as absent; no public compatibility wrapper is retained")
     return 0
 
 

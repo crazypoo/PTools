@@ -12,6 +12,22 @@ import PDFKit
 import ptools
 #endif
 
+fileprivate func ptWritePDFAtomically(to destinationURL: URL,
+                                      write: (URL) throws -> Void) throws {
+    let directory = destinationURL.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: directory,
+                                            withIntermediateDirectories: true)
+    let temporaryURL = directory.appendingPathComponent(".pt-pdf-\(UUID().uuidString).part")
+    defer { try? FileManager.default.removeItem(at: temporaryURL) }
+
+    try write(temporaryURL)
+    if FileManager.default.fileExists(atPath: destinationURL.path) {
+        _ = try FileManager.default.replaceItemAt(destinationURL, withItemAt: temporaryURL)
+    } else {
+        try FileManager.default.moveItem(at: temporaryURL, to: destinationURL)
+    }
+}
+
 // MARK: - 第一部分：生成报表类型的 PDF
 public enum PTPDFManager {
     
@@ -99,7 +115,9 @@ public enum PTPDFManager {
         let fileURL = documentsDirectory.appendingPathComponent(fileName)
         
         do {
-            try pdfData.write(to: fileURL)
+            try ptWritePDFAtomically(to: fileURL) { temporaryURL in
+                try pdfData.write(to: temporaryURL, options: .atomic)
+            }
             PTNSLogConsole("PDF 保存成功: \(fileURL.path)")
             return fileURL
         } catch {
@@ -138,15 +156,18 @@ public class PDFWithImage: NSObject {
         let url = URL(fileURLWithPath: filePath)
         
         do {
-            // 3. 直接将内容写入目标文件路径
-            try renderer.writePDF(to: url) { context in
-                for image in dataSource {
-                    // 开始新的一页
-                    context.beginPage()
-                    
-                    // 计算图片位置并绘制
-                    let imageRect = calculatePDFPageRect(imgW: image.size.width, imgH: image.size.height, pdfW: targetSize.width, pdfH: targetSize.height)
-                    image.draw(in: imageRect)
+            // 3. Render into a private part file and publish it atomically so
+            // readers never observe a partially written PDF.
+            try ptWritePDFAtomically(to: url) { temporaryURL in
+                try renderer.writePDF(to: temporaryURL) { context in
+                    for image in dataSource {
+                        context.beginPage()
+                        let imageRect = calculatePDFPageRect(imgW: image.size.width,
+                                                             imgH: image.size.height,
+                                                             pdfW: targetSize.width,
+                                                             pdfH: targetSize.height)
+                        image.draw(in: imageRect)
+                    }
                 }
             }
             PTNSLogConsole("多图 PDF 生成成功！路径: \(filePath)")

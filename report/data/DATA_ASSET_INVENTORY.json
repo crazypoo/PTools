@@ -150,7 +150,34 @@
       "format": "json",
       "generated": false,
       "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-p1-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
       "path": "Data/pt6-v3-status.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-v5-baseline.json",
+      "source_of_truth": true
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": false,
+      "kind": "SOURCE_OF_TRUTH",
+      "path": "Data/pt6-v5-status.json",
       "source_of_truth": true
     },
     {
@@ -2481,7 +2508,52 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/pt6-p0/api-diff-evidence.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/pt6-p0/gates/index.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6-p1/architecture-evidence.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6-p1/gates/index.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6-v5/platform-matrix.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
+      "path": "report/pt6-v5/task-evidence.json",
       "source_of_truth": false
     },
     {
@@ -2598,6 +2670,15 @@
       "format": "json",
       "generated": true,
       "kind": "REPORT",
+      "path": "report/spm/onepass/manifest.provenance.json",
+      "source_of_truth": false
+    },
+    {
+      "action": "KEEP",
+      "consumer": "repository",
+      "format": "json",
+      "generated": true,
+      "kind": "REPORT",
       "path": "report/spm/onepass/package-description.json",
       "source_of_truth": false
     },
@@ -2620,8 +2701,8 @@
       "source_of_truth": false
     }
   ],
-  "generated_at": "2026-12-23T18:00:13+08:00",
+  "generated_at": "2026-12-24T10:25:41+08:00",
   "generator": "Scripts/docs/audit_docs.py",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
   "version": "6.0.0"
 }

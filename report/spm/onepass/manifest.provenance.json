@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "generator": "swift package dump-package",
+  "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+  "workingTree": "DIRTY",
+  "manifestSHA256": "f1da9f82617ed28d4c3dda470798b7cb817e2f6340805fb68f0334f35537667b",
+  "productCount": 176,
+  "targetCount": 215
+}

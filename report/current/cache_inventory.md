@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_cache_inventory.rb
-Generated at: 2026-12-23T14:38:37Z
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T05:49:22Z
 -->
 
 # PTools 当前缓存盘点
@@ -29,13 +25,13 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/Base/PTBaseViewController+Navigation.swift:79 | disk or custom cache | // English: Cache only the value signature and weak view identity used by the title adapters. |
 | PooToolsSource/Base/PTBaseViewController+Navigation.swift:292 | disk or custom cache | // English: Cache only an expanded large-title compact row that satisfies the current content requirement. |
 | PooToolsSource/Base/PTCollectionView.swift:132 | disk or custom cache | // English: Invalidate every geometry cache when a runtime layout contract changes. |
-| PooToolsSource/Base/PTCollectionView.swift:845 | disk or custom cache | if let cache = heightCache.get(forKey: key) { |
-| PooToolsSource/Base/PTCollectionView.swift:846 | disk or custom cache | return cache.doubleValue |
-| PooToolsSource/Base/PTCollectionView.swift:1644 | disk or custom cache | if let cache = layoutCache.get(forKey: key) { |
-| PooToolsSource/Base/PTCollectionView.swift:1645 | disk or custom cache | return cache |
-| PooToolsSource/Base/PTCollectionView.swift:1755 | disk or custom cache | if let cache = waterfallCache[key] { |
-| PooToolsSource/Base/PTCollectionView.swift:1756 | disk or custom cache | return (cache.items, cache.contentHeight) |
-| PooToolsSource/Base/PTCollectionView.swift:2491 | disk or custom cache | // English: Invalidate only the geometry cache for the requested rows. |
+| PooToolsSource/Base/PTCollectionView.swift:851 | disk or custom cache | if let cache = heightCache.get(forKey: key) { |
+| PooToolsSource/Base/PTCollectionView.swift:852 | disk or custom cache | return cache.doubleValue |
+| PooToolsSource/Base/PTCollectionView.swift:1650 | disk or custom cache | if let cache = layoutCache.get(forKey: key) { |
+| PooToolsSource/Base/PTCollectionView.swift:1651 | disk or custom cache | return cache |
+| PooToolsSource/Base/PTCollectionView.swift:1761 | disk or custom cache | if let cache = waterfallCache[key] { |
+| PooToolsSource/Base/PTCollectionView.swift:1762 | disk or custom cache | return (cache.items, cache.contentHeight) |
+| PooToolsSource/Base/PTCollectionView.swift:2497 | disk or custom cache | // English: Invalidate only the geometry cache for the requested rows. |
 | PooToolsSource/Base/PTCollectionViewLayoutSupport.swift:5 | disk or custom cache | //  English: Keep pure layout cache keys outside the collection-view facade. |
 | PooToolsSource/Base/PTCollectionViewTypes.swift:10 | disk or custom cache | // English: Keep the reusable cache type separate from PTCollectionView's facade and layout code. |
 | PooToolsSource/Base/PTCollectionViewTypes.swift:15 | NSCache | private let cache = NSCache<WrappedKey, Value>() |
@@ -45,8 +41,8 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/Base/PTCollectionViewTypes.swift:30 | disk or custom cache | cache.removeObject(forKey: WrappedKey(key)) |
 | PooToolsSource/Base/PTCollectionViewTypes.swift:34 | disk or custom cache | cache.removeAllObjects() |
 | PooToolsSource/Base/PTCollectionViewTypes.swift:414 | disk or custom cache | // English: Own list layout caches outside PTCollectionView so cache policy can evolve independently. |
-| PooToolsSource/Base/PTNavigationBarManager.swift:553 | disk or custom cache | // English: Do not cache a zero frame while UIKit is between layout states. |
-| PooToolsSource/Base/PTNavigationBarManager.swift:889 | disk or custom cache | // English: Use only a geometry-validated compact row, then test measured fallbacks before caching. |
+| PooToolsSource/Base/PTNavigationBarManager.swift:556 | disk or custom cache | // English: Do not cache a zero frame while UIKit is between layout states. |
+| PooToolsSource/Base/PTNavigationBarManager.swift:892 | disk or custom cache | // English: Use only a geometry-validated compact row, then test measured fallbacks before caching. |
 | PooToolsSource/Base/PTNavigationContentRowResolver.swift:99 | disk or custom cache | // English: Reject a thin or out-of-host row before it can become a cache entry. |
 | PooToolsSource/Base/PTVideoCoverCache.swift:176 | disk or custom cache | /// Video file cache manager. |
 | PooToolsSource/Base/PTVideoCoverCache.swift:278 | disk or custom cache | /// Video cover cache and thumbnail request coordinator. |
@@ -79,25 +75,26 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/Category/NSImageView+PTEX.swift:489 | NSCache | private var cache: NSCache<AnyObject, AnyObject>? { |
 | PooToolsSource/Category/NSImageView+PTEX.swift:490 | NSCache | get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFCacheKey!) as? NSCache) } |
 | PooToolsSource/Category/UIApplication+PTEX.swift:27 | disk or custom cache | PTNSLogConsole("Failed to delete launch screen cache: \(result.error)",levelType: .error,loggerType: .uiApplication) |
-| PooToolsSource/Category/UIImageView+PTEX.swift:198 | NSCache | cache = NSCache() |
-| PooToolsSource/Category/UIImageView+PTEX.swift:354 | disk or custom cache | /// Update cache for the current imageView. |
-| PooToolsSource/Category/UIImageView+PTEX.swift:362 | disk or custom cache | cache?.removeAllObjects() |
-| PooToolsSource/Category/UIImageView+PTEX.swift:389 | disk or custom cache | if haveCache, let image = cache?.object(forKey: displayOrderIndex as AnyObject) as? UIImage { |
-| PooToolsSource/Category/UIImageView+PTEX.swift:453 | disk or custom cache | cache?.removeAllObjects() |
-| PooToolsSource/Category/UIImageView+PTEX.swift:485 | NSCache | /// Prepare the cache by adding every images of the gif to an NSCache object. |
-| PooToolsSource/Category/UIImageView+PTEX.swift:487 | disk or custom cache | guard let cache = self.cache else { return } |
-| PooToolsSource/Category/UIImageView+PTEX.swift:488 | disk or custom cache | cache.removeAllObjects() |
-| PooToolsSource/Category/UIImageView+PTEX.swift:496 | disk or custom cache | cache.setObject(UIImage(cgImage: cgImage), forKey: i as AnyObject) |
-| PooToolsSource/Category/UIImageView+PTEX.swift:512 | disk or custom cache | static var cache: UInt8 = 0 |
-| PooToolsSource/Category/UIImageView+PTEX.swift:598 | NSCache | private var cache: NSCache<AnyObject, AnyObject>? { |
-| PooToolsSource/Category/UIImageView+PTEX.swift:599 | NSCache | get { objc_getAssociatedObject(self, &AssociatedKeys.cache) as? NSCache } |
-| PooToolsSource/Category/UIImageView+PTEX.swift:600 | disk or custom cache | set { objc_setAssociatedObject(self, &AssociatedKeys.cache, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) } |
-| PooToolsSource/Core/BorderManager.swift:23 | disk or custom cache | // English: Cache the previous layer configuration for restoration. |
+| PooToolsSource/Category/UIImageView+PTEX.swift:198 | NSCache | let frameCache = NSCache<AnyObject, AnyObject>() |
+| PooToolsSource/Category/UIImageView+PTEX.swift:201 | disk or custom cache | cache = frameCache |
+| PooToolsSource/Category/UIImageView+PTEX.swift:380 | disk or custom cache | /// Update cache for the current imageView. |
+| PooToolsSource/Category/UIImageView+PTEX.swift:388 | disk or custom cache | cache?.removeAllObjects() |
+| PooToolsSource/Category/UIImageView+PTEX.swift:415 | disk or custom cache | if haveCache, let image = cache?.object(forKey: displayOrderIndex as AnyObject) as? UIImage { |
+| PooToolsSource/Category/UIImageView+PTEX.swift:480 | disk or custom cache | cache?.removeAllObjects() |
+| PooToolsSource/Category/UIImageView+PTEX.swift:512 | NSCache | /// Prepare the cache by adding every images of the gif to an NSCache object. |
+| PooToolsSource/Category/UIImageView+PTEX.swift:514 | disk or custom cache | guard let cache = self.cache else { return } |
+| PooToolsSource/Category/UIImageView+PTEX.swift:515 | disk or custom cache | cache.removeAllObjects() |
+| PooToolsSource/Category/UIImageView+PTEX.swift:525 | disk or custom cache | cache.setObject(image, forKey: i as AnyObject, cost: cost) |
+| PooToolsSource/Category/UIImageView+PTEX.swift:541 | disk or custom cache | static var cache: UInt8 = 0 |
+| PooToolsSource/Category/UIImageView+PTEX.swift:629 | NSCache | private var cache: NSCache<AnyObject, AnyObject>? { |
+| PooToolsSource/Category/UIImageView+PTEX.swift:630 | NSCache | get { objc_getAssociatedObject(self, &AssociatedKeys.cache) as? NSCache } |
+| PooToolsSource/Category/UIImageView+PTEX.swift:631 | disk or custom cache | set { objc_setAssociatedObject(self, &AssociatedKeys.cache, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) } |
+| PooToolsSource/Core/BorderManager.swift:25 | disk or custom cache | // English: Cache the previous layer configuration for restoration. |
 | PooToolsSource/Core/PTCacheStore.swift:1 | disk or custom cache | // English: This bounded actor is the shared cache contract for resource and computation caches. |
 | PooToolsSource/Core/PTGCDManager.swift:51 | NSCache | // 用于保存定时器的 Task 引用，替代原有的 NSCache 和 DispatchSourceTimer |
-| PooToolsSource/Core/PTGifManager.swift:179 | disk or custom cache | /// Check if this manager has cache for an imageView |
-| PooToolsSource/Core/PTGifManager.swift:180 | disk or custom cache | /// - Parameter imageView: The image view we're searching cache for |
-| PooToolsSource/Core/PTGifManager.swift:181 | disk or custom cache | /// - Returns : a boolean for wether we have cache for the imageView |
+| PooToolsSource/Core/PTGifManager.swift:185 | disk or custom cache | /// Check if this manager has cache for an imageView |
+| PooToolsSource/Core/PTGifManager.swift:186 | disk or custom cache | /// - Parameter imageView: The image view we're searching cache for |
+| PooToolsSource/Core/PTGifManager.swift:187 | disk or custom cache | /// - Returns : a boolean for wether we have cache for the imageView |
 | PooToolsSource/Core/PTLoadImageFunction.swift:648 | disk or custom cache | // Prefer Kingfisher's embedded original bytes before asking the cache serializer for data. |
 | PooToolsSource/Core/PTMediaCache.swift:11 | disk or custom cache | // English: Cache variants are part of the key so originals, thumbnails, GIF frames, and Live Photo resources never collide. |
 | PooToolsSource/Core/PTMediaCache.swift:24 | disk or custom cache | // English: A stable cache key is derived from media identity and rendering intent, not Swift's randomized hashValue. |
@@ -132,13 +129,13 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/MessageKit/PTChatMapCell.swift:20 | disk or custom cache | cache.countLimit = 48 |
 | PooToolsSource/MessageKit/PTChatMapCell.swift:21 | disk or custom cache | cache.totalCostLimit = 16 * 1024 * 1024 |
 | PooToolsSource/MessageKit/PTChatMapCell.swift:22 | disk or custom cache | return cache |
-| PooToolsSource/NetWork/Network.swift:65 | disk or custom cache | case cache(String) |
-| PooToolsSource/NetWork/Network.swift:93 | disk or custom cache | case .cache(let message): return "PT Network cache failed: \(message)" |
-| PooToolsSource/NetWork/Network.swift:120 | disk or custom cache | case .cache: return 9999999912 |
-| PooToolsSource/NetWork/Network.swift:283 | URLCache | urlConfiguration.urlCache = URLCache(memoryCapacity: configurationSnapshot.memoryCapacity, |
-| PooToolsSource/NetWork/Network.swift:445 | disk or custom cache | // Configure cache/dedup identity at the execution boundary, not in API headers. |
-| PooToolsSource/NetWork/Network.swift:481 | disk or custom cache | throw PTNetworkError.cache("cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable") |
-| PooToolsSource/NetWork/Network.swift:541 | disk or custom cache | // Identity metadata affects local cache/dedup keys only. Never send it to a server. |
+| PooToolsSource/NetWork/Network.swift:62 | disk or custom cache | case cache(String) |
+| PooToolsSource/NetWork/Network.swift:90 | disk or custom cache | case .cache(let message): return "PT Network cache failed: \(message)" |
+| PooToolsSource/NetWork/Network.swift:117 | disk or custom cache | case .cache: return 9999999912 |
+| PooToolsSource/NetWork/Network.swift:286 | URLCache | urlConfiguration.urlCache = URLCache(memoryCapacity: configurationSnapshot.memoryCapacity, |
+| PooToolsSource/NetWork/Network.swift:460 | disk or custom cache | // Configure cache/dedup identity at the execution boundary, not in API headers. |
+| PooToolsSource/NetWork/Network.swift:496 | disk or custom cache | throw PTNetworkError.cache("cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable") |
+| PooToolsSource/NetWork/Network.swift:594 | disk or custom cache | // Identity metadata affects local cache/dedup keys only. Never send it to a server. |
 | PooToolsSource/NetWork/NetworkSupport.swift:1 | disk or custom cache | // English: Keep retry, cache, reachability, and upload support outside the Network facade. |
 | PooToolsSource/NetWork/NetworkSupport.swift:240 | disk or custom cache | // English: A cache entry carries validators and freshness without exposing URLSession objects. |
 | PooToolsSource/NetWork/NetworkSupport.swift:260 | NSCache | private let memoryCache = NSCache<NSString, NSData>() |
@@ -157,17 +154,17 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/NetWork/NetworkSupport.swift:546 | disk or custom cache | NotificationCenter.default.post(name: NSNotification.Name("PTNetworkCacheFallback"), object: cache) |
 | PooToolsSource/NetWork/NetworkSupport.swift:552 | disk or custom cache | if response?.value(forHTTPHeaderField: "Cache-Control")?.lowercased().contains("no-store") == true { return } |
 | PooToolsSource/NetWork/NetworkSupport.swift:578 | disk or custom cache | guard let cacheControl = response?.value(forHTTPHeaderField: "Cache-Control") else { return fallback } |
-| PooToolsSource/NetWork/NetworkTypes.swift:229 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:158 | disk or custom cache | // MARK: - Cache Public |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:164 | disk or custom cache | // English: PDF rendering cache limits follow the repository cache contract. |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:216 | disk or custom cache | // MARK: - Cache Private |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:219 | disk or custom cache | // MARK: - Memory Cache |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:220 | NSCache | @MainActor private static let imageCache: NSCache<NSString, UIImage> = { |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:221 | NSCache | let cache = NSCache<NSString, UIImage>() |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:222 | disk or custom cache | cache.countLimit = pdfCachePolicy.countLimit |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:223 | disk or custom cache | cache.totalCostLimit = pdfCachePolicy.costLimit |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:224 | disk or custom cache | return cache |
-| PooToolsSource/PDF/UIImage+PTpdfEX.swift:237 | disk or custom cache | // MARK: - Disk Cache |
+| PooToolsSource/NetWork/NetworkTypes.swift:233 | disk or custom cache | /// Header names excluded from cache and in-flight request identity, not from the wire. |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:160 | disk or custom cache | // MARK: - Cache Public |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:166 | disk or custom cache | // English: PDF rendering cache limits follow the repository cache contract. |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:218 | disk or custom cache | // MARK: - Cache Private |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:221 | disk or custom cache | // MARK: - Memory Cache |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:222 | NSCache | @MainActor private static let imageCache: NSCache<NSString, UIImage> = { |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:223 | NSCache | let cache = NSCache<NSString, UIImage>() |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:224 | disk or custom cache | cache.countLimit = pdfCachePolicy.countLimit |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:225 | disk or custom cache | cache.totalCostLimit = pdfCachePolicy.costLimit |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:226 | disk or custom cache | return cache |
+| PooToolsSource/PDF/UIImage+PTpdfEX.swift:239 | disk or custom cache | // MARK: - Disk Cache |
 | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:177 | disk or custom cache | public let cache: any PTConfigurationProvider |
 | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:178 | disk or custom cache | public init(remote: any PTConfigurationProvider, cache: any PTConfigurationProvider) { |
 | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:179 | disk or custom cache | self.remote = remote; self.cache = cache |
@@ -178,12 +175,13 @@ Generated at: 2026-12-23T14:38:37Z
 | PooToolsSource/PToolsCore/PTCoreValueTypes.swift:49 | disk or custom cache | // English: Shared cache values stay in the Foundation-only Core product so every target uses one contract. |
 | PooToolsSource/PToolsCore/PTResourceBudget.swift:67 | disk or custom cache | // English: A temporary-file lease is the only permission a cache maintainer |
 | PooToolsSource/PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift:13 | disk or custom cache | // not once per visible track. Do not cache across trait changes. |
-| PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift:267 | disk or custom cache | .setting("no-cache", for: "Cache-Control") |
+| PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift:269 | disk or custom cache | .setting("no-cache", for: "Cache-Control") |
 | PooToolsSource/PToolsLogging/Destinations/PTOSLogDestination.swift:39 | disk or custom cache | // English: Cache OSLog Logger instances so high-frequency logging does not recreate them. |
 | PooToolsSource/PToolsLogging/Destinations/PTOSLogDestination.swift:44 | disk or custom cache | return loggerCache.withLock { cache in |
 | PooToolsSource/PToolsLogging/Destinations/PTOSLogDestination.swift:45 | disk or custom cache | if let logger = cache[key] { |
 | PooToolsSource/PToolsLogging/Destinations/PTOSLogDestination.swift:49 | disk or custom cache | cache[key] = logger |
 | PooToolsSource/PToolsMediaCore/PTMediaCoreContracts.swift:182 | disk or custom cache | // English: Cache access is asynchronous and value-based, preventing feature modules from sharing mutable caches. |
+| PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:141 | disk or custom cache | /// A small URLSession transport. Authentication refresh, retry, caching and UI presentation |
 | PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift:21 | disk or custom cache | // English: This compatibility boundary is only for immutable matcher reuse; every cache access is serialized by the lock. |
 | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:3 | disk or custom cache | // Foundation matcher cache remains lock protected for value operations. |
 | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:17 | NSCache | private let regexCache = NSCache<NSString, NSRegularExpression>() |

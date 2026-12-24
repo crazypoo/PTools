@@ -25,6 +25,24 @@ final class PTPlatformTests: XCTestCase {
         XCTAssertEqual(request.source, .urlScheme)
     }
 
+    func testDeepLinkDefaultsFailClosedAndUniversalLinksUseExactHostAllowlist() throws {
+        let customURL = try XCTUnwrap(URL(string: "myapp://orders/42"))
+        XCTAssertThrowsError(try PTDeepLinkParser.request(from: customURL)) { error in
+            XCTAssertEqual(error as? PTDeepLinkError, .unsupportedScheme)
+        }
+
+        let universalURL = try XCTUnwrap(URL(string: "https://example.com/orders/42"))
+        XCTAssertThrowsError(try PTDeepLinkParser.request(from: universalURL)) { error in
+            XCTAssertEqual(error as? PTDeepLinkError, .unsupportedHost)
+        }
+
+        let request = try PTDeepLinkParser.request(
+            from: universalURL,
+            configuration: PTDeepLinkConfiguration(universalLinkHosts: ["EXAMPLE.COM"])
+        )
+        XCTAssertEqual(request.source, .universalLink)
+    }
+
     func testTypedStorageUsesNamespaceAndRoundTripsValue() async throws {
         let storage = PTStorage(namespace: PTStorageNamespace(module: "tests", feature: "platform"),
                                  backend: PTMemoryStorage())

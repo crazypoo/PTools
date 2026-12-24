@@ -167,6 +167,19 @@ final class PTApplicationInfrastructureTests: XCTestCase {
         XCTAssertTrue(source.contains("PToolsBridge"))
     }
 
+    func testWebSecurityPolicyRequiresExplicitMethodsAndOrigins() throws {
+        let policy = PTWebSecurityPolicy(allowedMethods: ["ping"],
+                                         allowedOrigins: ["https://example.com"],
+                                         allowedNavigationSchemes: ["https"])
+        XCTAssertTrue(policy.allows(method: PTWebMethod("ping")))
+        XCTAssertFalse(policy.allows(method: PTWebMethod("delete")))
+        XCTAssertTrue(policy.allows(origin: "https://example.com"))
+        XCTAssertFalse(policy.allows(origin: "https://evil.example"))
+        XCTAssertTrue(policy.allows(navigation: try XCTUnwrap(URL(string: "https://example.com/path"))))
+        XCTAssertFalse(policy.allows(navigation: try XCTUnwrap(URL(string: "http://example.com/path"))))
+        XCTAssertFalse(PTWebSecurityPolicy().allows(origin: "https://example.com"))
+    }
+
     func testObservabilitySpanHandleEndsExactlyOnceAndRedactsText() async {
         let recorder = PTObservabilityRecorder(configuration: PTObservabilityConfiguration(sampleRate: 1))
         let span = await recorder.startSpan(name: "checkout")

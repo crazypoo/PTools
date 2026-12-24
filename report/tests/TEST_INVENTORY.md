@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/docs/audit_docs.py
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Generated at: 2026-12-23T18:00:13+08:00 -->
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T10:25:41+08:00 -->
 # Test Inventory
 
 - Version: `6.0.0`

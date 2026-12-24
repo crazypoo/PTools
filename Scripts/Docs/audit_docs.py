@@ -78,7 +78,18 @@ def repository_files(suffixes: set[str]) -> list[Path]:
         return _FILE_CACHE[key]
     result: list[Path] = []
     for directory, directory_names, file_names in os.walk(ROOT):
-        directory_names[:] = [name for name in directory_names if name not in EXCLUDED_PARTS]
+        # macOS commonly uses a case-insensitive filesystem, where a legacy
+        # ``Docs`` directory and the canonical ``docs`` directory can resolve
+        # to the same inode while still being returned as two os.walk names.
+        # Prefer the lowercase source of truth so inventories and generated
+        # reports do not double-count every document on that host. A
+        # case-sensitive checkout has only one of these names and is unchanged.
+        directory_names[:] = [
+            name
+            for name in directory_names
+            if name not in EXCLUDED_PARTS
+            and not (directory == str(ROOT) and name == "Docs" and (ROOT / "docs").is_dir())
+        ]
         for name in file_names:
             path = Path(directory) / name
             if path.suffix.lower() in suffixes:

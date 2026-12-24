@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/validate_file_size_gate.sh
-Generated at: 2026-12-23T14:38:37Z
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T05:49:22Z
 -->
 
 # 当前文件尺寸门禁
@@ -23,14 +19,14 @@ Generated at: 2026-12-23T14:38:37Z
 | --- | ---: | --- |
 | `PooToolsSource/ActionsheetAndAlert/PTCustomerAlertController.swift` | 1217 | warning |
 | `PooToolsSource/Base/PTBaseTabBarViewController.swift` | 1020 | warning |
-| `PooToolsSource/Base/PTCollectionView.swift` | 2566 | hard_limit_allowlisted |
-| `PooToolsSource/Base/PTNavigationBarManager.swift` | 2003 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTCollectionView.swift` | 2572 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTNavigationBarManager.swift` | 2006 | hard_limit_allowlisted |
 | `PooToolsSource/Base/PTTabBarSelectionCoordinator.swift` | 1966 | architecture_exception |
-| `PooToolsSource/Base/PTTabBarView.swift` | 2298 | hard_limit_allowlisted |
+| `PooToolsSource/Base/PTTabBarView.swift` | 2303 | hard_limit_allowlisted |
 | `PooToolsSource/Category/String+PTEX.swift` | 1878 | architecture_exception |
 | `PooToolsSource/Category/UIImage+PTEX.swift` | 1393 | warning |
 | `PooToolsSource/Category/UIScrollView+PTRefreshEX.swift` | 1804 | architecture_exception |
-| `PooToolsSource/Category/UIView+PTEX.swift` | 2312 | hard_limit_allowlisted |
+| `PooToolsSource/Category/UIView+PTEX.swift` | 2315 | hard_limit_allowlisted |
 | `PooToolsSource/Core/PTLoadImageFunction.swift` | 1034 | warning |
 | `PooToolsSource/Debug/CwlDemangle.swift` | 4630 | hard_limit_allowlisted |
 | `PooToolsSource/Debug/PTInstruments.swift` | 1474 | warning |

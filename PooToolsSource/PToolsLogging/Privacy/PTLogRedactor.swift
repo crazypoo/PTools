@@ -23,11 +23,21 @@ public enum PTLogRedactor {
         "private_key",
         "client_secret",
         "api_key",
-        "session"
+        "session",
+        "email",
+        "phone",
+        "mobile",
+        "address",
+        "user_id",
+        "device_id",
+        "latitude",
+        "longitude"
     ]
 
     public static func isSensitiveKey(_ key: String) -> Bool {
-        let normalizedKey = key.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let normalizedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+            .replacingOccurrences(of: "-", with: "_")
         return sensitiveKeys.contains { normalizedKey == $0 || normalizedKey.contains($0) }
     }
 
@@ -47,12 +57,15 @@ public enum PTLogRedactor {
     // 中文：即使旧调用方把整条消息标记为公开，也隐藏常见凭据标记。
     public static func redactText(_ value: String) -> String {
         var result = value
-        let markers = ["Bearer ", "token=", "access_token=", "refresh_token=", "Authorization:", "Cookie:"]
-        for marker in markers {
-            guard let range = result.range(of: marker, options: .caseInsensitive) else { continue }
-            let start = range.upperBound
-            let end = result[start...].firstIndex(where: { $0 == " " || $0 == "\n" || $0 == "&" || $0 == "," }) ?? result.endIndex
-            result.replaceSubrange(start..<end, with: "[REDACTED]")
+        let patterns: [(String, String)] = [
+            (#"(?im)((?:authorization|cookie|set-cookie)\s*:\s*)[^\r\n]+"#, "$1[REDACTED]"),
+            (#"(?i)\bBearer\s+[^\s,;&]+"#, "Bearer [REDACTED]"),
+            (#"(?i)\b((?:access_token|refresh_token|token|api[_-]?key|password|passwd|secret|session|email|phone|mobile|user[_-]?id|device[_-]?id)\s*[:=]\s*)[^\s,;&]+"#, "$1[REDACTED]")
+        ]
+        for (pattern, replacement) in patterns {
+            guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+            let range = NSRange(result.startIndex..<result.endIndex, in: result)
+            result = regex.stringByReplacingMatches(in: result, range: range, withTemplate: replacement)
         }
         return result
     }

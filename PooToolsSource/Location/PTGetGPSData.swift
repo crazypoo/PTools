@@ -35,6 +35,8 @@ public class PTGetGPSData: NSObject {
     var isShow:NSInteger = 0
     public private(set) var currentSnapshot: PTLocationSnapshot?
     private var isInvalidated = false
+    private var sessionGeneration: UInt64 = 0
+    private var geocoder: CLGeocoder?
     private let storage = PTStorage(namespace: PTStorageNamespace(module: "PooTools", feature: "location"),
                                      backend: PTUserDefaultsStorage())
     private let storageKey = PTStorageKey<PTLocationSnapshot>("current")
@@ -54,6 +56,9 @@ public class PTGetGPSData: NSObject {
     // 中文：启动一次定位会话，并让代理始终受 MainActor 管理。
     public func start() {
         guard !isInvalidated else { return }
+        sessionGeneration &+= 1
+        geocoder?.cancel()
+        geocoder = nil
         locationManager.delegate = self
         switch locationManager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
@@ -66,7 +71,10 @@ public class PTGetGPSData: NSObject {
     }
 
     public func stop() {
+        sessionGeneration &+= 1
         locationManager.stopUpdatingLocation()
+        geocoder?.cancel()
+        geocoder = nil
         locationManager.delegate = nil
     }
 
@@ -114,7 +122,9 @@ public class PTGetGPSData: NSObject {
         guard let latitudeString = UserDefaults.standard.string(forKey: "lat"),
               let longitudeString = UserDefaults.standard.string(forKey: "lon"),
               let latitude = Double(latitudeString),
-              let longitude = Double(longitudeString) else {
+              let longitude = Double(longitudeString),
+              latitude.isFinite, longitude.isFinite,
+              (-90...90).contains(latitude), (-180...180).contains(longitude) else {
             return nil
         }
         let city = UserDefaults.standard.string(forKey: "locCity") ?? "Unnkow city"
@@ -134,14 +144,24 @@ extension PTGetGPSData:@preconcurrency CLLocationManagerDelegate {
     
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let currentLocation = locations.last else { return }
+        let coordinate = currentLocation.coordinate
+        guard coordinate.latitude.isFinite, coordinate.longitude.isFinite,
+              (-90...90).contains(coordinate.latitude), (-180...180).contains(coordinate.longitude) else {
+            return
+        }
+        let generation = sessionGeneration
         locationManager.stopUpdatingLocation()
         
         let geoCoder = CLGeocoder()
+        geocoder?.cancel()
+        geocoder = geoCoder
         geoCoder.reverseGeocodeLocation(currentLocation) { placemarks, error in
             guard let placeMark = placemarks?.first, let placeLocation = placeMark.location else {
                 return
             }
             Task { @MainActor in
+                guard !self.isInvalidated, self.sessionGeneration == generation else { return }
+                self.geocoder = nil
                 var distance:CLLocationDistance = 0
                 var cityStr = "PT Location fail".localized()
                 if let city = placeMark.locality, !city.isEmpty {
@@ -179,6 +199,7 @@ extension PTGetGPSData:@preconcurrency CLLocationManagerDelegate {
     }
     
     @MainActor public func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        guard !isInvalidated else { return }
         if status == .authorizedAlways || status == .authorizedWhenInUse {
             locationManager.startUpdatingLocation()
         } else if status != .notDetermined {

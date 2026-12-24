@@ -15,23 +15,72 @@ public struct PTJSONPath: Sendable, Hashable, Codable, ExpressibleByStringLitera
     }
 
     public let components: [Component]
+    private let invalidLiteral: String?
 
     public init(_ components: [Component] = []) {
         self.components = components
+        self.invalidLiteral = nil
     }
 
     public init(stringLiteral value: String) {
-        self = (try? Self.parse(value)) ?? Self()
+        do {
+            self = try Self.parse(value)
+        } catch {
+            // English: A malformed literal is retained as an invalid path instead of
+            // silently becoming root. Callers get a typed error at evaluation time.
+            // Español: Conserva el literal malformado como una ruta inválida en lugar
+            // de convertirlo silenciosamente en la raíz.
+            // 中文：保留错误字面量为无效路径，避免静默降级成 root。
+            self.components = []
+            self.invalidLiteral = value
+        }
+    }
+
+    private init(invalidLiteral: String) {
+        self.components = []
+        self.invalidLiteral = invalidLiteral
+    }
+
+    public var isValid: Bool { invalidLiteral == nil }
+
+    private enum CodingKeys: String, CodingKey {
+        case components
+        case invalidLiteral
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let components = try container.decode([Component].self, forKey: .components)
+        if let invalidLiteral = try container.decodeIfPresent(String.self, forKey: .invalidLiteral) {
+            self.init(invalidLiteral: invalidLiteral)
+        } else {
+            self.init(components)
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(components, forKey: .components)
+        try container.encodeIfPresent(invalidLiteral, forKey: .invalidLiteral)
     }
 
     public static func parse(_ path: String) throws -> PTJSONPath {
         let characters = Array(path)
         if characters.isEmpty || path == "$" { return Self() }
         var index = path.first == "$" ? 1 : 0
+        if path.first == "$", index < characters.count,
+           characters[index] != ".", characters[index] != "[" {
+            throw PTModelError.invalidJSONPath(path)
+        }
         var components: [Component] = []
         while index < characters.count {
             if characters[index] == "." {
                 index += 1
+                guard index < characters.count,
+                      characters[index] != ".", characters[index] != "[",
+                      characters[index] != "]" else {
+                    throw PTModelError.invalidJSONPath(path)
+                }
             }
             if index >= characters.count { throw PTModelError.invalidJSONPath(path) }
             if characters[index] == "[" {
@@ -39,8 +88,11 @@ public struct PTJSONPath: Sendable, Hashable, Codable, ExpressibleByStringLitera
                 let start = index
                 while index < characters.count, characters[index] != "]" { index += 1 }
                 guard index < characters.count,
+                      start < index,
+                      characters[start..<index].allSatisfy(\.isNumber),
                       let value = Int(String(characters[start..<index])),
-                      value >= 0 else {
+                      value >= 0,
+                      index + 1 == characters.count || characters[index + 1] == "." || characters[index + 1] == "[" else {
                     throw PTModelError.invalidJSONPath(path)
                 }
                 components.append(.index(value))
@@ -48,11 +100,14 @@ public struct PTJSONPath: Sendable, Hashable, Codable, ExpressibleByStringLitera
                 continue
             }
             let start = index
-            while index < characters.count, characters[index] != ".", characters[index] != "[" {
+            while index < characters.count, characters[index] != ".", characters[index] != "[", characters[index] != "]" {
                 index += 1
             }
             guard start < index else { throw PTModelError.invalidJSONPath(path) }
             components.append(.key(String(characters[start..<index])))
+            guard index == characters.count || characters[index] == "." || characters[index] == "[" else {
+                throw PTModelError.invalidJSONPath(path)
+            }
         }
         return Self(components)
     }
@@ -60,7 +115,8 @@ public struct PTJSONPath: Sendable, Hashable, Codable, ExpressibleByStringLitera
     public static let root = Self()
 
     public var description: String {
-        components.reduce("$") { result, component in
+        if let invalidLiteral { return invalidLiteral }
+        return components.reduce("$") { result, component in
             switch component {
             case .key(let key): return result + "." + key
             case .index(let index): return result + "[\(index)]"
@@ -72,12 +128,14 @@ public struct PTJSONPath: Sendable, Hashable, Codable, ExpressibleByStringLitera
     // Español: Añade un componente tipado sin exponer la construcción de rutas basada en cadenas a los decodificadores.
     // 中文：追加类型化路径组件，避免 decoder 依赖字符串拼接。
     public func appending(_ component: Component) -> PTJSONPath {
-        PTJSONPath(components + [component])
+        guard isValid else { return self }
+        return PTJSONPath(components + [component])
     }
 }
 
 public extension PTJSONValue {
     func value(at path: PTJSONPath) throws -> PTJSONValue? {
+        guard path.isValid else { throw PTModelError.invalidJSONPath(path.description) }
         var current = self
         for component in path.components {
             switch (component, current) {

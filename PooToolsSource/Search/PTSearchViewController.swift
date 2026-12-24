@@ -117,7 +117,8 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
     public init(configuration: PTSearchConfiguration = .standard) {
         self.searchConfiguration = configuration
         self.searchMode = configuration.mode
-        self.historyProvider = PTUserDefaultsSearchHistoryProvider(maximumCount: configuration.historyMaximumCount)
+        self.historyProvider = PTUserDefaultsSearchHistoryProvider(maximumCount: configuration.historyMaximumCount,
+                                                                    persistenceEnabled: configuration.persistsHistory)
         self.pagination = PTSearchPagination(pageSize: configuration.paginationPageSize)
         super.init(nibName: nil, bundle: nil)
     }
@@ -126,7 +127,8 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
         let configuration = PTSearchConfiguration.standard
         self.searchConfiguration = configuration
         self.searchMode = configuration.mode
-        self.historyProvider = PTUserDefaultsSearchHistoryProvider(maximumCount: configuration.historyMaximumCount)
+        self.historyProvider = PTUserDefaultsSearchHistoryProvider(maximumCount: configuration.historyMaximumCount,
+                                                                    persistenceEnabled: configuration.persistsHistory)
         self.pagination = PTSearchPagination(pageSize: configuration.paginationPageSize)
         super.init(coder: coder)
     }

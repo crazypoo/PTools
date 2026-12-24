@@ -173,6 +173,7 @@ private final class PTNotificationDelegate: NSObject, UNUserNotificationCenterDe
     private var policy: PTNotificationPresentationPolicy = .all
     private let routeLock = NSLock()
     private var routeHandler: (@MainActor @Sendable (PTRouteRequest) async -> Void)?
+    private var handledRouteIDs: [String: Date] = [:]
 
     func setPolicy(_ policy: PTNotificationPresentationPolicy) {
         policyLock.lock()
@@ -209,6 +210,14 @@ private final class PTNotificationDelegate: NSObject, UNUserNotificationCenterDe
               let route = try? JSONDecoder().decode(PTRouteRequest.self, from: data) else {
             return
         }
+        let eventID = "\(response.notification.request.identifier)|\(response.actionIdentifier)"
+        routeLock.lock()
+        let now = Date()
+        handledRouteIDs = handledRouteIDs.filter { now.timeIntervalSince($0.value) < 10 * 60 }
+        let isNew = handledRouteIDs[eventID] == nil
+        if isNew { handledRouteIDs[eventID] = now }
+        routeLock.unlock()
+        guard isNew else { return }
         Task { @MainActor in
             await routeHandler?(route)
         }

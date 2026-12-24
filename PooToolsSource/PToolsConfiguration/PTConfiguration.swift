@@ -53,11 +53,9 @@ public enum PTConfigurationCondition: Codable, Hashable, Sendable {
         case .environment(let value):
             return value == context.environment
         case .minimumOSVersion(let value):
-            return PTConfigurationCondition.isVersion(PTConfigurationCondition.version(context.osVersion),
-                                                      atLeast: PTConfigurationCondition.version(value))
+            return PTConfigurationVersion.isAtLeast(context.osVersion, value)
         case .minimumAppVersion(let value):
-            return PTConfigurationCondition.isVersion(PTConfigurationCondition.version(context.appVersion),
-                                                      atLeast: PTConfigurationCondition.version(value))
+            return PTConfigurationVersion.isAtLeast(context.appVersion, value)
         case .locale(let value):
             return context.locale.caseInsensitiveCompare(value) == .orderedSame
         case .deviceFamily(let value):
@@ -65,19 +63,6 @@ public enum PTConfigurationCondition: Codable, Hashable, Sendable {
         }
     }
 
-    private static func version(_ value: String) -> [Int] {
-        value.split(separator: ".").map { Int($0) ?? 0 }
-    }
-
-    private static func isVersion(_ lhs: [Int], atLeast rhs: [Int]) -> Bool {
-        let count = max(lhs.count, rhs.count)
-        for index in 0..<count {
-            let left = index < lhs.count ? lhs[index] : 0
-            let right = index < rhs.count ? rhs[index] : 0
-            if left != right { return left > right }
-        }
-        return true
-    }
 }
 
 public struct PTFeatureFlagDefinition: Codable, Hashable, Sendable {
@@ -247,14 +232,61 @@ public struct PTConfigurationTargeting: Codable, Hashable, Sendable {
 
 public enum PTConfigurationVersion {
     public static func isAtLeast(_ lhs: String, _ rhs: String) -> Bool {
-        let left = lhs.split(separator: ".").map { Int($0) ?? 0 }
-        let right = rhs.split(separator: ".").map { Int($0) ?? 0 }
-        for index in 0..<max(left.count, right.count) {
-            let l = index < left.count ? left[index] : 0
-            let r = index < right.count ? right[index] : 0
+        guard let left = parse(lhs), let right = parse(rhs) else { return false }
+        for index in 0..<max(left.core.count, right.core.count) {
+            let l = index < left.core.count ? left.core[index] : 0
+            let r = index < right.core.count ? right.core[index] : 0
             if l != r { return l > r }
         }
-        return true
+        switch (left.prerelease, right.prerelease) {
+        case (nil, nil): return true
+        case (nil, .some): return true
+        case (.some, nil): return false
+        case let (.some(leftParts), .some(rightParts)):
+            for index in 0..<max(leftParts.count, rightParts.count) {
+                guard index < leftParts.count else { return true }
+                guard index < rightParts.count else { return false }
+                let l = leftParts[index]
+                let r = rightParts[index]
+                if l == r { continue }
+                switch (Int(l), Int(r)) {
+                case let (.some(l), .some(r)): return l > r
+                case (.some, .none): return true
+                case (.none, .some): return false
+                case (.none, .none): return l > r
+                }
+            }
+            return true
+        }
+    }
+
+    private struct ParsedVersion {
+        let core: [Int]
+        let prerelease: [String]?
+    }
+
+    private static func parse(_ value: String) -> ParsedVersion? {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        let pattern = #"(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?"#
+        guard let expression = try? NSRegularExpression(pattern: pattern),
+              let match = expression.firstMatch(in: trimmed,
+                                                range: NSRange(trimmed.startIndex..., in: trimmed)),
+              let coreRange = Range(match.range(at: 1), in: trimmed) else {
+            return nil
+        }
+        let core = trimmed[coreRange].split(separator: ".").compactMap { Int($0) }
+        guard !core.isEmpty else { return nil }
+        let prerelease: [String]?
+        if match.range(at: 2).location != NSNotFound,
+           let range = Range(match.range(at: 2), in: trimmed) {
+            let parts = trimmed[range].split(separator: ".").map(String.init)
+            guard !parts.isEmpty, parts.allSatisfy({ !$0.isEmpty }) else { return nil }
+            prerelease = parts
+        } else {
+            prerelease = nil
+        }
+        return ParsedVersion(core: core, prerelease: prerelease)
     }
 }
 
@@ -294,8 +326,18 @@ public actor PTConfigurationStore {
     public func refresh() async throws -> PTConfigurationSnapshot {
         if let provider {
             do {
-                layers[.remote] = try await provider.values(for: context)
+                let values = try await provider.values(for: context)
+                try validateRemoteValues(values)
+                layers[.remote] = values
             } catch {
+                if let storage,
+                   let cached = try? await storage.value(for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")),
+                   cached.context.environment == context.environment,
+                   cached.context.deviceFamily == context.deviceFamily {
+                    currentSnapshot = cached
+                    return cached
+                }
+                if !currentSnapshot.values.isEmpty { return currentSnapshot }
                 throw PTConfigurationError.remoteProviderFailed
             }
         }
@@ -331,8 +373,8 @@ public actor PTConfigurationStore {
                                                   sources: resolvedSources,
                                                   flags: resolvedFlags)
         if let storage {
-            try? await storage.set(currentSnapshot,
-                                   for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot"))
+            _ = try? await storage.set(currentSnapshot,
+                                       for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot"))
         }
         return currentSnapshot
     }
@@ -401,4 +443,16 @@ public actor PTConfigurationStore {
     }
 
     private func flagKey(_ name: String) -> String { "flag.\(name)" }
+
+    private func validateRemoteValues(_ values: [String: Data]) throws {
+        guard values.count <= 10_000 else { throw PTConfigurationError.remoteProviderFailed }
+        for (key, value) in values {
+            guard !key.isEmpty,
+                  key.count <= 256,
+                  !key.unicodeScalars.contains(where: { $0.value < 0x20 || $0.value == 0x7F }),
+                  value.count <= 1_048_576 else {
+                throw PTConfigurationError.remoteProviderFailed
+            }
+        }
+    }
 }

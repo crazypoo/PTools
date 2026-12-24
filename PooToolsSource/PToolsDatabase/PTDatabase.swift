@@ -467,9 +467,16 @@ public actor PTDatabase {
             throw PTDatabaseError.backupFailed("Backup integrity check failed")
         }
         if FileManager.default.fileExists(atPath: destination.path) {
-            try FileManager.default.removeItem(at: destination)
+            // Replace in one filesystem operation. Removing the previous
+            // backup first could leave callers with no usable backup when the
+            // final move fails (disk full, permissions, or an interrupted call).
+            _ = try FileManager.default.replaceItemAt(destination,
+                                                       withItemAt: temporary,
+                                                       backupItemName: nil,
+                                                       options: .usingNewMetadataOnly)
+        } else {
+            try FileManager.default.moveItem(at: temporary, to: destination)
         }
-        try FileManager.default.moveItem(at: temporary, to: destination)
         let byteCount = (try? FileManager.default.attributesOfItem(atPath: destination.path)[.size] as? NSNumber)?.int64Value ?? 0
         return PTDatabaseBackupDescriptor(url: destination,
                                           byteCount: byteCount,

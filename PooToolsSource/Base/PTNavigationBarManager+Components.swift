@@ -1,6 +1,26 @@
 import UIKit
 import SnapKit
 
+// CADisplayLink retains its target. Keep the manager weakly referenced so a
+// per-scene manager can still deallocate without relying on deinit to touch
+// @MainActor-isolated stored properties.
+@MainActor
+private final class PTNavigationBarDisplayLinkProxy: NSObject {
+    weak var owner: PTNavigationBarManager?
+
+    init(owner: PTNavigationBarManager) {
+        self.owner = owner
+    }
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let owner else {
+            link.invalidate()
+            return
+        }
+        owner.handleDisplayLink()
+    }
+}
+
 extension PTNavigationBarManager {
     // English: Store transition state by navigation controller so one scene cannot cancel another scene's display link.
     // Español: Guarda el estado de transición por controlador de navegación para que una escena no cancele el display link de otra.
@@ -35,7 +55,9 @@ extension PTNavigationBarManager {
             return
         }
 
-        displayLink = CADisplayLink(target: self, selector: #selector(handleDisplayLink))
+        let proxy = PTNavigationBarDisplayLinkProxy(owner: self)
+        displayLink = CADisplayLink(target: proxy,
+                                    selector: #selector(PTNavigationBarDisplayLinkProxy.tick(_:)))
         displayLink?.add(to: .main, forMode: .common)
     }
 

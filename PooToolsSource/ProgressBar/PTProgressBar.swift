@@ -82,7 +82,16 @@ public class PTProgressBar: UIView {
     
     // MARK: - 生命周期管理
     
-    deinit { }
+    deinit {
+        stopDisplayLink()
+    }
+
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            stopDisplayLink()
+        }
+    }
     
     /// 优化：处理视图被意外移除父视图时的场景，防止 CADisplayLink 导致内存泄漏
     public override func removeFromSuperview() {

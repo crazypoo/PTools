@@ -131,7 +131,31 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "Data/pt6-p1-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "Data/pt6-v3-status.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Data/pt6-v5-baseline.json"
+  kind: "SOURCE_OF_TRUTH"
+  format: "json"
+  generated: false
+  source_of_truth: true
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "Data/pt6-v5-status.json"
   kind: "SOURCE_OF_TRUTH"
   format: "json"
   generated: false
@@ -2203,7 +2227,47 @@
   consumer: "repository"
   action: "KEEP"
 -
+  path: "report/pt6-p0/api-diff-evidence.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
   path: "report/pt6-p0/gates/index.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-p1/architecture-evidence.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-p1/gates/index.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-v5/platform-matrix.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/pt6-v5/task-evidence.json"
   kind: "REPORT"
   format: "json"
   generated: true
@@ -2300,6 +2364,14 @@
   action: "KEEP"
 -
   path: "report/spm/onepass/manifest.json"
+  kind: "REPORT"
+  format: "json"
+  generated: true
+  source_of_truth: false
+  consumer: "repository"
+  action: "KEEP"
+-
+  path: "report/spm/onepass/manifest.provenance.json"
   kind: "REPORT"
   format: "json"
   generated: true

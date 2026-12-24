@@ -351,6 +351,9 @@ final public class PTTabBarView: UIView {
     var selectionReleaseVelocity: CGFloat = 0
     var selectionReleaseFromDrag = false
     var selectionDragMotion: PTTabBarDragMotion?
+    // The drag display link is consumed by PTTabBarSelectionCoordinator.swift,
+    // which is an extension of this view. Keep the runtime resource owned by
+    // the view, but do not touch it from deinit under Swift 6 isolation rules.
     var selectionDragDisplayLink: CADisplayLink?
     var selectionDragLastTimestamp: CFTimeInterval = 0
     var selectionDragLastInputTime: CFTimeInterval = 0
@@ -557,6 +560,9 @@ final public class PTTabBarView: UIView {
         if window == nil {
             cancelSelectionPreview()
             interruptSelectionAnimation()
+            selectionPanGesture.delegate = nil
+            selectionAnimator?.stopAnimation(true)
+            selectionFadeAnimator?.stopAnimation(true)
         }
     }
 

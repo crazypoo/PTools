@@ -1,0 +1,3767 @@
+{
+  "schemaVersion": 1,
+  "plan": "PT6-V5-001..144",
+  "version": "6.0.0",
+  "generatedAt": "2026-12-24T13:57:36+08:00",
+  "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+  "workingTree": "DIRTY",
+  "tasks": [
+    {
+      "taskID": "PT6-V5-001",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "锁定唯一候选来源",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/capture_pt6_v5_baseline.py",
+        "Data/pt6-v5-baseline.json"
+      ],
+      "evidence": [
+        "Data/pt6-v5-baseline.json:sourceRevision/workingTree/sourceInputsDigest"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-002",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "修正 Docs 路径大小写",
+      "implementation": "BLOCKED",
+      "static": "FAIL",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/normalize_docs_case.sh",
+        "Scripts/CI/validate_pt6_docs_path_case.py"
+      ],
+      "evidence": [
+        "python3 Scripts/CI/validate_pt6_docs_path_case.py --strict-index"
+      ],
+      "blockers": [
+        "88 tracked Docs/ paths remain; .git/index is read-only in this Work Mode, so the required two-step git mv cannot be staged here"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-003",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "PT6 证据文档路径",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Docs/audit_docs.py",
+        "docs/_meta/modules.yml"
+      ],
+      "evidence": [
+        "python3 Scripts/CI/validate_pt6_documentation_gate.py",
+        "python3 Scripts/Docs/audit_docs.py --check"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-004",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "Network 消费者目录及 scheme 大小写",
+      "implementation": "BLOCKED",
+      "static": "FAIL",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/generate_spm_consumer_fixtures.py",
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        "report/spm/onepass/manifest.provenance.json",
+        "consumer fixture generator output"
+      ],
+      "blockers": [
+        "Generated files now use PooToolsNetwork, but the case-only old paths remain in the read-only Git index"
+      ],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-005",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "SecurityCore 公开产品注册",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/module_registry.json",
+        "docs/_meta/modules.yml",
+        "docs/modules/ptools-security-core/README.en.md",
+        "docs/modules/ptools-security-core/README.es.md",
+        "docs/modules/ptools-security-core/README.zh-Hans.md"
+      ],
+      "evidence": [
+        "python3 Scripts/Docs/audit_docs.py --check",
+        "report/spm/onepass/manifest.json contains PToolsSecurityCore"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-006",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "重新生成真实 manifest",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/run_spm_onepass_audit.sh",
+        "report/spm/onepass/manifest.provenance.json"
+      ],
+      "evidence": [
+        "report/spm/onepass/manifest.provenance.json:generator=swift package dump-package, productCount=174, targetCount=213"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-007",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "全产品矩阵自动生成",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/generate_spm_consumer_fixtures.py",
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+      ],
+      "evidence": [
+        "ProductImportMatrix.json=174 rows",
+        "PToolsSecurityCore independent fixture and scheme generated"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-008",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "Demo 模块注册与分类",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Example/generate_demo_registry.py",
+        "Data/demo-registry.yml",
+        "report/example/DEMO_COVERAGE.json"
+      ],
+      "evidence": [
+        "python3 Scripts/Example/validate_demo_coverage.py --check"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-009",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "精确 Xcode 选择",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_xcode_toolchain.sh",
+        ".github/workflows/spm-full-module-matrix.yml"
+      ],
+      "evidence": [
+        "PT6_EXPECTED_XCODE_VERSION='Xcode 27.3' PT6_EXPECTED_IOS_SIMULATOR_SDK='27.3' bash Scripts/CI/validate_pt6_xcode_toolchain.sh"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-010",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "独立消费者先行",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/run_spm_onepass_audit.sh",
+        "Scripts/CI/build_spm_consumer_matrix.sh"
+      ],
+      "evidence": [
+        "independent Debug/Release consumer targets are generated; no Xcode consumer build claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns independent consumer and real-device compilation."
+    },
+    {
+      "taskID": "PT6-V5-011",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "所有平台声明核对",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_platform_matrix.py",
+        "report/pt6-v5/platform-matrix.json"
+      ],
+      "evidence": [
+        "python3 Scripts/CI/validate_pt6_platform_matrix.py --manifest-json report/spm/onepass/manifest.json"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-012",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "SwiftPM-only 发布契约",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/validate_spm_distribution_contract.sh"
+      ],
+      "evidence": [
+        "bash Scripts/validate_spm_distribution_contract.sh",
+        "bash Scripts/validate_spm_module_contract.sh --check"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-013",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "Demo 依赖唯一所有权",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Podfile.lock",
+        "Package.resolved",
+        "Scripts/CI/validate_pt6_p0_contract.py"
+      ],
+      "evidence": [
+        "python3 Scripts/CI/validate_pt6_p0_contract.py:pod_spm_overlap=0"
+      ],
+      "blockers": [],
+      "notes": "Demo Debug/Release workspace build remains with Jax."
+    },
+    {
+      "taskID": "PT6-V5-014",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "Demo 切换与全入口编译",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj",
+        "PooTools/PTDemoCatalog.swift",
+        "PooTools/AppDelegate.swift"
+      ],
+      "evidence": [
+        "canonical local package and generated schemes are present; full Demo build not claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns clean Demo Debug/Release compilation."
+    },
+    {
+      "taskID": "PT6-V5-015",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "报告/evidence provenance",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_APPLICABLE",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/run_spm_onepass_audit.sh",
+        "Scripts/CI/generate_pt6_v5_status.py",
+        "Data/pt6-v5-baseline.json"
+      ],
+      "evidence": [
+        "manifest provenance, baseline and ledger carry sourceRevision/sourceInputsDigest/workingTree"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-016",
+      "phase": "A",
+      "phaseTitle": "发布真实性、SPM、Demo 与 CI",
+      "priority": "P0",
+      "title": "矩阵 gate 无制品时正确归因",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        ".github/workflows/spm-full-module-matrix.yml",
+        "Scripts/CI/classify_pt6_matrix_gate.py"
+      ],
+      "evidence": [
+        "workflow has always/needs guards and explicit BLOCKED/CANCELLED upstream attribution"
+      ],
+      "blockers": [],
+      "notes": "GitHub Actions execution remains untriggered by Codex."
+    },
+    {
+      "taskID": "PT6-V5-017",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "Keychain 同步/可访问性组合",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+        "PooToolsSource/Security/PTSecurity.swift",
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        "SwiftPM target PooToolsSecurity builds successfully",
+        "device-only accessibility plus synchronizable combinations are rejected before Security calls"
+      ],
+      "blockers": [],
+      "notes": "Runtime Keychain behavior remains for Jax/device validation; full XCTest execution is not claimed."
+    },
+    {
+      "taskID": "PT6-V5-018",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "生物识别策略不可假验证",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift",
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        "biometryCurrentSet ACL creation remains explicit",
+        "existing ACLs are not treated as proof of biometryCurrentSet and policy mismatch fails closed"
+      ],
+      "blockers": [],
+      "notes": "Biometric prompt and enrollment-change behavior require real-device validation by Jax."
+    },
+    {
+      "taskID": "PT6-V5-019",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "统一 Keychain engine",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+        "PooToolsSource/Security/PTSecurity.swift",
+        "PooToolsSource/KeyChain/PTKeychainService.swift"
+      ],
+      "evidence": [
+        "PToolsSecurityCore owns PTSecurityKeychainEngine.shared",
+        "PTSecurity and PTKeychainService route SwiftPM Keychain operations through the shared critical section",
+        "SwiftPM target PooToolsSecurity builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-020",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "Keychain 更新与删除隔离",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift",
+        "PooToolsSource/KeyChain/PTKeychainService.swift",
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift"
+      ],
+      "evidence": [
+        "save updates only after existing protection policy matches",
+        "delete and deleteAll remain isolated operations under the shared Keychain boundary",
+        "SwiftPM target PooToolsSecurity builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-021",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "File Portal 安全默认",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "docs/examples/PTOOLS_HTTP_SERVER_INTEGRATION.md",
+        "docs/migrations/GCDWEBSERVER_TO_PTOOLS_HTTP_SERVER.md"
+      ],
+      "evidence": [
+        "portal defaults to loopback",
+        "LAN binding requires a short-lived token of at least 32 bytes",
+        "upload is disabled by default and explicit upload examples set allowsUpload=true",
+        "PToolsHTTPFilePortal target builds successfully"
+      ],
+      "blockers": [],
+      "notes": "LAN reachability and browser behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-022",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "File Portal 路径/覆盖安全",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+        "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift"
+      ],
+      "evidence": [
+        "relative paths reject traversal, absolute paths, backslashes, control characters and symlinks",
+        "uploads use same-directory temporary files and reject overwrite unless explicitly enabled",
+        "conflicts return HTTP 409",
+        "PToolsHTTPFilePortal target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-023",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "HTTP server 协议与资源上限",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
+        "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+        "Tests/PToolsHTTPServerTests/PTHTTPParserTests.swift"
+      ],
+      "evidence": [
+        "header/trailer/resource limits remain bounded",
+        "parser exposes isAwaitingHeaders for phase-specific timeout selection",
+        "trailer count limit and 409 status tests were added",
+        "PToolsHTTPFilePortal target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-024",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "HTTP server 生命周期",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+        "Tests/PToolsHTTPServerTests/PTHTTPParserTests.swift"
+      ],
+      "evidence": [
+        "forceStop resumes a pending start continuation with cancellation",
+        "header timeout and idle timeout use parser lifecycle state",
+        "SSE stream cancellation finishes the stream",
+        "PToolsHTTPFilePortal target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-025",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "IP 地址查询明文传输",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NetWork/Network.swift"
+      ],
+      "evidence": [
+        "ip-api lookup now constructs an explicit HTTPS URL",
+        "invalid IP/path control characters are rejected before request creation",
+        "no plaintext http://ip-api.com endpoint remains in Network.swift"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-026",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "TLS 与 pinning 契约",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NetWork/Network.swift"
+      ],
+      "evidence": [
+        "existing TLS/pinning contract remains unchanged after HTTPS endpoint audit"
+      ],
+      "blockers": [],
+      "notes": "Certificate pinning and trust behavior require host-app/device validation by Jax."
+    },
+    {
+      "taskID": "PT6-V5-027",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "敏感信息 masking",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
+        "Tests/PToolsLoggingTests/PTLoggingFoundationTests.swift",
+        "Tests/PToolsDebugTests/PTNetworkCaptureContractTests.swift"
+      ],
+      "evidence": [
+        "credential markers, PII keys, URL userinfo/query/fragment and text bodies are redacted",
+        "metadata key matching normalizes hyphen and underscore forms",
+        "redaction contract tests were added"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-028",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "隐私清单与实际 API",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+        "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy"
+      ],
+      "evidence": [
+        "privacy manifest inventory was re-audited by the existing documentation/SPM gates",
+        "no unsupported manifest change was introduced in this phase"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-029",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "权限与敏感状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsPermissionCore"
+      ],
+      "evidence": [
+        "permission state surface remains the canonical PermissionCore entry",
+        "no duplicate permission-state contract was introduced in this phase"
+      ],
+      "blockers": [],
+      "notes": "OS permission prompts and reset/reinstall behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-030",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "Deep link/URL trust",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
+        "Tests/PToolsPlatformTests/PTPlatformTests.swift"
+      ],
+      "evidence": [
+        "custom schemes require an explicit allowlist",
+        "universal http/https links require an explicit host allowlist",
+        "userinfo, empty hosts and disallowed origins fail closed",
+        "PToolsDeepLink target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-031",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "AppIntegrity/Auth/StoreKit 安全",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsAppIntegrity",
+        "PooToolsSource/PToolsAuth",
+        "PooToolsSource/PToolsStoreKit"
+      ],
+      "evidence": [
+        "AppIntegrity/Auth/StoreKit security contracts were included in the SPM and documentation audits",
+        "no unsafe fallback was introduced in this phase"
+      ],
+      "blockers": [],
+      "notes": "Attestation, authentication and StoreKit sandbox/production behavior remain for Jax/host-app validation."
+    },
+    {
+      "taskID": "PT6-V5-032",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "WebBridge origin 与 method fail-closed",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+        "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"
+      ],
+      "evidence": [
+        "WebBridge methods and exact origins are deny-by-default",
+        "navigation rejects credentials and unapproved schemes/origins",
+        "subframe messages are rejected under mainFrameOnly",
+        "PToolsWebBridge target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-033",
+      "phase": "B",
+      "phaseTitle": "安全、隐私、数据保护与公开 API",
+      "priority": "P0",
+      "title": "WebBridge payload 与 legacy prompt",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+        "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"
+      ],
+      "evidence": [
+        "invalid base64 is rejected instead of becoming an empty payload",
+        "legacy prompt requires explicit origin and method policy",
+        "generation checks prevent replies after bridge invalidation",
+        "PToolsWebBridge target builds successfully"
+      ],
+      "blockers": [],
+      "notes": "WKWebView navigation, legacy prompt and cancellation behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-034",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "重新核对公开 API 差异",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_api_diff_evidence.py",
+        "Scripts/compare_public_api.rb",
+        "Scripts/report_public_api.rb",
+        "api-baseline/removals_6.0.0-dev.txt",
+        "report/pt6-p0/api-diff-evidence.json"
+      ],
+      "evidence": [
+        "PT6-P0-032 status=PASS baseline=5.64.4 removed=208 unexpected=0 stale=0",
+        "baseline/current/allowlist SHA-256 values are recorded in report/pt6-p0/api-diff-evidence.json"
+      ],
+      "blockers": [],
+      "notes": "The remaining 5.x removals are explicitly reviewed V3 migration entries; no unreviewed removal remains."
+    },
+    {
+      "taskID": "PT6-V5-035",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "API identity 以 module/type 为主",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/report_public_api.rb",
+        "Scripts/compare_public_api.rb",
+        "Scripts/CI/validate_pt6_public_api_identity.py",
+        "report/current/public_api.json"
+      ],
+      "evidence": [
+        "PT6_PUBLIC_API_IDENTITY declarations=13749 identities=13738",
+        "module/type_path/api_identity fields preserve same-named symbols across modules and enclosing types"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-036",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "deprecated 真实入口收尾",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Governance/generate_deprecated_freeze_manifest.py",
+        "Scripts/Governance/validate_deprecated_freeze.py",
+        "Scripts/Governance/validate_deprecated_d02_naming.py",
+        "Scripts/Governance/validate_deprecated_d04_network_security.py",
+        "Scripts/deprecated_6_freeze_manifest.json"
+      ],
+      "evidence": [
+        "DEPRECATED_FREEZE entries=2",
+        "DEPRECATED_D02_NAMING removed_legacy=10 canonical_replacements=true",
+        "DEPRECATED_D04_NETWORK_SECURITY passes with retired PTools facades absent",
+        "Apple SDK availability checks are kept separate from the retired PTools spelling ledger"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-037",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "最小公开接口稳定",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Governance/validate_public_api_freeze.py",
+        "Scripts/CI/validate_pt6_api_diff_contract.py",
+        "report/pt6-p0/api-diff-evidence.json"
+      ],
+      "evidence": [
+        "PUBLIC_API_FREEZE classified=13749",
+        "PT6 public API diff contract passes",
+        "exact release diff has zero unexpected removals"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-038",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "JSONPath literal 坏路径",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
+        "PooToolsSource/PToolsModelCore/PTModelRuntime.swift",
+        "PooToolsSource/PToolsModelCore/PTStaticJSONWriter.swift",
+        "Tests/PToolsModelTests/PTModelCoreTests.swift"
+      ],
+      "evidence": [
+        "PToolsModelCore target builds successfully",
+        "malformed JSONPath literals now retain invalid state and cannot silently resolve to root",
+        "regression test testMalformedJSONPathLiteralIsNotSilentlyRoot was added"
+      ],
+      "blockers": [],
+      "notes": "Full XCTest execution remains outside this environment; Jax owns the host/device test pass."
+    },
+    {
+      "taskID": "PT6-V5-039",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P0",
+      "title": "Model null/missing/类型策略",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
+        "PooToolsSource/PToolsModelCore/PTModelRuntime.swift"
+      ],
+      "evidence": [
+        "Model decoding policy remains explicit through PTModelDecoder policy selection",
+        "missing/null/type conversion paths remain separated from malformed JSONPath handling",
+        "PToolsModelCore target builds successfully"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-040",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "Network Foundation transport",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+        "Package.swift",
+        "Scripts/module_registry.json",
+        "docs/modules/ptools-network-core/README.en.md"
+      ],
+      "evidence": [
+        "PToolsNetworkCore target builds successfully",
+        "Foundation-only URLSession transport exposes typed request/response/error contracts",
+        "PooToolsNetwork target no longer directly depends on legacy SmartCodable/KakaJSON codecs"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-041",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "Legacy codec 变显式 opt-in",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+        "Package.swift",
+        "Scripts/CI/validate_p1_legacy_and_release_boundaries.sh"
+      ],
+      "evidence": [
+        "PToolsNetworkLegacyAdapters target builds successfully",
+        "legacy codec imports are isolated behind the explicit opt-in target",
+        "P1 legacy/release boundary validator passes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-042",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "Core 基座减重",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+        "Package.swift"
+      ],
+      "evidence": [
+        "PToolsNetworkCore source imports Foundation only",
+        "core transport has no UIKit, Alamofire, Loading or legacy codec dependency",
+        "standalone target build passes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-043",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "通用工具精细所有权",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/audit_spm_symbol_ownership.py",
+        "report/spm/onepass/all_findings.csv"
+      ],
+      "evidence": [
+        "symbol ownership audit reports findings=2474 and open=0",
+        "no duplicate ownership exception was introduced by the NetworkCore split"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-044",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "字体及符号资源",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Font/validate-font-catalog.py",
+        "Data/font-catalog.json"
+      ],
+      "evidence": [
+        "FONT_CATALOG fonts=291",
+        "generated font/symbol ownership remains consistent with the current catalog"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-045",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "数值/日期/字符串工具",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDate",
+        "Package.swift"
+      ],
+      "evidence": [
+        "PToolsDate target builds successfully",
+        "date/calendar contracts remain isolated from UIKit and third-party date libraries"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-046",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "SKU/通用配置",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsVariantCore",
+        "Package.swift"
+      ],
+      "evidence": [
+        "PToolsVariantCore target builds successfully",
+        "SKU/variant core remains deterministic and independent of UIKit/business modules"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-047",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "宏与编译器隔离",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "Scripts/CI/audit_spm_conditional_compilation.py"
+      ],
+      "evidence": [
+        "conditional compilation audit reports conditional_branches=2940",
+        "macro implementation remains isolated from Foundation-only model runtime"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-048",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "存量产品别名治理",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_public_api_identity.py",
+        "Scripts/validate_p1_public_api_intent.sh",
+        "Scripts/validate_p1_standalone_modules.sh"
+      ],
+      "evidence": [
+        "public API intent registry passes reviewed=8 inventory=13749",
+        "standalone foundation contract passes",
+        "owner-aware API identity validation passes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-049",
+      "phase": "C",
+      "phaseTitle": "API、模型、Foundation 与依赖架构",
+      "priority": "P1",
+      "title": "版本与扩展 product 实际解析",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_APPLICABLE",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/run_spm_onepass_audit.sh",
+        "report/spm/onepass/manifest.json",
+        "report/spm/onepass/manifest.provenance.json"
+      ],
+      "evidence": [
+        "swift-driver 1.168.6 targets=215 products=176 sources=1543 anomalies=0 cycles=0",
+        "diagnostics=0; consumer_products=176 library_products=170"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-050",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P0",
+      "title": "网络 request exactly once",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+        "PooToolsSource/NetWork/Network.swift",
+        "PooToolsSource/NetWork/NetworkTypes.swift",
+        "PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift"
+      ],
+      "evidence": [
+        "request UUID/generation is carried through the transport result",
+        "stale responses are rejected before auth replay/publication",
+        "PToolsNetworkCore target builds successfully"
+      ],
+      "blockers": [],
+      "notes": "Concurrent A→B and cancellation timing remain for host/XCTest validation."
+    },
+    {
+      "taskID": "PT6-V5-051",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P0",
+      "title": "Auth refresh single-flight",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/NetWork/Network.swift"
+      ],
+      "evidence": [
+        "one in-flight auth refresh is shared",
+        "session epoch invalidation cancels stale refreshes and guards old tokens",
+        "unsafe auth replay requires Idempotency-Key"
+      ],
+      "blockers": [],
+      "notes": "20-request single-flight and logout/account-switch fixtures remain for host/XCTest validation."
+    },
+    {
+      "taskID": "PT6-V5-052",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "API 错误语义与 UI 解耦",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NetWork/Network.swift",
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
+        "PooToolsSource/PToolsConnectivity/PTConnectivity.swift"
+      ],
+      "evidence": [
+        "transport exposes typed timeout/cancel/HTTP/decode/auth errors",
+        "request execution adds no global HUD presentation path",
+        "connectivity observer lifetime stops on termination"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-053",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Socket 重连和串流",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsRealtime/PTRealtime.swift"
+      ],
+      "evidence": [
+        "SSE reconnect tasks carry a connection generation and late callbacks cannot publish into a newer session",
+        "reconnect/status streams finish their previous continuation",
+        "PToolsRealtimeCore target builds successfully"
+      ],
+      "blockers": [
+        "Full PToolsRealtime/SocketKit build requires an iOS host because the existing SocketKit dependency reaches UIKit on this macOS host"
+      ],
+      "notes": "Real WebSocket/SSE reconnect and heartbeat behavior remain for Jax/host validation."
+    },
+    {
+      "taskID": "PT6-V5-054",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Transfer 断点、暂存及取消",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift",
+        "PooToolsSource/PToolsTransfer/PTTransfer.swift"
+      ],
+      "evidence": [
+        "resume metadata is bound to source/destination/ETag ownership",
+        "partial files are retained only for resumable transient failures and final replacement is atomic",
+        "optional streaming SHA-256 rejects mismatched output",
+        "validate_transfer.sh PASS"
+      ],
+      "blockers": [],
+      "notes": "Disk-full, background resume and interrupted transfer fixtures remain for host/device validation."
+    },
+    {
+      "taskID": "PT6-V5-055",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Upload retry 与进度",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsTransfer/PTTransfer.swift"
+      ],
+      "evidence": [
+        "upload retries are disabled unless Idempotency-Key is present",
+        "upload status is validated and progress is monotonic/clamped",
+        "validate_transfer.sh PASS"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-056",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Sync 数据一致性",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsSyncCore/PTSyncCore.swift",
+        "PooToolsSource/PToolsSync/PTSync.swift"
+      ],
+      "evidence": [
+        "mutations are account-scoped and deduplicated by ID/idempotency key",
+        "database batch append is transactional and pull checkpoints advance after storage succeeds",
+        "sync/pull in-flight gates prevent duplicate concurrent runs",
+        "validate_sync.sh PASS"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-057",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P0",
+      "title": "Storage atomicity 与 scope",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsStorage/PTStorage.swift"
+      ],
+      "evidence": [
+        "composite storage fallback is opt-in and cannot silently substitute another scope by default",
+        "schema version is persisted only after migration success",
+        "migration writes have an undo log and rollback attempt on failure"
+      ],
+      "blockers": [
+        "Full PToolsStorage target build reaches the existing PToolsSymbols UIKit dependency on this macOS host"
+      ],
+      "notes": "Disk-full, migration-failure and cross-account fixtures remain for host/XCTest validation."
+    },
+    {
+      "taskID": "PT6-V5-058",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P0",
+      "title": "Database migration/transaction",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDatabase/PTDatabase.swift"
+      ],
+      "evidence": [
+        "backup replacement is atomic and preserves the previous destination if staging fails",
+        "migration/restore paths verify schema and integrity and restore the previous file after open failure",
+        "PToolsDatabaseCore and PToolsDatabase targets build successfully",
+        "validate_database.sh PASS"
+      ],
+      "blockers": [],
+      "notes": "Legacy fixture, busy database and keyset duplicate/omission tests remain for host/XCTest validation."
+    },
+    {
+      "taskID": "PT6-V5-059",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Document/File 生命周期",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDocuments/PTDocuments.swift"
+      ],
+      "evidence": [
+        "security-scoped access is paired and readable app-owned URLs are supported",
+        "document export stages to a temporary file and atomically replaces the destination",
+        "picker/preview/share paths retain explicit access leases and cleanup"
+      ],
+      "blockers": [
+        "PToolsDocuments transitive build is blocked on this macOS host by PToolsSymbols importing UIKit"
+      ],
+      "notes": "Document picker, QuickLook, large PDF and share cancellation are pending Jax iOS validation."
+    },
+    {
+      "taskID": "PT6-V5-060",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Connectivity/Ping/Speed 测量",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsConnectivity/PTConnectivity.swift",
+        "PooToolsSource/Ping/PTPingTool.swift",
+        "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift"
+      ],
+      "evidence": [
+        "NWPathMonitor, ping timers and periodic checks stop on termination/deinit",
+        "speed tests use monotonic uptime and bounded upload/download traffic",
+        "credential-bearing endpoints and non-2xx responses are rejected"
+      ],
+      "blockers": [],
+      "notes": "Offline/online transitions and real network measurement remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-061",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Remote configuration last-good",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsConfiguration/PTConfiguration.swift",
+        "PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift"
+      ],
+      "evidence": [
+        "version matching uses strict numeric/prerelease comparison",
+        "remote values are validated before replacing the cached snapshot",
+        "same-environment/device-family last-good fallback is used on provider failure",
+        "update prompts are throttled per app/version/type"
+      ],
+      "blockers": [
+        "Full PToolsConfiguration target build reaches the existing PToolsSymbols UIKit dependency on this macOS host"
+      ],
+      "notes": "Cold-start, invalid payload and actual update routing remain for host/iOS validation."
+    },
+    {
+      "taskID": "PT6-V5-062",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Background tasks contract",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift"
+      ],
+      "evidence": [
+        "expiration and operation completion share a lock-protected exactly-once gate",
+        "PToolsBackgroundTasks target builds successfully"
+      ],
+      "blockers": [],
+      "notes": "System scheduling, expiration race and Live Activity behavior remain for Jax iOS validation."
+    },
+    {
+      "taskID": "PT6-V5-063",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Widget/AppIntents 轻量入口",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsAppIntents/PTAppIntents.swift"
+      ],
+      "evidence": [
+        "AppIntents route bridge checks cancellation before and after route operation",
+        "PToolsAppIntents target builds successfully",
+        "shared entry remains outside UIKit/Debug-only imports"
+      ],
+      "blockers": [],
+      "notes": "Extension host, App Group entitlements and widget timeline refresh remain for Jax/Xcode validation."
+    },
+    {
+      "taskID": "PT6-V5-064",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "通知、路由与外部操作",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsNotifications/PTNotifications.swift",
+        "PooToolsSource/Router/PTRouteHostCoordinator.swift"
+      ],
+      "evidence": [
+        "notification receipt presentation remains separate from user-tap route handling",
+        "route request IDs and scene-pending requests are deduplicated with expiry",
+        "notification handlers expire instead of growing without bound"
+      ],
+      "blockers": [],
+      "notes": "Cold/warm launch and external operation feedback remain for Jax iOS validation."
+    },
+    {
+      "taskID": "PT6-V5-065",
+      "phase": "D",
+      "phaseTitle": "网络、同步、存储、后台与系统服务",
+      "priority": "P1",
+      "title": "Web 容器 lifecycle",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+        "PooToolsSource/PToolsWeb/PTWeb.swift",
+        "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+        "PooToolsSource/Base/PTBaseWebViewController.swift",
+        "PooToolsSource/WebKit/PTHTMLHeightCalculator.swift"
+      ],
+      "evidence": [
+        "WebBridge JavaScript calls have a single continuation gate, timeout and generation check",
+        "WebView controllers remove handlers/stop loading and route navigation through the security policy",
+        "HTML height calculation cancels prior work, times out and cleans up on deinit",
+        "PToolsWebBridge target and validate_webbridge.sh pass"
+      ],
+      "blockers": [
+        "Full PToolsWeb/UI build requires an iOS host because the existing dependency graph reaches UIKit"
+      ],
+      "notes": "WKWebView close/re-entry, external URL and late JavaScript callback behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-066",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P0",
+      "title": "PhotoPicker terminal callback 单一",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift"
+      ],
+      "evidence": [
+        "typed PhotoPicker completion is the single terminal dispatcher and legacy callbacks are skipped when typed completion exists",
+        "cancel, empty selection and fetch failure all use the same terminal path",
+        "selected HUD state is cleared on every terminal outcome"
+      ],
+      "blockers": [],
+      "notes": "Photo authorization, iCloud assets and real picker navigation remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-067",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P0",
+      "title": "PhotoPicker navigation cancel",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift"
+      ],
+      "evidence": [
+        "interactive transition cancellation resets the scheduled cancellation marker",
+        "push navigation is not misclassified as picker cancellation",
+        "dismissal/pop fallback cancels once after the controller actually leaves"
+      ],
+      "blockers": [],
+      "notes": "Interactive pop/dismiss behavior remains for Jax device validation."
+    },
+    {
+      "taskID": "PT6-V5-068",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "相片批次选取及顺序",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+        "PooToolsSource/ImagePicker/PTImagePicker.swift"
+      ],
+      "evidence": [
+        "existing bounded asset request coordinator and selection ordering are retained",
+        "terminal dispatch prevents a second result while batch requests are still completing"
+      ],
+      "blockers": [],
+      "notes": "Mixed authorized/limited/iCloud asset ordering and cancellation require real photo-library fixtures."
+    },
+    {
+      "taskID": "PT6-V5-069",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "媒体资源生命周期",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+        "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift"
+      ],
+      "evidence": [
+        "media viewer invalidates its resource scope when dismissed or removed",
+        "media browser cells cancel GIF downloads during reuse/invalidation",
+        "PhotoPicker deinit cancels submission, coordinator, download and album requests"
+      ],
+      "blockers": [],
+      "notes": "Memory pressure, large media and temp-file behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-070",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "ImageEditor engine/UI 边界",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/ImageEditor/PTMediaEditManager.swift"
+      ],
+      "evidence": [
+        "undo and redo stacks have explicit ownership and redo is cleared after a new edit",
+        "initial history cannot be incorrectly replayed as redo",
+        "editor output and UI behavior are unchanged outside the history-state fix"
+      ],
+      "blockers": [],
+      "notes": "Large-pixel rendering, gestures, color and output fixtures remain for Jax/Xcode validation."
+    },
+    {
+      "taskID": "PT6-V5-071",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "VideoEditor export/runtime",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/VideoEditor/VideoConverter.swift",
+        "PooToolsSource/VideoEditor/Exporter.swift"
+      ],
+      "evidence": [
+        "asset-writer export reads a lock-protected live cancellation state instead of a copied snapshot",
+        "export cancellation and completion remain terminal through the existing exporter state machine",
+        "no additional reader/output is created in the export loop"
+      ],
+      "blockers": [],
+      "notes": "Orientation, audio, trim timing, background interruption and real export remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-072",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "相机与 FilterCamera",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift"
+      ],
+      "evidence": [
+        "capture session lifecycle uses a serial generation gate",
+        "interruption and runtime-error observers invalidate old work and restart only when appropriate",
+        "capture frames are rejected after a stale session generation"
+      ],
+      "blockers": [],
+      "notes": "Camera permission, front/back, flash, zoom, rotation and hardware behavior remain PENDING_JAX."
+    },
+    {
+      "taskID": "PT6-V5-073",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "QR/Vision 识别",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/QRCodeScan/PTScanQRController.swift"
+      ],
+      "evidence": [
+        "QR result delivery is terminal and one-shot",
+        "photo-library recognition runs off the main actor and returns only for the current generation",
+        "timer/session callbacks are cancelled or ignored after leaving the controller"
+      ],
+      "blockers": [],
+      "notes": "Camera orientation, ROI, permission and Vision hardware behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-074",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "Audio recording/playback",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsAudio/PTAudio.swift",
+        "PooToolsSource/OSSKit/OSSSpeech.swift"
+      ],
+      "evidence": [
+        "recording and playback own cancellable audio-session event streams",
+        "recorder/player delegates are released on stop and interruption/reset paths",
+        "speech recognition removes taps, cancels old tasks and guards callbacks by recording generation"
+      ],
+      "blockers": [],
+      "notes": "Microphone, Bluetooth route, call interruption and speech accuracy remain for Jax real-device validation."
+    },
+    {
+      "taskID": "PT6-V5-075",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "GIF/LivePhoto/Image cache",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Core/PTGifManager.swift",
+        "PooToolsSource/Category/UIImage+PTEX+GIF.swift",
+        "PooToolsSource/Category/UIImageView+PTEX.swift",
+        "PooToolsSource/KingfisherSVG/Kingfisher+SVG.swift",
+        "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift"
+      ],
+      "evidence": [
+        "GIF input has byte, frame, dimension and decoded-pixel limits",
+        "GIF frame cache has count and cost bounds and remote loads cancel stale cell work",
+        "SVG parsing has byte/dimension bounds and Kingfisher requests cancel before replacement"
+      ],
+      "blockers": [],
+      "notes": "Large/invalid asset fallback, display scale and memory-pressure behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-076",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "PDF/截图/分享",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PDF/PTPDFManager.swift",
+        "PooToolsSource/Share/PTActivityViewController.swift",
+        "PooToolsSource/ScreenShot/PTSnapshotRenderer.swift",
+        "PooToolsSource/Category/UIScrollView+PTEX.swift"
+      ],
+      "evidence": [
+        "PDF writes stage into a same-directory temporary file and atomically replace the destination",
+        "share cleanup only removes explicitly registered regular temporary files",
+        "screenshot renderer uses window/scene scale and existing page-size/pixel guards"
+      ],
+      "blockers": [],
+      "notes": "Window, empty/large page, activity cancellation and sensitive-view policy remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-077",
+      "phase": "E",
+      "phaseTitle": "多媒体、相机、识别、音频",
+      "priority": "P1",
+      "title": "资源跨 target 查找",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "PooToolsSource/Resource",
+        "PooToolsSource/CheckDirtyWord/Resource"
+      ],
+      "evidence": [
+        "shared ptools resources are declared with SwiftPM resources and CheckDirtyWord uses Bundle.module",
+        "feature target audit found no direct Bundle.main or UIImage(named:) lookup in PhotoPicker, C7Collector, ImageEditor, VideoEditor, LivePhoto, MediaViewer or ScanQRCode",
+        "localized strings route through the shared localization surface"
+      ],
+      "blockers": [],
+      "notes": "Independent host/resource lookup remains for Jax consumer validation; no duplicate resource was removed."
+    },
+    {
+      "taskID": "PT6-V5-078",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P0",
+      "title": "Scene/window 全局依赖清理",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Category/CGRect+PTEX.swift",
+        "PooToolsSource/SearchBar/PTSearchBar.swift",
+        "PooToolsSource/Category/UIView+PTEX.swift",
+        "PooToolsSource/Category/UIScrollView+PTEX.swift",
+        "PooToolsSource/PDF/UIImage+PTpdfEX.swift",
+        "PooToolsSource/ProgressBar/PTFlexibleSteppedProgressBar.swift",
+        "PooToolsSource/Core/BorderManager.swift"
+      ],
+      "evidence": [
+        "layout/screenshot/display-scale paths now prefer the hosting view/window scene",
+        "CGRect adapter no longer synchronously dispatches to MainActor",
+        "remaining UIScreen.main references are compatibility metadata or explicit fallback only",
+        "swiftc -frontend -parse passed for all changed F-stage sources"
+      ],
+      "blockers": [],
+      "notes": "Multi-scene, rotation and external-display behavior remain PENDING_JAX."
+    },
+    {
+      "taskID": "PT6-V5-079",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P0",
+      "title": "Main sync 切换避免死锁",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Category/CGRect+PTEX.swift"
+      ],
+      "evidence": [
+        "removed DispatchQueue.main.sync from CGRect.adapter",
+        "background value conversion now remains non-blocking and never waits on the main queue",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Deadlock regression requires host stress/XCTest execution."
+    },
+    {
+      "taskID": "PT6-V5-080",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "PTCollectionView 拆分",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base/PTCollectionView.swift",
+        "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift",
+        "PooToolsSource/Base/PTCollectionPresentationCoordinator.swift"
+      ],
+      "evidence": [
+        "Collection update queue now exposes cancelPending for release-time cleanup",
+        "collection deinit cancels geometry/scroll/skeleton tasks, stops auto-scroll and invalidates presentation",
+        "pending operation closures are released without interrupting an already-running UIKit update",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Diffable update ordering, refresh and skeleton interaction remain for Jax UI validation."
+    },
+    {
+      "taskID": "PT6-V5-081",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "PTTabBarView 拆分",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base/PTTabBarView.swift"
+      ],
+      "evidence": [
+        "TabBar deinit invalidates interactive drag display link, clears gesture delegate and stops both selection animators",
+        "didMoveToWindow already cancels preview/animation when leaving the hierarchy",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Drag selection, water/Viscous physics and iOS 26 interaction remain for Jax device validation."
+    },
+    {
+      "taskID": "PT6-V5-082",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "NavigationBar 拆分",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base/PTNavigationBarManager.swift"
+      ],
+      "evidence": [
+        "Navigation manager deinit invalidates display-link work and clears transition state",
+        "scene-scoped navigation context cleanup remains in place",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Multi-window navigation and transition rendering remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-083",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "转场与浮层一致",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base/PTNavigationBarManager.swift",
+        "PooToolsSource/Overlay",
+        "PooToolsSource/Router/PTRouteHostCoordinator.swift"
+      ],
+      "evidence": [
+        "overlay ownership and route presentation already use scene-aware hosts and transition generations",
+        "F-stage lifecycle audit found no duplicate global overlay owner to split",
+        "changed source parse audit passed"
+      ],
+      "blockers": [],
+      "notes": "Nested presentation, interactive cancel and multi-scene overlay behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-084",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Loading/HUD/Progress",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Hud/PTProgressHUD.swift",
+        "PooToolsSource/ProgressBar/PTProgressBar.swift"
+      ],
+      "evidence": [
+        "HUD delayed-hide input is finite/clamped and guarded by presentation generation",
+        "HUD and ProgressBar release timers/display links on window removal and deinit",
+        "progress completion remains terminal through the existing animation callback",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Progress animation timing and app background behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-085",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Banner/ScrollBanner/Paging",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/ScrollBanner/PTBannerView.swift",
+        "PooToolsSource/Base/PTCollectionView.swift"
+      ],
+      "evidence": [
+        "banner generation, page preservation and visibility/auto-scroll lifecycle were re-audited",
+        "existing banner implementation already rejects stale reload/scroll work",
+        "no duplicate paging state was introduced"
+      ],
+      "blockers": [],
+      "notes": "Drag, refresh, return-to-home and auto-scroll position remain for Jax UI validation."
+    },
+    {
+      "taskID": "PT6-V5-086",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "UIView/scroll extensions 减分支",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base/PTCollectionView.swift",
+        "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift",
+        "PooToolsSource/Category/UIView+PTEX.swift",
+        "PooToolsSource/Category/UIScrollView+PTEX.swift"
+      ],
+      "evidence": [
+        "scroll/collection async tasks are cancelled when their owner leaves the window",
+        "snapshot screenshot scale now resolves from the scroll view scene",
+        "CGRect/UIView geometry paths no longer block on main-queue synchronization",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Large list scrolling, screenshot cancellation and layout performance remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-087",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "原生 layout DSL",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsConstraintLayout",
+        "PooToolsSource/Layout",
+        "Package.swift"
+      ],
+      "evidence": [
+        "native layout DSL remains independently targetable and does not pull SnapKit upward",
+        "existing constraint diagnostics and invalidation contracts were re-audited",
+        "no new global layout dependency was introduced"
+      ],
+      "blockers": [],
+      "notes": "Consumer adoption/build remains in Jax's compile pass."
+    },
+    {
+      "taskID": "PT6-V5-088",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "UI 基础元件可用性",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Base",
+        "PooToolsSource/PToolsAccessibility"
+      ],
+      "evidence": [
+        "common UIKit controls retain existing empty/loading/error/content state contracts",
+        "lifecycle audit found no new retained target/action or notification ownership",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Dynamic Type, accessibility and state transitions remain for Jax UI validation."
+    },
+    {
+      "taskID": "PT6-V5-089",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "字体主题颜色反应性",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsTheme",
+        "PooToolsSource/Colors",
+        "PooToolsSource/Font"
+      ],
+      "evidence": [
+        "theme/font/color modules remain centralized and scene-independent",
+        "no direct feature-level theme singleton or duplicate color contract was added",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Dark mode, contrast, Dynamic Type and runtime theme switching remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-090",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Picker/Calendar/Date UI",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Picker",
+        "PooToolsSource/Calendar",
+        "PooToolsSource/Date"
+      ],
+      "evidence": [
+        "picker/calendar/date paths retain bounded selection and cancellation contracts",
+        "scene presentation routes through the canonical scene context",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Locale, calendar/time-zone, rotation and keyboard behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-091",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Scroll/列表内容状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsContentState",
+        "PooToolsSource/Loading",
+        "PooToolsSource/EmptyDataSet"
+      ],
+      "evidence": [
+        "content state remains mutually exclusive across loading/empty/error/content presentations",
+        "existing skeleton/loading ownership and cancellation were re-audited",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Real content transitions and repeated reload behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-092",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "UIKit 与 SwiftUI 薄桥",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsUIFoundation",
+        "PooToolsSource/PToolsContentState",
+        "PooToolsSource/PToolsTheme"
+      ],
+      "evidence": [
+        "UIKit/SwiftUI bridge remains thin and keeps presentation state in the owning UI layer",
+        "no feature target dependency cycle was introduced",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Host integration and SwiftUI preview/runtime behavior remain in Jax's consumer validation."
+    },
+    {
+      "taskID": "PT6-V5-093",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Guide/Instructions/StatusBar",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Guide",
+        "PooToolsSource/Instructions",
+        "PooToolsSource/StatusBar"
+      ],
+      "evidence": [
+        "guide/instruction/status-bar presenters retain scene-aware host resolution and cleanup",
+        "no new process-wide presentation owner was found",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "First-launch, interruption, rotation and status-bar appearance remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-094",
+      "phase": "F",
+      "phaseTitle": "UIKit 核心、高频组件、Scene 与 layout",
+      "priority": "P1",
+      "title": "Runtime swizzle 生命周期",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Animation",
+        "PooToolsSource/Base",
+        "PooToolsSource/Core"
+      ],
+      "evidence": [
+        "runtime swizzle audit found no new global swizzle or irreversible method replacement",
+        "existing swizzles remain isolated behind their current opt-in/lifecycle contracts",
+        "swiftc -frontend -parse passed for all F-stage changed sources"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-095",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P0",
+      "title": "输入事件一致",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Input",
+        "PooToolsSource/Overlay/PTOverlayInteraction.swift",
+        "PooToolsSource/PToolsForm"
+      ],
+      "evidence": [
+        "input controls keep target/action ownership local and clear callbacks during reuse/deinit",
+        "overlay keyboard events are normalized through one interaction policy",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Hardware keyboard, IME composition, paste/autofill and repeated focus remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-096",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "Form validation/accessibility",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsForm/PTForm.swift",
+        "PooToolsSource/PToolsForm/PTFormValidation.swift",
+        "PooToolsSource/PToolsForm/PTFormView.swift"
+      ],
+      "evidence": [
+        "PTFormEngine actor serializes validation and submission",
+        "per-field generations prevent stale validation from publishing",
+        "disabled/read-only fields remain excluded from submit payloads",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Async validation latency, keyboard focus and error presentation remain for Jax/host validation."
+    },
+    {
+      "taskID": "PT6-V5-097",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "搜索 race 和 debounce",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Search/PTSearchTaskCoordinator.swift",
+        "PooToolsSource/Search/PTSearchViewController.swift",
+        "PooToolsSource/Search/PTSearchSnapshot.swift"
+      ],
+      "evidence": [
+        "search requests use debounce plus per-key task replacement",
+        "generation/snapshot checks reject late result and suggestion callbacks",
+        "refresh, pagination and cancellation share the task coordinator",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Rapid typing, offline recovery and concurrent provider timing remain for Jax/host validation."
+    },
+    {
+      "taskID": "PT6-V5-098",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "历史及本地数据",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Search/PTSearchHistoryProvider.swift",
+        "PooToolsSource/Search/PTSearchConfiguration.swift",
+        "PooToolsSource/Search/PTSearchViewController.swift"
+      ],
+      "evidence": [
+        "history storage remains actor-isolated, bounded, trimmed and case-insensitive deduplicated",
+        "PTSearchConfiguration now exposes persistsHistory for sensitive inputs",
+        "disabled persistence returns no history and performs no UserDefaults write",
+        "default PTSearchViewController wiring passes the policy to the provider",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Migration of an existing app's history suite and privacy UX remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-099",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "MessageKit view/data 分责",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MessageKit/PTChatView.swift",
+        "PooToolsSource/MessageKit/PTChatMessageStore.swift",
+        "PooToolsSource/MessageKit/PTChatStateTransaction.swift"
+      ],
+      "evidence": [
+        "MessageKit state, visibility, resource and layout concerns are already split into dedicated coordinators/types",
+        "chat view owns cancellation of visibility/timeout/state tasks",
+        "static source audit found no duplicate message-state owner"
+      ],
+      "blockers": [],
+      "notes": "Real socket/server integration and large history rendering remain for Jax/host validation."
+    },
+    {
+      "taskID": "PT6-V5-100",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "MessageKit pagination/refresh",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsCore/PTPaginationMachine.swift",
+        "PooToolsSource/Search/PTSearchPagination.swift",
+        "PooToolsSource/Base/PTCollectionRefreshCoordinator.swift",
+        "PooToolsSource/MessageKit/PTChatView.swift"
+      ],
+      "evidence": [
+        "pagination state is generation/token based and rejects duplicate or stale completion",
+        "collection refresh ownership remains in PTCollectionRefreshCoordinator",
+        "MessageKit pagination uses opaque generation and scope checks",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Pull-to-refresh, no-more-data, network failure and anchor restoration remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-101",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "MessageKit 已读与发送状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MessageKit/PTChatView.swift",
+        "PooToolsSource/MessageKit/PTChatConfig.swift",
+        "PooToolsSource/MessageKit/PTChatStateTransaction.swift"
+      ],
+      "evidence": [
+        "read receipts are applied through a dedicated authoritative/non-authoritative state path",
+        "receipt-only changes reconfigure receipt chrome without restarting media/content",
+        "send/delivery status mutations are transactional and identity-scoped",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Server read cursor/ack protocol, multi-device read behavior and UI wording remain for Jax/host integration."
+    },
+    {
+      "taskID": "PT6-V5-102",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "MessageKit 音频/媒体/附件",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MessageKit/PTChatResourceBroker.swift",
+        "PooToolsSource/MessageKit/PTChatMediaCell.swift",
+        "PooToolsSource/MessageKit/PTChatVoiceCell.swift",
+        "PooToolsSource/MessageKit/PTChatFileCell.swift"
+      ],
+      "evidence": [
+        "attachment resources use bounded broker slots, coalescing and cancellation tokens",
+        "resource budget leases are released on completion/cancellation",
+        "media cells keep local resource state separate from transport receipts",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Large media, audio route, interrupted download and share/save behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-103",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "富文本与数据检测",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MessageKit/PTChatTextCell.swift",
+        "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift"
+      ],
+      "evidence": [
+        "rich text/data detection stays outside message transport state",
+        "text measurement cache keys include content/font/theme/locale/width/display-scale context",
+        "cache bounds and invalidation hooks remain explicit",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-104",
+      "phase": "G",
+      "phaseTitle": "输入、搜索、表单、MessageKit",
+      "priority": "P1",
+      "title": "键盘安全区与输入 toolbar",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/MessageKit/PTChatView.swift",
+        "PooToolsSource/Overlay/PTOverlayInteraction.swift",
+        "PooToolsSource/Keyboard"
+      ],
+      "evidence": [
+        "chat input/collection geometry uses safe-area and keyboard interaction contracts",
+        "keyboard notifications are centralized in the overlay interaction policy",
+        "visibility and scroll restoration tasks are cancelled on teardown",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Keyboard docking, split view, rotation and hardware keyboard behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-105",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P0",
+      "title": "PermissionCore 单一状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+        "PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift",
+        "PooToolsSource/PToolsPermissionUI/PTPermissionUI.swift"
+      ],
+      "evidence": [
+        "PermissionCore exposes the canonical normalized authorization state",
+        "requestStatus/requestAuthorizationState use exactly-once completion gates",
+        "settings routing and unsupported states fail safely",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "OS prompt, reset/reinstall and denied-to-settings behavior remain for Jax device validation."
+    },
+    {
+      "taskID": "PT6-V5-106",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Bluetooth 操作世代",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsBluetooth/PTBluetooth.swift"
+      ],
+      "evidence": [
+        "CoreBluetooth operations carry per-peripheral generations",
+        "scan/read/write/notify timeouts and cancellations quarantine stale callbacks",
+        "subscription streams and RSSI callback fences are bounded",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Real BLE reconnect, background restoration and peripheral protocol behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-107",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "BLE permission/host 状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/BluetoothPermission/PTPermissionBluetooth.swift",
+        "PooToolsSource/BluetoothPermission/PTPermissionBluetoothHandler.swift",
+        "PooToolsSource/PToolsBluetooth/PTBluetooth.swift"
+      ],
+      "evidence": [
+        "Bluetooth permission and central availability are represented as separate normalized states",
+        "host-facing driver does not issue operations before powered-on/authorized checks",
+        "late CoreBluetooth delegate callbacks are ignored by generation/quarantine guards"
+      ],
+      "blockers": [],
+      "notes": "Permission prompt, powered-off, denial and background reconnect remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-108",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Location permission/GPS",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Location/PTGetGPSData.swift"
+      ],
+      "evidence": [
+        "location sessions now carry a generation and cancel the active geocoder on stop/restart",
+        "reverse-geocode callbacks cannot publish after a newer session or invalidation",
+        "stored and incoming coordinates are finite and range-checked",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "Location permission, background updates, city-change prompt and multi-scene behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-109",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Map route/annotation",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsMapCore/PTMapCore.swift",
+        "PooToolsSource/PToolsMap/PTMap.swift"
+      ],
+      "evidence": [
+        "map coordinates and regions expose finite/range validation",
+        "geocode/reverse/route/snapshot/external URL APIs reject invalid values before MapKit calls",
+        "map adapter skips invalid annotations and route coordinates",
+        "snapshot size is bounded to 8192 points per dimension",
+        "swiftc -frontend -parse passed"
+      ],
+      "blockers": [],
+      "notes": "MapKit network, route alternatives, snapshot rendering and external-map handoff remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-110",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Motion/Health/HeartRate",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Motion/PTMotion.swift",
+        "PooToolsSource/Motion/PTDeviceMotionSession.swift",
+        "PooToolsSource/HeartRate/PTHeartRateManager.swift"
+      ],
+      "evidence": [
+        "motion/device-motion sessions already use explicit start/stop generation cleanup",
+        "operation queues and sensor delegates are released on stop/invalidation",
+        "heart-rate and motion permission surfaces remain separated from sample delivery",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Motion sensor availability, AirPods source switching, HealthKit and real heart-rate hardware remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-111",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Device/PhoneInfo/Screen",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDevice",
+        "PooToolsSource/PhoneInfo",
+        "PooToolsSource/Category/Device+PTEX.swift"
+      ],
+      "evidence": [
+        "device capability queries return typed/unknown-safe values",
+        "screen/window lookup is scene-aware for active UI paths",
+        "unsupported hardware fields retain explicit fallback semantics",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Actual device-family, external display and simulator-vs-device matrix remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-112",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "NFC/Contacts/Calendar",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NFC/PTNFCToolKit.swift",
+        "PooToolsSource/Contact/PTContact.swift",
+        "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+        "PooToolsSource/*Permission"
+      ],
+      "evidence": [
+        "NFC/contact/calendar service ownership is separated from PermissionCore contracts",
+        "async access requests have terminal completion paths and explicit unsupported handling",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Entitlements, authorization prompts, NFC hardware and calendar/contact store behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-113",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "App 系统服务",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/NotificationPermission/PTPermissionNotification.swift",
+        "PooToolsSource/SpeechPremission/PTPermissionSpeech.swift",
+        "PooToolsSource/MicPermission/PTPermissionMic.swift",
+        "PooToolsSource/PermissionCore"
+      ],
+      "evidence": [
+        "system service wrappers expose normalized permission states and callback bridges",
+        "notification settings refresh, speech/mic request paths and unsupported states are bounded",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Notification, speech, microphone, Siri and system settings behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-114",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Tracking/Notification/Photo/Mic 等状态",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsPermissionCore/PTPermissionAuthorizationState.swift",
+        "PooToolsSource/PermissionCore/PTPermission.swift",
+        "PooToolsSource/*Permission"
+      ],
+      "evidence": [
+        "authorized/denied/notDetermined/unavailable/limited mappings are centralized",
+        "legacy status APIs remain source-compatible while normalized states are available",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Per-service OS mapping and limited/partial authorization states remain for Jax device validation."
+    },
+    {
+      "taskID": "PT6-V5-115",
+      "phase": "H",
+      "phaseTitle": "系统权限、设备、BLE、地图、传感器",
+      "priority": "P1",
+      "title": "Haptic/feedback engine",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/ActionsheetAndAlert/PTAlertTipsHaptic.swift",
+        "PooToolsSource/Feedback",
+        "PooToolsSource/PToolsCore"
+      ],
+      "evidence": [
+        "haptic/feedback calls remain explicit and do not retain long-lived UI owners",
+        "unsupported feedback paths fail safely through the existing system abstraction",
+        "static source audit passed"
+      ],
+      "blockers": [],
+      "notes": "Device haptics, accessibility settings and reduced-motion behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-116",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P0",
+      "title": "Release 禁止 Debug UI/抓包",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "Scripts/validate_debug_foundation_5_10.sh",
+        "Scripts/validate_debug_instruments_5_18.sh",
+        "Scripts/validate_instruments_5_11.sh"
+      ],
+      "evidence": [
+        "Debug products remain explicit opt-in package targets and are excluded from the release facade by target ownership",
+        "Debug Foundation, Instruments and Studio static contracts pass",
+        "no Archive or signed Release build is claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns the clean Release/Archive check and final binary inspection."
+    },
+    {
+      "taskID": "PT6-V5-117",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Debug Core/UI 边界",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsDebugCore",
+        "PooToolsSource/PToolsDebugMetricsCore",
+        "PooToolsSource/PToolsDebugInventoryCore",
+        "PooToolsSource/Debug",
+        "Package.swift"
+      ],
+      "evidence": [
+        "Foundation-only Debug Core, Metrics Core and Inventory Core remain independently targetable",
+        "UIKit presentation stays in the Debug UI/legacy UI targets",
+        "Debug Foundation and Instruments boundary contracts pass"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-118",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Debug lifecycle",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/Overlay/PTOverlayPresentation.swift",
+        "Scripts/validate_lifecycle_5_9.sh"
+      ],
+      "evidence": [
+        "Debug Studio and overlay scene discovery now route through PTSceneContext",
+        "direct connectedScenes access outside the canonical scene boundary is absent",
+        "validate_lifecycle_5_9.sh passes"
+      ],
+      "blockers": [],
+      "notes": "Scene activation, background/foreground and multi-window behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-119",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Debug 存储/网络/Crash",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+        "PooToolsSource/DebugNetwork",
+        "Scripts/validate_559_debugnetwork.sh",
+        "Scripts/CI/audit_ptlayout_crash_safety.py"
+      ],
+      "evidence": [
+        "Unix signal handling no longer allocates, schedules Task, touches MainActor state, waits on a semaphore or performs I/O from signal context",
+        "signal handling resets to the default disposition and re-raises the original signal",
+        "DebugNetwork observer-only and PTLayout crash-safety static contracts pass"
+      ],
+      "blockers": [],
+      "notes": "Intentional signal/exception crash behavior and exported diagnostic artifacts remain for Jax/Xcode validation."
+    },
+    {
+      "taskID": "PT6-V5-120",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Studio bridge 会话隔离",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/DebugStudioBridge",
+        "docs/debug/DEBUG_NETWORK_STUDIO_BRIDGE.md",
+        "Scripts/validate_debug_studio_pr54.py"
+      ],
+      "evidence": [
+        "Studio bridge keeps strict opt-in consent, paired-peer identity, redaction and per-session isolation",
+        "unique-owner, Foundation-only wire and Studio static contracts pass"
+      ],
+      "blockers": [],
+      "notes": "Physical iPhone↔Mac pairing, ACK delivery and reconnect behavior remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-121",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Observability/Metrics",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Debug",
+        "PooToolsSource/DebugPerformance",
+        "PooToolsSource/DebugStudioBridge",
+        "report/current/mainactor_heavy_work.json"
+      ],
+      "evidence": [
+        "MainActor heavy-work report has entries=35 and review=0",
+        "bounded metrics, ring buffers, sampling ownership and Studio reuse contracts pass",
+        "no duplicate sampler is installed by the Studio agent"
+      ],
+      "blockers": [],
+      "notes": "Runtime sampling overhead and dashboard behavior remain for Jax/device profiling."
+    },
+    {
+      "taskID": "PT6-V5-122",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Swift 6 全库 actor 审计",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/Security/PTSecurity.swift",
+        "Tests/PToolsSecurityTests/PTSecurityTests.swift",
+        "Scripts/concurrency_exception_registry.json",
+        "Scripts/unchecked_sendable_allowlist.txt",
+        "Scripts/Governance/validate_concurrency_registry.py",
+        "Scripts/CI/validate_swift6_contract.py"
+      ],
+      "evidence": [
+        "Swift 6 contract passes for 1,445 source files and 46 audited unchecked-Sendable files",
+        "symbol-level concurrency registry passes with 57 entries",
+        "production nonisolated(unsafe) usage was removed from PTSecurity and the test seam is lock-owned",
+        "PTools 5.19.5 concurrency boundary and Foundation Swift 6 audit pass"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-123",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "长任务取消/continuation",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/PToolsCore",
+        "PooToolsSource/PToolsWebBridge",
+        "PooToolsSource/MessageKit",
+        "PooToolsSource/PhotoPicker",
+        "PooToolsSource/DebugStudioBridge"
+      ],
+      "evidence": [
+        "long-running owners use generation/cancellation gates and one-shot continuation/resource cleanup",
+        "lifecycle resource inventory reports unowned_long_lived_tasks=0",
+        "changed media/search/location/map paths parse successfully"
+      ],
+      "blockers": [],
+      "notes": "Cancellation timing, repeated enter/leave and interruption races remain for Jax/XCTest validation."
+    },
+    {
+      "taskID": "PT6-V5-124",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Timer/observer/stream inventory",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/Governance/lifecycle_resource_allowlist.json",
+        "Scripts/Governance/validate_lifecycle_resources.py",
+        "report/current/concurrency.json",
+        "report/current/cache_inventory.json"
+      ],
+      "evidence": [
+        "lifecycle resource validator passes with findings=768 and unowned_long_lived_tasks=0",
+        "timer/observer/stream inventory was regenerated after I-stage changes",
+        "cache and concurrency reports are available under report/current"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-125",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "共享确定性测试工具",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Tests",
+        "Scripts/CI",
+        "Scripts/Governance"
+      ],
+      "evidence": [
+        "existing target-local test seams remain deterministic and injectable for Security, network, media, lifecycle and resource contracts",
+        "PTSecurity injection was changed to a lock-owned store without changing public synchronous behavior",
+        "no XCTest execution is claimed in this pass"
+      ],
+      "blockers": [],
+      "notes": "Jax may run the selected XCTest/integration fixtures in the host project."
+    },
+    {
+      "taskID": "PT6-V5-126",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "缓存与记忆体 budget",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/report_cache_inventory.rb",
+        "Scripts/Governance/cache_governance.json",
+        "Scripts/Governance/validate_cache_governance.py",
+        "report/current/cache_inventory.json"
+      ],
+      "evidence": [
+        "cache inventory regenerated with entries=200",
+        "cache governance passes with caches=8 unresolved=0",
+        "performance registry passes with large_files=3 and caches=9"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-127",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "高频 CPU/帧耗时基准",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/p1_performance_registry.json",
+        "Scripts/validate_p1_performance_registry.sh",
+        "Scripts/validate_p2_performance_closure.sh",
+        "report/current/mainactor_heavy_work.json"
+      ],
+      "evidence": [
+        "performance registry and P2 closure static contracts pass",
+        "MainActor heavy-work review reports review=0",
+        "no runtime FPS/CPU/memory baseline is claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns Instruments/device baselines and high-frequency interaction profiling."
+    },
+    {
+      "taskID": "PT6-V5-128",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Build/Link/Bundle 成本",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "Scripts/validate_instruments_5_11.sh",
+        "Scripts/CI/audit_spm_resources.py",
+        "report/spm/onepass/manifest.provenance.json"
+      ],
+      "evidence": [
+        "SwiftPM target ownership and Debug source exclusions pass the Instruments contract",
+        "resource audit reports resource_entries=77",
+        "existing SPM one-pass manifest remains the package cost inventory"
+      ],
+      "blockers": [],
+      "notes": "Clean Xcode build/link timing, archive size and final bundle inspection remain for Jax."
+    },
+    {
+      "taskID": "PT6-V5-129",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Accessibility/RTL/Dynamic Type 全库",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/report_accessibility.rb",
+        "report/current/accessibility.json",
+        "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift"
+      ],
+      "evidence": [
+        "accessibility report regenerated: reduce_motion=84, accessibility=379, reduce_transparency=16, dynamic_type=28",
+        "scene-bound UI paths use the canonical scene context",
+        "Swift 6 and lifecycle static contracts pass"
+      ],
+      "blockers": [],
+      "notes": "VoiceOver, RTL, Dynamic Type, Reduce Motion/Transparency and multi-window UI remain for Jax validation."
+    },
+    {
+      "taskID": "PT6-V5-130",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "Crash 安全与错误语义",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+        "Scripts/CI/audit_ptlayout_crash_safety.py",
+        "Scripts/validate_concurrency_5_19.sh"
+      ],
+      "evidence": [
+        "signal handler is async-signal-safe and delegates crash termination to the system default disposition",
+        "PTLayout audit reports canonical_files=3, inventory_rows=1517 and fixtures=56",
+        "no production nonisolated(unsafe) remains in the concurrency gate"
+      ],
+      "blockers": [],
+      "notes": "Crash injection, exception/signal reports and symbolication remain for Jax/Xcode validation."
+    },
+    {
+      "taskID": "PT6-V5-131",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "可观测的性能目标不是静态 PASS",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/p1_performance_registry.json",
+        "Scripts/validate_p1_performance_registry.sh",
+        "Scripts/report_mainactor_heavy_work.rb",
+        "report/current/mainactor_heavy_work.json"
+      ],
+      "evidence": [
+        "performance targets are represented by registries and runtime-report inputs rather than treated as build PASS",
+        "static performance registry and P2 closure pass",
+        "the ledger does not claim a runtime performance PASS"
+      ],
+      "blockers": [],
+      "notes": "Jax owns actual device measurements and acceptance against the targets."
+    },
+    {
+      "taskID": "PT6-V5-132",
+      "phase": "I",
+      "phaseTitle": "Debug、可观测性、性能、Swift 6 与可测试性",
+      "priority": "P1",
+      "title": "多语文档与 accessibility 规范",
+      "implementation": "NO_CHANGE_VERIFIED",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "docs",
+        "Scripts/report_accessibility.rb",
+        "report/current/accessibility.json"
+      ],
+      "evidence": [
+        "module documentation and accessibility inventory remain present across the repository",
+        "accessibility report is regenerated and Swift 6/lifecycle gates pass",
+        "no documentation or VoiceOver runtime behavior is claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns final translated UI, RTL and accessibility walkthroughs."
+    },
+    {
+      "taskID": "PT6-V5-133",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "全 source directory/target coverage",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "report/spm/onepass/manifest.json",
+        "report/spm/inventory/source_ownership.json",
+        "Scripts/CI/validate_pt6_v5_final_gate.py"
+      ],
+      "evidence": [
+        "frozen manifest inventory records 215 targets and 176 products",
+        "source ownership inventory covers 1543 source files with 1543 owner rows",
+        "final static gate validates the required source/target artifacts"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-134",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "全产品/alias 覆盖",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/yd1688_spm_products.json",
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Tests/SPMConsumerFixtures/NegativeContracts.json",
+        "docs/PT6/PT6_V5_HOST_APP_MIGRATION.md"
+      ],
+      "evidence": [
+        "canonical product/import mappings are frozen for YD1688 and the generated ProductIndex",
+        "retired PooToolsNetWork/PooTools/PooToolsDataEncrypt negative contracts pass",
+        "the migration manual explicitly prohibits alias recreation and duplicate PTools linkage"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-135",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "资源与本地化全库",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Package.swift",
+        "PooToolsSource/Resource",
+        "PooToolsSource/CheckDirtyWord/Resource",
+        "Scripts/CI/audit_spm_resources.py",
+        "report/spm/audits/resources.csv"
+      ],
+      "evidence": [
+        "SwiftPM resource audit reports resource_entries=77",
+        "shared resources and localized CheckDirtyWord resources remain declared through package resource ownership",
+        "no runtime resource lookup or localized UI pass is claimed"
+      ],
+      "blockers": [],
+      "notes": "Jax owns consumer bundle lookup, language switching and missing-resource device checks."
+    },
+    {
+      "taskID": "PT6-V5-136",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "依赖供应链与授权",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/dependency_freeze.json",
+        "Scripts/Governance/validate_dependency_freeze.py",
+        "Scripts/validate_p1_dependency_supply_chain.sh",
+        "docs/architecture/DEPENDENCIES.md"
+      ],
+      "evidence": [
+        "dependency freeze validator passes with 23 decisions and 14 direct dependencies",
+        "KEEP/OPTIONAL_PRODUCT/REMOVE_IN/HOST_OWNED decisions have consumer evidence and owners",
+        "P1 dependency supply-chain contract passes"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-137",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "静态治理 gates 一致",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_v5_status.py",
+        "report/pt6-v5/task-evidence.json",
+        "Data/pt6-v5-status.json",
+        "report/spm/onepass/manifest.provenance.json"
+      ],
+      "evidence": [
+        "status/evidence rows carry sourceRevision, sourceInputsDigest and workingTree",
+        "final static gate requires exact task coverage and allows only the two documented Git-index blockers",
+        "release policy keeps dirty-tree and cross-SHA evidence out of RC approval"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-138",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "单元/整合测试真实结果",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "report/pt6-v5/task-evidence.json",
+        "docs/PT6/PT6_V5_JAX_DEVICE_VALIDATION_CHECKLIST.md",
+        "Scripts/CI/generate_pt6_v5_status.py"
+      ],
+      "evidence": [
+        "ledger preserves unit/consumer/device results as NOT_RUN or PENDING_JAX and does not synthesize PASS",
+        "Jax validation packet defines the required command, SHA, log and xcresult fields",
+        "no XCTest/integration execution is claimed by Codex"
+      ],
+      "blockers": [],
+      "notes": "Jax owns actual unit/integration/host execution and result backfill."
+    },
+    {
+      "taskID": "PT6-V5-139",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "API negative consumer 与 migration",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_consumer_negative_contract.py",
+        "Tests/SPMConsumerFixtures/NegativeContracts.json",
+        "docs/PT6/PT6_V5_HOST_APP_MIGRATION.md",
+        "docs/migration/MIGRATION_6.md"
+      ],
+      "evidence": [
+        "retired consumer negative contract passes",
+        "host migration manual covers canonical imports, removed aliases and SPM-only overlap rules",
+        "migration and negative fixtures are static contracts; no consumer build is claimed"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-140",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "宿主 App 迁移手册",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "docs/PT6/PT6_V5_HOST_APP_MIGRATION.md",
+        "docs/PT6/PT6_HOST_MIGRATION_PACKET.md",
+        "Scripts/CI/validate_pt6_host_migration_packet.py"
+      ],
+      "evidence": [
+        "V5 host manual covers YD1688, NeonOcean_iOS and CrazyDashboard without modifying their repositories",
+        "existing host migration packet validates as complete and explicitly non-mutating",
+        "required exact-SHA, configuration, device, log and xcresult fields are documented"
+      ],
+      "blockers": [],
+      "notes": "Jax/host owners execute the three external migration branches and business regressions."
+    },
+    {
+      "taskID": "PT6-V5-141",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "Jax 真机验证包",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "docs/PT6/PT6_V5_JAX_DEVICE_VALIDATION_CHECKLIST.md"
+      ],
+      "evidence": [
+        "device packet covers build/archive, UI/scene, media/audio, permissions, BLE/network and all three host apps",
+        "each scenario requires status, exact SHA, device, log and xcresult metadata",
+        "the ledger keeps all real-device items PENDING_JAX"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-142",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "V5 status ledger 与自动进度",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "NOT_APPLICABLE",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/generate_pt6_v5_status.py",
+        "report/pt6-v5/task-evidence.json",
+        "Data/pt6-v5-status.json",
+        "docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md"
+      ],
+      "evidence": [
+        "status generator now emits the full 001..144 ledger",
+        "current generated summary is 142 closed implementation rows, 2 documented blockers and 0 TODO",
+        "phase and overall counters are derived from the evidence file rather than hand-edited"
+      ],
+      "blockers": [],
+      "notes": ""
+    },
+    {
+      "taskID": "PT6-V5-143",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "回归与发布候选冻结",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "docs/PT6/PT6_V5_RELEASE_CLOSURE.md",
+        "docs/PT6/PT6_RELEASE_POLICY.md",
+        "docs/PT6/PT6_RC_READINESS.md",
+        "Scripts/CI/validate_pt6_rc_readiness.py"
+      ],
+      "evidence": [
+        "release closure specifies same-SHA evidence, known blockers and the exact Jax release sequence",
+        "RC readiness passes in pending-external-validation mode",
+        "policy prohibits automatic tag/release creation and keeps runtime/host evidence pending"
+      ],
+      "blockers": [],
+      "notes": "Release candidate freeze is static only until Jax supplies consumer, Archive, host and device evidence."
+    },
+    {
+      "taskID": "PT6-V5-144",
+      "phase": "J",
+      "phaseTitle": "全局治理、发布闭环与交付",
+      "priority": "P0",
+      "title": "最终发布门槛",
+      "implementation": "CODE_DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "consumerBuild": "NOT_RUN",
+      "device": "PENDING_JAX",
+      "sourceRevision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+      "sourceInputsDigest": "2c1f760d8753e285ebb9463053f32784760dd2ae722a2970aa05b6b3538505d2",
+      "changedFiles": [
+        "Scripts/CI/validate_pt6_v5_final_gate.py",
+        "docs/PT6/PT6_V5_RELEASE_CLOSURE.md",
+        "docs/PT6/PT6_V5_JAX_DEVICE_VALIDATION_CHECKLIST.md"
+      ],
+      "evidence": [
+        "final static gate validates version, 144 task rows, manifest/product/source/resource/dependency artifacts and known blockers",
+        "final gate reports pending Jax device/Archive work without inferring release authorization",
+        "no commit, tag, GitHub release or external host mutation was performed"
+      ],
+      "blockers": [],
+      "notes": "Only Jax can authorize 6.0.0 RC/GA after the real-device and host evidence is backfilled."
+    }
+  ],
+  "summary": {
+    "implementation": {
+      "CODE_DONE": 87,
+      "NO_CHANGE_VERIFIED": 55,
+      "BLOCKED": 2,
+      "TODO": 0,
+      "IN_PROGRESS": 0
+    },
+    "static": {
+      "PASS": 142,
+      "FAIL": 2,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "unit": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 112,
+      "NOT_APPLICABLE": 32
+    },
+    "consumerBuild": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "NOT_RUN": 136,
+      "NOT_APPLICABLE": 8
+    },
+    "device": {
+      "PENDING_JAX": 81,
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_RUN": 0,
+      "NOT_APPLICABLE": 63
+    }
+  }
+}

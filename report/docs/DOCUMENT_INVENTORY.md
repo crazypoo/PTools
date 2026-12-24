@@ -1,11 +1,11 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/docs/audit_docs.py
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Generated at: 2026-12-23T18:00:13+08:00 -->
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T10:25:41+08:00 -->
 # Document Inventory
 
 - Version: `6.0.0`
-- Records: `1150`
+- Records: `1163`
 
 | path | documentType | language | status | action |
 | --- | --- | --- | --- | --- |
@@ -50,12 +50,16 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | docs/PT6/PT6_HOST_MIGRATION_PACKET.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_P0_001_040_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_P0_SECURITY_CONTRACT.md | REFERENCE | en | ACTIVE | KEEP |
+| docs/PT6/PT6_P1_001_060_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_P1_ARCHITECTURE_COMPARISON.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md | REFERENCE | en | ACTIVE | KEEP |
 | docs/PT6/PT6_PRIVACY_SECURITY_EVIDENCE.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RC_READINESS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_RELEASE_POLICY.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SPM_PRODUCT_IMPORT_MATRIX_6.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_SWIFT6_CONCURRENCY_MATRIX.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/PT6/PT6_V3_001_060_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
+| docs/PT6/PT6_V5_001_144_IMPLEMENTATION_STATUS.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/README.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/actionsheet/PTACTION_SHEET_OVERLAY_INTEGRATION.md | REFERENCE | zh-Hans | ACTIVE | KEEP |
 | docs/architecture/ARCHITECTURE.md | ARCHITECTURE | zh-Hans | ACTIVE | KEEP |
@@ -844,6 +848,12 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | docs/modules/ptools-model/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-model/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-model/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
+| docs/modules/ptools-network-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
+| docs/modules/ptools-network-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
+| docs/modules/ptools-network-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
+| docs/modules/ptools-network-legacy-adapters/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
+| docs/modules/ptools-network-legacy-adapters/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
+| docs/modules/ptools-network-legacy-adapters/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-network-model-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
@@ -874,6 +884,9 @@ Generated at: 2026-12-23T18:00:13+08:00 -->
 | docs/modules/ptools-route-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-route-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-route-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
+| docs/modules/ptools-security-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
+| docs/modules/ptools-security-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
+| docs/modules/ptools-security-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |
 | docs/modules/ptools-simulation-core/README.en.md | MODULE_GUIDE | en | ACTIVE | KEEP |
 | docs/modules/ptools-simulation-core/README.es.md | MODULE_GUIDE | es | ACTIVE | KEEP |
 | docs/modules/ptools-simulation-core/README.zh-Hans.md | MODULE_GUIDE | zh-Hans | ACTIVE | KEEP |

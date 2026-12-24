@@ -69,7 +69,27 @@ public extension UIImage {
     /// - Parameter data: The actual gif data
     /// - Parameter levelOfIntegrity: 0 to 1, 1 meaning no frame skipping
     @MainActor func setGifFromData(_ data: Data, levelOfIntegrity: PTGifLevelOfIntegrity) throws {
+        // Decode only resources that fit the bounded animation budget. This
+        // keeps malformed or decompression-bomb GIFs from allocating an
+        // unbounded frame set on the main actor.
+        let maximumInputBytes = 32 * 1024 * 1024
+        let maximumFrameCount = 1_000
+        let maximumDimension = 8_192
+        let maximumDecodedPixels = 64_000_000
+        guard data.count <= maximumInputBytes else { throw PTGifParseError.resourceTooLarge }
         guard let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else { return }
+        let frameCount = CGImageSourceGetCount(imageSource)
+        guard frameCount > 0, frameCount <= maximumFrameCount else {
+            throw frameCount == 0 ? PTGifParseError.noImages : PTGifParseError.resourceTooLarge
+        }
+        guard let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int,
+              width > 0, height > 0,
+              width <= maximumDimension, height <= maximumDimension,
+              Int64(width) * Int64(height) * Int64(frameCount) <= Int64(maximumDecodedPixels) else {
+            throw PTGifParseError.invalidDimensions
+        }
         self.imageSource = imageSource
         imageData = data
         

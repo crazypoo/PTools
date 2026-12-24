@@ -40,4 +40,27 @@ final class PTHTTPParserTests: XCTestCase {
         var parser = PTHTTPParser()
         XCTAssertThrowsError(try parser.append(Data("POST / HTTP/1.1\r\nContent-Length: 1\r\nContent-Length: 1\r\n\r\na".utf8)))
     }
+
+    func testHeaderTimeoutStateSwitchesToIdleTimeoutWhileReadingBody() throws {
+        var parser = PTHTTPParser()
+        XCTAssertTrue(parser.isAwaitingHeaders)
+        XCTAssertTrue(try parser.append(Data("POST / HTTP/1.1\r\nContent-Length: 4\r\n\r\nhe".utf8)).isEmpty)
+        XCTAssertFalse(parser.isAwaitingHeaders)
+
+        _ = try parser.append(Data("llo".utf8))
+        XCTAssertTrue(parser.isAwaitingHeaders)
+    }
+
+    func testConflictStatusHasStableReasonPhrase() {
+        XCTAssertEqual(PTHTTPStatus.conflict.rawValue, 409)
+        XCTAssertEqual(PTHTTPStatus.conflict.reasonPhrase, "Conflict")
+    }
+
+    func testTrailerCountIsBounded() {
+        var parser = PTHTTPParser(limits: PTHTTPParserLimits(maximumTrailerCount: 1))
+        let request = "POST / HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n0\r\nX-One: 1\r\nX-Two: 2\r\n\r\n"
+        XCTAssertThrowsError(try parser.append(Data(request.utf8))) { error in
+            XCTAssertEqual((error as? PTHTTPParserError)?.status, .requestHeaderFieldsTooLarge)
+        }
+    }
 }

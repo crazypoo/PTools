@@ -1,20 +1,16 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/validate_dependency_direction.sh
-Generated at: 2026-12-23T14:38:37Z
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T04:12:45Z
 -->
 
 # Dependency Direction Gate
 
 - Status: `pass_with_legacy_allowlist`
-- Internal edges: `293`
+- Internal edges: `295`
 - Temporary allowlisted edges: `0`
 - Unallowlisted violations: `0`
 

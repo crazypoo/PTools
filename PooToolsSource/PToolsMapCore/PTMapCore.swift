@@ -10,6 +10,12 @@ public struct PTMapCoordinate: Codable, Hashable, Sendable {
     public init(latitude: Double, longitude: Double) {
         self.latitude = latitude; self.longitude = longitude
     }
+
+    public var isValid: Bool {
+        latitude.isFinite && longitude.isFinite
+            && (-90.0...90.0).contains(latitude)
+            && (-180.0...180.0).contains(longitude)
+    }
 }
 
 public struct PTMapRegion: Codable, Hashable, Sendable {
@@ -18,6 +24,12 @@ public struct PTMapRegion: Codable, Hashable, Sendable {
     public let longitudeDelta: Double
     public init(center: PTMapCoordinate, latitudeDelta: Double = 0.05, longitudeDelta: Double = 0.05) {
         self.center = center; self.latitudeDelta = latitudeDelta; self.longitudeDelta = longitudeDelta
+    }
+
+    public var isValid: Bool {
+        center.isValid && latitudeDelta.isFinite && longitudeDelta.isFinite
+            && latitudeDelta > 0 && latitudeDelta <= 180
+            && longitudeDelta > 0 && longitudeDelta <= 360
     }
 }
 

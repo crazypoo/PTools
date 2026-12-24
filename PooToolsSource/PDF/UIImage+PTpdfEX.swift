@@ -10,6 +10,7 @@ import UIKit
 import Foundation
 #if canImport(PToolsCore)
 import PToolsCore
+import ptools
 #endif
 
 // MARK: - UIImage+PDF
@@ -93,7 +94,8 @@ extension UIImage {
         // 2. 检查磁盘缓存
         if pdfCacheOnDisk, FileManager.default.fileExists(atPath: imageUrl.path), let image = UIImage(contentsOfFile: imageUrl.path), let cgImage = image.cgImage {
             // 确保从磁盘读取的图片也进入内存缓存，提升下次访问速度
-            let finalImage = UIImage(cgImage: cgImage, scale: UIScreen.main.scale, orientation: .up)
+            let displayScale = max(PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+            let finalImage = UIImage(cgImage: cgImage, scale: displayScale, orientation: .up)
             if pdfCacheInMemory { cacheImageInMemory(finalImage, url: url, size: targetSize, pageNumber: pageNumber) }
             return finalImage
         }
@@ -115,7 +117,8 @@ extension UIImage {
         }
         
         guard let imageData = imageFromContext.pngData(), let cgImage = imageFromContext.cgImage else { return nil }
-        let finalImage = UIImage(cgImage: cgImage, scale: UIScreen.main.scale, orientation: .up)
+        let displayScale = max(PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        let finalImage = UIImage(cgImage: cgImage, scale: displayScale, orientation: .up)
         
         // 4. 保存缓存
         if pdfCacheOnDisk   { cacheOnDisk(data: imageData, url: imageUrl) }

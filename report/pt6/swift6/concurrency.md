@@ -3,8 +3,8 @@ AUTO-GENERATED FILE.
 DO NOT EDIT MANUALLY.
 
 Generator: Scripts/report_concurrency.rb
-Source revision: 63f24173345af643b517515ba15ceb6bf874c8b5
-Generated at: 2026-12-22T15:06:16Z
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T05:51:24Z
 -->
 
 # PTools 当前 Swift 6 并发扫描
@@ -14,8 +14,8 @@ Generated at: 2026-12-22T15:06:16Z
 | 规则 | 数量 |
 | --- | ---: |
 | main_queue_async | 24 |
-| task_detached | 41 |
-| unchecked_sendable | 55 |
+| task_detached | 42 |
+| unchecked_sendable | 61 |
 
 ## 约束
 

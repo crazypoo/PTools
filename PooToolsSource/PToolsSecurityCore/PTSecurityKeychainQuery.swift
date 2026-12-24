@@ -35,16 +35,47 @@ public enum PTSecurityKeychainStatus: Sendable, Equatable {
     case osStatus(Int32)
 }
 
+// English: Serialize every Keychain facade through one process-wide critical
+// section. The system Keychain is shared by PTSecurity, PTKeychainService and
+// other adapters, so per-facade locks do not prevent cross-facade races.
+// Español: Serializa todas las fachadas de Keychain mediante una única sección
+// crítica de proceso. Las cerraduras por fachada no evitan carreras cruzadas.
+// 中文：所有 Keychain 门面共享进程级临界区，避免不同门面各自加锁仍发生竞态。
+public final class PTSecurityKeychainEngine: @unchecked Sendable {
+    public static let shared = PTSecurityKeychainEngine()
+
+    private let lock = NSLock()
+
+    public init() {}
+
+    public func withExclusiveAccess<T>(_ operation: () throws -> T) rethrows -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return try operation()
+    }
+}
+
 public enum PTSecurityKeychainQueryBuilder {
     /// Validates only constraints that can be proven locally. Access-group ownership
     /// remains an entitlement responsibility of the host application.
     public static func isValid(_ spec: PTSecurityKeychainQuerySpec,
                                requiresBiometry: Bool = false,
                                passcodeProtectedAccessibility: Bool = false) -> Bool {
+        isValid(spec,
+                requiresBiometry: requiresBiometry,
+                passcodeProtectedAccessibility: passcodeProtectedAccessibility,
+                isDeviceOnlyAccessibility: false)
+    }
+
+    public static func isValid(_ spec: PTSecurityKeychainQuerySpec,
+                               requiresBiometry: Bool,
+                               passcodeProtectedAccessibility: Bool,
+                               isDeviceOnlyAccessibility: Bool) -> Bool {
         guard !spec.service.isEmpty, !spec.account.isEmpty else { return false }
         if let accessGroup = spec.accessGroup, accessGroup.isEmpty { return false }
         guard !(requiresBiometry && spec.synchronizable) else { return false }
         guard !(passcodeProtectedAccessibility && spec.synchronizable) else { return false }
+        guard !(isDeviceOnlyAccessibility && spec.synchronizable) else { return false }
         return true
     }
 

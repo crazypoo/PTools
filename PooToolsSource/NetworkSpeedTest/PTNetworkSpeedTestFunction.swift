@@ -23,15 +23,18 @@ public struct PTNetworkSpeedTestConfiguration: Sendable, Equatable {
     public let downloadURL: URL?
     public let uploadURL: URL?
     public let uploadPayloadSize: Int
+    public let maximumDownloadBytes: Int64
     public let timeout: TimeInterval
 
     public init(downloadURL: URL? = nil,
                 uploadURL: URL? = nil,
-                uploadPayloadSize: Int = 10 * 1024 * 1024,
+                uploadPayloadSize: Int = 5 * 1024 * 1024,
+                maximumDownloadBytes: Int64 = 50 * 1024 * 1024,
                 timeout: TimeInterval = 30) {
         self.downloadURL = downloadURL
         self.uploadURL = uploadURL
-        self.uploadPayloadSize = max(1, uploadPayloadSize)
+        self.uploadPayloadSize = min(max(1, uploadPayloadSize), 50 * 1024 * 1024)
+        self.maximumDownloadBytes = min(max(1, maximumDownloadBytes), 100 * 1024 * 1024)
         self.timeout = timeout.isFinite && timeout > 0 ? timeout : 30
     }
 }
@@ -61,6 +64,7 @@ public enum PTNetworkSpeedTestError: Error, LocalizedError, Sendable, Equatable 
     case invalidEndpoint
     case invalidResponse
     case invalidStatusCode(Int)
+    case trafficLimitExceeded
     case cancelled
 
     public var errorDescription: String? {
@@ -69,6 +73,7 @@ public enum PTNetworkSpeedTestError: Error, LocalizedError, Sendable, Equatable 
         case .invalidEndpoint: return "网络测速地址无效"
         case .invalidResponse: return "网络测速响应无效"
         case .invalidStatusCode(let status): return "网络测速响应状态异常：\(status)"
+        case .trafficLimitExceeded: return "网络测速流量超过安全上限"
         case .cancelled: return "网络测速已取消"
         }
     }
@@ -119,7 +124,7 @@ public actor PTNetworkSpeedTester {
             throw PTNetworkSpeedTestError.invalidEndpoint
         }
 
-        let latencyStart = Date()
+        let latencyStart = ProcessInfo.processInfo.systemUptime
         var latencyRequest = URLRequest(url: downloadURL)
         latencyRequest.httpMethod = "HEAD"
         latencyRequest.cachePolicy = .reloadIgnoringLocalCacheData
@@ -131,7 +136,7 @@ public actor PTNetworkSpeedTester {
         guard (200..<500).contains(latencyHTTPResponse.statusCode) else {
             throw PTNetworkSpeedTestError.invalidStatusCode(latencyHTTPResponse.statusCode)
         }
-        let latency = Date().timeIntervalSince(latencyStart)
+        let latency = ProcessInfo.processInfo.systemUptime - latencyStart
         continuation.yield(PTNetworkSpeedSnapshot(phase: .latency,
                                                   elapsed: latency,
                                                   latency: latency))
@@ -139,7 +144,7 @@ public actor PTNetworkSpeedTester {
         var downloadRequest = URLRequest(url: downloadURL)
         downloadRequest.cachePolicy = .reloadIgnoringLocalCacheData
         downloadRequest.timeoutInterval = configuration.timeout
-        let downloadStart = Date()
+        let downloadStart = ProcessInfo.processInfo.systemUptime
         let (bytes, response) = try await URLSession.shared.bytes(for: downloadRequest)
         guard let httpResponse = response as? HTTPURLResponse else {
             throw PTNetworkSpeedTestError.invalidResponse
@@ -153,9 +158,12 @@ public actor PTNetworkSpeedTester {
         for try await _ in bytes {
             try Task.checkCancellation()
             totalBytes += 1
+            guard totalBytes <= configuration.maximumDownloadBytes else {
+                throw PTNetworkSpeedTestError.trafficLimitExceeded
+            }
             pendingBytes += 1
             if pendingBytes >= 64 * 1024 {
-                let elapsed = max(Date().timeIntervalSince(downloadStart), 0.001)
+                let elapsed = max(ProcessInfo.processInfo.systemUptime - downloadStart, 0.001)
                 continuation.yield(PTNetworkSpeedSnapshot(phase: .download,
                                                           bytes: totalBytes,
                                                           megabitsPerSecond: Self.megabits(bytes: totalBytes, elapsed: elapsed),
@@ -163,7 +171,7 @@ public actor PTNetworkSpeedTester {
                 pendingBytes = 0
             }
         }
-        let downloadElapsed = max(Date().timeIntervalSince(downloadStart), 0.001)
+        let downloadElapsed = max(ProcessInfo.processInfo.systemUptime - downloadStart, 0.001)
         continuation.yield(PTNetworkSpeedSnapshot(phase: .download,
                                                   bytes: totalBytes,
                                                   megabitsPerSecond: Self.megabits(bytes: totalBytes, elapsed: downloadElapsed),
@@ -175,15 +183,15 @@ public actor PTNetworkSpeedTester {
         uploadRequest.timeoutInterval = configuration.timeout
         uploadRequest.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
         let uploadData = Data(repeating: 0, count: configuration.uploadPayloadSize)
-        let uploadStart = Date()
+        let uploadStart = ProcessInfo.processInfo.systemUptime
         let (_, uploadResponse) = try await URLSession.shared.upload(for: uploadRequest, from: uploadData)
         guard let uploadHTTPResponse = uploadResponse as? HTTPURLResponse else {
             throw PTNetworkSpeedTestError.invalidResponse
         }
-        guard (200..<500).contains(uploadHTTPResponse.statusCode) else {
+        guard (200..<300).contains(uploadHTTPResponse.statusCode) else {
             throw PTNetworkSpeedTestError.invalidStatusCode(uploadHTTPResponse.statusCode)
         }
-        let uploadElapsed = max(Date().timeIntervalSince(uploadStart), 0.001)
+        let uploadElapsed = max(ProcessInfo.processInfo.systemUptime - uploadStart, 0.001)
         continuation.yield(PTNetworkSpeedSnapshot(phase: .upload,
                                                   bytes: Int64(uploadData.count),
                                                   megabitsPerSecond: Self.megabits(bytes: Int64(uploadData.count), elapsed: uploadElapsed),
@@ -202,7 +210,9 @@ public actor PTNetworkSpeedTester {
     private static func isValidEndpoint(_ url: URL) -> Bool {
         guard let scheme = url.scheme?.lowercased(),
               let host = url.host,
-              !host.isEmpty else { return false }
+              !host.isEmpty,
+              url.user == nil,
+              url.password == nil else { return false }
         return scheme == "https" || scheme == "http"
     }
 }

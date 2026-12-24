@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: cf460c81864b6fd0a1c7bbc843239cf228518250
-Source version: 6.0.0
-Source inputs digest: 9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_spm_dependency_graph.rb
-Generated at: 2026-12-23T14:38:37Z
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T04:12:45Z
 -->
 
 # SwiftPM Dependency Graph
@@ -17,7 +13,7 @@ Generated at: 2026-12-23T14:38:37Z
 - Package: `ptools`
 - Swift tools: `6.0.0`
 - Swift language versions: `6`
-- Target count: `213`
+- Target count: `215`
 - Core direct third-party dependencies: `4` (baseline `18`)
 
 ## Products
@@ -93,6 +89,8 @@ Generated at: 2026-12-23T14:38:37Z
 | `PToolsModelLegacyKakaJSON` | `PToolsModelLegacyKakaJSON` |
 | `PToolsModelLegacySmartCodable` | `PToolsModelLegacySmartCodable` |
 | `PToolsModelUIKit` | `PToolsModelUIKit` |
+| `PToolsNetworkCore` | `PToolsNetworkCore` |
+| `PToolsNetworkLegacyAdapters` | `PToolsNetworkLegacyAdapters` |
 | `PToolsNetworkModelCore` | `PToolsNetworkModelCore` |
 | `PToolsNotifications` | `PToolsNotifications` |
 | `PToolsObservability` | `PToolsObservability` |
@@ -300,6 +298,8 @@ Generated at: 2026-12-23T14:38:37Z
 | `PToolsModelTests` | `Tests/PToolsModelTests` | PToolsModel, PToolsModelCore, PToolsModelMacroPlugin | SwiftSyntaxMacrosTestSupport | 0 source entries / 0 resources |
 | `PToolsModelUIKit` | `PooToolsSource/PToolsModelUIKit` | PToolsModelCore | — | 0 source entries / 0 resources |
 | `PToolsNavigationTests` | `Tests/PToolsNavigationTests` | PooToolsSplitView, ptools | — | 0 source entries / 0 resources |
+| `PToolsNetworkCore` | `PooToolsSource/PToolsNetworkCore` | — | — | 0 source entries / 0 resources |
+| `PToolsNetworkLegacyAdapters` | `PooToolsSource/NetWork` | PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore | — | 1 source entries / 0 resources |
 | `PToolsNetworkModelCore` | `PooToolsSource` | PToolsCore, PToolsModelCore | — | 3 source entries / 0 resources |
 | `PToolsNetworkRuntimeTests` | `Tests/PToolsNetworkTests` | PToolsCore, PToolsModelCore, PooToolsNetwork | Alamofire | 1 source entries / 0 resources |
 | `PToolsNetworkTests` | `Tests/PToolsNetworkTests` | PToolsModelCore, PToolsNetworkModelCore | — | 1 source entries / 0 resources |
@@ -379,7 +379,7 @@ Generated at: 2026-12-23T14:38:37Z
 | `PooToolsMessageKit` | `PooToolsSource/MessageKit` | PToolsSymbols, PooToolsCustomerLabel, PooToolsNetwork, PooToolsProgressBar, ptools | SnapKit | 0 source entries / 0 resources |
 | `PooToolsMotion` | `PooToolsSource/Motion` | PTMotionPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsMotionTests` | `Tests/PooToolsMotionTests` | PooToolsMotion | — | 0 source entries / 0 resources |
-| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsModelLegacyKakaJSON, PToolsModelLegacySmartCodable, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 11 source entries / 0 resources |
+| `PooToolsNetwork` | `PooToolsSource/NetWork` | PToolsConnectivity, PToolsCore, PToolsModelCore, PToolsNetworkCore, PToolsNetworkModelCore, PToolsTransferCore, PooToolsLoading, ptools | Alamofire | 10 source entries / 0 resources |
 | `PooToolsNetworkSpeedTest` | `PooToolsSource/NetworkSpeedTest` | ptools | — | 0 source entries / 0 resources |
 | `PooToolsOSSKitSpeech` | `PooToolsSource/OSSKit` | PTSpeechPermission, ptools | — | 0 source entries / 0 resources |
 | `PooToolsPDF` | `PooToolsSource/PDF` | ptools | SnapKit | 0 source entries / 0 resources |

@@ -10,27 +10,41 @@ import PToolsDatabaseCore
 import PToolsConnectivity
 #endif
 
-public actor PTSyncMemoryStore: PTSyncMutationStore {
+public actor PTSyncMemoryStore: PTSyncBatchMutationStore {
     private var values: [UUID: PTSyncMutation] = [:]
     public init() {}
-    public func append(_ mutation: PTSyncMutation) { values[mutation.id] = mutation }
-    public func pending() -> [PTSyncMutation] { values.values.sorted { $0.createdAt < $1.createdAt } }
+    public func append(_ mutation: PTSyncMutation) {
+        if let existing = values.values.first(where: {
+            $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
+        }), existing.id != mutation.id {
+            return
+        }
+        values[mutation.id] = mutation
+    }
+    public func pending() -> [PTSyncMutation] {
+        values.values.filter { mutation in
+            if case .pending = mutation.state { return true }
+            if case .syncing = mutation.state { return true }
+            return false
+        }.sorted { $0.createdAt < $1.createdAt }
+    }
     public func remove(_ id: UUID) { values[id] = nil }
 }
 
 // English: SQLite-backed mutation storage survives process termination without coupling SyncCore to SQLite.
 // Español: El almacenamiento SQLite de mutaciones sobrevive al proceso sin acoplar SyncCore a SQLite.
 // 中文：SQLite 变更存储可跨进程重启保留数据，同时不让 SyncCore 依赖 SQLite。
-public actor PTSyncDatabaseStore: PTSyncMutationStore {
+public actor PTSyncDatabaseStore: PTSyncBatchMutationStore {
     private let database: PTDatabase
 
     public init(database: PTDatabase) async throws {
         self.database = database
-        try await database.execute("CREATE TABLE IF NOT EXISTS ptools_sync_mutations (id TEXT PRIMARY KEY, key TEXT NOT NULL, payload BLOB NOT NULL, idempotency_key TEXT NOT NULL, created_at REAL NOT NULL, retry_count INTEGER NOT NULL DEFAULT 0, next_retry_at REAL, last_error TEXT, state TEXT NOT NULL DEFAULT 'pending')")
+        try await database.execute("CREATE TABLE IF NOT EXISTS ptools_sync_mutations (id TEXT PRIMARY KEY, account_id TEXT NOT NULL DEFAULT '', key TEXT NOT NULL, payload BLOB NOT NULL, idempotency_key TEXT NOT NULL, created_at REAL NOT NULL, retry_count INTEGER NOT NULL DEFAULT 0, next_retry_at REAL, last_error TEXT, state TEXT NOT NULL DEFAULT 'pending')")
         // English: Add new queue columns without breaking databases created by the first 5.62 release.
         // Español: Añade columnas nuevas sin romper bases creadas por la primera versión 5.62.
         // 中文：补充新队列字段，同时兼容 5.62 首版已创建的数据库。
         for statement in [
+            "ALTER TABLE ptools_sync_mutations ADD COLUMN account_id TEXT NOT NULL DEFAULT ''",
             "ALTER TABLE ptools_sync_mutations ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0",
             "ALTER TABLE ptools_sync_mutations ADD COLUMN next_retry_at REAL",
             "ALTER TABLE ptools_sync_mutations ADD COLUMN last_error TEXT",
@@ -41,24 +55,45 @@ public actor PTSyncDatabaseStore: PTSyncMutationStore {
     }
 
     public func append(_ mutation: PTSyncMutation) async throws {
-        let payload = try JSONEncoder().encode(mutation.payload)
-        try await database.execute(PTDatabaseQuery("INSERT OR REPLACE INTO ptools_sync_mutations (id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                                                   arguments: [.text(mutation.id.uuidString),
-                                                               .text(mutation.key),
-                                                               .blob(payload),
-                                                               .text(mutation.idempotencyKey),
-                                                               .real(mutation.createdAt.timeIntervalSince1970),
-                                                               .integer(Int64(mutation.retryCount)),
-                                                               mutation.nextRetryAt.map { .real($0.timeIntervalSince1970) } ?? .null,
-                                                               mutation.lastError.map(PTDatabaseValue.text) ?? .null,
-                                                               .text(Self.stateValue(mutation.state))]))
+        try await append(contentsOf: [mutation])
+    }
+
+    public func append(contentsOf mutations: [PTSyncMutation]) async throws {
+        guard !mutations.isEmpty else { return }
+        let values = try mutations.map(Self.databaseValues)
+        try await database.transaction { database in
+            for value in values {
+                let existing = try await database.query(PTDatabaseQuery(
+                    "SELECT id FROM ptools_sync_mutations WHERE account_id = ? AND idempotency_key = ? LIMIT 1",
+                    arguments: [.text(value.accountID), .text(value.idempotencyKey)]))
+                if let row = existing.first,
+                   case .text(let existingID) = row["id"],
+                   existingID != value.id {
+                    // Same idempotency key in one account is one logical mutation.
+                    continue
+                }
+                try await database.execute(PTDatabaseQuery(
+                    "INSERT INTO ptools_sync_mutations (id, account_id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET account_id = excluded.account_id, key = excluded.key, payload = excluded.payload, idempotency_key = excluded.idempotency_key, created_at = excluded.created_at, retry_count = excluded.retry_count, next_retry_at = excluded.next_retry_at, last_error = excluded.last_error, state = excluded.state",
+                    arguments: [.text(value.id),
+                                .text(value.accountID),
+                                .text(value.key),
+                                .blob(value.payload),
+                                .text(value.idempotencyKey),
+                                .real(value.createdAt),
+                                .integer(Int64(value.retryCount)),
+                                value.nextRetryAt.map { .real($0) } ?? .null,
+                                value.lastError.map(PTDatabaseValue.text) ?? .null,
+                                .text(value.state)]))
+            }
+        }
     }
 
     public func pending() async throws -> [PTSyncMutation] {
-        let rows = try await database.query("SELECT id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state FROM ptools_sync_mutations ORDER BY created_at ASC")
+        let rows = try await database.query("SELECT id, account_id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state FROM ptools_sync_mutations WHERE state IN ('pending', 'syncing') ORDER BY created_at ASC")
         return try rows.compactMap { row in
             guard case .text(let idString) = row["id"],
                   let id = UUID(uuidString: idString),
+                  case .text(let accountID) = row["account_id"],
                   case .text(let key) = row["key"],
                   case .blob(let payload) = row["payload"],
                   case .text(let idempotencyKey) = row["idempotency_key"],
@@ -71,6 +106,7 @@ public actor PTSyncDatabaseStore: PTSyncMutationStore {
             if case .text(let value) = row["last_error"] { lastError = value } else { lastError = nil }
             let state = Self.state(from: row["state"])
             return PTSyncMutation(id: id,
+                                  accountID: accountID.isEmpty ? nil : accountID,
                                   key: key,
                                   payload: try JSONDecoder().decode(Data.self, from: payload),
                                   idempotencyKey: idempotencyKey,
@@ -85,6 +121,32 @@ public actor PTSyncDatabaseStore: PTSyncMutationStore {
     public func remove(_ id: UUID) async throws {
         try await database.execute(PTDatabaseQuery("DELETE FROM ptools_sync_mutations WHERE id = ?",
                                                    arguments: [.text(id.uuidString)]))
+    }
+
+    private struct DatabaseMutationValues: Sendable {
+        let id: String
+        let accountID: String
+        let key: String
+        let payload: Data
+        let idempotencyKey: String
+        let createdAt: Double
+        let retryCount: Int
+        let nextRetryAt: Double?
+        let lastError: String?
+        let state: String
+    }
+
+    private static func databaseValues(_ mutation: PTSyncMutation) throws -> DatabaseMutationValues {
+        DatabaseMutationValues(id: mutation.id.uuidString,
+                               accountID: mutation.accountID ?? "",
+                               key: mutation.key,
+                               payload: try JSONEncoder().encode(mutation.payload),
+                               idempotencyKey: mutation.idempotencyKey,
+                               createdAt: mutation.createdAt.timeIntervalSince1970,
+                               retryCount: mutation.retryCount,
+                               nextRetryAt: mutation.nextRetryAt?.timeIntervalSince1970,
+                               lastError: mutation.lastError,
+                               state: stateValue(mutation.state))
     }
 
     private static func stateValue(_ state: PTSyncMutationState) -> String {
@@ -114,10 +176,13 @@ public actor PTSyncEngine {
     private let retryPolicy: PTSyncRetryPolicy
     private let conflictResolver: (any PTSyncConflictResolver)?
     private let connectivity: (any PTConnectivityProviding)?
+    private let accountID: String?
     private var retryCounts: [UUID: Int] = [:]
     private var cursor: String?
     private var checkpoint = PTSyncCheckpoint()
     private var continuations: [UUID: AsyncStream<PTSyncEvent>.Continuation] = [:]
+    private var syncInFlight = false
+    private var pullInFlight = false
 
     public init(store: any PTSyncMutationStore = PTSyncMemoryStore(),
                 remote: any PTSyncRemoteAdapter,
@@ -125,27 +190,35 @@ public actor PTSyncEngine {
                 retryLimit: Int = 3,
                 retryPolicy: PTSyncRetryPolicy? = nil,
                 conflictResolver: (any PTSyncConflictResolver)? = nil,
-                connectivity: (any PTConnectivityProviding)? = nil) {
+                connectivity: (any PTConnectivityProviding)? = nil,
+                accountID: String? = nil) {
         self.store = store
         self.remote = remote
         self.policy = policy
         self.retryPolicy = retryPolicy ?? PTSyncRetryPolicy(maxAttempts: max(1, retryLimit))
         self.conflictResolver = conflictResolver
         self.connectivity = connectivity
+        let normalizedAccountID = accountID?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.accountID = normalizedAccountID?.isEmpty == false ? normalizedAccountID : nil
     }
 
     public func enqueue(_ mutation: PTSyncMutation) async throws {
-        try await store.append(mutation)
-        publish(.enqueued(mutation))
-        publish(.stateChanged(mutation.id, .pending))
+        let scoped = scopedMutation(mutation)
+        try await store.append(scoped)
+        publish(.enqueued(scoped))
+        publish(.stateChanged(scoped.id, .pending))
         let queueCount = (try? await store.pending())?.count ?? 0
         publish(.queueChanged(queueCount))
     }
 
     public func sync() async -> [PTSyncResult] {
+        guard !syncInFlight else { return [] }
+        syncInFlight = true
+        defer { syncInFlight = false }
         if let connectivity, !(await connectivity.current().isReachable) { return [] }
         publish(.syncStarted)
         let pending = ((try? await store.pending()) ?? []).filter { mutation in
+            guard mutation.accountID == accountID else { return false }
             guard let nextRetryAt = mutation.nextRetryAt else { return true }
             return nextRetryAt <= .now
         }
@@ -194,6 +267,7 @@ public actor PTSyncEngine {
                 let state: PTSyncMutationState = count >= retryPolicy.maxAttempts ? .failed(String(describing: error)) : .pending
                 let nextRetryAt = count >= retryPolicy.maxAttempts ? nil : Date.now.addingTimeInterval(retryDelay(attempt: count, error: error))
                 let updated = PTSyncMutation(id: mutation.id,
+                                             accountID: mutation.accountID,
                                              key: mutation.key,
                                              payload: mutation.payload,
                                              idempotencyKey: mutation.idempotencyKey,
@@ -215,17 +289,44 @@ public actor PTSyncEngine {
     }
 
     public func pull() async throws -> PTSyncPullPage {
+        guard !pullInFlight else {
+            return PTSyncPullPage(mutations: [],
+                                  nextCursor: cursor,
+                                  hasMore: false,
+                                  receivedAt: .now)
+        }
+        pullInFlight = true
+        defer { pullInFlight = false }
         let page = try await remote.pull(cursor: cursor)
+        var seen = Set<String>()
+        let scopedMutations = page.mutations.compactMap { mutation -> PTSyncMutation? in
+            guard mutation.accountID == nil || mutation.accountID == accountID else { return nil }
+            let scoped = scopedMutation(mutation)
+            let key = "\(scoped.accountID ?? "")|\(scoped.idempotencyKey)"
+            guard seen.insert(key).inserted else { return nil }
+            return scoped
+        }
+        if let batchStore = store as? any PTSyncBatchMutationStore {
+            try await batchStore.append(contentsOf: scopedMutations)
+        } else {
+            for mutation in scopedMutations { try await store.append(mutation) }
+        }
         cursor = page.nextCursor ?? cursor
         checkpoint = PTSyncCheckpoint(cursor: cursor,
                                       pageToken: page.pageToken,
                                       etag: page.etag,
                                       deltaToken: page.deltaToken,
                                       updatedAt: page.receivedAt)
-        publish(.pulled(page))
+        let storedPage = PTSyncPullPage(mutations: scopedMutations,
+                                        nextCursor: page.nextCursor,
+                                        hasMore: page.hasMore,
+                                        pageToken: page.pageToken,
+                                        etag: page.etag,
+                                        deltaToken: page.deltaToken,
+                                        receivedAt: page.receivedAt)
+        publish(.pulled(storedPage))
         publish(.checkpointUpdated(checkpoint))
-        for mutation in page.mutations { try await store.append(mutation) }
-        return page
+        return storedPage
     }
 
     public func syncAndPull() async throws -> [PTSyncResult] {
@@ -272,6 +373,20 @@ public actor PTSyncEngine {
                 try await Task.sleep(for: .seconds(delay))
             }
         }
+    }
+
+    private func scopedMutation(_ mutation: PTSyncMutation) -> PTSyncMutation {
+        guard mutation.accountID != accountID else { return mutation }
+        return PTSyncMutation(id: mutation.id,
+                              accountID: accountID,
+                              key: mutation.key,
+                              payload: mutation.payload,
+                              idempotencyKey: mutation.idempotencyKey,
+                              createdAt: mutation.createdAt,
+                              retryCount: mutation.retryCount,
+                              nextRetryAt: mutation.nextRetryAt,
+                              lastError: mutation.lastError,
+                              state: mutation.state)
     }
 
     private func publish(_ event: PTSyncEvent) {

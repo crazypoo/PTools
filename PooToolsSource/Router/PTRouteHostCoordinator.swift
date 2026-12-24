@@ -16,6 +16,7 @@ public final class PTRouteHostCoordinator {
     public var deepLinkConfiguration: PTDeepLinkConfiguration
 
     private var pendingRequests: [ObjectIdentifier: [PTRouteRequest]] = [:]
+    private var handledNotificationRoutes: [String: Date] = [:]
 
     public init(router: PooToolsRouter = .shared,
                 deepLinkConfiguration: PTDeepLinkConfiguration = .init()) {
@@ -53,7 +54,12 @@ public final class PTRouteHostCoordinator {
     @discardableResult
     public func handle(notificationRoute: PTRouteRequest,
                        in scene: UIWindowScene) async throws -> PTRouteResult? {
-        try await handle(request: notificationRoute.with(source: .notification), in: scene)
+        let key = notificationKey(notificationRoute)
+        let now = Date()
+        handledNotificationRoutes = handledNotificationRoutes.filter { now.timeIntervalSince($0.value) < 10 * 60 }
+        guard handledNotificationRoutes[key] == nil else { return nil }
+        handledNotificationRoutes[key] = now
+        return try await handle(request: notificationRoute.with(source: .notification), in: scene)
     }
 
     @discardableResult
@@ -83,7 +89,15 @@ public final class PTRouteHostCoordinator {
     }
 
     private func enqueue(_ request: PTRouteRequest, for scene: UIWindowScene) {
-        pendingRequests[ObjectIdentifier(scene), default: []].append(request)
+        var requests = pendingRequests[ObjectIdentifier(scene), default: []]
+        guard !requests.contains(request) else { return }
+        requests.append(request)
+        pendingRequests[ObjectIdentifier(scene)] = requests
+    }
+
+    private func notificationKey(_ request: PTRouteRequest) -> String {
+        let data = (try? JSONEncoder().encode(request)) ?? Data()
+        return data.base64EncodedString()
     }
 
     private func isReady(_ scene: UIWindowScene) -> Bool {

@@ -280,6 +280,7 @@ public enum PTModelSchemaIntrospection {
 
 private extension PTJSONValue {
     func replacingValue(at path: PTJSONPath, with replacement: PTJSONValue) throws -> PTJSONValue {
+        guard path.isValid else { throw PTModelError.invalidJSONPath(path.description) }
         guard let component = path.components.first else { return replacement }
         let tail = PTJSONPath(Array(path.components.dropFirst()))
         switch (component, self) {
@@ -299,6 +300,7 @@ private extension PTJSONValue {
     }
 
     func removingValue(at path: PTJSONPath) throws -> PTJSONValue {
+        guard path.isValid else { throw PTModelError.invalidJSONPath(path.description) }
         guard let component = path.components.first else {
             throw PTModelError.patchFailed("The root value cannot be removed")
         }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:00:13+08:00",
+  "generated_at": "2026-12-24T10:25:41+08:00",
   "generator": "Scripts/docs/audit_docs.py",
   "scripts": [
     {
@@ -108,6 +108,15 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/capture_pt6_p0_baseline.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/capture_pt6_v5_baseline.py",
       "status": "ACTIVE"
     },
     {
@@ -233,6 +242,24 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/classify_pt6_matrix_gate.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_api_diff_evidence.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/generate_pt6_close_audit.py",
       "status": "ACTIVE"
     },
@@ -260,7 +287,34 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/generate_pt6_p1_architecture_evidence.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_p1_status.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/generate_pt6_v3_status.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/generate_pt6_v5_status.py",
       "status": "ACTIVE"
     },
     {
@@ -314,6 +368,15 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/CI/normalize_docs_case.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/CI/prepare_demo_host_dependencies.sh",
       "status": "ACTIVE"
     },
@@ -349,6 +412,15 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/pt6_v5_catalog.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "sh",
       "path": "Scripts/CI/quality_gate.sh",
       "status": "ACTIVE"
@@ -360,6 +432,24 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/run_pt6_p0_gates.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/run_pt6_p1_gates.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/run_pt6_p1_security_xctest.sh",
       "status": "ACTIVE"
     },
     {
@@ -493,6 +583,15 @@
       "canonical": true,
       "domain": "CI",
       "entrypoint": false,
+      "language": "sh",
+      "path": "Scripts/CI/validate_p1_ios_targets.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
       "language": "py",
       "path": "Scripts/CI/validate_pt6_api_diff_contract.py",
       "status": "ACTIVE"
@@ -575,7 +674,34 @@
       "domain": "CI",
       "entrypoint": false,
       "language": "py",
+      "path": "Scripts/CI/validate_pt6_p1_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_platform_matrix.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
       "path": "Scripts/CI/validate_pt6_privacy_contract.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "CI",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/CI/validate_pt6_public_api_identity.py",
       "status": "ACTIVE"
     },
     {
@@ -738,6 +864,15 @@
       "entrypoint": false,
       "language": "py",
       "path": "Scripts/Docs/test_version_source_stability.py",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Example",
+      "entrypoint": false,
+      "language": "py",
+      "path": "Scripts/Example/generate_demo_registry.py",
       "status": "ACTIVE"
     },
     {
@@ -1835,6 +1970,15 @@
       "domain": "Scripts",
       "entrypoint": false,
       "language": "sh",
+      "path": "Scripts/validate_p1_legacy_and_release_boundaries.sh",
+      "status": "ACTIVE"
+    },
+    {
+      "action": "KEEP",
+      "canonical": true,
+      "domain": "Scripts",
+      "entrypoint": false,
+      "language": "sh",
       "path": "Scripts/validate_p1_performance_registry.sh",
       "status": "ACTIVE"
     },
@@ -2046,6 +2190,6 @@
       "status": "ACTIVE"
     }
   ],
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
   "version": "6.0.0"
 }

@@ -216,9 +216,12 @@ public actor PTTransferQueue: PTTransferService {
         let elapsed = max(0.001, Date.now.timeIntervalSince(startedAt))
         let rate = Double(completed) / elapsed
         let remaining = total.flatMap { rate > 0 ? Duration.seconds(Double(max(0, $0 - completed)) / rate) : nil }
-        let value = PTTransferProgress(completed: completed,
+        let previous = progress[id]
+        let monotonicCompleted = max(previous?.completed ?? 0, completed)
+        let monotonicFraction = max(previous?.fraction ?? 0, fraction)
+        let value = PTTransferProgress(completed: monotonicCompleted,
                                        total: total,
-                                       fraction: fraction,
+                                       fraction: monotonicFraction,
                                        bytesPerSecond: rate,
                                        estimatedRemaining: remaining)
         progress[id] = value
@@ -243,6 +246,7 @@ public actor PTTransferQueue: PTTransferService {
                 to: destination,
                 headers: request.headers,
                 allowsResume: request.allowsResume,
+                checksum: request.checksum,
                 retryPolicy: request.retryPolicy,
                 policy: request.policy,
                 configuration: request.downloadConfiguration,
@@ -274,6 +278,11 @@ public actor PTTransferQueue: PTTransferService {
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
+                if isUpload(request), !hasIdempotencyKey(request) {
+                    // The server may have accepted the body before the client
+                    // observed the failure; unsafe uploads are never replayed.
+                    throw error
+                }
                 attempt += 1
                 guard attempt < request.retryPolicy.maxAttempts else { throw error }
                 let multiplier = pow(2, Double(attempt - 1))
@@ -295,6 +304,7 @@ public actor PTTransferQueue: PTTransferService {
                 to: destination,
                 headers: request.headers,
                 allowsResume: request.allowsResume,
+                checksum: request.checksum,
                 retryPolicy: request.retryPolicy,
                 policy: request.policy,
                 configuration: request.downloadConfiguration
@@ -302,13 +312,21 @@ public actor PTTransferQueue: PTTransferService {
         case .upload(let fileURL, let endpoint):
             var uploadRequest = URLRequest(url: endpoint)
             uploadRequest.httpMethod = "POST"
-            _ = try await session.upload(for: uploadRequest, fromFile: fileURL)
+            request.headers.forEach { key, value in
+                uploadRequest.setValue(value, forHTTPHeaderField: key)
+            }
+            let (_, response) = try await session.upload(for: uploadRequest, fromFile: fileURL)
+            try validateUploadResponse(response)
             guard let destination = request.destination else { throw PTTransferError.destinationUnavailable }
             output = destination
         case .uploadData(let data, let endpoint):
             var uploadRequest = URLRequest(url: endpoint)
             uploadRequest.httpMethod = "POST"
-            _ = try await session.upload(for: uploadRequest, from: data)
+            request.headers.forEach { key, value in
+                uploadRequest.setValue(value, forHTTPHeaderField: key)
+            }
+            let (_, response) = try await session.upload(for: uploadRequest, from: data)
+            try validateUploadResponse(response)
             guard let destination = request.destination else { throw PTTransferError.destinationUnavailable }
             try data.write(to: destination, options: .atomic)
             output = destination
@@ -316,9 +334,15 @@ public actor PTTransferQueue: PTTransferService {
             var uploadRequest = URLRequest(url: endpoint)
             uploadRequest.httpMethod = "POST"
             let boundary = "PTools-\(UUID().uuidString)"
+            request.headers.forEach { key, value in
+                uploadRequest.setValue(value, forHTTPHeaderField: key)
+            }
+            // The generated boundary is part of the body contract and must win
+            // over a caller-provided generic Content-Type value.
             uploadRequest.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
             let body = multipartBody(parts: parts, boundary: boundary)
-            _ = try await session.upload(for: uploadRequest, from: body)
+            let (_, response) = try await session.upload(for: uploadRequest, from: body)
+            try validateUploadResponse(response)
             guard let destination = request.destination else { throw PTTransferError.destinationUnavailable }
             try body.write(to: destination, options: .atomic)
             output = destination
@@ -388,6 +412,27 @@ public actor PTTransferQueue: PTTransferService {
         }
         body.append(Data("--\(boundary)--\r\n".utf8))
         return body
+    }
+
+    private static func isUpload(_ request: PTTransferRequest) -> Bool {
+        switch request.source {
+        case .upload, .uploadData, .uploadMultipart: return true
+        case .download: return false
+        }
+    }
+
+    private static func hasIdempotencyKey(_ request: PTTransferRequest) -> Bool {
+        request.headers.contains { key, value in
+            key.caseInsensitiveCompare("Idempotency-Key") == .orderedSame && !value.isEmpty
+        }
+    }
+
+    private static func validateUploadResponse(_ response: URLResponse) throws {
+        guard let response = response as? HTTPURLResponse,
+              (200..<300).contains(response.statusCode) else {
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            throw PTTransferError.failed("Upload HTTP status \(code)")
+        }
     }
 
     private static func seconds(_ duration: Duration) -> Double {

@@ -345,6 +345,7 @@ public class PTCheckUpdateFunction: NSObject {
     
     //MARK: LoadingHud
     var hud:PTHudView?
+    @MainActor private var lastPromptDates: [String: Date] = [:]
     
     public enum PTUpdateAlertType:Int {
         case System
@@ -405,19 +406,21 @@ public class PTCheckUpdateFunction: NSObject {
                                        version:String,
                                        note:String?,
                                        alertType:PTUpdateAlertType = .System) {
-        let versionResult = self.renewVersion(newVersion: version)
-        let currentVersion = versionResult.0
-        let appStoreVersion = versionResult.1
-        guard let appStoreFloat = appStoreVersion.float(),
-              let currentFloat = currentVersion.float() else { return }
-        if appStoreFloat > currentFloat {
-            var okBtns = [String]()
-            if force {
-                okBtns = ["PT Upgrade".localized()]
-            } else {
-                okBtns = ["PT Upgrade later".localized(),"PT Upgrade".localized()]
-            }
-            switch alertType {
+        guard isVersion(version, newerThan: kAppVersion ?? "0.0.0") else { return }
+        let promptKey = "\(appid)|\(version)|\(alertType.rawValue)"
+        if !force,
+           let lastPrompt = lastPromptDates[promptKey],
+           Date().timeIntervalSince(lastPrompt) < 24 * 60 * 60 {
+            return
+        }
+        lastPromptDates[promptKey] = .now
+        var okBtns = [String]()
+        if force {
+            okBtns = ["PT Upgrade".localized()]
+        } else {
+            okBtns = ["PT Upgrade later".localized(),"PT Upgrade".localized()]
+        }
+        switch alertType {
             case .System:
                 UIAlertController.base_alertVC(title:"\("PT Found new version".localized())\(version)\n\(note ?? "")",titleFont: .appfont(size: 17,bold: true),msg: "PT Upgrade question mark".localized(),okBtns: okBtns,moreBtn: { index,title in
                     switch index {
@@ -439,9 +442,23 @@ public class PTCheckUpdateFunction: NSObject {
                     }
                     self.alert_updateTips(oldVersion: kAppVersion ?? "0.0.0", newVersion: version, description: (note ?? ""), downloadUrl: storeURL)
                 }
-            }
         }
-        
+    }
+
+    @MainActor private func isVersion(_ candidate: String, newerThan current: String) -> Bool {
+        func parts(_ value: String) -> [Int]? {
+            let core = value.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: true)[0]
+            let values = core.split(separator: ".")
+            guard !values.isEmpty, values.allSatisfy({ Int($0) != nil }) else { return nil }
+            return values.map { Int($0)! }
+        }
+        guard let lhs = parts(candidate), let rhs = parts(current) else { return false }
+        for index in 0..<max(lhs.count, rhs.count) {
+            let left = index < lhs.count ? lhs[index] : 0
+            let right = index < rhs.count ? rhs[index] : 0
+            if left != right { return left > right }
+        }
+        return false
     }
     
     @MainActor public func checkUpdateAlert(appid:String,

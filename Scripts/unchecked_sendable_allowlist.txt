@@ -76,6 +76,14 @@ PooToolsSource/Inspector/MainThreadAsyncOperation.swift
 PooToolsSource/MXMetricKitManager/MetricsManager.swift
 PooToolsSource/OSSKit/OSSSpeech.swift
 PooToolsSource/OSSKit/OSSUtterance.swift
+# Keychain, storage, QR and bridge gates are lock- or callback-bound compatibility owners.
+PooToolsSource/KeyChain/PTKeychainService.swift
+PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift
+PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift
+PooToolsSource/PToolsStorage/PTStorage.swift
+PooToolsSource/PToolsWebBridge/PTWebBridge.swift
+PooToolsSource/QRCodeScan/PTScanQRController.swift
+PooToolsSource/Security/PTSecurity.swift
 # URLSession delegate proxy only: immutable trust policy and Sendable event closure cross the Foundation callback boundary; Socket state remains actor-owned.
 # Proxy del delegado de URLSession únicamente: solo cruzan la frontera de callbacks una política de confianza inmutable y un cierre de eventos Sendable; el estado queda en el actor.
 # 仅用于 URLSession 委托代理：跨 Foundation 回调边界的只有不可变信任策略和 Sendable 事件闭包，Socket 状态仍由 actor 独占。

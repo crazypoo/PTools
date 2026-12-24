@@ -32,20 +32,92 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
     public let maxPayloadBytes: Int
     public let allowedNavigationSchemes: Set<String>
     public let legacyPromptEnabled: Bool
+    public let allowLocalAppContent: Bool
     public init(allowedMethods: Set<String> = [],
                 allowedOrigins: Set<String> = [],
                 mainFrameOnly: Bool = true,
                 timeout: Duration = .seconds(15),
                 maxPayloadBytes: Int = 1_048_576,
-                allowedNavigationSchemes: Set<String> = ["https", "http"],
-                legacyPromptEnabled: Bool = false) {
-        self.allowedMethods = allowedMethods
-        self.allowedOrigins = allowedOrigins
+                allowedNavigationSchemes: Set<String> = ["https"],
+                legacyPromptEnabled: Bool = false,
+                allowLocalAppContent: Bool = false) {
+        self.allowedMethods = Set(allowedMethods.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
+        self.allowedOrigins = Set(allowedOrigins.compactMap(Self.normalizedOrigin))
         self.mainFrameOnly = mainFrameOnly
         self.timeout = timeout
         self.maxPayloadBytes = max(1, maxPayloadBytes)
-        self.allowedNavigationSchemes = allowedNavigationSchemes
+        self.allowedNavigationSchemes = Set(allowedNavigationSchemes.map { $0.lowercased() })
         self.legacyPromptEnabled = legacyPromptEnabled
+        self.allowLocalAppContent = allowLocalAppContent
+    }
+
+    // English: Preserve the 5.x seven-argument initializer while keeping local content opt-in.
+    // Español: Conserva el inicializador de siete argumentos de 5.x y mantiene el contenido local como opt-in.
+    // 中文：保留 5.x 七参数初始化器，同时继续要求显式开启本地内容。
+    public init(allowedMethods: Set<String>,
+                allowedOrigins: Set<String>,
+                mainFrameOnly: Bool,
+                timeout: Duration,
+                maxPayloadBytes: Int,
+                allowedNavigationSchemes: Set<String>,
+                legacyPromptEnabled: Bool) {
+        self.init(allowedMethods: allowedMethods,
+                  allowedOrigins: allowedOrigins,
+                  mainFrameOnly: mainFrameOnly,
+                  timeout: timeout,
+                  maxPayloadBytes: maxPayloadBytes,
+                  allowedNavigationSchemes: allowedNavigationSchemes,
+                  legacyPromptEnabled: legacyPromptEnabled,
+                  allowLocalAppContent: false)
+    }
+
+    public func allows(method: PTWebMethod) -> Bool {
+        allowedMethods.contains(method.name)
+    }
+
+    public func allows(origin: String) -> Bool {
+        if origin.lowercased() == "file://" {
+            return allowLocalAppContent
+        }
+        guard let normalized = Self.normalizedOrigin(origin) else { return false }
+        return allowedOrigins.contains(normalized)
+    }
+
+    public func allows(navigation url: URL) -> Bool {
+        guard let scheme = url.scheme?.lowercased(), allowedNavigationSchemes.contains(scheme),
+              url.user == nil, url.password == nil else { return false }
+        if scheme == "file" {
+            return allowLocalAppContent && (url.host == nil || url.host?.isEmpty == true)
+        }
+        guard let host = url.host, !host.isEmpty else { return false }
+        return allows(origin: Self.origin(for: url))
+    }
+
+    private static func normalizedOrigin(_ value: String) -> String? {
+        guard let url = URL(string: value), let scheme = url.scheme?.lowercased(),
+              let host = url.host?.lowercased(), !host.isEmpty,
+              url.user == nil, url.password == nil,
+              url.path.isEmpty || url.path == "/", url.query == nil, url.fragment == nil else {
+            return nil
+        }
+        return origin(for: url, scheme: scheme, host: host)
+    }
+
+    fileprivate static func origin(for url: URL) -> String {
+        let scheme = url.scheme?.lowercased() ?? ""
+        let host = url.host?.lowercased() ?? ""
+        return origin(for: url, scheme: scheme, host: host)
+    }
+
+    private static func origin(for url: URL, scheme: String, host: String) -> String {
+        let defaultPort = (scheme == "https" && url.port == 443) || (scheme == "http" && url.port == 80)
+        let port: String
+        if !defaultPort, let value = url.port {
+            port = ":\(value)"
+        } else {
+            port = ""
+        }
+        return "\(scheme)://\(host)\(port)"
     }
 }
 
@@ -58,6 +130,7 @@ public enum PTWebBridgeError: Error, Sendable, Equatable {
     case payloadTooLarge
     case navigationNotAllowed
     case legacyPromptDisabled
+    case executionFailed
 }
 
 public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse

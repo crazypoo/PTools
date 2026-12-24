@@ -62,6 +62,14 @@ let package = Package(
         // Español: Publica el puente de respuestas basado solo en Foundation para que los consumidores de Network no dependan de un target interno.
         // 中文：公开仅依赖 Foundation 的响应桥接层，避免类型化 Network 调用方依赖内部 target。
         .library(name: "PToolsNetworkModelCore", targets: ["PToolsNetworkModelCore"]),
+        // English: Publish a Foundation-only URLSession transport without UIKit, Alamofire, HUD, or legacy codecs.
+        // Español: Publica un transporte URLSession basado solo en Foundation, sin UIKit, Alamofire, HUD ni codecs heredados.
+        // 中文：公开仅依赖 Foundation 的 URLSession transport，不引入 UIKit、Alamofire、HUD 或旧 codec。
+        .library(name: "PToolsNetworkCore", targets: ["PToolsNetworkCore"]),
+        // English: Keep SmartCodable and KakaJSON adapters opt-in and outside the default Network product.
+        // Español: Mantiene los adaptadores SmartCodable y KakaJSON como opt-in fuera del producto Network predeterminado。
+        // 中文：将 SmartCodable 和 KakaJSON 适配器设为显式 opt-in，不进入默认 Network product。
+        .library(name: "PToolsNetworkLegacyAdapters", targets: ["PToolsNetworkLegacyAdapters"]),
         // English: Publish the shared Foundation/Security query boundary used by both keychain facades.
         // Español: Publica el límite compartido Foundation/Security usado por ambas fachadas de Keychain.
         // 中文：公开由两个 Keychain 门面共享的 Foundation/Security 查询边界。
@@ -1096,6 +1104,18 @@ let package = Package(
             sources: ["NetWork/PTNetworkModelBridge.swift", "NetWork/PTNetworkResponseSelection.swift", "NetWorkModelCore/PTNetworkResponseSnapshot.swift"]
         ),
         .target(
+            name: "PToolsNetworkCore",
+            path: "PooToolsSource/PToolsNetworkCore",
+            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
+        ),
+        .target(
+            name: "PToolsNetworkLegacyAdapters",
+            dependencies: ["PToolsNetworkModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON"],
+            path: "PooToolsSource/NetWork",
+            sources: ["PTNetworkLegacyAdapters.swift"],
+            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
+        ),
+        .target(
             name: "PToolsSecurityCore",
             path: "PooToolsSource/PToolsSecurityCore",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
@@ -1105,13 +1125,13 @@ let package = Package(
             // English: Reuse the Foundation-only file executor instead of keeping a second download engine in Network.
             // Español: Reutiliza el ejecutor de archivos basado solo en Foundation en lugar de mantener otro motor en Network.
             // 中文：复用仅依赖 Foundation 的文件执行器，避免 Network 再维护第二套下载引擎。
-            dependencies: ["ptools", "PToolsCore", "PToolsTransferCore", "PToolsModelCore", "PToolsModelLegacySmartCodable", "PToolsModelLegacyKakaJSON", "PToolsNetworkModelCore", "PToolsConnectivity", "PooToolsLoading", "Alamofire"],
+            dependencies: ["ptools", "PToolsCore", "PToolsTransferCore", "PToolsModelCore", "PToolsNetworkCore", "PToolsNetworkModelCore", "PToolsConnectivity", "PooToolsLoading", "Alamofire"],
             path: "PooToolsSource/NetWork",
             sources: [
                 "Network+Download.swift", "Network+Logging.swift",
                 "Network+RequestPipeline.swift", "Network+TypedRequest.swift", "Network.swift",
                 "NetworkMetrics.swift", "NetworkSupport.swift", "NetworkTypes.swift",
-                "NetworkUploads.swift", "PTNetworkArchitecture.swift", "PTNetworkLegacyAdapters.swift"
+                "NetworkUploads.swift", "PTNetworkArchitecture.swift"
             ],
             swiftSettings: [.define("POOTOOLS_NETWORK")]
         ),

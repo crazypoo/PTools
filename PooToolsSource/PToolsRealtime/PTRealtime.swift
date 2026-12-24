@@ -16,6 +16,7 @@ public actor PTRealtimeClient {
     private var lastEventID: String?
     private var serverReconnectDelay: Duration?
     private var reconnectAttempt = 0
+    private var connectionGeneration: UInt64 = 0
     private var subscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
 
     public init(configuration: PTRealtimeConfiguration) {
@@ -24,21 +25,26 @@ public actor PTRealtimeClient {
     }
 
     public func events() -> AsyncStream<PTRealtimeEvent> {
-        AsyncStream { continuation in self.continuation = continuation }
+        continuation?.finish()
+        return AsyncStream { continuation in self.continuation = continuation }
     }
 
     public func statuses() -> AsyncStream<PTRealtimeStatus> {
-        AsyncStream { continuation in self.statusContinuation = continuation }
+        statusContinuation?.finish()
+        return AsyncStream { continuation in self.statusContinuation = continuation }
     }
 
     public func start() {
         guard task == nil else { return }
         guard configuration.transport == .serverSentEvents else { return }
+        connectionGeneration &+= 1
+        let generation = connectionGeneration
         statusContinuation?.yield(.connecting)
-        task = Task { [weak self] in await self?.runSSE() }
+        task = Task { [weak self] in await self?.runSSE(generation: generation) }
     }
 
     public func stop() {
+        connectionGeneration &+= 1
         task?.cancel()
         task = nil
         continuation?.finish()
@@ -52,7 +58,7 @@ public actor PTRealtimeClient {
         guard configuration.transport == .serverSentEvents else { return }
         task?.cancel()
         task = nil
-        task = Task { [weak self] in await self?.runSSE() }
+        start()
     }
 
     public func notifyConnectivityRestored() {
@@ -82,8 +88,8 @@ public actor PTRealtimeClient {
         Array(subscriptions.values).sorted { $0.id.rawValue < $1.id.rawValue }
     }
 
-    private func runSSE() async {
-        while !Task.isCancelled {
+    private func runSSE(generation: UInt64) async {
+        while !Task.isCancelled && generation == connectionGeneration {
             do {
                 var request = URLRequest(url: configuration.url)
                 request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
@@ -100,21 +106,25 @@ public actor PTRealtimeClient {
                     throw PTRealtimeError.invalidResponse(statusCode: httpResponse.statusCode,
                                                           contentType: contentType)
                 }
+                guard generation == connectionGeneration, !Task.isCancelled else { return }
                 reconnectAttempt = 0
                 statusContinuation?.yield(.connected)
                 var parser = PTSSEParser()
                 for try await line in bytes.lines {
+                    guard generation == connectionGeneration, !Task.isCancelled else { return }
                     if let event = parser.consume(line) {
                         lastEventID = event.id ?? lastEventID
                         if let retryAfter = event.retryAfter { serverReconnectDelay = retryAfter }
                         continuation?.yield(event)
                     }
                 }
+                guard generation == connectionGeneration, !Task.isCancelled else { return }
                 if let retryAfter = parser.reconnectDelay { serverReconnectDelay = retryAfter }
                 if let event = parser.finish() { continuation?.yield(event) }
             } catch is CancellationError {
                 return
             } catch {
+                guard generation == connectionGeneration, !Task.isCancelled else { return }
                 reconnectAttempt += 1
                 if configuration.maxReconnectAttempts > 0,
                    reconnectAttempt > configuration.maxReconnectAttempts {

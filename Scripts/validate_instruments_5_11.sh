@@ -115,7 +115,16 @@ network_core_files=(
   PooToolsSource/DebugNetwork/PTNetworkRedactor.swift
 )
 require_fragment "Package.swift" 'name: "PToolsDebugNetworkCore"' "standalone SwiftPM capture core"
-require_fragment "Package.swift" 'exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift"]' "no duplicated SwiftPM capture sources"
+# The DEBUG facade may exclude additional privacy resources as the package grows;
+# validate the four ownership-critical exclusions independently instead of relying
+# on one brittle, exact-line representation.
+for excluded_source in \
+  'DebugNetwork/PTNetworkCaptureModels.swift' \
+  'DebugNetwork/PTNetworkCaptureStore.swift' \
+  'DebugNetwork/PTNetworkRedactor.swift' \
+  'Debug/PTDebugInventory.swift'; do
+  require_fragment "Package.swift" "$excluded_source" "no duplicated SwiftPM capture source: $excluded_source"
+done
 require_fragment "Package.swift" '"PToolsDebugNetworkCore", "PToolsDebugCore"' "Debug facade consumes capture core"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift" '@_exported import PToolsDebugNetworkCore' "legacy import surface preserved"
 require_fragment "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift" 'import PToolsDebugNetworkCore' "Studio bridge uses canonical capture data types"

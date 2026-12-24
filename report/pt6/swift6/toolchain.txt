@@ -1,7 +1,7 @@
 PTools PT6 Swift 6 Foundation audit
-generated_at_utc=2026-12-22T15:06:04Z
+generated_at_utc=2026-12-24T05:50:58Z
 repo=checkout
-head=63f24173345af643b517515ba15ceb6bf874c8b5
+head=ff7ee9f35085c8445f3e635c9da50a6d579c445c
 
 -- swiftc --
 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)

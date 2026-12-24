@@ -32,7 +32,8 @@ let portal = PTHTTPFilePortal(
         rootDirectory: documentsDirectory,
         allowsUpload: true,
         allowsDownload: true,
-        allowsDelete: false
+        allowsDelete: false,
+        allowsOverwrite: false
     )
 )
 let endpoint = try await portal.start()

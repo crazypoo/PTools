@@ -17,7 +17,9 @@ public class BorderManager {
     // English: Debug configuration for the border overlay.
     // Español: Configuración de depuración para la superposición de bordes.
     // 中文：边框覆盖层的调试配置。
-    static let outlineWidth = 1 - 1 / UIScreen.main.scale
+    static var outlineWidth: CGFloat {
+        1 - 1 / max(PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+    }
     let outlineColor: CGColor
     
     // English: Cache the previous layer configuration for restoration.

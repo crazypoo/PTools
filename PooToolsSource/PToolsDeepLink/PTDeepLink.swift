@@ -12,8 +12,16 @@ public struct PTDeepLinkConfiguration: Sendable, Equatable {
     public let universalLinkHosts: Set<String>
 
     public init(schemes: Set<String> = [], universalLinkHosts: Set<String> = []) {
-        self.schemes = Set(schemes.map { $0.lowercased() })
-        self.universalLinkHosts = Set(universalLinkHosts.map { $0.lowercased() })
+        self.schemes = Set(schemes.map(Self.normalize).filter { !$0.isEmpty })
+        self.universalLinkHosts = Set(universalLinkHosts.map(Self.normalizeHost).filter { !$0.isEmpty })
+    }
+
+    private static func normalize(_ value: String) -> String {
+        value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    fileprivate static func normalizeHost(_ value: String) -> String {
+        normalize(value).trimmingCharacters(in: CharacterSet(charactersIn: "."))
     }
 }
 
@@ -34,11 +42,14 @@ public enum PTDeepLinkParser {
 
         let isUniversalLink = scheme == "http" || scheme == "https"
         if isUniversalLink {
-            if !configuration.universalLinkHosts.isEmpty,
-               !configuration.universalLinkHosts.contains(components.host?.lowercased() ?? "") {
+            guard let host = components.host.map(PTDeepLinkConfiguration.normalizeHost),
+                  !host.isEmpty,
+                  configuration.universalLinkHosts.contains(host),
+                  components.user == nil,
+                  components.password == nil else {
                 throw PTDeepLinkError.unsupportedHost
             }
-        } else if !configuration.schemes.isEmpty && !configuration.schemes.contains(scheme) {
+        } else if !configuration.schemes.contains(scheme) {
             throw PTDeepLinkError.unsupportedScheme
         }
 

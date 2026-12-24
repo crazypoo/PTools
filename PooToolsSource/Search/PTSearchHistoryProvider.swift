@@ -19,21 +19,26 @@ public protocol PTSearchHistoryProvider: Sendable {
 public actor PTUserDefaultsSearchHistoryProvider: PTSearchHistoryProvider {
     private let suiteName: String?
     private let key: String
+    public let persistenceEnabled: Bool
     public let maximumCount: Int
 
     public init(suiteName: String? = nil,
                 key: String = "PTools.Search.History",
-                maximumCount: Int = 20) {
+                maximumCount: Int = 20,
+                persistenceEnabled: Bool = true) {
         self.suiteName = suiteName
         self.key = key
+        self.persistenceEnabled = persistenceEnabled
         self.maximumCount = max(1, maximumCount)
     }
 
     public func loadHistory() async -> [String] {
-        values()
+        guard persistenceEnabled else { return [] }
+        return values()
     }
 
     public func save(keyword: String) async {
+        guard persistenceEnabled else { return }
         let value = keyword.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { return }
         var history = values()
@@ -43,11 +48,13 @@ public actor PTUserDefaultsSearchHistoryProvider: PTSearchHistoryProvider {
     }
 
     public func delete(keyword: String) async {
+        guard persistenceEnabled else { return }
         let history = values().filter { $0.caseInsensitiveCompare(keyword) != .orderedSame }
         defaults().set(history, forKey: key)
     }
 
     public func clear() async {
+        guard persistenceEnabled else { return }
         defaults().removeObject(forKey: key)
     }
 

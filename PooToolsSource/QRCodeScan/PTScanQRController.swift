@@ -72,6 +72,10 @@ public class PTScanQRConfig:NSObject {
 
 public typealias PTQRCodeResultBlock = (_ result:String,_ error:NSError?) -> Void
 
+private struct PTScanCGImageBox: @unchecked Sendable {
+    let value: CGImage
+}
+
 @objcMembers
 public class PTScanQRController: PTBaseViewController {
     
@@ -96,6 +100,7 @@ public class PTScanQRController: PTBaseViewController {
     private var isProcessingScanResult = false
     private var hasDeliveredScanResult = false
     private var pendingScanResultTask: Task<Void, Never>?
+    private var scanGeneration: UInt64 = 0
     private var timer = Timer()
     ///處理掃描線動畫
     private var flag = true
@@ -225,6 +230,7 @@ public class PTScanQRController: PTBaseViewController {
     
     public override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        advanceScanGeneration()
         pendingScanResultTask?.cancel()
         pendingScanResultTask = nil
         configureNavigationBar(hidden: false)
@@ -427,7 +433,9 @@ public class PTScanQRController: PTBaseViewController {
             }
             
             view.layer.insertSublayer(videoPreviewLayer, at: 0)
-            Task { @MainActor in
+            let generation = scanGeneration
+            Task { @MainActor [weak self] in
+                guard let self, self.scanGeneration == generation else { return }
                 self.session.startRunning()
             }
             
@@ -447,7 +455,9 @@ public class PTScanQRController: PTBaseViewController {
     //MARK: 添加時間控制器
     func addTimer() {
         if !session.isRunning && hasEntered {
-            Task { @MainActor in
+            let generation = scanGeneration
+            Task { @MainActor [weak self] in
+                guard let self, self.scanGeneration == generation else { return }
                 self.session.startRunning()
             }
         }
@@ -473,6 +483,12 @@ public class PTScanQRController: PTBaseViewController {
         if session.isRunning {
             session.stopRunning()
         }
+    }
+
+    @discardableResult
+    private func advanceScanGeneration() -> UInt64 {
+        scanGeneration &+= 1
+        return scanGeneration
     }
     
     //MARK: 刷新掃描線動畫
@@ -510,6 +526,12 @@ public class PTScanQRController: PTBaseViewController {
     
     //MARK: 獲取二維碼數據後處理回調
     func processResult(result:String,error:NSError?) {
+        guard !hasDeliveredScanResult else { return }
+        hasDeliveredScanResult = true
+        isProcessingScanResult = false
+        pendingScanResultTask?.cancel()
+        pendingScanResultTask = nil
+        advanceScanGeneration()
         PTNSLogConsole(result,levelType: PTLogMode,loggerType: .qrCode)
         resultBlock?(result,error)
 
@@ -523,35 +545,38 @@ public class PTScanQRController: PTBaseViewController {
 
     private func processMetadataResult(result: String, error: NSError?) {
         guard !hasDeliveredScanResult else { return }
-        hasDeliveredScanResult = true
-        pendingScanResultTask = nil
         processResult(result: result, error: error)
     }
     
     //MARK: 根據UIImage來查找QR code
     func findQR(inImage image:UIImage) {
         PTAlertTipsViewController.tipsAlertShow(title: "",subtitle: viewConfig.loadingTitle, icon: .Heart,style:.SupportVisionOS)
+        let generation = advanceScanGeneration()
         self.sessionQueue.async {
             PTGCDManager.shared.runOnMain {
                 self.removeTimer()
             }
         }
-        Task { @MainActor in
-            guard let cgImage = image.cgImage,
-                  let detector = CIDetector(
-                    ofType: CIDetectorTypeQRCode,
-                    context: nil,
-                    options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]
-                  ),
-                  let result = detector.features(in: CIImage(cgImage: cgImage))
-                    .compactMap({ $0 as? CIQRCodeFeature })
+        guard let cgImage = image.cgImage else {
+            processResult(result: "", error: NSError(domain: "PT Scan no code".localized(), code: 500))
+            return
+        }
+        let imageBox = PTScanCGImageBox(value: cgImage)
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let result = autoreleasepool {
+                let detector = CIDetector(ofType: CIDetectorTypeQRCode,
+                                          context: nil,
+                                          options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
+                return detector?.features(in: CIImage(cgImage: imageBox.value))
+                    .compactMap { $0 as? CIQRCodeFeature }
                     .compactMap(\.messageString)
-                    .first(where: { !$0.isEmpty }) else {
-                self.processResult(result: "", error: NSError(domain: "PT Scan no code".localized(), code: 500))
-                return
+                    .first(where: { !$0.isEmpty })
             }
-
-            self.processResult(result: result, error: nil)
+            await MainActor.run {
+                guard let self, self.scanGeneration == generation else { return }
+                self.processResult(result: result ?? "",
+                                   error: result == nil ? NSError(domain: "PT Scan no code".localized(), code: 500) : nil)
+            }
         }
     }
 }
@@ -573,6 +598,7 @@ extension PTScanQRController:@MainActor AVCaptureMetadataOutputObjectsDelegate {
                 }
                 self.layerArr.removeAll()
                 self.isProcessingScanResult = false
+                self.advanceScanGeneration()
                 self.hasDeliveredScanResult = false
                 self.pendingScanResultTask?.cancel()
                 self.pendingScanResultTask = nil
@@ -684,9 +710,10 @@ extension PTScanQRController:@MainActor AVCaptureMetadataOutputObjectsDelegate {
         backBtn.isHidden = true
         if detectedCodes.count == 1, let result = detectedCodes.first?.message {
             pendingScanResultTask?.cancel()
+            let generation = scanGeneration
             pendingScanResultTask = Task { @MainActor [weak self] in
                 try? await Task.sleep(for: .milliseconds(800))
-                guard !Task.isCancelled, let self else { return }
+                guard !Task.isCancelled, let self, self.scanGeneration == generation else { return }
                 self.processMetadataResult(result: result,error: nil)
             }
         }

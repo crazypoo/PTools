@@ -1,0 +1,4847 @@
+{
+  "schemaVersion": 1,
+  "source": "swift package dump-package",
+  "platforms": {
+    "iOS": "17.0",
+    "macOS": "14.0",
+    "tvOS": "17.0",
+    "watchOS": "10.0",
+    "visionOS": "1.0"
+  },
+  "missingDeclarations": [],
+  "targets": [
+    {
+      "target": "PToolsLogging",
+      "path": "PooToolsSource/PToolsLogging",
+      "imports": [
+        "Foundation",
+        "OSLog",
+        "os"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsCore",
+      "path": "PooToolsSource/PToolsCore",
+      "imports": [
+        "Foundation",
+        "ObjectiveC",
+        "os"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsApplicationLinks",
+      "path": "PooToolsSource/PToolsAppz",
+      "imports": [
+        "AppKit",
+        "Foundation",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsVariantCore",
+      "path": "PooToolsSource/PToolsVariantCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsConstraintLayout",
+      "path": "PooToolsSource/PToolsConstraintLayout",
+      "imports": [
+        "Foundation",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAcknowledgementsCore",
+      "path": "PooToolsSource/PToolsAcknowledgementsCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAcknowledgements",
+      "path": "PooToolsSource/PToolsAcknowledgements",
+      "imports": [
+        "PToolsAcknowledgementsCore",
+        "PToolsSymbols",
+        "PooToolsSearch",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelCore",
+      "path": "PooToolsSource/PToolsModelCore",
+      "imports": [
+        "Foundation",
+        "FoundationNetworking"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelMacroPlugin",
+      "path": "PToolsModelMacros",
+      "imports": [
+        "SwiftCompilerPlugin",
+        "SwiftSyntax",
+        "SwiftSyntaxBuilder",
+        "SwiftSyntaxMacros"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModel",
+      "path": "PooToolsSource/PToolsModel",
+      "imports": [],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelLegacySmartCodable",
+      "path": "PooToolsSource/PToolsModelLegacySmartCodable",
+      "imports": [
+        "Foundation",
+        "SmartCodable"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelLegacyKakaJSON",
+      "path": "PooToolsSource/PToolsModelLegacyKakaJSON",
+      "imports": [
+        "Foundation",
+        "KakaJSON",
+        "ptools"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelUIKit",
+      "path": "PooToolsSource/PToolsModelUIKit",
+      "imports": [
+        "PToolsModelCore",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelCombine",
+      "path": "PooToolsSource/PToolsModelCombine",
+      "imports": [
+        "Combine",
+        "Observation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTModelBenchmark",
+      "path": "Benchmarks/PTModel/Runner",
+      "imports": [
+        "Foundation",
+        "PToolsModel"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTModelLegacySmartCodableFixture",
+      "path": "Fixtures/PTModelConsumers/SmartCodableLegacyApp",
+      "imports": [
+        "Foundation",
+        "PToolsModelLegacySmartCodable",
+        "SmartCodable"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTModelLegacyKakaJSONFixture",
+      "path": "Fixtures/PTModelConsumers/KakaJSONLegacyApp",
+      "imports": [
+        "Foundation",
+        "KakaJSON",
+        "PToolsModelLegacyKakaJSON"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTModelMixedLegacyFixture",
+      "path": "Fixtures/PTModelConsumers/MixedLegacyApp",
+      "imports": [
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTModelOnlyFixture",
+      "path": "Fixtures/PTModelConsumers/PTModelOnlyApp",
+      "imports": [
+        "Foundation",
+        "PToolsModel"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTAcknowledgementsGenerator",
+      "path": "Tools/PTAcknowledgementsGenerator",
+      "imports": [
+        "Darwin",
+        "Foundation",
+        "Glibc",
+        "PToolsAcknowledgementsCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDevice",
+      "path": "PooToolsSource/PToolsDevice",
+      "imports": [
+        "AVFoundation",
+        "CoreLocation",
+        "CoreMotion",
+        "Darwin",
+        "Foundation",
+        "LocalAuthentication",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDate",
+      "path": "PooToolsSource/PToolsDate",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsUIFoundation",
+      "path": "PooToolsSource/PToolsUIFoundation",
+      "imports": [
+        "AVFoundation",
+        "AppKit",
+        "CoreText",
+        "Foundation",
+        "ObjectiveC",
+        "PToolsCore",
+        "SnapKit",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSplitView",
+      "path": "PooToolsSource/SplitView",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsOverlay",
+      "path": "PooToolsSource/Overlay",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsBanner",
+      "path": "PooToolsSource/Banner",
+      "imports": [
+        "Foundation",
+        "PToolsCore",
+        "PToolsOverlay",
+        "PToolsSymbols",
+        "SnapKit",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPopover",
+      "path": "PooToolsSource/Popover",
+      "imports": [
+        "PToolsCore",
+        "PToolsOverlay",
+        "PToolsSymbols",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSymbols",
+      "path": "PooToolsSource/PToolsSymbols",
+      "imports": [
+        "Foundation",
+        "OSLog",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsPermissionCore",
+      "path": "PooToolsSource/PToolsPermissionCore",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "os"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsPermissionUI",
+      "path": "PooToolsSource/PToolsPermissionUI",
+      "imports": [
+        "Foundation",
+        "PToolsPermissionCore",
+        "PToolsUIFoundation",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsMediaCore",
+      "path": "PooToolsSource/PToolsMediaCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsHTTPServer",
+      "path": "PooToolsSource/PToolsHTTPServer",
+      "imports": [
+        "Foundation",
+        "Security",
+        "UniformTypeIdentifiers",
+        "zlib"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal",
+      "imports": [
+        "Foundation",
+        "PToolsHTTPServer"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsConnectivity",
+      "path": "PooToolsSource/PToolsConnectivity",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsStorageCore",
+      "path": "PooToolsSource/PToolsStorageCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsStorage",
+      "path": "PooToolsSource/PToolsStorage",
+      "imports": [
+        "Foundation",
+        "PToolsStorageCore",
+        "PooToolsKeyChain"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsRouteCore",
+      "path": "PooToolsSource/PToolsRouteCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDeepLink",
+      "path": "PooToolsSource/PToolsDeepLink",
+      "imports": [
+        "Foundation",
+        "PToolsRouteCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsNotifications",
+      "path": "PooToolsSource/PToolsNotifications",
+      "imports": [
+        "CoreLocation",
+        "Foundation",
+        "PTNotificationPermission",
+        "PToolsRouteCore",
+        "UniformTypeIdentifiers",
+        "UserNotifications"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsBackgroundTasks",
+      "path": "PooToolsSource/PToolsBackgroundTasks",
+      "imports": [
+        "BackgroundTasks",
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsTheme",
+      "path": "PooToolsSource/PToolsTheme",
+      "imports": [
+        "Foundation",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAccessibility",
+      "path": "PooToolsSource/PToolsAccessibility",
+      "imports": [
+        "Foundation",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsContentState",
+      "path": "PooToolsSource/PToolsContentState",
+      "imports": [
+        "Foundation",
+        "PToolsConnectivity",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsForm",
+      "path": "PooToolsSource/PToolsForm",
+      "imports": [
+        "Foundation",
+        "PToolsAccessibility",
+        "PToolsCore",
+        "PToolsSymbols",
+        "PToolsTheme",
+        "PooToolsCheckBox",
+        "PooToolsInput",
+        "PooToolsPicker",
+        "PooToolsSlider",
+        "PooToolsStepper",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsBluetooth",
+      "path": "PooToolsSource/PToolsBluetooth",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDocuments",
+      "path": "PooToolsSource/PToolsDocuments",
+      "imports": [
+        "Foundation",
+        "PDFKit",
+        "PooToolsPDF",
+        "QuickLook",
+        "SnapKit",
+        "UIKit",
+        "UniformTypeIdentifiers"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSimulationCore",
+      "path": "PooToolsSource/PToolsSimulationCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSimulation",
+      "path": "PooToolsSource/PToolsSimulation",
+      "imports": [
+        "Foundation",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsCore",
+        "PToolsDevice",
+        "PToolsSimulationCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsConfiguration",
+      "path": "PooToolsSource/PToolsConfiguration",
+      "imports": [
+        "Foundation",
+        "PToolsStorage",
+        "PToolsStorageCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsFeedback",
+      "path": "PooToolsSource/PToolsFeedback",
+      "imports": [
+        "AudioToolbox",
+        "CoreHaptics",
+        "Foundation",
+        "PToolsCore",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAudio",
+      "path": "PooToolsSource/PToolsAudio",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "PTMicPermission"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAppIntents",
+      "path": "PooToolsSource/PToolsAppIntents",
+      "imports": [
+        "AppIntents",
+        "Foundation",
+        "PToolsRouteCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsWidgetCore",
+      "path": "PooToolsSource/PToolsWidgetCore",
+      "imports": [
+        "Foundation",
+        "PToolsDeepLink",
+        "PToolsRouteCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "WidgetKit"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsActivities",
+      "path": "PooToolsSource/PToolsActivities",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDatabaseCore",
+      "path": "PooToolsSource/PToolsDatabaseCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDatabase",
+      "path": "PooToolsSource/PToolsDatabase",
+      "imports": [
+        "Foundation",
+        "PToolsDatabaseCore",
+        "SQLite3"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAuthCore",
+      "path": "PooToolsSource/PToolsAuthCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAuth",
+      "path": "PooToolsSource/PToolsAuth",
+      "imports": [
+        "AuthenticationServices",
+        "CryptoKit",
+        "Foundation",
+        "PToolsAuthCore",
+        "PToolsStorage",
+        "PToolsStorageCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsTransferCore",
+      "path": "PooToolsSource/PToolsTransferCore",
+      "imports": [
+        "Foundation",
+        "FoundationNetworking"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsTransfer",
+      "path": "PooToolsSource/PToolsTransfer",
+      "imports": [
+        "CryptoKit",
+        "Foundation",
+        "PToolsTransferCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSyncCore",
+      "path": "PooToolsSource/PToolsSyncCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSync",
+      "path": "PooToolsSource/PToolsSync",
+      "imports": [
+        "Foundation",
+        "PToolsConnectivity",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsSyncCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsStoreKit",
+      "path": "PooToolsSource/PToolsStoreKit",
+      "imports": [
+        "Foundation",
+        "StoreKit"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsObservabilityCore",
+      "path": "PooToolsSource/PToolsObservabilityCore",
+      "imports": [
+        "Foundation",
+        "PToolsCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsObservability",
+      "path": "PooToolsSource/PToolsObservability",
+      "imports": [
+        "Foundation",
+        "OSLog",
+        "PToolsLogging",
+        "PToolsObservabilityCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsWebBridge",
+      "path": "PooToolsSource/PToolsWebBridge",
+      "imports": [
+        "Foundation",
+        "PToolsWebCore",
+        "WebKit"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsWeb",
+      "path": "PooToolsSource/PToolsWeb",
+      "imports": [
+        "PToolsWebBridge",
+        "SnapKit",
+        "UIKit",
+        "WebKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsWebKit",
+      "path": "PooToolsSource/WebKit",
+      "imports": [
+        "UIKit",
+        "WebKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsMapCore",
+      "path": "PooToolsSource/PToolsMapCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsMap",
+      "path": "PooToolsSource/PToolsMap",
+      "imports": [
+        "Contacts",
+        "Foundation",
+        "MapKit",
+        "PToolsMapCore",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAppIntegrity",
+      "path": "PooToolsSource/PToolsAppIntegrity",
+      "imports": [
+        "DeviceCheck",
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsRealtimeCore",
+      "path": "PooToolsSource/PToolsRealtimeCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsRealtime",
+      "path": "PooToolsSource/PToolsRealtime",
+      "imports": [
+        "Foundation",
+        "PToolsRealtimeCore",
+        "PooToolsSocketKit"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsFontCatalogCore",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "ptools",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCustomerLabel",
+      "path": "PooToolsSource/Label",
+      "imports": [
+        "Foundation",
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsProgressBar",
+      "path": "PooToolsSource/ProgressBar",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPageControl",
+      "path": "PooToolsSource/PageControl",
+      "imports": [
+        "Foundation",
+        "PToolsCore",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsLoading",
+      "path": "PooToolsSource/Loading",
+      "imports": [
+        "Foundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsHud",
+      "path": "PooToolsSource/Hud",
+      "imports": [
+        "PooToolsProgressBar",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsLivePhoto",
+      "path": "PooToolsSource/LivePhoto",
+      "imports": [
+        "AVFoundation",
+        "CoreMedia",
+        "MobileCoreServices",
+        "Photos",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsShare",
+      "path": "PooToolsSource/Share",
+      "imports": [
+        "PooToolsCustomerLabel",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPDF",
+      "path": "PooToolsSource/PDF",
+      "imports": [
+        "CoreGraphics",
+        "Foundation",
+        "PDFKit",
+        "PToolsCore",
+        "SnapKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTCameraPermission",
+      "path": "PooToolsSource/CameraPermission",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTLocationPermission",
+      "path": "PooToolsSource/LocationPermission",
+      "imports": [
+        "CoreLocation",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTCalendarPermission",
+      "path": "PooToolsSource/CalendarPermission",
+      "imports": [
+        "EventKit",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTMotionPermission",
+      "path": "PooToolsSource/MotionPermission",
+      "imports": [
+        "CoreMotion",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTTrackingPermission",
+      "path": "PooToolsSource/TrackingPermission",
+      "imports": [
+        "AppTrackingTransparency",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTRemindersPermission",
+      "path": "PooToolsSource/RemindersPermission",
+      "imports": [
+        "EventKit",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTSpeechPermission",
+      "path": "PooToolsSource/SpeechPremission",
+      "imports": [
+        "Foundation",
+        "PToolsPermissionCore",
+        "Speech"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTHealthPermission",
+      "path": "PooToolsSource/HealthPermission",
+      "imports": [
+        "Foundation",
+        "HealthKit",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTFaceIDPermission",
+      "path": "PooToolsSource/FaceIDPermission",
+      "imports": [
+        "Foundation",
+        "LocalAuthentication",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTContactsPermission",
+      "path": "PooToolsSource/ContactsPermission",
+      "imports": [
+        "Contacts",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTMicPermission",
+      "path": "PooToolsSource/MicPermission",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTMediaPermission",
+      "path": "PooToolsSource/MeidaLibraryPermission",
+      "imports": [
+        "Foundation",
+        "MediaPlayer",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTBluetoothPermission",
+      "path": "PooToolsSource/BluetoothPermission",
+      "imports": [
+        "CoreBluetooth",
+        "Foundation",
+        "PToolsPermissionCore"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTSiriPermission",
+      "path": "PooToolsSource/SiriPermission",
+      "imports": [
+        "Foundation",
+        "Intents",
+        "PToolsPermissionCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PTNotificationPermission",
+      "path": "PooToolsSource/NotificationPermission",
+      "imports": [
+        "PToolsPermissionCore",
+        "os"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsNetworkModelCore",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore",
+      "imports": [
+        "Foundation",
+        "Security"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsNetwork",
+      "path": "PooToolsSource/NetWork",
+      "imports": [
+        "Alamofire",
+        "CoreTelephony",
+        "Foundation",
+        "Network",
+        "PToolsConnectivity",
+        "PToolsCore",
+        "PToolsLogging",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsTransferCore",
+        "Photos",
+        "PooToolsLoading",
+        "UIKit",
+        "os",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSecurity",
+      "path": "PooToolsSource/Security",
+      "imports": [
+        "CryptoKit",
+        "Foundation",
+        "PToolsSecurityCore",
+        "Security"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSearchBar",
+      "path": "PooToolsSource/SearchBar",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSearch",
+      "path": "PooToolsSource/Search",
+      "imports": [
+        "Foundation",
+        "PToolsCore",
+        "PToolsSymbols",
+        "PToolsUIFoundation",
+        "PooToolsSearchBar",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsMediaViewer",
+      "path": "PooToolsSource/MediaViewer",
+      "imports": [
+        "AVFoundation",
+        "AVKit",
+        "Kingfisher",
+        "PToolsUIFoundation",
+        "Photos",
+        "PhotosUI",
+        "PooToolsLivePhoto",
+        "PooToolsPageControl",
+        "PooToolsProgressBar",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsImagePicker",
+      "path": "PooToolsSource/ImagePicker",
+      "imports": [
+        "ObjectiveC",
+        "PTCameraPermission",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsHarbethKit",
+      "path": "PooToolsSource/C7Collector",
+      "imports": [
+        "AVFoundation",
+        "CoreImage",
+        "CoreVideo",
+        "Foundation",
+        "Harbeth",
+        "PTCameraPermission",
+        "PToolsSymbols",
+        "Photos",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsFilterCamera",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsImageEditor",
+      "path": "PooToolsSource/ImageEditor",
+      "imports": [
+        "AVFoundation",
+        "CoreImage",
+        "Foundation",
+        "Harbeth",
+        "PToolsCore",
+        "PToolsSymbols",
+        "Photos",
+        "PooToolsHarbethKit",
+        "PooToolsPhotoPicker",
+        "SnapKit",
+        "UIKit",
+        "Vision",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsVideoEditor",
+      "path": "PooToolsSource/VideoEditor",
+      "imports": [
+        "AVFoundation",
+        "AVKit",
+        "CoreVideo",
+        "Foundation",
+        "Harbeth",
+        "PToolsCore",
+        "PToolsSymbols",
+        "Photos",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsLoading",
+        "QuartzCore",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSVG",
+      "path": "PooToolsSource/KingfisherSVG",
+      "imports": [
+        "Kingfisher",
+        "PocketSVG",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCheckDirtyWord",
+      "path": "PooToolsSource/CheckDirtyWord",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsStepper",
+      "path": "PooToolsSource/Stepper",
+      "imports": [
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsBankCard",
+      "path": "PooToolsSource/BankCard",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsBioID",
+      "path": "PooToolsSource/BioID",
+      "imports": [
+        "Foundation",
+        "LocalAuthentication",
+        "PooToolsSecurity",
+        "Security",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCalendar",
+      "path": "PooToolsSource/Calendar",
+      "imports": [
+        "PTCalendarPermission",
+        "PTRemindersPermission",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsTelephony",
+      "path": "PooToolsSource/CallMessageMail",
+      "imports": [
+        "MessageUI",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCheckBox",
+      "path": "PooToolsSource/CheckBox",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCodeView",
+      "path": "PooToolsSource/CodeView",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCountry",
+      "path": "PooToolsSource/Country",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsGuide",
+      "path": "PooToolsSource/Guide",
+      "imports": [
+        "AVKit",
+        "Kingfisher",
+        "PooToolsPageControl",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsInstructions",
+      "path": "PooToolsSource/Instructions",
+      "imports": [
+        "Foundation",
+        "PToolsOverlay",
+        "SnapKit",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsInput",
+      "path": "PooToolsSource/Input",
+      "imports": [
+        "Foundation",
+        "PToolsCore",
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsKeyboard",
+      "path": "PooToolsSource/Keyboard",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsKeyChain",
+      "path": "PooToolsSource/KeyChain",
+      "imports": [
+        "Foundation",
+        "PToolsSecurityCore",
+        "Security"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsMotion",
+      "path": "PooToolsSource/Motion",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPhoneInfo",
+      "path": "PooToolsSource/PhoneInfo",
+      "imports": [
+        "Darwin",
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsRateView",
+      "path": "PooToolsSource/RateView",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsScrollBanner",
+      "path": "PooToolsSource/ScrollBanner",
+      "imports": [
+        "AVFoundation",
+        "AVKit",
+        "PToolsUIFoundation",
+        "PooToolsPageControl",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSegmented",
+      "path": "PooToolsSource/Segmented",
+      "imports": [
+        "Kingfisher",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsHandSign",
+      "path": "PooToolsSource/SignView",
+      "imports": [
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSlider",
+      "path": "PooToolsSource/Slider",
+      "imports": [
+        "CoreGraphics",
+        "SnapKit",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCheckUpdate",
+      "path": "PooToolsSource/CheckUpdate",
+      "imports": [
+        "Alamofire",
+        "PooToolsHud",
+        "PooToolsLoading",
+        "PooToolsNetwork",
+        "SwiftJWT",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsLayout",
+      "path": "PooToolsSource/Layout",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsLocation",
+      "path": "PooToolsSource/Location",
+      "imports": [
+        "CoreLocation",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSmartScreenshot",
+      "path": "PooToolsSource/ScreenShot",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "WebKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPagingControl",
+      "path": "PooToolsSource/SegmentControl",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsScanQRCode",
+      "path": "PooToolsSource/QRCodeScan",
+      "imports": [
+        "PToolsCore",
+        "Photos",
+        "PooToolsImagePicker",
+        "PooToolsPhotoPicker",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsStepCount",
+      "path": "PooToolsSource/HealthKit",
+      "imports": [
+        "HealthKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsContact",
+      "path": "PooToolsSource/Contact",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsVision",
+      "path": "PooToolsSource/Vision",
+      "imports": [
+        "ImageIO",
+        "UIKit",
+        "Vision",
+        "VisionKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsRouter",
+      "path": "PooToolsSource/Router",
+      "imports": [
+        "Foundation",
+        "PToolsDeepLink",
+        "PToolsRouteCore",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPing",
+      "path": "PooToolsSource/Ping",
+      "imports": [
+        "CFNetwork",
+        "Foundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSpeedPanel",
+      "path": "PooToolsSource/SpeedPanel",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsNetworkSpeedTest",
+      "path": "PooToolsSource/NetworkSpeedTest",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsOSSKitSpeech",
+      "path": "PooToolsSource/OSSKit",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsiOS17Tips",
+      "path": "PooToolsSource/iOS17Tips",
+      "imports": [
+        "SnapKit",
+        "TipKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsWhatsNewsKit",
+      "path": "PooToolsSource/WhatsNewsKit",
+      "imports": [
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsHeartRate",
+      "path": "PooToolsSource/HeartRate",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "Lottie",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsChinesePinyin",
+      "path": "PooToolsSource/Pinyin",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsCircle",
+      "path": "PooToolsSource/Circle",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsMessageKit",
+      "path": "PooToolsSource/MessageKit",
+      "imports": [
+        "AVFoundation",
+        "Foundation",
+        "MapKit",
+        "PToolsSymbols",
+        "PToolsUIFoundation",
+        "Photos",
+        "PooToolsCustomerLabel",
+        "PooToolsNetwork",
+        "PooToolsProgressBar",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsSocketKit",
+      "path": "PooToolsSource/SocketKit",
+      "imports": [
+        "Foundation",
+        "PToolsLogging",
+        "PooToolsNetwork",
+        "Security",
+        "ptools"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsTipsView",
+      "path": "PooToolsSource/TipsView",
+      "imports": [
+        "PToolsOverlay",
+        "SwiftUI",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsPicker",
+      "path": "PooToolsSource/Picker",
+      "imports": [
+        "Foundation",
+        "PToolsCore",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsDEBUG",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugConsoleCore",
+      "path": "PooToolsSource/PToolsDebugCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugConsoleUI",
+      "path": "PooToolsSource/PToolsDebugConsoleUI",
+      "imports": [
+        "PToolsOverlay",
+        "SnapKit",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugCore",
+      "path": "PooToolsSource/PToolsDebugCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugMetricsCore",
+      "path": "PooToolsSource/PToolsDebugMetricsCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugMetricsUI",
+      "path": "PooToolsSource/PToolsDebugMetricsUI",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInspectorCore",
+      "path": "PooToolsSource/PToolsDebugInspectorCore",
+      "imports": [
+        "CryptoKit",
+        "Foundation",
+        "PToolsStudioProtocolCore"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInspectorUI",
+      "path": "PooToolsSource/PToolsDebugInspectorUI",
+      "imports": [
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInspectorLegacyUI",
+      "path": "PooToolsSource/Inspector",
+      "imports": [
+        "AVFoundation",
+        "CoreGraphics",
+        "Foundation",
+        "GameController",
+        "MapKit",
+        "MobileCoreServices",
+        "PToolsSymbols",
+        "QuartzCore",
+        "SnapKit",
+        "SwiftUI",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "WebKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugNetworkCore",
+      "path": "PooToolsSource",
+      "imports": [
+        "ARKit",
+        "AVFoundation",
+        "AVKit",
+        "Accelerate",
+        "Alamofire",
+        "AppIntents",
+        "AppKit",
+        "AppTrackingTransparency",
+        "AudioToolbox",
+        "AuthenticationServices",
+        "BackgroundTasks",
+        "CFNetwork",
+        "Combine",
+        "CommonCrypto",
+        "Contacts",
+        "CoreBluetooth",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CoreHaptics",
+        "CoreImage",
+        "CoreLocation",
+        "CoreMedia",
+        "CoreMotion",
+        "CoreTelephony",
+        "CoreText",
+        "CoreVideo",
+        "CryptoKit",
+        "Darwin",
+        "DeviceCheck",
+        "Dispatch",
+        "EventKit",
+        "FLEX",
+        "Foundation",
+        "FoundationNetworking",
+        "GameController",
+        "Harbeth",
+        "HealthKit",
+        "ImageIO",
+        "InAppViewDebugger",
+        "Intents",
+        "KakaJSON",
+        "Kingfisher",
+        "LocalAuthentication",
+        "Lottie",
+        "MachO",
+        "MapKit",
+        "MediaPlayer",
+        "MessageUI",
+        "MetricKit",
+        "MobileCoreServices",
+        "Network",
+        "OSLog",
+        "ObjectiveC",
+        "Observation",
+        "PDFKit",
+        "PTCalendarPermission",
+        "PTCameraPermission",
+        "PTMicPermission",
+        "PTNotificationPermission",
+        "PTRemindersPermission",
+        "PToolsAccessibility",
+        "PToolsAcknowledgementsCore",
+        "PToolsAuthCore",
+        "PToolsBackgroundTasks",
+        "PToolsBluetooth",
+        "PToolsConnectivity",
+        "PToolsConstraintLayout",
+        "PToolsCore",
+        "PToolsDatabase",
+        "PToolsDatabaseCore",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsDeepLink",
+        "PToolsDevice",
+        "PToolsFontCatalogCore",
+        "PToolsHTTPServer",
+        "PToolsLogging",
+        "PToolsMapCore",
+        "PToolsModelCore",
+        "PToolsModelLegacyKakaJSON",
+        "PToolsModelLegacySmartCodable",
+        "PToolsNetworkModelCore",
+        "PToolsNotifications",
+        "PToolsObservabilityCore",
+        "PToolsOverlay",
+        "PToolsPermissionCore",
+        "PToolsRealtimeCore",
+        "PToolsRouteCore",
+        "PToolsSecurityCore",
+        "PToolsSimulationCore",
+        "PToolsStorage",
+        "PToolsStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsSymbols",
+        "PToolsSyncCore",
+        "PToolsTheme",
+        "PToolsTransferCore",
+        "PToolsUIFoundation",
+        "PToolsWebBridge",
+        "PToolsWebCore",
+        "Photos",
+        "PhotosUI",
+        "PocketSVG",
+        "PooToolsCheckBox",
+        "PooToolsCustomerLabel",
+        "PooToolsDEBUG",
+        "PooToolsHarbethKit",
+        "PooToolsHud",
+        "PooToolsImageEditor",
+        "PooToolsImagePicker",
+        "PooToolsInput",
+        "PooToolsKeyChain",
+        "PooToolsLivePhoto",
+        "PooToolsLoading",
+        "PooToolsMediaViewer",
+        "PooToolsNetwork",
+        "PooToolsPDF",
+        "PooToolsPageControl",
+        "PooToolsPhotoPicker",
+        "PooToolsPicker",
+        "PooToolsProgressBar",
+        "PooToolsSearch",
+        "PooToolsSearchBar",
+        "PooToolsSecurity",
+        "PooToolsShare",
+        "PooToolsSlider",
+        "PooToolsSocketKit",
+        "PooToolsStepper",
+        "QuartzCore",
+        "QuickLook",
+        "SDWebImage",
+        "SQLite3",
+        "SceneKit",
+        "Security",
+        "SmartCodable",
+        "SnapKit",
+        "Speech",
+        "StoreKit",
+        "SwiftJWT",
+        "SwiftUI",
+        "TipKit",
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "UserNotifications",
+        "Vision",
+        "VisionKit",
+        "WebKit",
+        "WidgetKit",
+        "os",
+        "ptools",
+        "zlib"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugStorageCore",
+      "path": "PooToolsSource/Debug",
+      "imports": [
+        "CoreLocation",
+        "Darwin",
+        "Foundation",
+        "Kingfisher",
+        "PToolsBackgroundTasks",
+        "PToolsConnectivity",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugCore",
+        "PToolsDebugInspectorLegacyUI",
+        "PToolsDebugInventoryCore",
+        "PToolsDebugMetricsCore",
+        "PToolsDebugMetricsUI",
+        "PToolsLogging",
+        "PToolsNotifications",
+        "PToolsOverlay",
+        "PToolsStorage",
+        "PooToolsNetwork",
+        "PooToolsShare",
+        "QuartzCore",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInventoryCore",
+      "path": "PooToolsSource/PToolsDebugInventoryCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsStudioProtocolCore",
+      "path": "PooToolsSource/PToolsStudioProtocolCore",
+      "imports": [
+        "Foundation"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugStudioBridge",
+      "path": "PooToolsSource/DebugStudioBridge",
+      "imports": [
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugNetworkCore",
+        "PToolsDebugStorageCore",
+        "PToolsStudioProtocolCore",
+        "PooToolsDEBUG",
+        "Security",
+        "SwiftUI",
+        "UIKit"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsDEBUGTrackingEyes",
+      "path": "PooToolsSource/WhereIsMyEye",
+      "imports": [
+        "ARKit",
+        "Foundation",
+        "ImageIO",
+        "SceneKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsLaunchTimeProfiler",
+      "path": "PooToolsSource/LaunchTimeProfiler",
+      "imports": [
+        "Foundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsBluetoothTests",
+      "path": "Tests/PToolsBluetoothTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PooToolsMotionTests",
+      "path": "Tests/PooToolsMotionTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsStudioProtocolCoreTests",
+      "path": "Tests/PToolsStudioProtocolCoreTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsCoreTests",
+      "path": "Tests/PooToolsCoreTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAcknowledgementsCoreTests",
+      "path": "Tests/PToolsAcknowledgementsCoreTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsModelTests",
+      "path": "Tests/PToolsModelTests",
+      "imports": [
+        "Foundation",
+        "PToolsModel",
+        "SwiftSyntaxMacros",
+        "SwiftSyntaxMacrosTestSupport",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDeviceTests",
+      "path": "Tests/PToolsDeviceTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSecurityTests",
+      "path": "Tests/PToolsSecurityTests",
+      "imports": [
+        "CryptoKit",
+        "Security",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDateTests",
+      "path": "Tests/PToolsDateTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsUIFoundationTests",
+      "path": "Tests/PToolsUIFoundationTests",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "XCTest",
+        "ptools"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsRichTextTests",
+      "path": "Tests/PToolsRichTextTests",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsNetworkTests",
+      "path": "Tests/PToolsNetworkTests",
+      "imports": [
+        "Alamofire",
+        "Foundation",
+        "PToolsCore",
+        "PToolsModelCore",
+        "PToolsNetworkModelCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsNetworkRuntimeTests",
+      "path": "Tests/PToolsNetworkTests",
+      "imports": [
+        "Alamofire",
+        "Foundation",
+        "PToolsCore",
+        "PToolsModelCore",
+        "PToolsNetworkModelCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsMessageKitTests",
+      "path": "Tests/PToolsMessageKitTests",
+      "imports": [
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsListTests",
+      "path": "Tests/PToolsListTests",
+      "imports": [
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsFontTests",
+      "path": "Tests/PToolsFontTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsFontRuntimeTests",
+      "path": "Tests/PToolsFontTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsNavigationTests",
+      "path": "Tests/PToolsNavigationTests",
+      "imports": [
+        "CoreGraphics",
+        "PooToolsSplitView",
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsMediaTests",
+      "path": "Tests/PToolsMediaTests",
+      "imports": [
+        "AVFoundation",
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsPhotoPickerTests",
+      "path": "Tests/PToolsPhotoPickerTests",
+      "imports": [
+        "Photos",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsPermissionTests",
+      "path": "Tests/PToolsPermissionTests",
+      "imports": [
+        "PToolsPermissionCore",
+        "UIKit",
+        "XCTest",
+        "os"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsLoggingTests",
+      "path": "Tests/PToolsLoggingTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSymbolsTests",
+      "path": "Tests/PToolsSymbolsTests",
+      "imports": [
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsBannerTests",
+      "path": "Tests/PToolsBannerTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsScrollBannerTests",
+      "path": "Tests/PToolsScrollBannerTests",
+      "imports": [
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsSocketKitTests",
+      "path": "Tests/PToolsSocketKitTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugTests",
+      "path": "Tests/PToolsDebugTests",
+      "imports": [
+        "Foundation",
+        "PToolsDebugConsoleUI",
+        "PToolsDebugMetricsUI",
+        "PooToolsDEBUG",
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugConsoleCoreTests",
+      "path": "Tests/PToolsDebugConsoleCoreTests",
+      "imports": [
+        "PToolsDebugConsoleCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugCoreTests",
+      "path": "Tests/PToolsDebugCoreTests",
+      "imports": [
+        "Dispatch",
+        "PToolsDebugCore",
+        "PToolsDebugMetricsCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugNetworkCoreTests",
+      "path": "Tests/PToolsDebugNetworkCoreTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInspectorCoreTests",
+      "path": "Tests/PToolsDebugInspectorCoreTests",
+      "imports": [
+        "PToolsDebugInspectorCore",
+        "PToolsStudioProtocolCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugStorageCoreTests",
+      "path": "Tests/PToolsDebugStorageCoreTests",
+      "imports": [
+        "Foundation",
+        "PToolsDebugStorageCore",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugInventoryCoreTests",
+      "path": "Tests/PToolsDebugInventoryCoreTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsDebugStudioBridgeTests",
+      "path": "Tests/PToolsDebugStudioBridgeTests",
+      "imports": [
+        "Foundation",
+        "PooToolsDEBUG",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsHTTPServerTests",
+      "path": "Tests/PToolsHTTPServerTests",
+      "imports": [
+        "Foundation",
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsPlatformTests",
+      "path": "Tests/PToolsPlatformTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsAdvancedTests",
+      "path": "Tests/PToolsAdvancedTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsP2Tests",
+      "path": "Tests/PToolsP2Tests",
+      "imports": [
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsApplicationInfrastructureTests",
+      "path": "Tests/PToolsApplicationInfrastructureTests",
+      "imports": [
+        "XCTest"
+      ],
+      "classification": "FOUNDATION_DECLARATION_OK",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    },
+    {
+      "target": "PToolsCodeViewTests",
+      "path": "Tests/PToolsCodeViewTests",
+      "imports": [
+        "UIKit",
+        "XCTest"
+      ],
+      "classification": "REVIEW_UI_PLATFORM_MATRIX",
+      "declaredPlatforms": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0",
+        "visionOS": "1.0"
+      }
+    }
+  ]
+}

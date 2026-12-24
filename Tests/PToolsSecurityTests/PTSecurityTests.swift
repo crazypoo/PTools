@@ -8,17 +8,17 @@ final class PTSecurityTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        originalClient = PTSecurity.keychainClient
+        originalClient = PTSecurity.keychainClient.current()
     }
 
     override func tearDown() {
-        PTSecurity.keychainClient = originalClient
+        PTSecurity.keychainClient.replace(with: originalClient)
         super.tearDown()
     }
 
     func testSaveUsesProtectionOnlyOnAddAndUsesIdentityOnlyForLookup() throws {
         let client = RecordingKeychainClient(addStatus: errSecSuccess)
-        PTSecurity.keychainClient = client
+        PTSecurity.keychainClient.replace(with: client)
 
         try PTSecurity.save(
             Data("secret".utf8),
@@ -40,7 +40,7 @@ final class PTSecurityTests: XCTestCase {
         client.matchingResult = NSDictionary(dictionary: [
             kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         ])
-        PTSecurity.keychainClient = client
+        PTSecurity.keychainClient.replace(with: client)
 
         try PTSecurity.save(
             Data("new-secret".utf8),
@@ -63,7 +63,7 @@ final class PTSecurityTests: XCTestCase {
         client.matchingResult = NSDictionary(dictionary: [
             kSecAttrAccessControl: NSObject()
         ])
-        PTSecurity.keychainClient = client
+        PTSecurity.keychainClient.replace(with: client)
 
         XCTAssertThrowsError(
             try PTSecurity.save(
@@ -78,7 +78,7 @@ final class PTSecurityTests: XCTestCase {
 
     func testReadDistinguishesMissingAndCancelledAuthentication() {
         let missing = RecordingKeychainClient(copyMatchingStatus: errSecItemNotFound)
-        PTSecurity.keychainClient = missing
+        PTSecurity.keychainClient.replace(with: missing)
         XCTAssertThrowsError(
             try PTSecurity.read(options: PTKeychainOptions(service: "tests.security", account: "missing"))
         ) { error in
@@ -86,7 +86,7 @@ final class PTSecurityTests: XCTestCase {
         }
 
         let cancelled = RecordingKeychainClient(copyMatchingStatus: errSecUserCanceled)
-        PTSecurity.keychainClient = cancelled
+        PTSecurity.keychainClient.replace(with: cancelled)
         XCTAssertThrowsError(
             try PTSecurity.read(options: PTKeychainOptions(service: "tests.security", account: "cancelled"))
         ) { error in
@@ -96,7 +96,7 @@ final class PTSecurityTests: XCTestCase {
 
     func testInvalidSynchronizableBiometryCombinationFailsBeforeSecurityCall() {
         let client = RecordingKeychainClient(addStatus: errSecSuccess)
-        PTSecurity.keychainClient = client
+        PTSecurity.keychainClient.replace(with: client)
 
         XCTAssertThrowsError(
             try PTSecurity.save(
@@ -112,9 +112,54 @@ final class PTSecurityTests: XCTestCase {
         XCTAssertTrue(client.addCalls.isEmpty)
     }
 
+    func testEveryDeviceOnlyAccessibilityRejectsSynchronizableItems() {
+        let client = RecordingKeychainClient(addStatus: errSecSuccess)
+        PTSecurity.keychainClient.replace(with: client)
+
+        let accessibilities: [PTKeychainAccessibility] = [
+            .whenUnlockedThisDeviceOnly,
+            .afterFirstUnlockThisDeviceOnly,
+            .whenPasscodeSetThisDeviceOnly
+        ]
+        for accessibility in accessibilities {
+            XCTAssertThrowsError(
+                try PTSecurity.save(
+                    Data("secret".utf8),
+                    options: PTKeychainOptions(service: "tests.security",
+                                               account: UUID().uuidString,
+                                               accessibility: accessibility,
+                                               synchronizable: true)
+                )
+            ) { error in
+                XCTAssertEqual(error as? PTSecurityError, .invalidInput)
+            }
+        }
+        XCTAssertTrue(client.addCalls.isEmpty)
+    }
+
+    func testExistingAccessControlCannotBeAssumedToBeCurrentBiometrySet() {
+        let client = RecordingKeychainClient(addStatus: errSecDuplicateItem)
+        client.matchingResult = NSDictionary(dictionary: [
+            kSecAttrAccessControl: NSObject()
+        ])
+        PTSecurity.keychainClient.replace(with: client)
+
+        XCTAssertThrowsError(
+            try PTSecurity.save(
+                Data("secret".utf8),
+                options: PTKeychainOptions(service: "tests.security",
+                                           account: "biometric-account",
+                                           requiresBiometry: true)
+            )
+        ) { error in
+            XCTAssertEqual(error as? PTSecurityError, .policyConflict)
+        }
+        XCTAssertTrue(client.updateCalls.isEmpty)
+    }
+
     func testSynchronizableAndAccessGroupArePartOfTheIdentityQuery() throws {
         let client = RecordingKeychainClient(addStatus: errSecSuccess)
-        PTSecurity.keychainClient = client
+        PTSecurity.keychainClient.replace(with: client)
 
         try PTSecurity.save(
             Data("secret".utf8),

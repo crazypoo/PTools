@@ -19785,109 +19785,109 @@
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 18,
+      "line": 19,
       "declaration": "public func contains(_ key: String) -> Bool {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 23,
+      "line": 31,
       "declaration": "public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 24,
+      "line": 32,
       "declaration": "public var registry: PTNetworkSensitiveKeyRegistry"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 25,
+      "line": 33,
       "declaration": "public var replacement: String"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 27,
+      "line": 35,
       "declaration": "public init(registry: PTNetworkSensitiveKeyRegistry = .init(), replacement: String = \"[REDACTED]\") {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 32,
+      "line": 40,
       "declaration": "public static let `default` = PTNetworkPrivacyPolicy()"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 34,
+      "line": 42,
       "declaration": "public func redact(_ request: PTNetworkRequestSnapshot) -> PTNetworkRequestSnapshot {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 43,
+      "line": 51,
       "declaration": "public func redact(_ response: PTNetworkCaptureResponseSnapshot) -> PTNetworkCaptureResponseSnapshot {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 50,
+      "line": 58,
       "declaration": "public func redact(_ redirect: PTNetworkRedirectSnapshot) -> PTNetworkRedirectSnapshot {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 57,
+      "line": 65,
       "declaration": "public func redact(_ error: PTNetworkCaptureError) -> PTNetworkCaptureError {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 64,
+      "line": 72,
       "declaration": "public func redact(_ body: PTNetworkBodyCapture, mimeType: String? = nil) -> PTNetworkBodyCapture {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 81,
+      "line": 89,
       "declaration": "public func redact(_ url: URL) -> URL {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 93,
+      "line": 103,
       "declaration": "public func redact(_ headers: [String: String]) -> [String: String] {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 99,
+      "line": 109,
       "declaration": "public func redact(_ data: Data, mimeType: String?) -> Data {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 128,
+      "line": 158,
       "declaration": "public enum PTNetworkRedactor {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 129,
+      "line": 159,
       "declaration": "public static func redact(url: URL, policy: PTNetworkPrivacyPolicy = .default) -> URL {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 133,
+      "line": 163,
       "declaration": "public static func redact(headers: [String: String], policy: PTNetworkPrivacyPolicy = .default) -> [String: String] {"
     },
     {
       "target": "PToolsDebugNetworkCore",
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "line": 137,
+      "line": 167,
       "declaration": "public static func redact(record: PTNetworkCaptureRecord,"
     },
     {
@@ -20919,61 +20919,61 @@
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 20,
+      "line": 28,
       "declaration": "public enum PTDeepLinkError: Error, Sendable, Equatable {"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 27,
+      "line": 35,
       "declaration": "public enum PTDeepLinkParser {"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 28,
+      "line": 36,
       "declaration": "public static func request(from url: URL,"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 70,
+      "line": 81,
       "declaration": "public static func request(from userActivity: NSUserActivity,"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 80,
+      "line": 91,
       "declaration": "public static func request(fromSpotlight spotlightActivity: NSUserActivity,"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 94,
+      "line": 105,
       "declaration": "public struct PTDeepLinkContract: Sendable, Equatable {"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 95,
+      "line": 106,
       "declaration": "public let configuration: PTDeepLinkConfiguration"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 97,
+      "line": 108,
       "declaration": "public init(configuration: PTDeepLinkConfiguration) {"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 101,
+      "line": 112,
       "declaration": "public func request(from url: URL) throws -> PTRouteRequest {"
     },
     {
       "target": "PToolsDeepLink",
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "line": 105,
+      "line": 116,
       "declaration": "public func request(from userActivity: NSUserActivity) throws -> PTRouteRequest {"
     },
     {
@@ -24639,91 +24639,115 @@
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 20,
+      "declaration": "public var sessionTokenExpiresAt: Date?"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
       "line": 21,
-      "declaration": "public init(rootDirectory: URL, allowsUpload: Bool = true, allowsDownload: Bool = true,"
+      "declaration": "public var allowsOverwrite: Bool"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 37,
-      "declaration": "public actor PTHTTPFilePortal {"
+      "line": 23,
+      "declaration": "public init(rootDirectory: URL, allowsUpload: Bool = false, allowsDownload: Bool = true,"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 38,
-      "declaration": "public let server: PTHTTPServer"
-    },
-    {
-      "target": "PToolsHTTPFilePortal",
-      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 39,
-      "declaration": "public let configuration: PTHTTPFilePortalConfiguration"
-    },
-    {
-      "target": "PToolsHTTPFilePortal",
-      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 43,
-      "declaration": "public init(configuration: PTHTTPFilePortalConfiguration,"
-    },
-    {
-      "target": "PToolsHTTPFilePortal",
-      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 52,
-      "declaration": "public func start() async throws -> PTHTTPServerEndpoint {"
-    },
-    {
-      "target": "PToolsHTTPFilePortal",
-      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 61,
-      "declaration": "public func stop() async { await server.stop() }"
+      "line": 44,
+      "declaration": "public init(rootDirectory: URL, allowsUpload: Bool, allowsDownload: Bool,"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
       "line": 62,
+      "declaration": "public static func generateSessionToken(byteCount: Int = 32) -> String {"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 75,
+      "declaration": "public actor PTHTTPFilePortal {"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 76,
+      "declaration": "public let server: PTHTTPServer"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 77,
+      "declaration": "public let configuration: PTHTTPFilePortalConfiguration"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 82,
+      "declaration": "public init(configuration: PTHTTPFilePortalConfiguration,"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 92,
+      "declaration": "public func start() async throws -> PTHTTPServerEndpoint {"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 102,
+      "declaration": "public func stop() async { await server.stop() }"
+    },
+    {
+      "target": "PToolsHTTPFilePortal",
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 103,
       "declaration": "public func forceStop() async { await server.forceStop() }"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 63,
+      "line": 104,
       "declaration": "public func metrics() async -> PTHTTPServerMetrics { await server.currentMetrics() }"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 221,
+      "line": 403,
       "declaration": "public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 222,
+      "line": 404,
       "declaration": "public let name: String"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 223,
+      "line": 405,
       "declaration": "public let path: String"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 224,
+      "line": 406,
       "declaration": "public let isDirectory: Bool"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 225,
+      "line": 407,
       "declaration": "public let byteCount: Int64"
     },
     {
       "target": "PToolsHTTPFilePortal",
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "line": 227,
+      "line": 409,
       "declaration": "public init(name: String, path: String, isDirectory: Bool, byteCount: Int64) {"
     },
     {
@@ -24921,56 +24945,74 @@
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 15,
+      "line": 14,
+      "declaration": "public var maximumTrailerCount: Int"
+    },
+    {
+      "target": "PToolsHTTPServer",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
+      "line": 16,
       "declaration": "public init(maximumRequestLineBytes: Int = 8 * 1024, maximumHeaderBytes: Int = 32 * 1024,"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 27,
+      "line": 32,
+      "declaration": "public init(maximumRequestLineBytes: Int, maximumHeaderBytes: Int,"
+    },
+    {
+      "target": "PToolsHTTPServer",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
+      "line": 45,
       "declaration": "public struct PTHTTPParserError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 28,
+      "line": 46,
       "declaration": "public let status: PTHTTPStatus"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 29,
+      "line": 47,
       "declaration": "public let message: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 31,
+      "line": 49,
       "declaration": "public init(status: PTHTTPStatus = .badRequest, message: String) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 36,
+      "line": 54,
       "declaration": "public var errorDescription: String? { message }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 39,
+      "line": 57,
       "declaration": "public struct PTHTTPParser: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 70,
+      "line": 88,
       "declaration": "public init(limits: PTHTTPParserLimits = PTHTTPParserLimits(), maximumBodyBytes: Int64 = 10 * 1024 * 1024,"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "line": 78,
+      "line": 96,
       "declaration": "public var isFailed: Bool { failed }"
+    },
+    {
+      "target": "PToolsHTTPServer",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
+      "line": 101,
+      "declaration": "public var isAwaitingHeaders: Bool {"
     },
     {
       "target": "PToolsHTTPServer",
@@ -25065,139 +25107,139 @@
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 256,
+      "line": 260,
       "declaration": "public func currentMetrics() -> PTHTTPServerMetrics { metrics }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 656,
+      "line": 664,
       "declaration": "public enum PTHTTPSymlinkPolicy: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 661,
+      "line": 669,
       "declaration": "public struct PTHTTPRange: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 662,
+      "line": 670,
       "declaration": "public let offset: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 663,
+      "line": 671,
       "declaration": "public let length: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 665,
+      "line": 673,
       "declaration": "public init(offset: UInt64, length: UInt64) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 670,
+      "line": 678,
       "declaration": "public static func parse(_ value: String, size: UInt64) -> Self? {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 686,
+      "line": 694,
       "declaration": "public struct PTHTTPStaticFileHandler: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 687,
+      "line": 695,
       "declaration": "public let root: URL"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 688,
+      "line": 696,
       "declaration": "public let indexFile: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 689,
+      "line": 697,
       "declaration": "public let symlinkPolicy: PTHTTPSymlinkPolicy"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 691,
+      "line": 699,
       "declaration": "public init(root: URL, indexFile: String? = \"index.html\", symlinkPolicy: PTHTTPSymlinkPolicy = .deny) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 697,
+      "line": 705,
       "declaration": "public func handle(request: PTHTTPRequest) async throws -> PTHTTPResponse {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 758,
+      "line": 766,
       "declaration": "public struct PTHTTPURLEncodedForm: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 759,
+      "line": 767,
       "declaration": "public let values: [String: [String]]"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 761,
+      "line": 769,
       "declaration": "public init(values: [String: [String]]) { self.values = values }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 763,
+      "line": 771,
       "declaration": "public static func parse(_ body: PTHTTPRequestBody) -> Self? {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 769,
+      "line": 777,
       "declaration": "public struct PTHTTPMultipartPart: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 770,
+      "line": 778,
       "declaration": "public let headers: PTHTTPHeaders"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 771,
+      "line": 779,
       "declaration": "public let body: Data"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 773,
+      "line": 781,
       "declaration": "public init(headers: PTHTTPHeaders, body: Data) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 779,
+      "line": 787,
       "declaration": "public enum PTHTTPMultipartParser {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "line": 780,
+      "line": 788,
       "declaration": "public static func parse(_ body: PTHTTPRequestBody, boundary: String, maximumParts: Int = 100) -> [PTHTTPMultipartPart] {"
     },
     {
@@ -25354,696 +25396,702 @@
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 50,
-      "declaration": "public static let methodNotAllowed = Self(rawValue: 405, reasonPhrase: nil)"
+      "declaration": "public static let conflict = Self(rawValue: 409, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 51,
-      "declaration": "public static let requestTimeout = Self(rawValue: 408, reasonPhrase: nil)"
+      "declaration": "public static let methodNotAllowed = Self(rawValue: 405, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 52,
-      "declaration": "public static let requestEntityTooLarge = Self(rawValue: 413, reasonPhrase: nil)"
+      "declaration": "public static let requestTimeout = Self(rawValue: 408, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 53,
-      "declaration": "public static let requestHeaderFieldsTooLarge = Self(rawValue: 431, reasonPhrase: nil)"
+      "declaration": "public static let requestEntityTooLarge = Self(rawValue: 413, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 54,
-      "declaration": "public static let tooManyRequests = Self(rawValue: 429, reasonPhrase: nil)"
+      "declaration": "public static let requestHeaderFieldsTooLarge = Self(rawValue: 431, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 55,
-      "declaration": "public static let rangeNotSatisfiable = Self(rawValue: 416, reasonPhrase: nil)"
+      "declaration": "public static let tooManyRequests = Self(rawValue: 429, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 56,
-      "declaration": "public static let internalServerError = Self(rawValue: 500, reasonPhrase: nil)"
+      "declaration": "public static let rangeNotSatisfiable = Self(rawValue: 416, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 57,
-      "declaration": "public static let notImplemented = Self(rawValue: 501, reasonPhrase: nil)"
+      "declaration": "public static let internalServerError = Self(rawValue: 500, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
       "line": 58,
+      "declaration": "public static let notImplemented = Self(rawValue: 501, reasonPhrase: nil)"
+    },
+    {
+      "target": "PToolsHTTPServer",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "line": 59,
       "declaration": "public static let serviceUnavailable = Self(rawValue: 503, reasonPhrase: nil)"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 85,
+      "line": 87,
       "declaration": "public struct PTHTTPHeaders: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 88,
+      "line": 90,
       "declaration": "public init(_ values: [String: String] = [:]) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 92,
+      "line": 94,
       "declaration": "public init(values: [(String, String)]) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 96,
+      "line": 98,
       "declaration": "public var all: [(String, String)] { values }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 98,
+      "line": 100,
       "declaration": "public func firstValue(for name: String) -> String? {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 102,
+      "line": 104,
       "declaration": "public func values(for name: String) -> [String] {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 106,
+      "line": 108,
       "declaration": "public func contains(_ name: String) -> Bool { firstValue(for: name) != nil }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 108,
+      "line": 110,
       "declaration": "public subscript(name: String) -> String? { firstValue(for: name) }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 110,
+      "line": 112,
       "declaration": "public func setting(_ value: String, for name: String) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 116,
+      "line": 118,
       "declaration": "public func appending(_ value: String, for name: String) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 122,
+      "line": 124,
       "declaration": "public func removing(_ name: String) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 130,
+      "line": 132,
       "declaration": "public static func == (lhs: Self, rhs: Self) -> Bool {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 138,
+      "line": 140,
       "declaration": "public struct PTHTTPQuery: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 139,
+      "line": 141,
       "declaration": "public let values: [String: [String]]"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 141,
+      "line": 143,
       "declaration": "public init(_ values: [String: [String]] = [:]) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 145,
+      "line": 147,
       "declaration": "public subscript(_ key: String) -> String? { values[key]?.first }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 147,
+      "line": 149,
       "declaration": "public func all(_ key: String) -> [String] { values[key] ?? [] }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 149,
+      "line": 151,
       "declaration": "public static func parse(_ query: String) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 164,
+      "line": 166,
       "declaration": "public enum PTHTTPRequestBody: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 169,
+      "line": 171,
       "declaration": "public var byteCount: Int64 {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 178,
+      "line": 180,
       "declaration": "public struct PTHTTPRequest: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 179,
+      "line": 181,
       "declaration": "public let id: UUID"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 180,
+      "line": 182,
       "declaration": "public let method: PTHTTPMethod"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 181,
+      "line": 183,
       "declaration": "public let scheme: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 182,
+      "line": 184,
       "declaration": "public let authority: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 183,
+      "line": 185,
       "declaration": "public let path: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 184,
+      "line": 186,
       "declaration": "public let query: PTHTTPQuery"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 185,
+      "line": 187,
       "declaration": "public let headers: PTHTTPHeaders"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 186,
+      "line": 188,
       "declaration": "public let body: PTHTTPRequestBody"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 187,
+      "line": 189,
       "declaration": "public let httpVersion: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 188,
+      "line": 190,
       "declaration": "public let remoteEndpoint: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 189,
+      "line": 191,
       "declaration": "public let parameters: [String: String]"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 190,
+      "line": 192,
       "declaration": "public let trailers: PTHTTPHeaders"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 192,
+      "line": 194,
       "declaration": "public init(id: UUID = UUID(), method: PTHTTPMethod, scheme: String = \"http\", authority: String? = nil,"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 211,
+      "line": 213,
       "declaration": "public struct PTHTTPFileBody: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 212,
+      "line": 214,
       "declaration": "public let url: URL"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 213,
+      "line": 215,
       "declaration": "public let offset: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 214,
+      "line": 216,
       "declaration": "public let length: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 215,
+      "line": 217,
       "declaration": "public let contentType: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 216,
+      "line": 218,
       "declaration": "public let etag: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 217,
+      "line": 219,
       "declaration": "public let modificationDate: Date?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 219,
+      "line": 221,
       "declaration": "public init(url: URL, offset: UInt64 = 0, length: UInt64, contentType: String = \"application/octet-stream\","
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 230,
+      "line": 232,
       "declaration": "public typealias PTHTTPBodyStream = AsyncThrowingStream<Data, Error>"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 232,
+      "line": 234,
       "declaration": "public enum PTHTTPResponseBody: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 241,
+      "line": 243,
       "declaration": "public struct PTHTTPResponse: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 242,
+      "line": 244,
       "declaration": "public var status: PTHTTPStatus"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 243,
+      "line": 245,
       "declaration": "public var headers: PTHTTPHeaders"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 244,
+      "line": 246,
       "declaration": "public var body: PTHTTPResponseBody"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 246,
+      "line": 248,
       "declaration": "public init(status: PTHTTPStatus = .ok, headers: PTHTTPHeaders = PTHTTPHeaders(), body: PTHTTPResponseBody = .empty) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 252,
+      "line": 254,
       "declaration": "public static func text(_ value: String, status: PTHTTPStatus = .ok, headers: PTHTTPHeaders = PTHTTPHeaders()) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 256,
+      "line": 258,
       "declaration": "public static func json<T: Encodable & Sendable>(_ value: T, status: PTHTTPStatus = .ok, encoder: JSONEncoder = JSONEncoder()) throws -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 261,
+      "line": 263,
       "declaration": "public static func error(_ status: PTHTTPStatus, message: String? = nil) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 265,
+      "line": 267,
       "declaration": "public static func sse(_ stream: PTHTTPSSEStream, headers: PTHTTPHeaders = PTHTTPHeaders()) -> Self {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 273,
+      "line": 275,
       "declaration": "public typealias PTHTTPHandler = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 274,
+      "line": 276,
       "declaration": "public typealias PTHTTPNext = @Sendable (PTHTTPRequest) async throws -> PTHTTPResponse"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 276,
+      "line": 278,
       "declaration": "public protocol PTHTTPMiddleware: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 280,
+      "line": 282,
       "declaration": "public struct PTHTTPClosureMiddleware: PTHTTPMiddleware {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 283,
+      "line": 285,
       "declaration": "public init(_ closure: @escaping @Sendable (PTHTTPRequest, @escaping PTHTTPNext) async throws -> PTHTTPResponse) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 287,
+      "line": 289,
       "declaration": "public func handle(request: PTHTTPRequest, next: @escaping PTHTTPNext) async throws -> PTHTTPResponse {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 292,
+      "line": 294,
       "declaration": "public enum PTHTTPBindScope: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 300,
+      "line": 302,
       "declaration": "public struct PTTLSIdentity: @unchecked Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 303,
+      "line": 305,
       "declaration": "public init(_ value: SecIdentity) { self.value = value }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 306,
+      "line": 308,
       "declaration": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 311,
+      "line": 313,
       "declaration": "public struct PTHTTPServerConfiguration: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 312,
+      "line": 314,
       "declaration": "public var bindScope: PTHTTPBindScope"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 313,
+      "line": 315,
       "declaration": "public var port: UInt16"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 314,
+      "line": 316,
       "declaration": "public var serviceName: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 315,
+      "line": 317,
       "declaration": "public var serviceType: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 316,
+      "line": 318,
       "declaration": "public var idleTimeout: Duration"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 317,
+      "line": 319,
       "declaration": "public var headerTimeout: Duration"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 318,
+      "line": 320,
       "declaration": "public var handlerTimeout: Duration?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 319,
+      "line": 321,
       "declaration": "public var maxRequestsPerConnection: Int"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 320,
+      "line": 322,
       "declaration": "public var maxConnections: Int"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 321,
+      "line": 323,
       "declaration": "public var maxBodyBytes: Int64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 322,
+      "line": 324,
       "declaration": "public var bodyFileThreshold: Int64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 323,
+      "line": 325,
       "declaration": "public var parserLimits: PTHTTPParserLimits"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 324,
+      "line": 326,
       "declaration": "public var tls: PTHTTPTLSConfiguration"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 325,
+      "line": 327,
       "declaration": "public var shutdownGracePeriod: Duration"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 327,
+      "line": 329,
       "declaration": "public init(bindScope: PTHTTPBindScope = .loopback, port: UInt16 = 0, serviceName: String? = nil,"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 350,
+      "line": 352,
       "declaration": "public struct PTHTTPServerEndpoint: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 351,
+      "line": 353,
       "declaration": "public let port: UInt16"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 352,
+      "line": 354,
       "declaration": "public let urls: [URL]"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 353,
+      "line": 355,
       "declaration": "public let bonjourName: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 355,
+      "line": 357,
       "declaration": "public init(port: UInt16, urls: [URL], bonjourName: String? = nil) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 362,
+      "line": 364,
       "declaration": "public enum PTHTTPServerState: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 370,
+      "line": 372,
       "declaration": "public enum PTHTTPServerError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 379,
+      "line": 381,
       "declaration": "public var errorDescription: String? {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 390,
+      "line": 392,
       "declaration": "public struct PTHTTPServerMetrics: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 391,
+      "line": 393,
       "declaration": "public let activeConnections: Int"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 392,
+      "line": 394,
       "declaration": "public let totalConnections: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 393,
+      "line": 395,
       "declaration": "public let totalRequests: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 394,
+      "line": 396,
       "declaration": "public let bytesReceived: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 395,
+      "line": 397,
       "declaration": "public let bytesSent: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 396,
+      "line": 398,
       "declaration": "public let parseErrors: UInt64"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 397,
+      "line": 399,
       "declaration": "public let activeSSEClients: Int"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 399,
+      "line": 401,
       "declaration": "public init(activeConnections: Int = 0, totalConnections: UInt64 = 0, totalRequests: UInt64 = 0,"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 411,
+      "line": 413,
       "declaration": "public struct PTHTTPSSEEvent: Sendable, Equatable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 412,
+      "line": 414,
       "declaration": "public let id: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 413,
+      "line": 415,
       "declaration": "public let event: String?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 414,
+      "line": 416,
       "declaration": "public let data: String"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 415,
+      "line": 417,
       "declaration": "public let retry: Duration?"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 417,
+      "line": 419,
       "declaration": "public init(data: String, id: String? = nil, event: String? = nil, retry: Duration? = nil) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 435,
+      "line": 437,
       "declaration": "public struct PTHTTPSSEStream: Sendable {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 436,
+      "line": 438,
       "declaration": "public let stream: PTHTTPBodyStream"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 439,
+      "line": 441,
       "declaration": "public init(bufferingPolicy: AsyncThrowingStream<Data, Error>.Continuation.BufferingPolicy = .bufferingNewest(64)) {"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 445,
+      "line": 447,
       "declaration": "public func send(_ event: PTHTTPSSEEvent) { continuation.yield(event.encoded) }"
     },
     {
       "target": "PToolsHTTPServer",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 446,
+      "line": 448,
       "declaration": "public func finish() { continuation.finish() }"
     },
     {
@@ -26769,37 +26817,37 @@
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 29,
+      "line": 37,
       "declaration": "public static func isSensitiveKey(_ key: String) -> Bool {"
     },
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 34,
+      "line": 44,
       "declaration": "public static func redact(message: String, privacy: PTLogPrivacy) -> String {"
     },
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 48,
+      "line": 58,
       "declaration": "public static func redactText(_ value: String) -> String {"
     },
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 60,
+      "line": 73,
       "declaration": "public static func redact(metadata: PTLogMetadata,"
     },
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 71,
+      "line": 84,
       "declaration": "public static func formatMetadata(_ metadata: PTLogMetadata,"
     },
     {
       "target": "PToolsLogging",
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "line": 84,
+      "line": 97,
       "declaration": "public static func redact(record: PTLogRecord) -> PTLogRecord {"
     },
     {
@@ -29121,211 +29169,229 @@
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 19,
+      "line": 20,
       "declaration": "public init(_ components: [Component] = []) {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 23,
+      "line": 25,
       "declaration": "public init(stringLiteral value: String) {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 27,
+      "line": 44,
+      "declaration": "public var isValid: Bool { invalidLiteral == nil }"
+    },
+    {
+      "target": "PToolsModelCore",
+      "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
+      "line": 51,
+      "declaration": "public init(from decoder: Decoder) throws {"
+    },
+    {
+      "target": "PToolsModelCore",
+      "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
+      "line": 61,
+      "declaration": "public func encode(to encoder: Encoder) throws {"
+    },
+    {
+      "target": "PToolsModelCore",
+      "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
+      "line": 67,
       "declaration": "public static func parse(_ path: String) throws -> PTJSONPath {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 60,
+      "line": 115,
       "declaration": "public static let root = Self()"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 62,
+      "line": 117,
       "declaration": "public var description: String {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 74,
+      "line": 130,
       "declaration": "public func appending(_ component: Component) -> PTJSONPath {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 121,
+      "line": 179,
       "declaration": "public enum PTModelAliasConflictPolicy: String, Sendable, Codable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 127,
+      "line": 185,
       "declaration": "public struct PTModelKeyMapping: Sendable, Codable, Hashable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 128,
+      "line": 186,
       "declaration": "public let decodeKeys: [String]"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 129,
+      "line": 187,
       "declaration": "public let encodeKey: String"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 131,
+      "line": 189,
       "declaration": "public init(decodeKeys: [String], encodeKey: String? = nil) {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 140,
+      "line": 198,
       "declaration": "public enum PTModelKeyNamingStrategy: String, Sendable, Codable, Equatable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 149,
+      "line": 207,
       "declaration": "public struct PTModelKeyPolicy: Sendable, Codable, Equatable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 150,
+      "line": 208,
       "declaration": "public let global: PTModelKeyNamingStrategy"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 151,
+      "line": 209,
       "declaration": "public let model: PTModelKeyNamingStrategy?"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 152,
+      "line": 210,
       "declaration": "public let superclass: PTModelKeyNamingStrategy?"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 154,
+      "line": 212,
       "declaration": "public init(global: PTModelKeyNamingStrategy = .exact,"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 162,
+      "line": 220,
       "declaration": "public static let exact = Self()"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 164,
+      "line": 222,
       "declaration": "public var isExact: Bool {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 168,
+      "line": 226,
       "declaration": "public func candidates(for field: PTModelFieldDescriptor,"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 185,
+      "line": 243,
       "declaration": "public func encodedKey(for field: PTModelFieldDescriptor,"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 233,
+      "line": 291,
       "declaration": "public enum PTLossyCollectionStrategy: String, Sendable, Codable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 241,
+      "line": 299,
       "declaration": "public enum PTEmptyObjectStrategy: String, Sendable, Codable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 247,
+      "line": 305,
       "declaration": "public struct PTValueCoercionPolicy: Sendable, Codable, Equatable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 248,
+      "line": 306,
       "declaration": "public var stringToNumber: Bool"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 249,
+      "line": 307,
       "declaration": "public var numberToString: Bool"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 250,
+      "line": 308,
       "declaration": "public var boolToInteger: Bool"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 251,
+      "line": 309,
       "declaration": "public var yesNoToBool: Bool"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 253,
+      "line": 311,
       "declaration": "public init(stringToNumber: Bool = true,"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 264,
+      "line": 322,
       "declaration": "public enum PTModelFieldState<Value: Sendable>: Sendable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 272,
+      "line": 330,
       "declaration": "public struct PTModelCodingSession: Sendable, Equatable {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 275,
+      "line": 333,
       "declaration": "public init() {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 279,
+      "line": 337,
       "declaration": "public var currentPath: PTJSONPath { frames.last ?? .root }"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 302,
+      "line": 360,
       "declaration": "public enum PTRequired {"
     },
     {
       "target": "PToolsModelCore",
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "line": 303,
+      "line": 361,
       "declaration": "public static func value<T>(_ value: T?, at path: PTJSONPath) throws -> T {"
     },
     {
@@ -30721,184 +30787,286 @@
       "declaration": "public static func rect(from value: PTJSONValue) throws -> CGRect {"
     },
     {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 12,
+      "declaration": "public enum PTNetworkTransportError: Error, LocalizedError, Sendable, Equatable {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 19,
+      "declaration": "public var errorDescription: String? {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 30,
+      "declaration": "public struct PTNetworkTransportRequest: Sendable, Hashable {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 31,
+      "declaration": "public let url: URL"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 32,
+      "declaration": "public let method: String"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 33,
+      "declaration": "public let headers: [String: String]"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 34,
+      "declaration": "public let body: Data?"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 35,
+      "declaration": "public let timeout: TimeInterval"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 37,
+      "declaration": "public init(url: URL,"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 65,
+      "declaration": "public struct PTNetworkTransportResponse: Sendable {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 66,
+      "declaration": "public let request: PTNetworkTransportRequest"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 67,
+      "declaration": "public let url: URL?"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 68,
+      "declaration": "public let statusCode: Int"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 69,
+      "declaration": "public let headers: [String: String]"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 70,
+      "declaration": "public let data: Data"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 72,
+      "declaration": "public init(request: PTNetworkTransportRequest,"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 85,
+      "declaration": "public protocol PTNetworkTransport: Sendable {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 91,
+      "declaration": "public actor PTURLSessionNetworkTransport: PTNetworkTransport {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 94,
+      "declaration": "public init(session: URLSession = .shared) {"
+    },
+    {
+      "target": "PToolsNetworkCore",
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 98,
+      "declaration": "public func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse {"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 59,
+      "declaration": "public struct PTNetworkLegacyResponseDecoder<Output> {"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 62,
+      "declaration": "public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) {"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 66,
+      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 71,
+      "declaration": "public static func legacy(_ type: Any.Type,"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 85,
+      "declaration": "public static func smartCodable<T>(_ type: T.Type) -> PTNetworkLegacyResponseDecoder<T> {"
+    },
+    {
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 94,
+      "declaration": "public static func kakaJSON<T>(_ type: T.Type) -> PTNetworkLegacyResponseDecoder<T> {"
+    },
+    {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 17,
+      "line": 15,
       "declaration": "public struct PTNetworkResponsePayload: Sendable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 18,
+      "line": 16,
       "declaration": "public let url: URL?"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 19,
+      "line": 17,
       "declaration": "public let data: Data"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 20,
+      "line": 18,
       "declaration": "public let metadata: PTResponseMetadata"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 22,
+      "line": 20,
       "declaration": "public init(url: URL? = nil, data: Data, metadata: PTResponseMetadata = .init()) {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 28,
+      "line": 26,
       "declaration": "public init(url: String, data: Data, metadata: PTResponseMetadata = .init()) {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 32,
+      "line": 30,
       "declaration": "public var string: String? {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 39,
+      "line": 37,
       "declaration": "public var utf8String: String? { string }"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 45,
+      "line": 43,
       "declaration": "public struct PTModelNetworkResponse<Model: Sendable>: Sendable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 46,
+      "line": 44,
       "declaration": "public let payload: PTNetworkResponsePayload"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 47,
+      "line": 45,
       "declaration": "public let model: Model"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 49,
+      "line": 47,
       "declaration": "public init(payload: PTNetworkResponsePayload, model: Model) {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 55,
+      "line": 53,
       "declaration": "public enum PTNetworkDecoderKind: String, Sendable, Codable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 62,
+      "line": 60,
       "declaration": "public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 71,
+      "line": 69,
       "declaration": "public var errorDescription: String? {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 86,
+      "line": 84,
       "declaration": "public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 87,
+      "line": 85,
       "declaration": "public let kind: PTNetworkDecoderKind"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 90,
+      "line": 88,
       "declaration": "public init(kind: PTNetworkDecoderKind,"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 96,
+      "line": 94,
       "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 117,
+      "line": 115,
       "declaration": "public static func ptModel<T: Decodable & Sendable>(_ type: T.Type,"
     },
     {
       "target": "PToolsNetworkModelCore",
       "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 148,
+      "line": 146,
       "declaration": "public static func codable<T: Decodable & Sendable>(_ type: T.Type) -> PTNetworkResponseDecoder<T> {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 162,
-      "declaration": "public static func legacy<T: Sendable>(_ type: T.Type,"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 181,
-      "declaration": "public static func smartCodable<T: Sendable>(_ type: T.Type) -> PTNetworkResponseDecoder<T> {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 185,
-      "declaration": "public static func kakaJSON<T: Sendable>(_ type: T.Type) -> PTNetworkResponseDecoder<T> {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 194,
-      "declaration": "public struct PTNetworkLegacyResponseDecoder<Output> {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 197,
-      "declaration": "public init(decode: @escaping (PTNetworkResponsePayload) throws -> Output) {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 201,
-      "declaration": "public func decode(_ payload: PTNetworkResponsePayload) throws -> Output {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 206,
-      "declaration": "public static func legacy(_ type: Any.Type,"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 220,
-      "declaration": "public static func smartCodable<T>(_ type: T.Type) -> PTNetworkLegacyResponseDecoder<T> {"
-    },
-    {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 229,
-      "declaration": "public static func kakaJSON<T>(_ type: T.Type) -> PTNetworkLegacyResponseDecoder<T> {"
     },
     {
       "target": "PToolsNetworkModelCore",
@@ -34031,6 +34199,108 @@
       "path": "PooToolsSource/PToolsRouteCore/PTRouteCore.swift",
       "line": 123,
       "declaration": "public protocol PTRouteMiddleware: Sendable {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 13,
+      "declaration": "public struct PTSecurityKeychainQuerySpec: Sendable, Hashable {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 14,
+      "declaration": "public let service: String"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 15,
+      "declaration": "public let account: String"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 16,
+      "declaration": "public let synchronizable: Bool"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 17,
+      "declaration": "public let accessGroup: String?"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 19,
+      "declaration": "public init(service: String,"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 30,
+      "declaration": "public enum PTSecurityKeychainStatus: Sendable, Equatable {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 44,
+      "declaration": "public final class PTSecurityKeychainEngine: @unchecked Sendable {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 45,
+      "declaration": "public static let shared = PTSecurityKeychainEngine()"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 49,
+      "declaration": "public init() {}"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 51,
+      "declaration": "public func withExclusiveAccess<T>(_ operation: () throws -> T) rethrows -> T {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 58,
+      "declaration": "public enum PTSecurityKeychainQueryBuilder {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 61,
+      "declaration": "public static func isValid(_ spec: PTSecurityKeychainQuerySpec,"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 70,
+      "declaration": "public static func isValid(_ spec: PTSecurityKeychainQuerySpec,"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 82,
+      "declaration": "public static func makeQuery(for spec: PTSecurityKeychainQuerySpec) -> [CFString: Any] {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 97,
+      "declaration": "public static func makeCandidates(for spec: PTSecurityKeychainQuerySpec) -> [[CFString: Any]] {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 104,
+      "declaration": "public static func map(_ status: OSStatus) -> PTSecurityKeychainStatus {"
     },
     {
       "target": "PToolsSimulation",
@@ -39969,62 +40239,68 @@
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 20,
+      "line": 21,
       "declaration": "public init(webView: WKWebView,"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 30,
+      "line": 31,
       "declaration": "public func installBootstrap(methods: Set<String> = []) {"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 39,
+      "line": 41,
       "declaration": "public func register(method: PTWebMethod, handler: @escaping PTWebHandler) {"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 44,
+      "line": 46,
       "declaration": "public func unregister(method: PTWebMethod) { handlers[method.name] = nil }"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 46,
+      "line": 48,
       "declaration": "public func allowsNavigation(to url: URL) -> Bool {"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 55,
+      "line": 52,
       "declaration": "public func invalidate() {"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 68,
+      "line": 66,
       "declaration": "public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data {"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 91,
+      "line": 93,
       "declaration": "public func callAsyncJavaScript<Arguments: Encodable & Sendable,"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 118,
+      "line": 120,
       "declaration": "public func userContentController(_ userContentController: WKUserContentController,"
     },
     {
       "target": "PToolsWebBridge",
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "line": 160,
+      "line": 181,
       "declaration": "public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data {"
+    },
+    {
+      "target": "PToolsWebBridge",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 185,
+      "declaration": "public func handleLegacyPrompt(method: String, payload: Data, origin: String?,"
     },
     {
       "target": "PToolsWebCore",
@@ -40150,42 +40426,72 @@
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
       "line": 35,
+      "declaration": "public let allowLocalAppContent: Bool"
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+      "line": 36,
       "declaration": "public init(allowedMethods: Set<String> = [],"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 52,
+      "line": 57,
+      "declaration": "public init(allowedMethods: Set<String>,"
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+      "line": 74,
+      "declaration": "public func allows(method: PTWebMethod) -> Bool {"
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+      "line": 78,
+      "declaration": "public func allows(origin: String) -> Bool {"
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+      "line": 86,
+      "declaration": "public func allows(navigation url: URL) -> Bool {"
+    },
+    {
+      "target": "PToolsWebCore",
+      "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
+      "line": 124,
       "declaration": "public enum PTWebBridgeError: Error, Sendable, Equatable {"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 63,
+      "line": 135,
       "declaration": "public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 68,
+      "line": 140,
       "declaration": "public struct PTWebScriptBootstrap: Sendable, Equatable {"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 69,
+      "line": 141,
       "declaration": "public let methods: Set<String>"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 70,
+      "line": 142,
       "declaration": "public init(methods: Set<String> = []) { self.methods = methods }"
     },
     {
       "target": "PToolsWebCore",
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "line": 72,
+      "line": 144,
       "declaration": "public func source() -> String {"
     },
     {
@@ -50715,79 +51021,79 @@
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 20,
+      "line": 21,
       "declaration": "public struct PTKeychainQuery: Sendable, Hashable {"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 21,
+      "line": 22,
       "declaration": "public let service: String"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 22,
+      "line": 23,
       "declaration": "public let account: String"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 23,
+      "line": 24,
       "declaration": "public let synchronizable: Bool"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 24,
+      "line": 25,
       "declaration": "public let accessGroup: String?"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 26,
+      "line": 27,
       "declaration": "public init(service: String,"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 40,
-      "declaration": "public final class PTKeychainService: Sendable {"
+      "line": 41,
+      "declaration": "public final class PTKeychainService: @unchecked Sendable {"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 41,
+      "line": 42,
       "declaration": "public static let shared = PTKeychainService()"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 43,
+      "line": 44,
       "declaration": "public init() {}"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 46,
+      "line": 47,
       "declaration": "public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 76,
+      "line": 79,
       "declaration": "public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 95,
+      "line": 100,
       "declaration": "public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {"
     },
     {
       "target": "PooToolsKeyChain",
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "line": 107,
+      "line": 114,
       "declaration": "public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> {"
     },
     {
@@ -55461,85 +55767,85 @@
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 41,
+      "line": 38,
       "declaration": "public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 75,
+      "line": 72,
       "declaration": "public var errorDescription: String? {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 102,
+      "line": 99,
       "declaration": "public var errorCode: Int {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 127,
+      "line": 124,
       "declaration": "public static var errorDomain: String {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 131,
+      "line": 128,
       "declaration": "public static func typed(from error: Error) -> PTNetworkError {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 153,
+      "line": 150,
       "declaration": "public final class Network: @unchecked Sendable {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 181,
+      "line": 178,
       "declaration": "public init(configuration: PTNetworkConfig = PTNetworkConfig(),"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 198,
+      "line": 195,
       "declaration": "public var plugins: [NetworkPlugin] {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 210,
+      "line": 207,
       "declaration": "public var pluginRegistry: PTNetworkPluginRegistry {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 217,
+      "line": 214,
       "declaration": "public func register(plugin: NetworkPlugin) {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 248,
+      "line": 245,
       "declaration": "public var config: PTNetworkConfig {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 264,
+      "line": 261,
       "declaration": "public var requestEnvironment: PTNetworkRequestEnvironment {"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 358,
+      "line": 355,
       "declaration": "public class func requestIPInfoSnapshot(ipAddress: String,"
     },
     {
       "target": "PooToolsNetwork",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 370,
+      "line": 379,
       "declaration": "public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil) {"
     },
     {
@@ -59799,31 +60105,55 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 625,
+      "line": 621,
+      "declaration": "public enum PTMediaPickerOutcomeStatus: String, Sendable, Equatable {"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 632,
       "declaration": "public struct PTMediaPickerOutcome {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 626,
+      "line": 633,
       "declaration": "public let items: [PTResultModel]"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 627,
+      "line": 634,
       "declaration": "public let isOriginal: Bool"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 628,
+      "line": 635,
       "declaration": "public let failedAssetIndices: [Int]"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
-      "line": 630,
+      "line": 636,
+      "declaration": "public let status: PTMediaPickerOutcomeStatus"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 637,
+      "declaration": "public let operationID: UUID"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 638,
+      "declaration": "public let errorMessage: String?"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "line": 640,
       "declaration": "public init(items: [PTResultModel],"
     },
     {
@@ -59961,55 +60291,55 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 430,
+      "line": 432,
       "declaration": "public class PTMediaLibManager: NSObject {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 434,
+      "line": 436,
       "declaration": "public class func requestImage(for asset: PHAsset,"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 484,
+      "line": 486,
       "declaration": "public class func requestImageData(for asset: PHAsset,"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 605,
+      "line": 607,
       "declaration": "public class func fetchPhoto(in result: PHFetchResult<PHAsset>,"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 678,
+      "line": 680,
       "declaration": "public class func getCameraRollAlbum(options: PTMediaLibSelectionOptions,"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 701,
+      "line": 703,
       "declaration": "public class func getPhotoAlbumList(options: PTMediaLibSelectionOptions,"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 738,
+      "line": 740,
       "declaration": "public class func fetchAssetSize(for asset: PHAsset) -> PTMediaLibConfig.KBUnit? {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 805,
+      "line": 807,
       "declaration": "public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 831,
+      "line": 833,
       "declaration": "public class func requestVideo(for asset: PHAsset,"
     },
     {
@@ -60027,7 +60357,7 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-      "line": 1149,
+      "line": 1152,
       "declaration": "public static func hasCameraAuthority() -> Bool {"
     },
     {
@@ -60063,37 +60393,55 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 37,
+      "line": 33,
+      "declaration": "public var canSelectAsset: ((PHAsset) -> Bool)?"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 34,
+      "declaration": "public var didSelectAsset: ((PHAsset) -> Void)?"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 35,
+      "declaration": "public var didDeselectAsset: ((PHAsset) -> Void)?"
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
+      "line": 40,
       "declaration": "public var onFinish: ((PTMediaPickerOutcome) -> Void)?"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 42,
+      "line": 45,
       "declaration": "public var selectionOptions: PTMediaLibSelectionOptions?"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 433,
+      "line": 455,
       "declaration": "public func mediaLibShow() {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 490,
+      "line": 512,
       "declaration": "public func requestSelectPhoto(viewController: UIViewController? = nil) {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 637,
+      "line": 668,
       "declaration": "public func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {"
     },
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 641,
+      "line": 672,
       "declaration": "public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"
     },
     {
@@ -64599,133 +64947,151 @@
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 9,
+      "line": 12,
       "declaration": "public enum PTSecurityError: Error, LocalizedError, Sendable, Equatable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 22,
+      "line": 25,
       "declaration": "public var errorDescription: String? {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 71,
+      "line": 74,
       "declaration": "public enum PTSecurityHashAlgorithm: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 77,
+      "line": 80,
       "declaration": "public enum PTKeychainAccessibility: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 91,
+      "line": 107,
       "declaration": "public struct PTKeychainOptions: Sendable {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 92,
+      "line": 108,
       "declaration": "public let service: String"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 93,
+      "line": 109,
       "declaration": "public let account: String"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 94,
+      "line": 110,
       "declaration": "public let accessibility: PTKeychainAccessibility"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 95,
+      "line": 111,
       "declaration": "public let requiresBiometry: Bool"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 97,
+      "line": 112,
+      "declaration": "public let synchronizable: Bool"
+    },
+    {
+      "target": "PooToolsSecurity",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 113,
+      "declaration": "public let accessGroup: String?"
+    },
+    {
+      "target": "PooToolsSecurity",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 115,
       "declaration": "public init(service: String,"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 108,
+      "line": 132,
+      "declaration": "public init(service: String,"
+    },
+    {
+      "target": "PooToolsSecurity",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 145,
       "declaration": "public enum PTSecurity {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 114,
+      "line": 151,
       "declaration": "public static func save(_ data: Data, options: PTKeychainOptions) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 156,
+      "line": 194,
       "declaration": "public static func read(options: PTKeychainOptions) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 173,
+      "line": 213,
       "declaration": "public static func delete(options: PTKeychainOptions) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 183,
+      "line": 225,
       "declaration": "public static func deleteAll(service: String) throws {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 195,
+      "line": 239,
       "declaration": "public static func digest(_ data: Data, algorithm: PTSecurityHashAlgorithm = .sha256) -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 203,
+      "line": 247,
       "declaration": "public static func hmacSHA256(_ data: Data, key: Data) -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 207,
+      "line": 251,
       "declaration": "public static func encrypt(_ data: Data, key: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 220,
+      "line": 264,
       "declaration": "public static func decrypt(_ data: Data, key: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 229,
+      "line": 273,
       "declaration": "public static func makeSigningKey() -> (privateKey: Data, publicKey: Data) {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 234,
+      "line": 278,
       "declaration": "public static func sign(_ data: Data, privateKey: Data) throws -> Data {"
     },
     {
       "target": "PooToolsSecurity",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 243,
+      "line": 287,
       "declaration": "public static func verify(_ signature: Data, data: Data, publicKey: Data) throws -> Bool {"
     },
     {
@@ -87043,9 +87409,9 @@
       "message": "public static func decode(_ type: Any.Type, data: Data) throws -> Any {"
     },
     {
-      "target": "PToolsNetworkModelCore",
-      "path": "PooToolsSource/NetWork/PTNetworkModelBridge.swift",
-      "line": 206,
+      "target": "PToolsNetworkLegacyAdapters",
+      "path": "PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift",
+      "line": 71,
       "category": "dynamic-public-api",
       "severity": "review",
       "message": "public static func legacy(_ type: Any.Type,"
@@ -87073,6 +87439,22 @@
       "category": "dynamic-public-api",
       "severity": "review",
       "message": "public let businessID: AnyHashable?"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 82,
+      "category": "dynamic-public-api",
+      "severity": "review",
+      "message": "public static func makeQuery(for spec: PTSecurityKeychainQuerySpec) -> [CFString: Any] {"
+    },
+    {
+      "target": "PToolsSecurityCore",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 97,
+      "category": "dynamic-public-api",
+      "severity": "review",
+      "message": "public static func makeCandidates(for spec: PTSecurityKeychainQuerySpec) -> [[CFString: Any]] {"
     },
     {
       "target": "PToolsUIFoundation",
@@ -87629,7 +88011,7 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "line": 805,
+      "line": 807,
       "category": "dynamic-public-api",
       "severity": "review",
       "message": "public class func fetchAVAsset(forVideo asset: PHAsset, completion: @escaping @MainActor @Sendable (AVAsset?, [AnyHashable: Any]?) -> Void) -> PHImageRequestID {"
@@ -87637,7 +88019,7 @@
     {
       "target": "PooToolsPhotoPicker",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 641,
+      "line": 672,
       "category": "dynamic-public-api",
       "severity": "review",
       "message": "public func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {"

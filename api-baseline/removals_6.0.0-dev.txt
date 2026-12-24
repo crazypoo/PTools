@@ -82,3 +82,132 @@ public|var|autoScrollTimeInterval
 public|var|didSelectItemAtIndexClosure
 public|var|imagePaths
 public|var|imageViewContentMode
+# PT6-V5-034 review: these remaining 5.x declarations are retired compatibility/facade
+# entries from the V3 migration; canonical 6.0 APIs remain in the current inventory.
+open|var|change
+open|var|dataSourceData
+open|var|imageURL
+open|var|index
+open|var|isSelected
+open|var|itemSpace
+open|var|itemWidthIncrement
+open|var|itemWidths
+open|var|modelIndex
+open|var|onlyShowTitle
+open|var|subTitle
+open|var|subTitleCurrentBGColor
+open|var|subTitleCurrentColor
+open|var|subTitleNormalBGColor
+open|var|subTitleNormalColor
+open|var|subTitleNormalFont
+open|var|subTitleSelectedBGColor
+open|var|subTitleSelectedColor
+open|var|subTitleSelectedFont
+open|var|textAndPlceholderSpace
+open|var|titleCurrentColor
+open|var|titleNormalColor
+open|var|titleNormalFont
+open|var|titleSelectedColor
+open|var|titleSelectedFont
+public|class|GobalNavControl
+public|class|PTDataEncryption
+public|class|PTKeyChain
+public|class|PTMainSegmentDataSource
+public|class|PTMainSegmentModel
+public|class|PTSegmentControlBaseModel
+public|class|PTSocketManager
+public|class|deleteAccountInfo
+public|class|fetchImage
+public|class|fetchOriginalImage
+public|class|fetchOriginalImageData
+public|class|fetchVideo
+public|class|getAccountInfo
+public|class|getPassword
+public|class|gobalUrl
+public|class|gobalWebImageLoadOption
+public|class|performTarget
+public|class|performTargetVoidType
+public|class|requestBodyAPI
+public|class|saveAccountInfo
+public|class|saveAccountInfoCallback
+public|class|saveVideoToAlbum
+public|class|socketGobalUrl
+public|enum|PTEncryptionError
+public|enum|PTPhoneFeedbackControl
+public|enum|PTSegmentControlModelSubType
+public|enum|PTSegmentControlModelType
+public|enum|SocketConnectionState
+public|func|@MainActor public func hudHide(completion:PTActionTask?)
+public|func|public func addDelegate(_ delegate: PTSocketManagerDelegate)
+public|func|public func apply(to segmentedView: PTSegmentedView, selectedIndex: Int, animated: Bool)
+public|func|public func connect()
+public|func|public func disConnect(clearQueue: Bool)
+public|func|public func gobalWebImageLoadOption(maxCount:Int?, retryInterval:TimeInterval?) -> KingfisherOptionsInfo
+public|func|public func makeItems() -> [PTSegmentItem]
+public|func|public func parseURLParameters(url: URL) -> [String: String]?
+public|func|public func preferredItemWidth(at index: Int) -> CGFloat
+public|func|public func reConnect()
+public|func|public func reloadData(model: PTMainSegmentModel, selected: Bool)
+public|func|public func reloadData(selectedIndex: Int)
+public|func|public func removeDelegate(_ delegate: PTSocketManagerDelegate)
+public|func|public func sendMessage(_ msg: Sendable)
+public|func|public func setDeviceToken(_ token: Data) -> String
+public|func|public func showView()
+public|func|public func socketSet(completion: @escaping @Sendable (Bool) -> Void)
+public|func|public func startHeartBeat()
+public|func|public func stopHeartBeat()
+public|func|public func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
+public|func|public func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics)
+public|func|public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)
+public|init|public init(_ info: [AnyHashable: Any]?)
+public|init|public init(_ type: T?)
+public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry)
+public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry, themeAdapter: PTFormThemeAdapter)
+public|init|public init(id: AnyHashable, content: PTSegmentContent, badge: PTSegmentBadge?, accessibilityLabel: String?, badgeDescriptor: PTSegmentBadgeDescriptor?)
+public|init|public init(text: String?, backgroundColor: UIColor, textColor: UIColor, font: UIFont, showsDotWhenEmpty: Bool)
+public|let|Gobal_device_info
+public|let|Gobal_device_isSimulator
+public|let|Gobal_group_of_all_X_device
+public|let|Gobal_group_of_all_iPad
+public|let|Gobal_group_of_all_plus_device
+public|let|Gobal_group_of_all_pro_device
+public|let|Gobal_group_of_all_small_device
+public|let|kAccount
+public|let|kPassword
+public|let|nNetworkStatesChangeNotification
+public|let|nWebSocketDidConnect
+public|let|nWebSocketDidDisconnect
+public|let|nWebSocketDidReceiveMessageNotification
+public|protocol|PTModelProtocol
+public|protocol|PTSocketManagerDelegate
+public|struct|FontName
+public|struct|PTSegmentBadge
+public|struct|PTSendableDictionaryBox
+public|struct|PTSendableTypeBox
+public|typealias|public typealias InspectorElementViewModelProperty = InspectorElementProperty
+public|typealias|public typealias InspectorElementViewModelProtocol = InspectorElementSectionDataSource
+public|typealias|public typealias NetWorkEnvironment = NetworkEnvironment
+public|typealias|public typealias NetWorkStatus = NetworkStatus
+public|typealias|public typealias NetWorkStatusBlock = NetworkStatusBlock
+public|typealias|public typealias PTKeyChainBlock = (_ success: Bool) -> Void
+public|typealias|public typealias PTKeyChainStatusBlock = (_ success: Bool, _ status: PTBiologyVerifyStatus) -> Void
+public|typealias|public typealias PTKeychainStorageAdapter = PTKeychainStorage
+public|typealias|public typealias StartProtocol = Startable
+public|var|categoryName
+public|var|descriptor
+public|var|downloadEndTime
+public|var|downloadRequsetTime
+public|var|heightlightColor
+public|var|hideALertDuration
+public|var|hud
+public|var|hudConfig
+public|var|maxReConnectCount
+public|var|netRequsetTime
+public|var|networkCacheEXPTime
+public|var|networkDudupOption
+public|var|previewSize
+public|var|pullDismissThreshod
+public|var|showALertDuration
+public|var|showsDotWhenEmpty
+public|var|socketState
+public|var|tabSelectedMetailLRSpacing

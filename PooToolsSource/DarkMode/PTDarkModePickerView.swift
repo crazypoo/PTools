@@ -13,7 +13,7 @@ import SnapKit
 class PTDarkModePickerView: UIView {
 
     let navBarHeight: CGFloat = 44
-    let lineViewHeight: CGFloat = 1.0 / UIScreen.main.scale
+    let lineViewHeight: CGFloat = 1.0 / max(PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
 
     /// 确定时间段的返回。
     var sureClosure: (String, String) -> Void

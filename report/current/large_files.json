@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/validate_file_size_gate.sh",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "generated_at": "2026-12-24T05:49:22Z",
   "thresholds": {
     "warning": 1000,
     "architecture_exception": 1500,
@@ -366,7 +366,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTBaseWebViewController.swift",
-      "lines": 211,
+      "lines": 213,
       "classification": "ok"
     },
     {
@@ -471,7 +471,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift",
-      "lines": 190,
+      "lines": 204,
       "classification": "ok"
     },
     {
@@ -481,7 +481,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTCollectionView.swift",
-      "lines": 2566,
+      "lines": 2572,
       "classification": "hard_limit_allowlisted"
     },
     {
@@ -576,7 +576,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTNavigationBarManager.swift",
-      "lines": 2003,
+      "lines": 2006,
       "classification": "hard_limit_allowlisted"
     },
     {
@@ -671,7 +671,7 @@
     },
     {
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "lines": 2298,
+      "lines": 2303,
       "classification": "hard_limit_allowlisted"
     },
     {
@@ -791,7 +791,7 @@
     },
     {
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
-      "lines": 783,
+      "lines": 868,
       "classification": "ok"
     },
     {
@@ -916,7 +916,7 @@
     },
     {
       "path": "PooToolsSource/Category/CGRect+PTEX.swift",
-      "lines": 97,
+      "lines": 94,
       "classification": "ok"
     },
     {
@@ -1216,7 +1216,7 @@
     },
     {
       "path": "PooToolsSource/Category/UIImage+PTEX+GIF.swift",
-      "lines": 327,
+      "lines": 347,
       "classification": "ok"
     },
     {
@@ -1236,7 +1236,7 @@
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "lines": 604,
+      "lines": 645,
       "classification": "ok"
     },
     {
@@ -1271,7 +1271,7 @@
     },
     {
       "path": "PooToolsSource/Category/UIScrollView+PTEX.swift",
-      "lines": 129,
+      "lines": 130,
       "classification": "ok"
     },
     {
@@ -1341,7 +1341,7 @@
     },
     {
       "path": "PooToolsSource/Category/UIView+PTEX.swift",
-      "lines": 2312,
+      "lines": 2315,
       "classification": "hard_limit_allowlisted"
     },
     {
@@ -1391,7 +1391,7 @@
     },
     {
       "path": "PooToolsSource/CheckUpdate/PTCheckUpdateFunction.swift",
-      "lines": 749,
+      "lines": 766,
       "classification": "ok"
     },
     {
@@ -1486,7 +1486,7 @@
     },
     {
       "path": "PooToolsSource/Core/BorderManager.swift",
-      "lines": 81,
+      "lines": 83,
       "classification": "ok"
     },
     {
@@ -1536,7 +1536,7 @@
     },
     {
       "path": "PooToolsSource/Core/PTGifManager.swift",
-      "lines": 214,
+      "lines": 220,
       "classification": "ok"
     },
     {
@@ -1851,7 +1851,7 @@
     },
     {
       "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "lines": 246,
+      "lines": 181,
       "classification": "ok"
     },
     {
@@ -2021,7 +2021,7 @@
     },
     {
       "path": "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",
-      "lines": 141,
+      "lines": 171,
       "classification": "ok"
     },
     {
@@ -2311,7 +2311,7 @@
     },
     {
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "lines": 520,
+      "lines": 530,
       "classification": "ok"
     },
     {
@@ -2386,7 +2386,7 @@
     },
     {
       "path": "PooToolsSource/ImageEditor/PTMediaEditManager.swift",
-      "lines": 76,
+      "lines": 78,
       "classification": "ok"
     },
     {
@@ -4051,7 +4051,7 @@
     },
     {
       "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
-      "lines": 163,
+      "lines": 169,
       "classification": "ok"
     },
     {
@@ -4061,7 +4061,7 @@
     },
     {
       "path": "PooToolsSource/KingfisherSVG/Kingfisher+SVG.swift",
-      "lines": 121,
+      "lines": 125,
       "classification": "ok"
     },
     {
@@ -4171,7 +4171,7 @@
     },
     {
       "path": "PooToolsSource/Location/PTGetGPSData.swift",
-      "lines": 209,
+      "lines": 230,
       "classification": "ok"
     },
     {
@@ -4221,7 +4221,7 @@
     },
     {
       "path": "PooToolsSource/MediaViewer/PTMediaBrowserCell.swift",
-      "lines": 898,
+      "lines": 899,
       "classification": "ok"
     },
     {
@@ -4236,7 +4236,7 @@
     },
     {
       "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
-      "lines": 951,
+      "lines": 955,
       "classification": "ok"
     },
     {
@@ -4396,7 +4396,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "lines": 603,
+      "lines": 656,
       "classification": "ok"
     },
     {
@@ -4411,7 +4411,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "lines": 549,
+      "lines": 556,
       "classification": "ok"
     },
     {
@@ -4421,7 +4421,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
-      "lines": 232,
+      "lines": 258,
       "classification": "ok"
     },
     {
@@ -4441,7 +4441,7 @@
     },
     {
       "path": "PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift",
-      "lines": 27,
+      "lines": 38,
       "classification": "ok"
     },
     {
@@ -4451,7 +4451,7 @@
     },
     {
       "path": "PooToolsSource/NetworkSpeedTest/PTNetworkSpeedTestFunction.swift",
-      "lines": 348,
+      "lines": 358,
       "classification": "ok"
     },
     {
@@ -4461,7 +4461,7 @@
     },
     {
       "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
-      "lines": 677,
+      "lines": 717,
       "classification": "ok"
     },
     {
@@ -4501,7 +4501,7 @@
     },
     {
       "path": "PooToolsSource/PDF/PTPDFManager.swift",
-      "lines": 172,
+      "lines": 193,
       "classification": "ok"
     },
     {
@@ -4516,7 +4516,7 @@
     },
     {
       "path": "PooToolsSource/PDF/UIImage+PTpdfEX.swift",
-      "lines": 305,
+      "lines": 307,
       "classification": "ok"
     },
     {
@@ -4601,7 +4601,7 @@
     },
     {
       "path": "PooToolsSource/PToolsAppIntents/PTAppIntents.swift",
-      "lines": 86,
+      "lines": 89,
       "classification": "ok"
     },
     {
@@ -5436,7 +5436,7 @@
     },
     {
       "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
-      "lines": 422,
+      "lines": 561,
       "classification": "ok"
     },
     {
@@ -5451,7 +5451,7 @@
     },
     {
       "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
-      "lines": 297,
+      "lines": 318,
       "classification": "ok"
     },
     {
@@ -5461,7 +5461,7 @@
     },
     {
       "path": "PooToolsSource/PToolsConfiguration/PTConfiguration.swift",
-      "lines": 404,
+      "lines": 458,
       "classification": "ok"
     },
     {
@@ -5471,7 +5471,7 @@
     },
     {
       "path": "PooToolsSource/PToolsConnectivity/PTConnectivity.swift",
-      "lines": 232,
+      "lines": 246,
       "classification": "ok"
     },
     {
@@ -5606,7 +5606,7 @@
     },
     {
       "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
-      "lines": 731,
+      "lines": 738,
       "classification": "ok"
     },
     {
@@ -5681,7 +5681,7 @@
     },
     {
       "path": "PooToolsSource/PToolsDeepLink/PTDeepLink.swift",
-      "lines": 108,
+      "lines": 119,
       "classification": "ok"
     },
     {
@@ -5766,7 +5766,7 @@
     },
     {
       "path": "PooToolsSource/PToolsDocuments/PTDocuments.swift",
-      "lines": 265,
+      "lines": 287,
       "classification": "ok"
     },
     {
@@ -5821,7 +5821,7 @@
     },
     {
       "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
-      "lines": 233,
+      "lines": 415,
       "classification": "ok"
     },
     {
@@ -5831,17 +5831,17 @@
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift",
-      "lines": 357,
+      "lines": 390,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
-      "lines": 796,
+      "lines": 804,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "lines": 456,
+      "lines": 458,
       "classification": "ok"
     },
     {
@@ -5881,17 +5881,17 @@
     },
     {
       "path": "PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift",
-      "lines": 97,
+      "lines": 110,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsMap/PTMap.swift",
-      "lines": 230,
+      "lines": 241,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsMapCore/PTMapCore.swift",
-      "lines": 139,
+      "lines": 151,
       "classification": "ok"
     },
     {
@@ -5956,7 +5956,7 @@
     },
     {
       "path": "PooToolsSource/PToolsModelCore/PTModelRuntime.swift",
-      "lines": 327,
+      "lines": 329,
       "classification": "ok"
     },
     {
@@ -5966,7 +5966,7 @@
     },
     {
       "path": "PooToolsSource/PToolsModelCore/PTModelSemantics.swift",
-      "lines": 307,
+      "lines": 365,
       "classification": "ok"
     },
     {
@@ -5996,7 +5996,7 @@
     },
     {
       "path": "PooToolsSource/PToolsModelCore/PTStaticJSONWriter.swift",
-      "lines": 126,
+      "lines": 128,
       "classification": "ok"
     },
     {
@@ -6020,8 +6020,13 @@
       "classification": "ok"
     },
     {
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "lines": 192,
+      "classification": "ok"
+    },
+    {
       "path": "PooToolsSource/PToolsNotifications/PTNotifications.swift",
-      "lines": 388,
+      "lines": 397,
       "classification": "ok"
     },
     {
@@ -6051,7 +6056,7 @@
     },
     {
       "path": "PooToolsSource/PToolsRealtime/PTRealtime.swift",
-      "lines": 246,
+      "lines": 256,
       "classification": "ok"
     },
     {
@@ -6066,7 +6071,7 @@
     },
     {
       "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
-      "lines": 87,
+      "lines": 118,
       "classification": "ok"
     },
     {
@@ -6081,7 +6086,7 @@
     },
     {
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "lines": 293,
+      "lines": 365,
       "classification": "ok"
     },
     {
@@ -6151,12 +6156,12 @@
     },
     {
       "path": "PooToolsSource/PToolsSync/PTSync.swift",
-      "lines": 296,
+      "lines": 411,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsSyncCore/PTSyncCore.swift",
-      "lines": 173,
+      "lines": 193,
       "classification": "ok"
     },
     {
@@ -6166,7 +6171,7 @@
     },
     {
       "path": "PooToolsSource/PToolsTransfer/PTTransfer.swift",
-      "lines": 406,
+      "lines": 451,
       "classification": "ok"
     },
     {
@@ -6186,7 +6191,7 @@
     },
     {
       "path": "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift",
-      "lines": 425,
+      "lines": 509,
       "classification": "ok"
     },
     {
@@ -6276,17 +6281,17 @@
     },
     {
       "path": "PooToolsSource/PToolsWeb/PTWeb.swift",
-      "lines": 43,
+      "lines": 65,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
-      "lines": 189,
+      "lines": 320,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/PToolsWebCore/PTWebCore.swift",
-      "lines": 107,
+      "lines": 180,
       "classification": "ok"
     },
     {
@@ -6426,7 +6431,7 @@
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "lines": 709,
+      "lines": 769,
       "classification": "ok"
     },
     {
@@ -6481,7 +6486,7 @@
     },
     {
       "path": "PooToolsSource/Ping/PTPingTool.swift",
-      "lines": 519,
+      "lines": 521,
       "classification": "ok"
     },
     {
@@ -6521,7 +6526,7 @@
     },
     {
       "path": "PooToolsSource/ProgressBar/PTProgressBar.swift",
-      "lines": 228,
+      "lines": 237,
       "classification": "ok"
     },
     {
@@ -6531,7 +6536,7 @@
     },
     {
       "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
-      "lines": 696,
+      "lines": 723,
       "classification": "ok"
     },
     {
@@ -6551,7 +6556,7 @@
     },
     {
       "path": "PooToolsSource/Router/PTRouteHostCoordinator.swift",
-      "lines": 104,
+      "lines": 118,
       "classification": "ok"
     },
     {
@@ -6711,7 +6716,7 @@
     },
     {
       "path": "PooToolsSource/Search/PTSearchConfiguration.swift",
-      "lines": 164,
+      "lines": 172,
       "classification": "ok"
     },
     {
@@ -6726,7 +6731,7 @@
     },
     {
       "path": "PooToolsSource/Search/PTSearchHistoryProvider.swift",
-      "lines": 68,
+      "lines": 75,
       "classification": "ok"
     },
     {
@@ -6776,17 +6781,17 @@
     },
     {
       "path": "PooToolsSource/Search/PTSearchViewController.swift",
-      "lines": 898,
+      "lines": 900,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
-      "lines": 554,
+      "lines": 555,
       "classification": "ok"
     },
     {
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "lines": 382,
+      "lines": 456,
       "classification": "ok"
     },
     {
@@ -6846,7 +6851,7 @@
     },
     {
       "path": "PooToolsSource/Share/PTActivityViewController.swift",
-      "lines": 426,
+      "lines": 452,
       "classification": "ok"
     },
     {
@@ -7161,7 +7166,7 @@
     },
     {
       "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
-      "lines": 558,
+      "lines": 575,
       "classification": "ok"
     },
     {
@@ -7176,7 +7181,7 @@
     },
     {
       "path": "PooToolsSource/WebKit/PTHTMLHeightCalculator.swift",
-      "lines": 152,
+      "lines": 174,
       "classification": "ok"
     },
     {
@@ -7232,13 +7237,5 @@
   ],
   "warning_count": 18,
   "architecture_exception_count": 15,
-  "hard_limit_allowlisted_count": 7,
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "sourceVersion": "6.0.0",
-  "generatorVersion": "Scripts/validate_file_size_gate.sh",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  "hard_limit_allowlisted_count": 7
 }

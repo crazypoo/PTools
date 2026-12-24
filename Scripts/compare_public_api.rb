@@ -16,7 +16,7 @@ allowlist_path = options.map do |option|
   option.delete_prefix("--allow-removals-file=") if option.start_with?("--allow-removals-file=")
 end.compact.first
 
-def entries(path)
+def entries(path, owner_identity: false)
   JSON.parse(File.read(path)).fetch("declarations", []).map do |entry|
     declaration = entry.fetch("declaration").to_s.gsub(/\s+/, " ")
     kind = entry["kind"].to_s
@@ -113,25 +113,46 @@ def entries(path)
     # English: A public symbol keeps its API identity when its implementation moves to another source file.
     # Español: Un símbolo público conserva su identidad de API aunque su implementación cambie de archivo fuente.
     # 中文：公开符号移动到其他源码文件时，API 身份仍由访问级别、类型和签名决定。
-    [entry["access"], entry["kind"], signature].join("|")
+    if owner_identity && entry["module"] && entry.key?("type_path")
+      [entry["module"], entry["type_path"], entry["access"], entry["kind"], signature].join("|")
+    else
+      [entry["access"], entry["kind"], signature].join("|")
+    end
   end.to_set
 end
 
-old_entries = entries(old_path)
-new_entries = entries(new_path)
+old_payload = JSON.parse(File.read(old_path))
+new_payload = JSON.parse(File.read(new_path))
+owner_identity = [old_payload, new_payload].all? do |payload|
+  declarations = payload.fetch("declarations", [])
+  !declarations.empty? && declarations.all? { |entry| entry["module"] && entry.key?("type_path") }
+end
+old_entries = entries(old_path, owner_identity: owner_identity)
+new_entries = entries(new_path, owner_identity: owner_identity)
 
 # English: Older reports stored multiline function declarations as a prefix; match that historical form without hiding real removals.
 # Español: Los informes antiguos guardaban las declaraciones multilínea como prefijos; acepta ese formato histórico sin ocultar eliminaciones reales.
 # 中文：旧报告会把多行函数声明保存为前缀；兼容该历史格式，但不掩盖真实删除。
 def declaration_parts(entry)
-  access, kind, signature = entry.split("|", 3)
-  [access, kind, signature]
+  parts = entry.split("|", 5)
+  if parts.length == 5
+    module_name, type_path, access, kind, signature = parts
+    [access, kind, signature, module_name, type_path]
+  else
+    access, kind, signature = parts
+    [access, kind, signature, nil, nil]
+  end
+end
+
+def group_key(entry)
+  access, kind, _signature, module_name, type_path = declaration_parts(entry)
+  module_name ? [module_name, type_path, access, kind] : [access, kind]
 end
 
 new_by_group = Hash.new { |hash, key| hash[key] = [] }
 new_entries.each do |entry|
   access, kind, = declaration_parts(entry)
-  new_by_group[[access, kind]] << entry
+  new_by_group[group_key(entry)] << entry
 end
 
 def covered_by_current?(entry, current_entries, current_by_group)
@@ -140,7 +161,7 @@ def covered_by_current?(entry, current_entries, current_by_group)
   access, kind, signature = declaration_parts(entry)
   return false unless %w[func init subscript].include?(kind) && (signature.end_with?(",") || signature.end_with?("("))
 
-  current_by_group[[access, kind]].any? do |candidate|
+  current_by_group[group_key(entry)].any? do |candidate|
     candidate_signature = declaration_parts(candidate)[2]
     candidate_signature.start_with?(signature)
   end
@@ -149,7 +170,7 @@ end
 old_by_group = Hash.new { |hash, key| hash[key] = [] }
 old_entries.each do |entry|
   access, kind, = declaration_parts(entry)
-  old_by_group[[access, kind]] << entry
+  old_by_group[group_key(entry)] << entry
 end
 
 removed = old_entries.reject { |entry| covered_by_current?(entry, new_entries, new_by_group) }.sort

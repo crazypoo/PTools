@@ -1,22 +1,22 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Example/validate_demo_coverage.py
-Source revision: 2a53a9988bb301d106e11c27005a5b6a3c8d6397
-Generated at: 2026-12-22T23:28:32+08:00 -->
+Source revision: ff7ee9f35085c8445f3e635c9da50a6d579c445c
+Generated at: 2026-12-24T10:25:41+08:00 -->
 # PTools Demo Coverage
 
-- Version: `5.69.0`
-- Modules: `283`
-- Runnable modules without direct demos: `51` (ratchet baseline: `51`)
+- Version: `6.0.0`
+- Modules: `172`
+- Runnable modules without direct demos: `48` (ratchet baseline: `51`)
 - Factory: `@MainActor registry + compatibility detail host fallback`
 
 | Coverage | Count |
 | --- | ---: |
-| `compatibility_alias` | 4 |
-| `documentation` | 143 |
+| `compatibility_alias` | 2 |
+| `documentation` | 40 |
 | `entitlement_required` | 1 |
 | `extension_required` | 3 |
-| `physical_device_required` | 8 |
-| `runnable` | 124 |
+| `physical_device_required` | 5 |
+| `runnable` | 121 |
 
 - Failures: `0`
 
@@ -29,7 +29,6 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 - `poo-tools-debugtracking-eyes`
 - `poo-tools-guide`
 - `poo-tools-hud`
-- `poo-tools-iap`
 - `poo-tools-image-picker`
 - `poo-tools-instructions`
 - `poo-tools-keyboard`
@@ -37,13 +36,11 @@ Generated at: 2026-12-22T23:28:32+08:00 -->
 - `poo-tools-location`
 - `poo-tools-media-core`
 - `poo-tools-motion`
-- `poo-tools-net-work`
 - `poo-tools-osskit-speech`
 - `poo-tools-paging-control`
 - `poo-tools-pdf`
 - `poo-tools-picker`
 - `poo-tools-search`
-- `poo-tools-security`
 - `poo-tools-slider`
 - `poo-tools-smart-screenshot`
 - `poo-tools-socket-kit`

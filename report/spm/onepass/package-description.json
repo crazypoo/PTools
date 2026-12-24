@@ -333,6 +333,39 @@
       }
     },
     {
+      "name" : "PToolsNetworkCore",
+      "targets" : [
+        "PToolsNetworkCore"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "PToolsNetworkLegacyAdapters",
+      "targets" : [
+        "PToolsNetworkLegacyAdapters"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "PToolsSecurityCore",
+      "targets" : [
+        "PToolsSecurityCore"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
       "name" : "PToolsFontCatalogCore",
       "targets" : [
         "PToolsFontCatalogCore"
@@ -3300,6 +3333,9 @@
       "sources" : [
         "PTSecurity.swift"
       ],
+      "target_dependencies" : [
+        "PToolsSecurityCore"
+      ],
       "type" : "library"
     },
     {
@@ -3855,8 +3891,7 @@
         "PToolsCore",
         "PToolsTransferCore",
         "PToolsModelCore",
-        "PToolsModelLegacySmartCodable",
-        "PToolsModelLegacyKakaJSON",
+        "PToolsNetworkCore",
         "PToolsNetworkModelCore",
         "PToolsConnectivity",
         "PooToolsLoading"
@@ -4148,7 +4183,8 @@
         "PTKeychainService.swift"
       ],
       "target_dependencies" : [
-        "ptools"
+        "ptools",
+        "PToolsSecurityCore"
       ],
       "type" : "library"
     },
@@ -5639,6 +5675,31 @@
       "type" : "test"
     },
     {
+      "c99name" : "PToolsSecurityCore",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsSecurityCore",
+      "path" : "PooToolsSource/PToolsSecurityCore",
+      "product_memberships" : [
+        "PToolsSecurityCore",
+        "PToolsStorage",
+        "PToolsConfiguration",
+        "PToolsWidgetCore",
+        "PToolsAuth",
+        "PooToolsSecurity",
+        "PooToolsBioID",
+        "PooToolsKeyChain",
+        "PooToolsLocation",
+        "PooToolsDEBUG",
+        "PToolsDebugStudioBridge",
+        "PooToolsDEBUGTrackingEyes",
+        "PooToolsAll"
+      ],
+      "sources" : [
+        "PTSecurityKeychainQuery.swift"
+      ],
+      "type" : "library"
+    },
+    {
       "c99name" : "PToolsScrollBannerTests",
       "module_type" : "SwiftTarget",
       "name" : "PToolsScrollBannerTests",
@@ -6048,6 +6109,7 @@
       "path" : "PooToolsSource",
       "product_memberships" : [
         "PToolsNetworkModelCore",
+        "PToolsNetworkLegacyAdapters",
         "PToolsRealtime",
         "PooToolsNetwork",
         "PooToolsCheckUpdate",
@@ -6115,9 +6177,47 @@
       ],
       "target_dependencies" : [
         "PToolsCore",
-        "PToolsModelCore",
+        "PToolsModelCore"
+      ],
+      "type" : "library"
+    },
+    {
+      "c99name" : "PToolsNetworkLegacyAdapters",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsNetworkLegacyAdapters",
+      "path" : "PooToolsSource/NetWork",
+      "product_memberships" : [
+        "PToolsNetworkLegacyAdapters"
+      ],
+      "sources" : [
+        "PTNetworkLegacyAdapters.swift"
+      ],
+      "target_dependencies" : [
+        "PToolsNetworkModelCore",
         "PToolsModelLegacySmartCodable",
         "PToolsModelLegacyKakaJSON"
+      ],
+      "type" : "library"
+    },
+    {
+      "c99name" : "PToolsNetworkCore",
+      "module_type" : "SwiftTarget",
+      "name" : "PToolsNetworkCore",
+      "path" : "PooToolsSource/PToolsNetworkCore",
+      "product_memberships" : [
+        "PToolsNetworkCore",
+        "PToolsRealtime",
+        "PooToolsNetwork",
+        "PooToolsCheckUpdate",
+        "PooToolsMessageKit",
+        "PooToolsSocketKit",
+        "PooToolsDEBUG",
+        "PToolsDebugStudioBridge",
+        "PooToolsDEBUGTrackingEyes",
+        "PooToolsAll"
+      ],
+      "sources" : [
+        "PTNetworkTransport.swift"
       ],
       "type" : "library"
     },
@@ -6209,18 +6309,9 @@
       ],
       "product_memberships" : [
         "PToolsModelLegacySmartCodable",
-        "PToolsNetworkModelCore",
+        "PToolsNetworkLegacyAdapters",
         "PTModelLegacySmartCodableFixture",
-        "PTModelMixedLegacyFixture",
-        "PToolsRealtime",
-        "PooToolsNetwork",
-        "PooToolsCheckUpdate",
-        "PooToolsMessageKit",
-        "PooToolsSocketKit",
-        "PooToolsDEBUG",
-        "PToolsDebugStudioBridge",
-        "PooToolsDEBUGTrackingEyes",
-        "PooToolsAll"
+        "PTModelMixedLegacyFixture"
       ],
       "sources" : [
         "PTLegacySmartCodableAdapter.swift"
@@ -6237,18 +6328,9 @@
       ],
       "product_memberships" : [
         "PToolsModelLegacyKakaJSON",
-        "PToolsNetworkModelCore",
+        "PToolsNetworkLegacyAdapters",
         "PTModelLegacyKakaJSONFixture",
-        "PTModelMixedLegacyFixture",
-        "PToolsRealtime",
-        "PooToolsNetwork",
-        "PooToolsCheckUpdate",
-        "PooToolsMessageKit",
-        "PooToolsSocketKit",
-        "PooToolsDEBUG",
-        "PToolsDebugStudioBridge",
-        "PooToolsDEBUGTrackingEyes",
-        "PooToolsAll"
+        "PTModelMixedLegacyFixture"
       ],
       "sources" : [
         "PTLegacyKakaJSONAdapter.swift"
@@ -6264,6 +6346,7 @@
         "PToolsModelCore",
         "PToolsModel",
         "PToolsNetworkModelCore",
+        "PToolsNetworkLegacyAdapters",
         "PToolsModelUIKit",
         "PTModelBenchmark",
         "PTModelOnlyFixture",
@@ -7865,6 +7948,7 @@
         "PToolsCore",
         "PToolsAcknowledgements",
         "PToolsNetworkModelCore",
+        "PToolsNetworkLegacyAdapters",
         "PToolsStorage",
         "PToolsTheme",
         "PToolsAccessibility",

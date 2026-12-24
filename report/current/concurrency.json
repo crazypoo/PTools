@@ -2,12 +2,12 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "generated_at": "2026-12-24T05:45:05Z",
   "counts": {
     "main_queue_async": 24,
-    "task_detached": 41,
-    "unchecked_sendable": 54,
+    "task_detached": 42,
+    "unchecked_sendable": 60,
     "nonisolated_unsafe": 1
   },
   "locations": [
@@ -64,6 +64,12 @@
       "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
       "line": 24,
       "text": "private struct PTSystemPixelBufferBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "line": 34,
+      "text": "private final class PTCaptureSessionLifecycleGate: @unchecked Sendable {"
     },
     {
       "rule": "unchecked_sendable",
@@ -236,14 +242,8 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "line": 16,
+      "line": 19,
       "text": "private struct PTSafeExceptionBox: @unchecked Sendable {"
-    },
-    {
-      "rule": "unchecked_sendable",
-      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "line": 20,
-      "text": "private struct PTSafeSignalPointerBox: @unchecked Sendable {"
     },
     {
       "rule": "main_queue_async",
@@ -302,13 +302,13 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 306,
+      "line": 312,
       "text": "DispatchQueue.main.async { self.updateIndicators() }"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 488,
+      "line": 498,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in"
     },
     {
@@ -452,7 +452,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 153,
+      "line": 150,
       "text": "public final class Network: @unchecked Sendable {"
     },
     {
@@ -506,7 +506,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
-      "line": 392,
+      "line": 412,
       "text": "final class ConverterState: @unchecked Sendable {"
     },
     {
@@ -526,6 +526,12 @@
       "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
       "line": 257,
       "text": "tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+      "line": 61,
+      "text": "private final class PTBackgroundTaskCompletionGate: @unchecked Sendable {"
     },
     {
       "rule": "task_detached",
@@ -560,13 +566,13 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 300,
+      "line": 302,
       "text": "public struct PTTLSIdentity: @unchecked Sendable {"
     },
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 306,
+      "line": 308,
       "text": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {"
     },
     {
@@ -595,6 +601,18 @@
     },
     {
       "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "line": 44,
+      "text": "public final class PTSecurityKeychainEngine: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 203,
+      "text": "private final class PTStorageUndoLog: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
       "line": 13,
       "text": "final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {"
@@ -607,6 +625,12 @@
     },
     {
       "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 11,
+      "text": "private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
       "line": 19,
       "text": "private struct PTSafeMediaBox<T>: @unchecked Sendable {"
@@ -614,7 +638,7 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-      "line": 364,
+      "line": 424,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: workItem)"
     },
     {
@@ -622,6 +646,18 @@
       "path": "PooToolsSource/ProgressBar/PTCircularProgressView.swift",
       "line": 34,
       "text": "DispatchQueue.main.async { self.setNeedsDisplay() }"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 75,
+      "text": "private struct PTScanCGImageBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "task_detached",
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "line": 565,
+      "text": "Task.detached(priority: .userInitiated) { [weak self] in"
     },
     {
       "rule": "main_queue_async",
@@ -644,7 +680,7 @@
     {
       "rule": "nonisolated_unsafe",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 130,
+      "line": 149,
       "text": "nonisolated(unsafe) static var keychainClient: any PTSecurityKeychainClient = PTSecuritySystemKeychainClient()"
     },
     {
@@ -692,13 +728,19 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
-      "line": 50,
+      "line": 15,
+      "text": "private final class PTVideoExportCancellationState: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "line": 69,
       "text": "private struct PTSafeAudioExportBox: @unchecked Sendable {"
     },
     {
       "rule": "task_detached",
       "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
-      "line": 215,
+      "line": 232,
       "text": "Task.detached(priority: .background) {"
     },
     {
@@ -731,13 +773,5 @@
       "line": 175,
       "text": "private struct PTVisionCGImageBox: @unchecked Sendable {"
     }
-  ],
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "sourceVersion": "6.0.0",
-  "generatorVersion": "Scripts/report_concurrency.rb",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  ]
 }

@@ -8,6 +8,58 @@ import WebKit
 import PToolsWebCore
 #endif
 
+private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Value, Error>?
+    private var timeoutTask: Task<Void, Never>?
+    private var didFinish = false
+
+    init(_ continuation: CheckedContinuation<Value, Error>) {
+        self.continuation = continuation
+    }
+
+    func setTimeoutTask(_ task: Task<Void, Never>) {
+        let shouldCancel = withLock { () -> Bool in
+            if didFinish { return true }
+            timeoutTask = task
+            return false
+        }
+        if shouldCancel { task.cancel() }
+    }
+
+    func finishSuccess(_ value: Value) {
+        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?) in
+            guard !didFinish else { return (nil, nil) }
+            didFinish = true
+            let values = (continuation, timeoutTask)
+            continuation = nil
+            timeoutTask = nil
+            return values
+        }
+        values.1?.cancel()
+        values.0?.resume(returning: value)
+    }
+
+    func finishFailure(_ error: PTWebBridgeError) {
+        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?) in
+            guard !didFinish else { return (nil, nil) }
+            didFinish = true
+            let values = (continuation, timeoutTask)
+            continuation = nil
+            timeoutTask = nil
+            return values
+        }
+        values.1?.cancel()
+        values.0?.resume(throwing: error)
+    }
+
+    private func withLock<T>(_ operation: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation()
+    }
+}
+
 @MainActor
 public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     public static let messageName = "PToolsBridge"
@@ -16,6 +68,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     private var handlers: [String: PTWebHandler] = [:]
     private var isInvalidated = false
     private var bootstrapInstalled = false
+    private var generation: UInt64 = 0
 
     public init(webView: WKWebView,
                 policy: PTWebSecurityPolicy = .init()) {
@@ -29,7 +82,8 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     public func installBootstrap(methods: Set<String> = []) {
         guard !isInvalidated, !bootstrapInstalled else { return }
-        let script = PTWebScriptBootstrap(methods: methods).source()
+        let approvedMethods = Set(methods.filter { policy.allows(method: PTWebMethod($0)) })
+        let script = PTWebScriptBootstrap(methods: approvedMethods).source()
         webView?.configuration.userContentController.addUserScript(
             WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: policy.mainFrameOnly)
         )
@@ -44,17 +98,13 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     public func unregister(method: PTWebMethod) { handlers[method.name] = nil }
 
     public func allowsNavigation(to url: URL) -> Bool {
-        guard let scheme = url.scheme?.lowercased() else { return false }
-        guard policy.allowedNavigationSchemes.contains(scheme) else { return false }
-        guard !policy.allowedOrigins.isEmpty else { return true }
-        guard let host = url.host else { return false }
-        let port = url.port.map { ":\($0)" } ?? ""
-        return policy.allowedOrigins.contains("\(scheme)://\(host)\(port)")
+        policy.allows(navigation: url)
     }
 
     public func invalidate() {
         guard !isInvalidated else { return }
         isInvalidated = true
+        generation &+= 1
         handlers.removeAll()
         guard let webView else {
             self.webView = nil
@@ -67,22 +117,38 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data {
         guard !isInvalidated else { throw PTWebBridgeError.unavailable }
+        guard policy.allows(method: method) else { throw PTWebBridgeError.methodNotAllowed }
         guard let webView else { throw PTWebBridgeError.unavailable }
         guard payload.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
+        let requestGeneration = generation
+        let timeout = policy.timeout
         let script = "window.PToolsBridge && window.PToolsBridge[\(jsonLiteral(method.name))](\(jsonLiteral(payload.base64EncodedString())))"
-        let value = try await webView.evaluateJavaScript(script, in: nil, contentWorld: .page)
-        if let dictionary = value as? [String: Any],
-           let encodedPayload = dictionary["payload"] as? String,
-           let data = Data(base64Encoded: encodedPayload) {
-            return data
+        let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+            let gate = PTWebBridgeContinuationGate(continuation)
+            Task { @MainActor [weak self, weak webView] in
+                guard let self, let webView else {
+                    gate.finishFailure(.unavailable)
+                    return
+                }
+                do {
+                    let value = try await webView.evaluateJavaScript(script, in: nil, contentWorld: .page)
+                    gate.finishSuccess(try self.data(fromJavaScriptValue: value))
+                } catch {
+                    gate.finishFailure(.executionFailed)
+                }
+            }
+            let timeoutTask = Task { @MainActor in
+                do {
+                    try await Task.sleep(for: timeout)
+                    gate.finishFailure(.timedOut)
+                } catch {
+                    // The gate cancels this task after the WebKit call completes.
+                }
+            }
+            gate.setTimeoutTask(timeoutTask)
         }
-        if let value = value as? String, let data = Data(base64Encoded: value) {
-            return data
-        }
-        if let value = value as? [String: Any], JSONSerialization.isValidJSONObject(value) {
-            return try JSONSerialization.data(withJSONObject: value)
-        }
-        return Data()
+        guard !isInvalidated, requestGeneration == generation else { throw PTWebBridgeError.unavailable }
+        return data
     }
 
     // English: Codable JavaScript calls avoid leaking dynamic dictionaries across the WebKit boundary.
@@ -96,22 +162,36 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         guard let webView else { throw PTWebBridgeError.unavailable }
         let encodedArguments = try JSONEncoder().encode(arguments)
         let object = try JSONSerialization.jsonObject(with: encodedArguments)
-        let value = try await webView.callAsyncJavaScript("return (\(function))(argumentsValue);",
-                                                           arguments: ["argumentsValue": object],
-                                                           in: nil,
-                                                           contentWorld: .page)
-        let data: Data
-        if let value = value as? String {
-            data = try JSONEncoder().encode(value)
-        } else if value == nil {
-            data = Data("null".utf8)
-        } else if let object = value, JSONSerialization.isValidJSONObject(object) {
-            data = try JSONSerialization.data(withJSONObject: object)
-        } else if let value = value as? NSNumber {
-            data = try JSONSerialization.data(withJSONObject: value)
-        } else {
-            throw PTWebBridgeError.invalidPayload
+        let requestGeneration = generation
+        let timeout = policy.timeout
+        let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+            let gate = PTWebBridgeContinuationGate(continuation)
+            Task { @MainActor [weak self, weak webView] in
+                guard let self, let webView else {
+                    gate.finishFailure(.unavailable)
+                    return
+                }
+                do {
+                    let value = try await webView.callAsyncJavaScript("return (\(function))(argumentsValue);",
+                                                                       arguments: ["argumentsValue": object],
+                                                                       in: nil,
+                                                                       contentWorld: .page)
+                    gate.finishSuccess(try self.data(fromJavaScriptValue: value))
+                } catch {
+                    gate.finishFailure(.executionFailed)
+                }
+            }
+            let timeoutTask = Task { @MainActor in
+                do {
+                    try await Task.sleep(for: timeout)
+                    gate.finishFailure(.timedOut)
+                } catch {
+                    // The gate cancels this task after the WebKit call completes.
+                }
+            }
+            gate.setTimeoutTask(timeoutTask)
         }
+        guard !isInvalidated, requestGeneration == generation else { throw PTWebBridgeError.unavailable }
         return try JSONDecoder().decode(type, from: data)
     }
 
@@ -121,9 +201,12 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         guard message.name == Self.messageName,
               !isInvalidated,
               let dictionary = message.body as? [String: Any],
-              let methodName = dictionary["method"] as? String,
-              policy.allowedMethods.isEmpty || policy.allowedMethods.contains(methodName),
-              let handler = handlers[methodName] else {
+              let methodName = dictionary["method"] as? String else {
+            replyHandler(nil, String(describing: PTWebBridgeError.methodNotAllowed))
+            return
+        }
+        let method = PTWebMethod(methodName)
+        guard policy.allows(method: method), let handler = handlers[methodName] else {
             replyHandler(nil, String(describing: PTWebBridgeError.methodNotAllowed))
             return
         }
@@ -134,21 +217,32 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         let origin = message.frameInfo.securityOrigin
         let port = origin.port > 0 ? ":\(origin.port)" : ""
         let originValue = "\(origin.protocol)://\(origin.host)\(port)"
-        if !policy.allowedOrigins.isEmpty, !policy.allowedOrigins.contains(originValue) {
+        if !policy.allows(origin: originValue) {
             replyHandler(nil, String(describing: PTWebBridgeError.originNotAllowed))
             return
         }
         let payload: Data
-        if let base64 = dictionary["payload"] as? String { payload = Data(base64Encoded: base64) ?? Data() }
-        else { payload = Data() }
+        if let base64 = dictionary["payload"] as? String, let decoded = Data(base64Encoded: base64) {
+            payload = decoded
+        } else if dictionary["payload"] == nil {
+            payload = Data()
+        } else {
+            replyHandler(nil, String(describing: PTWebBridgeError.invalidPayload))
+            return
+        }
         guard payload.count <= policy.maxPayloadBytes else {
             replyHandler(nil, String(describing: PTWebBridgeError.payloadTooLarge))
             return
         }
         let request = PTWebRequest(method: PTWebMethod(methodName), payload: payload)
+        let requestGeneration = generation
         Task { @MainActor in
             do {
-                let response = try await perform(handler: handler, request: request)
+                let response = try await perform(handler: handler, request: request, generation: requestGeneration)
+                guard requestGeneration == generation, !isInvalidated else {
+                    replyHandler(nil, String(describing: PTWebBridgeError.unavailable))
+                    return
+                }
                 replyHandler(["requestID": response.requestID.uuidString,
                               "payload": response.payload.base64EncodedString()], nil)
             } catch {
@@ -157,16 +251,32 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
     }
 
+    // English: The legacy two-argument entry point remains available but fails closed because
+    // it has no trusted page origin to authorize.
+    // Español: El punto de entrada heredado de dos argumentos permanece disponible, pero falla
+    // de forma segura porque no tiene un origen de página confiable para autorizar.
+    // 中文：保留旧的双参数入口，但由于没有可信页面 origin 可校验，它会安全失败。
     public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data {
+        try await handleLegacyPrompt(method: method, payload: payload, origin: nil, isMainFrame: true)
+    }
+
+    public func handleLegacyPrompt(method: String, payload: Data, origin: String?,
+                                   isMainFrame: Bool) async throws -> Data {
         guard policy.legacyPromptEnabled else { throw PTWebBridgeError.legacyPromptDisabled }
+        let webMethod = PTWebMethod(method)
+        guard policy.allows(method: webMethod) else { throw PTWebBridgeError.methodNotAllowed }
+        guard !policy.mainFrameOnly || isMainFrame else { throw PTWebBridgeError.originNotAllowed }
+        guard let origin, policy.allows(origin: origin) else { throw PTWebBridgeError.originNotAllowed }
         guard payload.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
         guard let handler = handlers[method] else { throw PTWebBridgeError.methodNotAllowed }
         let request = PTWebRequest(method: PTWebMethod(method), payload: payload)
-        return try await perform(handler: handler, request: request).payload
+        return try await perform(handler: handler, request: request, generation: generation).payload
     }
 
     private func perform(handler: @escaping PTWebHandler,
-                         request: PTWebRequest) async throws -> PTWebResponse {
+                         request: PTWebRequest,
+                         generation: UInt64) async throws -> PTWebResponse {
+        guard !isInvalidated, generation == self.generation else { throw PTWebBridgeError.unavailable }
         let timeout = policy.timeout
         return try await withThrowingTaskGroup(of: PTWebResponse.self) { group in
             group.addTask { try await handler(request) }
@@ -178,6 +288,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
             guard let response = try await group.next() else {
                 throw PTWebBridgeError.unavailable
             }
+            guard !isInvalidated, generation == self.generation else { throw PTWebBridgeError.unavailable }
             return response
         }
     }
@@ -185,5 +296,25 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     private func jsonLiteral(_ string: String) -> String {
         let data = (try? JSONEncoder().encode(string)) ?? Data("\"\"".utf8)
         return String(data: data, encoding: .utf8) ?? "\"\""
+    }
+
+    private func data(fromJavaScriptValue value: Any?) throws -> Data {
+        if let dictionary = value as? [String: Any],
+           let encodedPayload = dictionary["payload"] as? String,
+           let data = Data(base64Encoded: encodedPayload) {
+            return data
+        }
+        if let value = value as? String {
+            if let data = Data(base64Encoded: value) { return data }
+            return try JSONEncoder().encode(value)
+        }
+        if value == nil { return Data("null".utf8) }
+        if let value, JSONSerialization.isValidJSONObject(value) {
+            return try JSONSerialization.data(withJSONObject: value)
+        }
+        if let value = value as? NSNumber {
+            return try JSONSerialization.data(withJSONObject: value)
+        }
+        throw PTWebBridgeError.invalidPayload
     }
 }

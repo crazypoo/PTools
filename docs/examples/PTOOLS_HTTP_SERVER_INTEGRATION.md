@@ -5,6 +5,7 @@
 ```swift
 let configuration = PTHTTPFilePortalConfiguration(
     rootDirectory: URL(fileURLWithPath: PTUploadFilePath),
+    allowsUpload: true,
     allowedFileExtensions: ["jpg", "png", "mov", "mp4", "pdf"]
 )
 let portal = PTHTTPFilePortal(configuration: configuration)

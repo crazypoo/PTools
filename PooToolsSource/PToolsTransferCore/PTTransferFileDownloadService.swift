@@ -6,6 +6,9 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
 
 public typealias PTTransferProgressHandler = @Sendable (PTTransferProgress) async -> Void
 
@@ -34,6 +37,7 @@ public actor PTTransferFileDownloadService {
         let destination: URL
         let headers: [String: String]
         let allowsResume: Bool
+        let checksum: String?
         let retryPolicy: PTTransferRetryPolicy
         let policy: PTTransferPolicy
         let configuration: PTTransferDownloadConfiguration
@@ -57,6 +61,7 @@ public actor PTTransferFileDownloadService {
                          to destinationURL: URL,
                          headers: [String: String] = [:],
                          allowsResume: Bool = true,
+                         checksum: String? = nil,
                          retryPolicy: PTTransferRetryPolicy = .init(),
                          policy: PTTransferPolicy = .init(),
                          configuration: PTTransferDownloadConfiguration = .init(),
@@ -65,6 +70,7 @@ public actor PTTransferFileDownloadService {
                                  to: destinationURL,
                                  headers: headers,
                                  allowsResume: allowsResume,
+                                 checksum: checksum,
                                  retryPolicy: retryPolicy,
                                  policy: policy,
                                  configuration: configuration,
@@ -75,6 +81,7 @@ public actor PTTransferFileDownloadService {
                                to destinationURL: URL,
                                headers: [String: String] = [:],
                                allowsResume: Bool = true,
+                               checksum: String? = nil,
                                retryPolicy: PTTransferRetryPolicy = .init(),
                                policy: PTTransferPolicy = .init(),
                                configuration: PTTransferDownloadConfiguration = .init(),
@@ -87,6 +94,7 @@ public actor PTTransferFileDownloadService {
                               destination: destinationURL,
                               headers: headers,
                               allowsResume: allowsResume,
+                              checksum: checksum,
                               retryPolicy: retryPolicy,
                               policy: policy,
                               configuration: configuration)
@@ -101,6 +109,7 @@ public actor PTTransferFileDownloadService {
         } else {
             let request = PTTransferRequest(source: .download(sourceURL),
                                             destination: destinationURL,
+                                            checksum: checksum,
                                             executionMode: .foreground,
                                             retryPolicy: retryPolicy,
                                             policy: policy,
@@ -228,6 +237,26 @@ public actor PTTransferFileDownloadService {
             temporaryURL = directory.appendingPathComponent(".\(destination.lastPathComponent).\(UUID().uuidString).pt-download")
         }
 
+        let metadataURL = temporaryURL.appendingPathExtension("meta")
+        let ownerMetadata = ResumeMetadata(source: sourceURL.absoluteString,
+                                           destination: destination.standardizedFileURL.path,
+                                           etag: nil)
+        if request.allowsResume,
+           fileManager.fileExists(atPath: temporaryURL.path) {
+            let matchesOwner: Bool = {
+                guard let data = try? Data(contentsOf: metadataURL),
+                      let metadata = try? JSONDecoder().decode(ResumeMetadata.self, from: data) else {
+                    return false
+                }
+                return metadata.source == ownerMetadata.source && metadata.destination == ownerMetadata.destination
+            }()
+            if !matchesOwner {
+                // Never append an unowned .part file to a new URL or account.
+                try? fileManager.removeItem(at: temporaryURL)
+                try? fileManager.removeItem(at: metadataURL)
+            }
+        }
+
         if !fileManager.fileExists(atPath: temporaryURL.path) {
             guard fileManager.createFile(atPath: temporaryURL.path, contents: nil) else {
                 throw PTTransferError.destinationUnavailable
@@ -242,9 +271,14 @@ public actor PTTransferFileDownloadService {
         }
 
         defer {
-            if !request.allowsResume {
+            if !request.allowsResume || Task.isCancelled {
                 try? fileManager.removeItem(at: temporaryURL)
+                try? fileManager.removeItem(at: metadataURL)
             }
+        }
+
+        if request.allowsResume {
+            try? writeResumeMetadata(ownerMetadata, to: metadataURL)
         }
 
         var urlRequest = URLRequest(url: sourceURL)
@@ -253,6 +287,12 @@ public actor PTTransferFileDownloadService {
         }
         if existingBytes > 0 {
             urlRequest.setValue("bytes=\(existingBytes)-", forHTTPHeaderField: "Range")
+            if let data = try? Data(contentsOf: metadataURL),
+               let metadata = try? JSONDecoder().decode(ResumeMetadata.self, from: data),
+               let etag = metadata.etag,
+               !etag.isEmpty {
+                urlRequest.setValue(etag, forHTTPHeaderField: "If-Range")
+            }
         }
 
         let sessionConfiguration = URLSessionConfiguration.default
@@ -280,6 +320,15 @@ public actor PTTransferFileDownloadService {
             guard fileManager.createFile(atPath: temporaryURL.path, contents: nil) else {
                 throw PTTransferError.destinationUnavailable
             }
+            try? fileManager.removeItem(at: metadataURL)
+            if request.allowsResume { try? writeResumeMetadata(ownerMetadata, to: metadataURL) }
+        }
+
+        if request.allowsResume {
+            try? writeResumeMetadata(ResumeMetadata(source: ownerMetadata.source,
+                                                     destination: ownerMetadata.destination,
+                                                     etag: httpResponse.value(forHTTPHeaderField: "ETag")),
+                                     to: metadataURL)
         }
 
         let contentLength = max(0, response.expectedContentLength)
@@ -325,8 +374,17 @@ public actor PTTransferFileDownloadService {
         isClosed = true
 
         guard receivedBytes > 0 else { throw URLError(.zeroByteResource) }
-        try? fileManager.removeItem(at: destination)
-        try fileManager.moveItem(at: temporaryURL, to: destination)
+        if let checksum = request.checksum, !checksum.isEmpty {
+            guard try streamingChecksum(for: temporaryURL).caseInsensitiveCompare(checksum) == .orderedSame else {
+                throw PTTransferError.checksumMismatch
+            }
+        }
+        if fileManager.fileExists(atPath: destination.path) {
+            _ = try fileManager.replaceItemAt(destination, withItemAt: temporaryURL)
+        } else {
+            try fileManager.moveItem(at: temporaryURL, to: destination)
+        }
+        try? fileManager.removeItem(at: metadataURL)
         await progress(.init(completed: receivedBytes,
                              total: totalBytes > 0 ? totalBytes : receivedBytes,
                              fraction: 1))
@@ -364,6 +422,32 @@ public actor PTTransferFileDownloadService {
 
     private static func seconds(_ duration: Duration) -> Double {
         Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
+    }
+
+    private struct ResumeMetadata: Codable, Sendable {
+        let source: String
+        let destination: String
+        let etag: String?
+    }
+
+    private static func writeResumeMetadata(_ metadata: ResumeMetadata, to url: URL) throws {
+        try JSONEncoder().encode(metadata).write(to: url, options: [.atomic])
+    }
+
+    private static func streamingChecksum(for url: URL) throws -> String {
+        #if canImport(CryptoKit)
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var hasher = SHA256()
+        while true {
+            let chunk = try handle.read(upToCount: 64 * 1024) ?? Data()
+            if chunk.isEmpty { break }
+            hasher.update(data: chunk)
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        #else
+        throw PTTransferError.failed("SHA-256 is unavailable on this platform")
+        #endif
     }
 }
 

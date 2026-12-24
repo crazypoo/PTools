@@ -156,6 +156,7 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
     private var _speechRecognizer: SFSpeechRecognizer?
     private var _request: SFSpeechAudioBufferRecognitionRequest?
     private var _recognitionTask: SFSpeechRecognitionTask?
+    private var _recordingGeneration: UInt64 = 0
 
     private lazy var dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -207,6 +208,11 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
     // MARK: - 单例
     public static let shared = OSSSpeech()
     private override init() { super.init() }
+
+    deinit {
+        cancelRecording()
+        stopSpeaking()
+    }
 
     // MARK: - 【Swift 6 优化】安全的主线程派发器
     private func notifyDelegateOnMain(_ block: @escaping @MainActor @Sendable () -> Void) {
@@ -351,6 +357,8 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             if let engine = _audioEngine, engine.isRunning { engine.stop() }
             _audioEngine?.inputNode.removeTap(onBus: 0)
             _audioRecorder?.stop()
+            _audioRecorder?.delegate = nil
+            _audioRecorder = nil
             stopVisualizerTimer()
             
             if let node = _audioEngine?.inputNode, node.inputFormat(forBus: 0).channelCount == 0 {
@@ -361,15 +369,26 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
     }
 
     private func cancelRecording() {
-        lock.withLock {
+        let task = lock.withLock { () -> SFSpeechRecognitionTask? in
+            _recordingGeneration &+= 1
             _request?.endAudio()
             _request = nil
-            _recognitionTask?.finish()
+            let task = _recognitionTask
+            _recognitionTask = nil
+            return task
         }
+        task?.cancel()
         resetAudioEngine()
+#if !os(macOS)
+        try? audioSession.setActive(false, options: .notifyOthersOnDeactivation)
+#endif
     }
 
-    private func engineSetup() {
+    private func isCurrentRecording(_ generation: UInt64) -> Bool {
+        lock.withLock { _recordingGeneration == generation }
+    }
+
+    private func engineSetup(generation: UInt64) {
         lock.lock()
         if _audioEngine == nil { _audioEngine = AVAudioEngine() }
         guard let engine = _audioEngine else {
@@ -378,6 +397,7 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             return
         }
         let input = engine.inputNode
+        input.removeTap(onBus: 0)
         let recordingFormat = input.outputFormat(forBus: 0)
         guard let outputFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 8000, channels: 1, interleaved: true),
               let converter = AVAudioConverter(from: recordingFormat, to: outputFormat) else {
@@ -394,6 +414,7 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
         }
 
         input.installTap(onBus: 0, bufferSize: 8192, format: recordingFormat) { @Sendable [weak self] (buffer, _) in
+            guard let self, self.isCurrentRecording(generation) else { return }
             // 使用 let 声明容器实例，完美通过逃逸闭包的捕获校验
             let state = ConverterState()
             
@@ -413,10 +434,13 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             let status = converter.convert(to: convertedBuffer, error: &error, withInputFrom: inputCallback)
 
             if status == .error {
-                self?.notifyEngineError(error)
+                self.notifyEngineError(error)
                 return
             }
-            self?.lock.withLock { self?._request?.append(convertedBuffer) }
+            self.lock.withLock {
+                guard self._recordingGeneration == generation else { return }
+                self._request?.append(convertedBuffer)
+            }
         }
 
         engine.prepare()
@@ -431,31 +455,25 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
     }
 
     private func recordAndRecognizeSpeech() {
-        lock.lock()
-        if let recognizer = _speechRecognizer, !recognizer.isAvailable {
-            lock.unlock()
-            cancelRecording()
-            setSession(isRecording: false)
-            lock.lock()
-        }
+        cancelRecording()
         if speechSynthesizer.isSpeaking { stopSpeaking() }
-        lock.unlock()
 
         guard setSession(isRecording: true) else { return }
 
-        lock.lock()
-        _request = SFSpeechAudioBufferRecognitionRequest()
-        let identifier = _voice?.voiceType.rawValue ?? OSSVoiceEnum.UnitedStatesEnglish.rawValue
-        _speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: identifier))
-        let targetRec = _speechRecognizer
-        let targetReq = _request
-        let targetShouldUseOnDevice = _shouldUseOnDeviceRecognition
-        let targetTaskHint = _recognitionTaskType.taskType
-        let isRecValid = targetRec?.isAvailable ?? false
-        let isSaveRecord = _saveRecord
-        lock.unlock()
+        let (generation, targetRec, targetReq, targetShouldUseOnDevice, targetTaskHint, isSaveRecord) = lock.withLock {
+            _recordingGeneration &+= 1
+            _request = SFSpeechAudioBufferRecognitionRequest()
+            let identifier = _voice?.voiceType.rawValue ?? OSSVoiceEnum.UnitedStatesEnglish.rawValue
+            _speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: identifier))
+            return (_recordingGeneration,
+                    _speechRecognizer,
+                    _request,
+                    _shouldUseOnDeviceRecognition,
+                    _recognitionTaskType.taskType,
+                    _saveRecord)
+        }
 
-        guard let recognizer = targetRec, isRecValid else {
+        guard let recognizer = targetRec, recognizer.isAvailable else {
             let errType: OSSSpeechKitErrorType = targetRec == nil ? .invalidSpeechRequest : .recogniserUnavailble
             notifyDelegateOnMain {
                 self.delegate?.didFailToCommenceSpeechRecording()
@@ -464,7 +482,7 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             return
         }
 
-        engineSetup()
+        engineSetup(generation: generation)
 
         if let audioRequest = targetReq {
             if recognizer.supportsOnDeviceRecognition {
@@ -476,10 +494,11 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             }
         }
 
-        if isSaveRecord { readyToRecord() }
+        if isSaveRecord { readyToRecord(generation: generation) }
     }
 
-    private func readyToRecord() {
+    private func readyToRecord(generation: UInt64) {
+        guard isCurrentRecording(generation) else { return }
         let dateString = lock.withLock { dateFormatter.string(from: Date()) }
         let url = getDocumentsDirectory().appendingPathComponent("\(dateString)-osKit.m4a")
         
@@ -500,24 +519,29 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
             recorder.record()
             
             lock.withLock {
+                guard _recordingGeneration == generation else { return }
                 _audioRecorder = recorder
                 _soundSamples.removeAll()
             }
-            visualizerTimer()
+            visualizerTimer(generation: generation)
         } catch {
             notifyDelegateOnMain { self.delegate?.didFailToProcessRequest(withError: OSSSpeechKitErrorType.invalidRecordVoice.error) }
         }
     }
 
-    private func visualizerTimer() {
+    private func visualizerTimer(generation: UInt64) {
         let interval: Double = 0.01
         lock.withLock { _ = _audioRecorder?.record(forDuration: interval) }
 
         // 使用 Task 结合 MainActor 保证 Timer 完美运行在主线程生命周期
         Task { @MainActor [weak self] in
             guard let self = self else { return }
-            let timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+            let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
                 guard let self = self else { return }
+                guard self.isCurrentRecording(generation) else {
+                    self.stopVisualizerTimer()
+                    return
+                }
                 
                 let (_, cbUpdate) = self.lock.withLock { () -> (Float, (([Float]) -> Void)?) in
                     self._audioRecorder?.updateMeters()
@@ -534,8 +558,16 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
                     cb(currentSamples)
                 }
             }
-            self.lock.withLock { self._levelTimer = timer }
-            RunLoop.main.add(timer, forMode: .common)
+            let accepted = self.lock.withLock { () -> Bool in
+                guard self._recordingGeneration == generation, self._levelTimer == nil else { return false }
+                self._levelTimer = timer
+                return true
+            }
+            if accepted {
+                RunLoop.main.add(timer, forMode: .common)
+            } else {
+                timer.invalidate()
+            }
         }
     }
 
@@ -638,10 +670,12 @@ public class OSSSpeech: NSObject, @unchecked Sendable {
 // MARK: - 扩展遵循代理
 extension OSSSpeech: SFSpeechRecognitionTaskDelegate, SFSpeechRecognizerDelegate {
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishSuccessfully successfully: Bool) {
-        let (spoken, isSave, fileURL) = lock.withLock { () -> (String, Bool, URL?) in
+        let state = lock.withLock { () -> (String, Bool, URL?)? in
+            guard _recognitionTask === task else { return nil }
             _recognitionTask = nil
             return (_spokenText, _saveRecord, _audioFileURL)
         }
+        guard let (spoken, isSave, fileURL) = state else { return }
         
         notifyDelegateOnMain {
             self.delegate?.didFinishListening(withText: spoken)
@@ -653,12 +687,16 @@ extension OSSSpeech: SFSpeechRecognitionTaskDelegate, SFSpeechRecognizerDelegate
     }
 
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didHypothesizeTranscription transcription: SFTranscription) {
+        guard lock.withLock({ _recognitionTask === task }) else { return }
         let text = transcription.formattedString
         notifyDelegateOnMain { self.delegate?.didCompleteTranslation(withText: text) }
     }
 
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishRecognition recognitionResult: SFSpeechRecognitionResult) {
-        lock.withLock { _spokenText = recognitionResult.bestTranscription.formattedString }
+        lock.withLock {
+            guard _recognitionTask === task else { return }
+            _spokenText = recognitionResult.bestTranscription.formattedString
+        }
     }
 
     public func speechRecognitionDidDetectSpeech(_ task: SFSpeechRecognitionTask) {}
@@ -668,10 +706,12 @@ extension OSSSpeech: SFSpeechRecognitionTaskDelegate, SFSpeechRecognizerDelegate
 
 extension OSSSpeech: AVAudioRecorderDelegate {
     public func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
-        if flag {
-            lock.withLock { _audioRecorder?.stop() }
-            stopVisualizerTimer()
+        guard lock.withLock({ _audioRecorder === recorder }) else { return }
+        lock.withLock {
+            _audioRecorder?.delegate = nil
+            _audioRecorder = nil
         }
+        stopVisualizerTimer()
     }
 }
 #endif

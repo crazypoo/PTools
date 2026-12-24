@@ -12,8 +12,27 @@ import ptools
 #endif
 import AVKit
 
-private struct PTVideoExportBox: Sendable {
-    let isCancelledState: Bool
+private final class PTVideoExportCancellationState: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value = false
+
+    var isCancelled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return value
+    }
+
+    func reset() {
+        lock.lock()
+        value = false
+        lock.unlock()
+    }
+
+    func cancel() {
+        lock.lock()
+        value = true
+        lock.unlock()
+    }
 }
 
 // English: This MainActor box isolates AVAssetExportSession cancellation from task callbacks.
@@ -57,19 +76,17 @@ open class VideoConverter {
     // 进度回调，标记为 @Sendable 以允许跨线程安全传递
     private var progressCallback: (@Sendable (Double?) -> Void)?
     
-    // 内部锁管理后台取消状态，供非主线程的音视频底层 API 安全读取
-    private let cancelLock = NSLock()
-    private var _isCancelledState: Bool = false
+    // A reference state is shared with the AssetWriter queue. A Bool snapshot
+    // would miss a cancellation that happens after the writer starts.
+    private let exportCancellationState = PTVideoExportCancellationState()
     private var isCancelledState: Bool {
-        get {
-            cancelLock.lock()
-            defer { cancelLock.unlock() }
-            return _isCancelledState
-        }
+        get { exportCancellationState.isCancelled }
         set {
-            cancelLock.lock()
-            _isCancelledState = newValue
-            cancelLock.unlock()
+            if newValue {
+                exportCancellationState.cancel()
+            } else {
+                exportCancellationState.reset()
+            }
         }
     }
 
@@ -459,7 +476,7 @@ open class VideoConverter {
         }
         
         do {
-            let safeBoxExport = PTVideoExportBox(isCancelledState: self.isCancelledState)
+            let cancellationState = exportCancellationState
             
             let assetReader = try AVAssetReader(asset: ac)
             let readerOutputSettings: [String: Any] = [
@@ -503,7 +520,7 @@ open class VideoConverter {
                 
                 while safeBox.writerInput.isReadyForMoreMediaData {
                     
-                    if safeBoxExport.isCancelledState == true {
+                    if cancellationState.isCancelled {
                         safeBox.writerInput.markAsFinished()
                         safeBox.writer.cancelWriting()
                         safeBox.reader.cancelReading()

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_spm_dependency_graph.rb",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "generated_at": "2026-12-24T04:12:45Z",
   "package": "ptools",
   "tools_version": {
     "_version": "6.0.0"
@@ -795,6 +795,28 @@
       },
       "targets": [
         "PToolsModelUIKit"
+      ]
+    },
+    {
+      "name": "PToolsNetworkCore",
+      "type": {
+        "library": [
+          "automatic"
+        ]
+      },
+      "targets": [
+        "PToolsNetworkCore"
+      ]
+    },
+    {
+      "name": "PToolsNetworkLegacyAdapters",
+      "type": {
+        "library": [
+          "automatic"
+        ]
+      },
+      "targets": [
+        "PToolsNetworkLegacyAdapters"
       ]
     },
     {
@@ -6959,6 +6981,98 @@
       ]
     },
     {
+      "name": "PToolsNetworkCore",
+      "type": "regular",
+      "path": "PooToolsSource/PToolsNetworkCore",
+      "sources": [
+
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+        {
+          "kind": {
+            "enableUpcomingFeature": {
+              "_0": "StrictConcurrency"
+            }
+          },
+          "tool": "swift"
+        }
+      ]
+    },
+    {
+      "name": "PToolsNetworkLegacyAdapters",
+      "type": "regular",
+      "path": "PooToolsSource/NetWork",
+      "sources": [
+        "PTNetworkLegacyAdapters.swift"
+      ],
+      "resources": [
+
+      ],
+      "internal_dependencies": [
+        {
+          "name": "PToolsModelLegacyKakaJSON",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsModelLegacyKakaJSON",
+              null
+            ]
+          }
+        },
+        {
+          "name": "PToolsModelLegacySmartCodable",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsModelLegacySmartCodable",
+              null
+            ]
+          }
+        },
+        {
+          "name": "PToolsNetworkModelCore",
+          "kind": "internal",
+          "package": null,
+          "declaration": {
+            "byName": [
+              "PToolsNetworkModelCore",
+              null
+            ]
+          }
+        }
+      ],
+      "third_party_dependencies": [
+
+      ],
+      "unknown_dependencies": [
+
+      ],
+      "swift_settings": [
+        {
+          "kind": {
+            "enableUpcomingFeature": {
+              "_0": "StrictConcurrency"
+            }
+          },
+          "tool": "swift"
+        }
+      ]
+    },
+    {
       "name": "PToolsNetworkModelCore",
       "type": "regular",
       "path": "PooToolsSource",
@@ -11398,8 +11512,7 @@
         "NetworkSupport.swift",
         "NetworkTypes.swift",
         "NetworkUploads.swift",
-        "PTNetworkArchitecture.swift",
-        "PTNetworkLegacyAdapters.swift"
+        "PTNetworkArchitecture.swift"
       ],
       "resources": [
 
@@ -11439,23 +11552,12 @@
           }
         },
         {
-          "name": "PToolsModelLegacyKakaJSON",
+          "name": "PToolsNetworkCore",
           "kind": "internal",
           "package": null,
           "declaration": {
             "byName": [
-              "PToolsModelLegacyKakaJSON",
-              null
-            ]
-          }
-        },
-        {
-          "name": "PToolsModelLegacySmartCodable",
-          "kind": "internal",
-          "package": null,
-          "declaration": {
-            "byName": [
-              "PToolsModelLegacySmartCodable",
+              "PToolsNetworkCore",
               null
             ]
           }
@@ -13811,13 +13913,5 @@
         }
       ]
     }
-  ],
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "sourceVersion": "6.0.0",
-  "generatorVersion": "Scripts/report_spm_dependency_graph.rb",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  ]
 }

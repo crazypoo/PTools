@@ -43,27 +43,29 @@ public class PTMediaEditManager:NSObject {
     
     public init(actions: [PTMediaEditorAction] = []) {
         self.actions = actions
-        redoActions = actions
+        // The redo stack contains only actions undone during the current
+        // editing session. Treating the initial history as redoable makes the
+        // first redo button replay an action that was never undone.
+        redoActions = []
     }
 
     public func storeAction(_ action: PTMediaEditorAction) {
         actions.append(action)
-        redoActions = actions
+        // A new branch invalidates every previously undone action.
+        redoActions.removeAll(keepingCapacity: true)
         
         deliverUpdate()
     }
 
     public func undoAction() {
         guard let preAction = actions.popLast() else { return }
-        
+        redoActions.append(preAction)
         delegate?.editorManager(self, undoAction: preAction)
         deliverUpdate()
     }
     
     public func redoAction() {
-        guard actions.count < redoActions.count else { return }
-        
-        let action = redoActions[actions.count]
+        guard let action = redoActions.popLast() else { return }
         actions.append(action)
         
         delegate?.editorManager(self, redoAction: action)

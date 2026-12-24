@@ -949,7 +949,7 @@ public extension UIView {
                         colors: bgColors,
                         path: bgPath,
                         traitCollection: self.traitCollection,
-                        scale: self.window?.screen.scale ?? UIScreen.main.scale
+                        scale: self.window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1
                     )
                     if let patternImage {
                         self.backgroundColor = UIColor(patternImage: patternImage)
@@ -1500,8 +1500,9 @@ public extension UIView {
     }
     
     func roundOriginToPixel() {
-        frame.origin.x = (round(frame.origin.x * UIScreen.main.scale)) / UIScreen.main.scale
-        frame.origin.y = (round(frame.origin.y * UIScreen.main.scale)) / UIScreen.main.scale
+        let displayScale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        frame.origin.x = (round(frame.origin.x * displayScale)) / displayScale
+        frame.origin.y = (round(frame.origin.y * displayScale)) / displayScale
     }
     
     @objc class func sizeFor(string:String,
@@ -1839,7 +1840,7 @@ public extension UIView {
         let valueLabelC = valueLabelColor ?? PTAppBaseConfig.share.loadImageShowValueColor
         let uniC = uniCount ?? PTAppBaseConfig.share.loadImageShowValueUniCount
         let placeholder = emptyImage ?? PTAppBaseConfig.share.defaultEmptyImage
-        let resolvedDisplayScale = displayScale ?? window?.screen.scale ?? UIScreen.main.scale
+        let resolvedDisplayScale = displayScale ?? window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1
         let validBounds = bounds.width > 0 && bounds.height > 0
         let requestTargetSize = targetSize ?? (validBounds ? bounds.size : nil)
 
@@ -2179,7 +2180,7 @@ public extension UIView {
         
         let format = UIGraphicsImageRendererFormat()
         format.opaque = false
-        format.scale = UIScreen.main.scale
+        format.scale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
         
         let renderer = UIGraphicsImageRenderer(bounds: self.bounds, format: format)
         let image = renderer.image { context in
@@ -2208,7 +2209,9 @@ public extension UIView {
         guard !bounds.isEmpty else { return UIImage() }
         let format = UIGraphicsImageRendererFormat()
         format.opaque = opaque
-        format.scale = scale.isFinite && scale > 0 ? scale : UIScreen.main.scale
+        format.scale = scale.isFinite && scale > 0
+            ? scale
+            : max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
         
         let renderer = UIGraphicsImageRenderer(bounds: self.bounds, format: format)
         return renderer.image { ctx in

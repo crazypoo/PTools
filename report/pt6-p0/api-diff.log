@@ -1,8 +1,8 @@
 $ ruby Scripts/compare_public_api.rb api-baseline/5.64.4/public_api.json report/current/public_api.json --allow-removals-file=api-baseline/removals_6.0.0-dev.txt
 Public API comparison
   old=8870
-  new=10414
-  added=1752
+  new=10442
+  added=1780
   removed=208
 Added declarations:
 + open|func|@discardableResult open func retryResourceLoad() -> Bool
@@ -50,6 +50,7 @@ Added declarations:
 + public|actor|PTStudioHTTPSPushTransport
 + public|actor|PTTemporaryResourceLeaseStore
 + public|actor|PTTransferFileDownloadService
++ public|actor|PTURLSessionNetworkTransport
 + public|class|PTAcknowledgementDetailViewController
 + public|class|PTAcknowledgementsViewController
 + public|class|PTApplicationLinkRouter
@@ -84,6 +85,7 @@ Added declarations:
 + public|class|PTRichTextMeasurementCache
 + public|class|PTRichTextStyledLabel
 + public|class|PTRichTextStyledTextView
++ public|class|PTSecurityKeychainEngine
 + public|class|PTSessionCoordinator
 + public|class|PTStateRestorationCoordinator
 + public|class|PTStudioAutoConnectionManager
@@ -182,10 +184,12 @@ Added declarations:
 + public|enum|PTMediaImagePreprocessor
 + public|enum|PTMediaImagePreprocessorError
 + public|enum|PTMediaPickerFeedbackKind
++ public|enum|PTMediaPickerOutcomeStatus
 + public|enum|PTMediaPlaybackOwner
 + public|enum|PTMediaTemporaryFile
 + public|enum|PTMotionDecision
 + public|enum|PTMotionOverride
++ public|enum|PTNetworkTransportError
 + public|enum|PTRefreshTransitionPhase
 + public|enum|PTRepeatingScheduleStrategy
 + public|enum|PTResourcePressureLevel
@@ -193,6 +197,8 @@ Added declarations:
 + public|enum|PTRichTextHTMLImportState
 + public|enum|PTRichTextHTMLImporter
 + public|enum|PTRichTextHTMLParser
++ public|enum|PTSecurityKeychainQueryBuilder
++ public|enum|PTSecurityKeychainStatus
 + public|enum|PTSkeletonAuxiliaryViewPolicy
 + public|enum|PTSkeletonFillRole
 + public|enum|PTSkeletonShapeKind
@@ -268,6 +274,9 @@ Added declarations:
 + public|func|public func activeLeases(now: Date) -> [PTTemporaryResourceLease]
 + public|func|public func admit(_ key: Key, now: Date) -> PTAdmissionDecision
 + public|func|public func advance(accountID: String?, conversationID: String?) -> PTSessionToken
++ public|func|public func allows(method: PTWebMethod) -> Bool
++ public|func|public func allows(navigation url: URL) -> Bool
++ public|func|public func allows(origin: String) -> Bool
 + public|func|public func appendToURL(_ baseURLString: String) -> URL?
 + public|func|public func appending(to baseURL: URL) -> URL?
 + public|func|public func appending(to baseURLString: String) -> URL?
@@ -351,6 +360,7 @@ Added declarations:
 + public|func|public func fetchPage(_ request: PTChatPageRequest) async throws -> PTChatMessagePage
 + public|func|public func finishPagination(generation: NSNumber, hasMore: Bool, succeeded: Bool, nextPageToken: PTChatPageToken?)
 + public|func|public func flush() -> [Event]
++ public|func|public func handleLegacyPrompt(method: String, payload: Data, origin: String?, isMainFrame: Bool) async throws -> Data
 + public|func|public func handleLowDiskAndWait() async
 + public|func|public func hideSkeleton(requestToken: PTCollectionSkeletonRequestToken?)
 + public|func|public func info() async -> PTBluetoothConnectionInfo
@@ -526,6 +536,7 @@ Added declarations:
 + public|func|public func scrollToPage(at page: Int, animated: Bool) -> Bool
 + public|func|public func scrollToPage(index: Int, animated: Bool) -> Bool
 + public|func|public func send(_ events: [PTStudioEnvelope]) async throws -> PTStudioAcknowledgement
++ public|func|public func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse
 + public|func|public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError>
 + public|func|public func setActionVisible(_ visible: Bool)
 + public|func|public func setCodeImage(_ image: UIImage)
@@ -587,6 +598,7 @@ Added declarations:
 + public|func|public func valueSnapshot(source: PTChatMessageValueSource, sequence: UInt64) -> PTChatMessageValue
 + public|func|public func waitUntilPoweredOn(timeout: TimeInterval) async throws
 + public|func|public func wake()
++ public|func|public func withExclusiveAccess<T>(_ operation: () throws -> T) rethrows -> T
 + public|init|public init( application: PTApplicationDescriptor, nativePath: PTApplicationPath, webPath: PTApplicationPath)
 + public|init|public init( id: String, name: String, version: String?, sourceManagers: [PTAcknowledgementSourceManager], repositoryURL: URL?, websiteURL: URL?, licenseExpression: String?, licenseTexts: [PTLicenseDocument], notices: [PTLicenseDocument], provenance: PTAcknowledgementProvenance?, verification: PTAcknowledgementVerification)
 + public|init|public init( identifier: String, scheme: String, fallbackURL: String, appStoreID: String?)
@@ -601,6 +613,7 @@ Added declarations:
 + public|init|public init(activeOwners: Int, activeResources: Int, activeTasks: Int, totalCost: Int64)
 + public|init|public init(after interval: TimeInterval, clock: PTClock)
 + public|init|public init(allowed: Bool, maxConcurrentTasks: Int, shouldEvictCache: Bool)
++ public|init|public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool, allowLocalAppContent: Bool)
 + public|init|public init(app: PTApplicationPath, web: PTApplicationPath)
 + public|init|public init(baseColor: UIColor, highlightColor: UIColor, gradientColors: [UIColor]?, pulseMinimumAlpha: Float, pulseMaximumAlpha: Float)
 + public|init|public init(baseDuration: TimeInterval, environment: PTMotionEnvironment)
@@ -669,7 +682,7 @@ Added declarations:
 + public|init|public init(isEnabled: Bool, maximumQueuedEvents: Int, maximumPendingRequests: Int, maximumBatchCount: Int, batchInterval: Duration, privacy: PTStudioPrivacyGate)
 + public|init|public init(isRequested: Bool, isVisible: Bool, itemCount: Int, sectionCount: Int, animationStyle: String, generation: UInt64, requestToken: PTCollectionSkeletonRequestToken?, committedToken: PTCollectionSkeletonRequestToken?, realSnapshotApplyCount: Int, realSnapshotSectionCount: Int, realSnapshotItemCount: Int, snapshotCommitted: Bool, animationActivityCount: Int, animationActivityBudget: Int)
 + public|init|public init(itemHeight: CGFloat?, itemWidth: CGFloat?, horizontalSpacing: CGFloat?, verticalSpacing: CGFloat?, columnCount: Int?, contentInsets: NSDirectionalEdgeInsets?, cornerRadius: CGFloat?, itemHeightMultipliers: [CGFloat]?, geometryProvider: PTSkeletonGeometryProvider?)
-+ public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int])
++ public|init|public init(items: [PTResultModel], isOriginal: Bool, failedAssetIndices: [Int], status: PTMediaPickerOutcomeStatus?, operationID: UUID, errorMessage: String?)
 + public|init|public init(kind: PTChatIdentityConflictKind, count: Int)
 + public|init|public init(kind: PTMediaPickerFeedbackKind, title: String, message: String, operationID: UUID?)
 + public|init|public init(kind: PTSkeletonShapeKind, localFrame: CGRect, isNormalized: Bool, cornerRadius: CGFloat, fillRole: PTSkeletonFillRole)
@@ -690,6 +703,7 @@ Added declarations:
 + public|init|public init(maxPixelDimension: Int, maxEncodedBytes: Int?, encoding: PTMediaImageEncoding, initialQuality: CGFloat, qualityFloor: CGFloat, preservesMetadata: Bool)
 + public|init|public init(maxProjectedItems: Int)
 + public|init|public init(maximumCost: Int)
++ public|init|public init(maximumRequestLineBytes: Int, maximumHeaderBytes: Int, maximumHeaderCount: Int, maximumHeaderLineBytes: Int, maximumChunkCount: Int, maximumTrailerBytes: Int, maximumTrailerCount: Int)
 + public|init|public init(mediaData: [PTMediaBrowserModel], defaultIndex: Int, configuration: PTMediaBrowserConfig.Snapshot?)
 + public|init|public init(messages: [PTChatMessageValue])
 + public|init|public init(messages: [PTChatMessageValue], conflicts: [PTChatIdentityConflict], ignored: Int)
@@ -721,11 +735,13 @@ Added declarations:
 + public|init|public init(remoteID: String?, remoteURL: String?, remoteFileName: String?, remoteByteCount: Int64?, localPath: String?)
 + public|init|public init(remoteNullClears: Bool, preservePendingLocal: Bool, remoteWinsOnEqualVersion: Bool)
 + public|init|public init(renderedText: NSAttributedString, sourceMap: [NSRange?], truncatedFragmentRanges: [NSRange], lineCount: Int, constrainedWidth: CGFloat)
++ public|init|public init(request: PTNetworkTransportRequest, url: URL?, statusCode: Int, headers: [String: String], data: Data)
 + public|init|public init(requestTimeout: TimeInterval, resourceTimeout: TimeInterval)
 + public|init|public init(requestToken: PTChatPageToken?, messages: [PTChatMessageValue], nextToken: PTChatPageToken?, hasMore: Bool)
 + public|init|public init(retained: [PTChatMessageValue], dropped: [PTChatMessageValue], anchor: PTChatMessageAnchor?)
 + public|init|public init(reuseIdentifier: String, sectionIndex: Int, itemIndex: Int, itemFrame: CGRect)
 + public|init|public init(richText: PTRichText, state: PTRichTextHTMLImportState, errorDescription: String?)
++ public|init|public init(rootDirectory: URL, allowsUpload: Bool, allowsDownload: Bool, allowsDelete: Bool, allowsCreateDirectory: Bool, allowsRename: Bool, allowedFileExtensions: Set<String>, maximumUploadBytes: Int64, sessionToken: String?, sessionTokenExpiresAt: Date?, allowsOverwrite: Bool)
 + public|init|public init(rowID: PTRowIdentifier, logicalIndexPath: IndexPath)
 + public|init|public init(sampleRate: Double, calibrateOnFirstSample: Bool, stopInBackground: Bool)
 + public|init|public init(schemaVersion: Int, anchor: PTStateRestorationAnchor, values: [String: PTCoreJSONValue])
@@ -734,6 +750,7 @@ Added declarations:
 + public|init|public init(section: PTSection, row: PTRows, indexPath: IndexPath, logicalIndexPath: IndexPath?, logicalRowID: PTRowIdentifier?, isInfiniteProjection: Bool)
 + public|init|public init(selected: [Int: String], optionStates: [PTVariantOptionReference: PTVariantOptionAvailability], candidates: [PTVariant], matchedVariant: PTVariant?, missingLevels: [Int], priceRange: PTVariantPriceRange?)
 + public|init|public init(service: String, accessGroup: String?)
++ public|init|public init(service: String, account: String, accessibility: PTKeychainAccessibility, requiresBiometry: Bool, synchronizable: Bool, accessGroup: String?)
 + public|init|public init(service: String, account: String, synchronizable: Bool, accessGroup: String?)
 + public|init|public init(session: PTSessionCoordinator?, generation: PTLoadGenerationCoordinator?, lifecycle: PTLifecycleToken)
 + public|init|public init(sessionID: String, phase: PTCollectionDragPhase, outcome: PTCollectionDragOutcome, sourceRowIDs: [PTRowIdentifier], sourceLogicalIndexPaths: [IndexPath], proposedDestination: IndexPath?, finalDestination: IndexPath?, isLocalSession: Bool)
@@ -754,6 +771,7 @@ Added declarations:
 + public|init|public init(title: String, titleColor: UIColor, titleFont: UIFont, image: Any?, imageSize:CGSize, iCloudDocumentName:String, highlightColor: UIColor, itemAlignment: UIControl.ContentHorizontalAlignment, itemLayout:PTSheetButtonStyle, contentEdgeValue:CGFloat, contentImageSpace:CGFloat)
 + public|init|public init(totalBytes: Int64, preview: String?, truncated: Bool, redacted: Bool)
 + public|init|public init(typeID: PTChatCustomMessageTypeID, cellIdentifier: String)
++ public|init|public init(url: URL, method: String, headers: [String: String], body: Data?, timeout: TimeInterval)
 + public|init|public init(value: PTFieldValue<Value>, origin: PTFieldMergeOrigin)
 + public|init|public init(value: PTFieldValue<Value>, version: UInt64, isPending: Bool)
 + public|init|public init(values: [Value], nextCursor: [PTDatabaseValue]?, limit: Int, hasMore: Bool)
@@ -776,6 +794,7 @@ Added declarations:
 + public|let|activeTaskCount
 + public|let|activeTasks
 + public|let|adaptiveConfiguration
++ public|let|allowLocalAppContent
 + public|let|allowed
 + public|let|allowsResume
 + public|let|anchor
@@ -844,6 +863,7 @@ Added declarations:
 + public|let|entryID
 + public|let|errorCode
 + public|let|errorDomain
++ public|let|errorMessage
 + public|let|eventID
 + public|let|externalSpacingApplied
 + public|let|failedAssetIndices
@@ -1073,6 +1093,7 @@ Added declarations:
 + public|protocol|PTExternalApplication
 + public|protocol|PTExternalApplicationAction
 + public|protocol|PTNavigationItemSizeProviding
++ public|protocol|PTNetworkTransport
 + public|protocol|PTSkeletonTemplateProviding
 + public|protocol|PTStudioTransport
 + public|protocol|PTWallClock
@@ -1184,6 +1205,8 @@ Added declarations:
 + public|struct|PTMotionPolicy
 + public|struct|PTNavigationBarGeometry
 + public|struct|PTNetworkStudioCapabilities
++ public|struct|PTNetworkTransportRequest
++ public|struct|PTNetworkTransportResponse
 + public|struct|PTPaginationConfiguration
 + public|struct|PTPaginationMachine
 + public|struct|PTPaginationRequestToken
@@ -1200,6 +1223,7 @@ Added declarations:
 + public|struct|PTRichTextHTMLImportResult
 + public|struct|PTRichTextRenderContext
 + public|struct|PTSearchPaginationAdapter
++ public|struct|PTSecurityKeychainQuerySpec
 + public|struct|PTSessionToken
 + public|struct|PTSkeletonDiagnosticsSnapshot
 + public|struct|PTSkeletonItemContext
@@ -1467,6 +1491,7 @@ Added declarations:
 + public|var|allowsMagneticHapticFeedback
 + public|var|allowsMagneticSnap
 + public|var|allowsMorphing
++ public|var|allowsOverwrite
 + public|var|allowsPressFeedback
 + public|var|allowsResidualDroplet
 + public|var|allowsScrollableFallback
@@ -1565,6 +1590,7 @@ Added declarations:
 + public|var|interactionSurfaceStyle
 + public|var|interval
 + public|var|inverse
++ public|var|isAwaitingHeaders
 + public|var|isCompleted
 + public|var|isDestructive
 + public|var|isNormalized
@@ -1606,6 +1632,7 @@ Added declarations:
 + public|var|maximumPendingRequests
 + public|var|maximumQueuedEvents
 + public|var|maximumStretchScale
++ public|var|maximumTrailerCount
 + public|var|messageIdentityDiagnostics
 + public|var|messageWindowPolicy
 + public|var|messageWindowReadback
@@ -1713,6 +1740,7 @@ Added declarations:
 + public|var|sequence
 + public|var|serverID
 + public|var|sessionID
++ public|var|sessionTokenExpiresAt
 + public|var|shapes
 + public|var|showDelay
 + public|var|showReadCount
@@ -1757,6 +1785,7 @@ Added declarations:
 + public|var|web
 + public|var|x
 + public|var|y
+Allowlisted removals: 208
 Removed declarations:
 - open|var|change
 - open|var|dataSourceData
@@ -1966,7 +1995,5 @@ Removed declarations:
 - public|var|showsDotWhenEmpty
 - public|var|socketState
 - public|var|tabSelectedMetailLRSpacing
-Allowlisted API removals do not match the current diff
-Unexpected removals: ["open|var|change", "open|var|dataSourceData", "open|var|imageURL", "open|var|index", "open|var|isSelected", "open|var|itemSpace", "open|var|itemWidthIncrement", "open|var|itemWidths", "open|var|modelIndex", "open|var|onlyShowTitle", "open|var|subTitle", "open|var|subTitleCurrentBGColor", "open|var|subTitleCurrentColor", "open|var|subTitleNormalBGColor", "open|var|subTitleNormalColor", "open|var|subTitleNormalFont", "open|var|subTitleSelectedBGColor", "open|var|subTitleSelectedColor", "open|var|subTitleSelectedFont", "open|var|textAndPlceholderSpace", "open|var|titleCurrentColor", "open|var|titleNormalColor", "open|var|titleNormalFont", "open|var|titleSelectedColor", "open|var|titleSelectedFont", "public|class|GobalNavControl", "public|class|PTDataEncryption", "public|class|PTKeyChain", "public|class|PTMainSegmentDataSource", "public|class|PTMainSegmentModel", "public|class|PTSegmentControlBaseModel", "public|class|PTSocketManager", "public|class|deleteAccountInfo", "public|class|fetchImage", "public|class|fetchOriginalImage", "public|class|fetchOriginalImageData", "public|class|fetchVideo", "public|class|getAccountInfo", "public|class|getPassword", "public|class|gobalUrl", "public|class|gobalWebImageLoadOption", "public|class|performTarget", "public|class|performTargetVoidType", "public|class|requestBodyAPI", "public|class|saveAccountInfo", "public|class|saveAccountInfoCallback", "public|class|saveVideoToAlbum", "public|class|socketGobalUrl", "public|enum|PTEncryptionError", "public|enum|PTPhoneFeedbackControl", "public|enum|PTSegmentControlModelSubType", "public|enum|PTSegmentControlModelType", "public|enum|SocketConnectionState", "public|func|@MainActor public func hudHide(completion:PTActionTask?)", "public|func|public func addDelegate(_ delegate: PTSocketManagerDelegate)", "public|func|public func apply(to segmentedView: PTSegmentedView, selectedIndex: Int, animated: Bool)", "public|func|public func connect()", "public|func|public func disConnect(clearQueue: Bool)", "public|func|public func gobalWebImageLoadOption(maxCount:Int?, retryInterval:TimeInterval?) -> KingfisherOptionsInfo", "public|func|public func makeItems() -> [PTSegmentItem]", "public|func|public func parseURLParameters(url: URL) -> [String: String]?", "public|func|public func preferredItemWidth(at index: Int) -> CGFloat", "public|func|public func reConnect()", "public|func|public func reloadData(model: PTMainSegmentModel, selected: Bool)", "public|func|public func reloadData(selectedIndex: Int)", "public|func|public func removeDelegate(_ delegate: PTSocketManagerDelegate)", "public|func|public func sendMessage(_ msg: Sendable)", "public|func|public func setDeviceToken(_ token: Data) -> String", "public|func|public func showView()", "public|func|public func socketSet(completion: @escaping @Sendable (Bool) -> Void)", "public|func|public func startHeartBeat()", "public|func|public func stopHeartBeat()", "public|func|public func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)", "public|func|public func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics)", "public|func|public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)", "public|init|public init(_ info: [AnyHashable: Any]?)", "public|init|public init(_ type: T?)", "public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry)", "public|init|public init(form: PTFormEngine, rendererRegistry: PTFormFieldRendererRegistry, themeAdapter: PTFormThemeAdapter)", "public|init|public init(id: AnyHashable, content: PTSegmentContent, badge: PTSegmentBadge?, accessibilityLabel: String?, badgeDescriptor: PTSegmentBadgeDescriptor?)", "public|init|public init(text: String?, backgroundColor: UIColor, textColor: UIColor, font: UIFont, showsDotWhenEmpty: Bool)", "public|let|Gobal_device_info", "public|let|Gobal_device_isSimulator", "public|let|Gobal_group_of_all_X_device", "public|let|Gobal_group_of_all_iPad", "public|let|Gobal_group_of_all_plus_device", "public|let|Gobal_group_of_all_pro_device", "public|let|Gobal_group_of_all_small_device", "public|let|kAccount", "public|let|kPassword", "public|let|nNetworkStatesChangeNotification", "public|let|nWebSocketDidConnect", "public|let|nWebSocketDidDisconnect", "public|let|nWebSocketDidReceiveMessageNotification", "public|protocol|PTModelProtocol", "public|protocol|PTSocketManagerDelegate", "public|struct|FontName", "public|struct|PTSegmentBadge", "public|struct|PTSendableDictionaryBox", "public|struct|PTSendableTypeBox", "public|typealias|public typealias InspectorElementViewModelProperty = InspectorElementProperty", "public|typealias|public typealias InspectorElementViewModelProtocol = InspectorElementSectionDataSource", "public|typealias|public typealias NetWorkEnvironment = NetworkEnvironment", "public|typealias|public typealias NetWorkStatus = NetworkStatus", "public|typealias|public typealias NetWorkStatusBlock = NetworkStatusBlock", "public|typealias|public typealias PTKeyChainBlock = (_ success: Bool) -> Void", "public|typealias|public typealias PTKeyChainStatusBlock = (_ success: Bool, _ status: PTBiologyVerifyStatus) -> Void", "public|typealias|public typealias PTKeychainStorageAdapter = PTKeychainStorage", "public|typealias|public typealias StartProtocol = Startable", "public|var|categoryName", "public|var|descriptor", "public|var|downloadEndTime", "public|var|downloadRequsetTime", "public|var|heightlightColor", "public|var|hideALertDuration", "public|var|hud", "public|var|hudConfig", "public|var|maxReConnectCount", "public|var|netRequsetTime", "public|var|networkCacheEXPTime", "public|var|networkDudupOption", "public|var|previewSize", "public|var|pullDismissThreshod", "public|var|showALertDuration", "public|var|showsDotWhenEmpty", "public|var|socketState", "public|var|tabSelectedMetailLRSpacing"]
 
-removed=208 approved=81 unexpected=127 stale=0
+removed=208 approved=208 unexpected=0 stale=0

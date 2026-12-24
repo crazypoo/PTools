@@ -206,17 +206,6 @@
       "removeIn": null
     },
     {
-      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
-      "symbol": "PTSafeSignalPointerBox",
-      "category": "SYSTEM_WRAPPER",
-      "systemType": "PhotoKit, AVFoundation, Vision, CoreNFC, URLProtocol or Operation framework object",
-      "reason": "Audited compatibility boundary for PTSafeSignalPointerBox; mutable state is not treated as implicitly safe.",
-      "protection": "The wrapper owns only the framework object crossing the callback boundary; mutable state stays local to the framework queue or an explicit lock.",
-      "owner": "DebugCrash",
-      "replacementPlan": "Replace the wrapper with a framework snapshot or actor-backed adapter when the minimum deployment and SDK APIs allow it.",
-      "removeIn": null
-    },
-    {
       "path": "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
       "symbol": "PTCustomHTTPProtocol",
       "category": "SYSTEM_WRAPPER",
@@ -470,17 +459,6 @@
       "removeIn": null
     },
     {
-      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-      "symbol": "PTSendableDictionaryBox",
-      "category": "SYSTEM_WRAPPER",
-      "systemType": "PhotoKit, AVFoundation, Vision, CoreNFC, URLProtocol or Operation framework object",
-      "reason": "Audited compatibility boundary for PTSendableDictionaryBox; mutable state is not treated as implicitly safe.",
-      "protection": "The wrapper owns only the framework object crossing the callback boundary; mutable state stays local to the framework queue or an explicit lock.",
-      "owner": "PhotoPicker",
-      "replacementPlan": "Replace the wrapper with a framework snapshot or actor-backed adapter when the minimum deployment and SDK APIs allow it.",
-      "removeIn": null
-    },
-    {
       "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
       "symbol": "PTURLSessionWebSocketDelegateProxy",
       "category": "SYSTEM_WRAPPER",
@@ -610,6 +588,83 @@
       "protection": "NSLock protects the task, continuation and resume-data state; the queue actor owns the controller lifecycle.",
       "owner": "Transfer",
       "replacementPlan": "Replace the delegate bridge with a fully actor-native URLSession API when the platform exposes equivalent resume-data controls.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/KeyChain/PTKeychainService.swift",
+      "symbol": "PTKeychainService",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Security.framework keychain facade",
+      "reason": "The service is stateless and all Security.framework operations use the process-wide keychain engine.",
+      "protection": "PTSecurityKeychainEngine serializes every keychain operation; the service owns no mutable cross-task state.",
+      "owner": "KeyChain",
+      "replacementPlan": "Keep the synchronous facade until all callers can use the shared actor-safe keychain API.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+      "symbol": "PTBackgroundTaskCompletionGate",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Background task completion gate",
+      "reason": "The gate is a one-shot completion state shared by the background task callback and cancellation path.",
+      "protection": "NSLock protects the didComplete flag and makes completion idempotent across callback and cancellation races.",
+      "owner": "PToolsBackgroundTasks",
+      "replacementPlan": "Replace with an actor-backed completion state when the background task API no longer requires synchronous completion.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "symbol": "PTSecurityKeychainEngine",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Process-wide Security.framework serialization engine",
+      "reason": "The engine owns the process-wide critical section shared by all keychain facades.",
+      "protection": "NSLock surrounds each synchronous operation and the engine does not expose its lock or mutable state.",
+      "owner": "PToolsSecurityCore",
+      "replacementPlan": "Replace with an actor only when the synchronous keychain facade can be migrated without changing its public API.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "symbol": "PTStorageUndoLog",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Storage undo log",
+      "reason": "The undo log crosses task boundaries while retaining storage rollback state.",
+      "protection": "The owner serializes mutation and cancellation of the undo entries before applying or discarding them.",
+      "owner": "PToolsStorage",
+      "replacementPlan": "Move rollback state to a dedicated actor when the storage transaction API can become asynchronous.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "symbol": "PTWebBridgeContinuationGate",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Web bridge continuation gate",
+      "reason": "The gate owns one checked continuation and must resolve it exactly once across reply and cancellation paths.",
+      "protection": "NSLock protects continuation replacement, resume and cancellation so the continuation is never resumed twice.",
+      "owner": "PToolsWebBridge",
+      "replacementPlan": "Keep the lock-backed one-shot gate until the WebKit bridge exposes an actor-native reply lifecycle.",
+      "removeIn": "6.0.0"
+    },
+    {
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "symbol": "PTScanCGImageBox",
+      "category": "SYSTEM_WRAPPER",
+      "systemType": "CoreGraphics image callback snapshot",
+      "reason": "The box carries one immutable CGImage snapshot into the Vision/CoreImage worker boundary.",
+      "protection": "The image is read-only after capture and the box has no mutable state or shared ownership mechanism.",
+      "owner": "QRCodeScan",
+      "replacementPlan": "Replace with a native Sendable image snapshot when the supported Vision pipeline accepts one.",
+      "removeIn": null
+    },
+    {
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "symbol": "PTSecurityKeychainClientStore",
+      "category": "LOCK_PROTECTED",
+      "systemType": "Injectable Security.framework client store",
+      "reason": "The internal test seam swaps a keychain client while production calls remain synchronous and process-serialized.",
+      "protection": "NSLock protects client replacement, snapshots and forwarding calls; the public security facade never exposes the store.",
+      "owner": "Security",
+      "replacementPlan": "Remove the injectable store when security tests can use a target-local dependency provider without shared mutation.",
       "removeIn": "6.0.0"
     }
   ]

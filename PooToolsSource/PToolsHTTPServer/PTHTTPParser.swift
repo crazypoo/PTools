@@ -11,16 +11,34 @@ public struct PTHTTPParserLimits: Sendable, Equatable {
     public var maximumHeaderLineBytes: Int
     public var maximumChunkCount: Int
     public var maximumTrailerBytes: Int
+    public var maximumTrailerCount: Int
 
     public init(maximumRequestLineBytes: Int = 8 * 1024, maximumHeaderBytes: Int = 32 * 1024,
                 maximumHeaderCount: Int = 100, maximumHeaderLineBytes: Int = 8 * 1024,
-                maximumChunkCount: Int = 100_000, maximumTrailerBytes: Int = 8 * 1024) {
+                maximumChunkCount: Int = 100_000, maximumTrailerBytes: Int = 8 * 1024,
+                maximumTrailerCount: Int = 100) {
         self.maximumRequestLineBytes = maximumRequestLineBytes
         self.maximumHeaderBytes = maximumHeaderBytes
         self.maximumHeaderCount = maximumHeaderCount
         self.maximumHeaderLineBytes = maximumHeaderLineBytes
         self.maximumChunkCount = maximumChunkCount
         self.maximumTrailerBytes = maximumTrailerBytes
+        self.maximumTrailerCount = maximumTrailerCount
+    }
+
+    // English: Keep the 5.x source/API shape while applying the new trailer-count default.
+    // Español: Conserva la forma de API/fuente de 5.x y aplica el nuevo límite predeterminado de trailers.
+    // 中文：保留 5.x 的源码/API 形状，同时使用新的 trailer 数量默认限制。
+    public init(maximumRequestLineBytes: Int, maximumHeaderBytes: Int,
+                maximumHeaderCount: Int, maximumHeaderLineBytes: Int,
+                maximumChunkCount: Int, maximumTrailerBytes: Int) {
+        self.init(maximumRequestLineBytes: maximumRequestLineBytes,
+                  maximumHeaderBytes: maximumHeaderBytes,
+                  maximumHeaderCount: maximumHeaderCount,
+                  maximumHeaderLineBytes: maximumHeaderLineBytes,
+                  maximumChunkCount: maximumChunkCount,
+                  maximumTrailerBytes: maximumTrailerBytes,
+                  maximumTrailerCount: 100)
     }
 }
 
@@ -76,6 +94,18 @@ public struct PTHTTPParser: Sendable {
     }
 
     public var isFailed: Bool { failed }
+
+    /// True while the parser is waiting for the request line or headers. The
+    /// connection uses the shorter header timeout in these states so a peer
+    /// cannot hold a socket indefinitely with a slowloris-style partial header.
+    public var isAwaitingHeaders: Bool {
+        switch state {
+        case .requestLine, .headers:
+            return true
+        case .fixedBody, .chunkSize, .chunkData, .chunkDataCRLF, .chunkTrailers:
+            return false
+        }
+    }
 
     public mutating func append(_ data: Data) throws -> [PTHTTPRequest] {
         guard !failed else { throw PTHTTPParserError(message: "Parser 已经失败 / Parser has already failed / El parser ya falló") }
@@ -145,6 +175,9 @@ public struct PTHTTPParser: Sendable {
                     } else {
                         guard trailerHeaders.reduce(0, { $0 + $1.0.utf8.count + $1.1.utf8.count }) + line.count <= limits.maximumTrailerBytes else {
                             throw PTHTTPParserError(message: "Trailer 超过限制 / Trailer size exceeded / El tamaño del trailer excede el límite")
+                        }
+                        guard trailerHeaders.count < limits.maximumTrailerCount else {
+                            throw PTHTTPParserError(status: .requestHeaderFieldsTooLarge, message: "Trailer 数量超过限制 / Trailer count exceeded / Se superó el número de trailers")
                         }
                         trailerHeaders.append(try parseHeaderValue(line))
                     }

@@ -17,11 +17,14 @@ public struct PTHTTPFilePortalConfiguration: Sendable {
     public var allowedFileExtensions: Set<String>
     public var maximumUploadBytes: Int64
     public var sessionToken: String?
+    public var sessionTokenExpiresAt: Date?
+    public var allowsOverwrite: Bool
 
-    public init(rootDirectory: URL, allowsUpload: Bool = true, allowsDownload: Bool = true,
+    public init(rootDirectory: URL, allowsUpload: Bool = false, allowsDownload: Bool = true,
                 allowsDelete: Bool = false, allowsCreateDirectory: Bool = false, allowsRename: Bool = false,
                 allowedFileExtensions: Set<String> = [], maximumUploadBytes: Int64 = 256 * 1024 * 1024,
-                sessionToken: String? = nil) {
+                sessionToken: String? = nil, sessionTokenExpiresAt: Date? = nil,
+                allowsOverwrite: Bool = false) {
         self.rootDirectory = rootDirectory.standardizedFileURL
         self.allowsUpload = allowsUpload
         self.allowsDownload = allowsDownload
@@ -31,6 +34,41 @@ public struct PTHTTPFilePortalConfiguration: Sendable {
         self.allowedFileExtensions = Set(allowedFileExtensions.map { $0.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) })
         self.maximumUploadBytes = max(1, maximumUploadBytes)
         self.sessionToken = sessionToken
+        self.sessionTokenExpiresAt = sessionTokenExpiresAt
+        self.allowsOverwrite = allowsOverwrite
+    }
+
+    // English: Preserve the 5.x initializer shape without restoring its unsafe upload default.
+    // Español: Conserva la forma del inicializador 5.x sin restaurar su valor de carga inseguro.
+    // 中文：保留 5.x 初始化器形状，但不恢复旧版本不安全的上传默认值。
+    public init(rootDirectory: URL, allowsUpload: Bool, allowsDownload: Bool,
+                allowsDelete: Bool, allowsCreateDirectory: Bool, allowsRename: Bool,
+                allowedFileExtensions: Set<String>, maximumUploadBytes: Int64,
+                sessionToken: String?) {
+        self.init(rootDirectory: rootDirectory,
+                  allowsUpload: allowsUpload,
+                  allowsDownload: allowsDownload,
+                  allowsDelete: allowsDelete,
+                  allowsCreateDirectory: allowsCreateDirectory,
+                  allowsRename: allowsRename,
+                  allowedFileExtensions: allowedFileExtensions,
+                  maximumUploadBytes: maximumUploadBytes,
+                  sessionToken: sessionToken,
+                  sessionTokenExpiresAt: nil,
+                  allowsOverwrite: false)
+    }
+
+    /// Generates a URL-safe token suitable for a short-lived local portal session.
+    public static func generateSessionToken(byteCount: Int = 32) -> String {
+        var generator = SystemRandomNumberGenerator()
+        let bytes = (0..<max(32, byteCount)).map { _ in
+            UInt8.random(in: UInt8.min...UInt8.max, using: &generator)
+        }
+        return Data(bytes)
+            .base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .trimmingCharacters(in: CharacterSet(charactersIn: "="))
     }
 }
 
@@ -39,10 +77,12 @@ public actor PTHTTPFilePortal {
     public let configuration: PTHTTPFilePortalConfiguration
 
     private var routesInstalled = false
+    private let bindScope: PTHTTPBindScope
 
     public init(configuration: PTHTTPFilePortalConfiguration,
-                serverConfiguration: PTHTTPServerConfiguration = PTHTTPServerConfiguration(bindScope: .localNetwork)) {
+                serverConfiguration: PTHTTPServerConfiguration = PTHTTPServerConfiguration()) {
         self.configuration = configuration
+        bindScope = serverConfiguration.bindScope
         var effectiveConfiguration = serverConfiguration
         effectiveConfiguration.maxBodyBytes = max(effectiveConfiguration.maxBodyBytes, configuration.maximumUploadBytes)
         effectiveConfiguration.bodyFileThreshold = min(effectiveConfiguration.bodyFileThreshold, effectiveConfiguration.maxBodyBytes)
@@ -50,6 +90,7 @@ public actor PTHTTPFilePortal {
     }
 
     public func start() async throws -> PTHTTPServerEndpoint {
+        try validateConfiguration()
         try FileManager.default.createDirectory(at: configuration.rootDirectory, withIntermediateDirectories: true)
         if !routesInstalled {
             await installRoutes()
@@ -94,8 +135,13 @@ public actor PTHTTPFilePortal {
     }
 
     private func indexResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
-        guard authorized(request) else { return .error(.unauthorized) }
-        return PTHTTPResponse(status: .ok, headers: PTHTTPHeaders(["Content-Type": "text/html; charset=utf-8"]), body: .text(Self.indexHTML))
+        guard authorized(request, allowQueryBootstrap: true) else { return .error(.unauthorized) }
+        var headers = PTHTTPHeaders(["Content-Type": "text/html; charset=utf-8"])
+        if let token = request.query["token"], isValidSessionToken(token) {
+            headers = headers.setting("PToolsPortalToken=\(token); Path=/; HttpOnly; SameSite=Strict", for: "Set-Cookie")
+        }
+        return PTHTTPResponse(status: .ok, headers: headers,
+                              body: .text(Self.indexHTML(uploadEnabled: configuration.allowsUpload)))
     }
 
     private func listResponse(_ request: PTHTTPRequest) async -> PTHTTPResponse {
@@ -106,34 +152,39 @@ public actor PTHTTPFilePortal {
     }
 
     private func downloadResponse(_ request: PTHTTPRequest) async -> PTHTTPResponse {
-        guard authorized(request), configuration.allowsDownload else { return .error(.forbidden) }
+        guard authorized(request) else { return .error(.unauthorized) }
+        guard configuration.allowsDownload else { return .error(.forbidden) }
+        guard let path = normalizedRelativePath(request.parameters["path"] ?? ""), !path.isEmpty, safeURL(for: path) != nil else {
+            return .error(.forbidden)
+        }
         let handler = PTHTTPStaticFileHandler(root: configuration.rootDirectory, indexFile: nil, symlinkPolicy: .deny)
         return (try? await handler.handle(request: request)) ?? .error(.notFound)
     }
 
     private func uploadResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
-        guard authorized(request), configuration.allowsUpload else { return .error(.forbidden) }
+        guard authorized(request) else { return .error(.unauthorized) }
+        guard configuration.allowsUpload else { return .error(.forbidden) }
         guard request.body.byteCount <= configuration.maximumUploadBytes else { return .error(.requestEntityTooLarge) }
         let requestedName = request.query["name"] ?? "upload-\(UUID().uuidString)"
-        let name = sanitizedFileName(requestedName)
+        guard let name = sanitizedFileName(requestedName), let destination = safeURL(for: name), !isRoot(destination) else {
+            return .error(.badRequest)
+        }
         guard isAllowedExtension(name) else { return .error(.forbidden) }
-        let destination = configuration.rootDirectory.appendingPathComponent(name)
         do {
-            switch request.body {
-            case .empty: try Data().write(to: destination, options: .atomic)
-            case .data(let data): try data.write(to: destination, options: .atomic)
-            case .file(let url):
-                try FileManager.default.moveItem(at: url, to: destination)
-            }
+            try commitUpload(request.body, to: destination)
             return .text("uploaded", status: .created)
+        } catch UploadError.conflict {
+            return .error(.conflict)
         } catch {
             return .error(.internalServerError)
         }
     }
 
     private func deleteResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
-        guard authorized(request), configuration.allowsDelete else { return .error(.forbidden) }
-        guard let url = safeURL(for: request.parameters["path"] ?? ""), url.path != configuration.rootDirectory.path else {
+        guard authorized(request) else { return .error(.unauthorized) }
+        guard configuration.allowsDelete else { return .error(.forbidden) }
+        guard let path = normalizedRelativePath(request.parameters["path"] ?? ""),
+              !path.isEmpty, let url = safeURL(for: path), !isRoot(url) else {
             return .error(.forbidden)
         }
         do {
@@ -145,11 +196,13 @@ public actor PTHTTPFilePortal {
     }
 
     private func createDirectoryResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
-        guard authorized(request), configuration.allowsCreateDirectory else { return .error(.forbidden) }
+        guard authorized(request) else { return .error(.unauthorized) }
+        guard configuration.allowsCreateDirectory else { return .error(.forbidden) }
         guard let relativePath = request.query["path"],
-              let url = safeURL(for: relativePath),
-              url.path != configuration.rootDirectory.path else { return .error(.badRequest) }
+              let path = normalizedRelativePath(relativePath), !path.isEmpty,
+              let url = safeURL(for: path), !isRoot(url) else { return .error(.badRequest) }
         do {
+            if FileManager.default.fileExists(atPath: url.path) { return .error(.conflict) }
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
             return .text("created", status: .created)
         } catch {
@@ -158,19 +211,19 @@ public actor PTHTTPFilePortal {
     }
 
     private func renameResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
-        guard authorized(request), configuration.allowsRename else { return .error(.forbidden) }
-        guard let sourcePath = request.parameters["path"],
+        guard authorized(request) else { return .error(.unauthorized) }
+        guard configuration.allowsRename else { return .error(.forbidden) }
+        guard let rawSourcePath = request.parameters["path"],
+              let sourcePath = normalizedRelativePath(rawSourcePath),
               let newName = request.query["name"],
-              !newName.isEmpty,
-              !newName.contains("/"),
-              !newName.contains("\\"),
+              let sanitizedName = sanitizedFileName(newName),
               let sourceURL = safeURL(for: sourcePath),
-              sourceURL.path != configuration.rootDirectory.path else { return .error(.badRequest) }
-        let destinationURL = sourceURL.deletingLastPathComponent().appendingPathComponent(newName).standardizedFileURL
-        guard let safeDestination = safeURL(for: destinationURL.path.replacingOccurrences(of: configuration.rootDirectory.path + "/", with: "")) else {
-            return .error(.forbidden)
-        }
+              !isRoot(sourceURL),
+              let destinationPath = siblingPath(for: sourcePath, name: sanitizedName),
+              let safeDestination = safeURL(for: destinationPath),
+              !isRoot(safeDestination) else { return .error(.badRequest) }
         do {
+            if FileManager.default.fileExists(atPath: safeDestination.path) { return .error(.conflict) }
             try FileManager.default.moveItem(at: sourceURL, to: safeDestination)
             return PTHTTPResponse(status: .noContent)
         } catch {
@@ -178,23 +231,47 @@ public actor PTHTTPFilePortal {
         }
     }
 
-    private func authorized(_ request: PTHTTPRequest) -> Bool {
-        guard let sessionToken = configuration.sessionToken else { return true }
-        let token = request.headers.firstValue(for: "Authorization")?.replacingOccurrences(of: "Bearer ", with: "")
-        return token == sessionToken
+    private func authorized(_ request: PTHTTPRequest, allowQueryBootstrap: Bool = false) -> Bool {
+        guard let sessionToken = configuration.sessionToken else { return bindScope == .loopback }
+        let candidates = [
+            bearerToken(from: request.headers.firstValue(for: "Authorization")),
+            cookieToken(from: request.headers.firstValue(for: "Cookie")),
+            allowQueryBootstrap ? request.query["token"] : nil
+        ].compactMap { $0 }
+        return candidates.contains { constantTimeEqual($0, sessionToken) && isValidSessionToken($0) }
     }
 
     private func safeURL(for relativePath: String) -> URL? {
-        let target = configuration.rootDirectory.appendingPathComponent(relativePath).standardizedFileURL
-        let root = configuration.rootDirectory.resolvingSymlinksInPath().path
-        let resolved = target.resolvingSymlinksInPath()
-        guard resolved.path == root || resolved.path.hasPrefix(root + "/") else { return nil }
-        return target
+        guard let path = normalizedRelativePath(relativePath) else { return nil }
+        let root = configuration.rootDirectory.resolvingSymlinksInPath().standardizedFileURL
+        var target = root
+        for component in path.split(separator: "/", omittingEmptySubsequences: true) {
+            target.appendPathComponent(String(component), isDirectory: false)
+            if FileManager.default.fileExists(atPath: target.path),
+               (try? FileManager.default.destinationOfSymbolicLink(atPath: target.path)) != nil {
+                return nil
+            }
+        }
+        let resolved = target.resolvingSymlinksInPath().standardizedFileURL
+        guard resolved.path == root.path || resolved.path.hasPrefix(root.path + "/") else { return nil }
+        return target.standardizedFileURL
     }
 
-    private func sanitizedFileName(_ value: String) -> String {
-        let name = URL(fileURLWithPath: value).lastPathComponent
-        return name.isEmpty || name == "." ? "upload-\(UUID().uuidString)" : name
+    private func normalizedRelativePath(_ value: String) -> String? {
+        let path = value.removingPercentEncoding ?? value
+        guard !path.contains("\0"), !path.hasPrefix("/"), !path.contains("\\") else { return nil }
+        guard !path.isEmpty else { return "" }
+        let components = path.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+        guard components.allSatisfy({ component in
+            !component.isEmpty && component != "." && component != ".." &&
+            !component.unicodeScalars.contains(where: { $0.value < 0x20 })
+        }) else { return nil }
+        return components.joined(separator: "/")
+    }
+
+    private func sanitizedFileName(_ value: String) -> String? {
+        guard let path = normalizedRelativePath(value), !path.isEmpty, !path.contains("/") else { return nil }
+        return path
     }
 
     private func isAllowedExtension(_ name: String) -> Bool {
@@ -204,18 +281,123 @@ public actor PTHTTPFilePortal {
     private func listFiles(at directory: URL) -> [PTHTTPFilePortalItem] {
         let urls = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey], options: [.skipsHiddenFiles])) ?? []
         return urls.compactMap { url in
+            guard safeURL(for: url.lastPathComponent) != nil else { return nil }
             let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey])
             return PTHTTPFilePortalItem(name: url.lastPathComponent, path: url.lastPathComponent, isDirectory: values?.isDirectory == true, byteCount: Int64(values?.fileSize ?? 0))
         }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
-    private static let indexHTML = """
-    <!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PTools File Portal</title>
-    <style>body{font:16px -apple-system;margin:24px}button{padding:8px 12px}li{margin:10px 0}</style></head><body>
-    <h1>PTools File Portal</h1><input id=file type=file><button onclick=upload()>Upload</button><ul id=list></ul>
-    <script>async function refresh(){let r=await fetch('/api/files');let a=await r.json();list.innerHTML=a.map(x=>'<li><a href="/download/'+encodeURIComponent(x.path)+'">'+x.name+'</a> ('+x.byteCount+')</li>').join('')}async function upload(){let f=file.files[0];if(!f)return;await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});refresh()}refresh()</script>
-    </body></html>
-    """
+    private enum UploadError: Error { case conflict }
+
+    private func commitUpload(_ body: PTHTTPRequestBody, to destination: URL) throws {
+        let fileManager = FileManager.default
+        if fileManager.fileExists(atPath: destination.path), !configuration.allowsOverwrite {
+            throw UploadError.conflict
+        }
+        var isDirectory: ObjCBool = false
+        if fileManager.fileExists(atPath: destination.path, isDirectory: &isDirectory), isDirectory.boolValue {
+            throw UploadError.conflict
+        }
+
+        let temporary = destination.deletingLastPathComponent()
+            .appendingPathComponent(".pt-upload-\(UUID().uuidString).tmp")
+        defer { try? fileManager.removeItem(at: temporary) }
+        switch body {
+        case .empty:
+            try Data().write(to: temporary, options: .atomic)
+        case .data(let data):
+            try data.write(to: temporary, options: .atomic)
+        case .file(let url):
+            let values = try? url.resourceValues(forKeys: [.isDirectoryKey])
+            guard fileManager.fileExists(atPath: url.path), values?.isDirectory != true else {
+                throw CocoaError(.fileNoSuchFile)
+            }
+            try fileManager.copyItem(at: url, to: temporary)
+        }
+        if fileManager.fileExists(atPath: destination.path) {
+            _ = try fileManager.replaceItemAt(destination, withItemAt: temporary, backupItemName: nil, options: .usingNewMetadataOnly)
+        } else {
+            try fileManager.moveItem(at: temporary, to: destination)
+        }
+    }
+
+    private func siblingPath(for path: String, name: String) -> String? {
+        let parent = Array(path.split(separator: "/", omittingEmptySubsequences: true).dropLast())
+        let candidate = (parent + [Substring(name)]).joined(separator: "/")
+        return normalizedRelativePath(candidate)
+    }
+
+    private func isRoot(_ url: URL) -> Bool {
+        url.standardizedFileURL.path == configuration.rootDirectory.resolvingSymlinksInPath().standardizedFileURL.path
+    }
+
+    private func bearerToken(from value: String?) -> String? {
+        guard let value else { return nil }
+        let parts = value.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
+        guard parts.count == 2, parts[0].caseInsensitiveCompare("Bearer") == .orderedSame else { return nil }
+        return String(parts[1])
+    }
+
+    private func cookieToken(from value: String?) -> String? {
+        guard let value else { return nil }
+        for item in value.split(separator: ";", omittingEmptySubsequences: true) {
+            let pair = item.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+            guard pair.count == 2, pair[0].trimmingCharacters(in: .whitespaces) == "PToolsPortalToken" else { continue }
+            return String(pair[1]).trimmingCharacters(in: .whitespaces)
+        }
+        return nil
+    }
+
+    private func isValidSessionToken(_ token: String) -> Bool {
+        guard token.utf8.count >= 32, let expiresAt = configuration.sessionTokenExpiresAt else { return false }
+        let now = Date()
+        return expiresAt > now && expiresAt <= now.addingTimeInterval(24 * 60 * 60)
+    }
+
+    private func constantTimeEqual(_ lhs: String, _ rhs: String) -> Bool {
+        let left = Array(lhs.utf8)
+        let right = Array(rhs.utf8)
+        let count = max(left.count, right.count)
+        var difference = UInt8(left.count ^ right.count)
+        for index in 0..<count {
+            difference |= (index < left.count ? left[index] : 0) ^ (index < right.count ? right[index] : 0)
+        }
+        return difference == 0
+    }
+
+    private func validateConfiguration() throws {
+        if configuration.rootDirectory.path.isEmpty {
+            throw PTHTTPServerError.invalidConfiguration("文件门户 rootDirectory 不能为空 / rootDirectory cannot be empty")
+        }
+        switch bindScope {
+        case .loopback:
+            if configuration.sessionToken != nil {
+                guard let token = configuration.sessionToken, isValidSessionToken(token) else {
+                    throw PTHTTPServerError.invalidConfiguration("loopback 门户的 sessionToken 必须是至少 32 字节且短期有效 / loopback sessionToken must be at least 32 bytes and short-lived")
+                }
+            }
+        case .localNetwork:
+            guard let token = configuration.sessionToken, isValidSessionToken(token) else {
+                throw PTHTTPServerError.invalidConfiguration("LAN 文件门户必须配置至少 32 字节且短期有效的 sessionToken / LAN file portals require a short-lived sessionToken of at least 32 bytes")
+            }
+        }
+    }
+
+    private static func indexHTML(uploadEnabled: Bool) -> String {
+        let uploadControls = uploadEnabled
+            ? #"<input id=file type=file><button onclick=upload()>Upload</button>"#
+            : "<p>Uploads are disabled for this portal.</p>"
+        let uploadScript = uploadEnabled
+            ? #"async function upload(){let f=file.files[0];if(!f)return;await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});refresh()}"#
+            : ""
+        return """
+        <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTools File Portal</title>
+        <style>body{font:16px -apple-system;margin:24px}button{padding:8px 12px}li{margin:10px 0}</style></head><body>
+        <h1>PTools File Portal</h1>\(uploadControls)<ul id=list></ul>
+        <script>async function refresh(){let r=await fetch('/api/files');let a=await r.json();list.innerHTML=a.map(x=>'<li><a href="/download/'+encodeURIComponent(x.path)+'">'+x.name+'</a> ('+x.byteCount+')</li>').join()}\(uploadScript)refresh()</script>
+        </body></html>
+        """
+    }
 }
 
 public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable {

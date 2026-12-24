@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_DIR = ROOT / "report/pt6-p0/gates"
 ENV_FAILURE = re.compile(
-    r"(?:No such file|not available|unable to load standard library|sandbox|Operation not permitted|"
+    r"(?:BLOCKED_ENV|No such file|not available|unable to load standard library|sandbox|Operation not permitted|"
     r"permission denied|developer directory|Xcode mismatch|no simulator runtime|SDK .* not found)",
     re.IGNORECASE,
 )

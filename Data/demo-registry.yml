@@ -1,373 +1,18 @@
-# English: Demo coverage source of truth for the Example Catalog 2.0.
-# Español: Fuente canónica de cobertura de demos para el catálogo Example 2.0.
-# 中文：Example Catalog 2.0 的 Demo 覆盖率事实源。
+# English: Demo coverage source of truth generated from docs/_meta/modules.yml.
+# Español: Fuente de cobertura Demo generada desde docs/_meta/modules.yml.
+# 中文：由 docs/_meta/modules.yml 生成的 Demo 覆盖率事实源。
 schema_version: 1
 modules:
 -
   module_id: "application-links"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
--
-  module_id: "background-tasks"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "bank-card"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "bilogy-id"
-  coverage: "compatibility_alias"
-  canonical_module_id: "poo-tools-bio-id"
-  demos: []
--
-  module_id: "bio-id"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "bluetooth-permission"
-  coverage: "physical_device_required"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "calendar"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "calendar-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "camera-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "check-dirty-word"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "check-update"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "chinese-pinyin"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "circle"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "connectivity"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "contact"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "contacts-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "country"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "customer-label"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "customer-number-keyboard"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "data-encrypt"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "date"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "debug"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "debug-tracking-eyes"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "deep-link"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "device"
-  coverage: "physical_device_required"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "face-idpermission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "filter-camera"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
--
-  module_id: "flag"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "gcdweb-server"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "guide"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "hand-sign"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "harbeth-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "health-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "heart-rate"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "httpfile-portal"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "httpserver"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "hud"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "i-os17-tips"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "iap"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "image-picker"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "input"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "input-all"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "launch-time-profiler"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "layout"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "live-photo"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "loading"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "location"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "location-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "logging"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "media-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "meida-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "message-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "mic-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "model"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "model-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "model-legacy-kaka-json"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "model-legacy-smart-codable"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "motion"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "motion-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "mxmetric-manager-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "net-work"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "network-speed-test"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "nfckit"
-  coverage: "physical_device_required"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "notification-banner"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "notification-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "notifications"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "osskit-speech"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "page-control"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "paging-control"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "pdf"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "picker"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ping"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-all"
   coverage: "runnable"
@@ -378,7 +23,7 @@ modules:
   module_id: "poo-tools-bank-card"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-banner"
   coverage: "runnable"
@@ -395,7 +40,7 @@ modules:
   module_id: "poo-tools-calendar"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-check-box"
   coverage: "runnable"
@@ -436,7 +81,7 @@ modules:
   module_id: "poo-tools-contact"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-country"
   coverage: "runnable"
@@ -447,13 +92,7 @@ modules:
   module_id: "poo-tools-customer-label"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
--
-  module_id: "poo-tools-data-encrypt"
-  coverage: "runnable"
-  canonical_module_id: null
   demos:
-    - "security.encryption"
 -
   module_id: "poo-tools-debug"
   coverage: "runnable"
@@ -464,12 +103,12 @@ modules:
   module_id: "poo-tools-debugtracking-eyes"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-guide"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-hand-sign"
   coverage: "runnable"
@@ -492,12 +131,7 @@ modules:
   module_id: "poo-tools-hud"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
--
-  module_id: "poo-tools-iap"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-image-editor"
   coverage: "runnable"
@@ -508,7 +142,7 @@ modules:
   module_id: "poo-tools-image-picker"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-input"
   coverage: "runnable"
@@ -519,7 +153,7 @@ modules:
   module_id: "poo-tools-instructions"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-key-chain"
   coverage: "runnable"
@@ -530,12 +164,12 @@ modules:
   module_id: "poo-tools-keyboard"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-launch-time-profiler"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-layout"
   coverage: "runnable"
@@ -568,12 +202,12 @@ modules:
   module_id: "poo-tools-location"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-media-core"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-media-viewer"
   coverage: "runnable"
@@ -591,12 +225,7 @@ modules:
   module_id: "poo-tools-motion"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
--
-  module_id: "poo-tools-net-work"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-network"
   coverage: "runnable"
@@ -614,7 +243,7 @@ modules:
   module_id: "poo-tools-osskit-speech"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-page-control"
   coverage: "runnable"
@@ -625,12 +254,12 @@ modules:
   module_id: "poo-tools-paging-control"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-pdf"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-phone-info"
   coverage: "runnable"
@@ -648,7 +277,7 @@ modules:
   module_id: "poo-tools-picker"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-ping"
   coverage: "runnable"
@@ -696,7 +325,7 @@ modules:
   module_id: "poo-tools-search"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-search-bar"
   coverage: "runnable"
@@ -707,7 +336,8 @@ modules:
   module_id: "poo-tools-security"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
+    - "security.encryption"
 -
   module_id: "poo-tools-segmented"
   coverage: "runnable"
@@ -726,32 +356,39 @@ modules:
   module_id: "poo-tools-slider"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-smart-screenshot"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-socket-kit"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-speed-panel"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
+-
+  module_id: "poo-tools-split-view"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "navigation.split-view"
+    - "duo.split-page-container"
 -
   module_id: "poo-tools-step-count"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-stepper"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-svg"
   coverage: "runnable"
@@ -768,7 +405,7 @@ modules:
   module_id: "poo-tools-tips-view"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-tools-video-editor"
   coverage: "runnable"
@@ -785,7 +422,7 @@ modules:
   module_id: "poo-tools-whats-news-kit"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "poo-toolsi-os17-tips"
   coverage: "runnable"
@@ -793,75 +430,60 @@ modules:
   demos:
     - "modern.tipkit"
 -
-  module_id: "popover"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "popover-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "progress-bar"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
   module_id: "ptbluetooth-permission"
   coverage: "physical_device_required"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptcalendar-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptcamera-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptcontacts-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptface-idpermission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "pthealth-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptlocation-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptmedia-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptmic-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptmotion-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptnotification-permission"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools"
   coverage: "runnable"
@@ -875,15 +497,31 @@ modules:
   demos:
     - "ui.accessibility-lab"
 -
+  module_id: "ptools-acknowledgements"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-acknowledgements-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-activities"
   coverage: "extension_required"
   canonical_module_id: null
-  demos: []
+  demos:
+-
+  module_id: "ptools-app-integrity"
+  coverage: "physical_device_required"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.integrity"
 -
   module_id: "ptools-app-intents"
   coverage: "extension_required"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-audio"
   coverage: "physical_device_required"
@@ -891,15 +529,26 @@ modules:
   demos:
     - "audio.speech"
 -
+  module_id: "ptools-auth"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.auth"
+-
+  module_id: "ptools-auth-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-background-tasks"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-bluetooth"
   coverage: "physical_device_required"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-configuration"
   coverage: "runnable"
@@ -912,6 +561,11 @@ modules:
   canonical_module_id: null
   demos:
     - "network.connectivity-lab"
+-
+  module_id: "ptools-constraint-layout"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
 -
   module_id: "ptools-content-state"
   coverage: "runnable"
@@ -927,11 +581,82 @@ modules:
     - "ui.control-menu"
     - "media.image-clarity"
 -
+  module_id: "ptools-database"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.database"
+-
+  module_id: "ptools-database-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-date"
   coverage: "runnable"
   canonical_module_id: null
   demos:
     - "core.date-parser-lab"
+-
+  module_id: "ptools-debug-console-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-console-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-inspector-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-inspector-legacy-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-inspector-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-inventory-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-metrics-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-metrics-ui"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-network-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-storage-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-debug-studio-bridge"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
 -
   module_id: "ptools-deep-link"
   coverage: "runnable"
@@ -957,6 +682,11 @@ modules:
   demos:
     - "device.haptics-lab"
 -
+  module_id: "ptools-font-catalog-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-form"
   coverage: "runnable"
   canonical_module_id: null
@@ -973,12 +703,12 @@ modules:
   module_id: "ptools-httpfile-portal"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-httpserver"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-logging"
   coverage: "runnable"
@@ -986,60 +716,77 @@ modules:
   demos:
     - "debug.logging-lab"
 -
+  module_id: "ptools-map"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.map"
+-
+  module_id: "ptools-map-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-model"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-model-combine"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-model-combine-2"
-  coverage: "compatibility_alias"
-  canonical_module_id: "ptools-model-combine"
-  demos: []
+  demos:
 -
   module_id: "ptools-model-core"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-model-legacy-kaka-json"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-model-legacy-smart-codable"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-model-uikit"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
-  module_id: "ptools-model-uikit-2"
-  coverage: "compatibility_alias"
-  canonical_module_id: "ptools-model-uikit"
-  demos: []
+  module_id: "ptools-network-model-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
 -
   module_id: "ptools-notifications"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
+-
+  module_id: "ptools-observability"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.observability"
+-
+  module_id: "ptools-observability-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
 -
   module_id: "ptools-overlay"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-permission-core"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-permission-ui"
   coverage: "runnable"
@@ -1048,16 +795,42 @@ modules:
     - "permissions.overview"
     - "permissions.settings"
 -
+  module_id: "ptools-realtime"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.realtime"
+-
+  module_id: "ptools-realtime-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-route-core"
   coverage: "runnable"
   canonical_module_id: null
   demos:
     - "navigation.route-value-lab"
 -
+  module_id: "ptools-network-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-network-legacy-adapters"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptools-security-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-simulation"
   coverage: "runnable"
   canonical_module_id: null
-  demos: []
+  demos:
 -
   module_id: "ptools-simulation-core"
   coverage: "runnable"
@@ -1077,17 +850,50 @@ modules:
   demos:
     - "storage.namespace-lab"
 -
+  module_id: "ptools-storekit"
+  coverage: "entitlement_required"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.storekit"
+-
+  module_id: "ptools-studio-protocol-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-symbols"
   coverage: "runnable"
   canonical_module_id: null
   demos:
     - "ui.symbols-lab"
 -
+  module_id: "ptools-sync"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.sync"
+-
+  module_id: "ptools-sync-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-theme"
   coverage: "runnable"
   canonical_module_id: null
   demos:
     - "theme.dark-mode"
+-
+  module_id: "ptools-transfer"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.transfer"
+-
+  module_id: "ptools-transfer-core"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
 -
   module_id: "ptools-uifoundation"
   coverage: "runnable"
@@ -1123,257 +929,10 @@ modules:
     - "ui.rich-text-fragment-line-limit"
     - "ui.collection-skeleton-lab"
 -
-  module_id: "ptools-widget-core"
-  coverage: "extension_required"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptreminders-permission"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptsiri-permission"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptspeech-permission"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "pttracking-permission"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "reminders-permission"
+  module_id: "ptools-variant-core"
   coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "route-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "router"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "scan-qrcode"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "scroll-banner"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "search"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "search-bar"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "security"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "security-suite"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "segmented"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "share"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "siri-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "smart-screenshot"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "socket-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "speech-recognizer-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "speed-panel"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "step-count"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "stepper"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "storage"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "storage-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "svg"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "svga"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "tabbar"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "telephony"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "tips-view"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "tracking-permission"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "video-cache"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "vision"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "webkit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "whats-news-kit"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "zip-archive"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-database-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-database"
-  coverage: "runnable"
   canonical_module_id: null
   demos:
-    - "infrastructure.database"
--
-  module_id: "ptools-auth-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-auth"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.auth"
--
-  module_id: "ptools-sync-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-sync"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.sync"
--
-  module_id: "ptools-transfer-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-transfer"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.transfer"
--
-  module_id: "ptools-storekit"
-  coverage: "entitlement_required"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.storekit"
--
-  module_id: "ptools-observability-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-observability"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.observability"
--
-  module_id: "ptools-web-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-web-bridge"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "infrastructure.webbridge"
 -
   module_id: "ptools-web"
   coverage: "runnable"
@@ -1381,173 +940,58 @@ modules:
   demos:
     - "modern.web-lab"
 -
-  module_id: "ptools-map-core"
+  module_id: "ptools-web-bridge"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "infrastructure.webbridge"
+-
+  module_id: "ptools-web-core"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
-  module_id: "ptools-map"
+  module_id: "ptools-widget-core"
+  coverage: "extension_required"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "ptreminders-permission"
   coverage: "runnable"
   canonical_module_id: null
   demos:
-    - "infrastructure.map"
 -
-  module_id: "ptools-app-integrity"
-  coverage: "physical_device_required"
+  module_id: "ptsiri-permission"
+  coverage: "runnable"
   canonical_module_id: null
   demos:
-    - "infrastructure.integrity"
 -
-  module_id: "ptools-realtime-core"
+  module_id: "ptspeech-permission"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "pttracking-permission"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+-
+  module_id: "video-cache"
   coverage: "documentation"
   canonical_module_id: null
-  demos: []
+  demos:
 -
-  module_id: "ptools-realtime"
-  coverage: "runnable"
+  module_id: "webkit"
+  coverage: "documentation"
   canonical_module_id: null
   demos:
-    - "infrastructure.realtime"
-
 -
-  module_id: "poo-tools-split-view"
-  coverage: "runnable"
-  canonical_module_id: null
-  demos:
-    - "navigation.split-view"
-    - "duo.split-page-container"
--
-  module_id: "split-view"
+  module_id: "ptools-model-combine-2"
   coverage: "compatibility_alias"
-  canonical_module_id: "poo-tools-split-view"
+  canonical_module_id: "ptools-model-combine"
   demos: []
 -
-  module_id: "acknowledgements"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "acknowledgements-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "constraint-layout"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "debug-studio-bridge"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "poo-tools-flag"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "poo-tools-notification-banner"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-acknowledgements"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-acknowledgements-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-constraint-layout"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-console-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-console-ui"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-inspector-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-inspector-legacy-ui"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-inspector-ui"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-inventory-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-metrics-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-metrics-ui"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-network-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-storage-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-debug-studio-bridge"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-font-catalog-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-network-model-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-studio-protocol-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "ptools-variant-core"
-  coverage: "documentation"
-  canonical_module_id: null
-  demos: []
--
-  module_id: "variant-core"
-  coverage: "documentation"
-  canonical_module_id: null
+  module_id: "ptools-model-uikit-2"
+  coverage: "compatibility_alias"
+  canonical_module_id: "ptools-model-uikit"
   demos: []

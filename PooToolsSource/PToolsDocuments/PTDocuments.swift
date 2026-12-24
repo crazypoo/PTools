@@ -55,9 +55,17 @@ public enum PTDocumentError: Error, LocalizedError, Sendable, Equatable {
 
 public enum PTDocumentAccess {
     public static func withSecurityScopedAccess<T>(_ url: URL, operation: (URL) throws -> T) throws -> T {
+        guard url.isFileURL else { throw PTDocumentError.invalidURL }
         let started = url.startAccessingSecurityScopedResource()
-        guard started else { throw PTDocumentError.securityScopeDenied }
-        defer { url.stopAccessingSecurityScopedResource() }
+        // App-owned URLs can already be readable and legitimately return false
+        // because no security-scoped lease is required. Only reject a URL that
+        // is neither leased nor readable by the current process.
+        guard started || FileManager.default.isReadableFile(atPath: url.path) else {
+            throw PTDocumentError.securityScopeDenied
+        }
+        defer {
+            if started { url.stopAccessingSecurityScopedResource() }
+        }
         return try operation(url)
     }
 
@@ -101,8 +109,22 @@ public enum PTDocumentExport {
         guard sourceURL.isFileURL, destinationURL.isFileURL else { throw PTDocumentError.invalidURL }
         let manager = FileManager.default
         try manager.createDirectory(at: destinationURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if replaceExisting, manager.fileExists(atPath: destinationURL.path) { try manager.removeItem(at: destinationURL) }
-        do { try manager.copyItem(at: sourceURL, to: destinationURL); return destinationURL }
+        let temporary = destinationURL.deletingLastPathComponent()
+            .appendingPathComponent(".\(destinationURL.lastPathComponent).\(UUID().uuidString).tmp")
+        defer { try? manager.removeItem(at: temporary) }
+        do {
+            try manager.copyItem(at: sourceURL, to: temporary)
+            if manager.fileExists(atPath: destinationURL.path) {
+                guard replaceExisting else { throw PTDocumentError.exportFailed("Destination already exists") }
+                _ = try manager.replaceItemAt(destinationURL,
+                                              withItemAt: temporary,
+                                              backupItemName: nil,
+                                              options: .usingNewMetadataOnly)
+            } else {
+                try manager.moveItem(at: temporary, to: destinationURL)
+            }
+            return destinationURL
+        }
         catch { throw PTDocumentError.exportFailed(error.localizedDescription) }
     }
 }

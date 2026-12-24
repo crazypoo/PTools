@@ -159,10 +159,12 @@ digraph PToolsSwiftPM {
   "PToolsModelUIKit" -> "PToolsModelCore";
   "PToolsNavigationTests" -> "PooToolsSplitView";
   "PToolsNavigationTests" -> "ptools";
+  "PToolsNetworkCore";
+  "PToolsNetworkLegacyAdapters" -> "PToolsModelLegacyKakaJSON";
+  "PToolsNetworkLegacyAdapters" -> "PToolsModelLegacySmartCodable";
+  "PToolsNetworkLegacyAdapters" -> "PToolsNetworkModelCore";
   "PToolsNetworkModelCore" -> "PToolsCore";
   "PToolsNetworkModelCore" -> "PToolsModelCore";
-  "PToolsNetworkModelCore" -> "PToolsModelLegacyKakaJSON";
-  "PToolsNetworkModelCore" -> "PToolsModelLegacySmartCodable";
   "PToolsNetworkRuntimeTests" -> "PToolsCore";
   "PToolsNetworkRuntimeTests" -> "PToolsModelCore";
   "PToolsNetworkRuntimeTests" -> "PooToolsNetwork";
@@ -207,6 +209,7 @@ digraph PToolsSwiftPM {
   "PToolsRichTextTests" -> "PToolsUIFoundation";
   "PToolsRouteCore";
   "PToolsScrollBannerTests" -> "PooToolsScrollBanner";
+  "PToolsSecurityCore";
   "PToolsSecurityTests" -> "PooToolsSecurity";
   "PToolsSimulation" -> "PToolsBluetooth";
   "PToolsSimulation" -> "PToolsConnectivity";
@@ -321,6 +324,7 @@ digraph PToolsSwiftPM {
   "PooToolsInput" -> "PToolsUIFoundation";
   "PooToolsInput" -> "ptools";
   "PooToolsInstructions" -> "PToolsOverlay";
+  "PooToolsKeyChain" -> "PToolsSecurityCore";
   "PooToolsKeyChain" -> "ptools";
   "PooToolsKeyboard" -> "ptools";
   "PooToolsLaunchTimeProfiler" -> "ptools";
@@ -349,8 +353,7 @@ digraph PToolsSwiftPM {
   "PooToolsNetwork" -> "PToolsConnectivity";
   "PooToolsNetwork" -> "PToolsCore";
   "PooToolsNetwork" -> "PToolsModelCore";
-  "PooToolsNetwork" -> "PToolsModelLegacyKakaJSON";
-  "PooToolsNetwork" -> "PToolsModelLegacySmartCodable";
+  "PooToolsNetwork" -> "PToolsNetworkCore";
   "PooToolsNetwork" -> "PToolsNetworkModelCore";
   "PooToolsNetwork" -> "PToolsTransferCore";
   "PooToolsNetwork" -> "PooToolsLoading";
@@ -396,7 +399,7 @@ digraph PToolsSwiftPM {
   "PooToolsSearch" -> "PooToolsSearchBar";
   "PooToolsSearch" -> "ptools";
   "PooToolsSearchBar" -> "ptools";
-  "PooToolsSecurity";
+  "PooToolsSecurity" -> "PToolsSecurityCore";
   "PooToolsSegmented" -> "ptools";
   "PooToolsShare" -> "PooToolsCustomerLabel";
   "PooToolsShare" -> "ptools";

@@ -13232,46 +13232,46 @@
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/NetWork/Network.swift",
-    "line": 307,
+    "line": 304,
     "ownerTarget": "PooToolsNetwork",
     "requiredModule": "ptools",
-    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsModelLegacyKakaJSON;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
+    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/NetWork/Network.swift",
-    "line": 326,
+    "line": 323,
     "ownerTarget": "PooToolsNetwork",
     "requiredModule": "ptools",
-    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsModelLegacyKakaJSON;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
+    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
     "ownerCandidates": "ptools"
   },
   {
     "symbolName": "PTResponseMetadata",
     "referencePath": "PooToolsSource/NetWork/Network.swift",
-    "line": 488,
+    "line": 497,
     "ownerTarget": "PooToolsNetwork",
     "requiredModule": "PToolsCore",
-    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsModelLegacyKakaJSON;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
+    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
     "ownerCandidates": "PToolsCore"
   },
   {
     "symbolName": "PTResponseMetadata",
     "referencePath": "PooToolsSource/NetWork/Network.swift",
-    "line": 569,
+    "line": 578,
     "ownerTarget": "PooToolsNetwork",
     "requiredModule": "PToolsCore",
-    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsModelLegacyKakaJSON;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
+    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
     "ownerCandidates": "PToolsCore"
   },
   {
     "symbolName": "PTResponseMetadata",
     "referencePath": "PooToolsSource/NetWork/Network.swift",
-    "line": 582,
+    "line": 591,
     "ownerTarget": "PooToolsNetwork",
     "requiredModule": "PToolsCore",
-    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsModelLegacyKakaJSON;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
+    "currentImports": "CoreTelephony;Network;PToolsCore;PToolsModelCore;PToolsNetworkModelCore;Photos;PooToolsLoading;UIKit;ptools",
     "ownerCandidates": "PToolsCore"
   },
   {
@@ -17444,7 +17444,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 220,
+    "line": 222,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17453,7 +17453,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 228,
+    "line": 230,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17462,7 +17462,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 236,
+    "line": 238,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17471,7 +17471,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 245,
+    "line": 247,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17480,7 +17480,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 254,
+    "line": 256,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17489,7 +17489,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
-    "line": 374,
+    "line": 376,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Foundation;Photos;PooToolsImagePicker;UIKit;os;ptools",
@@ -17498,7 +17498,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 776,
+    "line": 782,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17507,7 +17507,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 789,
+    "line": 795,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17516,7 +17516,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 935,
+    "line": 941,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17525,7 +17525,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 1212,
+    "line": 1215,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17534,7 +17534,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 1240,
+    "line": 1243,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17543,7 +17543,7 @@
   {
     "symbolName": "PTCollectionView",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 189,
+    "line": 193,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17552,7 +17552,7 @@
   {
     "symbolName": "PTMediaSaveService",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 1219,
+    "line": 1222,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17561,7 +17561,7 @@
   {
     "symbolName": "PTNSLogConsole",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 1274,
+    "line": 1277,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17570,7 +17570,7 @@
   {
     "symbolName": "PTRows",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 324,
+    "line": 329,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17579,7 +17579,7 @@
   {
     "symbolName": "PTRows",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 330,
+    "line": 335,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17588,7 +17588,7 @@
   {
     "symbolName": "PTRows",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 563,
+    "line": 568,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17597,7 +17597,7 @@
   {
     "symbolName": "PTSection",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
-    "line": 444,
+    "line": 449,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17606,7 +17606,7 @@
   {
     "symbolName": "addSubviews",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 210,
+    "line": 232,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17615,7 +17615,7 @@
   {
     "symbolName": "PTActionLayoutButton",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 106,
+    "line": 111,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17624,7 +17624,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 528,
+    "line": 553,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17633,7 +17633,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 539,
+    "line": 564,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17642,7 +17642,7 @@
   {
     "symbolName": "PTAlertTipsViewController",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 669,
+    "line": 700,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17651,7 +17651,7 @@
   {
     "symbolName": "PTBaseButton",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 86,
+    "line": 91,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17660,7 +17660,7 @@
   {
     "symbolName": "PTBaseButton",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 96,
+    "line": 101,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17669,7 +17669,7 @@
   {
     "symbolName": "PTNavBar",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 79,
+    "line": 84,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17678,7 +17678,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 92,
+    "line": 97,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17687,7 +17687,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 92,
+    "line": 97,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17696,7 +17696,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 102,
+    "line": 107,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17705,7 +17705,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 102,
+    "line": 107,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17714,7 +17714,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 360,
+    "line": 382,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -17723,7 +17723,7 @@
   {
     "symbolName": "PTAppBaseConfig",
     "referencePath": "PooToolsSource/PhotoPicker/PTMediaLibViewController.swift",
-    "line": 369,
+    "line": 391,
     "ownerTarget": "PooToolsPhotoPicker",
     "requiredModule": "ptools",
     "currentImports": "Combine;PTCameraPermission;PToolsSymbols;PToolsUIFoundation;Photos;PooToolsImagePicker;SnapKit;UIKit;ptools",
@@ -20981,7 +20981,7 @@
   {
     "symbolName": "PTResponseMetadata",
     "referencePath": "Tests/PToolsNetworkTests/PTNetworkQualityTests.swift",
-    "line": 336,
+    "line": 346,
     "ownerTarget": "PToolsNetworkRuntimeTests",
     "requiredModule": "PToolsCore",
     "currentImports": "Alamofire;Foundation;PToolsCore;PToolsNetworkModelCore;PooToolsNetwork;XCTest",

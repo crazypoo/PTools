@@ -25,6 +25,45 @@ private struct PTSystemPixelBufferBox: @unchecked Sendable {
     let value: CVPixelBuffer
 }
 
+// English: Capture callbacks may outlive a session transition. This gate
+// invalidates old frames without allowing AVFoundation objects to cross the
+// MainActor boundary.
+// Español: Los callbacks de captura pueden sobrevivir a una transición de
+// sesión. Esta compuerta invalida los frames antiguos sin mover AVFoundation.
+// 中文：采集回调可能晚于 session 切换到达；该 gate 让旧帧失效，避免旧回调继续进入主线程。
+private final class PTCaptureSessionLifecycleGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var generation: UInt64 = 0
+    private var invalidated = false
+
+    func begin() -> UInt64 {
+        lock.lock()
+        defer { lock.unlock() }
+        generation &+= 1
+        invalidated = false
+        return generation
+    }
+
+    func invalidate() {
+        lock.lock()
+        generation &+= 1
+        invalidated = true
+        lock.unlock()
+    }
+
+    func currentToken() -> UInt64? {
+        lock.lock()
+        defer { lock.unlock() }
+        return invalidated ? nil : generation
+    }
+
+    func isCurrent(_ token: UInt64) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return !invalidated && generation == token
+    }
+}
+
 /// 相机数据采集器，在主线程返回图片
 /// The camera data collector returns pictures in the main thread.
 @MainActor
@@ -64,6 +103,9 @@ public final class C7CollectorCamera: C7Collector {
     
     public let sessionQueue = DispatchQueue(label: "camera.session.collector.metal")
     private let bufferQueue  = DispatchQueue(label: "camera.collector.buffer.metal")
+    private let lifecycleGate = PTCaptureSessionLifecycleGate()
+    private var sessionObserverTokens: [NSObjectProtocol] = []
+    private var shouldResumeAfterInterruption = false
     
     public var deviceInput: AVCaptureDeviceInput?
 
@@ -116,7 +158,9 @@ public final class C7CollectorCamera: C7Collector {
         super.init(delegate: delegate)
     }
 
-    deinit { }
+    deinit {
+        lifecycleGate.invalidate()
+    }
     
     public override func setupInit() {
         super.setupInit()
@@ -171,6 +215,45 @@ public final class C7CollectorCamera: C7Collector {
         
         let _ = videoOutput
         captureSession.commitConfiguration()
+        installSessionObservers()
+    }
+
+    private func installSessionObservers() {
+        guard sessionObserverTokens.isEmpty else { return }
+        let center = NotificationCenter.default
+        sessionObserverTokens = [
+            center.addObserver(forName: AVCaptureSession.wasInterruptedNotification,
+                               object: captureSession,
+                               queue: .main) { [weak self] _ in
+                self?.shouldResumeAfterInterruption = true
+                self?.lifecycleGate.invalidate()
+            },
+            center.addObserver(forName: AVCaptureSession.interruptionEndedNotification,
+                               object: captureSession,
+                               queue: .main) { [weak self] _ in
+                guard let self, self.shouldResumeAfterInterruption else { return }
+                self.shouldResumeAfterInterruption = false
+                self.startRunning()
+            },
+            center.addObserver(forName: AVCaptureSession.runtimeErrorNotification,
+                               object: captureSession,
+                               queue: .main) { [weak self] notification in
+                guard let self else { return }
+                let error = notification.userInfo?[AVCaptureSessionErrorKey] as? NSError
+                PTNSLogConsole("Camera session runtime error: \(error?.localizedDescription ?? "unknown")",
+                               levelType: .error,
+                               loggerType: .filter)
+                self.shouldResumeAfterInterruption = true
+                self.lifecycleGate.invalidate()
+                self.startRunning()
+            }
+        ]
+    }
+
+    private func removeSessionObservers() {
+        let tokens = sessionObserverTokens
+        sessionObserverTokens.removeAll(keepingCapacity: false)
+        tokens.forEach { NotificationCenter.default.removeObserver($0) }
     }
     
     private func getMicrophone() -> AVCaptureDevice? {
@@ -261,6 +344,8 @@ public final class C7CollectorCamera: C7Collector {
         guard deviceInput != nil else { return }
         guard !restartRecordAfterSwitchCamera else { return }
         guard let currInput = deviceInput, let movieFileOutput = movieFileOutput else { return }
+
+        lifecycleGate.invalidate()
 
         if movieFileOutput.isRecording {
             let pauseTime = animateLayer.convertTime(CACurrentMediaTime(), from: nil)
@@ -441,8 +526,11 @@ public final class C7CollectorCamera: C7Collector {
 extension C7CollectorCamera {
     
     public func startRunning() {
+        installSessionObservers()
         let session = self.captureSession
-        sessionQueue.async {
+        let token = lifecycleGate.begin()
+        sessionQueue.async { [weak self] in
+            guard let self, self.lifecycleGate.isCurrent(token) else { return }
             if !session.isRunning {
                 session.startRunning()
             }
@@ -450,6 +538,8 @@ extension C7CollectorCamera {
     }
     
     public func stopRunning() {
+        lifecycleGate.invalidate()
+        removeSessionObservers()
         let session = self.captureSession
         sessionQueue.async {
             if session.isRunning {
@@ -461,11 +551,12 @@ extension C7CollectorCamera {
 
 extension C7CollectorCamera: AVCaptureVideoDataOutputSampleBufferDelegate {
     nonisolated public func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        
+        guard let token = lifecycleGate.currentToken(), lifecycleGate.isCurrent(token) else { return }
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let safePixelBuffer = PTSystemPixelBufferBox(value: pixelBuffer)
         Task { @MainActor [weak self] in
             guard let self = self else { return }
+            guard self.lifecycleGate.isCurrent(token) else { return }
             self.processing(with: safePixelBuffer.value)
         }
     }

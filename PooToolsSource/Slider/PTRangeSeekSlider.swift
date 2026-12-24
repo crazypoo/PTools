@@ -416,13 +416,13 @@ open class PTRangeSeekSlider: UIControl {
         minLabelFont = UIFont.systemFont(ofSize: labelFontSize)
         minLabel.alignmentMode = .center
         minLabel.frame = labelFrame
-        minLabel.contentsScale = UIScreen.main.scale
+        minLabel.contentsScale = max(window?.screen.scale ?? layer.contentsScale, 1)
         layer.addSublayer(minLabel)
 
         maxLabelFont = UIFont.systemFont(ofSize: labelFontSize)
         maxLabel.alignmentMode = .center
         maxLabel.frame = labelFrame
-        maxLabel.contentsScale = UIScreen.main.scale
+        maxLabel.contentsScale = max(window?.screen.scale ?? layer.contentsScale, 1)
         layer.addSublayer(maxLabel)
 
         setupStyle()

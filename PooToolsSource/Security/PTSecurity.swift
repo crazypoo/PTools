@@ -71,6 +71,53 @@ private struct PTSecuritySystemKeychainClient: PTSecurityKeychainClient {
     }
 }
 
+// English: Keep the injectable test seam behind one lock-protected Sendable owner.
+// Español: Mantiene el punto de inyección de pruebas detrás de un único propietario
+// Sendable protegido por bloqueo.
+// 中文：将可注入的测试边界放入一个受锁保护的 Sendable 所有者中。
+internal final class PTSecurityKeychainClientStore: @unchecked Sendable, PTSecurityKeychainClient {
+    private let lock = NSLock()
+    private var client: any PTSecurityKeychainClient
+
+    init(client: any PTSecurityKeychainClient) {
+        self.client = client
+    }
+
+    func replace(with client: any PTSecurityKeychainClient) {
+        lock.lock()
+        defer { lock.unlock() }
+        self.client = client
+    }
+
+    func current() -> any PTSecurityKeychainClient {
+        lock.lock()
+        defer { lock.unlock() }
+        return client
+    }
+
+    func add(_ query: [CFString: Any]) -> OSStatus {
+        withClient { $0.add(query) }
+    }
+
+    func update(_ query: [CFString: Any], attributes: [CFString: Any]) -> OSStatus {
+        withClient { $0.update(query, attributes: attributes) }
+    }
+
+    func copyMatching(_ query: [CFString: Any], result: UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus {
+        withClient { $0.copyMatching(query, result: result) }
+    }
+
+    func delete(_ query: [CFString: Any]) -> OSStatus {
+        withClient { $0.delete(query) }
+    }
+
+    private func withClient<T>(_ operation: (any PTSecurityKeychainClient) -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation(client)
+    }
+}
+
 public enum PTSecurityHashAlgorithm: Sendable {
     case sha256
     case sha384
@@ -98,6 +145,10 @@ public enum PTKeychainAccessibility: Sendable {
             return false
         }
     }
+
+    fileprivate var isDeviceOnly: Bool {
+        true
+    }
 }
 
 public struct PTKeychainOptions: Sendable {
@@ -121,101 +172,114 @@ public struct PTKeychainOptions: Sendable {
         self.synchronizable = synchronizable
         self.accessGroup = accessGroup
     }
+
+    // English: Preserve the 5.x four-argument keychain initializer.
+    // Español: Conserva el inicializador de llavero de cuatro argumentos de 5.x.
+    // 中文：保留 5.x 四参数 Keychain 初始化器。
+    public init(service: String,
+                account: String,
+                accessibility: PTKeychainAccessibility,
+                requiresBiometry: Bool) {
+        self.init(service: service,
+                  account: account,
+                  accessibility: accessibility,
+                  requiresBiometry: requiresBiometry,
+                  synchronizable: false,
+                  accessGroup: nil)
+    }
 }
 
 public enum PTSecurity {
     // English: This is internal test seam only; the public API remains synchronous and stable.
     // Español: Este es solo un punto de inyección interno para pruebas; la API pública permanece estable.
     // 中文：这是仅供测试使用的内部注入点，公开 API 保持同步且稳定。
-    nonisolated(unsafe) static var keychainClient: any PTSecurityKeychainClient = PTSecuritySystemKeychainClient()
-    private static let keychainLock = NSLock()
+    internal static let keychainClient = PTSecurityKeychainClientStore(client: PTSecuritySystemKeychainClient())
 
     public static func save(_ data: Data, options: PTKeychainOptions) throws {
         guard !data.isEmpty, isValid(options) else {
             throw PTSecurityError.invalidInput
         }
-        keychainLock.lock()
-        defer { keychainLock.unlock() }
-
-        let lookupQuery = matchingKeychainQuery(options: options)
-        var addQuery = lookupQuery
-        addQuery[kSecValueData] = data
-        if options.requiresBiometry {
-            var accessControlError: Unmanaged<CFError>?
-            guard let accessControl = SecAccessControlCreateWithFlags(nil,
-                                                                       options.accessibility.value,
-                                                                       .biometryCurrentSet,
-                                                                       &accessControlError) else {
-                _ = accessControlError?.takeRetainedValue()
-                throw PTSecurityError.keychain(errSecParam)
+        try withKeychainAccess {
+            let lookupQuery = matchingKeychainQuery(options: options)
+            var addQuery = lookupQuery
+            addQuery[kSecValueData] = data
+            if options.requiresBiometry {
+                var accessControlError: Unmanaged<CFError>?
+                guard let accessControl = SecAccessControlCreateWithFlags(nil,
+                                                                           options.accessibility.value,
+                                                                           .biometryCurrentSet,
+                                                                           &accessControlError) else {
+                    _ = accessControlError?.takeRetainedValue()
+                    throw PTSecurityError.keychain(errSecParam)
+                }
+                addQuery[kSecAttrAccessControl] = accessControl
+            } else {
+                addQuery[kSecAttrAccessible] = options.accessibility.value
             }
-            addQuery[kSecAttrAccessControl] = accessControl
-        } else {
-            addQuery[kSecAttrAccessible] = options.accessibility.value
-        }
 
-        let addStatus = keychainClient.add(addQuery)
-        guard addStatus == errSecDuplicateItem else {
-            guard addStatus == errSecSuccess else { throw PTSecurityError.keychain(addStatus) }
-            return
-        }
+            let addStatus = keychainClient.add(addQuery)
+            guard addStatus == errSecDuplicateItem else {
+                guard addStatus == errSecSuccess else { throw PTSecurityError.keychain(addStatus) }
+                return
+            }
 
-        let existingPolicy = try existingPolicy(for: lookupQuery)
-        guard existingPolicy.matches(options: options) else {
-            // English: Changing protection is never an implicit data update. A caller must
-            // explicitly migrate/delete the item with a separately reviewed policy change.
-            // Español: Cambiar la protección nunca es una actualización implícita; la migración
-            // debe ser explícita y revisada por el llamador.
-            // 中文：更改保护策略绝不隐式发生；调用方必须显式迁移/删除并经过单独审查。
-            throw PTSecurityError.policyConflict
-        }
+            let existingPolicy = try existingPolicy(for: lookupQuery)
+            guard existingPolicy.matches(options: options) else {
+                // English: Changing protection is never an implicit data update. A caller must
+                // explicitly migrate/delete the item with a separately reviewed policy change.
+                // Español: Cambiar la protección nunca es una actualización implícita; la migración
+                // debe ser explícita y revisada por el llamador.
+                // 中文：更改保护策略绝不隐式发生；调用方必须显式迁移/删除并经过单独审查。
+                throw PTSecurityError.policyConflict
+            }
 
-        let updateStatus = keychainClient.update(lookupQuery, attributes: [kSecValueData: data])
-        guard updateStatus == errSecSuccess else { throw mapKeychainStatus(updateStatus) }
+            let updateStatus = keychainClient.update(lookupQuery, attributes: [kSecValueData: data])
+            guard updateStatus == errSecSuccess else { throw mapKeychainStatus(updateStatus) }
+        }
     }
 
     public static func read(options: PTKeychainOptions) throws -> Data {
         guard isValid(options) else {
             throw PTSecurityError.invalidInput
         }
-        keychainLock.lock()
-        defer { keychainLock.unlock() }
-        var query = matchingKeychainQuery(options: options)
-        query[kSecReturnData] = kCFBooleanTrue
-        query[kSecMatchLimit] = kSecMatchLimitOne
+        return try withKeychainAccess {
+            var query = matchingKeychainQuery(options: options)
+            query[kSecReturnData] = kCFBooleanTrue
+            query[kSecMatchLimit] = kSecMatchLimitOne
 
-        var result: CFTypeRef?
-        let status = keychainClient.copyMatching(query, result: &result)
-        guard status == errSecSuccess else {
-            throw mapKeychainStatus(status)
+            var result: CFTypeRef?
+            let status = keychainClient.copyMatching(query, result: &result)
+            guard status == errSecSuccess else {
+                throw mapKeychainStatus(status)
+            }
+            guard let data = result as? Data else { throw PTSecurityError.encodingFailed }
+            return data
         }
-        guard let data = result as? Data else { throw PTSecurityError.encodingFailed }
-        return data
     }
 
     public static func delete(options: PTKeychainOptions) throws {
         guard isValid(options) else {
             throw PTSecurityError.invalidInput
         }
-        keychainLock.lock()
-        defer { keychainLock.unlock() }
-        let status = keychainClient.delete(matchingKeychainQuery(options: options))
-        guard status == errSecSuccess || status == errSecItemNotFound else {
-            throw mapKeychainStatus(status)
+        try withKeychainAccess {
+            let status = keychainClient.delete(matchingKeychainQuery(options: options))
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                throw mapKeychainStatus(status)
+            }
         }
     }
 
     public static func deleteAll(service: String) throws {
         guard !service.isEmpty else { throw PTSecurityError.invalidInput }
-        keychainLock.lock()
-        defer { keychainLock.unlock() }
-        let query: [CFString: Any] = [
-            kSecClass: kSecClassGenericPassword,
-            kSecAttrService: service
-        ]
-        let status = keychainClient.delete(query)
-        guard status == errSecSuccess || status == errSecItemNotFound else {
-            throw mapKeychainStatus(status)
+        try withKeychainAccess {
+            let query: [CFString: Any] = [
+                kSecClass: kSecClassGenericPassword,
+                kSecAttrService: service
+            ]
+            let status = keychainClient.delete(query)
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                throw mapKeychainStatus(status)
+            }
         }
     }
 
@@ -282,10 +346,10 @@ public enum PTSecurity {
 
         func matches(options: PTKeychainOptions) -> Bool {
             if options.requiresBiometry {
-                // The current API only creates biometryCurrentSet access controls. Existing
-                // access-controlled records are therefore safe to update, while an unprotected
-                // record can never be silently upgraded or weakened by this call.
-                return usesAccessControl
+                // Security.framework does not expose enough portable information here to prove
+                // that an existing ACL is specifically biometryCurrentSet. Fail closed instead
+                // of treating any access-control object as biometric protection.
+                return false
             }
             guard !usesAccessControl, let accessibility else { return false }
             return CFEqual(accessibility, options.accessibility.value)
@@ -370,13 +434,23 @@ public enum PTSecurity {
                                         synchronizable: options.synchronizable,
                                         accessGroup: options.accessGroup),
             requiresBiometry: options.requiresBiometry,
-            passcodeProtectedAccessibility: options.accessibility.isPasscodeProtected
+            passcodeProtectedAccessibility: options.accessibility.isPasscodeProtected,
+            isDeviceOnlyAccessibility: options.accessibility.isDeviceOnly
         )
 #else
         guard !options.service.isEmpty, !options.account.isEmpty else { return false }
         guard options.accessGroup?.isEmpty != true else { return false }
         guard !(options.requiresBiometry && options.synchronizable) else { return false }
-        return !(options.accessibility.isPasscodeProtected && options.synchronizable)
+        guard !(options.accessibility.isPasscodeProtected && options.synchronizable) else { return false }
+        return !(options.accessibility.isDeviceOnly && options.synchronizable)
+#endif
+    }
+
+    private static func withKeychainAccess<T>(_ operation: () throws -> T) rethrows -> T {
+#if SWIFT_PACKAGE
+        try PTSecurityKeychainEngine.shared.withExclusiveAccess(operation)
+#else
+        try operation()
 #endif
     }
 }

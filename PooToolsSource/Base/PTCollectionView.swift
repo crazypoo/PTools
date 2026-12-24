@@ -407,13 +407,6 @@ public class PTCollectionView: UIView {
             self.collectionViewDidScroll?(collectionView)
         }
         
-        // English: Use one Core-level memory warning fan-out instead of one NotificationCenter observer per list.
-        // Español: Usa una distribución de advertencias de memoria de Core en lugar de un observador por lista.
-        // 中文：使用 Core 统一的内存警告分发，避免每个列表单独注册 NotificationCenter 观察者。
-        memoryWarningRegistration = PTMemoryWarningCoordinator.shared.register { [weak self] in
-            self?.didReceiveMemoryWarning()
-        }
-        
         setupDiffableDataSource()
         setiOS17EmptyDataView()
         requestedScrollConfiguration = viewConfig.scrollConfiguration
@@ -432,21 +425,51 @@ public class PTCollectionView: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         if window == nil {
-            photoPrefetchCoordinator.removeAll()
-            autoScrollCoordinator.setVisible(false)
+            tearDownRuntimeResources()
         } else {
             autoScrollCoordinator.setVisible(true)
+            // English: Use one Core-level memory warning fan-out while the list is attached.
+            // Español: Usa una distribución de advertencias de memoria mientras la lista está adjunta.
+            // 中文：列表附着到窗口后才注册统一的内存警告分发。
+            registerMemoryWarningHandlerIfNeeded()
         }
     }
-    
-    deinit {
+
+    // English: UIKit calls this before the view can be released, so all actor-isolated
+    // cleanup stays in the MainActor lifecycle instead of deinit.
+    // Español: UIKit llama a esto antes de liberar la vista; la limpieza aislada por actor
+    // permanece en el ciclo de vida de MainActor en lugar de deinit.
+    // 中文：UIKit 会在释放视图前调用这里，因此所有 actor-isolated 清理都留在 MainActor
+    // 生命周期中，不再放到 deinit。
+    private func tearDownRuntimeResources() {
+        boundsChangeTask?.cancel()
+        scrollDebounceTask?.cancel()
         skeletonShowTask?.cancel()
         skeletonMinimumVisibleTask?.cancel()
-        if let memoryWarningRegistration {
-            MainActor.gcdRunUnsafely {
-                PTMemoryWarningCoordinator.shared.unregister(memoryWarningRegistration)
-            }
+        updateCoordinator.cancelPending()
+        autoScrollCoordinator.setVisible(false)
+        photoPrefetchCoordinator.removeAll()
+        presentationCoordinator.invalidate()
+        unregisterMemoryWarningHandler()
+    }
+
+    // English: Register only while the collection is alive in the active view hierarchy.
+    // Español: Registra solo mientras la colección permanece viva en la jerarquía de vistas activa.
+    // 中文：仅在列表处于活动视图层级时注册内存警告回调。
+    private func registerMemoryWarningHandlerIfNeeded() {
+        guard memoryWarningRegistration == nil else { return }
+        memoryWarningRegistration = PTMemoryWarningCoordinator.shared.register { [weak self] in
+            self?.didReceiveMemoryWarning()
         }
+    }
+
+    // English: Teardown stays on MainActor; deinit must not touch actor-isolated properties.
+    // Español: La limpieza permanece en MainActor; deinit no toca propiedades aisladas por actor.
+    // 中文：清理动作留在 MainActor 上，deinit 不再访问 actor-isolated 属性。
+    private func unregisterMemoryWarningHandler() {
+        guard let registration = memoryWarningRegistration else { return }
+        memoryWarningRegistration = nil
+        PTMemoryWarningCoordinator.shared.unregister(registration)
     }
     
     private func didReceiveMemoryWarning() {

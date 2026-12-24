@@ -164,20 +164,46 @@ public protocol PTNetworkAuthRefreshProvider: Sendable {
     func refreshToken() async throws -> String
 }
 
+public enum PTNetworkAuthRefreshError: Error, LocalizedError, Sendable, Equatable {
+    case invalidated
+
+    public var errorDescription: String? {
+        "Authentication refresh was invalidated by a session change."
+    }
+}
+
 // English: One in-flight refresh is shared by all requests that receive an authentication failure.
 // Español: Una sola renovación en vuelo es compartida por todas las solicitudes con fallo de autenticación.
 // 中文：所有遇到认证失败的请求共享同一个进行中的刷新任务。
 public actor PTNetworkAuthRefreshCoordinator {
     private var refreshTask: Task<String, Error>?
+    private var epoch: UInt64 = 0
 
     public init() {}
 
     public func refresh(using provider: any PTNetworkAuthRefreshProvider) async throws -> String {
-        if let refreshTask { return try await refreshTask.value }
+        let expectedEpoch = epoch
+        if let refreshTask {
+            let token = try await refreshTask.value
+            guard expectedEpoch == epoch else { throw PTNetworkAuthRefreshError.invalidated }
+            return token
+        }
         let task = Task { try await provider.refreshToken() }
         refreshTask = task
-        defer { refreshTask = nil }
-        return try await task.value
+        defer {
+            // An invalidation may have started a newer refresh before this task
+            // finishes. Do not clear that newer task from the old cleanup path.
+            if epoch == expectedEpoch { refreshTask = nil }
+        }
+        let token = try await task.value
+        guard expectedEpoch == epoch else { throw PTNetworkAuthRefreshError.invalidated }
+        return token
+    }
+
+    public func invalidate() {
+        epoch &+= 1
+        refreshTask?.cancel()
+        refreshTask = nil
     }
 }
 

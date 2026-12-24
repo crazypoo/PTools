@@ -6,6 +6,7 @@ import Foundation
 
 public struct PTSyncMutation: Codable, Hashable, Sendable {
     public let id: UUID
+    public let accountID: String?
     public let key: String
     public let payload: Data
     public let idempotencyKey: String
@@ -16,6 +17,7 @@ public struct PTSyncMutation: Codable, Hashable, Sendable {
     public let state: PTSyncMutationState
 
     public init(id: UUID = UUID(),
+                accountID: String? = nil,
                 key: String,
                 payload: Data,
                 idempotencyKey: String? = nil,
@@ -25,6 +27,7 @@ public struct PTSyncMutation: Codable, Hashable, Sendable {
                 lastError: String? = nil,
                 state: PTSyncMutationState = .pending) {
         self.id = id
+        self.accountID = accountID?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         self.key = key
         self.payload = payload
         self.idempotencyKey = idempotencyKey ?? id.uuidString
@@ -170,4 +173,21 @@ public protocol PTSyncMutationStore: Sendable {
     func append(_ mutation: PTSyncMutation) async throws
     func pending() async throws -> [PTSyncMutation]
     func remove(_ id: UUID) async throws
+}
+
+/// Stores a pulled page as one durable unit when the backend supports a transaction.
+/// The default keeps source compatibility for older stores while still deduplicating
+/// the page at the engine boundary.
+public protocol PTSyncBatchMutationStore: PTSyncMutationStore {
+    func append(contentsOf mutations: [PTSyncMutation]) async throws
+}
+
+public extension PTSyncBatchMutationStore {
+    func append(contentsOf mutations: [PTSyncMutation]) async throws {
+        for mutation in mutations { try await append(mutation) }
+    }
+}
+
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
 }

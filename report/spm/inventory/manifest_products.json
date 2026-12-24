@@ -749,6 +749,28 @@
     }
   },
   {
+    "name": "PToolsNetworkCore",
+    "targets": [
+      "PToolsNetworkCore"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
+    "name": "PToolsNetworkLegacyAdapters",
+    "targets": [
+      "PToolsNetworkLegacyAdapters"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
     "name": "PToolsNetworkModelCore",
     "targets": [
       "PToolsNetworkModelCore"
@@ -851,6 +873,17 @@
     "name": "PToolsRouteCore",
     "targets": [
       "PToolsRouteCore"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
+    "name": "PToolsSecurityCore",
+    "targets": [
+      "PToolsSecurityCore"
     ],
     "type": {
       "library": [

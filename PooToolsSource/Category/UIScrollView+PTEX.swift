@@ -101,7 +101,8 @@ public extension PTPOP where Base : UIScrollView {
         let page = Int(ceil(base.contentSize.height / base.bounds.height))
         
         /// 打开位图上下文，大小为 ScrollView 的真实内容大小
-        UIGraphicsBeginImageContextWithOptions(base.contentSize, false, UIScreen.main.scale)
+        let displayScale = max(base.window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        UIGraphicsBeginImageContextWithOptions(base.contentSize, false, displayScale)
         
         /// 执行可能包含异步等待的递归绘图方法
         snapShotContentScrollPage(index: 0, maxIndex: page) {

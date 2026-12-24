@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_accessibility.rb",
-  "source_revision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "generated_at": "2026-12-23T14:38:37Z",
+  "source_revision": "ff7ee9f35085c8445f3e635c9da50a6d579c445c",
+  "generated_at": "2026-12-24T05:45:11Z",
   "counts": {
     "reduce_motion": 84,
-    "accessibility": 375,
+    "accessibility": 379,
     "reduce_transparency": 16,
     "dynamic_type": 28
   },
@@ -453,7 +453,7 @@
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTNavigationBarManager.swift",
-      "line": 39
+      "line": 42
     },
     {
       "rule": "accessibility",
@@ -673,122 +673,122 @@
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 575
+      "line": 580
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 584
+      "line": 589
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 598
+      "line": 603
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 659
+      "line": 664
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1236
+      "line": 1241
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1237
+      "line": 1242
     },
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1369
+      "line": 1374
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1521
+      "line": 1526
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1522
+      "line": 1527
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1530
+      "line": 1535
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1531
+      "line": 1536
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1697
+      "line": 1702
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1715
+      "line": 1720
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1796
+      "line": 1801
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1815
+      "line": 1820
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1854
+      "line": 1859
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1945
+      "line": 1950
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1946
+      "line": 1951
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 1967
+      "line": 1972
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 2107
+      "line": 2112
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 2244
+      "line": 2249
     },
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 2257
+      "line": 2262
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 2294
+      "line": 2299
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Base/PTTabBarView.swift",
-      "line": 2295
+      "line": 2300
     },
     {
       "rule": "accessibility",
@@ -2178,82 +2178,102 @@
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Search/PTSearchViewController.swift",
-      "line": 521
+      "line": 523
     },
     {
       "rule": "reduce_transparency",
       "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
-      "line": 308
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
-      "line": 520
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
-      "line": 552
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 106
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 113
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 119
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 146
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 154
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 281
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 290
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 291
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 306
-    },
-    {
-      "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
       "line": 309
     },
     {
       "rule": "accessibility",
-      "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 373
+      "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
+      "line": 521
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/SearchBar/PTSearchBar.swift",
+      "line": 553
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Security/PTSecurity.swift",
-      "line": 379
+      "line": 110
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 117
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 123
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 134
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 138
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 162
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 170
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 298
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 307
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 308
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 323
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 326
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 390
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 391
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 397
+    },
+    {
+      "rule": "accessibility",
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "line": 398
     },
     {
       "rule": "accessibility",
@@ -2525,13 +2545,5 @@
       "path": "PooToolsSource/TipsView/PTTipsView.swift",
       "line": 639
     }
-  ],
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:38:37Z",
-  "repository": "crazypoo/PTools",
-  "branch": "master",
-  "sourceRevision": "cf460c81864b6fd0a1c7bbc843239cf228518250",
-  "sourceVersion": "6.0.0",
-  "generatorVersion": "Scripts/report_accessibility.rb",
-  "sourceInputsDigest": "9408db78e72c9816c45582d4a7a4b00dba6d3917a921956d1ace149663fd5af4"
+  ]
 }

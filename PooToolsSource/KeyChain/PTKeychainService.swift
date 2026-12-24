@@ -40,7 +40,6 @@ public struct PTKeychainQuery: Sendable, Hashable {
 // 中文：保持 Security 调用同步且无状态，让调用方自行选择 actor 边界。
 public final class PTKeychainService: @unchecked Sendable {
     public static let shared = PTKeychainService()
-    private let lock = NSLock()
 
     public init() {}
 
@@ -48,87 +47,86 @@ public final class PTKeychainService: @unchecked Sendable {
     public func set(_ value: Data, for query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
         guard !value.isEmpty else { return .failure(.invalidData) }
-        lock.lock()
-        defer { lock.unlock() }
+        return withKeychainAccess {
+            for candidate in queryCandidates(for: query) {
+                let status = SecItemCopyMatching(candidate as CFDictionary, nil)
+                if status == errSecSuccess {
+                    let updateStatus = SecItemUpdate(candidate as CFDictionary,
+                                                     [kSecValueData: value] as CFDictionary)
+                    return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+                }
+                if status != errSecItemNotFound {
+                    return .failure(.osStatus(status))
+                }
+            }
 
-        for candidate in queryCandidates(for: query) {
-            let status = SecItemCopyMatching(candidate as CFDictionary, nil)
-            if status == errSecSuccess {
-                let updateStatus = SecItemUpdate(candidate as CFDictionary,
-                                                 [kSecValueData: value] as CFDictionary)
-                return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+            var lookup = canonicalQuery(for: query)
+            lookup[kSecValueData] = value
+            let addStatus = SecItemAdd(lookup as CFDictionary, nil)
+            if addStatus == errSecSuccess { return .success(()) }
+            guard addStatus == errSecDuplicateItem else { return .failure(.osStatus(addStatus)) }
+            for candidate in queryCandidates(for: query) {
+                if SecItemCopyMatching(candidate as CFDictionary, nil) == errSecSuccess {
+                    let updateStatus = SecItemUpdate(candidate as CFDictionary,
+                                                     [kSecValueData: value] as CFDictionary)
+                    return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
+                }
             }
-            if status != errSecItemNotFound {
-                return .failure(.osStatus(status))
-            }
+            return .failure(.osStatus(addStatus))
         }
-
-        var lookup = canonicalQuery(for: query)
-        lookup[kSecValueData] = value
-        let addStatus = SecItemAdd(lookup as CFDictionary, nil)
-        if addStatus == errSecSuccess { return .success(()) }
-        guard addStatus == errSecDuplicateItem else { return .failure(.osStatus(addStatus)) }
-        for candidate in queryCandidates(for: query) {
-            if SecItemCopyMatching(candidate as CFDictionary, nil) == errSecSuccess {
-                let updateStatus = SecItemUpdate(candidate as CFDictionary,
-                                                 [kSecValueData: value] as CFDictionary)
-                return updateStatus == errSecSuccess ? .success(()) : .failure(.osStatus(updateStatus))
-            }
-        }
-        return .failure(.osStatus(addStatus))
     }
 
     public func data(for query: PTKeychainQuery) -> Result<Data?, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
-        lock.lock()
-        defer { lock.unlock() }
-        for candidate in queryCandidates(for: query) {
-            var lookup = candidate
-            lookup[kSecReturnData] = kCFBooleanTrue as Any
-            lookup[kSecMatchLimit] = kSecMatchLimitOne
+        return withKeychainAccess {
+            for candidate in queryCandidates(for: query) {
+                var lookup = candidate
+                lookup[kSecReturnData] = kCFBooleanTrue as Any
+                lookup[kSecMatchLimit] = kSecMatchLimitOne
 
-            var item: CFTypeRef?
-            let status = SecItemCopyMatching(lookup as CFDictionary, &item)
-            if status == errSecSuccess {
-                guard let value = item as? Data else { return .failure(.osStatus(errSecDecode)) }
-                return .success(value)
+                var item: CFTypeRef?
+                let status = SecItemCopyMatching(lookup as CFDictionary, &item)
+                if status == errSecSuccess {
+                    guard let value = item as? Data else { return .failure(.osStatus(errSecDecode)) }
+                    return .success(value)
+                }
+                if status != errSecItemNotFound { return .failure(.osStatus(status)) }
             }
-            if status != errSecItemNotFound { return .failure(.osStatus(status)) }
+            return .success(nil)
         }
-        return .success(nil)
     }
 
     @discardableResult
     public func remove(_ query: PTKeychainQuery) -> Result<Void, PTKeychainError> {
         guard isValid(query) else { return .failure(.invalidQuery) }
-        lock.lock()
-        defer { lock.unlock() }
-        for candidate in queryCandidates(for: query) {
-            let status = SecItemDelete(candidate as CFDictionary)
-            guard status == errSecSuccess || status == errSecItemNotFound else {
-                return .failure(.osStatus(status))
+        return withKeychainAccess {
+            for candidate in queryCandidates(for: query) {
+                let status = SecItemDelete(candidate as CFDictionary)
+                guard status == errSecSuccess || status == errSecItemNotFound else {
+                    return .failure(.osStatus(status))
+                }
             }
+            return .success(())
         }
-        return .success(())
     }
 
     @discardableResult
     public func removeAll(service: String, accessGroup: String? = nil) -> Result<Void, PTKeychainError> {
         guard !service.isEmpty, accessGroup?.isEmpty != true else { return .failure(.invalidQuery) }
-        lock.lock()
-        defer { lock.unlock() }
-        var query: [CFString: Any] = [
-            kSecClass: kSecClassGenericPassword,
-            kSecAttrService: service as NSString
-        ]
-        if let accessGroup, !accessGroup.isEmpty {
-            query[kSecAttrAccessGroup] = accessGroup as NSString
+        return withKeychainAccess {
+            var query: [CFString: Any] = [
+                kSecClass: kSecClassGenericPassword,
+                kSecAttrService: service as NSString
+            ]
+            if let accessGroup, !accessGroup.isEmpty {
+                query[kSecAttrAccessGroup] = accessGroup as NSString
+            }
+            let status = SecItemDelete(query as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                return .failure(.osStatus(status))
+            }
+            return .success(())
         }
-        let status = SecItemDelete(query as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else {
-            return .failure(.osStatus(status))
-        }
-        return .success(())
     }
 
     private func isValid(_ query: PTKeychainQuery) -> Bool {
@@ -159,5 +157,13 @@ public final class PTKeychainService: @unchecked Sendable {
                                              synchronizable: query.synchronizable,
                                              accessGroup: query.accessGroup)
         )
+    }
+
+    private func withKeychainAccess<T>(_ operation: () -> T) -> T {
+#if SWIFT_PACKAGE
+        PTSecurityKeychainEngine.shared.withExclusiveAccess(operation)
+#else
+        operation()
+#endif
     }
 }

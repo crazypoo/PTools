@@ -175,7 +175,8 @@ public class PTSearchBar: UISearchBar {
         let maximumHeight = max(1, bounds.height)
         let requested = searchFieldHeight ?? (bounds.height - inset * 2)
         let target = min(max(1, requested), maximumHeight)
-        let roundedHeight = (target * UIScreen.main.scale).rounded() / UIScreen.main.scale
+        let displayScale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        let roundedHeight = (target * displayScale).rounded() / displayScale
 
         guard appliedSearchFieldHeight != roundedHeight || appliedSizingField !== field else {
             return
@@ -185,7 +186,7 @@ public class PTSearchBar: UISearchBar {
         // Transparent pixels allow searchTextField's normal backgroundColor / layer border.
         let format = UIGraphicsImageRendererFormat()
         format.opaque = false
-        format.scale = UIScreen.main.scale
+        format.scale = displayScale
         let background = UIGraphicsImageRenderer(
             size: CGSize(width: 2, height: roundedHeight),
             format: format

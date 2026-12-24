@@ -390,6 +390,7 @@ class PTMediaBrowserCell: PTBaseNormalCell {
         lastAdaptiveViewportSignature = nil
         imageView.cancelImageLoad()
         imageView.kf.cancelDownloadTask()
+        imageView.cancelGifDownload()
         imageView.stopAnimating()
         livePhoto.stopPlayback()
     }

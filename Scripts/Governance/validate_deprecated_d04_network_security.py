@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def read(path: str) -> str:
-    return (ROOT / path).read_text(errors="ignore")
+    source = ROOT / path
+    return source.read_text(errors="ignore") if source.exists() else ""
 
 
 def main() -> int:
@@ -21,7 +22,7 @@ def main() -> int:
     base_model = read("PooToolsSource/Core/PTBaseModel.swift")
     architecture = read("PooToolsSource/NetWork/PTNetworkArchitecture.swift")
     typed_request = read("PooToolsSource/NetWork/Network+TypedRequest.swift")
-    legacy_request = read("PooToolsSource/NetWork/Network+LegacyCompatibility.swift")
+    legacy_request = read("PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift")
     network = read("PooToolsSource/NetWork/Network.swift")
     core_values = read("PooToolsSource/PToolsCore/PTCoreValueTypes.swift")
     network_support = read("PooToolsSource/NetWork/NetworkSupport.swift")
@@ -30,6 +31,7 @@ def main() -> int:
     websocket = read("PooToolsSource/SocketKit/PTWebSocketClient.swift")
     keychain_service = read("PooToolsSource/KeyChain/PTKeychainService.swift")
     keychain_legacy = read("PooToolsSource/KeyChain/PTKeyChain.swift")
+    security_core = read("PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift")
     storage = read("PooToolsSource/PToolsStorage/PTStorage.swift")
     security = read("PooToolsSource/Security/PTSecurity.swift")
     encryption = read("PooToolsSource/AESAndDES/PTDataEncryption.swift")
@@ -37,19 +39,18 @@ def main() -> int:
 
     if "public protocol PTCodableModelProtocol: Codable, Sendable" not in base_model:
         failures.append("PTCodableModelProtocol is missing")
-    if "public protocol PTModelProtocol: PTCodableModelProtocol, PTDiffableModel" not in base_model:
-        failures.append("legacy PTModelProtocol bridge is missing")
-    if '@available(*, deprecated, message: "Use PTCodableModelProtocol' not in base_model:
-        failures.append("PTModelProtocol is not explicitly deprecated")
+    if "public protocol PTCodableModelProtocol: Codable, Sendable" not in base_model:
+        failures.append("canonical Codable model protocol is missing")
 
     for symbol in ("PTNetworkRequest", "PTNetworkResponse", "PTNetworkExecutor"):
         if f"public struct {symbol}" not in architecture and f"public actor {symbol}" not in architecture:
             failures.append(f"canonical typed Network contract is missing: {symbol}")
     if not re.search(r"public class func requestPTModel(?:<|\()", typed_request) or not re.search(r"class public func requestCodableApi(?:<|\()", typed_request):
         failures.append("typed/async request entry points are incomplete")
-    for legacy in ("requestApi", "requestBodyAPI"):
-        if f"{legacy}(" not in legacy_request or "@available(*, deprecated" not in legacy_request:
-            failures.append(f"legacy dynamic request adapter is not explicitly deprecated: {legacy}")
+    # PT6-V3 removes the dynamic request facade.  The only retained legacy
+    # boundary is the explicit SmartCodable/KakaJSON decoder adapter target.
+    if "PTNetworkLegacyResponseDecoder" not in legacy_request:
+        failures.append("explicit Network legacy decoder boundary is missing")
 
     if "public struct PTProgressSnapshot" not in core_values:
         failures.append("PTProgressSnapshot is missing")
@@ -59,16 +60,13 @@ def main() -> int:
         failures.append("PTResponseMetadata is missing")
     if "public protocol PTNetworkHUDPlugin" not in architecture:
         failures.append("PTNetworkHUDPlugin is missing")
-    for legacy_hud in ("hudShow", "hudHide"):
-        if f"func {legacy_hud}" not in network or "@available(*, deprecated" not in network:
-            failures.append(f"legacy HUD entry is not explicitly deprecated: {legacy_hud}")
+    if "hudShow(" in network or "hudHide(" in network:
+        failures.append("Network transport still owns a HUD entry point")
 
     if "public actor PTWebSocketClient" not in websocket:
         failures.append("PTWebSocketClient actor is missing")
-    if "PTWebSocketClient(configuration:" not in socket_manager:
-        failures.append("PTSocketManager is not backed by PTWebSocketClient")
-    if "@available(*, deprecated, message: \"Use PTWebSocketClient" not in socket_manager:
-        failures.append("PTSocketManager compatibility facade is not deprecated")
+    if socket_manager:
+        failures.append("retired PTSocketManager source remains in the 6.0 tree")
 
     dependency_scope = "\n".join((package, socket_manager, websocket, keychain_service, storage, security))
     if re.search(r"\bSocketRocket\b", dependency_scope, re.IGNORECASE):
@@ -85,25 +83,25 @@ def main() -> int:
         failures.append("canonical PTKeychainService is missing")
     if "public let accessGroup: String?" not in keychain_service or "accessGroup: String? = nil" not in keychain_service:
         failures.append("PTKeychainQuery does not preserve accessGroup")
-    if "legacy[kSecAttrAccount] = Data(query.account.utf8)" not in keychain_service:
+    if "makeCandidates" not in keychain_service or "Data(spec.account.utf8)" not in security_core:
         failures.append("PTKeychainService does not preserve the historical Data account lookup")
     if "PTKeychainService.shared.data(for: keychainQuery(for: key))" not in storage:
         failures.append("PTKeychainStorage does not read through PTKeychainService")
     if "PTKeychainService.shared.set(encoded, for: keychainQuery(for: key))" not in storage:
         failures.append("PTKeychainStorage does not save through PTKeychainService")
-    if '@available(*, deprecated, renamed: "PTKeychainStorage")' not in storage:
-        failures.append("PTKeychainStorageAdapter is not marked as a compatibility alias")
+    if "public actor PTKeychainStorage" not in storage:
+        failures.append("canonical PTKeychainStorage is missing")
     if re.search(r"PTKeyChain\.(saveAccountInfo|getPassword|deleteAccountInfo)", storage):
         failures.append("PToolsStorage still directly depends on legacy PTKeyChain")
 
     if "public enum PTSecurity" not in security:
         failures.append("canonical PTSecurity facade is missing")
-    if "@available(*, deprecated, message: \"Use PTSecurity" not in encryption:
-        failures.append("PTDataEncryption is not explicitly retained as a deprecated compatibility facade")
-    if "@available(*, deprecated, message: \"Use PTKeychainService" not in keychain_legacy:
-        failures.append("legacy PTKeyChain facade is not explicitly deprecated")
-    if "PTKeyChain" not in read("PooToolsSource/BioID/PTBiologyID.swift"):
-        failures.append("legacy PTKeyChain retention evidence for BioID is missing")
+    if encryption:
+        failures.append("retired PTDataEncryption source remains in the 6.0 tree")
+    if keychain_legacy:
+        failures.append("retired PTKeyChain source remains in the 6.0 tree")
+    if "PTKeyChain." in read("PooToolsSource/BioID/PTBiologyID.swift"):
+        failures.append("BioID still directly depends on retired PTKeyChain")
 
     if failures:
         for failure in failures:
@@ -111,7 +109,7 @@ def main() -> int:
         return 1
 
     print("PASS [DEPRECATED_D04_NETWORK_SECURITY] model=true network=true progress=true metadata=true socket=true security=true")
-    print("NOTE: PTNetwork/Socket dynamic adapters remain deprecated compatibility boundaries; PTKeychainService is canonical and PTKeyChain remains only for the legacy BioID callback surface")
+    print("NOTE: PT6-V3 removes dynamic request/PTDataEncryption/PTKeyChain facades; codecs remain only in the explicit legacy-adapter product")
     return 0
 
 

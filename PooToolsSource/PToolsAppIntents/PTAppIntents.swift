@@ -42,7 +42,9 @@ public final class PTAppIntentRouteBridge {
 
     public func execute(_ descriptor: PTAppIntentRouteDescriptor) async throws {
         guard descriptor.mode != .headless else { return }
+        try Task.checkCancellation()
         try await adapter?.open(request: descriptor.request())
+        try Task.checkCancellation()
     }
 }
 
@@ -67,6 +69,7 @@ public struct PTOpenRouteIntent: AppIntent {
     }
 
     public func perform() async throws -> some IntentResult {
+        try Task.checkCancellation()
         guard !routeID.isEmpty else { return .result() }
         let descriptor = PTAppIntentRouteDescriptor(route: PTRoute(id: PTRouteID(rawValue: routeID)))
         try await PTAppIntentRouteBridge.shared.execute(descriptor)

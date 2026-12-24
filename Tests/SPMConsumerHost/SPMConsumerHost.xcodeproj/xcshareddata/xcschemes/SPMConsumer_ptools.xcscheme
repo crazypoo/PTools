@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1F44E91F9A8E734EEBC2C0E5"
+               BlueprintIdentifier = "0F90ACF6CF58DAD2C69B21AE"
                BuildableName = "SPMConsumer_ptools.app"
                BlueprintName = "SPMConsumer_ptools"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1F44E91F9A8E734EEBC2C0E5"
+            BlueprintIdentifier = "0F90ACF6CF58DAD2C69B21AE"
             BuildableName = "SPMConsumer_ptools.app"
             BlueprintName = "SPMConsumer_ptools"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1F44E91F9A8E734EEBC2C0E5"
+            BlueprintIdentifier = "0F90ACF6CF58DAD2C69B21AE"
             BuildableName = "SPMConsumer_ptools.app"
             BlueprintName = "SPMConsumer_ptools"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1F44E91F9A8E734EEBC2C0E5"
+            BlueprintIdentifier = "0F90ACF6CF58DAD2C69B21AE"
             BuildableName = "SPMConsumer_ptools.app"
             BlueprintName = "SPMConsumer_ptools"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

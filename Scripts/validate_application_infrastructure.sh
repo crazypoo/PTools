@@ -101,7 +101,11 @@ for item in scopes:
             raise SystemExit(f"missing module registry entry: {product}")
 if re.search(r'PooToolsAll[\s\S]{0,800}PTools(Database|Auth|Sync|Transfer|StoreKit|Observability|Web|Map|AppIntegrity|Realtime)', package):
     raise SystemExit("optional application infrastructure must not enter PooToolsAll")
-subprocess.run(["swift", "package", "dump-package"], cwd=root, check=True, stdout=subprocess.DEVNULL)
+# SwiftPM's manifest compiler otherwise inherits the host sandbox and can fail
+# before any package source is inspected.  The caller has already selected the
+# repository and controls the working tree, so keep the command explicit and
+# consistent with the build invocations below.
+subprocess.run(["swift", "package", "--disable-sandbox", "dump-package"], cwd=root, check=True, stdout=subprocess.DEVNULL)
 PY
 
 # English: Build each Foundation-first target when the host platform supports it; UIKit-only transitive products are reported as blockers.
@@ -115,7 +119,7 @@ for scope in "${scopes[@]}"; do
             package_blocked=1
             continue
         fi
-        if ! swift build --target "$target" >/tmp/ptools-application-infrastructure-"$target".log 2>&1; then
+        if ! swift build --disable-sandbox --target "$target" >/tmp/ptools-application-infrastructure-"$target".log 2>&1; then
             if grep -q "unable to resolve module dependency: 'UIKit'" /tmp/ptools-application-infrastructure-"$target".log; then
                 echo "BLOCKED: $target requires an iOS host (UIKit is unavailable on macOS)"
                 package_blocked=1
@@ -129,7 +133,7 @@ done
 
 if [[ "$requested_scope" == "all" ]]; then
     test_log=/tmp/ptools-application-infrastructure-tests.log
-    if ! swift test --filter PToolsApplicationInfrastructureTests >"$test_log" 2>&1; then
+    if ! swift test --disable-sandbox --filter PToolsApplicationInfrastructureTests >"$test_log" 2>&1; then
         if grep -q "unable to resolve module dependency: 'UIKit'" "$test_log"; then
             echo "BLOCKED: PToolsApplicationInfrastructureTests requires an iOS host (UIKit is unavailable on macOS)"
             package_blocked=1

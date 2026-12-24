@@ -789,6 +789,23 @@ final class PTModelCoreTests: XCTestCase {
         XCTAssertEqual(resolved, "nested")
     }
 
+    func testMalformedJSONPathLiteralIsNotSilentlyRoot() throws {
+        let malformed: PTJSONPath = "$.items[not-an-index]"
+        XCTAssertFalse(malformed.isValid)
+        XCTAssertEqual(malformed.description, "$.items[not-an-index]")
+
+        let value = PTJSONValue.object(["items": .array([.string("value")])])
+        XCTAssertThrowsError(try value.value(at: malformed)) { error in
+            XCTAssertEqual(error as? PTModelError,
+                           .invalidJSONPath("$.items[not-an-index]"))
+        }
+
+        let encoded = try JSONEncoder().encode(malformed)
+        let decoded = try JSONDecoder().decode(PTJSONPath.self, from: encoded)
+        XCTAssertFalse(decoded.isValid)
+        XCTAssertThrowsError(try value.requiredValue(at: decoded))
+    }
+
     func testStaticSchemaDirectBytePath() throws {
         let model = StaticEnvelope(id: 7, note: nil)
         let encoder = PTModelEncoder(canonical: true)

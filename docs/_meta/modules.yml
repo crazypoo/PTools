@@ -2055,6 +2055,39 @@
   aliases:
     - "ptools-model-uikit-2"
 -
+  id: "ptools-network-core"
+  name: "PToolsNetworkCore"
+  swiftpm_product: "PToolsNetworkCore"
+  cocoapods_subspec: ""
+  source: "PooToolsSource/PToolsNetworkCore"
+  category: "network-foundation"
+  status: "stable"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-network-core"
+  aliases: []
+-
+  id: "ptools-network-legacy-adapters"
+  name: "PToolsNetworkLegacyAdapters"
+  swiftpm_product: "PToolsNetworkLegacyAdapters"
+  cocoapods_subspec: ""
+  source: "PooToolsSource/NetWork"
+  category: "network-compatibility"
+  status: "stable"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies:
+    - "PToolsNetworkModelCore"
+    - "PToolsModelLegacySmartCodable"
+    - "PToolsModelLegacyKakaJSON"
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-network-legacy-adapters"
+  aliases: []
+-
   id: "ptools-network-model-core"
   name: "PToolsNetworkModelCore"
   swiftpm_product: "PToolsNetworkModelCore"
@@ -2211,6 +2244,21 @@
   owner: "PTools maintainers"
   docs: true
   canonical_slug: "ptools-route-core"
+  aliases: []
+-
+  id: "ptools-security-core"
+  name: "PToolsSecurityCore"
+  swiftpm_product: "PToolsSecurityCore"
+  cocoapods_subspec: ""
+  source: "PooToolsSource/PToolsSecurityCore"
+  category: "security-foundation"
+  status: "stable"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-security-core"
   aliases: []
 -
   id: "ptools-simulation"

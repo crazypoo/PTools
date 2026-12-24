@@ -76,6 +76,7 @@ public enum PTStaticJSONWriter {
     private static func placing(_ replacement: PTJSONValue,
                                 at path: PTJSONPath,
                                 in object: [String: PTJSONValue]) throws -> [String: PTJSONValue] {
+        guard path.isValid else { throw PTModelError.invalidJSONPath(path.description) }
         guard let first = path.components.first else {
             guard case .object(let replacementObject) = replacement else {
                 throw PTModelError.rootIsNotObject
@@ -100,6 +101,7 @@ public enum PTStaticJSONWriter {
     private static func placeIntoValue(_ replacement: PTJSONValue,
                                        at path: PTJSONPath,
                                        in value: PTJSONValue) throws -> PTJSONValue {
+        guard path.isValid else { throw PTModelError.invalidJSONPath(path.description) }
         guard let first = path.components.first else { return replacement }
         let tail = PTJSONPath(Array(path.components.dropFirst()))
         switch (first, value) {

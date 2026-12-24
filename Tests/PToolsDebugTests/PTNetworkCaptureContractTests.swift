@@ -28,6 +28,19 @@ final class PTNetworkCaptureContractTests: XCTestCase {
         XCTAssertFalse(String(data: redacted.request.body.previewData ?? Data(), encoding: .utf8)?.contains("secret") == true)
     }
 
+    func testRedactionRemovesCredentialsFromURLUserInfoAndTextBodies() {
+        let policy = PTNetworkPrivacyPolicy.default
+        let url = URL(string: "https://user:password@example.com/path?email=jax@example.com#token-secret")!
+        let redactedURL = policy.redact(url)
+        XCTAssertFalse(redactedURL.absoluteString.contains("password"))
+        XCTAssertFalse(redactedURL.absoluteString.contains("token-secret"))
+
+        let body = policy.redact(.complete(data: Data("token=secret&email=jax@example.com".utf8), totalBytes: 34),
+                                 mimeType: "application/x-www-form-urlencoded")
+        XCTAssertFalse(String(data: body.previewData ?? Data(), encoding: .utf8)?.contains("secret") == true)
+        XCTAssertFalse(String(data: body.previewData ?? Data(), encoding: .utf8)?.contains("jax@example.com") == true)
+    }
+
     func testStoreSequencesAndFinalizesOnce() async {
         let store = PTNetworkCaptureStore(maxRecords: 10, bodyMemoryBudget: 1024, diskBudget: 1024)
         let first = PTNetworkCaptureRecord(request: PTNetworkRequestSnapshot(url: URL(string: "https://example.com/1")!),

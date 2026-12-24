@@ -45,6 +45,8 @@ public enum PTGifParseError: Error,Sendable {
     case noProperties
     case noGifDictionary
     case noTimingInfo
+    case resourceTooLarge
+    case invalidDimensions
 }
 
 extension PTGifParseError: LocalizedError {
@@ -54,6 +56,10 @@ extension PTGifParseError: LocalizedError {
             return "Invalid file name"
         case .noImages,.noProperties, .noGifDictionary,.noTimingInfo:
             return "Invalid gif file "
+        case .resourceTooLarge:
+            return "GIF resource is too large"
+        case .invalidDimensions:
+            return "GIF dimensions are invalid"
         }
     }
 }

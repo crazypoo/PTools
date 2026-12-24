@@ -115,6 +115,12 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
 
     public init() {}
 
+    deinit {
+#if canImport(Network)
+        pathMonitor?.cancel()
+#endif
+    }
+
     public func start() {
         guard !hasStarted else { return }
         hasStarted = true
@@ -167,6 +173,14 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
 
     private func removeObserver(_ id: UUID) {
         observers[id] = nil
+#if canImport(Network)
+        if observers.isEmpty {
+            pathMonitor?.cancel()
+            pathMonitor = nil
+            monitorQueue = nil
+            hasStarted = false
+        }
+#endif
     }
 
     private func publish(_ newSnapshot: PTConnectivitySnapshot) {

@@ -26,9 +26,13 @@ done
 onepass="report/spm/onepass"
 mkdir -p "$onepass"
 version="$(tr -d '[:space:]' < VERSION)"
+source_inputs_digest="$(shasum -a 256 VERSION Package.swift Package.resolved Podfile Podfile.lock 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+dirty_state="$(git status --short)"
 {
   echo "version=$version"
   echo "sha=$(git rev-parse HEAD 2>/dev/null || printf working-tree)"
+  echo "source_inputs_digest=$source_inputs_digest"
+  if [[ -n "$dirty_state" ]]; then echo "working_tree=DIRTY"; else echo "working_tree=CLEAN"; fi
   if command -v xcodebuild >/dev/null 2>&1; then
     xcodebuild -version | sed 's/^/xcode=/'
   else
@@ -44,8 +48,46 @@ version="$(tr -d '[:space:]' < VERSION)"
 } > "$onepass/environment.txt"
 
 set +e
-pt6_swift_package dump-package > "$onepass/manifest.json"
+manifest_tmp="$(mktemp "${TMPDIR:-/tmp}/pt6-onepass-manifest.XXXXXX")"
+rm -f "$onepass/manifest.json"
+pt6_swift_package dump-package > "$manifest_tmp"
 manifest_rc=$?
+if [[ "$manifest_rc" -eq 0 ]]; then
+  mv "$manifest_tmp" "$onepass/manifest.json"
+  python3 - "$onepass/manifest.json" "$onepass/manifest.provenance.json" <<'PY'
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+manifest, output = map(Path, sys.argv[1:])
+def run(*args):
+    result = subprocess.run(args, capture_output=True, text=True, check=False)
+    return result.stdout.strip()
+def digest():
+    value = hashlib.sha256()
+    for relative in ("VERSION", "Package.swift", "Package.resolved", "Podfile", "Podfile.lock"):
+        value.update(relative.encode())
+        value.update(b"\0")
+        path = Path(relative)
+        if path.is_file(): value.update(path.read_bytes())
+    return value.hexdigest()
+payload = {
+    "schemaVersion": 1,
+    "generator": "swift package dump-package",
+    "sourceRevision": run("git", "rev-parse", "HEAD") or "working-tree",
+    "sourceInputsDigest": digest(),
+    "workingTree": "DIRTY" if run("git", "status", "--short") else "CLEAN",
+    "manifestSHA256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+    "productCount": len(json.loads(manifest.read_text()).get("products", [])),
+    "targetCount": len(json.loads(manifest.read_text()).get("targets", [])),
+}
+output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+PY
+else
+  rm -f "$manifest_tmp"
+fi
 pt6_swift_package describe --type json > "$onepass/package-description.json"
 describe_rc=$?
 python3 Scripts/CI/audit_spm_target_graph.py --strict
@@ -81,6 +123,11 @@ merge_rc=$?
 
 cat > "$onepass/summary.md" <<EOF
 # SwiftPM one-pass audit $version
+
+- source revision: $(git rev-parse HEAD 2>/dev/null || printf working-tree)
+- source inputs digest: $source_inputs_digest
+- working tree: $(if [[ -n "$dirty_state" ]]; then printf DIRTY; else printf CLEAN; fi)
+- live manifest provenance: $onepass/manifest.provenance.json
 
 - manifest: $manifest_rc
 - package description: $describe_rc

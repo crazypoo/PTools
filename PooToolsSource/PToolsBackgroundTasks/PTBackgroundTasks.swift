@@ -58,6 +58,19 @@ public enum PTBackgroundTaskState: String, Codable, Sendable, Hashable {
     case expired
 }
 
+private final class PTBackgroundTaskCompletionGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var didComplete = false
+
+    func claim() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !didComplete else { return false }
+        didComplete = true
+        return true
+    }
+}
+
 public struct PTBackgroundTaskDiagnosticsSnapshot: Codable, Sendable, Equatable {
     public let registration: PTBackgroundTaskRegistration
     public let state: PTBackgroundTaskState
@@ -165,8 +178,10 @@ public final class PTBackgroundTasks {
         if let registration = diagnosticsByIdentifier[identifier]?.registration {
             record(registration, state: .launched)
         }
+        let completionGate = PTBackgroundTaskCompletionGate()
         let work = Task { @MainActor in
             let success = await operation()
+            guard completionGate.claim() else { return }
             guard !Task.isCancelled else {
                 if let registration = self.diagnosticsByIdentifier[identifier]?.registration {
                     self.record(registration, state: .expired, result: false)
@@ -181,9 +196,15 @@ public final class PTBackgroundTasks {
         }
         task.expirationHandler = { [weak self] in
             work.cancel()
+            guard completionGate.claim() else { return }
             Task { @MainActor in
-                guard let registration = self?.diagnosticsByIdentifier[identifier]?.registration else { return }
-                self?.record(registration, state: .expired, result: false)
+                guard let self,
+                      let registration = self.diagnosticsByIdentifier[identifier]?.registration else {
+                    task.setTaskCompleted(success: false)
+                    return
+                }
+                self.record(registration, state: .expired, result: false)
+                task.setTaskCompleted(success: false)
             }
         }
     }
