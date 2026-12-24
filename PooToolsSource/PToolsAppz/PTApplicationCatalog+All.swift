@@ -34,7 +34,7 @@ public extension PTApplicationCatalog {
         PTApplicationDescriptor(
             identifier: "app-store",
             scheme: "itms-apps:",
-            fallbackURL: "https:",
+            fallbackURL: "https://www.apple.com/app-store/",
             appStoreID: nil
         ),
         PTApplicationDescriptor(

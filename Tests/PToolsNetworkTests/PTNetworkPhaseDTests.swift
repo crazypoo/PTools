@@ -19,6 +19,51 @@ final class PTNetworkPhaseDTests: XCTestCase {
         XCTAssertEqual(count, 1)
     }
 
+    func testInjectedTransportUsesExplicit304PolicyAndTypedHTTPFailures() async throws {
+        let request = PTNetworkRequest(url: try XCTUnwrap(URL(string: "https://example.com/cache")))
+        let cached = PTNetworkExecutor(network: Network(),
+                                       transport: PTPhaseDTransport(statusCode: 304,
+                                                                    payload: Data("cached".utf8)))
+        let response = try await cached.execute(request)
+        XCTAssertEqual(response.statusCode, 304)
+        XCTAssertEqual(response.data, Data("cached".utf8))
+
+        let unavailable = PTNetworkExecutor(network: Network(),
+                                            transport: PTPhaseDTransport(statusCode: 503,
+                                                                         payload: Data("busy".utf8)))
+        do {
+            _ = try await unavailable.execute(request)
+            XCTFail("A non-success status must not be returned as a successful response")
+        } catch let error as PTNetworkError {
+            guard case .httpStatus(let code, let body) = error else {
+                return XCTFail("Unexpected typed network error: \(error)")
+            }
+            XCTAssertEqual(code, 503)
+            XCTAssertEqual(body, Data("busy".utf8))
+        }
+    }
+
+    func testRetryPolicyBoundsMalformedDurationsAndLargeAttempts() {
+        let policy = PTRetryPolicy(maxAttempts: Int.max,
+                                   baseDelay: .infinity,
+                                   maxDelay: .nan,
+                                   jitterRatio: .infinity)
+        let delay = policy.delay(for: Int.max,
+                                 retryAfter: .infinity,
+                                 isExpensive: false)
+        XCTAssertTrue(delay.isFinite)
+        XCTAssertGreaterThanOrEqual(delay, 0)
+        XCTAssertLessThanOrEqual(delay, PTRetryPolicy.maximumSupportedDelay)
+        XCTAssertEqual(PTRetryPolicy.milliseconds(from: .infinity), 0)
+    }
+
+    func testTransportErrorMappingPreservesCancellationTimeoutAndStatus() {
+        XCTAssertEqual(PTNetworkError.typed(from: PTNetworkTransportError.cancelled), .cancelled)
+        XCTAssertEqual(PTNetworkError.typed(from: PTNetworkTransportError.timedOut), .timeout)
+        XCTAssertEqual(PTNetworkError.typed(from: PTNetworkTransportError.httpStatus(code: 429, body: nil)),
+                       .httpStatus(code: 429, body: nil))
+    }
+
     func testPublicRequestIdentityIsStableAndProtectsCredentials() throws {
         var first = URLRequest(url: try XCTUnwrap(URL(string: "https://example.com/items")))
         first.httpMethod = "post"
@@ -46,6 +91,31 @@ final class PTNetworkPhaseDTests: XCTestCase {
                                                    ignoringHeaders: ["X-Request-Nonce"]))
     }
 
+    func testIdentityControlsCannotIgnoreProtectedHeadersAndCanonicalLogsAreRedacted() throws {
+        var request = URLRequest(url: try XCTUnwrap(URL(string: "https://example.com/items?private=1")))
+        request.httpMethod = "POST"
+        request.httpBody = Data(#"{"secret":"payload"}"#.utf8)
+        request.setValue("account-a", forHTTPHeaderField: "token")
+        request.setValue("en", forHTTPHeaderField: "language")
+        request.setValue("nonce-a", forHTTPHeaderField: "X-Request-Nonce")
+
+        let first = PTNetworkRequestIdentity(request: request,
+                                             responseTypeName: "Fixture",
+                                             ignoringHeaders: ["X-Request-Nonce", "token", "language"])
+        var secondRequest = request
+        secondRequest.setValue("account-b", forHTTPHeaderField: "token")
+        secondRequest.setValue("zh", forHTTPHeaderField: "language")
+        let second = PTNetworkRequestIdentity(request: secondRequest,
+                                              responseTypeName: "Fixture",
+                                              ignoringHeaders: ["X-Request-Nonce", "token", "language"])
+
+        XCTAssertNotEqual(first, second)
+        XCTAssertFalse(first.canonicalRepresentation.contains("account-a"))
+        XCTAssertFalse(first.canonicalRepresentation.contains("payload"))
+        XCTAssertFalse(first.canonicalRepresentation.contains("private=1"))
+        XCTAssertEqual(first.digest.count, 64)
+    }
+
     func testExactAndCoreJSONBridgesRemainExplicit() throws {
         let data = Data(#"{"value":9007199254740993,"fraction":1.25}"#.utf8)
         let exact = try PTNetworkJSONValueBridge.decodeExact(data)
@@ -60,13 +130,20 @@ final class PTNetworkPhaseDTests: XCTestCase {
 
 private actor PTPhaseDTransport: PTNetworkTransport {
     private(set) var requestCount = 0
+    private let statusCode: Int
+    private let payload: Data
+
+    init(statusCode: Int = 200, payload: Data = Data("headless".utf8)) {
+        self.statusCode = statusCode
+        self.payload = payload
+    }
 
     func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse {
         requestCount += 1
         return PTNetworkTransportResponse(request: request,
                                           url: request.url,
-                                          statusCode: 200,
+                                          statusCode: statusCode,
                                           headers: ["Content-Type": "text/plain"],
-                                          data: Data("headless".utf8))
+                                          data: payload)
     }
 }

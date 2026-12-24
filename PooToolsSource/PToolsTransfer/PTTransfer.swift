@@ -285,9 +285,12 @@ public actor PTTransferQueue: PTTransferService {
                 }
                 attempt += 1
                 guard attempt < request.retryPolicy.maxAttempts else { throw error }
-                let multiplier = pow(2, Double(attempt - 1))
+                let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+                let multiplier = pow(2, Double(exponent))
                 let base = seconds(request.retryPolicy.baseDelay) * multiplier
-                let delay = min(base, seconds(request.retryPolicy.maxDelay))
+                let delay = min(max(0, base.isFinite ? base : seconds(request.retryPolicy.maxDelay)),
+                                seconds(request.retryPolicy.maxDelay),
+                                PTTransferRetryPolicy.maximumSupportedDelay)
                 try await Task.sleep(for: .seconds(delay))
             }
         }

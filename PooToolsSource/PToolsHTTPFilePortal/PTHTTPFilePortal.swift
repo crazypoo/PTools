@@ -136,8 +136,14 @@ public actor PTHTTPFilePortal {
 
     private func indexResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
         guard authorized(request, allowQueryBootstrap: true) else { return .error(.unauthorized) }
-        var headers = PTHTTPHeaders(["Content-Type": "text/html; charset=utf-8"])
-        if let token = request.query["token"], isValidSessionToken(token) {
+        var headers = PTHTTPHeaders([
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store, max-age=0",
+            "Pragma": "no-cache",
+            "Referrer-Policy": "no-referrer",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+        ])
+        if let token = bootstrapCookieToken(from: request) {
             headers = headers.setting("PToolsPortalToken=\(token); Path=/; HttpOnly; SameSite=Strict", for: "Set-Cookie")
         }
         return PTHTTPResponse(status: .ok, headers: headers,
@@ -360,6 +366,20 @@ public actor PTHTTPFilePortal {
                                             now: Date())
     }
 
+    // Query bootstrap is only a one-request hand-off for a configured session.
+    // A loopback portal without authentication must never turn an arbitrary query
+    // value into a persistent browser credential.
+    private func bootstrapCookieToken(from request: PTHTTPRequest) -> String? {
+        guard let configuredToken = configuration.sessionToken,
+              let queryToken = request.query["token"],
+              isValidSessionToken(configuredToken),
+              isValidSessionToken(queryToken),
+              constantTimeEqual(queryToken, configuredToken) else {
+            return nil
+        }
+        return queryToken
+    }
+
     private func constantTimeEqual(_ lhs: String, _ rhs: String) -> Bool {
         PTHTTPFilePortalTokenPolicy.constantTimeEqual(lhs, rhs)
     }
@@ -384,16 +404,33 @@ public actor PTHTTPFilePortal {
 
     private static func indexHTML(uploadEnabled: Bool) -> String {
         let uploadControls = uploadEnabled
-            ? #"<input id=file type=file><button onclick=upload()>Upload</button>"#
+            ? #"<input id="file" type="file"><button id="uploadButton" type="button">Upload</button>"#
             : "<p>Uploads are disabled for this portal.</p>"
         let uploadScript = uploadEnabled
-            ? #"async function upload(){let f=file.files[0];if(!f)return;await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});refresh()}"#
+            ? #"document.getElementById('uploadButton').addEventListener('click', upload); async function upload(){const input=document.getElementById('file');const file=input && input.files ? input.files[0] : null;if(!file)return;const response=await fetch('/api/upload?name='+encodeURIComponent(file.name),{method:'POST',body:file,cache:'no-store'});if(!response.ok)throw new Error('Upload failed');await refresh();input.value=''}"#
             : ""
         return """
         <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTools File Portal</title>
         <style>body{font:16px -apple-system;margin:24px}button{padding:8px 12px}li{margin:10px 0}</style></head><body>
-        <h1>PTools File Portal</h1>\(uploadControls)<ul id=list></ul>
-        <script>async function refresh(){let r=await fetch('/api/files');let a=await r.json();list.innerHTML=a.map(x=>'<li><a href="/download/'+encodeURIComponent(x.path)+'">'+x.name+'</a> ('+x.byteCount+')</li>').join()}\(uploadScript)refresh()</script>
+        <h1>PTools File Portal</h1>\(uploadControls)<ul id="list"></ul>
+        <script>
+        const fileList=document.getElementById('list');
+        function renderFiles(items){
+          fileList.replaceChildren();
+          for(const item of (Array.isArray(items) ? items : [])){
+            const row=document.createElement('li');
+            const link=document.createElement('a');
+            link.href='/download/'+encodeURIComponent(String(item.path ?? ''));
+            link.textContent=String(item.name ?? '');
+            row.append(link, document.createTextNode(' ('+String(item.byteCount ?? 0)+')'));
+            fileList.append(row);
+          }
+        }
+        async function refresh(){const response=await fetch('/api/files',{cache:'no-store'});if(!response.ok)throw new Error('Unable to list files');renderFiles(await response.json())}
+        \(uploadScript)
+        if(window.history && window.history.replaceState){window.history.replaceState(null,document.title,window.location.pathname)}
+        refresh().catch(error=>{fileList.textContent=error.message})
+        </script>
         </body></html>
         """
     }
@@ -413,6 +450,12 @@ internal enum PTHTTPFilePortalTokenPolicy {
         let byteCount = token.utf8.count
         guard byteCount >= minimumByteCount,
               byteCount <= maximumByteCount,
+              token.unicodeScalars.allSatisfy({ scalar in
+                  (scalar.value >= 0x30 && scalar.value <= 0x39) ||
+                  (scalar.value >= 0x41 && scalar.value <= 0x5A) ||
+                  (scalar.value >= 0x61 && scalar.value <= 0x7A) ||
+                  scalar.value == 0x2D || scalar.value == 0x5F
+              }),
               let expiresAt,
               expiresAt > now,
               expiresAt <= now.addingTimeInterval(maximumLifetime) else {

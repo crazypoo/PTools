@@ -1306,7 +1306,7 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
     private var fullNameButtonHeightConstraint: Constraint?
     private var columnWidths: [CGFloat] = []
     private var calculatedRowHeight: CGFloat = 44
-    private var metricsKey: String?
+    private var metricsKey: PTTreePickerMetricsKey?
     private var isPickerReady = false
     private var isReloadingForMetrics = false
     
@@ -1514,56 +1514,57 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         guard !currentColumns.isEmpty else {
             columnWidths = []
             calculatedRowHeight = max(1, pickerStyle.pickerRowHeight)
-            metricsKey = "empty"
+            metricsKey = nil
             return
         }
-        let width = pickerView.bounds.width > 0 ? pickerView.bounds.width : bounds.width
-        let visibleHeight = pickerView.bounds.height
+        let candidateWidth = pickerView.bounds.width > 0 ? pickerView.bounds.width : bounds.width
+        let width = candidateWidth.isFinite ? max(0, candidateWidth) : 0
+        let visibleHeight = pickerView.bounds.height.isFinite ? max(0, pickerView.bounds.height) : 0
         let font = pickerStyle.pickerTextFont
+        let safeSampleLimit = min(max(1, pickerStyle.treePickerMetricSampleLimit), 64)
         let sampledTexts = currentColumns.enumerated().map { component, column in
             sampledTexts(in: column, component: component)
         }
         let textKey = sampledTexts.flatMap { $0 }.joined(separator: "\u{1F}|")
-        let key = [
-            String(Int(width * 100)),
-            String(Int(visibleHeight * 100)),
-            String(Int(font.pointSize * 100)),
-            font.fontName,
-            String(Int(pickerStyle.pickerRowHeight * 100)),
-            pickerStyle.treePickerTextOverflowPolicy.rawValue,
-            String(pickerStyle.treePickerMaximumLines),
-            String(Int(pickerStyle.treePickerMinimumColumnWidth * 100)),
-            String(Int(pickerStyle.treePickerColumnSpacing * 100)),
-            String(Int(pickerStyle.treePickerHorizontalInset * 100)),
-            String(Int(pickerStyle.treePickerTextHorizontalPadding * 100)),
-            String(Int(pickerStyle.treePickerTextVerticalPadding * 100)),
-            String(pickerStyle.treePickerMetricSampleLimit),
-            String(Int(pickerStyle.treePickerMaximumRowHeight * 100)),
-            traitCollection.preferredContentSizeCategory.rawValue,
-            effectiveUserInterfaceLayoutDirection == .rightToLeft ? "rtl" : "ltr",
-            textKey
-        ].joined(separator: "|")
+        let key = PTTreePickerMetricsKey(
+            width: PTTreePickerMetricsKey.quantized(width),
+            visibleHeight: PTTreePickerMetricsKey.quantized(visibleHeight),
+            fontPointSize: PTTreePickerMetricsKey.quantized(font.pointSize),
+            rowHeight: PTTreePickerMetricsKey.quantized(pickerStyle.pickerRowHeight),
+            minimumColumnWidth: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerMinimumColumnWidth),
+            columnSpacing: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerColumnSpacing),
+            horizontalInset: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerHorizontalInset),
+            textHorizontalPadding: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerTextHorizontalPadding),
+            textVerticalPadding: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerTextVerticalPadding),
+            maximumRowHeight: PTTreePickerMetricsKey.quantized(pickerStyle.treePickerMaximumRowHeight),
+            fontName: font.fontName,
+            overflowPolicy: pickerStyle.treePickerTextOverflowPolicy.rawValue,
+            maximumLines: pickerStyle.treePickerMaximumLines,
+            sampleLimit: safeSampleLimit,
+            contentSizeCategory: traitCollection.preferredContentSizeCategory.rawValue,
+            layoutDirection: effectiveUserInterfaceLayoutDirection == .rightToLeft ? "rtl" : "ltr",
+            textKey: textKey)
         guard metricsKey != key else { return }
 
-        let safeCount = max(1, currentColumns.count)
-        let fallbackWidth = max(1, width / CGFloat(safeCount))
         let preferredWidths = sampledTexts.map {
             PTTreePickerTextMetrics.preferredWidth(for: $0,
                                                    font: font,
                                                    horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
-                                                   sampleLimit: pickerStyle.treePickerMetricSampleLimit)
+                                                   sampleLimit: safeSampleLimit)
         }
         let horizontalInset = pickerStyle.treePickerHorizontalInset.isFinite
             ? max(0, pickerStyle.treePickerHorizontalInset)
             : 0
         let usableWidth = max(0, width - horizontalInset * 2)
-        let allocationWidth = usableWidth > 0 ? usableWidth : max(0, fallbackWidth * CGFloat(safeCount))
         let allocated = PTTreePickerColumnAllocator.allocate(
             preferredWidths: preferredWidths,
-            availableWidth: allocationWidth,
+            availableWidth: usableWidth,
             minimumWidth: pickerStyle.treePickerMinimumColumnWidth,
             spacing: pickerStyle.treePickerColumnSpacing)
-        columnWidths = allocated.map { max(1, $0) }
+        // Keep the allocator's zero-width result intact.  Inflating every zero
+        // column to one point here can exceed the available budget when the
+        // picker has no measurable width yet.
+        columnWidths = allocated.map { $0.isFinite ? max(0, $0) : 0 }
 
         var maximumHeight = max(1, pickerStyle.pickerRowHeight)
         for (index, texts) in sampledTexts.enumerated() where columnWidths.indices.contains(index) {
@@ -1576,51 +1577,63 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
                                 maximumLines: pickerStyle.treePickerMaximumLines,
                                 horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
                                 verticalPadding: pickerStyle.treePickerTextVerticalPadding,
-                                sampleLimit: pickerStyle.treePickerMetricSampleLimit))
+                                sampleLimit: safeSampleLimit))
         }
+        let baseRowHeight = pickerStyle.pickerRowHeight.isFinite
+            ? max(1, pickerStyle.pickerRowHeight)
+            : 1
         let maximumConfiguredHeight = pickerStyle.treePickerMaximumRowHeight.isFinite
-            ? max(pickerStyle.pickerRowHeight, pickerStyle.treePickerMaximumRowHeight)
+            ? max(baseRowHeight, pickerStyle.treePickerMaximumRowHeight)
             : maximumHeight
-        let visibleHeightLimit = visibleHeight > 0 ? visibleHeight : CGFloat.greatestFiniteMagnitude
-        calculatedRowHeight = min(maximumHeight, maximumConfiguredHeight, visibleHeightLimit)
+        let visibleHeightLimit = visibleHeight > 0 ? max(baseRowHeight, visibleHeight) : CGFloat.greatestFiniteMagnitude
+        calculatedRowHeight = max(baseRowHeight, min(maximumHeight, maximumConfiguredHeight, visibleHeightLimit))
         metricsKey = key
     }
 
     private func sampledTexts(in column: [PTTreePickerModel], component: Int) -> [String] {
         guard !column.isEmpty else { return [] }
         let limit = max(1, pickerStyle.treePickerMetricSampleLimit)
-        var indices = Set<Int>()
-        indices.insert(0)
-        indices.insert(column.count - 1)
+        var prioritized: [Int] = []
+        func appendUnique(_ index: Int) {
+            guard !prioritized.contains(index) else { return }
+            prioritized.append(index)
+        }
         if selectedRows.indices.contains(component),
            column.indices.contains(selectedRows[component]) {
-            indices.insert(selectedRows[component])
+            appendUnique(selectedRows[component])
         }
-        for index in column.indices.prefix(limit) {
-            indices.insert(index)
-            if indices.count >= limit { break }
+        appendUnique(0)
+        appendUnique(column.count - 1)
+        let targetCount = min(max(limit, prioritized.count), 64)
+        for index in column.indices where prioritized.count < targetCount {
+            appendUnique(index)
         }
-        return indices.sorted().prefix(limit).map { column[$0].pickerDisplayText }
+        return prioritized.map { column[$0].pickerDisplayText }
     }
 
     private func updateFullNameAccessory() {
         guard isPickerReady else { return }
         ensureLayoutMetrics()
         guard pickerStyle.treePickerTextOverflowPolicy == .wrapThenExpand,
-              let leaf = currentResults.last?.value,
-              !leaf.isEmpty,
-              let width = columnWidths.last else {
+              !currentResults.isEmpty,
+              !columnWidths.isEmpty else {
             fullNameButton.isHidden = true
             fullNameButtonHeightConstraint?.update(offset: 0)
             return
         }
-        let needsExpansion = PTTreePickerTextMetrics.requiresExpansion(
-            text: leaf,
-            font: pickerStyle.pickerTextFont,
-            width: width,
-            maximumLines: pickerStyle.treePickerMaximumLines,
-            horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
-            verticalPadding: pickerStyle.treePickerTextVerticalPadding)
+        // A long parent component can be truncated even when the leaf fits.
+        // Check the complete selected path against each allocated column.
+        let needsExpansion = currentResults.enumerated().contains { index, result in
+            guard !result.value.isEmpty, columnWidths.indices.contains(index) else { return false }
+            return PTTreePickerTextMetrics.requiresExpansion(
+                text: result.value,
+                font: pickerStyle.pickerTextFont,
+                width: columnWidths[index],
+                maximumLines: pickerStyle.treePickerMaximumLines,
+                horizontalPadding: pickerStyle.treePickerTextHorizontalPadding,
+                verticalPadding: pickerStyle.treePickerTextVerticalPadding,
+                availableHeight: calculatedRowHeight)
+        }
         fullNameButton.isHidden = !needsExpansion
         fullNameButton.setTitle(needsExpansion ? pickerStyle.treePickerFullNameButtonTitle : nil, for: .normal)
         fullNameButtonHeightConstraint?.update(offset: needsExpansion ? 36 : 0)
@@ -1674,7 +1687,8 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
     public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
         ensureLayoutMetrics()
         guard columnWidths.indices.contains(component) else {
-            return max(1, pickerView.bounds.width / CGFloat(max(1, currentColumns.count)))
+            let width = pickerView.bounds.width.isFinite ? max(0, pickerView.bounds.width) : 0
+            return width / CGFloat(max(1, currentColumns.count))
         }
         return columnWidths[component]
     }

@@ -1,0 +1,22 @@
+{
+  "schema": "PT601-V2-Phase-D-Fixture/1",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "fixtures": [
+    { "id": "PT601-V2-048", "kind": "network-status-policy", "source": "PooToolsSource/NetWork/PTNetworkArchitecture.swift", "expected": "Injected transport has explicit 304 acceptance and typed transport failures" },
+    { "id": "PT601-V2-049", "kind": "retry-delay-bounds", "source": "PooToolsSource/NetWork/NetworkTypes.swift", "expected": "Retry-After, exponential backoff and millisecond conversion remain finite and bounded" },
+    { "id": "PT601-V2-050", "kind": "request-pipeline-boundary", "source": "PooToolsSource/NetWork/NetworkTypes.swift", "expected": "Deduplication and request generations isolate subscribers and stale responses" },
+    { "id": "PT601-V2-051", "kind": "http-sse-budget", "source": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift", "expected": "HTTP parser and SSE paths enforce budgets, cancellation and client accounting" },
+    { "id": "PT601-V2-052", "kind": "webkit-owner", "source": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift", "expected": "Bridge registration, origin checks, invalidation and caller cancellation are bounded" },
+    { "id": "PT601-V2-053", "kind": "realtime-epoch", "source": "PooToolsSource/SocketKit/PTWebSocketClient.swift", "expected": "Socket and realtime reconnect work is generation-scoped and finite" },
+    { "id": "PT601-V2-054", "kind": "transfer-lifecycle", "source": "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift", "expected": "Transfer retry and file handles are bounded and cancellable" },
+    { "id": "PT601-V2-055", "kind": "model-numeric-boundary", "source": "PooToolsSource/PToolsModelCore/PTJSONValue.swift", "expected": "Exact number lexemes do not expose infinity to Foundation or UIKit codecs" },
+    { "id": "PT601-V2-056", "kind": "model-adapters", "source": "PooToolsSource/PToolsModelCombine/PTModelCombine.swift", "expected": "Macros and Combine/Observation remain optional adapters over native Codable core" },
+    { "id": "PT601-V2-057", "kind": "storage-database-transaction", "source": "PooToolsSource/PToolsStorage/PTStorage.swift", "expected": "Storage migrations chain atomically with schema marker rollback" },
+    { "id": "PT601-V2-058", "kind": "auth-keychain-boundary", "source": "PooToolsSource/PToolsAuth/PTAuth.swift", "expected": "Keychain credentials and auth refresh use scoped actor ownership" },
+    { "id": "PT601-V2-059", "kind": "router-canonical-owner", "source": "PooToolsSource/Router/PTRouterManager.swift", "expected": "Repeated route registration is idempotent and services remain actor-owned" },
+    { "id": "PT601-V2-060", "kind": "permission-single-flight", "source": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift", "expected": "Permission status single-flight is instance scoped and released after completion" },
+    { "id": "PT601-V2-061", "kind": "application-link-allowlist", "source": "PooToolsSource/PToolsAppz/PTApplicationLink.swift", "expected": "Catalog fallback URLs are restricted to HTTP(S) and validated before opening" },
+    { "id": "PT601-V2-062", "kind": "config-sync-background-observability", "source": "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift", "expected": "Remote config, sync and background/observability boundaries are cancellation-safe" }
+  ]
+}

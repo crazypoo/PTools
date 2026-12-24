@@ -80,6 +80,8 @@ public actor PTNetworkRequestLifecycle {
 }
 
 public struct PTNetworkTransportRequest: Sendable, Hashable {
+    public static let maximumSupportedTimeout: TimeInterval = 7 * 24 * 60 * 60
+
     public let url: URL
     public let method: String
     public let headers: [String: String]
@@ -95,7 +97,7 @@ public struct PTNetworkTransportRequest: Sendable, Hashable {
         self.method = method.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         self.headers = headers
         self.body = body
-        self.timeout = max(0, timeout)
+        self.timeout = timeout.isFinite ? min(max(0, timeout), Self.maximumSupportedTimeout) : 0
     }
 
     fileprivate func urlRequest() throws -> URLRequest {
@@ -183,8 +185,11 @@ public actor PTURLSessionNetworkTransport: PTNetworkTransport {
 }
 
 public extension PTNetworkTransportResponse {
-    func validatedStatus() throws -> Self {
-        guard (200..<300).contains(statusCode) || statusCode == 304 else {
+    /// Validates the shared transport status policy. `304 Not Modified` is
+    /// accepted by default because the legacy Network facade treats it as a
+    /// cache-valid response; headless callers may opt out explicitly.
+    func validatedStatus(allowNotModified: Bool = true) throws -> Self {
+        guard (200..<300).contains(statusCode) || (allowNotModified && statusCode == 304) else {
             throw PTNetworkTransportError.httpStatus(code: statusCode, body: data)
         }
         return self

@@ -23,6 +23,22 @@ public typealias PlatformImageView = UIImageView
 
 public typealias PTGifLevelOfIntegrity = Float
 
+#if !os(macOS)
+@MainActor
+private final class PTGifDisplayLinkProxy: NSObject {
+    weak var manager: PTGifManager?
+
+    init(manager: PTGifManager) {
+        self.manager = manager
+        super.init()
+    }
+
+    @objc func tick() {
+        manager?.updateImageView()
+    }
+}
+#endif
+
 public extension PTGifLevelOfIntegrity {
 #if os(macOS)
     public static let highestNoFrameSkipping: PTGifLevelOfIntegrity = 1
@@ -107,17 +123,34 @@ open class PTGifManager {
                                        _ flagsIn: CVOptionFlags,
                                        _ flagsOut: UnsafeMutablePointer<CVOptionFlags>,
                                        _ displayLinkContext: UnsafeMutableRawPointer?) -> CVReturn {
-            unsafeBitCast(displayLinkContext!, to: SwiftyGifManager.self).updateImageView()
+            guard let displayLinkContext else { return kCVReturnError }
+            let manager = Unmanaged<PTGifManager>.fromOpaque(displayLinkContext).takeUnretainedValue()
+            Task { @MainActor in
+                manager.updateImageView()
+            }
             return kCVReturnSuccess
         }
 
-        CVDisplayLinkCreateWithActiveCGDisplays(&timer)
-        CVDisplayLinkSetOutputCallback(timer!, displayLinkOutputCallback, UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque()))
-        CVDisplayLinkStart(timer!)
+        var createdTimer: CVDisplayLink?
+        guard CVDisplayLinkCreateWithActiveCGDisplays(&createdTimer) == kCVReturnSuccess,
+              let createdTimer else {
+            timer = nil
+            return
+        }
+        timer = createdTimer
+        CVDisplayLinkSetOutputCallback(createdTimer,
+                                       displayLinkOutputCallback,
+                                       UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque()))
+        guard CVDisplayLinkStart(createdTimer) == kCVReturnSuccess else {
+            CVDisplayLinkStop(createdTimer)
+            timer = nil
+            return
+        }
         
         #else
         
-        timer = CADisplayLink(target: self, selector: #selector(updateImageView))
+        let proxy = PTGifDisplayLinkProxy(manager: self)
+        timer = CADisplayLink(target: proxy, selector: #selector(PTGifDisplayLinkProxy.tick))
         
         timer?.add(to: .main, forMode: mode)
         
@@ -126,7 +159,9 @@ open class PTGifManager {
     
     public func stopTimer() {
         #if os(macOS)
-        CVDisplayLinkStop(timer!)
+        if let timer {
+            CVDisplayLinkStop(timer)
+        }
         #else
         timer?.invalidate()
         #endif
@@ -197,23 +232,13 @@ open class PTGifManager {
             return
         }
         
-        #if os(macOS)
-        let queue = DispatchQueue.main
-        #else
-        let queue = DispatchQueue.global(qos: .userInteractive)
-        #endif
-        
         for imageView in displayViews {
-            queue.sync {
-                imageView.image = imageView.currentImage
-            }
+            imageView.image = imageView.currentImage
             
             if imageView.isAnimatingGif() {
-                queue.sync(execute: imageView.updateCurrentImage)
+                imageView.updateCurrentImage()
             } else if imageView.isDiscarded(imageView) {
-                queue.sync {
-                    self.deleteImageView(imageView)
-                }
+                deleteImageView(imageView)
             }
         }
     }

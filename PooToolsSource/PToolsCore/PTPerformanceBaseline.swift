@@ -14,8 +14,14 @@ public struct PTPerformanceSampleSet: Codable, Equatable, Sendable {
     public let samples: [Double]
 
     public init(name: String, samples: [Double]) {
-        self.name = name
+        self.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         self.samples = samples.filter { $0.isFinite && $0 >= 0 }
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(name: try container.decode(String.self, forKey: .name),
+                  samples: try container.decode([Double].self, forKey: .samples))
     }
 
     public var median: Double? {
@@ -37,7 +43,8 @@ public struct PTPerformanceSampleSet: Codable, Equatable, Sendable {
         let lowerIndex = Int(position.rounded(.down))
         let upperIndex = min(sorted.count - 1, lowerIndex + 1)
         let fraction = position - Double(lowerIndex)
-        return sorted[lowerIndex] + (sorted[upperIndex] - sorted[lowerIndex]) * fraction
+        let result = sorted[lowerIndex] + (sorted[upperIndex] - sorted[lowerIndex]) * fraction
+        return result.isFinite ? result : nil
     }
 }
 
@@ -56,6 +63,16 @@ public struct PTPerformanceRegressionPolicy: Codable, Equatable, Sendable {
         } else {
             self.maximumAbsoluteIncrease = nil
         }
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let absoluteIncrease = try container.decodeIfPresent(Double.self, forKey: .maximumAbsoluteIncrease)
+        self.init(
+            maximumMedianIncreaseRatio: try container.decodeIfPresent(Double.self, forKey: .maximumMedianIncreaseRatio) ?? 0.10,
+            maximumP95IncreaseRatio: try container.decodeIfPresent(Double.self, forKey: .maximumP95IncreaseRatio) ?? 0.15,
+            maximumAbsoluteIncrease: absoluteIncrease
+        )
     }
 
     private static func validRatio(_ value: Double) -> Double {

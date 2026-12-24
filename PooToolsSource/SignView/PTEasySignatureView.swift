@@ -248,7 +248,9 @@ class PTEasySignatureView: UIView {
     }
 
     func imageRepresentation() {
-        UIGraphicsBeginImageContextWithOptions(bounds.size, false, UIScreen.main.scale)
+        UIGraphicsBeginImageContextWithOptions(bounds.size,
+                                               false,
+                                               PTUIKitSceneResolver.displayScale(for: self))
         layer.render(in: UIGraphicsGetCurrentContext()!)
         var images:UIImage = UIGraphicsGetImageFromCurrentImageContext()!
         UIGraphicsEndImageContext()

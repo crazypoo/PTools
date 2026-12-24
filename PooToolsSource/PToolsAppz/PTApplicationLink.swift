@@ -233,7 +233,8 @@ public enum PTApplicationCatalogValidator {
             if !fallback.isEmpty {
                 guard let url = URL(string: fallback),
                       let fallbackScheme = url.scheme?.lowercased(),
-                      !fallbackScheme.isEmpty else {
+                      (fallbackScheme == "http" || fallbackScheme == "https"),
+                      url.host?.isEmpty == false else {
                     issues.append(.invalidFallback(descriptor.identifier))
                     continue
                 }
@@ -269,9 +270,17 @@ public final class PTApplicationLinkRouter {
             return caller.openURL(appStoreURL)
         }
 
-        guard let fallbackURL = request.webPath.appending(to: request.application.fallbackURL) else {
+        guard let fallbackURL = request.webPath.appending(to: request.application.fallbackURL),
+              Self.isAllowedWebFallback(fallbackURL) else {
             return false
         }
         return caller.openURL(fallbackURL)
+    }
+
+    private static func isAllowedWebFallback(_ url: URL) -> Bool {
+        guard let scheme = url.scheme?.lowercased(),
+              scheme == "http" || scheme == "https",
+              url.host?.isEmpty == false else { return false }
+        return true
     }
 }

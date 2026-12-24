@@ -62,6 +62,19 @@ public enum PTUIKitSceneResolver {
             }
     }
 
+    /// Resolves the display scale from the consuming view/scene first. The
+    /// main screen is only a last-resort fallback for detached/headless setup.
+    public static func displayScale(for view: UIView? = nil,
+                                    scene: UIWindowScene? = nil) -> CGFloat {
+        let viewWindow = (view as? UIWindow) ?? view?.window
+        let scale = viewWindow?.screen.scale
+            ?? scene?.screen.scale
+            ?? activeWindow(in: scene)?.screen.scale
+            ?? UIScreen.main.scale
+        guard scale.isFinite, scale > 0 else { return 1 }
+        return scale
+    }
+
     private static func activationPriority(_ state: UIScene.ActivationState) -> Int {
         switch state {
         case .foregroundActive: return 0

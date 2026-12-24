@@ -37,7 +37,7 @@ final class SeparatorView: BaseView {
         }
     }
 
-    var thicknesInPixels: CGFloat { thickness / UIScreen.main.scale }
+    var thicknesInPixels: CGFloat { thickness / PTUIKitSceneResolver.displayScale(for: self) }
 
     var style: Style {
         didSet {

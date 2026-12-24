@@ -35,6 +35,19 @@ let loadingHudSpace: CGFloat = 5
     case Waiting
 }
 
+private final class PTLoadingHudDisplayLinkProxy: NSObject {
+    weak var owner: PTLoadingHud?
+
+    init(owner: PTLoadingHud) {
+        self.owner = owner
+        super.init()
+    }
+
+    @objc func tick() {
+        owner?.refreshCricle()
+    }
+}
+
 @MainActor
 @objcMembers
 public class PTHudConfig: NSObject {
@@ -219,6 +232,10 @@ public class PTLoadingHud: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    deinit {
+        invalidateDisplayLink()
+    }
     
     func degressToRadian(angle: CGFloat) -> CGFloat {
         return CGFloat.pi * angle / 180.0
@@ -312,8 +329,13 @@ public class PTLoadingHud: UIView {
     
     // MARK: - 生命周期与定时器管理
     private func setupDisplayLink() {
+        guard !UIAccessibility.isReduceMotionEnabled else {
+            invalidateDisplayLink()
+            return
+        }
         if displayLink == nil {
-            displayLink = CADisplayLink(target: self, selector: #selector(refreshCricle))
+            let proxy = PTLoadingHudDisplayLinkProxy(owner: self)
+            displayLink = CADisplayLink(target: proxy, selector: #selector(PTLoadingHudDisplayLinkProxy.tick))
             // preferredFramesPerSecond 可以控制帧率，这里保持你原有的逻辑，默认为最高刷新率
             displayLink?.add(to: .main, forMode: .common)
         }
@@ -338,6 +360,15 @@ extension PTLoadingHud {
             setupDisplayLink() // 添加到视图时开启定时器
         } else {
             invalidateDisplayLink() // 移除视图时销毁定时器，防止内存泄漏
+        }
+    }
+
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            invalidateDisplayLink()
+        } else if superview != nil {
+            setupDisplayLink()
         }
     }
 }

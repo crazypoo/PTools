@@ -1,0 +1,2616 @@
+{
+  "schemaVersion": 2,
+  "plan": "PT601-V2-001..097",
+  "currentVersion": "6.0.1",
+  "targetVersion": "6.0.1",
+  "baseRevision": "2ca31ea4a7ce857fe0883d1bbd25c1e26337c3a4",
+  "candidateRevision": "2ca31ea4a7ce857fe0883d1bbd25c1e26337c3a4",
+  "candidateRevisionKind": "HEAD_WITH_WORKTREE",
+  "sourceInputsDigest": "1fc486ec615297c6338b037749a82defbcb317e3d3095496326d827cf41bd6b5",
+  "workingTree": "DIRTY",
+  "generatedAt": "2026-12-25T00:16:12+08:00",
+  "protectedTag": "6.0.0",
+  "protectedTagRevision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "counts": {
+    "tasks": 97,
+    "CODE_DONE": 59,
+    "NO_CHANGE_VERIFIED": 38,
+    "TODO": 0,
+    "BLOCKED": 0
+  },
+  "phaseCounts": {
+    "A": {
+      "tasks": 16,
+      "CODE_DONE": 16,
+      "NO_CHANGE_VERIFIED": 0,
+      "STATIC_PASS": 16,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 0
+    },
+    "B": {
+      "tasks": 17,
+      "CODE_DONE": 7,
+      "NO_CHANGE_VERIFIED": 10,
+      "STATIC_PASS": 17,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 0
+    },
+    "C": {
+      "tasks": 14,
+      "CODE_DONE": 7,
+      "NO_CHANGE_VERIFIED": 7,
+      "STATIC_PASS": 14,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 0
+    },
+    "D": {
+      "tasks": 15,
+      "CODE_DONE": 10,
+      "NO_CHANGE_VERIFIED": 5,
+      "STATIC_PASS": 15,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 0
+    },
+    "E": {
+      "tasks": 20,
+      "CODE_DONE": 7,
+      "NO_CHANGE_VERIFIED": 13,
+      "STATIC_PASS": 20,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 0
+    },
+    "F": {
+      "tasks": 15,
+      "CODE_DONE": 12,
+      "NO_CHANGE_VERIFIED": 3,
+      "STATIC_PASS": 13,
+      "BLOCKED_ENV": 0,
+      "PENDING_JAX": 2
+    }
+  },
+  "validationPolicy": {
+    "staticImplementationEvidence": "IMPLEMENTER",
+    "liveManifestAndCI": "BLOCKED_ENV_OR_PENDING_JAX_MUST_NOT_BE_GREEN",
+    "xcodeConsumerArchiveDevicePerformance": "PENDING_JAX",
+    "publish": "requires separate authorization"
+  },
+  "tasks": [
+    {
+      "id": "PT601-V2-001",
+      "sequence": 1,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "bb0dd562a34155e829fd3a80e4bab2c019860704e03f04cf747c471055f11d98"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-002",
+      "sequence": 2,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "bb0dd562a34155e829fd3a80e4bab2c019860704e03f04cf747c471055f11d98"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-003",
+      "sequence": 3,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "bb0dd562a34155e829fd3a80e4bab2c019860704e03f04cf747c471055f11d98"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-004",
+      "sequence": 4,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "bb0dd562a34155e829fd3a80e4bab2c019860704e03f04cf747c471055f11d98"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-005",
+      "sequence": 5,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/NetworkTypes.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/NetworkTypes.swift": "32348f7f92d0748ac74dc05512298405701d3a03b0daf91795c76476a0109784"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-006",
+      "sequence": 6,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/NetworkTypes.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/NetworkTypes.swift": "32348f7f92d0748ac74dc05512298405701d3a03b0daf91795c76476a0109784"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-007",
+      "sequence": 7,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift": "b1d0d6c753d85c9b7136d274543e07b9f064681f2c69048a0075da53f67b80ed"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-008",
+      "sequence": 8,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/UIImage+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/UIImage+PTEX.swift": "624de21ff880542ed9b5af78a2d0f4baee91c85824c6ba23a492daa20ded4a1d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-009",
+      "sequence": 9,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/Int+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/Int+PTEX.swift": "174bcf8af40665bfc2841e5b0aeaa37c0623fd9afe36bf77497e0e5a18b3d259"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-010",
+      "sequence": 10,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/Float+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/Float+PTEX.swift": "1356a40b5c272939abec6a5fa488163350eee818bf41cc2373640cffa4e17c4d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-011",
+      "sequence": 11,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/UIScrollView+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/UIScrollView+PTEX.swift": "b96e97eaab9cb91a00c2618c0d9e51602d4e3196f76b1e3e395cccc4f4e70577"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-012",
+      "sequence": 12,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/SpeedPanel/PTSpeedPanel.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/SpeedPanel/PTSpeedPanel.swift": "a2f11f11bfea478bce85dd0290f416fdafdd2e5b594e1572127935ed266d38b3"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-013",
+      "sequence": 13,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/SpeedPanel/PTSpeedPanel.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/SpeedPanel/PTSpeedPanel.swift": "a2f11f11bfea478bce85dd0290f416fdafdd2e5b594e1572127935ed266d38b3"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-014",
+      "sequence": 14,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Animation/PTWaterWaveView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Animation/PTWaterWaveView.swift": "f3b0e6c79dfa3de1aae301d024b78da5e78b08803284b68fb283fdb7747b63d0"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-015",
+      "sequence": 15,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/CGSize+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/CGSize+PTEX.swift": "dd8447ff6d3dbf554ed862e8e05a564a19659ecaa3d4318b67e9fb05eb6fd2c4"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-016",
+      "sequence": 16,
+      "phase": "A",
+      "priority": "P0",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v2-phase-a-fixtures.json": "c99c68ea9d59f1622aa07693f5632b647d63fec50d4f81a858ea9a54a2adb21c",
+        "Scripts/CI/validate_pt601_v2_phase_a.py": "ee864bcba578f1371badc3e29a07e7c143ffc8be3ed45ae18027c9682521548d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_a.py",
+        "docs/PT601/PT601_V2_PHASE_A_STATUS.md"
+      ],
+      "proof": "phase-A source owner + synthetic fixture + fail-closed validator",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-017",
+      "sequence": 17,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PermissionCore/PTPermission.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PermissionCore/PTPermission.swift": "45aa07c6a104eb258f38097f81368347e5ecc6b7eab1849d0b5df0468a6ee139"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "canonical PToolsPermissionCore branch is selected whenever the split flag or module is available; direct-source fallback remains guarded",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-018",
+      "sequence": 18,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PermissionCore"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PermissionCore": "cc1d26002067383638f71a6c6cf1c2b8a69719aa8c75d33b4817f5ddd58ca64c"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "PermissionUI custom cases use the same canonical-module condition without deleting embedded or platform fallbacks",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-019",
+      "sequence": 19,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Core"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Core": "5efd3c62f93fe8008234979e7b3fc8fc53bbe904f8c479b0d2bf3fcd57d9f71e"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "associated object, URL parser and scene bridge fallback ownership is guarded; PTLayerExports remains the re-export boundary",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-020",
+      "sequence": 20,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsCore/PTCoreCodable.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsCore/PTCoreCodable.swift": "6b598535844d3eaa7e90fc850cf958cd71684f7020acba84665b62f632beded0"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "PTJSONValue remains a deliberate compatibility alias; canonical PTCoreJSONValue is used at the bridge boundary",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-021",
+      "sequence": 21,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/PTNetworkModelBridge.swift": "9f633aad0233eafa173986b3042227ac9736ae1ea8a00bcb06c9f1b37d9f512c"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "module-qualified JSON bridge is selected for SwiftPM and canonical modules; direct legacy source fallback remains available",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-022",
+      "sequence": 22,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Base"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Base": "9047221449e29504af14c8d5069847f4fdc5d3d0c3fa77a7c397c6753ff88a53"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "PTTabBarDynamicCore.swift and PTSnapKitEX.swift had no declarations or consumer references and were removed; SnapKit remains a real dependency",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-023",
+      "sequence": 23,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift": "2dc3e56329f4da14d53cc190cfdc43c322aa3426ededfd5bb33d903a915845f9"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "effective SwiftPM re-export facades are retained; direct source ownership remains with the legacy UI targets",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-024",
+      "sequence": 24,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource": "6c4989c4984cbd840493cd342fa1d7dba226f8ef12fcee7824f067b800574f1d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "704 simple SWIFT_PACKAGE conditions were inventoried; no batch deletion was performed; two bridge conditions intentionally became module-aware composites",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-025",
+      "sequence": 25,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource": "6c4989c4984cbd840493cd342fa1d7dba226f8ef12fcee7824f067b800574f1d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "availability guards were reviewed; valid platform and newer-system guards remain intact",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-026",
+      "sequence": 26,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/LocalConsole/ResizeController.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/LocalConsole/ResizeController.swift": "6b14eadbb292bd2b5e719bcfb9da2612c8d11e50c8963e5129980f28d512aa1f"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "deprecated traitCollectionDidChange override removed; registerForTraitChanges remains the single trait observer",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-027",
+      "sequence": 27,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Scripts/deprecated_6_removal_manifest.json"
+      ],
+      "sourceFileDigests": {
+        "Scripts/deprecated_6_removal_manifest.json": "e25f5410f7809ab8d3f94853ec2598f966971afa9533c80d3491b98f9c15c135"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "retired, unavailable coder initializers and public compatibility facades remain separately classified",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-028",
+      "sequence": 28,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/DarkMode",
+        "PooToolsSource/PToolsCore",
+        "PooToolsSource/PToolsModelCore",
+        "PooToolsSource/Router"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/DarkMode": "aa6ec55419e3b344e79a8dc92e0bd9af87e05186c27a550093715407cd55b2c5",
+        "PooToolsSource/PToolsCore": "55921f768774895fdbd4446d2e2e84ab553d7b9287e4962eb87b593a90661816",
+        "PooToolsSource/PToolsModelCore": "5430421b3011e346aa792aa28ce23627c5e71ea6bc239b2e3141d1627d139659",
+        "PooToolsSource/Router": "c2fd76f1ef5ac5a7105ae7183fee52c84ac5fbc4a14381a28953ffdfec4df3e1"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "legacy names have active references and remain public facades; no name-only deletion",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-029",
+      "sequence": 29,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Package.swift"
+      ],
+      "sourceFileDigests": {
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "PhoneNumberKit and IQKeyboardManager remain root opt-in declarations and are not forced into PTools targets",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-030",
+      "sequence": 30,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooTools/PTSwiftViewController.swift"
+      ],
+      "sourceFileDigests": {
+        "PooTools/PTSwiftViewController.swift": "21823fdedac47760bbcfa99e8f026bd9bfe2791e5f3733b3e5ad194e315c67ea"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "CryptoSwift is still a Demo-only direct import; no PTools runtime API needs a new crypto dependency",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-031",
+      "sequence": 31,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Package.swift"
+      ],
+      "sourceFileDigests": {
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "SnapKit edges are retained where target sources use them; lightweight Core products remain separated",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-032",
+      "sequence": 32,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Podfile",
+        "PooToolsSource",
+        "docs"
+      ],
+      "sourceFileDigests": {
+        "Podfile": "9dabcb36972382ea5c44d82f442d4bf9baac5b42055e3c2885de9b2fbe016c96",
+        "PooToolsSource": "6c4989c4984cbd840493cd342fa1d7dba226f8ef12fcee7824f067b800574f1d",
+        "docs": "ba609198a94d7515d8597adcddf634a1e8ccf4ba0a8ed74b0e194bd69e5865b5"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "PTools is linked through the repository Swift package; CocoaPods is limited to the Demo host and third-party pods",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-033",
+      "sequence": 33,
+      "phase": "B",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category",
+        "PooToolsSource/Router"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category": "45e59b7b99867cb40b9561753840ea0c69bda419e0cb89ea6fa36953c0c6f9ac",
+        "PooToolsSource/Router": "c2fd76f1ef5ac5a7105ae7183fee52c84ac5fbc4a14381a28953ffdfec4df3e1"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-b-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_b.py",
+        "docs/PT601/PT601_V2_PHASE_B_STATUS.md"
+      ],
+      "proof": "canonical image, web-image, scroll and router names were added; misspelled names remain source-compatible bridges",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-034",
+      "sequence": 34,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v1-constraint-layout-fixtures.json"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v1-constraint-layout-fixtures.json": "007e1b3ee859c0b350bb73a78922765cafcb4b5a5b552513c9974557e7882532"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "19 V1 cases remain the regression baseline",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-035",
+      "sequence": 35,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "446fe21566397081c4cd4c6e891acd400e1f104f201d9286335717f7c10114a6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "prepare and activation validate before native mutation; failure is typed",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-036",
+      "sequence": 36,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "446fe21566397081c4cd4c6e891acd400e1f104f201d9286335717f7c10114a6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "required-boundary priority changes rebuild only the matched native constraints",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-037",
+      "sequence": 37,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift": "e21944602c60099463b7ed4cc5a7a9bd43b851cf7f77336412603ea12882504a"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "operation and installed counts remain separate and deterministic",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-038",
+      "sequence": 38,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTBasePickerView.swift": "158cb69e00102238a97373b81abf3453299c8945a5b4eea55df816967a5635e2"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "selected index is sampled before first/last fallback",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-039",
+      "sequence": 39,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTBasePickerView.swift": "158cb69e00102238a97373b81abf3453299c8945a5b4eea55df816967a5635e2"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "every selected path component participates in overflow detection",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-040",
+      "sequence": 40,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift": "b1d0d6c753d85c9b7136d274543e07b9f064681f2c69048a0075da53f67b80ed"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "expansion uses the actual calculated row-height cap",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-041",
+      "sequence": 41,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift": "b1d0d6c753d85c9b7136d274543e07b9f064681f2c69048a0075da53f67b80ed"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "zero layout stays zero and allocated columns reconcile to the budget",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-042",
+      "sequence": 42,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTBasePickerView.swift": "158cb69e00102238a97373b81abf3453299c8945a5b4eea55df816967a5635e2"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "metric key includes bounded sample limit, trait, direction and text identity",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-043",
+      "sequence": 43,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Picker/PTBasePickerView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Picker/PTBasePickerView.swift": "158cb69e00102238a97373b81abf3453299c8945a5b4eea55df816967a5635e2"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "host callback or nearest controller presents the complete path",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-044",
+      "sequence": 44,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift": "9c41fe441399adf6903a670b60c29c6ec7425b9b79dd16b1d721b4d1861b5992"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "view/window/scene context precedes active-scene fallback",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-045",
+      "sequence": 45,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift": "9c41fe441399adf6903a670b60c29c6ec7425b9b79dd16b1d721b4d1861b5992"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "render scale follows the consuming view or scene",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-046",
+      "sequence": 46,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift": "5a2e01592bbb2c66db4d93cb7b9057f32822676e8b0fe060adbcf11676874e4e"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "cache identity includes scale and content-size category",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-047",
+      "sequence": 47,
+      "phase": "C",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsCore"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsCore": "55921f768774895fdbd4446d2e2e84ab553d7b9287e4962eb87b593a90661816"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-c-fixtures.json",
+        "Scripts/CI/validate_pt601_v1_layout_contract.py",
+        "Scripts/CI/validate_pt601_v1_tree_picker_contract.py",
+        "Scripts/CI/validate_pt601_v2_phase_c.py",
+        "docs/PT601/PT601_V2_PHASE_C_STATUS.md"
+      ],
+      "proof": "Foundation-only core has no UIKit import; public extension paths stay unchanged",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-048",
+      "sequence": 48,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/PTNetworkArchitecture.swift": "387e842ea901fa13bbf27f1742e43b82c0d7d39e098cbf64768d98137313f0c6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Injected transport has explicit 304 acceptance and typed transport failures",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-049",
+      "sequence": 49,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/NetworkTypes.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/NetworkTypes.swift": "32348f7f92d0748ac74dc05512298405701d3a03b0daf91795c76476a0109784"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Retry-After, exponential backoff and millisecond conversion remain finite and bounded",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-050",
+      "sequence": 50,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/NetWork/NetworkTypes.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/NetWork/NetworkTypes.swift": "32348f7f92d0748ac74dc05512298405701d3a03b0daf91795c76476a0109784"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Deduplication and request generations isolate subscribers and stale responses",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-051",
+      "sequence": 51,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift": "42985a9fd1a6db9891983f8178a37019bba8c2fe693733a5717f3eb059579243"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "HTTP parser and SSE paths enforce budgets, cancellation and client accounting",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-052",
+      "sequence": 52,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift": "b709480c35f217527e0ff3c6ddd9ac26341b3da49baa63191ff18fe5297dda1f"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Bridge registration, origin checks, invalidation and caller cancellation are bounded",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-053",
+      "sequence": 53,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/SocketKit/PTWebSocketClient.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/SocketKit/PTWebSocketClient.swift": "013097d59a620f266bc58b245fa6fe8deda198c7fafe16a8993411904114e4b8"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Socket and realtime reconnect work is generation-scoped and finite",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-054",
+      "sequence": 54,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift": "8f00818331873006cf44cc37f897039bc672f57ca6f8269a57b9270a49cd5c75"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Transfer retry and file handles are bounded and cancellable",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-055",
+      "sequence": 55,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsModelCore/PTJSONValue.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsModelCore/PTJSONValue.swift": "47b7942184e8f6339c3fa0ae75785ed24ed5c8047c374b1b55246f4a30743e26"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Exact number lexemes do not expose infinity to Foundation or UIKit codecs",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-056",
+      "sequence": 56,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsModelCombine/PTModelCombine.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsModelCombine/PTModelCombine.swift": "851263a3aa645d2d9ac8b245e7a2e7ab55acbeffc293f5202a64ad48a88d5533"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Macros and Combine/Observation remain optional adapters over native Codable core",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-057",
+      "sequence": 57,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsStorage/PTStorage.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsStorage/PTStorage.swift": "90c88c4e3845a6c0a96b27a1f6eb879a8615f4efacbe4bb90f30d24bb533ce53"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Storage migrations chain atomically with schema marker rollback",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-058",
+      "sequence": 58,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsAuth/PTAuth.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsAuth/PTAuth.swift": "94678cae9fc50fac5bd42ebb73d3228959491bd299697f792b20468b70c54943"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Keychain credentials and auth refresh use scoped actor ownership",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-059",
+      "sequence": 59,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Router/PTRouterManager.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Router/PTRouterManager.swift": "bea4ea440d76657611203e7126ad990c551c5d502a1eb52f65587dcb8c88bb1e"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Repeated route registration is idempotent and services remain actor-owned",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-060",
+      "sequence": 60,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift": "5f6987ce7636b8675c49336b26080ee4cd1c07940ed9795a512f54ffa9b9bf11"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Permission status single-flight is instance scoped and released after completion",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-061",
+      "sequence": 61,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsAppz/PTApplicationLink.swift": "6f9326dcc598b1af211eb0fafb086667eb069ab85dd3b96492c8589fdeb7618d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Catalog fallback URLs are restricted to HTTP(S) and validated before opening",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-062",
+      "sequence": 62,
+      "phase": "D",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift": "b20ba36f178a64c0d0afa58d1f5ab6abdb15a422e14a514228279c20eb04ba1b"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-d-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_d.py",
+        "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift",
+        "docs/PT601/PT601_V2_PHASE_D_STATUS.md"
+      ],
+      "proof": "Remote config, sync and background/observability boundaries are cancellation-safe",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-063",
+      "sequence": 63,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Category/UILabel+PTEX.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Category/UILabel+PTEX.swift": "8d7c6d79f8ff50fbcde90dbc9798dadc59cbbdda37dfc5781f64374a4ac940b6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Counting uses a weak display-link proxy, generation replacement and finite terminal values",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-064",
+      "sequence": 64,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Core/PTGifManager.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Core/PTGifManager.swift": "5b8422b7c33f3c9f4924ed2b3730a6cccbc523a1e2b5c715c3b6b3224fd66be6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Platform display-link creation and stop paths are optional, weak on UIKit and main-actor owned",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-065",
+      "sequence": 65,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/HUD/PTProgressHUD.swift",
+        "PooToolsSource/Loading/PTHudView.swift",
+        "PooToolsSource/ProgressBar/PTProgressBar.swift",
+        "PooToolsSource/TipsView/PTTipsView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/HUD/PTProgressHUD.swift": "c95f6bd41e491f415622858a8871520a26e3ec826b230e42a10388cd93d9d563",
+        "PooToolsSource/Loading/PTHudView.swift": "02b8553ba3a11d7f5af2cce1b5bb95fb9a133f637afca72e1b762b61a7eec206",
+        "PooToolsSource/ProgressBar/PTProgressBar.swift": "dea291b9c170c489f345aa7a06acb6908f11f1c69d0f70b3829530ded1120e19",
+        "PooToolsSource/TipsView/PTTipsView.swift": "14542d47220a373fb8e55fcb754e8270ef940e1a5216ac294d077cb6508ece46"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Timers/display links stop on detach, replacements invalidate old completions and Reduce Motion is respected",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-066",
+      "sequence": 66,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Debug/PTInstruments.swift",
+        "PooToolsSource/DebugPerformance/PTFPSTool.swift",
+        "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Debug/PTInstruments.swift": "374aa91a42658483ead3e39c11b6c61febca0ac2accd746bcd5cfae6d7c06e75",
+        "PooToolsSource/DebugPerformance/PTFPSTool.swift": "36038a15bcbd345d1f528e65295334ebe54dfd4b9a5d68df602eebbfbc45c476",
+        "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift": "8d1d3ec288afcc66c5c44976c7dc83b2e3f5de2e9dfb70702e7ebe9404df5b48"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Inspector sampling is opt-in in DEBUG and the live thumbnail uses a weak proxy",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-067",
+      "sequence": 67,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Base/PTCollectionSkeletonLayoutResolver.swift",
+        "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift",
+        "PooToolsSource/Base/PTCollectionView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Base/PTCollectionSkeletonLayoutResolver.swift": "d5621964c40ae7468c798c3bf3257c71aa73234fab9aa18d9cc025bec7c409ab",
+        "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift": "0ad8ef8c9f50ad225d3c5a9ede0efb6615573be6fe48b1d590518ac92b5a7dba",
+        "PooToolsSource/Base/PTCollectionView.swift": "72f052a44e6b39a9de726ef13983c0e965859c412b359c947de14867ffa82f82"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Existing coordinator, zero-size guards, anchor preservation and skeleton geometry cover the audited hot spots",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-068",
+      "sequence": 68,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Base/PTNavigationBarManager+Components.swift",
+        "PooToolsSource/Base/PTNavigationBarManager.swift",
+        "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift",
+        "PooToolsSource/Base/PTTabBarView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Base/PTNavigationBarManager+Components.swift": "f3b7f47081f55451b851b26319d52d96e96b807eb8ac9135708cbc63e050eda8",
+        "PooToolsSource/Base/PTNavigationBarManager.swift": "4513b08051d5d059e805151f61b2b5a47adf7e39950dd0f0dda41bfaa47bafad",
+        "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift": "74242e90d0529261a653ee4197bd1bc354c9f3b08c0a5d5a4e3176ec308796dd",
+        "PooToolsSource/Base/PTTabBarView.swift": "f61470f675d9a9764ecc218f99142f713c9b323ae3b2f7fdec7cb48b70ce0cad"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Existing scene context, drag cancellation, weak display-link proxy and Reduce Motion paths remain canonical",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-069",
+      "sequence": 69,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/ScrollBanner/PTBannerCollectionAdapter.swift",
+        "PooToolsSource/ScrollBanner/PTBannerModel.swift",
+        "PooToolsSource/ScrollBanner/PTBannerView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/ScrollBanner/PTBannerCollectionAdapter.swift": "9b79a8388abb4c9892e811611fc2bec9a39b267a4e6e85c2ecb51238db15ac71",
+        "PooToolsSource/ScrollBanner/PTBannerModel.swift": "c5f936834825db0b69f148b720400302e3e27f39a30ce8eaed201cf0ffd69a5a",
+        "PooToolsSource/ScrollBanner/PTBannerView.swift": "cc0e4c69737ca5082f359315454da7e2512e4ab33599d2cdfab9eb148f454e3a"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Banner models accept stable content identity and duplicate projection IDs are made deterministic",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-070",
+      "sequence": 70,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Input/PTInputBoxView.swift",
+        "PooToolsSource/PToolsForm/PTForm.swift",
+        "PooToolsSource/SearchBar/PTSearchBar.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Input/PTInputBoxView.swift": "a26a1ea8df66c7a83e0a02bae3f39f1e5f9364fb8154baa40d4ade5ec540b345",
+        "PooToolsSource/PToolsForm/PTForm.swift": "a022e439846544a903e57b467d3b57905141f9526c1b4d5add5546febd64e472",
+        "PooToolsSource/SearchBar/PTSearchBar.swift": "43b16e9e286aaf2b6f7b0fedf0326ffa80f1c986bababa8c91b4a94be5361cf3"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Form validation and search tasks already cancel and reject stale generations without binding host keyboard dependencies",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-071",
+      "sequence": 71,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertController.swift",
+        "PooToolsSource/FloatPanel/PTSheetViewController.swift",
+        "PooToolsSource/Popover/PTPopover.swift",
+        "PooToolsSource/TipsView/PTTipsView.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertController.swift": "0af84bc12855420853973bfce0aa7ff26ad02fc84c2a5139e74c10f9c932ecc9",
+        "PooToolsSource/FloatPanel/PTSheetViewController.swift": "bcb303d3b43b7f97ae713901b0671695157e2b7b0b877ae0f7b1a8126d551e99",
+        "PooToolsSource/Popover/PTPopover.swift": "0d456136421c94e16f6414e7862cfc1914873a91a7591bc98cf5b14257ea5a20",
+        "PooToolsSource/TipsView/PTTipsView.swift": "14542d47220a373fb8e55fcb754e8270ef940e1a5216ac294d077cb6508ece46"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Existing presentation coordinators, outside-tap policy and lifecycle cleanup remain scoped to the presenting scene",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-072",
+      "sequence": 72,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/ImagePicker/PTImagePicker.swift",
+        "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/ImagePicker/PTImagePicker.swift": "8d1aa0d15cea08322ab11b6fb62345943e843455e8df14c97692272a7a5a5b9f",
+        "PooToolsSource/PhotoPicker/PTMediaAlbumRepository.swift": "c4b403d7c00dd52b6aaca197353da9ccae510c7a116aee02711b407bf781bf7f",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift": "df68c437d617eb1bbc155306dca844b308e8a9020524863cdd1881bc3ae86e3c"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "System picker cancellation and PhotoKit submission are exactly-once and generation/cancellation aware",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-073",
+      "sequence": 73,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift": "4bed53fef12ff322d4739a465c9494fcc3eb84abc2531f04539c11a8c3aa8f94",
+        "PooToolsSource/C7Collector/PTFilterCameraViewController.swift": "df33a73636fd74ac69fa537941a0e6b8ad3618e5b0004aba414695aebd939c97",
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "902493323e688450102e295c12c3ff06bc4849c2478afa81579e55cf65d4dc5c"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Source identity, generation and capture lifecycle owners are already explicit; visual/resource evidence remains pending",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-074",
+      "sequence": 74,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+        "PooToolsSource/VideoEditor/VideoConverter.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/LivePhoto/PTLivePhoto.swift": "3d8d4375d005f189d8c2505f8e7cc56a0109855e2e403cfe6c62ee7809da1696",
+        "PooToolsSource/VideoEditor/VideoConverter.swift": "44ff6bd106fad80b7d8ac7a9dc1f4170d7083ad22f8c3750f67749b73e64259f"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Invalid CMTime, speed/duration overflow and non-finite export progress are rejected or clamped",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-075",
+      "sequence": 75,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+        "PooToolsSource/MessageKit/PTChatStateTransaction.swift",
+        "PooToolsSource/MessageKit/PTChatVoiceCell.swift",
+        "PooToolsSource/PToolsAudio/PTAudio.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/MediaViewer/PTMediaBrowserController.swift": "d6bf7cd3e6ba15b5b5e25622a08ffea803cde1cd989fc62f4c428f15b6491a80",
+        "PooToolsSource/MessageKit/PTChatStateTransaction.swift": "70e26e4c90a32dfd16654713ce2f42f61cbddec2e9b22dc1d6058f5b6a66bade",
+        "PooToolsSource/MessageKit/PTChatVoiceCell.swift": "b7d3a646b13af23fa0bd0b37e67c397363259fc804f28d4deae72b5661842370",
+        "PooToolsSource/PToolsAudio/PTAudio.swift": "0370936d773594b62ca15a7e04f31d5d5ccd75a053660977d676532c022ae239"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Playback/reuse generations, audio leases and read-receipt state remain separated from host transport ACK semantics",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-076",
+      "sequence": 76,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PDF/PTPDFManager.swift",
+        "PooToolsSource/PToolsDocuments/PTDocuments.swift",
+        "PooToolsSource/Screenshot/PTSnapShotKitProtocol.swift",
+        "PooToolsSource/Screenshot/WKWebView+PTSnapShot.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PDF/PTPDFManager.swift": "4c9dcc610ff3422e44f473c2d0277984bad54a2963b7906e41f2ea455c5582da",
+        "PooToolsSource/PToolsDocuments/PTDocuments.swift": "4c6c62d7dec219dff62337e7309ee2696ee86c925e5f521ec08a580c0618ac37",
+        "PooToolsSource/Screenshot/PTSnapShotKitProtocol.swift": "45745b86c4d835cd05b56e200c2ce3c100198afeda4fdbac6513460405aed7d5",
+        "PooToolsSource/Screenshot/WKWebView+PTSnapShot.swift": "67eee3349af4b4be4a7dc71c0dbf5c01dde101cd242aed0f930d1dbc6378571e"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Snapshot and document paths use bounded rendering and owned temporary output; cancellation paths remain host-facing",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-077",
+      "sequence": 77,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/HealthKit/PTHealthKit.swift",
+        "PooToolsSource/Location/PTGetGPSData.swift",
+        "PooToolsSource/Motion/PTDeviceMotionSession.swift",
+        "PooToolsSource/NFC/PTNFCToolKit.swift",
+        "PooToolsSource/PToolsBluetooth/PTBluetooth.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/HealthKit/PTHealthKit.swift": "15c40fcdc33f93e5102170c66006fd70fbf13f264ecb7dab5d5118b6b449e762",
+        "PooToolsSource/Location/PTGetGPSData.swift": "94b0ba08d443e19cd40387bd02a69d8e91e551a4a5f5f1c11a92cb020b2e9fcf",
+        "PooToolsSource/Motion/PTDeviceMotionSession.swift": "71be1231492eee4c492fff468de987667d7b27909cd994251bc2670f3a4e5c2e",
+        "PooToolsSource/NFC/PTNFCToolKit.swift": "a24961486df67c1334a117fb5616c53a40748c882dc4eecae85392de26e4fb74",
+        "PooToolsSource/PToolsBluetooth/PTBluetooth.swift": "222e0f017cb9caecc7c5ad355d45b94159f5a73d42acc9b89de960bbb3d3fd35"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Sensor sessions use explicit stop/epoch/permission owners; unsupported-device and real hardware evidence remain pending",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-078",
+      "sequence": 78,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+        "PooToolsSource/OSSKit/OSSSpeech.swift",
+        "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+        "PooToolsSource/Vision/PTVision.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Calendar/PTEventOnCalendar.swift": "f3e486cb7460c5539b0156cd59897a741ac0a6f62ed5920d9d81b0d106d96287",
+        "PooToolsSource/OSSKit/OSSSpeech.swift": "52e38759f0f6951906807bdeeaec0e9af1ccd2846345fc54f1619a7d76e107ae",
+        "PooToolsSource/QRCodeScan/PTScanQRController.swift": "7fbc7f79209850936fbc596d6d7fc3976bd515bf8513d11b3a220a70f2e86c52",
+        "PooToolsSource/Vision/PTVision.swift": "e561dd895bf65e476ce49b061aaa9a57021b0070203c13c774d42f5183445c6e"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Recognition and speech paths retain cancellation/authorization boundaries and do not fabricate UIKit background safety",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-079",
+      "sequence": 79,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Button/PTCollectionAnimationButton.swift",
+        "PooToolsSource/ProgressBar/PTProgressBar.swift",
+        "PooToolsSource/SignView/PTEasySignatureView.swift",
+        "PooToolsSource/Slider/PTSlider.swift",
+        "PooToolsSource/Stepper/PTStepper.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Button/PTCollectionAnimationButton.swift": "83fba145c0bb9cad55d521a45bba3d7324f94989c259ce5ab42e47e75a7ab931",
+        "PooToolsSource/ProgressBar/PTProgressBar.swift": "dea291b9c170c489f345aa7a06acb6908f11f1c69d0f70b3829530ded1120e19",
+        "PooToolsSource/SignView/PTEasySignatureView.swift": "d27fb74bfac2cb002aa17c546357ef0bbb4e5cf4e0813eb6e9eac1314a881db6",
+        "PooToolsSource/Slider/PTSlider.swift": "56de3a8ec3410674232bdc9c109f77e006447dd777225c72426a8b203cc9342c",
+        "PooToolsSource/Stepper/PTStepper.swift": "ef0cbadafbba230988d04f70c7ffbc2f2e1def409665fb074c736d6fac9995ea"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Audited shared controls keep finite configuration and accessibility-aware animation owners without public API churn",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-080",
+      "sequence": 80,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/Base/PTCollectionView.swift",
+        "PooToolsSource/Base/PTNavigationBarManager.swift",
+        "PooToolsSource/Base/PTTabBarView.swift",
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift",
+        "PooToolsSource/LocalConsole/LocalConsole.swift",
+        "PooToolsSource/MessageKit/PTChatView.swift",
+        "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/Base/PTCollectionView.swift": "72f052a44e6b39a9de726ef13983c0e965859c412b359c947de14867ffa82f82",
+        "PooToolsSource/Base/PTNavigationBarManager.swift": "4513b08051d5d059e805151f61b2b5a47adf7e39950dd0f0dda41bfaa47bafad",
+        "PooToolsSource/Base/PTTabBarView.swift": "f61470f675d9a9764ecc218f99142f713c9b323ae3b2f7fdec7cb48b70ce0cad",
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "902493323e688450102e295c12c3ff06bc4849c2478afa81579e55cf65d4dc5c",
+        "PooToolsSource/LocalConsole/LocalConsole.swift": "5dd3ba73caa9171c047d60fa57f7bcccd575a7d4ca887e89c3e73550d4a22120",
+        "PooToolsSource/MessageKit/PTChatView.swift": "5c37d6f82f42340fbb09ad9e225d8df9b262b19e30c7f7d66d5966e827126769",
+        "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift": "fa5590a6b37d03615c6956b387fd4992f7f66f9f0de8a53351f3aa71c82d7f50"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "No additional split is made without a real state/renderer/coordinator boundary; existing extracted owners are retained",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-081",
+      "sequence": 81,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource": "6c4989c4984cbd840493cd342fa1d7dba226f8ef12fcee7824f067b800574f1d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Unsafe Sendable, detached tasks and checked continuations are inventoried by owner; no annotation is removed mechanically",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-082",
+      "sequence": 82,
+      "phase": "E",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource": "6c4989c4984cbd840493cd342fa1d7dba226f8ef12fcee7824f067b800574f1d"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_e.py",
+        "docs/PT601/PT601_V2_PHASE_E_STATUS.md"
+      ],
+      "proof": "Observer/timer/display-link ownership is statically audited; performance numbers remain PENDING_JAX rather than fabricated",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-083",
+      "sequence": 83,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v1-status.json",
+        "Scripts/CI/validate_pt601_v1_status_ledger.py"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v1-status.json": "6efa480bd1d9c8d58bce2528042d3b0866a81cde9541819f08f4542e7da679eb",
+        "Scripts/CI/validate_pt601_v1_status_ledger.py": "efe29c03c533e72fa4ef0374c2667f50b7923d4fcece6b4fdb79925f904d95e5"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "V1 history remains immutable while every V1 evidence path is checked against the current repository",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-084",
+      "sequence": 84,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v2-phase-a-fixtures.json",
+        "Data/pt601-v2-phase-e-fixtures.json",
+        "Data/pt601-v2-status.json"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v2-phase-a-fixtures.json": "c99c68ea9d59f1622aa07693f5632b647d63fec50d4f81a858ea9a54a2adb21c",
+        "Data/pt601-v2-phase-e-fixtures.json": "7f4b0516b29ced10620fb803f75676789056cfe8496bf75c80477c1094ef72fe",
+        "Data/pt601-v2-status.json": "GENERATED_ARTIFACT"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Each V2 task has its own status, source paths, source fingerprints and evidence paths",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-085",
+      "sequence": 85,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v2-status.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v2-status.json": "GENERATED_ARTIFACT",
+        "Scripts/CI/validate_pt601_v2_phase_f.py": "ae521e0392f9650898f819945f5e3ec2fd1f3ae49a045aad21f011b783246c9a"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Duplicate IDs, missing evidence, stale source digest and false green external states fail closed",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-086",
+      "sequence": 86,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v2-provenance.json",
+        "Scripts/CI/generate_pt601_v2_status.py"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v2-provenance.json": "GENERATED_ARTIFACT",
+        "Scripts/CI/generate_pt601_v2_status.py": "30f0ac32355293774f6b523e3afe1688ea9dabbc65f957c161ca42d2b163c37f"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Base revision, candidate working tree, protected tag and canonical input digest are explicit",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-087",
+      "sequence": 87,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v2-live-manifest-evidence.json",
+        "Package.resolved",
+        "Package.swift",
+        "Scripts/CI/capture_pt601_v2_live_manifest.py",
+        "report/spm/onepass/manifest.json"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v2-live-manifest-evidence.json": "GENERATED_ARTIFACT",
+        "Package.resolved": "028a9fb999000727b06fd07782d1271891407f1d6dbffdc0e8db138879570206",
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Scripts/CI/capture_pt601_v2_live_manifest.py": "23bf489846c805f910022ddcf04be462d6b80273fb1dbb0f3f1e911c11d1e416",
+        "report/spm/onepass/manifest.json": "198597dc22b5376ce0ef6457fb8207b3920efd01e5f177da382c9df559992a47"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "The live dump-package command was captured and matched the historical product/target snapshot; the capture remains non-release evidence until consumer and Archive validation",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-088",
+      "sequence": 88,
+      "phase": "F",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "PENDING_JAX",
+      "sourceFiles": [
+        ".github/workflows/ptools-governance.yml",
+        ".github/workflows/quality.yml",
+        "report/spm/onepass/environment.txt"
+      ],
+      "sourceFileDigests": {
+        ".github/workflows/ptools-governance.yml": "326c71e5f0f5db7512e2e763e4340ffc004394b6fb542cb7f0f27089c129d731",
+        ".github/workflows/quality.yml": "7c96310a28cf825d2bea9a33d635460ab82156c7366a633c92a0fc26abb9ec3d",
+        "report/spm/onepass/environment.txt": "034b221b8a5495946b291b8357db7d36ec3a7ddc5425bcd1b8192f87a7fb57a1"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Queued, cancelled, skipped and toolchain-mismatched CI results are not inferred as pass",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-089",
+      "sequence": 89,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Scripts/CI/audit_spm_symbol_ownership.py",
+        "report/spm/inventory/source_ownership.json"
+      ],
+      "sourceFileDigests": {
+        "Scripts/CI/audit_spm_symbol_ownership.py": "36d819d5ceba0f5b9150ea8dc471d74c2f0b1310fc048a8fe7f2f52625a668ab",
+        "report/spm/inventory/source_ownership.json": "4b69a07fd86648bbea973e5ac256109617bccfe9147ccbd5f50b95d57177c350"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Known-symbol probes retain owner/dependency evidence without treating regex output as compilation proof",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-090",
+      "sequence": 90,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Scripts/CI/validate_pt6_documentation_gate.py",
+        "docs/PT601/PT601_V1_TRACKING.md",
+        "docs/guides/PTLAYOUT_567_COMPATIBILITY.md",
+        "docs/guides/PTLAYOUT_DEMO_CATALOG_567.md"
+      ],
+      "sourceFileDigests": {
+        "Scripts/CI/validate_pt6_documentation_gate.py": "8bd84d6b97b454d8f107b27f585f672c21960a55f603eb48a76f3dfb63b47f12",
+        "docs/PT601/PT601_V1_TRACKING.md": "7938c3f6734f1ca251305c9f7edad78169ae59ddabd10adb4b1c8ed7640dad0b",
+        "docs/guides/PTLAYOUT_567_COMPATIBILITY.md": "e7dc2a2c9cc4b9c9db40edafde40dede222be987591546d6213975c77ba4adc2",
+        "docs/guides/PTLAYOUT_DEMO_CATALOG_567.md": "2bcc07a7129c76a9341f45a3a6eb28daf169a825bc3ae08c7cb0203f929dedd3"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "5.x material is classified as history or migration guidance; active 6.x entry points remain canonical",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-091",
+      "sequence": 91,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/demo-registry.yml",
+        "Package.swift",
+        "Podfile",
+        "PooTools.xcodeproj/project.pbxproj"
+      ],
+      "sourceFileDigests": {
+        "Data/demo-registry.yml": "e4a072275bd816d5b9cda1dd2f2b7d82e5f5a12e4a9952552df27eaeedf45cfd",
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Podfile": "9dabcb36972382ea5c44d82f442d4bf9baac5b42055e3c2885de9b2fbe016c96",
+        "PooTools.xcodeproj/project.pbxproj": "ce9c552b69a9211b636cd2bf770d75c4442d3066e6bb78717de201a3ae396dc6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "PTools remains SwiftPM-owned while Demo third-party Pods and resource/privacy ownership are kept separate",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-092",
+      "sequence": 92,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy",
+        "PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+        "Scripts/CI/validate_pt6_privacy_contract.py"
+      ],
+      "sourceFileDigests": {
+        "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy": "d2bb236c8a164e706113755e306134f49b7f8fdf6c1b6cdae5ee535eb3785ae2",
+        "PooToolsSource/Resource/PrivacyInfo.xcprivacy": "639d321c8e13db35297a4cf897454fe91339b2422df914afe2997263b5930276",
+        "Scripts/CI/validate_pt6_privacy_contract.py": "0b9e6cc4b1c23a9ba1669eb670f334085328e1f48cc6456c82c3f63316a53eb3"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Privacy and release checks remain static-source checks; permission consent, link and Archive evidence stay pending",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-093",
+      "sequence": 93,
+      "phase": "F",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v1-product-coverage.json",
+        "Package.swift",
+        "report/spm/onepass/manifest.json"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v1-product-coverage.json": "e8a0d349104f517f688bb6285cfd9fca16520df9e3dbc51ab62ac8b6ba349ed1",
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "report/spm/onepass/manifest.json": "198597dc22b5376ce0ef6457fb8207b3920efd01e5f177da382c9df559992a47"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Current product rows and target graph are indexed without collapsing aliases into a false coverage pass",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-094",
+      "sequence": 94,
+      "phase": "F",
+      "priority": "P2",
+      "implementationStatus": "NO_CHANGE_VERIFIED",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        ".github/workflows/spm-full-module-matrix.yml",
+        "Package.swift",
+        "PooTools.xcodeproj/project.pbxproj"
+      ],
+      "sourceFileDigests": {
+        ".github/workflows/spm-full-module-matrix.yml": "5582a30fe843ff612973ee72fe19b67d4a43e04a9eb7d83edfa727892947ff6f",
+        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "PooTools.xcodeproj/project.pbxproj": "ce9c552b69a9211b636cd2bf770d75c4442d3066e6bb78717de201a3ae396dc6"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Platform declarations and extension-safe source boundaries are recorded; unsupported runtime platforms are explicit",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-095",
+      "sequence": 95,
+      "phase": "F",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "Data/pt601-v1-performance-fixtures.json",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift"
+      ],
+      "sourceFileDigests": {
+        "Data/pt601-v1-performance-fixtures.json": "98a57ba3aed9fe132c3e7e419be200566f3423b5b5ed33db4567fa55659aa735",
+        "PooToolsSource/PToolsCore/PTPerformanceBaseline.swift": "9aef26c2491d0cf6bc669c3f738e86983e993ef3dea639c33eaace7f60c8a787"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Decoded samples and policies are sanitized and insufficient evidence cannot become a performance pass",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-096",
+      "sequence": 96,
+      "phase": "F",
+      "priority": "P2",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "sourceFiles": [
+        "CHANGELOG.md",
+        "ROADMAP.md",
+        "docs/PT601/PT601_V2_TRACKING.md"
+      ],
+      "sourceFileDigests": {
+        "CHANGELOG.md": "3c02e3615ee30b51e75607109a1a0a412c44b8f064947db9f984dc6dd70f59bb",
+        "ROADMAP.md": "b19aa12cb814586b6d3824c549d7fbab103e39e0fc66ffc6ea8437b0c91c85a9",
+        "docs/PT601/PT601_V2_TRACKING.md": "GENERATED_ARTIFACT"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "Low-risk 6.0.1 changes are separated from compatibility-breaking proposals and SnapKit is retained",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    },
+    {
+      "id": "PT601-V2-097",
+      "sequence": 97,
+      "phase": "F",
+      "priority": "P1",
+      "implementationStatus": "CODE_DONE",
+      "staticStatus": "PENDING_JAX",
+      "sourceFiles": [
+        "CHANGELOG.md",
+        "Data/pt601-v2-provenance.json",
+        "Data/pt601-v2-status.json",
+        "RELEASE.md",
+        "VERSION"
+      ],
+      "sourceFileDigests": {
+        "CHANGELOG.md": "3c02e3615ee30b51e75607109a1a0a412c44b8f064947db9f984dc6dd70f59bb",
+        "Data/pt601-v2-provenance.json": "GENERATED_ARTIFACT",
+        "Data/pt601-v2-status.json": "GENERATED_ARTIFACT",
+        "RELEASE.md": "6aed8fd25cbb6f9ab9b795200e42c66740801a03be298b188beaf72596e04427",
+        "VERSION": "cf3701cb2416e87a99c0e77dbd0518fc4fc27e390f025c024e6ed1c389c928e0"
+      },
+      "evidence": [
+        "Data/pt601-v2-phase-f-fixtures.json",
+        "Scripts/CI/validate_pt601_v2_phase_f.py",
+        "docs/PT601/PT601_V2_PHASE_F_STATUS.md"
+      ],
+      "proof": "All 97 implementation rows have machine evidence and the final release boundary still requires Jax consumer/device/archive/tag decisions",
+      "externalValidationStatus": "PENDING_JAX",
+      "deviceArchivePerformanceStatus": "PENDING_JAX",
+      "devicePending": true,
+      "notes": "Static implementation evidence is separate from Xcode consumer build, Archive, device, visual and performance validation."
+    }
+  ]
+}

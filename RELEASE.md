@@ -4,6 +4,8 @@
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT601-V1 状态/追踪文档已同步到 `6.0.1`。
 - [x] PT601-V1-001～128 的源码、静态 contract、live-manifest gate、provenance 和 release checklist 已生成。
+- [x] PT601-V2-001～097 的源码、逐项 ledger、provenance、阶段 fixture、严格 Phase F validator 和 live-manifest capture 入口已生成。
+- [x] V1 历史 ledger 保持不可变；历史 manifest 明确标为 `HISTORICAL_REFERENCE_ONLY`，不替代当前 Apple toolchain 的 live 结果。
 - [ ] Demo host、SwiftPM consumer、Archive、真机、视觉、性能与正式 tag 仍需由 Jax 验收；本轮不自动创建 tag。
 
 ## 6.0.0

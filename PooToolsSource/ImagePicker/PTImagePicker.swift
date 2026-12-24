@@ -135,13 +135,20 @@ public enum PTSystemMediaPicker {
             throw PTSystemMediaPickerError.presentationUnavailable
         }
 
-        return try await withCheckedThrowingContinuation { continuation in
-            let coordinator = PTSystemMediaPickerCoordinator(
-                kind: kind,
-                continuation: continuation
-            )
-            coordinator.start(from: presenter, source: .library)
-        }
+        let cancellationBox = PTSystemMediaPickerCancellationBox()
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { continuation in
+                let coordinator = PTSystemMediaPickerCoordinator(
+                    kind: kind,
+                    continuation: continuation
+                )
+                cancellationBox.coordinator = coordinator
+                coordinator.start(from: presenter, source: .library)
+                if Task.isCancelled { coordinator.cancel() }
+            }
+        }, onCancel: {
+            PTMainActorBridge.perform { cancellationBox.cancel() }
+        })
     }
 
     public static func capture(
@@ -160,13 +167,20 @@ public enum PTSystemMediaPicker {
             throw PTSystemMediaPickerError.presentationUnavailable
         }
 
-        return try await withCheckedThrowingContinuation { continuation in
-            let coordinator = PTSystemMediaPickerCoordinator(
-                kind: kind,
-                continuation: continuation
-            )
-            coordinator.start(from: presenter, source: .camera)
-        }
+        let cancellationBox = PTSystemMediaPickerCancellationBox()
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { continuation in
+                let coordinator = PTSystemMediaPickerCoordinator(
+                    kind: kind,
+                    continuation: continuation
+                )
+                cancellationBox.coordinator = coordinator
+                coordinator.start(from: presenter, source: .camera)
+                if Task.isCancelled { coordinator.cancel() }
+            }
+        }, onCancel: {
+            PTMainActorBridge.perform { cancellationBox.cancel() }
+        })
     }
 
     // English: Share one camera authorization path with embedded PhotoPicker camera flows.
@@ -254,6 +268,10 @@ private final class PTSystemMediaPickerCoordinator: NSObject, PHPickerViewContro
             )
             targetPresenter.present(picker, animated: true)
         }
+    }
+
+    fileprivate func cancel() {
+        finish(.failure(.cancelled))
     }
 
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
@@ -460,6 +478,15 @@ private final class PTSystemMediaPickerCoordinator: NSObject, PHPickerViewContro
         } else {
             complete()
         }
+    }
+}
+
+@MainActor
+private final class PTSystemMediaPickerCancellationBox {
+    weak var coordinator: PTSystemMediaPickerCoordinator?
+
+    func cancel() {
+        coordinator?.cancel()
     }
 }
 

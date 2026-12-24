@@ -21,10 +21,15 @@ PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线�
 `PToolsNetworkLegacyAdapters` 和旧 umbrella 兼容入口不属于 6.0 live contract。
 独立 consumer 的 `not_run`/`blocked` 不代表通过；当前边界请按 [V6 release contract](docs/PT6/PT6_V6_RELEASE_CONTRACT.md)、
 [V6 migration guide](docs/PT6/PT6_V6_MIGRATION_GUIDE.md)、[PT601-V1 tracking](docs/PT601/PT601_V1_TRACKING.md)
-和 [PT601-V1 release checklist](docs/PT601/PT601_V1_PHASE_F_STATUS.md) 查看。
+和 [PT601-V1 release checklist](docs/PT601/PT601_V1_PHASE_F_STATUS.md)、
+[PT601-V2 tracking](docs/PT601/PT601_V2_TRACKING.md) 查看。
 
 PT601-V1 已完成源码与静态门禁闭环；Xcode consumer、Archive、真机、视觉和性能证据继续由 Jax
 在目标环境填写，未把 `PENDING_JAX` 冒充为正式 GA。
+
+PT601-V2-001～097 已完成源码、静态门禁、逐项 ledger 和 provenance 收口。阶段 F 对 live
+manifest、CI、Archive、真机和性能证据采用 fail-closed 规则：历史报告只作背景，当前结果必须
+在目标 Apple toolchain/宿主环境重新取得；未取得的结果保持 `BLOCKED_ENV` 或 `PENDING_JAX`。
 
 `5.69.0` 重构了 PhotoPicker 的内部职责：页面协调由 `PTMediaLibViewController` 负责，实例配置和生命周期由 `PTMediaPickerSession` 负责，选择状态由 `PTMediaSelectionStore` 统一维护，相册变更由 PhotoKit 仓库处理，提交由可取消的 `PTMediaSubmissionCoordinator` 处理。旧的 `PTMediaLibConfig.share`、`PTMediaLibManager`、`PTMediaModel`、`PTResultModel` 和历史回调继续可用，迁移建议见 [PhotoPicker 5.69.0 迁移指南](docs/guides/PTPHOTOPICKER_569_MIGRATION_GUIDE.md)。
 

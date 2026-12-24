@@ -167,7 +167,7 @@ public class PTPermissionViewController: PTListViewController {
     #if POOTOOLS_PERMISSION_SIRI
                         PTPermission.siri.openSettingPage()
     #endif
-#if POOTOOLS_SPLIT_PERMISSION_CORE
+#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
                     case .custom:
                         break
 #endif
@@ -407,7 +407,7 @@ public class PTPermissionViewController: PTListViewController {
                 }
             }
 #endif
-#if POOTOOLS_SPLIT_PERMISSION_CORE
+#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
         case .custom:
             break
 #endif

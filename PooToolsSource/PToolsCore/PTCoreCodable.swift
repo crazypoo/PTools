@@ -12,9 +12,12 @@ import Foundation
 // English: Preserve JSON shape without exposing Foundation containers or dynamic dictionaries.
 // Español: Conserva la forma JSON sin exponer contenedores de Foundation ni diccionarios dinámicos.
 // 中文：保留 JSON 结构，同时不暴露 Foundation 容器或动态字典。
-// English: ModelCore owns the canonical PTJSONValue when the unified CocoaPods target is present.
-// Español: ModelCore posee el PTJSONValue canónico cuando está presente el target unificado de CocoaPods.
-// 中文：统一 CocoaPods target 存在时，由 ModelCore 提供唯一的 PTJSONValue。
+// English: ModelCore owns the canonical PTJSONValue when this source is compiled
+// as part of the umbrella target; the alias remains a deliberate compatibility API.
+// Español: ModelCore posee el PTJSONValue canónico cuando este archivo se compila
+// en el target umbrella; el alias sigue siendo una API de compatibilidad deliberada.
+// 中文：此文件编译进 umbrella target 时由 ModelCore 持有 canonical PTJSONValue；
+// alias 是有意保留的兼容 API，不是第二套实现。
 public enum PTCoreJSONValue: Sendable, Equatable, Codable {
     case null
     case bool(Bool)

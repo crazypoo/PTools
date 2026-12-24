@@ -73,7 +73,7 @@ public struct PTRichTextRenderContext: Hashable, Sendable {
                 themeIdentifier: String = "default",
                 locale: Locale = .current,
                 constrainedWidth: CGFloat = 0,
-                displayScale: CGFloat = UIScreen.main.scale,
+                displayScale: CGFloat = PTUIKitSceneResolver.displayScale(),
                 contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) {
         let resolvedFont = font ?? UIFont.systemFont(ofSize: UIFont.systemFontSize)
         self.init(fontSignature: "\(resolvedFont.fontName):\(resolvedFont.pointSize):\(resolvedFont.fontDescriptor.symbolicTraits.rawValue)",
@@ -310,7 +310,7 @@ public final class PTRichTextMeasurementCache {
             themeIdentifier: "default",
             localeIdentifier: Locale.current.identifier,
             constrainedWidth: safeSize.width,
-            displayScale: UIScreen.main.scale,
+            displayScale: PTUIKitSceneResolver.displayScale(),
             contentSizeCategory: UIApplication.shared.preferredContentSizeCategory.rawValue)
         let key = PTRichTextCacheKey(contentHash: richText.contentHash,
                                      context: renderContext,

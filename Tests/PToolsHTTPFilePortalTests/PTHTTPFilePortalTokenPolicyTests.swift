@@ -25,6 +25,18 @@ final class PTHTTPFilePortalTokenPolicyTests: XCTestCase {
                                                           now: now))
     }
 
+    func testRejectsTokensThatCannotBePlacedInARestrictedCookie() {
+        XCTAssertFalse(PTHTTPFilePortalTokenPolicy.isValid(String(repeating: "a", count: 31) + "=",
+                                                          expiresAt: now.addingTimeInterval(60),
+                                                          now: now))
+        XCTAssertFalse(PTHTTPFilePortalTokenPolicy.isValid(String(repeating: "a", count: 31) + ";x",
+                                                          expiresAt: now.addingTimeInterval(60),
+                                                          now: now))
+        XCTAssertTrue(PTHTTPFilePortalTokenPolicy.isValid(String(repeating: "a", count: 31) + "-",
+                                                         expiresAt: now.addingTimeInterval(60),
+                                                         now: now))
+    }
+
     func testConstantTimeComparatorHandlesDifferentLengthsWithoutNarrowing() {
         let longToken = String(repeating: "x", count: 1_024)
         XCTAssertTrue(PTHTTPFilePortalTokenPolicy.constantTimeEqual(longToken, longToken))

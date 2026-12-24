@@ -286,6 +286,12 @@ open class VideoConverter {
         
         // 🌟 时长也是底层的，必须 await
         let assetDuration = try await asset.load(.duration)
+        guard assetDuration.isNumeric,
+              assetDuration.seconds.isFinite,
+              assetDuration.seconds > 0 else {
+            self.restore()
+            throw NSError(domain: "PTVideoEditor", code: 402, userInfo: [NSLocalizedDescriptionKey: "视频时长无效"])
+        }
         
         if let trimPositions = option?.trimRange {
             let value = trimPositions.1 - trimPositions.0
@@ -298,7 +304,20 @@ open class VideoConverter {
         
         try videoCompositionTrack.insertTimeRange(range, of: videoTrack, at: .zero)
 
-        let newDuration = Double(duration.seconds) / (self.option?.speed ?? 1)
+        let speed = self.option?.speed ?? 1
+        guard duration.isNumeric,
+              duration.seconds.isFinite,
+              duration.seconds > 0,
+              speed.isFinite,
+              speed > 0 else {
+            self.restore()
+            throw NSError(domain: "PTVideoEditor", code: 403, userInfo: [NSLocalizedDescriptionKey: "视频导出时长或速度无效"])
+        }
+        let newDuration = duration.seconds / speed
+        guard newDuration.isFinite, newDuration > 0 else {
+            self.restore()
+            throw NSError(domain: "PTVideoEditor", code: 404, userInfo: [NSLocalizedDescriptionKey: "视频导出时长溢出"])
+        }
         let time = CMTime(seconds: newDuration, preferredTimescale: duration.timescale)
         let newRange = CMTimeRange(start: .zero, duration: duration)
         videoCompositionTrack.scaleTimeRange(newRange, toDuration: time)
@@ -437,7 +456,10 @@ open class VideoConverter {
             // 开启一个轮询子任务，专门向外播报进度
             let progressTask = Task { @MainActor in
                 while exportSession.status == .exporting || exportSession.status == .waiting {
-                    self.progressCallback?(Double(exportSession.progress))
+                    let progress = Double(exportSession.progress)
+                    if progress.isFinite {
+                        self.progressCallback?(min(1, max(0, progress)))
+                    }
                     try? await Task.sleep(nanoseconds: 100_000_000)
                 }
             }
@@ -535,8 +557,10 @@ open class VideoConverter {
                             let progress = timeStamp.seconds / totalDuration
                             
                             // 💡 修复点 3：仅仅在这里切回主线程去更新 UI 进度
-                            Task { @MainActor in
-                                localProgressCallback?(progress)
+                            if progress.isFinite {
+                                Task { @MainActor in
+                                    localProgressCallback?(min(1, max(0, progress)))
+                                }
                             }
                         }
                     } else {

@@ -29,7 +29,8 @@ final class HierarchyInspectorSearchView: BaseView {
         )
     )
 
-    private(set) lazy var separatorView = SeparatorView(style: .medium, thickness: UIScreen.main.scale)
+    private(set) lazy var separatorView = SeparatorView(style: .medium,
+                                                        thickness: PTUIKitSceneResolver.displayScale(for: self))
 
     override var canBecomeFirstResponder: Bool {
         textField.canBecomeFirstResponder

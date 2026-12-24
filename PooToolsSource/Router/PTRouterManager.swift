@@ -32,10 +32,10 @@ public class PTRouterManager: NSObject {
     public var useCache: Bool = false
 
     // MARK: - 注册路由
-    public static func addGloableRouter(_ excludeCocoapods: Bool = false,
-                                        _ urlPath: String,
-                                        _ userInfo: [String: any Any & Sendable],
-                                        forceCheckEnable: Bool = false) async -> (any Sendable)? {
+    public static func addGlobalRouter(_ excludeCocoapods: Bool = false,
+                                       _ urlPath: String,
+                                       _ userInfo: [String: any Any & Sendable],
+                                       forceCheckEnable: Bool = false) async -> (any Sendable)? {
         
         PTRouter.globalOpenFailedHandler { (info) in
             guard let matchFailedKey = info[PTRouter.matchFailedKey] as? String else { return }
@@ -44,6 +44,18 @@ public class PTRouterManager: NSObject {
         }
         
         return await PTRouterManager.registerRouterMap(excludeCocoapods, urlPath, userInfo,forceCheckEnable: forceCheckEnable)
+    }
+
+    /// Legacy misspelling kept as a source-compatible bridge.
+    @available(*, deprecated, renamed: "addGlobalRouter(_:_:_:forceCheckEnable:)")
+    public static func addGloableRouter(_ excludeCocoapods: Bool = false,
+                                        _ urlPath: String,
+                                        _ userInfo: [String: any Any & Sendable],
+                                        forceCheckEnable: Bool = false) async -> (any Sendable)? {
+        await addGlobalRouter(excludeCocoapods,
+                              urlPath,
+                              userInfo,
+                              forceCheckEnable: forceCheckEnable)
     }
     
     // MARK: -注册web与服务调用
@@ -58,6 +70,7 @@ extension PTRouterManager {
     static var apiArray = [String]()
     static var classMapArray = [String]()
     static var registerRouterList: Array = [[String: String]]()
+    private static var registeredRouterSignature: String?
 
     // MARK: - 自动注册路由
     public class func registerRouterMap(_ excludeCocoapods: Bool = false,
@@ -68,15 +81,22 @@ extension PTRouterManager {
         if registerRouterList.isEmpty {
             registerRouterList = fetchRouterRegisterClass(excludeCocoapods)
         }
-        for item in registerRouterList {
-            var priority: UInt32 = 0
-            if let number = UInt32(item[PTRouterPriority] ?? "0") {
-                priority = number
+        let signature = registerRouterList
+            .map { "\($0[PTRouterPath] ?? "")|\($0[PTRouterClassName] ?? "")|\($0[PTRouterPriority] ?? "0")" }
+            .sorted()
+            .joined(separator: "\n")
+        if !PTRouter.shareInstance.routerLoaded || registeredRouterSignature != signature {
+            for item in registerRouterList {
+                var priority: UInt32 = 0
+                if let number = UInt32(item[PTRouterPriority] ?? "0") {
+                    priority = number
+                }
+                PTRouter.addRouterItem(patternString: item[PTRouterPath] ?? "", priority: priority, classString: item[PTRouterClassName] ?? "")
             }
-            PTRouter.addRouterItem(patternString: item[PTRouterPath] ?? "", priority: priority, classString: item[PTRouterClassName] ?? "")
+            registeredRouterSignature = signature
+            PTRouter.routerLoadStatus(true)
         }
                 let endRegisterTime = CFAbsoluteTimeGetCurrent()
-                PTRouter.routerLoadStatus(true)
                 if PTRouterManager.shareInstance.useCache {
                     PTRouter.shareInstance.logcat?("使用缓存注册路由耗时：\(endRegisterTime - beginRegisterTime)", .logNormal, "")
                 } else {

@@ -378,47 +378,90 @@ public extension UIImage {
     
     //MARK: 獲取圖片中某個像素點的顏色
     ///獲取圖片中某個像素點的顏色
-    func getImgePointColor(point:CGPoint) -> UIColor {
-        guard point.x >= 0, point.y >= 0,
+    func getImagePointColor(point: CGPoint) -> UIColor {
+        guard point.x.isFinite, point.y.isFinite,
+              size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              point.x >= 0, point.y >= 0,
               point.x < size.width, point.y < size.height,
               let context = getImageContext(),
               let data = context.data else {
             return .clear
         }
 
-        let newImgData = data.assumingMemoryBound(to: UInt8.self)
-        
-        // 根据当前所选择的点计算出对应位图数据的index
-        let offset = Int(point.y * size.width + point.x) * 4
-        
-        // 获取4种信息
-        let alpha = (newImgData + offset).pointee
-        let red   = (newImgData + (offset + 1)).pointee
-        let green = (newImgData + (offset + 2)).pointee
-        let blue  = (newImgData + (offset + 3)).pointee
-        
-        // 得到颜色
-        return UIColor(red: CGFloat(red)/255.0, green: CGFloat(green)/255.0, blue: CGFloat(blue)/255.0, alpha: CGFloat(alpha)/255.0)
+        let width = context.width
+        let height = context.height
+        guard width > 0, height > 0, context.bytesPerRow >= width * 4 else { return .clear }
+
+        let normalizedX = min(max(point.x / size.width, 0), 1)
+        let normalizedY = min(max(point.y / size.height, 0), 1)
+        let pixelX = min(max(Int((normalizedX * CGFloat(width - 1)).rounded()), 0), width - 1)
+        // CGContext's backing store is bottom-up while UIImage points are
+        // top-down.  Quantize using the actual bitmap dimensions, not points.
+        let pixelYFromTop = min(max(Int((normalizedY * CGFloat(height - 1)).rounded()), 0), height - 1)
+        let pixelY = height - 1 - pixelYFromTop
+        let offset = pixelY * context.bytesPerRow + pixelX * 4
+        let bytes = data.assumingMemoryBound(to: UInt8.self)
+        let first = bytes.advanced(by: offset)
+
+        let alphaInfo = context.alphaInfo
+        let isFirstAlpha = alphaInfo == .first || alphaInfo == .premultipliedFirst || alphaInfo == .noneSkipFirst
+        let isPremultiplied = alphaInfo == .premultipliedFirst || alphaInfo == .premultipliedLast
+        let alphaByte = alphaInfo == .none || alphaInfo == .noneSkipFirst || alphaInfo == .noneSkipLast
+            ? UInt8.max
+            : (isFirstAlpha ? first.pointee : first.advanced(by: 3).pointee)
+        let redByte = isFirstAlpha ? first.advanced(by: 1).pointee : first.pointee
+        let greenByte = isFirstAlpha ? first.advanced(by: 2).pointee : first.advanced(by: 1).pointee
+        let blueByte = isFirstAlpha ? first.advanced(by: 3).pointee : first.advanced(by: 2).pointee
+
+        let alpha = CGFloat(alphaByte) / 255
+        let red = isPremultiplied && alpha > 0
+            ? min(CGFloat(redByte) / 255 / alpha, 1)
+            : CGFloat(redByte) / 255
+        let green = isPremultiplied && alpha > 0
+            ? min(CGFloat(greenByte) / 255 / alpha, 1)
+            : CGFloat(greenByte) / 255
+        let blue = isPremultiplied && alpha > 0
+            ? min(CGFloat(blueByte) / 255 / alpha, 1)
+            : CGFloat(blueByte) / 255
+        return UIColor(red: red, green: green, blue: blue, alpha: alpha)
+    }
+
+    /// Legacy misspelling kept as a source-compatible bridge.
+    @available(*, deprecated, renamed: "getImagePointColor(point:)")
+    func getImgePointColor(point: CGPoint) -> UIColor {
+        getImagePointColor(point: point)
     }
     
     func getImageContext() -> CGContext? {
-        guard let currentImage = cgImage else { return nil }
-        
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0 else { return nil }
+
+        // Render through UIImage so scale and orientation are respected before
+        // exposing a raw pixel buffer to callers.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
+        let rendered = renderer.image { _ in
+            self.draw(in: CGRect(origin: .zero, size: self.size))
+        }
+        guard let currentImage = rendered.cgImage else { return nil }
+
         let bitmapInfo = CGBitmapInfo.byteOrderDefault.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue
-        let thumbSize = CGSize(width: max(size.width, 1), height: max(size.height, 1))
         let colorSpace = CGColorSpaceCreateDeviceRGB()
         
         guard let context = CGContext(data: nil,
-                                      width: Int(thumbSize.width),
-                                      height: Int(thumbSize.height),
+                                      width: currentImage.width,
+                                      height: currentImage.height,
                                       bitsPerComponent: 8,
-                                      bytesPerRow: Int(thumbSize.width) * 4,
+                                      bytesPerRow: currentImage.width * 4,
                                       space: colorSpace,
                                       bitmapInfo: bitmapInfo) else {
             return nil
         }
         
-        let drawRect = CGRect(x: 0, y: 0, width: thumbSize.width, height: thumbSize.height)
+        let drawRect = CGRect(x: 0, y: 0, width: currentImage.width, height: currentImage.height)
         context.draw(currentImage, in: drawRect)
         return context
     }

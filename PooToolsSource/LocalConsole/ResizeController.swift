@@ -606,11 +606,6 @@ class PlatterView: UIView {
         backgroundButton.isHidden = true
     }
     
-    @available(iOS, introduced: 8.0, deprecated: 17.0,message: "17後不再支持了")
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        layer.borderColor = UIColor.randomColor.cgColor
-    }
-    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }

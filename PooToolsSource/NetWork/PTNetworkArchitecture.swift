@@ -41,14 +41,16 @@ public struct PTNetworkSessionConfiguration: Equatable, Sendable {
                 retryTimes: Int = 3,
                 retryDelay: TimeInterval = 1.5,
                 retryAPIStatusCode: Int = 502) {
-        self.requestTimeout = max(0, requestTimeout)
-        self.downloadRequestTimeout = max(0, downloadRequestTimeout)
-        self.resourceTimeout = max(0, resourceTimeout)
+        let safeRequestTimeout = PTRetryPolicy.normalizedDuration(requestTimeout)
+        let safeDownloadTimeout = PTRetryPolicy.normalizedDuration(downloadRequestTimeout)
+        self.requestTimeout = safeRequestTimeout
+        self.downloadRequestTimeout = safeDownloadTimeout
+        self.resourceTimeout = max(safeRequestTimeout, PTRetryPolicy.normalizedDuration(resourceTimeout))
         self.waitsForConnectivity = waitsForConnectivity
         self.memoryCapacity = max(0, memoryCapacity)
         self.diskCapacity = max(0, diskCapacity)
         self.retryTimes = max(0, retryTimes)
-        self.retryDelay = max(0, retryDelay)
+        self.retryDelay = PTRetryPolicy.normalizedDuration(retryDelay)
         self.retryAPIStatusCode = retryAPIStatusCode
     }
 
@@ -126,7 +128,7 @@ public struct PTNetworkRequest: Sendable, Hashable {
         self.headers = headers
         self.body = body
         self.cachePolicy = cachePolicy
-        self.cacheExpiration = max(0, cacheExpiration)
+        self.cacheExpiration = cacheExpiration.isFinite ? max(0, cacheExpiration) : 0
         self.deduplication = deduplication
     }
 }
@@ -244,11 +246,16 @@ public actor PTNetworkExecutor {
                 headers: request.headers,
                 body: request.body,
                 timeout: network.requestEnvironment.requestTimeout)
-            let response = try await transport.send(headlessRequest).validatedStatus()
-            return PTNetworkResponse(request: request,
-                                     statusCode: response.statusCode,
-                                     headers: response.headers,
-                                     data: response.data)
+            do {
+                let response = try await transport.send(headlessRequest)
+                    .validatedStatus(allowNotModified: true)
+                return PTNetworkResponse(request: request,
+                                         statusCode: response.statusCode,
+                                         headers: response.headers,
+                                         data: response.data)
+            } catch {
+                throw PTNetworkError.typed(from: error)
+            }
         }
 #endif
         var urlRequest = URLRequest(url: request.url)

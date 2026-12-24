@@ -236,7 +236,6 @@
 		552893202AE884A1009135F9 /* PTMediaBrowserConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTMediaBrowserConfig.swift; sourceTree = "<group>"; };
 		552893222AE885A8009135F9 /* PTMediaBrowserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTMediaBrowserModel.swift; sourceTree = "<group>"; };
 		552BECC82DDEDBB900A5BDBB /* PTLazyViewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTLazyViewContainer.swift; sourceTree = "<group>"; };
-		552C4D632D9B87FA00B0CE53 /* PTSnapKitEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTSnapKitEX.swift; sourceTree = "<group>"; };
 		552CCF4A2E82BA2200646943 /* PTBaseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTBaseButton.swift; sourceTree = "<group>"; };
 		552F078F2B15C66D00CB47CD /* PHAsset+PTEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PHAsset+PTEX.swift"; sourceTree = "<group>"; };
 		552F079F2B16790800CB47CD /* UIGraphicsImageRenderer+PTEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIGraphicsImageRenderer+PTEX.swift"; sourceTree = "<group>"; };
@@ -2966,7 +2965,6 @@
 				552BECC82DDEDBB900A5BDBB /* PTLazyViewContainer.swift */,
 				55442C852E8C264F000B38DD /* PTNavBar.swift */,
 				551D9B882E9E304000EE99BF /* PTPlayerViewController.swift */,
-				552C4D632D9B87FA00B0CE53 /* PTSnapKitEX.swift */,
 				55040A832E20B37C0074A047 /* PTTriangleView.swift */,
 				55102A882AFF575900E9529D /* PTUnavailableFunction.swift */,
 				5590CB972F1F2F3A003DD740 /* PTTabBarView.swift */,

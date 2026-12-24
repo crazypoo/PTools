@@ -420,7 +420,7 @@ public class PTSegmentView: UIView {
             if let subV = subViewArr[indexs] as? PTSegmentSubView {
                 switch indexs {
                 case 0:
-                    scrolView.pt.scrolToLeftAnimation(animation: true)
+                    scrolView.pt.scrollToLeftAnimation(animation: true)
                 default:
                     scrolView.scrollRectToVisible(CGRect(x: (subV.frame.origin.x) + (subV.frame.size.width) / 2, y: 0, width: (subV.frame.size.width), height: frame.size.height), animated: true)
                 }

@@ -26,17 +26,16 @@ public extension UIImageView {
             // 当前点在图片中的相对位置 (优化：移除 CGPointMake，使用原生 CGPoint)
             let pInImage = CGPoint(x: point.x * thumbSize.width / self.bounds.width,
                                    y: point.y * thumbSize.height / self.bounds.height)
-            //TODO: 此处假设 getImgePointColor 是 UIImage 的自定义扩展，拼写可能存在错别字，建议同步检查 UIImage 扩展中的命名
-            return currentImage.getImgePointColor(point: pInImage)
+            return currentImage.getImagePointColor(point: pInImage)
         } else {
             return .clear
         }
     }
     
-    //TODO: 由于内部使用的是 Kingfisher，此方法名带有 SDWebImage 可能会引起误解，建议未来重命名
-    @objc func pt_SDWebImage(imageString:String,
-                             placeholder:UIImage? = nil,
-                             loadedHandler:PTImageLoadHandler? = nil) {
+    // Canonical name: the implementation uses Kingfisher, not SDWebImage.
+    @objc func pt_setWebImage(imageString: String,
+                              placeholder: UIImage? = nil,
+                              loadedHandler: PTImageLoadHandler? = nil) {
         let empty = placeholder ?? PTAppBaseConfig.share.defaultPlaceholderImage
         kf.setImage(with: URL(string: imageString),placeholder: empty,options: PTAppBaseConfig.share.webImageLoadOptions()) { result in
             switch result {
@@ -46,6 +45,16 @@ public extension UIImageView {
                 loadedHandler?(error,nil,nil)
             }
         }
+    }
+
+    /// Legacy SDWebImage name kept for source compatibility.
+    @available(*, deprecated, renamed: "pt_setWebImage(imageString:placeholder:loadedHandler:)")
+    @objc func pt_SDWebImage(imageString: String,
+                             placeholder: UIImage? = nil,
+                             loadedHandler: PTImageLoadHandler? = nil) {
+        pt_setWebImage(imageString: imageString,
+                       placeholder: placeholder,
+                       loadedHandler: loadedHandler)
     }
     
     // MARK: - Runtime

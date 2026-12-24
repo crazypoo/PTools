@@ -25,6 +25,8 @@ public struct PTWebResponse: Sendable, Codable {
 }
 
 public struct PTWebSecurityPolicy: Sendable, Equatable {
+    public static let maximumSupportedTimeout: Duration = .seconds(5 * 60)
+
     public let allowedMethods: Set<String>
     public let allowedOrigins: Set<String>
     public let mainFrameOnly: Bool
@@ -44,11 +46,20 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
         self.allowedMethods = Set(allowedMethods.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
         self.allowedOrigins = Set(allowedOrigins.compactMap(Self.normalizedOrigin))
         self.mainFrameOnly = mainFrameOnly
-        self.timeout = timeout
+        let timeoutValue = Double(timeout.components.seconds)
+            + Double(timeout.components.attoseconds) / 1_000_000_000_000_000_000
+        self.timeout = timeoutValue.isFinite
+            ? .seconds(min(max(timeoutValue, 0), Self.seconds(Self.maximumSupportedTimeout)))
+            : .zero
         self.maxPayloadBytes = max(1, maxPayloadBytes)
-        self.allowedNavigationSchemes = Set(allowedNavigationSchemes.map { $0.lowercased() })
+        self.allowedNavigationSchemes = Set(allowedNavigationSchemes.map { $0.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
         self.legacyPromptEnabled = legacyPromptEnabled
         self.allowLocalAppContent = allowLocalAppContent
+    }
+
+    private static func seconds(_ duration: Duration) -> Double {
+        Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
     }
 
     // English: Preserve the 5.x seven-argument initializer while keeping local content opt-in.

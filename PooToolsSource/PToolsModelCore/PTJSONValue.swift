@@ -21,7 +21,10 @@ public struct PTJSONNumber: Sendable, Hashable, Codable, Equatable {
     public var int64Value: Int64? { Int64(rawRepresentation) }
     public var uint64Value: UInt64? { UInt64(rawRepresentation) }
     public var decimalValue: Decimal? { Decimal(string: rawRepresentation, locale: Locale(identifier: "en_US_POSIX")) }
-    public var doubleValue: Double? { Double(rawRepresentation) }
+    public var doubleValue: Double? {
+        guard let value = Double(rawRepresentation), value.isFinite else { return nil }
+        return value
+    }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -373,11 +373,11 @@ private extension InspectorHighlightView {
         switch isHighlighted ?? isDragging {
         case true:
             contentView.backgroundColor = borderColor?.withAlphaComponent(colorStyle.disabledAlpha)
-            borderWidth = 4 / UIScreen.main.scale
+            borderWidth = 4 / PTUIKitSceneResolver.displayScale(for: self)
 
         case false:
             contentView.backgroundColor = borderColor?.withAlphaComponent(colorStyle.disabledAlpha * 0.08)
-            borderWidth = 2 / UIScreen.main.scale
+            borderWidth = 2 / PTUIKitSceneResolver.displayScale(for: self)
         }
     }
 }

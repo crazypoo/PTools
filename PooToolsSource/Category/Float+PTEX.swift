@@ -15,21 +15,25 @@ public extension Float {
     ///单精度的随机数
     static func randomFloatNumber(lower: Float = 0,
                                   upper: Float = 100) -> Float {
-        (Float(arc4random()) / Float(UInt32.max)) * (upper - lower) + lower
+        guard lower.isFinite, upper.isFinite else { return 0 }
+        let bounds = min(lower, upper)...max(lower, upper)
+        return Float.random(in: bounds)
     }
     
     func floatToPlayTimeString() ->String {
-        var returnValue = "0:00"
-        if self < 60 {
-          returnValue = String(format: "0:%.02d", Int(self.rounded(.up)))
-        } else if self < 3600 {
-          returnValue = String(format: "%.02d:%.02d", Int(self / 60), Int(self) % 60)
-        } else if self.isFinite {
-          let hours = Int(self / 3600)
-          let remainingMinutesInSeconds = Int(self) - hours * 3600
-          returnValue = String(format: "%.02d:%.02d:%.02d", hours, Int(remainingMinutesInSeconds / 60), Int(remainingMinutesInSeconds) % 60)
+        guard isFinite, self > 0 else { return "0:00" }
+        // Round up once, then split the normalized total. This carries 59.x
+        // to 1:00 instead of producing an invalid 0:60.
+        let roundedSeconds = min(Double(self).rounded(.up), Double(Int.max - 1))
+        let totalSeconds = max(0, Int(roundedSeconds))
+        let seconds = totalSeconds % 60
+        let totalMinutes = totalSeconds / 60
+        let minutes = totalMinutes % 60
+        let hours = totalMinutes / 60
+        if hours > 0 {
+            return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
         }
-        return returnValue
+        return String(format: "%02d:%02d", totalMinutes, seconds)
     }
     
     var cgFloat: CGFloat {
@@ -72,7 +76,13 @@ public extension BinaryFloatingPoint {
     /// English: Converts a binary floating-point value to Int using truncation toward zero.
     /// Español: Convierte un valor de coma flotante binaria a Int truncando hacia cero.
     /// 中文：将二进制浮点值向零截断转换为 Int。
-    var int: Int { Int(self) }
+    var int: Int {
+        let value = Double(self)
+        guard value.isFinite else { return value.sign == .minus ? Int.min : Int.max }
+        if value >= Double(Int.max) { return Int.max }
+        if value <= Double(Int.min) { return Int.min }
+        return Int(value)
+    }
     
     ///    截取二进制浮点数
     ///
@@ -88,7 +98,8 @@ public extension BinaryFloatingPoint {
     ///   - rule: The rounding rule to use.
     /// - Returns: The rounded value.
     func rounded(_ places: Int, rule: FloatingPointRoundingRule = .up) -> Self {
-        let factor = Self(pow(10.0, Double(max(0, places))))
+        let factor = Self(pow(10.0, Double(min(max(0, places), 18))))
+        guard factor.isFinite, self.isFinite else { return self }
         return (self * factor).rounded(rule) / factor
     }
 }

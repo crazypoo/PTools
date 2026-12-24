@@ -13,19 +13,29 @@ public extension CGSize {
     static let SwitchSize = CGSizeMake(51, 31)
     
     static func from(archivedData data: Data) throws -> CGSize {
-        var sizeObj = CGSize.zero
         let unarchiver = try NSKeyedUnarchiver(forReadingFrom: data)
-        unarchiver.requiresSecureCoding = false
-        if let size = unarchiver.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NSValue {
-            sizeObj =  size.cgSizeValue
+        unarchiver.requiresSecureCoding = true
+        defer { unarchiver.finishDecoding() }
+        guard let size = unarchiver.decodeObject(of: [NSValue.self],
+                                                 forKey: NSKeyedArchiveRootObjectKey) as? NSValue else {
+            throw CocoaError(.coderReadCorrupt)
         }
-        unarchiver.finishDecoding()
-        return sizeObj
+        return size.cgSizeValue
     }
     
     static func archiveData() throws -> Data {
-        let data = try? NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: false)
-        return data ?? Data()
+        try CGSize.zero.archiveData()
+    }
+
+    /// Securely archives this value as an allow-listed NSValue.
+    func archiveData() throws -> Data {
+        guard width.isFinite, height.isFinite else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        let archiver = NSKeyedArchiver(requiringSecureCoding: true)
+        archiver.encode(NSValue(cgSize: self), forKey: NSKeyedArchiveRootObjectKey)
+        archiver.finishEncoding()
+        return archiver.encodedData
     }
     
     init(side: CGFloat) {

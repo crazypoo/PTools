@@ -60,6 +60,37 @@ private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sen
     }
 }
 
+private final class PTWebBridgeCancellationBox<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var gate: PTWebBridgeContinuationGate<Value>?
+    private var isCancelled = false
+
+    func set(_ gate: PTWebBridgeContinuationGate<Value>) {
+        let shouldCancel = withLock { () -> Bool in
+            if isCancelled { return true }
+            self.gate = gate
+            return false
+        }
+        if shouldCancel { gate.finishFailure(.unavailable) }
+    }
+
+    func cancel() {
+        let gate = withLock { () -> PTWebBridgeContinuationGate<Value>? in
+            isCancelled = true
+            let gate = self.gate
+            self.gate = nil
+            return gate
+        }
+        gate?.finishFailure(.unavailable)
+    }
+
+    private func withLock<T>(_ operation: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation()
+    }
+}
+
 @MainActor
 public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     public static let messageName = "PToolsBridge"
@@ -123,30 +154,40 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         let requestGeneration = generation
         let timeout = policy.timeout
         let script = "window.PToolsBridge && window.PToolsBridge[\(jsonLiteral(method.name))](\(jsonLiteral(payload.base64EncodedString())))"
-        let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
-            let gate = PTWebBridgeContinuationGate(continuation)
-            Task { @MainActor [weak self, weak webView] in
-                guard let self, let webView else {
-                    gate.finishFailure(.unavailable)
+        let cancellationBox = PTWebBridgeCancellationBox<Data>()
+        let data = try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                let gate = PTWebBridgeContinuationGate(continuation)
+                cancellationBox.set(gate)
+                guard !Task.isCancelled else {
+                    cancellationBox.cancel()
                     return
                 }
-                do {
-                    let value = try await webView.evaluateJavaScript(script, in: nil, contentWorld: .page)
-                    gate.finishSuccess(try self.data(fromJavaScriptValue: value))
-                } catch {
-                    gate.finishFailure(.executionFailed)
+                Task { @MainActor [weak self, weak webView] in
+                    guard let self, let webView else {
+                        gate.finishFailure(.unavailable)
+                        return
+                    }
+                    do {
+                        let value = try await webView.evaluateJavaScript(script, in: nil, contentWorld: .page)
+                        gate.finishSuccess(try self.data(fromJavaScriptValue: value))
+                    } catch {
+                        gate.finishFailure(.executionFailed)
+                    }
                 }
-            }
-            let timeoutTask = Task { @MainActor in
-                do {
-                    try await Task.sleep(for: timeout)
-                    gate.finishFailure(.timedOut)
-                } catch {
-                    // The gate cancels this task after the WebKit call completes.
+                let timeoutTask = Task { @MainActor in
+                    do {
+                        try await Task.sleep(for: timeout)
+                        gate.finishFailure(.timedOut)
+                    } catch {
+                        // The gate cancels this task after the WebKit call completes.
+                    }
                 }
+                gate.setTimeoutTask(timeoutTask)
             }
-            gate.setTimeoutTask(timeoutTask)
-        }
+        }, onCancel: {
+            cancellationBox.cancel()
+        })
         guard !isInvalidated, requestGeneration == generation else { throw PTWebBridgeError.unavailable }
         return data
     }
@@ -164,33 +205,43 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         let object = try JSONSerialization.jsonObject(with: encodedArguments)
         let requestGeneration = generation
         let timeout = policy.timeout
-        let data = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
-            let gate = PTWebBridgeContinuationGate(continuation)
-            Task { @MainActor [weak self, weak webView] in
-                guard let self, let webView else {
-                    gate.finishFailure(.unavailable)
+        let cancellationBox = PTWebBridgeCancellationBox<Data>()
+        let data = try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                let gate = PTWebBridgeContinuationGate(continuation)
+                cancellationBox.set(gate)
+                guard !Task.isCancelled else {
+                    cancellationBox.cancel()
                     return
                 }
-                do {
-                    let value = try await webView.callAsyncJavaScript("return (\(function))(argumentsValue);",
-                                                                       arguments: ["argumentsValue": object],
-                                                                       in: nil,
-                                                                       contentWorld: .page)
-                    gate.finishSuccess(try self.data(fromJavaScriptValue: value))
-                } catch {
-                    gate.finishFailure(.executionFailed)
+                Task { @MainActor [weak self, weak webView] in
+                    guard let self, let webView else {
+                        gate.finishFailure(.unavailable)
+                        return
+                    }
+                    do {
+                        let value = try await webView.callAsyncJavaScript("return (\(function))(argumentsValue);",
+                                                                           arguments: ["argumentsValue": object],
+                                                                           in: nil,
+                                                                           contentWorld: .page)
+                        gate.finishSuccess(try self.data(fromJavaScriptValue: value))
+                    } catch {
+                        gate.finishFailure(.executionFailed)
+                    }
                 }
-            }
-            let timeoutTask = Task { @MainActor in
-                do {
-                    try await Task.sleep(for: timeout)
-                    gate.finishFailure(.timedOut)
-                } catch {
-                    // The gate cancels this task after the WebKit call completes.
+                let timeoutTask = Task { @MainActor in
+                    do {
+                        try await Task.sleep(for: timeout)
+                        gate.finishFailure(.timedOut)
+                    } catch {
+                        // The gate cancels this task after the WebKit call completes.
+                    }
                 }
+                gate.setTimeoutTask(timeoutTask)
             }
-            gate.setTimeoutTask(timeoutTask)
-        }
+        }, onCancel: {
+            cancellationBox.cancel()
+        })
         guard !isInvalidated, requestGeneration == generation else { throw PTWebBridgeError.unavailable }
         return try JSONDecoder().decode(type, from: data)
     }

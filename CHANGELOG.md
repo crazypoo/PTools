@@ -5,6 +5,7 @@
 ## 6.0.1 (candidate; tag pending Jax)
 
 - `6.0.1`：PT601-V1-001～128 完成全仓可靠性与发布闭环：HTTP Portal token、ConstraintLayout 事务、TreePicker 长名称、SwiftPM ownership、场景解析、生命周期门禁、产品覆盖矩阵、性能量测协议和 6.0.1 status ledger。Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 验证，未提前宣称 GA。
+- `6.0.1 V2`：PT601-V2-001～097 完成 legacy 解耦、稳定性、网络/模型边界、UIKit/媒体生命周期和证据治理收口；新增逐项 V2 ledger、provenance、fail-closed Phase F validator 与 live manifest capture 入口。历史 manifest 不作为当前 live 通过证据，Xcode consumer、Archive、真机、性能、最新 CI 和正式 tag 仍由 Jax 验证。
 
 ## 6.0.0
 

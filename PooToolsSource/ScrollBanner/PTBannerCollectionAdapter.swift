@@ -49,9 +49,15 @@ final class PTBannerCollectionAdapter {
     }
 
     func makeSection(models: [PTBannerModel]) -> PTSection {
+        var seenIdentifiers: [String: Int] = [:]
         let rows = models.map { model in
-            PTRows(ID: PTBannerCell.ID,
-                   diffId: model.identifier,
+            let occurrence = seenIdentifiers[model.identifier, default: 0]
+            seenIdentifiers[model.identifier] = occurrence + 1
+            let diffIdentifier = occurrence == 0
+                ? model.identifier
+                : "\(model.identifier)#\(occurrence)"
+            return PTRows(ID: PTBannerCell.ID,
+                   diffId: diffIdentifier,
                    dataModel: model)
         }
         return PTSection(identifier: "PTBanner.banner", rows: rows)

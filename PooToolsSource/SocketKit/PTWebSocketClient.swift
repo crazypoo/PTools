@@ -156,11 +156,17 @@ public enum PTWebSocketReconnectPolicy: Sendable, Equatable {
         guard case .exponential(_, let initialDelay, let multiplier, let maxDelay, let jitter) = self else {
             return .zero
         }
-        let exponent = max(0, attempt - 1)
-        let base = min(maxDelay.ptSeconds, initialDelay.ptSeconds * pow(max(1, multiplier), Double(exponent)))
-        let boundedJitter = min(1, max(0, jitter))
-        let offset = (min(1, max(0, randomUnit)) * 2 - 1) * boundedJitter
-        return .seconds(max(0, base * (1 + offset)))
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+        let safeMaximum = max(0, maxDelay.ptSeconds.isFinite ? maxDelay.ptSeconds : 0)
+        let safeInitial = max(0, initialDelay.ptSeconds.isFinite ? initialDelay.ptSeconds : 0)
+        let safeMultiplier = multiplier.isFinite ? min(max(1, multiplier), 16) : 1
+        let rawBase = safeInitial * pow(safeMultiplier, Double(exponent))
+        let base = min(safeMaximum, rawBase.isFinite ? rawBase : safeMaximum)
+        let boundedJitter = min(1, max(0, jitter.isFinite ? jitter : 0))
+        let unit = min(1, max(0, randomUnit.isFinite ? randomUnit : 0.5))
+        let offset = (unit * 2 - 1) * boundedJitter
+        let result = base * (1 + offset)
+        return .seconds(min(safeMaximum, max(0, result.isFinite ? result : safeMaximum)))
     }
 }
 
@@ -170,9 +176,15 @@ public struct PTWebSocketHeartbeatConfiguration: Sendable, Equatable {
     public let enabled: Bool
 
     public init(interval: Duration = .seconds(30), timeout: Duration = .seconds(15), enabled: Bool = true) {
-        self.interval = interval
-        self.timeout = timeout
+        self.interval = Self.normalized(interval, minimum: 1)
+        self.timeout = Self.normalized(timeout, minimum: 1)
         self.enabled = enabled
+    }
+
+    private static func normalized(_ duration: Duration, minimum: Double) -> Duration {
+        let seconds = duration.ptSeconds
+        guard seconds.isFinite else { return .seconds(minimum) }
+        return .seconds(max(minimum, min(seconds, 7 * 24 * 60 * 60)))
     }
 }
 
@@ -229,16 +241,16 @@ public struct PTWebSocketConfiguration: Sendable, Equatable {
                 stabilityThreshold: TimeInterval = 10) {
         self.url = url
         self.headers = headers
-        self.heartbeatInterval = max(1, heartbeatInterval)
-        self.heartbeatTimeout = max(1, heartbeatTimeout)
+        self.heartbeatInterval = Self.normalized(heartbeatInterval, minimum: 1)
+        self.heartbeatTimeout = Self.normalized(heartbeatTimeout, minimum: 1)
         self.maxReconnectAttempts = max(0, maxReconnectAttempts)
-        self.reconnectBaseDelay = max(0, reconnectBaseDelay)
+        self.reconnectBaseDelay = Self.normalized(reconnectBaseDelay, minimum: 0)
         self.maxQueuedMessages = max(1, maxQueuedMessages)
         self.automaticallyReconnect = automaticallyReconnect
         self.subprotocols = subprotocols
         self.reconnectPolicy = reconnectPolicy ?? (automaticallyReconnect
             ? .exponential(maxAttempts: maxReconnectAttempts,
-                          initialDelay: .seconds(max(0, reconnectBaseDelay)),
+                          initialDelay: .seconds(Self.normalized(reconnectBaseDelay, minimum: 0)),
                           multiplier: 2,
                           maxDelay: .seconds(60),
                           jitter: 0.2)
@@ -246,10 +258,15 @@ public struct PTWebSocketConfiguration: Sendable, Equatable {
         self.heartbeat = heartbeat ?? PTWebSocketHeartbeatConfiguration(interval: .seconds(self.heartbeatInterval), timeout: .seconds(self.heartbeatTimeout))
         self.sendBuffer = sendBuffer ?? PTWebSocketSendBufferConfiguration(capacity: self.maxQueuedMessages)
         self.trustPolicy = trustPolicy
-        self.connectionTimeout = max(1, connectionTimeout)
+        self.connectionTimeout = Self.normalized(connectionTimeout, minimum: 1)
         self.waitsForConnectivity = waitsForConnectivity
         self.maximumMessageSize = maximumMessageSize.map { max(1, $0) }
-        self.stabilityThreshold = max(0, stabilityThreshold)
+        self.stabilityThreshold = Self.normalized(stabilityThreshold, minimum: 0)
+    }
+
+    private static func normalized(_ value: TimeInterval, minimum: TimeInterval) -> TimeInterval {
+        guard value.isFinite else { return minimum }
+        return min(max(minimum, value), 7 * 24 * 60 * 60)
     }
 }
 
@@ -443,6 +460,7 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
     private var proxy: PTURLSessionWebSocketDelegateProxy?
     private var receiveTask: Task<Void, Never>?
     private var openContinuation: CheckedContinuation<Void, Error>?
+    private var connectionGeneration: UInt64 = 0
 
     public init() {
         let pair = AsyncStream<PTWebSocketTransportEvent>.makeStream()
@@ -456,11 +474,13 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
 
     public func connect(request: URLRequest, configuration: PTWebSocketTransportConfiguration) async throws {
         close(code: .goingAway, reason: nil)
+        connectionGeneration &+= 1
+        let generation = connectionGeneration
         let urlConfiguration = URLSessionConfiguration.default
         urlConfiguration.waitsForConnectivity = configuration.waitsForConnectivity
         urlConfiguration.timeoutIntervalForRequest = configuration.connectionTimeout
         let proxy = PTURLSessionWebSocketDelegateProxy(trustPolicy: configuration.trustPolicy) { [weak self] event in
-            Task { await self?.handle(event) }
+            Task { await self?.handle(event, generation: generation) }
         }
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 1
@@ -475,8 +495,13 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
         socket.resume()
 
         try await withTaskCancellationHandler(operation: {
+            try Task.checkCancellation()
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-                openContinuation = continuation
+                if Task.isCancelled {
+                    continuation.resume(throwing: PTWebSocketError.cancelled)
+                } else {
+                    openContinuation = continuation
+                }
             }
         }, onCancel: { [weak self] in
             Task { await self?.cancelPendingOpen() }
@@ -511,6 +536,7 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
     }
 
     public func close(code: PTWebSocketCloseCode = .normal, reason: String? = nil) {
+        connectionGeneration &+= 1
         openContinuation?.resume(throwing: PTWebSocketError.cancelled)
         openContinuation = nil
         receiveTask?.cancel()
@@ -529,7 +555,8 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
         close(code: .goingAway, reason: nil)
     }
 
-    private func handle(_ event: PTWebSocketTransportEvent) {
+    private func handle(_ event: PTWebSocketTransportEvent, generation: UInt64) {
+        guard generation == connectionGeneration else { return }
         switch event {
         case .opened:
             openContinuation?.resume(returning: ())
@@ -775,7 +802,7 @@ public actor PTWebSocketClient {
             emit(.connected(protocolName: protocolName))
             startHeartbeat(generation: generation)
             scheduleStableReset(generation: generation)
-            Task { await flushBuffer() }
+            Task { await flushBuffer(generation: generation) }
         case .message(let message):
             recordReceived(message)
             emit(.message(message))
@@ -840,8 +867,12 @@ public actor PTWebSocketClient {
         }
     }
 
-    private func flushBuffer() async {
+    private func flushBuffer(generation: UInt64) async {
         while let message = buffer.removeFirst() {
+            guard generation == currentGeneration, stateMachine.state == .connected else {
+                buffer.prepend(message)
+                return
+            }
             do {
                 try await transport.send(message)
                 recordSent(message)

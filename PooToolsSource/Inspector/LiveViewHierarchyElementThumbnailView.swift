@@ -9,6 +9,19 @@ import UIKit
 import ptools
 #endif
 
+private final class PTLiveViewHierarchyDisplayLinkProxy: NSObject {
+    weak var owner: LiveViewHierarchyElementThumbnailView?
+
+    init(owner: LiveViewHierarchyElementThumbnailView) {
+        self.owner = owner
+        super.init()
+    }
+
+    @objc func tick() {
+        owner?.refresh()
+    }
+}
+
 final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnailView {
     override var isHidden: Bool {
         didSet {
@@ -22,7 +35,7 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
     }
 
     deinit {
-//        stopLiveUpdatingSnapshot()
+        stopLiveUpdatingSnapshot()
     }
 
     private var displayLink: CADisplayLink? {
@@ -53,6 +66,7 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
 
         guard let window = window else {
             hoverGestureRecognizer.isEnabled = false
+            stopLiveUpdatingSnapshot()
             return
         }
 
@@ -66,13 +80,23 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
 
     @objc
     func startLiveUpdatingSnapshot() {
+        #if !DEBUG
+        stopLiveUpdatingSnapshot()
+        return
+        #else
         debounce(#selector(makeDisplayLinkIfNeeded), after: .average)
+        #endif
     }
 
     @objc
     func makeDisplayLinkIfNeeded() {
+        #if !DEBUG
+        return
+        #else
         guard displayLink == nil else { return }
-        displayLink = CADisplayLink(target: self, selector: #selector(refresh))
+        let proxy = PTLiveViewHierarchyDisplayLinkProxy(owner: self)
+        displayLink = CADisplayLink(target: proxy, selector: #selector(PTLiveViewHierarchyDisplayLinkProxy.tick))
+        #endif
     }
 
     @objc

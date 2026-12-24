@@ -261,6 +261,10 @@ public actor PTSyncEngine {
                     results.append(result)
                     publish(.completed(result))
                 }
+            } catch is CancellationError {
+                // Cancellation is a control-flow outcome, not a failed remote
+                // mutation. Leave the queue record untouched and stop this pass.
+                return results
             } catch {
                 let count = max(mutation.retryCount, retryCounts[mutation.id, default: 0]) + 1
                 retryCounts[mutation.id] = count
@@ -397,11 +401,19 @@ public actor PTSyncEngine {
 
     private func retryDelay(attempt: Int, error: Error) -> Double {
         if case let PTSyncError.retryAfter(duration) = error {
-            return min(seconds(duration), seconds(retryPolicy.maxDelay))
+            let serverDelay = seconds(duration)
+            guard serverDelay.isFinite, serverDelay >= 0 else { return 0 }
+            return min(serverDelay, seconds(retryPolicy.maxDelay))
         }
-        let multiplier = pow(2, Double(max(0, attempt - 1)))
-        let base = min(seconds(retryPolicy.baseDelay) * multiplier, seconds(retryPolicy.maxDelay))
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+        let multiplier = pow(2, Double(exponent))
+        let initial = seconds(retryPolicy.baseDelay)
+        let maximum = seconds(retryPolicy.maxDelay)
+        guard initial.isFinite, maximum.isFinite, maximum >= 0 else { return 0 }
+        let rawBase = initial * multiplier
+        let base = min(rawBase.isFinite ? max(0, rawBase) : maximum, maximum)
         let jitter = base * retryPolicy.jitterRatio
+        guard jitter.isFinite else { return base }
         return max(0, base + Double.random(in: -jitter...jitter))
     }
 

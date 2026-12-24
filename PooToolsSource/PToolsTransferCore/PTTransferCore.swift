@@ -52,6 +52,8 @@ public enum PTTransferPriority: Int, Sendable, Codable, Comparable {
 }
 
 public struct PTTransferRetryPolicy: Sendable, Codable, Equatable, Hashable {
+    public static let maximumSupportedDelay: TimeInterval = 7 * 24 * 60 * 60
+
     public let maxAttempts: Int
     public let baseDelay: Duration
     public let maxDelay: Duration
@@ -59,8 +61,16 @@ public struct PTTransferRetryPolicy: Sendable, Codable, Equatable, Hashable {
                 baseDelay: Duration = .milliseconds(250),
                 maxDelay: Duration = .seconds(8)) {
         self.maxAttempts = max(1, maxAttempts)
-        self.baseDelay = baseDelay
-        self.maxDelay = maxDelay
+        let safeBase = Self.normalized(baseDelay)
+        self.baseDelay = safeBase
+        self.maxDelay = max(safeBase, Self.normalized(maxDelay))
+    }
+
+    private static func normalized(_ duration: Duration) -> Duration {
+        let seconds = Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
+        guard seconds.isFinite else { return .zero }
+        return .seconds(min(max(0, seconds), maximumSupportedDelay))
     }
 }
 
@@ -96,8 +106,10 @@ public struct PTTransferDownloadConfiguration: Sendable, Codable, Equatable, Has
 
     public init(requestTimeout: TimeInterval = 60,
                 resourceTimeout: TimeInterval = 3600) {
-        self.requestTimeout = max(0, requestTimeout)
-        self.resourceTimeout = max(self.requestTimeout, resourceTimeout)
+        let safeRequestTimeout = requestTimeout.isFinite ? max(0, requestTimeout) : 0
+        let safeResourceTimeout = resourceTimeout.isFinite ? max(0, resourceTimeout) : safeRequestTimeout
+        self.requestTimeout = safeRequestTimeout
+        self.resourceTimeout = max(safeRequestTimeout, safeResourceTimeout)
     }
 }
 

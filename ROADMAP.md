@@ -1,6 +1,6 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.1`（来自 `VERSION`，SwiftPM-only PT601-V1 可靠性收尾线）
+> 当前代码基线：`6.0.1`（来自 `VERSION`，SwiftPM-only PT601-V1/V2 可靠性、解耦与证据治理收尾线）
 >
 > 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为受保护历史基线，`6.0.1` 为当前 PT601-V1 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
 
@@ -11,6 +11,12 @@
 
 - ✅ A～F 已完成源码、静态审计、ConstraintLayout/TreePicker fixture、SwiftPM ownership、风险与产品覆盖矩阵、性能协议和发布脚本收口。
 - ⬜ Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 完成；`PENDING_JAX` 不计为发布通过。
+
+## PTools 6.0.1 PT601-V2-001～097 主线
+
+- ✅ A～F 已完成 legacy/source ownership、网络/模型/数据、UIKit/媒体生命周期、逐项 ledger、provenance、文档和 release-boundary 静态收口。
+- ✅ V2 Phase F 使用 fail-closed validator；live manifest 只能由当前 Apple toolchain 重新捕获，历史快照不自动 promote。
+- ⬜ Xcode consumer、Archive、真机、视觉、性能、最新 CI run 和正式 `6.0.1` tag 仍由 Jax 完成；`BLOCKED_ENV`/`PENDING_JAX` 不计为发布通过。
 
 ## PTools 6.0 PT6-001～200 历史主线
 

@@ -91,7 +91,7 @@ final class ElementNameView: LayerViewComponent {
     private(set) lazy var roundedPillView = LayerViewComponent().then {
         $0.clipsToBounds = true
         $0.setContentHuggingPriority(.required, for: .horizontal)
-        $0.layer.borderWidth = 1 / UIScreen.main.scale
+        $0.layer.borderWidth = 1 / PTUIKitSceneResolver.displayScale(for: self)
 
         $0.contentView.addArrangedSubviews(imageView, label)
         $0.contentView.alignment = .center

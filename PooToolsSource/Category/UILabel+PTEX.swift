@@ -8,6 +8,28 @@
 
 import UIKit
 
+// A display link retains its target.  Keeping the label weak here prevents a
+// counting animation from retaining a detached label until the next tick.
+@MainActor
+private final class PTUILabelCountDisplayLinkProxy: NSObject {
+    weak var label: UILabel?
+    let generation: UInt
+
+    init(label: UILabel, generation: UInt) {
+        self.label = label
+        self.generation = generation
+        super.init()
+    }
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let label else {
+            link.invalidate()
+            return
+        }
+        label.updateCountValue(timestamp: link.timestamp, generation: generation)
+    }
+}
+
 public extension UILabel {
     @MainActor
     private struct AssociatedKey {
@@ -16,6 +38,7 @@ public extension UILabel {
         static var toValue: Double = 0
         static var duration: Double = 0
         static var displayLink: UInt8 = 0
+        static var countGeneration: UInt8 = 0
         static var formatter = 998
         static var enableCopy:Int = 1
         static var copyTapDuration:Float = 0.5
@@ -55,6 +78,13 @@ public extension UILabel {
             objc_setAssociatedObject(self, &AssociatedKey.displayLink, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
     }
+    private var countGeneration: UInt {
+        get {
+            objc_getAssociatedObject(self, &AssociatedKey.countGeneration) as? UInt ?? 0
+        } set {
+            objc_setAssociatedObject(self, &AssociatedKey.countGeneration, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        }
+    }
     private var formatter: String? {
         get {
             objc_getAssociatedObject(self, &AssociatedKey.formatter) as? String
@@ -75,8 +105,11 @@ public extension UILabel {
                      to: Double,
                      duration: Double,
                      formatter:String? = "%.2f") {
-        guard duration.isFinite, duration > 0 else {
-            text = String(format: formatter ?? "%.2f", to)
+        cancelCountAnimation()
+
+        let targetValue = to.isFinite ? to : (fromValue.isFinite ? fromValue : 0)
+        guard duration.isFinite, duration > 0, fromValue.isFinite, to.isFinite else {
+            text = String(format: formatter ?? "%.2f", targetValue)
             return
         }
         startTime = CACurrentMediaTime()
@@ -84,21 +117,46 @@ public extension UILabel {
         toValue = to
         self.duration = duration
         self.formatter = formatter
-        displayLink = CADisplayLink(target: self, selector: #selector(updateValue))
+        countGeneration &+= 1
+        let generation = countGeneration
+        let proxy = PTUILabelCountDisplayLinkProxy(label: self, generation: generation)
+        displayLink = CADisplayLink(target: proxy, selector: #selector(PTUILabelCountDisplayLinkProxy.tick(_:)))
         displayLink?.add(to: .main, forMode: .default)
     }
-    
-    @objc private func updateValue() {
-        let now = CACurrentMediaTime()
-        let elapsedTime = now - startTime
-        if elapsedTime > duration {
-            text = String(format: formatter ?? "%.2f", toValue)
+
+    @objc func cancelCountAnimation() {
+        countGeneration &+= 1
+        displayLink?.invalidate()
+        displayLink = nil
+    }
+
+    fileprivate func updateCountValue(timestamp: CFTimeInterval, generation: UInt) {
+        guard generation == countGeneration else {
             displayLink?.invalidate()
+            displayLink = nil
+            return
+        }
+
+        let now = timestamp.isFinite ? timestamp : CACurrentMediaTime()
+        let elapsedTime = now - startTime
+        guard elapsedTime.isFinite, duration.isFinite, duration > 0 else {
+            text = String(format: formatter ?? "%.2f", toValue)
+            cancelCountAnimation()
+            return
+        }
+        if elapsedTime >= duration {
+            text = String(format: formatter ?? "%.2f", toValue)
+            cancelCountAnimation()
             return
         }
         let percentage = elapsedTime / duration
         let value = fromValue + percentage * (toValue - fromValue)
-        
+
+        guard value.isFinite else {
+            text = String(format: formatter ?? "%.2f", toValue)
+            cancelCountAnimation()
+            return
+        }
         text = String(format: formatter ?? "%.2f", value)
     }
     

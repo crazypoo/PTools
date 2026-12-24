@@ -11,10 +11,7 @@ import UIKit
 @objcMembers
 public class PTWaterWaveView: UIView {
 
-    lazy var displayLink : CADisplayLink = {
-        let dLink = CADisplayLink(target: self, selector: #selector(self.getCurrentWave))
-        return dLink
-    }()
+    private var displayLink: CADisplayLink?
     
     lazy var shapeLayer1 : CAShapeLayer = {
         let sLayer = CAShapeLayer()
@@ -100,32 +97,40 @@ public class PTWaterWaveView: UIView {
 
     private func updateWaveMotion() {
         ensureWaveLayers()
-        displayLink.invalidate()
+        stopDisplayLink()
         if UIAccessibility.isReduceMotionEnabled {
             changeFirstWaveLayerPath()
             changeSecondWaveLayerPath()
             return
         }
-        guard window != nil else { return }
-        displayLink.add(to: .main, forMode: .common)
+        guard window != nil, waveWidth.isFinite, waveWidth > 0 else { return }
+        let link = CADisplayLink(target: self, selector: #selector(self.getCurrentWave))
+        link.add(to: .main, forMode: .common)
+        displayLink = link
     }
 
     public override func didMoveToWindow() {
         super.didMoveToWindow()
-        updateWaveMotion()
+        if window == nil {
+            stopDisplayLink()
+        } else {
+            updateWaveMotion()
+        }
     }
     
     func configParam() {
-        if waveWidth <= 0 {
+        if !waveWidth.isFinite || waveWidth <= 0 {
             waveWidth = frame.size.width
         }
-        
-        if waveCycle <= 0 {
+        guard waveWidth.isFinite, waveWidth > 0 else { return }
+
+        if !waveCycle.isFinite || waveCycle <= 0 {
             waveCycle = 1.29 * .pi / waveWidth
         }
     }
     
     func changeFirstWaveLayerPath() {
+        guard waveWidth.isFinite, waveWidth > 0 else { return }
         let path = CGMutablePath()
         var y = wavePointY
         path.move(to: CGPoint(x: 0, y: y))
@@ -142,6 +147,7 @@ public class PTWaterWaveView: UIView {
     }
     
     func changeSecondWaveLayerPath() {
+        guard waveWidth.isFinite, waveWidth > 0 else { return }
         let path = CGMutablePath()
         var y = wavePointY
         path.move(to: CGPoint(x: 0, y: y))
@@ -158,12 +164,20 @@ public class PTWaterWaveView: UIView {
     }
     
     func getCurrentWave() {
+        guard waveWidth.isFinite, waveWidth > 0 else {
+            stopDisplayLink()
+            return
+        }
         waveOffsetX += waveSpeed
         changeFirstWaveLayerPath()
         changeSecondWaveLayerPath()
-        layer.addSublayer(gradientLayer1)
+        if gradientLayer1.superlayer !== layer {
+            layer.addSublayer(gradientLayer1)
+        }
         gradientLayer1.mask = shapeLayer1
-        layer.addSublayer(gradientLayer2)
+        if gradientLayer2.superlayer !== layer {
+            layer.addSublayer(gradientLayer2)
+        }
         gradientLayer2.mask = shapeLayer2
     }
     
@@ -182,6 +196,17 @@ public class PTWaterWaveView: UIView {
         if shapeLayer2.superlayer !== layer {
             layer.addSublayer(shapeLayer2)
         }
+        if gradientLayer1.superlayer !== layer {
+            layer.addSublayer(gradientLayer1)
+        }
+        if gradientLayer2.superlayer !== layer {
+            layer.addSublayer(gradientLayer2)
+        }
+    }
+
+    private func stopDisplayLink() {
+        displayLink?.invalidate()
+        displayLink = nil
     }
 
     deinit {

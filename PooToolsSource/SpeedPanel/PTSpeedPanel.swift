@@ -39,11 +39,14 @@ public class PTSpeedPanelConfig:NSObject {
 public class PTSpeedPanel: UIView {
     open var callBack:PTPanelDetailTask? = nil
 
-    fileprivate var viewConfig : PTSpeedPanelConfig!
+    fileprivate var viewConfig: PTSpeedPanelConfig = PTSpeedPanelConfig()
     // The timer is owned by the main actor so callbacks never transfer Timer across isolation domains.
     // El temporizador pertenece al actor principal para que los callbacks nunca transfieran Timer entre dominios de aislamiento.
     // 定时器由主 actor 持有，避免回调在隔离域之间传递 Timer。
     private var animationTimer: Timer?
+    private var animationDirection: CGFloat = 1
+    private var hasStartedAnimation = false
+    private var tickLabels: [UILabel] = []
     
     // 当前速度
     fileprivate var currentSpeed: CGFloat = 0
@@ -77,15 +80,43 @@ public class PTSpeedPanel: UIView {
     
     public override func layoutSubviews() {
         super.layoutSubviews()
+        sanitizeConfiguration()
         createGaugeLayer()
         createGaugeLayerBackground()
         createTickLayer()
-        layer.addSublayer(panelLayerBackground)
-        layer.addSublayer(panelLayer)
-        layer.addSublayer(tickLayer)
-        
-        PTGCDManager.shared.delayOnMain(time: 0.5) {
-            self.animationStart()
+        if panelLayerBackground.superlayer !== layer {
+            layer.addSublayer(panelLayerBackground)
+        }
+        if panelLayer.superlayer !== layer {
+            layer.addSublayer(panelLayer)
+        }
+        if tickLayer.superlayer !== layer {
+            layer.addSublayer(tickLayer)
+        }
+        if window != nil, !hasStartedAnimation {
+            hasStartedAnimation = true
+            animationStart()
+        }
+    }
+
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            animationTimer?.invalidate()
+            animationTimer = nil
+            hasStartedAnimation = false
+        } else if !hasStartedAnimation {
+            setNeedsLayout()
+        }
+    }
+
+    private func sanitizeConfiguration() {
+        if !viewConfig.maxValue.isFinite || viewConfig.maxValue <= 0 {
+            viewConfig.maxValue = 100
+        }
+        viewConfig.numberOfTicks = min(max(viewConfig.numberOfTicks, 1), 128)
+        if !viewConfig.ticksLableFont.pointSize.isFinite || viewConfig.ticksLableFont.pointSize <= 0 {
+            viewConfig.ticksLableFont = .systemFont(ofSize: 16)
         }
     }
     
@@ -94,8 +125,8 @@ public class PTSpeedPanel: UIView {
         let center = CGPoint(x: bounds.midX, y: bounds.midY)
         let startAngle = -CGFloat.pi / 2
         let endAngle = startAngle + 2 * CGFloat.pi
-        
-        let path = UIBezierPath(arcCenter: center, radius: panelRadius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
+
+        let path = UIBezierPath(arcCenter: center, radius: max(0, panelRadius), startAngle: startAngle, endAngle: endAngle, clockwise: true)
         
         panelLayer.path = path.cgPath
         panelLayer.strokeColor = viewConfig.progressColor.cgColor
@@ -109,7 +140,7 @@ public class PTSpeedPanel: UIView {
         let startAngle = -CGFloat.pi / 2
         let endAngle = startAngle + 2 * CGFloat.pi
         
-        let path = UIBezierPath(arcCenter: center, radius: panelRadius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
+        let path = UIBezierPath(arcCenter: center, radius: max(0, panelRadius), startAngle: startAngle, endAngle: endAngle, clockwise: true)
         
         panelLayerBackground.path = path.cgPath
         panelLayerBackground.strokeColor = viewConfig.progressBackgroundColor.cgColor
@@ -120,26 +151,34 @@ public class PTSpeedPanel: UIView {
     
     // 创建刻度线图层
     fileprivate func createTickLayer() {
-        let center = CGPoint(x: frame.size.width/2.0, y: frame.size.height/2.0)
+        let center = CGPoint(x: bounds.midX, y: bounds.midY)
         let tickRadius = panelRadius
-        
         let tickPath = UIBezierPath()
-        
+
+        if tickLabels.count != viewConfig.numberOfTicks {
+            tickLabels.forEach { $0.removeFromSuperview() }
+            tickLabels = (0..<viewConfig.numberOfTicks).map { _ in
+                let label = UILabel(frame: .zero)
+                label.textAlignment = .center
+                addSubview(label)
+                return label
+            }
+        }
+
         for i in 0..<viewConfig.numberOfTicks {
             let tickAngle = -CGFloat.pi / 2 + CGFloat(i) * (2 * CGFloat.pi / CGFloat(viewConfig.numberOfTicks))
             let startPoint = CGPoint(x: center.x + tickRadius * sin(tickAngle), y: center.y + tickRadius * cos(tickAngle))
             let endPoint = CGPoint(x: center.x + (tickRadius - 20) * sin(tickAngle), y: center.y + (tickRadius - 20) * cos(tickAngle))
             tickPath.move(to: startPoint)
             tickPath.addLine(to: endPoint)
-            
+
             let labelSize: CGFloat = 30
             let labelCenter = CGPoint(x: center.x + (tickRadius - 40) * cos(tickAngle), y: center.y + (tickRadius - 40) * sin(tickAngle))
-            let label = UILabel(frame: CGRect(x: labelCenter.x - labelSize / 2, y: labelCenter.y - labelSize / 2, width: labelSize, height: labelSize))
-            label.textAlignment = .center
+            let label = tickLabels[i]
+            label.frame = CGRect(x: labelCenter.x - labelSize / 2, y: labelCenter.y - labelSize / 2, width: labelSize, height: labelSize)
             label.font = self.viewConfig.ticksLableFont
             label.textColor = self.viewConfig.ticksLableColor
-            label.text = "\(Int(viewConfig.maxValue / CGFloat(viewConfig.numberOfTicks) * CGFloat(i)))"
-            self.addSubview(label)
+            label.text = "\(Int((viewConfig.maxValue / CGFloat(viewConfig.numberOfTicks) * CGFloat(i)).rounded(.towardZero)))"
         }
         
         tickLayer.path = tickPath.cgPath
@@ -149,55 +188,65 @@ public class PTSpeedPanel: UIView {
         
     // 更新仪表盘
     fileprivate func updatePanel() {
-        Task { @MainActor in
-            let center = CGPoint(x: self.frame.size.width/2.0, y: self.frame.size.height/2.0)
-            let startAngle = -CGFloat.pi / 2
-            let endAngle = startAngle + 2 * CGFloat.pi * (self.currentSpeed / self.viewConfig.maxValue)
-            
-            let path = UIBezierPath(arcCenter: center, radius: self.panelRadius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
-            
-            self.panelLayer.path = path.cgPath
-        }
+        let center = CGPoint(x: bounds.midX, y: bounds.midY)
+        let startAngle = -CGFloat.pi / 2
+        let progress = min(max(currentSpeed / viewConfig.maxValue, 0), 1)
+        let endAngle = startAngle + 2 * CGFloat.pi * progress
+        let path = UIBezierPath(arcCenter: center,
+                                radius: max(0, panelRadius),
+                                startAngle: startAngle,
+                                endAngle: endAngle,
+                                clockwise: true)
+        panelLayer.path = path.cgPath
     }
 
     fileprivate func animationStart() {
         animationTimer?.invalidate()
-        let timer = Timer.scheduledTimer(timeInterval: 0.005, repeats: true) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                self.currentSpeed += 1
-                self.updateSpeed(speed: self.currentSpeed)
-                if self.currentSpeed >= self.viewConfig.maxValue {
-                    self.animationTimer?.invalidate()
-                    self.animationTimer = nil
-                    self.animationEnd()
-                }
-            }
-        }
-        animationTimer = timer
-        timer.fire()
+        animationDirection = 1
+        currentSpeed = 0
+        updateSpeed(speed: currentSpeed)
+        scheduleAnimationTimer()
     }
     
     fileprivate func animationEnd() {
-        animationTimer?.invalidate()
-        let timer = Timer.scheduledTimer(timeInterval: 0.005, repeats: true) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                self.currentSpeed -= 1
-                self.updateSpeed(speed: self.currentSpeed)
-                if self.currentSpeed <= 0 {
-                    self.animationTimer?.invalidate()
-                    self.animationTimer = nil
-                }
-            }
-        }
+        animationDirection = -1
+        scheduleAnimationTimer()
+    }
+
+    private func scheduleAnimationTimer() {
+        guard animationTimer == nil else { return }
+        let timer = Timer(timeInterval: 1.0 / 60.0,
+                          target: self,
+                          selector: #selector(animationTick(_:)),
+                          userInfo: nil,
+                          repeats: true)
+        RunLoop.main.add(timer, forMode: .common)
         animationTimer = timer
-        timer.fire()
+    }
+
+    @objc private func animationTick(_ timer: Timer) {
+        let step = max(viewConfig.maxValue / 60, 0.5)
+        currentSpeed += step * animationDirection
+        if animationDirection > 0, currentSpeed >= viewConfig.maxValue {
+            currentSpeed = viewConfig.maxValue
+            updateSpeed(speed: currentSpeed)
+            animationEnd()
+            return
+        }
+        if animationDirection < 0, currentSpeed <= 0 {
+            currentSpeed = 0
+            updateSpeed(speed: currentSpeed)
+            animationTimer?.invalidate()
+            animationTimer = nil
+            return
+        }
+        updateSpeed(speed: currentSpeed)
     }
     
     // 更新速度
     public func updateSpeed(speed: CGFloat) {
-        currentSpeed = speed
+        let safeSpeed = speed.isFinite ? min(max(speed, 0), viewConfig.maxValue) : 0
+        currentSpeed = safeSpeed
         updatePanel()
         callBack?(currentSpeed)
     }

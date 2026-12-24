@@ -1,0 +1,21 @@
+{
+  "schema": "PT601-V2-Phase-C-Fixture/1",
+  "runtimeEvidence": "PENDING_JAX",
+  "snapKitComparison": "PENDING_JAX",
+  "fixtures": [
+    { "id": "PT601-V2-034", "kind": "layout-baseline", "source": "Data/pt601-v1-constraint-layout-fixtures.json", "expected": "19 V1 cases remain the regression baseline" },
+    { "id": "PT601-V2-035", "kind": "layout-transaction", "source": "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift", "expected": "prepare and activation validate before native mutation; failure is typed" },
+    { "id": "PT601-V2-036", "kind": "layout-priority", "source": "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift", "expected": "required-boundary priority changes rebuild only the matched native constraints" },
+    { "id": "PT601-V2-037", "kind": "layout-performance", "source": "PooToolsSource/PToolsConstraintLayout/PTLayoutPerformance.swift", "expected": "operation and installed counts remain separate and deterministic" },
+    { "id": "PT601-V2-038", "kind": "tree-picker-sampling", "source": "PooToolsSource/Picker/PTBasePickerView.swift", "expected": "selected index is sampled before first/last fallback" },
+    { "id": "PT601-V2-039", "kind": "tree-picker-overflow", "source": "PooToolsSource/Picker/PTBasePickerView.swift", "expected": "every selected path component participates in overflow detection" },
+    { "id": "PT601-V2-040", "kind": "tree-picker-row-cap", "source": "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift", "expected": "expansion uses the actual calculated row-height cap" },
+    { "id": "PT601-V2-041", "kind": "tree-picker-width", "source": "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift", "expected": "zero layout stays zero and allocated columns reconcile to the budget" },
+    { "id": "PT601-V2-042", "kind": "tree-picker-cache", "source": "PooToolsSource/Picker/PTBasePickerView.swift", "expected": "metric key includes bounded sample limit, trait, direction and text identity" },
+    { "id": "PT601-V2-043", "kind": "tree-picker-full-name", "source": "PooToolsSource/Picker/PTBasePickerView.swift", "expected": "host callback or nearest controller presents the complete path" },
+    { "id": "PT601-V2-044", "kind": "scene-owner", "source": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift", "expected": "view/window/scene context precedes active-scene fallback" },
+    { "id": "PT601-V2-045", "kind": "display-scale", "source": "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift", "expected": "render scale follows the consuming view or scene" },
+    { "id": "PT601-V2-046", "kind": "rich-text-trait", "source": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift", "expected": "cache identity includes scale and content-size category" },
+    { "id": "PT601-V2-047", "kind": "uikit-foundation-boundary", "source": "PooToolsSource/PToolsCore", "expected": "Foundation-only core has no UIKit import; public extension paths stay unchanged" }
+  ]
+}

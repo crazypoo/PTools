@@ -1,0 +1,23 @@
+{
+  "schema": "PT601-V2-PhaseA-Fixtures/1",
+  "plan": "PT601-V2-001..016",
+  "syntheticOnly": true,
+  "cases": [
+    { "id": "PT601-V2-001", "kind": "portal-filename", "inputs": ["<img src=x onerror=1>", "引号\"与\u000a换行", "emoji-📦"], "expected": "textContent only; no HTML interpolation" },
+    { "id": "PT601-V2-002", "kind": "portal-token", "inputs": ["matching configured token", "valid-but-different token", "cookie delimiter token"], "expected": "only the configured session token may bootstrap a cookie" },
+    { "id": "PT601-V2-003", "kind": "portal-lifecycle", "inputs": ["loopback without token", "LAN with expiring token", "clean URL after bootstrap"], "expected": "query bootstrap is route-scoped, no-store, and referrer-safe" },
+    { "id": "PT601-V2-004", "kind": "portal-filesystem", "inputs": ["double-encoded traversal", "symlink component", "root rename/delete", "atomic temporary upload"], "expected": "fail closed inside the synthetic root" },
+    { "id": "PT601-V2-005", "kind": "network-protected-header", "inputs": ["authorization", "cookie", "token", "language", "host"], "expected": "protected headers remain in identity even when controls request ignoring" },
+    { "id": "PT601-V2-006", "kind": "network-identity", "inputs": ["different account", "different locale", "same normalized JSON body", "sensitive query"], "expected": "cache identity stays isolated and redacted display contains no raw secrets" },
+    { "id": "PT601-V2-007", "kind": "tree-picker-metrics", "inputs": ["NaN", "+Infinity", "-Infinity", "very large CGFloat"], "expected": "typed finite key; no trapping Int conversion" },
+    { "id": "PT601-V2-008", "kind": "image-pixel", "inputs": ["1x1 RGBA", "premultiplied alpha", "fractional point", "orientation and scale"], "expected": "bounded context dimensions and correct channel order" },
+    { "id": "PT601-V2-009", "kind": "integer-boundary", "inputs": ["Int.min", "Int.max", "negative repetitions", "reversed random range"], "expected": "safe fallback or valid half-open random range" },
+    { "id": "PT601-V2-010", "kind": "floating-boundary", "inputs": ["-Infinity", "NaN", "59.1", "Float.greatestFiniteMagnitude"], "expected": "0:00 fallback, normalized carry, bounded Int conversion" },
+    { "id": "PT601-V2-011", "kind": "scroll-snapshot", "inputs": ["zero viewport", "one page", "partial last page", "oversized content"], "expected": "bounded pixel budget, exact last page, restoration and context cleanup" },
+    { "id": "PT601-V2-012", "kind": "speed-panel-layout", "inputs": ["negative ticks", "zero maxValue", "nonfinite maxValue", "100 repeated layouts"], "expected": "validated config and stable label/layer counts" },
+    { "id": "PT601-V2-013", "kind": "speed-panel-lifecycle", "inputs": ["enter window", "leave window", "re-enter window", "reduce motion"], "expected": "one 60Hz timer owner; no 200Hz timer accumulation" },
+    { "id": "PT601-V2-014", "kind": "water-wave-display-link", "inputs": ["first attach", "detach/reattach", "reduce motion", "zero width"], "expected": "fresh display link, explicit invalidation, finite wave paths" },
+    { "id": "PT601-V2-015", "kind": "secure-cgsize-archive", "inputs": ["secure NSValue", "corrupt archive", "unknown class", "nonfinite size"], "expected": "allow-listed decode and typed failure" },
+    { "id": "PT601-V2-016", "kind": "fail-closed-scan", "inputs": ["all phase A source markers", "synthetic fixtures"], "expected": "static contract and fixture matrix agree; device evidence remains pending" }
+  ]
+}

@@ -117,6 +117,9 @@ public actor PTRealtimeClient {
                         if let retryAfter = event.retryAfter { serverReconnectDelay = retryAfter }
                         continuation?.yield(event)
                     }
+                    if parser.didExceedBudget {
+                        throw PTRealtimeError.parseFailed
+                    }
                 }
                 guard generation == connectionGeneration, !Task.isCancelled else { return }
                 if let retryAfter = parser.reconnectDelay { serverReconnectDelay = retryAfter }
@@ -139,11 +142,16 @@ public actor PTRealtimeClient {
     }
 
     private func nextReconnectDelay(for attempt: Int) -> Duration {
-        if let serverReconnectDelay { return min(serverReconnectDelay, configuration.maxReconnectDelay) }
+        let maximum = max(0, Self.seconds(configuration.maxReconnectDelay))
+        if let serverReconnectDelay {
+            let serverSeconds = Self.seconds(serverReconnectDelay)
+            return .seconds(min(maximum, max(0, serverSeconds.isFinite ? serverSeconds : maximum)))
+        }
         let base = max(0.05, Self.seconds(configuration.reconnectDelay))
-        let seconds = min(Self.seconds(configuration.maxReconnectDelay),
-                          base * pow(2, Double(max(0, attempt - 1))))
-        return .seconds(seconds)
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+        let raw = base * pow(2, Double(exponent))
+        let seconds = min(maximum, raw.isFinite ? raw : maximum)
+        return .seconds(max(0, seconds))
     }
 
     private static func seconds(_ duration: Duration) -> Double {

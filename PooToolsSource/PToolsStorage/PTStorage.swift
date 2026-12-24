@@ -21,6 +21,7 @@ public actor PTMemoryStorage: PTStorageBackend {
     }
 
     public func removeValue(for key: String) async throws {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         values[key] = nil
     }
 }
@@ -42,6 +43,7 @@ public actor PTUserDefaultsStorage: PTStorageBackend {
     }
 
     public func removeValue(for key: String) async throws {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         defaults.removeObject(forKey: key)
     }
 
@@ -85,6 +87,7 @@ public actor PTFileStorage: PTStorageBackend {
     }
 
     public func removeValue(for key: String) async throws {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         let url = fileURL(for: key)
         try await performIO {
             guard FileManager.default.fileExists(atPath: url.path) else { return }
@@ -306,7 +309,20 @@ public actor PTStorage {
             storedVersion = nil
         }
         var version = storedVersion ?? max(0, fromVersion)
-        for migration in migrations.sorted(by: { $0.fromVersion < $1.fromVersion }) where migration.fromVersion == version {
+        let orderedMigrations = migrations.sorted {
+            if $0.fromVersion == $1.fromVersion { return $0.toVersion < $1.toVersion }
+            return $0.fromVersion < $1.fromVersion
+        }
+        var migrationBySource: [Int: any PTStorageMigration] = [:]
+        for migration in orderedMigrations {
+            guard migration.fromVersion < migration.toVersion,
+                  migrationBySource[migration.fromVersion] == nil else {
+                throw PTStorageError.migrationFailed(migration.identifier)
+            }
+            migrationBySource[migration.fromVersion] = migration
+        }
+
+        while let migration = migrationBySource[version] {
             let undo = PTStorageUndoLog()
             let captureOriginal: @Sendable (String) async throws -> Void = { [self] key in
                 guard !undo.contains(key) else { return }
@@ -327,6 +343,10 @@ public actor PTStorage {
                 }
             )
             do {
+                // Capture the version marker before any user migration code runs.
+                // If the migration or marker write fails, the namespace returns to
+                // the exact pre-migration state instead of advancing partially.
+                try await captureOriginal(Self.schemaVersionKey)
                 try await migration.migrate(using: context)
                 try await set(Data(String(migration.toVersion).utf8), for: Self.schemaVersionKey)
             } catch {

@@ -85,6 +85,8 @@ public enum PTSyncError: Error, Sendable, Equatable {
 }
 
 public struct PTSyncRetryPolicy: Sendable, Equatable {
+    public static let maximumSupportedDelay: Duration = .seconds(7 * 24 * 60 * 60)
+
     public let maxAttempts: Int
     public let baseDelay: Duration
     public let maxDelay: Duration
@@ -93,10 +95,24 @@ public struct PTSyncRetryPolicy: Sendable, Equatable {
                 baseDelay: Duration = .milliseconds(250),
                 maxDelay: Duration = .seconds(8),
                 jitterRatio: Double = 0.2) {
+        let normalizedBase = Self.normalized(baseDelay)
+        let normalizedMax = max(normalizedBase, Self.normalized(maxDelay))
         self.maxAttempts = max(1, maxAttempts)
-        self.baseDelay = baseDelay
-        self.maxDelay = maxDelay
-        self.jitterRatio = min(max(jitterRatio, 0), 1)
+        self.baseDelay = normalizedBase
+        self.maxDelay = normalizedMax
+        self.jitterRatio = jitterRatio.isFinite ? min(max(jitterRatio, 0), 1) : 0
+    }
+
+    private static func normalized(_ duration: Duration) -> Duration {
+        let value = Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
+        guard value.isFinite else { return .zero }
+        return .seconds(min(max(value, 0), seconds(Self.maximumSupportedDelay)))
+    }
+
+    private static func seconds(_ duration: Duration) -> Double {
+        Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
     }
 }
 

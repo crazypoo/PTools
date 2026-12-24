@@ -9,6 +9,8 @@ import PToolsStorageCore
 #endif
 
 public struct PTConfigurationRetryPolicy: Sendable, Equatable {
+    public static let maximumSupportedDelay: Duration = .seconds(7 * 24 * 60 * 60)
+
     public let maxAttempts: Int
     public let initialDelay: Duration
     public let maxDelay: Duration
@@ -16,9 +18,22 @@ public struct PTConfigurationRetryPolicy: Sendable, Equatable {
     public init(maxAttempts: Int = 3,
                 initialDelay: Duration = .milliseconds(250),
                 maxDelay: Duration = .seconds(5)) {
+        let normalizedInitial = Self.normalized(initialDelay)
         self.maxAttempts = max(1, maxAttempts)
-        self.initialDelay = initialDelay
-        self.maxDelay = maxDelay
+        self.initialDelay = normalizedInitial
+        self.maxDelay = max(normalizedInitial, Self.normalized(maxDelay))
+    }
+
+    private static func normalized(_ duration: Duration) -> Duration {
+        let value = Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
+        guard value.isFinite else { return .zero }
+        return .seconds(min(max(value, 0), seconds(maximumSupportedDelay)))
+    }
+
+    private static func seconds(_ duration: Duration) -> Double {
+        Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
     }
 }
 
@@ -70,7 +85,7 @@ public struct PTHTTPConfigurationProvider: PTConfigurationProvider {
     public func values(for context: PTConfigurationContext) async throws -> [String: Data] {
         if cacheTTL > .zero, let cached = await state.freshValues(for: cacheTTL) { return cached }
         var request = URLRequest(url: endpoint)
-        request.timeoutInterval = Self.seconds(timeout)
+        request.timeoutInterval = max(0, min(Self.seconds(timeout), Self.seconds(PTConfigurationRetryPolicy.maximumSupportedDelay)))
         request.setValue(context.environment.rawValue, forHTTPHeaderField: "X-PTools-Environment")
         if let etag = await state.etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         if let lastModified = await state.lastModified {
@@ -116,11 +131,17 @@ public struct PTHTTPConfigurationProvider: PTConfigurationProvider {
     }
 
     private func retryDelay(attempt: Int, serverValue: String?) -> Duration {
-        if let seconds = serverValue.flatMap(Double.init), seconds >= 0 {
-            return min(.seconds(seconds), retryPolicy.maxDelay)
+        if let serverSeconds = serverValue.flatMap(Double.init), serverSeconds.isFinite, serverSeconds >= 0 {
+            return min(.seconds(serverSeconds), retryPolicy.maxDelay)
         }
-        let base = seconds(retryPolicy.initialDelay) * pow(2, Double(max(0, attempt - 1)))
-        return .seconds(min(base, seconds(retryPolicy.maxDelay)))
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+        let multiplier = pow(2, Double(exponent))
+        let initial = seconds(retryPolicy.initialDelay)
+        let maximum = seconds(retryPolicy.maxDelay)
+        guard initial.isFinite, maximum.isFinite, maximum >= 0 else { return .zero }
+        let rawBase = initial * multiplier
+        let base = rawBase.isFinite ? max(0, rawBase) : maximum
+        return .seconds(min(base, maximum))
     }
 
     private func seconds(_ duration: Duration) -> Double {

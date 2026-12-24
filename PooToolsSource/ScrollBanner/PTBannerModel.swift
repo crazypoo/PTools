@@ -18,7 +18,15 @@ public class PTBannerModel: NSObject {
     /// English: Stable identity used by the PTCollectionView-backed banner projection.
     /// Español: Identidad estable utilizada por la proyección del banner respaldada por PTCollectionView.
     /// 中文：由 PTCollectionView 驱动的 Banner 投影使用的稳定身份。
-    public let identifier: String = UUID().uuidString
+    public let identifier: String
+
+    /// Pass the server/content identity when a banner is rebuilt after refresh.
+    /// The default keeps source compatibility for callers that do not have one.
+    public init(identifier: String = UUID().uuidString) {
+        let normalizedIdentifier = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.identifier = normalizedIdentifier.isEmpty ? UUID().uuidString : normalizedIdentifier
+        super.init()
+    }
     open var media:Any?
     open var title:String = ""
     open var desc:String = ""

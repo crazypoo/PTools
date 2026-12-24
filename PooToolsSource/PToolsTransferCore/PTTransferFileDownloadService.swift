@@ -400,9 +400,13 @@ public actor PTTransferFileDownloadService {
 
     private static func sleepBeforeRetry(attempt: Int,
                                          policy: PTTransferRetryPolicy) async throws {
-        let multiplier = pow(2, Double(max(0, attempt - 1)))
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
+        let multiplier = pow(2, Double(exponent))
         let base = seconds(policy.baseDelay) * multiplier
-        try await Task.sleep(for: .seconds(min(base, seconds(policy.maxDelay))))
+        let delay = min(max(0, base.isFinite ? base : seconds(policy.maxDelay)),
+                        seconds(policy.maxDelay),
+                        PTTransferRetryPolicy.maximumSupportedDelay)
+        try await Task.sleep(for: .seconds(delay))
     }
 
     private static func isRetryable(_ error: Error) -> Bool {

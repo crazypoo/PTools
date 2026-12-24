@@ -1,0 +1,35 @@
+{
+  "plan": "PT601-V2",
+  "phase": "B",
+  "items": [
+    { "id": "PT601-V2-017", "status": "CODE_DONE", "owner": "PooToolsSource/PermissionCore/PTPermission.swift", "evidence": "canonical PToolsPermissionCore branch is selected whenever the split flag or module is available; direct-source fallback remains guarded" },
+    { "id": "PT601-V2-018", "status": "CODE_DONE", "owner": "PooToolsSource/PermissionCore", "evidence": "PermissionUI custom cases use the same canonical-module condition without deleting embedded or platform fallbacks" },
+    { "id": "PT601-V2-019", "status": "CODE_DONE", "owner": "PooToolsSource/Core", "evidence": "associated object, URL parser and scene bridge fallback ownership is guarded; PTLayerExports remains the re-export boundary" },
+    { "id": "PT601-V2-020", "status": "NO_CHANGE_VERIFIED", "owner": "PooToolsSource/PToolsCore/PTCoreCodable.swift", "evidence": "PTJSONValue remains a deliberate compatibility alias; canonical PTCoreJSONValue is used at the bridge boundary" },
+    { "id": "PT601-V2-021", "status": "CODE_DONE", "owner": "PooToolsSource/NetWork/PTNetworkModelBridge.swift", "evidence": "module-qualified JSON bridge is selected for SwiftPM and canonical modules; direct legacy source fallback remains available" },
+    { "id": "PT601-V2-022", "status": "CODE_DONE", "owner": "PooToolsSource/Base", "evidence": "PTTabBarDynamicCore.swift and PTSnapKitEX.swift had no declarations or consumer references and were removed; SnapKit remains a real dependency" },
+    { "id": "PT601-V2-023", "status": "NO_CHANGE_VERIFIED", "owner": "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift", "evidence": "effective SwiftPM re-export facades are retained; direct source ownership remains with the legacy UI targets" },
+    { "id": "PT601-V2-024", "status": "AUDIT_DONE", "owner": "PooToolsSource/**/*.swift", "evidence": "704 simple SWIFT_PACKAGE conditions were inventoried; no batch deletion was performed; two bridge conditions intentionally became module-aware composites" },
+    { "id": "PT601-V2-025", "status": "NO_CHANGE_VERIFIED", "owner": "PooToolsSource", "evidence": "availability guards were reviewed; valid platform and newer-system guards remain intact" },
+    { "id": "PT601-V2-026", "status": "CODE_DONE", "owner": "PooToolsSource/LocalConsole/ResizeController.swift", "evidence": "deprecated traitCollectionDidChange override removed; registerForTraitChanges remains the single trait observer" },
+    { "id": "PT601-V2-027", "status": "AUDIT_DONE", "owner": "Scripts/deprecated_6_removal_manifest.json", "evidence": "retired, unavailable coder initializers and public compatibility facades remain separately classified" },
+    { "id": "PT601-V2-028", "status": "NO_CHANGE_VERIFIED", "owner": "PooToolsSource/Router,PooToolsSource/DarkMode,PooToolsSource/PToolsCore,PooToolsSource/PToolsModelCore", "evidence": "legacy names have active references and remain public facades; no name-only deletion" },
+    { "id": "PT601-V2-029", "status": "NO_CHANGE_VERIFIED", "owner": "Package.swift", "evidence": "PhoneNumberKit and IQKeyboardManager remain root opt-in declarations and are not forced into PTools targets" },
+    { "id": "PT601-V2-030", "status": "NO_CHANGE_VERIFIED", "owner": "PooTools/PTSwiftViewController.swift", "evidence": "CryptoSwift is still a Demo-only direct import; no PTools runtime API needs a new crypto dependency" },
+    { "id": "PT601-V2-031", "status": "AUDIT_DONE", "owner": "Package.swift", "evidence": "SnapKit edges are retained where target sources use them; lightweight Core products remain separated" },
+    { "id": "PT601-V2-032", "status": "AUDIT_DONE", "owner": "Podfile, PooToolsSource, docs", "evidence": "PTools is linked through the repository Swift package; CocoaPods is limited to the Demo host and third-party pods" },
+    { "id": "PT601-V2-033", "status": "CODE_DONE", "owner": "PooToolsSource/Category,PooToolsSource/Router", "evidence": "canonical image, web-image, scroll and router names were added; misspelled names remain source-compatible bridges" }
+  ],
+  "condition_inventory": {
+    "baseline_swift_package_if_lines": 704,
+    "current_swift_package_if_lines": 704,
+    "current_exact_simple_swift_package_if": 700,
+    "current_swift_package_condition_lines": 709,
+    "policy": [
+      "import-bridge",
+      "shared-source",
+      "platform-or-extension",
+      "legacy-merge-fallback"
+    ]
+  }
+}

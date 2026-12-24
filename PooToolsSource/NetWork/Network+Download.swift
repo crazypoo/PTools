@@ -133,8 +133,8 @@ extension Network {
                                         baseDelay: configuration.retryDelay,
                                         retryableStatusCodes: [408, 425, 429, 500, 502, 503, 504, configuration.retryAPIStatusCode])
         let transferRetryPolicy = PTTransferRetryPolicy(maxAttempts: retryPolicy.maxAttempts,
-                                                        baseDelay: .milliseconds(Int(max(0, retryPolicy.baseDelay) * 1_000)),
-                                                        maxDelay: .milliseconds(Int(max(retryPolicy.baseDelay, retryPolicy.maxDelay) * 1_000)))
+                                                        baseDelay: .milliseconds(PTRetryPolicy.milliseconds(from: retryPolicy.baseDelay)),
+                                                        maxDelay: .milliseconds(PTRetryPolicy.milliseconds(from: max(retryPolicy.baseDelay, retryPolicy.maxDelay))))
         let transferPolicy = PTTransferPolicy(waitsForConnectivity: configuration.waitsForConnectivity)
         let downloadConfiguration = PTTransferDownloadConfiguration(requestTimeout: configuration.downloadRequestTimeout,
                                                                      resourceTimeout: configuration.resourceTimeout)
@@ -168,8 +168,8 @@ extension Network {
                                         baseDelay: configuration.retryDelay,
                                         retryableStatusCodes: [408, 425, 429, 500, 502, 503, 504, configuration.retryAPIStatusCode])
         let transferRetryPolicy = PTTransferRetryPolicy(maxAttempts: retryPolicy.maxAttempts,
-                                                        baseDelay: .milliseconds(Int(max(0, retryPolicy.baseDelay) * 1_000)),
-                                                        maxDelay: .milliseconds(Int(max(retryPolicy.baseDelay, retryPolicy.maxDelay) * 1_000)))
+                                                        baseDelay: .milliseconds(PTRetryPolicy.milliseconds(from: retryPolicy.baseDelay)),
+                                                        maxDelay: .milliseconds(PTRetryPolicy.milliseconds(from: max(retryPolicy.baseDelay, retryPolicy.maxDelay))))
         let transferPolicy = PTTransferPolicy(waitsForConnectivity: configuration.waitsForConnectivity)
         let downloadConfiguration = PTTransferDownloadConfiguration(requestTimeout: configuration.downloadRequestTimeout,
                                                                      resourceTimeout: configuration.resourceTimeout)

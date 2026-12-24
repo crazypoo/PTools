@@ -1,6 +1,9 @@
 import Foundation
 import Alamofire
 import os.lock
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
 #if SWIFT_PACKAGE
 import ptools
 #endif
@@ -106,6 +109,13 @@ public enum PTNetworkDedupPolicy: Sendable, Equatable, Hashable {
 // Español: La política de reintento es un valor inmutable que evita reintentos inseguros de solicitudes no idempotentes.
 // 中文：重试策略是不可变值类型，用于避免对非幂等请求进行不安全重试。
 public struct PTRetryPolicy: Sendable, Equatable {
+    /// The largest delay accepted by the public retry policy.
+    ///
+    /// Keeping this bounded makes the policy safe to bridge to `Duration`, task
+    /// sleeping and transfer APIs that eventually convert seconds to integer
+    /// milliseconds. Normal retry values are unchanged.
+    public static let maximumSupportedDelay: TimeInterval = 7 * 24 * 60 * 60
+
     public let maxAttempts: Int
     public let baseDelay: TimeInterval
     public let maxDelay: TimeInterval
@@ -126,9 +136,10 @@ public struct PTRetryPolicy: Sendable, Equatable {
                                                     NSURLErrorDNSLookupFailed],
                 requiresIdempotencyKeyForUnsafeMethods: Bool = true) {
         self.maxAttempts = max(0, maxAttempts)
-        self.baseDelay = max(0, baseDelay)
-        self.maxDelay = max(self.baseDelay, maxDelay)
-        self.jitter = max(0, jitter)
+        let safeBaseDelay = Self.normalizedDuration(baseDelay)
+        self.baseDelay = safeBaseDelay
+        self.maxDelay = max(safeBaseDelay, Self.normalizedDuration(maxDelay))
+        self.jitter = Self.normalizedDuration(jitter)
         self.retryableStatusCodes = retryableStatusCodes
         self.retryableURLErrorCodes = retryableURLErrorCodes
         self.requiresIdempotencyKeyForUnsafeMethods = requiresIdempotencyKeyForUnsafeMethods
@@ -149,11 +160,27 @@ public struct PTRetryPolicy: Sendable, Equatable {
     }
 
     public func delay(for attempt: Int, retryAfter: TimeInterval? = nil, isExpensive: Bool = false) -> TimeInterval {
-        if let retryAfter { return min(max(retryAfter, 0), maxDelay) }
-        let exponent = max(0, attempt - 1)
+        if let retryAfter, retryAfter.isFinite {
+            return min(Self.normalizedDuration(retryAfter), maxDelay)
+        }
+        let exponent = min(max(0, attempt > 1 ? attempt - 1 : 0), 30)
         let multiplier = isExpensive ? 2.0 : 1.0
         let randomJitter = jitter == 0 ? 0 : Double.random(in: 0...jitter)
-        return min(baseDelay * pow(2, Double(exponent)) * multiplier + randomJitter, maxDelay)
+        let backoff = baseDelay * pow(2, Double(exponent)) * multiplier
+        let safeBackoff = backoff.isFinite ? backoff : Self.maximumSupportedDelay
+        return min(max(0, safeBackoff + randomJitter), maxDelay, Self.maximumSupportedDelay)
+    }
+
+    /// Converts seconds to integer milliseconds without trapping on malformed
+    /// configuration or platform-sized integer overflow.
+    public static func milliseconds(from duration: TimeInterval) -> Int {
+        let safeDuration = normalizedDuration(duration)
+        return Int((safeDuration * 1_000).rounded(.towardZero))
+    }
+
+    public static func normalizedDuration(_ duration: TimeInterval) -> TimeInterval {
+        guard duration.isFinite else { return 0 }
+        return min(max(0, duration), maximumSupportedDelay)
     }
 }
 
@@ -176,12 +203,24 @@ enum PTRequestIdentityPolicy {
     }
 
     static func headerIdentity(in request: URLRequest, ignoring controls: Set<String> = []) -> String {
+        // Controls are caller input too. Normalize and subtract the protected
+        // set after merging so a mistakenly supplied token/language header
+        // cannot widen the opt-in ignore policy.
+        let normalizedControls = Set(controls.map {
+            $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        })
         let ignored = ignoredHeaderNames(in: request)
-            .union(controls)
+            .union(normalizedControls)
+            .subtracting(protectedHeaders)
             .union([metadataHeader.lowercased()])
         return (request.allHTTPHeaderFields ?? [:])
             .filter { !ignored.contains($0.key.lowercased()) }
-            .map { key, value in "\(key.lowercased())=\(value)" }
+            .map { key, value in
+                let normalizedKey = key.lowercased()
+                // Length-prefix each field to avoid ambiguous concatenations
+                // when a custom header contains separators.
+                return "\(normalizedKey.utf8.count):\(normalizedKey)=\(value.utf8.count):\(value)"
+            }
             .sorted()
             .joined(separator: "\n")
     }
@@ -217,8 +256,64 @@ public struct PTNetworkRequestIdentity: Sendable, Hashable {
     }
 
     public var canonicalRepresentation: String {
-        [namespace, method, url, bodyIdentity, headersIdentity, responseType]
-            .joined(separator: "\n")
+        redactedCanonicalRepresentation
+    }
+
+    /// A one-way identity suitable for logs, cache diagnostics, and metrics.
+    /// The legacy body/header fields remain available for source compatibility,
+    /// but callers should use this digest instead of serializing credentials or
+    /// request bodies into observability payloads.
+    public var digest: String {
+        Self.sha256Hex(Self.framed([
+            namespace, method, url, bodyIdentity, headersIdentity, responseType
+        ]))
+    }
+
+    public var bodyDigest: String {
+        Self.sha256Hex(Self.framed([bodyIdentity]))
+    }
+
+    public var headersDigest: String {
+        Self.sha256Hex(Self.framed([headersIdentity]))
+    }
+
+    public var redactedCanonicalRepresentation: String {
+        let urlDigest = Self.sha256Hex(Self.framed([url]))
+        return [
+            "namespace=\(Self.redacted(namespace))",
+            "method=\(method)",
+            "urlDigest=\(urlDigest)",
+            "bodyDigest=\(bodyDigest)",
+            "headersDigest=\(headersDigest)",
+            "response=\(Self.redacted(responseType))",
+            "identityDigest=\(digest)"
+        ].joined(separator: ";")
+    }
+
+    private static func framed(_ values: [String]) -> String {
+        values.map { "\($0.utf8.count):\($0)" }.joined(separator: "|")
+    }
+
+    private static func redacted(_ value: String) -> String {
+        value.unicodeScalars.allSatisfy { scalar in
+            scalar.value >= 0x20 && scalar.value != 0x3B && scalar.value != 0x0A && scalar.value != 0x0D
+        } ? value : "<redacted>"
+    }
+
+    private static func sha256Hex(_ value: String) -> String {
+        let data = Data(value.utf8)
+#if canImport(CryptoKit)
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+#else
+        // Deterministic fallback for non-Apple tooling. Apple builds use
+        // CryptoKit's SHA-256 implementation above.
+        var hash: UInt64 = 14695981039346656037
+        for byte in data {
+            hash ^= UInt64(byte)
+            hash &*= 1099511628211
+        }
+        return String(format: "%016llx", hash)
+#endif
     }
 }
 
@@ -239,8 +334,8 @@ public struct RequestKey: Hashable, Sendable {
         self.namespace = identity.namespace
         self.url = identity.url
         self.method = identity.method
-        self.paramsHash = identity.bodyIdentity
-        self.headersHash = identity.headersIdentity
+        self.paramsHash = identity.bodyDigest
+        self.headersHash = identity.headersDigest
         self.responseType = identity.responseType
     }
 }
@@ -297,9 +392,9 @@ public struct PTNetworkRequestEnvironment: Sendable {
         serverAddress = configuration.serverAddress
         socketAddress = configuration.socketAddress
         userToken = configuration.userToken
-        requestTimeout = configuration.requestTimeout
-        downloadRequestTimeout = configuration.downloadRequestTimeout
-        resourceTimeout = configuration.resourceTimeout
+        requestTimeout = PTRetryPolicy.normalizedDuration(configuration.requestTimeout)
+        downloadRequestTimeout = PTRetryPolicy.normalizedDuration(configuration.downloadRequestTimeout)
+        resourceTimeout = max(requestTimeout, PTRetryPolicy.normalizedDuration(configuration.resourceTimeout))
         cachePolicy = configuration.networkCacheOption
         cacheExpiration = configuration.networkCacheExpiration
         dedupPolicy = configuration.networkDedupOption

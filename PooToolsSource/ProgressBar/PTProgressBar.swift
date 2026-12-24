@@ -16,6 +16,19 @@ import SnapKit
 import ptools
 #endif
 
+private final class PTProgressBarDisplayLinkProxy: NSObject {
+    weak var progressBar: PTProgressBar?
+
+    init(progressBar: PTProgressBar) {
+        self.progressBar = progressBar
+        super.init()
+    }
+
+    @objc func tick() {
+        progressBar?.updateProgressFromPresentationLayer()
+    }
+}
+
 @objc public enum PTProgressBarShowType: Int {
     case Vertical
     case Horizontal
@@ -69,6 +82,7 @@ public class PTProgressBar: UIView {
     
     private var currentProgress: CGFloat = 0
     private var displayLink: CADisplayLink?
+    private var animationGeneration: UInt = 0
 
     public init(showType: PTProgressBarShowType) {
         self.showType = showType
@@ -89,14 +103,22 @@ public class PTProgressBar: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         if window == nil {
+            animationGeneration &+= 1
             stopDisplayLink()
+            progressView.layer.removeAllAnimations()
+            isAnimating = false
+            animationEnd = false
         }
     }
     
     /// 优化：处理视图被意外移除父视图时的场景，防止 CADisplayLink 导致内存泄漏
     public override func removeFromSuperview() {
         super.removeFromSuperview()
+        animationGeneration &+= 1
         stopDisplayLink()
+        progressView.layer.removeAllAnimations()
+        isAnimating = false
+        animationEnd = false
     }
 
     private func setupUI() {
@@ -114,7 +136,7 @@ public class PTProgressBar: UIView {
     // MARK: - 核心约束更新机制
     
     private func updateConstraints(for progress: CGFloat) {
-        let safeProgress = max(0, min(1, progress))
+        let safeProgress = safeProgressValue(progress)
         
         progressView.snp.remakeConstraints { make in
             if showType == .Vertical {
@@ -142,12 +164,16 @@ public class PTProgressBar: UIView {
     }
 
     public func startAnimation(type: PTProgressBarAnimationType, duration: CGFloat, @PTClampedPropertyWrapper(range: 0...1) value: CGFloat) {
-        guard !isAnimating else { return }
+        animationGeneration &+= 1
+        let generation = animationGeneration
+        stopDisplayLink()
+        progressView.layer.removeAllAnimations()
         
         isAnimating = true
         animationEnd = false
         
-        let safeValue = max(0, min(1, value))
+        let safeValue = safeProgressValue(value)
+        let safeDuration = duration.isFinite ? max(0, duration) : 0
         currentProgress = safeValue
         
         // 优化：在更新目标约束前，强制刷新一次布局，确保起点正确
@@ -155,6 +181,20 @@ public class PTProgressBar: UIView {
         
         // 更新约束目标
         updateConstraints(for: safeValue)
+
+        guard safeDuration > 0 else {
+            layoutIfNeeded()
+            if type == .Reverse {
+                currentProgress = 0
+                updateConstraints(for: 0)
+                progressChanged?(0)
+            } else {
+                progressChanged?(safeValue)
+            }
+            animationEnd = true
+            isAnimating = false
+            return
+        }
         
         // 开启实时进度监听
         startDisplayLink()
@@ -164,10 +204,11 @@ public class PTProgressBar: UIView {
         // 优化：执行阻尼弹簧动画 (Spring Animation)，让进度条更加生动自然
         // dampingRatio: 0.82 意味着有一点点非常轻微的弹性，不会太夸张，但极其顺滑
         // initialVelocity: 0.2 提供一个微小的初速度
-        UIView.animate(withDuration: TimeInterval(duration), delay: 0, usingSpringWithDamping: 0.82, initialSpringVelocity: 0.2, options: options, animations: {
+        UIView.animate(withDuration: TimeInterval(safeDuration), delay: 0, usingSpringWithDamping: 0.82, initialSpringVelocity: 0.2, options: options, animations: {
             self.layoutIfNeeded()
         }) { [weak self] finished in
             guard let self = self else { return }
+            guard self.animationGeneration == generation else { return }
             self.stopDisplayLink()
             
             if type == .Reverse {
@@ -184,10 +225,15 @@ public class PTProgressBar: UIView {
     }
 
     public func stopAnimation() {
-        guard isAnimating else { return }
-
+        animationGeneration &+= 1
+        let generation = animationGeneration
         stopDisplayLink()
         progressView.layer.removeAllAnimations()
+
+        guard isAnimating else {
+            animationEnd = false
+            return
+        }
         
         currentProgress = 0
         updateConstraints(for: 0)
@@ -197,6 +243,7 @@ public class PTProgressBar: UIView {
             self.layoutIfNeeded()
         }) { [weak self] _ in
             guard let self = self else { return }
+            guard self.animationGeneration == generation else { return }
             self.isAnimating = false
             self.animationEnd = false
             self.progressChanged?(0)
@@ -211,7 +258,8 @@ public class PTProgressBar: UIView {
     
     private func startDisplayLink() {
         stopDisplayLink()
-        displayLink = CADisplayLink(target: self, selector: #selector(updateProgressFromPresentationLayer))
+        let proxy = PTProgressBarDisplayLinkProxy(progressBar: self)
+        displayLink = CADisplayLink(target: proxy, selector: #selector(PTProgressBarDisplayLinkProxy.tick))
         displayLink?.add(to: .main, forMode: .common)
     }
 
@@ -220,7 +268,7 @@ public class PTProgressBar: UIView {
         displayLink = nil
     }
 
-    @objc private func updateProgressFromPresentationLayer() {
+    fileprivate func updateProgressFromPresentationLayer() {
         guard let presentationLayer = progressView.layer.presentation() else { return }
         let currentSize = presentationLayer.bounds.size
         let totalSize = trackView.bounds.size
@@ -232,6 +280,11 @@ public class PTProgressBar: UIView {
             progress = totalSize.height > 0 ? currentSize.height / totalSize.height : 0
         }
         
-        progressChanged?(max(0, min(1, progress)))
+        progressChanged?(safeProgressValue(progress))
+    }
+
+    private func safeProgressValue(_ value: CGFloat) -> CGFloat {
+        guard value.isFinite else { return 0 }
+        return max(0, min(1, value))
     }
 }

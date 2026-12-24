@@ -167,12 +167,18 @@ public final class PTLivePhoto: Sendable {
         do {
             // Swift 6 推荐使用异步 load 方法获取属性
             let duration = try await videoAsset.load(.duration)
-            let durationSeconds = Float(duration.value)
+            let durationSeconds = duration.seconds
+            guard duration.isNumeric, durationSeconds.isFinite, durationSeconds > 0 else {
+                return nil
+            }
             var percent: Float = 0.5
             
-            if let stillImageTime = try await videoAsset.stillImageTime(), durationSeconds > 0 {
-                percent = Float(stillImageTime.value) / durationSeconds
+            if let stillImageTime = try await videoAsset.stillImageTime(),
+               stillImageTime.isNumeric,
+               stillImageTime.seconds.isFinite {
+                percent = Float(stillImageTime.seconds / durationSeconds)
             }
+            percent = min(1, max(0, percent.isFinite ? percent : 0.5))
             
             guard let imageFrame = try await videoAsset.getAssetFrame(percent: percent),
                   let jpegData = imageFrame.jpegData(compressionQuality: 1.0) else { return nil }
@@ -502,10 +508,18 @@ fileprivate extension AVAsset {
         let duration = try? await self.load(.duration)
         let nominalFrameRate = try? await videoTrack.load(.nominalFrameRate)
         
-        if let d = duration, let fps = nominalFrameRate {
-            let estimatedFrames = Int(CMTimeGetSeconds(d) * Float64(fps))
-            if !exact && estimatedFrames > 0 {
-                return estimatedFrames
+        if let d = duration, let fps = nominalFrameRate,
+           d.isNumeric,
+           fps.isFinite,
+           fps > 0 {
+            let seconds = CMTimeGetSeconds(d)
+            let estimatedValue = seconds * Float64(fps)
+            if !exact,
+               seconds.isFinite,
+               estimatedValue.isFinite,
+               estimatedValue > 0,
+               estimatedValue <= Double(Int.max) {
+                return Int(estimatedValue.rounded(.down))
             }
         }
         

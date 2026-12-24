@@ -7,7 +7,7 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
+#if SWIFT_PACKAGE || (canImport(PToolsCore) && canImport(PToolsModelCore))
 import PToolsCore
 import PToolsModelCore
 #endif
@@ -57,7 +57,7 @@ public struct PTModelNetworkResponse<Model: Sendable>: Sendable {
 // con el mismo nombre. El modelo exacto conserva lexemas numéricos; Core mantiene el contrato histórico.
 // 中文：显式定义两种 JSON 表示之间的边界，避免调用方依赖同名 typealias。精确模型 JSON 保留数字字面量；Core 表示保持历史 Int64/Double 契约。
 public enum PTNetworkJSONValueBridge {
-#if SWIFT_PACKAGE
+#if SWIFT_PACKAGE || (canImport(PToolsCore) && canImport(PToolsModelCore))
     // English: Qualify the two module-owned JSON types because both dependencies export
     // a public symbol named PTJSONValue.
     // Español: Califica los dos tipos JSON de sus módulos porque ambas dependencias exportan

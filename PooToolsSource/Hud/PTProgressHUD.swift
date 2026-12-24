@@ -58,21 +58,21 @@ public class PTProgressHUD: UIView {
     public var autoHideWhenProgressCompletes: Bool = true
 
     /// 当前进度 (0.0 到 1.0)
-    public var progress: Float = 0.0 {
-        didSet {
-            // 确保进度值在安全范围内
-            let safeProgress = max(0, min(1, progress))
-            
+    private var storedProgress: Float = 0.0
+    public var progress: Float {
+        get { storedProgress }
+        set {
+            let safeProgress = newValue.isFinite ? max(0, min(1, newValue)) : 0
+            storedProgress = safeProgress
+
             if let progressBar = indicatorView as? PTProgressBar {
                 progressBar.animationProgress(duration: 0.1, value: CGFloat(safeProgress))
             } else if let circularProgress = indicatorView as? PTCircularProgressView {
                 circularProgress.progress = CGFloat(safeProgress)
             }
-            
-            // 2. 满进度自动隐藏逻辑
+
             if safeProgress >= 1.0 && autoHideWhenProgressCompletes {
-                // 加一个 0.2 秒的延迟，让用户肉眼能看清进度条“跑满”的瞬间，体验更顺滑
-                self.hide(animated: true, afterDelay: 0.2)
+                hide(animated: true, afterDelay: 0.2)
             }
         }
     }
@@ -239,10 +239,13 @@ public class PTProgressHUD: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         guard window == nil else { return }
+        presentationGeneration &+= 1
         graceTimer?.invalidate()
         graceTimer = nil
         hideTimer?.invalidate()
         hideTimer = nil
+        bezelView.layer.removeAllAnimations()
+        layer.removeAllAnimations()
     }
 
     // MARK: - UI 布局设置
@@ -429,7 +432,7 @@ public class PTProgressHUD: UIView {
         didCompletePresentation = false
         
         // 宽限时间逻辑
-        if graceTime > 0.0 {
+        if graceTime.isFinite, graceTime > 0.0 {
             graceTimer = Timer.scheduledTimer(timeInterval: graceTime, target: self, selector: #selector(handleGraceTimer), userInfo: nil, repeats: false)
         } else {
             animateIn(animated: animated)
@@ -487,7 +490,8 @@ public class PTProgressHUD: UIView {
         }
         
         let timeInterval = Date().timeIntervalSince(showStarted ?? Date())
-        let delay = max(0, minShowTime - timeInterval)
+        let safeMinShowTime = minShowTime.isFinite ? max(0, minShowTime) : 0
+        let delay = max(0, safeMinShowTime - timeInterval)
         
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             guard let self, self.presentationGeneration == generation else { return }
@@ -496,6 +500,7 @@ public class PTProgressHUD: UIView {
     }
     
     private func performHide(animated: Bool) {
+        let generation = presentationGeneration
         if animated {
             UIView.animate(withDuration: 0.3, delay: 0, options: [.beginFromCurrentState, .curveEaseIn], animations: {
                 self.alpha = 0.0
@@ -504,7 +509,8 @@ public class PTProgressHUD: UIView {
                 case .zoomIn: self.bezelView.transform = CGAffineTransform(scaleX: 0.5, y: 0.5)
                 case .zoomOut: self.bezelView.transform = CGAffineTransform(scaleX: 1.5, y: 1.5)
                 }
-            }) { _ in
+            }) { [weak self] _ in
+                guard let self, self.presentationGeneration == generation else { return }
                 self.done()
             }
         } else {

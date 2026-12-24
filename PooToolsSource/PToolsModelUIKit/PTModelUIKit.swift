@@ -19,7 +19,10 @@ public enum PTModelUIKitCodec {
         guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else {
             return "#00000000"
         }
-        let components = [red, green, blue, alpha].map { max(0, min(255, Int(($0 * 255).rounded()))) }
+        let components = [red, green, blue, alpha].map { component -> Int in
+            guard component.isFinite else { return 0 }
+            return max(0, min(255, Int((component * 255).rounded())))
+        }
         return String(format: "#%02X%02X%02X%02X", components[0], components[1], components[2], components[3])
     }
 
@@ -86,7 +89,7 @@ public enum PTModelUIKitCodec {
 
     private static func number(_ object: [String: PTJSONValue], key: String) throws -> Double {
         guard let value = object[key], case .number(let number) = value,
-              let result = number.doubleValue else {
+              let result = number.doubleValue, result.isFinite else {
             throw PTModelError.conversionFailed("Missing geometry value: \(key)")
         }
         return result

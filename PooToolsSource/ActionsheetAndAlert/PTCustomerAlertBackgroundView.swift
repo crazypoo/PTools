@@ -8,6 +8,9 @@
 //
 
 import UIKit
+#if canImport(PToolsUIFoundation)
+import PToolsUIFoundation
+#endif
 
 @MainActor
 final class PTCustomerAlertBackgroundView: UIView {
@@ -130,7 +133,7 @@ final class PTCustomerAlertBackgroundView: UIView {
         layer.shadowOpacity = 1
         layer.shadowRadius = 18
         layer.shadowOffset = CGSize(width: 0, height: 8)
-        layer.borderWidth = 1 / max(UIScreen.main.scale, 1)
+        layer.borderWidth = 1 / PTUIKitSceneResolver.displayScale(for: self)
 
         let borderAlpha = traitCollection.accessibilityContrast == .high
             ? min(1, max(appearance.separatorAlpha, 0.5))

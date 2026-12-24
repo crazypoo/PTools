@@ -18,7 +18,8 @@ public extension Int {
     //MARK: 隨機數
     ///隨機數
     func random() -> Int {
-        Int(arc4random_uniform(UInt32(self)))
+        guard self > 0 else { return 0 }
+        return Int.random(in: 0..<self)
     }
     
     //MARK: 这是一个内置函数
@@ -29,7 +30,8 @@ public extension Int {
     /// - Returns: [lower,upper) 之间的半开半闭区间的数。
     static func randomIntNumber(lower: Int = 0, 
                                 upper: Int = Int(UInt32.max)) -> Int {
-        lower + Int(arc4random_uniform(UInt32(upper - lower)))
+        guard lower < upper else { return lower }
+        return Int.random(in: lower..<upper)
     }
     
     //MARK: 生成某个区间的随机数
@@ -59,6 +61,7 @@ public extension Int {
     }
     
     func repetitions(task:(Int) -> Void) {
+        guard self > 0 else { return }
         for i in 0..<self {
             task(i)
         }

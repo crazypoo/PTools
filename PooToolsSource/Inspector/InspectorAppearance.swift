@@ -28,9 +28,9 @@ struct InspectorAppearance: Hashable {
     var elementInspector = ElementInspectorAppearance()
 
     // 整个结构体已经是 @MainActor，内部属性无需再单独标记
-    var highlightLayerBorderWidth: CGFloat = 2 / UIScreen.main.scale
+    var highlightLayerBorderWidth: CGFloat = 2 / PTUIKitSceneResolver.displayScale()
 
-    var wireframeLayerBorderWidth: CGFloat = 1 / UIScreen.main.scale
+    var wireframeLayerBorderWidth: CGFloat = 1 / PTUIKitSceneResolver.displayScale()
 
     // MARK: - Empty Layer Style
 

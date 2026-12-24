@@ -283,7 +283,7 @@ public class PTColorPickWindow: UIWindow {
     
     private lazy var magnifyLayer: PTColorPickMagnifyLayer = {
         let layer = PTColorPickMagnifyLayer()
-        layer.contentsScale = UIScreen.main.scale
+        layer.contentsScale = PTUIKitSceneResolver.displayScale(for: self)
         return layer
     }()
     

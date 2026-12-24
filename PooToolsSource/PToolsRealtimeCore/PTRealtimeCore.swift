@@ -44,12 +44,20 @@ public struct PTRealtimeConfiguration: Sendable, Equatable {
                 heartbeatTimeout: Duration = .seconds(15)) {
         self.url = url
         self.transport = transport
-        self.reconnectDelay = reconnectDelay
+        self.reconnectDelay = Self.normalized(reconnectDelay, minimum: 0)
         self.lastEventID = lastEventID
-        self.maxReconnectDelay = maxReconnectDelay
+        self.maxReconnectDelay = max(Self.normalized(reconnectDelay, minimum: 0),
+                                     Self.normalized(maxReconnectDelay, minimum: 0))
         self.maxReconnectAttempts = max(0, maxReconnectAttempts)
-        self.heartbeatInterval = heartbeatInterval
-        self.heartbeatTimeout = heartbeatTimeout
+        self.heartbeatInterval = heartbeatInterval.map { Self.normalized($0, minimum: 1) }
+        self.heartbeatTimeout = Self.normalized(heartbeatTimeout, minimum: 1)
+    }
+
+    private static func normalized(_ duration: Duration, minimum: Double) -> Duration {
+        let seconds = Double(duration.components.seconds)
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
+        guard seconds.isFinite else { return .seconds(minimum) }
+        return .seconds(max(minimum, min(seconds, 7 * 24 * 60 * 60)))
     }
 }
 
@@ -96,29 +104,58 @@ public struct PTSSEParser: Sendable {
     private var event: String?
     private var id: String?
     private var dataLines: [String] = []
-    private var retryAfter: Duration?
+    private var eventRetryAfter: Duration?
+    private var persistentReconnectDelay: Duration?
+    private var eventBytes = 0
+    private var discardedEvent = false
+    private let maximumEventBytes: Int
+    private let maximumDataLines: Int
 
-    public var reconnectDelay: Duration? { retryAfter }
+    public var reconnectDelay: Duration? { persistentReconnectDelay }
+    public private(set) var didExceedBudget = false
 
-    public init() {}
+    public init(maximumEventBytes: Int = 1 * 1024 * 1024,
+                maximumDataLines: Int = 10_000) {
+        self.maximumEventBytes = min(max(1, maximumEventBytes), 4 * 1024 * 1024)
+        self.maximumDataLines = min(max(1, maximumDataLines), 100_000)
+    }
 
     public mutating func consume(_ line: String) -> PTRealtimeEvent? {
+        didExceedBudget = false
         if line.isEmpty || line == "\r" {
+            if discardedEvent {
+                reset()
+                return nil
+            }
             guard !dataLines.isEmpty else { reset(); return nil }
             let result = PTRealtimeEvent(event: event,
                                          data: dataLines.joined(separator: "\n"),
                                          id: id,
-                                         retryAfter: retryAfter)
+                                         retryAfter: eventRetryAfter)
             reset()
             return result
         }
         let value = line.hasPrefix("data:") ? String(line.dropFirst(5)).trimmingCharacters(in: .whitespaces) : nil
-        if let value { dataLines.append(value); return nil }
+        if let value {
+            let additionalBytes = value.utf8.count + (dataLines.isEmpty ? 0 : 1)
+            guard !discardedEvent,
+                  dataLines.count < maximumDataLines,
+                  eventBytes + additionalBytes <= maximumEventBytes else {
+                discardedEvent = true
+                didExceedBudget = true
+                return nil
+            }
+            dataLines.append(value)
+            eventBytes += additionalBytes
+            return nil
+        }
         if line.hasPrefix("event:") { event = String(line.dropFirst(6)).trimmingCharacters(in: .whitespaces); return nil }
         if line.hasPrefix("id:") { id = String(line.dropFirst(3)).trimmingCharacters(in: .whitespaces); return nil }
         if line.hasPrefix("retry:") {
             let milliseconds = Int(String(line.dropFirst(6)).trimmingCharacters(in: .whitespaces)) ?? 0
-            retryAfter = milliseconds > 0 ? .milliseconds(milliseconds) : nil
+            let delay = milliseconds > 0 ? Duration.milliseconds(milliseconds) : nil
+            eventRetryAfter = delay
+            persistentReconnectDelay = delay
             return nil
         }
         return nil
@@ -130,5 +167,9 @@ public struct PTSSEParser: Sendable {
         event = nil
         id = nil
         dataLines.removeAll(keepingCapacity: true)
+        eventRetryAfter = nil
+        eventBytes = 0
+        discardedEvent = false
+        didExceedBudget = false
     }
 }

@@ -547,6 +547,7 @@ private actor PTHTTPConnection {
             try await sendData(Data("0\r\n\r\n".utf8))
         case .sse(let stream):
             await server.startSSEClient()
+            defer { Task { await server.finishSSEClient() } }
             do {
                 try await withTaskCancellationHandler(operation: {
                     for try await chunk in stream.stream {
@@ -557,10 +558,7 @@ private actor PTHTTPConnection {
                     stream.finish()
                 })
                 try await sendData(Data("0\r\n\r\n".utf8))
-            } catch {
-                await server.finishSSEClient()
-                throw error
-            }
+            } catch { throw error }
         }
     }
 

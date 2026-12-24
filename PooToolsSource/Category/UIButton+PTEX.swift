@@ -38,11 +38,11 @@ public extension UIButton {
         removeTarget(nil, action: nil, for: .allEvents)
     }
     
-    // 建议：底层其实使用的是 Kingfisher，建议后续更名为 pt_setWebImage
-    @objc func pt_SDWebImage(imageString:String,
-                             placeholder:UIImage? = nil,
-                             forState:UIControl.State = .normal,
-                             loadedHandler:PTImageLoadHandler? = nil) {
+    // Canonical name: the implementation uses Kingfisher, not SDWebImage.
+    @objc func pt_setWebImage(imageString: String,
+                              placeholder: UIImage? = nil,
+                              forState: UIControl.State = .normal,
+                              loadedHandler: PTImageLoadHandler? = nil) {
         let empty = placeholder ?? PTAppBaseConfig.share.defaultPlaceholderImage
         guard let _ = URL(string: imageString) else {
             loadedHandler?(nil, nil, nil)
@@ -56,6 +56,18 @@ public extension UIButton {
                 loadedHandler?(error,nil,nil)
             }
         })
+    }
+
+    /// Legacy SDWebImage name kept for source compatibility.
+    @available(*, deprecated, renamed: "pt_setWebImage(imageString:placeholder:forState:loadedHandler:)")
+    @objc func pt_SDWebImage(imageString: String,
+                             placeholder: UIImage? = nil,
+                             forState: UIControl.State = .normal,
+                             loadedHandler: PTImageLoadHandler? = nil) {
+        pt_setWebImage(imageString: imageString,
+                       placeholder: placeholder,
+                       forState: forState,
+                       loadedHandler: loadedHandler)
     }
     
     func layoutButtonWithEdgeInsets(style:PTLayoutButtonStyle,

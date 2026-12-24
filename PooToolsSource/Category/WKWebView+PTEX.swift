@@ -88,21 +88,9 @@ public extension PTPOP where Base: WKWebView {
                 PTNSLogConsole("链接错误",levelType: .error,loggerType: .web)
                 return
             }
-            let cookieSource: String = "document.cookie = 'user=\("userValue")';"
-            let cookieScript = WKUserScript(source: cookieSource, injectionTime: .atDocumentStart, forMainFrameOnly: false)
-            let userContentController = WKUserContentController()
-            userContentController.addUserScript(cookieScript)
-            base.configuration.userContentController = userContentController
-            
             var request = URLRequest(url: url)
-            if let headFields: [AnyHashable : Any] = request.allHTTPHeaderFields {
-                if headFields["user"] != nil {
-                } else {
-                    request.addValue("user=\("userValue")", forHTTPHeaderField: "Cookie")
-                }
-            }
             additionalHttpHeaders?.forEach { (key, value) in
-                request.addValue(value, forHTTPHeaderField: key)
+                request.setValue(value, forHTTPHeaderField: key)
             }
             base.load(request as URLRequest)
         }

@@ -55,8 +55,16 @@ public extension PTPOP where Base : UIScrollView {
     @MainActor private func snapShotContentScrollPage(index: Int,
                                            maxIndex: Int,
                                            callback: @escaping PTActionTask) {
-        base.setContentOffset(CGPoint(x: 0, y: CGFloat(index) * base.frame.size.height), animated: false)
-        let splitFrame = CGRect(x: 0, y: CGFloat(index) * base.frame.size.height, width: base.bounds.size.width, height: base.bounds.size.height)
+        let viewportHeight = base.bounds.height
+        let contentHeight = max(base.contentSize.height, viewportHeight)
+        let requestedOffset = CGFloat(index) * viewportHeight
+        let maximumOffset = max(0, contentHeight - viewportHeight)
+        let offsetY = min(requestedOffset, maximumOffset)
+        base.setContentOffset(CGPoint(x: base.contentOffset.x, y: offsetY), animated: false)
+        let splitFrame = CGRect(x: 0,
+                                y: offsetY,
+                                width: base.bounds.size.width,
+                                height: viewportHeight)
         PTGCDManager.shared.delayOnMain(time: 0.3) {
             base.drawHierarchy(in: splitFrame, afterScreenUpdates: true)
             if index < maxIndex {
@@ -90,41 +98,64 @@ public extension PTPOP where Base : UIScrollView {
         /// 记录初始的原点偏移
         let originOffset = base.contentOffset
         
-        // 3. 安全防护：防止除以 0 的情况发生
-        guard base.bounds.height > 0 else {
+        // 3. Validate dimensions before allocating a full-content bitmap.
+        let contentWidth = base.contentSize.width
+        let contentHeight = base.contentSize.height
+        let viewportHeight = base.bounds.height
+        guard contentWidth.isFinite, contentHeight.isFinite,
+              contentWidth > 0, contentHeight > 0,
+              viewportHeight.isFinite, viewportHeight > 0 else {
             snapShotView.removeFromSuperview()
             completionHandler(nil)
             return
         }
-        
-        // 4. 分页计算：使用 ceil 向上取整，确保即使最后不足一页也能被完整截取
-        let page = Int(ceil(base.contentSize.height / base.bounds.height))
+
+        let displayScale = max(base.window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        let pixelCount = contentWidth * displayScale * contentHeight * displayScale
+        let maximumPixelCount: CGFloat = 20_000_000
+        guard displayScale.isFinite, pixelCount.isFinite, pixelCount <= maximumPixelCount else {
+            snapShotView.removeFromSuperview()
+            completionHandler(nil)
+            return
+        }
+
+        // 4. The last page is pageCount - 1. The old maxIndex=page rendered an
+        // extra blank page and could also recurse without a practical bound.
+        let rawPageCount = ceil(contentHeight / viewportHeight)
+        guard rawPageCount.isFinite, rawPageCount >= 1, rawPageCount <= 4_096 else {
+            snapShotView.removeFromSuperview()
+            completionHandler(nil)
+            return
+        }
+        let pageCount = max(1, Int(rawPageCount))
+        let lastPageIndex = pageCount - 1
         
         /// 打开位图上下文，大小为 ScrollView 的真实内容大小
-        let displayScale = max(base.window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
         UIGraphicsBeginImageContextWithOptions(base.contentSize, false, displayScale)
         
         /// 执行可能包含异步等待的递归绘图方法
-        snapShotContentScrollPage(index: 0, maxIndex: page) {
-            // 5. 确保结束操作和回调严格在主线程执行
-            Task { @MainActor in
-                // 从当前上下文获取拼接好的长图
+        snapShotContentScrollPage(index: 0, maxIndex: lastPageIndex) {
+            PTGCDManager.shared.runOnMain {
+                // 5. The page callback already runs on the main actor. Finish the
+                // bitmap exactly once and always restore the scroll view.
                 let screenShotImage = UIGraphicsGetImageFromCurrentImageContext()
-                UIGraphicsEndImageContext() // 切记关闭上下文，防止内存泄漏
-                
-                /// 恢复初始偏移量并移除假封面
+                UIGraphicsEndImageContext()
                 base.setContentOffset(originOffset, animated: false)
                 snapShotView.removeFromSuperview()
-                
-                /// 通过回调返回图像
                 completionHandler(screenShotImage)
             }
         }
     }
 
-    @MainActor func scrolToLeftAnimation(animation:Bool) {
+    @MainActor func scrollToLeftAnimation(animation: Bool) {
         var off = base.contentOffset
         off.x = 0 - base.contentInset.left
         base.setContentOffset(off, animated: true)
+    }
+
+    /// Legacy misspelling kept as a source-compatible bridge.
+    @available(*, deprecated, renamed: "scrollToLeftAnimation(animation:)")
+    @MainActor func scrolToLeftAnimation(animation: Bool) {
+        scrollToLeftAnimation(animation: animation)
     }
 }

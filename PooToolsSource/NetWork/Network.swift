@@ -130,6 +130,22 @@ public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable {
 
     public static func typed(from error: Error) -> PTNetworkError {
         if let error = error as? PTNetworkError { return error }
+#if canImport(PToolsNetworkCore)
+        if let transportError = error as? PTNetworkTransportError {
+            switch transportError {
+            case .invalidRequest(let message):
+                return .transport(domain: "PToolsNetworkCore", code: -1, message: message)
+            case .cancelled:
+                return .cancelled
+            case .timedOut:
+                return .timeout
+            case .httpStatus(let code, let body):
+                return .httpStatus(code: code, body: body)
+            case .underlying(let domain, let code, let message):
+                return .transport(domain: domain, code: code, message: message)
+            }
+        }
+#endif
         if let urlError = error as? URLError {
             if urlError.code == .cancelled { return .cancelled }
             if urlError.code == .timedOut { return .timeout }

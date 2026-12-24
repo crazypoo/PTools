@@ -6,7 +6,7 @@
 //  Copyright © 2023 crazypoo. All rights reserved.
 //
 
-#if POOTOOLS_SPLIT_PERMISSION_CORE
+#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
 #if !POOTOOLS_EMBED_PERMISSION_CORE
 import PToolsPermissionCore
 #endif
