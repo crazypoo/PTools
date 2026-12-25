@@ -50,7 +50,13 @@ public enum PTBackgroundTaskError: Error, Sendable, Equatable {
     case unsupportedKind
 }
 
+public enum PTBackgroundTaskScheduleOutcome: Sendable, Equatable {
+    case scheduled
+    case failed(PTBackgroundTaskError)
+}
+
 public enum PTBackgroundTaskState: String, Codable, Sendable, Hashable {
+    case registrationFailed
     case registered
     case scheduled
     case launched
@@ -79,6 +85,7 @@ public struct PTBackgroundTaskDiagnosticsSnapshot: Codable, Sendable, Equatable 
     public let lastCompletedDate: Date?
     public let lastExpirationDate: Date?
     public let lastResult: Bool?
+    public let lastErrorCode: String?
 
     public init(registration: PTBackgroundTaskRegistration,
                 state: PTBackgroundTaskState,
@@ -86,7 +93,8 @@ public struct PTBackgroundTaskDiagnosticsSnapshot: Codable, Sendable, Equatable 
                 lastLaunchedDate: Date? = nil,
                 lastCompletedDate: Date? = nil,
                 lastExpirationDate: Date? = nil,
-                lastResult: Bool? = nil) {
+                lastResult: Bool? = nil,
+                lastErrorCode: String? = nil) {
         self.registration = registration
         self.state = state
         self.lastScheduledDate = lastScheduledDate
@@ -94,6 +102,7 @@ public struct PTBackgroundTaskDiagnosticsSnapshot: Codable, Sendable, Equatable 
         self.lastCompletedDate = lastCompletedDate
         self.lastExpirationDate = lastExpirationDate
         self.lastResult = lastResult
+        self.lastErrorCode = lastErrorCode
     }
 }
 
@@ -111,16 +120,29 @@ public final class PTBackgroundTasks {
     @discardableResult
     public func register(_ registration: PTBackgroundTaskRegistration,
                          operation: @escaping Operation) -> Bool {
-        guard !registration.identifier.isEmpty else { return false }
-        operations[registration.identifier] = operation
+        guard !registration.identifier.isEmpty else {
+            record(registration, state: .registrationFailed, errorCode: "invalidIdentifier")
+            return false
+        }
 #if (os(iOS) || os(tvOS)) && canImport(BackgroundTasks)
+        guard operations[registration.identifier] == nil else {
+            record(registration, state: .registrationFailed, errorCode: "duplicateRegistration")
+            return false
+        }
         let didRegister = BGTaskScheduler.shared.register(forTaskWithIdentifier: registration.identifier,
                                                            using: nil) { [weak self] task in
             self?.execute(task, identifier: registration.identifier)
         }
-        if didRegister { record(registration, state: .registered) }
+        guard didRegister else {
+            // Do not publish a failed registration's operation into the owner map.
+            record(registration, state: .registrationFailed, errorCode: "registrationFailed")
+            return false
+        }
+        operations[registration.identifier] = operation
+        record(registration, state: .registered)
         return didRegister
 #else
+        record(registration, state: .registrationFailed, errorCode: "unavailable")
         return false
 #endif
     }
@@ -130,7 +152,10 @@ public final class PTBackgroundTasks {
                          requiresNetworkConnectivity: Bool = false,
                          requiresExternalPower: Bool = false) throws {
 #if (os(iOS) || os(tvOS)) && canImport(BackgroundTasks)
-        guard !registration.identifier.isEmpty else { throw PTBackgroundTaskError.invalidIdentifier }
+        guard !registration.identifier.isEmpty else {
+            record(registration, state: .registrationFailed, errorCode: "invalidIdentifier")
+            throw PTBackgroundTaskError.invalidIdentifier
+        }
         let request: BGTaskRequest
         switch registration.kind {
         case .appRefresh:
@@ -141,6 +166,7 @@ public final class PTBackgroundTasks {
             processing.requiresExternalPower = requiresExternalPower
             request = processing
         case .transfer:
+            record(registration, state: .registrationFailed, errorCode: "unsupportedKind")
             throw PTBackgroundTaskError.unsupportedKind
         }
         request.earliestBeginDate = earliestBeginDate
@@ -148,9 +174,11 @@ public final class PTBackgroundTasks {
             try BGTaskScheduler.shared.submit(request)
             record(registration, state: .scheduled)
         } catch {
+            record(registration, state: .registrationFailed, errorCode: "submissionFailed")
             throw PTBackgroundTaskError.submissionFailed
         }
 #else
+        record(registration, state: .registrationFailed, errorCode: "unavailable")
         throw PTBackgroundTaskError.unavailable
 #endif
     }
@@ -212,7 +240,8 @@ public final class PTBackgroundTasks {
 
     private func record(_ registration: PTBackgroundTaskRegistration,
                         state: PTBackgroundTaskState,
-                        result: Bool? = nil) {
+                        result: Bool? = nil,
+                        errorCode: String? = nil) {
         let old = diagnosticsByIdentifier[registration.identifier]
         let now = Date()
         diagnosticsByIdentifier[registration.identifier] = PTBackgroundTaskDiagnosticsSnapshot(
@@ -222,7 +251,8 @@ public final class PTBackgroundTasks {
             lastLaunchedDate: state == .launched ? now : old?.lastLaunchedDate,
             lastCompletedDate: state == .completed ? now : old?.lastCompletedDate,
             lastExpirationDate: state == .expired ? now : old?.lastExpirationDate,
-            lastResult: result ?? old?.lastResult
+            lastResult: result ?? old?.lastResult,
+            lastErrorCode: errorCode ?? ((state == .registered || state == .scheduled) ? nil : old?.lastErrorCode)
         )
     }
 }
@@ -285,15 +315,25 @@ public final class PTBackgroundTaskHostCoordinator {
         return registeredAll
     }
 
+    @discardableResult
     public func scheduleAll(earliestBeginDate: Date? = nil,
                             requiresNetworkConnectivity: Bool = false,
-                            requiresExternalPower: Bool = false) {
+                            requiresExternalPower: Bool = false) -> [String: PTBackgroundTaskScheduleOutcome] {
+        var outcomes: [String: PTBackgroundTaskScheduleOutcome] = [:]
         for registration in configuration.registrations {
-            _ = try? tasks.schedule(registration,
-                                    earliestBeginDate: earliestBeginDate,
-                                    requiresNetworkConnectivity: requiresNetworkConnectivity,
-                                    requiresExternalPower: requiresExternalPower)
+            do {
+                try tasks.schedule(registration,
+                                   earliestBeginDate: earliestBeginDate,
+                                   requiresNetworkConnectivity: requiresNetworkConnectivity,
+                                   requiresExternalPower: requiresExternalPower)
+                outcomes[registration.identifier] = .scheduled
+            } catch let error as PTBackgroundTaskError {
+                outcomes[registration.identifier] = .failed(error)
+            } catch {
+                outcomes[registration.identifier] = .failed(.submissionFailed)
+            }
         }
+        return outcomes
     }
 
     public func cancelAll() {

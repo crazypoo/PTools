@@ -118,13 +118,36 @@ internal enum PTLayoutEngine {
             return .failure(issue)
         }
         if registering {
+            var registeredHandles: [(store: PTLayoutConstraintStore, handle: PTLayoutConstraint)] = []
             for group in plan.groups {
                 if let groupOwner = group.constraints.first?.owner,
-                   let store = PTLayoutStoreRegistry.store(for: groupOwner),
-                   let issue = store.register(group, named: nil, owner: groupOwner) {
+                   let store = PTLayoutStoreRegistry.store(for: groupOwner) {
+                    let newHandles = group.constraints.filter { !store.contains($0) }
+                    if let issue = store.register(group, named: nil, owner: groupOwner) {
+                        // Registration is part of the same transaction as native
+                        // activation. Undo every registry insertion already made;
+                        // otherwise a later failed group leaves a partial store.
+                        for entry in registeredHandles.reversed() {
+                            entry.store.remove(entry.handle)
+                        }
+                        restore(activeStates: priorActiveStates,
+                                for: nativeConstraints,
+                                masks: priorMaskStates)
+                        return .failure(issue)
+                    }
+                    registeredHandles.append(contentsOf: newHandles.map { (store, $0) })
+                } else {
+                    for entry in registeredHandles.reversed() {
+                        entry.store.remove(entry.handle)
+                    }
                     restore(activeStates: priorActiveStates,
                             for: nativeConstraints,
                             masks: priorMaskStates)
+                    let issue = PTLayoutIssue(code: .updateNotFound,
+                                              owner: plan.owner?.displayName ?? "released-object",
+                                              anchor: "store",
+                                              reason: "布局注册表不可用，未提交原子布局事务。",
+                                              suggestion: "确认布局 owner 仍然关联有效 View。")
                     return .failure(issue)
                 }
             }

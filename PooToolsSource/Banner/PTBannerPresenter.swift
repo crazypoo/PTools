@@ -120,7 +120,7 @@ public final class PTBannerPresenter {
         let animator = PTOverlayAnimator()
         let completion: Completion
         var timer: Task<Void, Never>?
-        var startedAt = Date()
+        var startedAtNanoseconds: UInt64 = 0
         var remainingDuration: TimeInterval?
         var isSuspended = false
 
@@ -296,16 +296,18 @@ public final class PTBannerPresenter {
         record.timer?.cancel()
         guard record.banner.configuration.duration != .persistent else { return }
         let duration = record.remainingDuration ?? duration(for: record.banner)
-        guard duration > 0 else {
+        guard duration > 0,
+              let nanoseconds = PTTimeSchedulerDuration.nanoseconds(for: duration),
+              nanoseconds > 0 else {
             dismiss(id: record.handle.id, result: .autoDismissed)
             return
         }
         record.remainingDuration = duration
-        record.startedAt = Date()
+        record.startedAtNanoseconds = PTSystemClock().nowNanoseconds()
         let id = record.handle.id
         record.timer = Task { @MainActor [weak self] in
             do {
-                try await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
+                try await Task.sleep(nanoseconds: nanoseconds)
             } catch {
                 return
             }
@@ -317,8 +319,13 @@ public final class PTBannerPresenter {
     private func suspend(_ record: Record) {
         guard record.isSuspended == false else { return }
         if record.banner.configuration.duration != .persistent {
-            let elapsed = Date().timeIntervalSince(record.startedAt)
-            record.remainingDuration = max(0, (record.remainingDuration ?? duration(for: record.banner)) - elapsed)
+            let now = PTSystemClock().nowNanoseconds()
+            let elapsedNanoseconds = now >= record.startedAtNanoseconds
+                ? now - record.startedAtNanoseconds
+                : 0
+            let elapsed = Double(elapsedNanoseconds) / PTTimeSchedulerDuration.nanosecondsPerSecond
+            record.remainingDuration = max(0,
+                                          (record.remainingDuration ?? duration(for: record.banner)) - elapsed)
         }
         record.timer?.cancel()
         record.timer = nil
@@ -329,7 +336,11 @@ public final class PTBannerPresenter {
     private func duration(for banner: PTBanner) -> TimeInterval {
         switch banner.configuration.duration {
         case let .seconds(seconds):
-            return max(0, seconds)
+            // A banner is interactive UI, not a general-purpose deadline. Invalid values
+            // dismiss immediately; very large finite values are bounded to one week.
+            return PTTimeSchedulerDuration.clamped(seconds,
+                                                   minimum: 0,
+                                                   maximum: 7 * 24 * 60 * 60) ?? 0
         case .persistent:
             return 0
         case .automatic:

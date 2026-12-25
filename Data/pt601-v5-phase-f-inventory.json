@@ -1,0 +1,10 @@
+{
+  "schema": "PT601-V5-Phase-F-Source-Inventory/1",
+  "sourceRoot": "PooToolsSource",
+  "expectedSwiftDirectoryCount": 214,
+  "classificationStates": ["REVIEWED", "NO_CHANGE", "OPEN", "PENDING_DEVICE"],
+  "classificationMethod": "The validator enumerates every directory containing tracked Swift source; anchored directories are reviewed against the task registry and unanchored directories are retained as static-review inventory rather than declared runtime-clean.",
+  "unanchoredStatus": "PENDING_DEVICE",
+  "runtimeEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX"
+}

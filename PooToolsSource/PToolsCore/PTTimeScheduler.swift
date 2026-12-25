@@ -49,6 +49,38 @@ public struct PTClosureClock: PTClock {
     }
 }
 
+// English: The one checked conversion used by UI timers and Foundation-backed schedulers.
+// It never performs a trapping floating-point-to-UInt64 conversion: invalid values return nil,
+// and finite values at or above the representable boundary saturate to UInt64.max.
+// Español: Conversión comprobada única para temporizadores de UI y planificadores basados en Foundation.
+// 中文：UI 定时器和 Foundation 调度器共用的安全转换；非法值返回 nil，超出边界的有限值饱和到 UInt64.max，绝不触发转换陷阱。
+public enum PTTimeSchedulerDuration {
+    public static let nanosecondsPerSecond: Double = 1_000_000_000
+
+    public static func nanoseconds(for interval: TimeInterval) -> UInt64? {
+        guard interval.isFinite, interval >= 0 else { return nil }
+        let rawNanoseconds = interval * nanosecondsPerSecond
+        guard rawNanoseconds.isFinite, rawNanoseconds >= 0 else { return nil }
+        let upperBound = Double(UInt64.max)
+        guard rawNanoseconds < upperBound else { return UInt64.max }
+        let roundedDown = rawNanoseconds.rounded(.down)
+        guard roundedDown < upperBound else { return UInt64.max }
+        return UInt64(roundedDown)
+    }
+
+    public static func clamped(_ interval: TimeInterval,
+                               minimum: TimeInterval,
+                               maximum: TimeInterval) -> TimeInterval? {
+        guard interval.isFinite,
+              minimum.isFinite,
+              maximum.isFinite,
+              minimum >= 0,
+              maximum >= minimum,
+              interval >= minimum else { return nil }
+        return min(interval, maximum)
+    }
+}
+
 // English: Wall-clock deadlines are kept separate from the monotonic scheduler clock. Callers
 // can recompute the remaining interval after foregrounding or a wall-clock change.
 // Español: Los plazos de reloj civil se mantienen separados del reloj monótono del planificador.
@@ -90,17 +122,17 @@ public struct PTWallDeadline: Sendable, Hashable {
 
 fileprivate enum PTTimeSchedulerValueConversion {
     static let nanosecondsPerSecond = 1_000_000_000.0
-    static let maximumSeconds = Double(UInt64.max) / nanosecondsPerSecond
 
     static func nanoseconds(for interval: TimeInterval) -> UInt64 {
         if interval.isNaN || interval <= 0 { return 0 }
-        if interval == .infinity || interval >= maximumSeconds { return UInt64.max }
+        if interval == .infinity { return UInt64.max }
 
         let rawNanoseconds = interval * nanosecondsPerSecond
         if !rawNanoseconds.isFinite || rawNanoseconds >= Double(UInt64.max) {
             return UInt64.max
         }
-        return UInt64(rawNanoseconds.rounded(.down))
+        let roundedDown = rawNanoseconds.rounded(.down)
+        return roundedDown >= Double(UInt64.max) ? UInt64.max : UInt64(roundedDown)
     }
 
     static func adding(_ lhs: UInt64, _ rhs: UInt64) -> UInt64 {

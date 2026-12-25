@@ -582,6 +582,7 @@ public final class Network: @unchecked Sendable {
     }
 
     private static func allowsAuthenticationReplay(_ request: URLRequest) -> Bool {
+        guard request.httpBodyStream == nil || request.httpBody != nil else { return false }
         let method = (request.httpMethod ?? "GET").uppercased()
         let safeMethods = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS", "TRACE"]
         if safeMethods.contains(method) { return true }

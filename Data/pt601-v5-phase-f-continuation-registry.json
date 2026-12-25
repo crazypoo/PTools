@@ -1,0 +1,36 @@
+{
+  "schema": "PT601-V5-Phase-F-Continuation-Registry/1",
+  "inventoryPolicy": "Count active source markers at validation time; every owner row records the terminal-path review rule and leaves runtime proof to Jax.",
+  "minimumCounts": {
+    "checkedContinuation": 70,
+    "taskDetached": 42,
+    "uncheckedSendable": 71
+  },
+  "ownerStates": ["REVIEWED", "NO_CHANGE", "OPEN", "PENDING_DEVICE"],
+  "owners": [
+    {
+      "path": "PooToolsSource/PToolsForm/PTForm.swift",
+      "status": "REVIEWED",
+      "terminalPaths": ["cancel", "supersede", "submit", "deinit"],
+      "negative": "stale validation cannot resume a newer operation"
+    },
+    {
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "status": "REVIEWED",
+      "terminalPaths": ["reply", "timeout", "cancel", "navigation", "invalidate"],
+      "negative": "reply continuation has one gate and no double resume"
+    },
+    {
+      "path": "PooToolsSource/PToolsBluetooth/PTBluetooth.swift",
+      "status": "REVIEWED",
+      "terminalPaths": ["connect", "disconnect", "rssi", "read", "write", "notify"],
+      "negative": "cancel-before-start and disconnect callbacks cannot complete a stale operation"
+    },
+    {
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "status": "REVIEWED",
+      "terminalPaths": ["cancel", "generation", "asset-failure", "image-result"],
+      "negative": "detached image work cannot publish after cancellation"
+    }
+  ]
+}

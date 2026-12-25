@@ -4,25 +4,24 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from pt601_provenance import (
+    GENERATED_PATHS,
+    canonical_input_paths,
+    sha256_path,
+    source_inputs_digest,
+    source_worktree_status,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_REVISION = "2ca31ea4a7ce857fe0883d1bbd25c1e26337c3a4"
 PROTECTED_TAG_REVISION = "4eb621ff583cb9ffb6f12a5a605ef81a31e18888"
-GENERATED_PATHS = {
-    "Data/pt601-v2-status.json",
-    "Data/pt601-v2-provenance.json",
-    "Data/pt601-v2-live-manifest-evidence.json",
-    "docs/PT601/PT601_V2_TRACKING.md",
-    "docs/PT601/PT601_V2_PHASE_F_STATUS.md",
-}
-
 PHASE_DOC = {
     "A": "docs/PT601/PT601_V2_PHASE_A_STATUS.md",
     "B": "docs/PT601/PT601_V2_PHASE_B_STATUS.md",
@@ -82,56 +81,6 @@ def now() -> str:
 
 def relative(path: Path) -> str:
     return str(path.relative_to(ROOT))
-
-
-def sha256_path(path: Path) -> str:
-    rel = relative(path)
-    if rel in GENERATED_PATHS:
-        return "GENERATED_ARTIFACT"
-    if path.is_file():
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    if path.is_dir():
-        digest = hashlib.sha256()
-        for child in sorted(
-            item
-            for item in path.rglob("*")
-            if item.is_file()
-            and "__pycache__" not in item.parts
-            and item.suffix != ".pyc"
-            and relative(item) not in GENERATED_PATHS
-        ):
-            digest.update(relative(child).encode("utf-8"))
-            digest.update(b"\0")
-            digest.update(child.read_bytes())
-            digest.update(b"\0")
-        return digest.hexdigest()
-    raise FileNotFoundError(rel)
-
-
-def canonical_input_paths() -> list[Path]:
-    paths: set[Path] = set()
-    for name in ("VERSION", "Package.swift", "Package.resolved", "README.md", "ROADMAP.md", "CHANGELOG.md", "RELEASE.md"):
-        paths.add(ROOT / name)
-    for root_name in ("PooToolsSource", "PooTools", "Tests", "Scripts/CI", ".github/workflows", "docs/PT601", "docs/guides"):
-        root = ROOT / root_name
-        if root.is_dir():
-            paths.update(path for path in root.rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc")
-    for path in (ROOT / "Data").glob("pt601-v2-phase-*-fixtures.json"):
-        paths.add(path)
-    for path in (ROOT / "report/spm/inventory").glob("*.json"):
-        paths.add(path)
-    paths = {path for path in paths if relative(path) not in GENERATED_PATHS}
-    return sorted(paths)
-
-
-def source_inputs_digest() -> str:
-    digest = hashlib.sha256()
-    for path in canonical_input_paths():
-        digest.update(relative(path).encode("utf-8"))
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-        digest.update(b"\0")
-    return digest.hexdigest()
 
 
 def normalize_sources(raw: object) -> list[str]:
@@ -256,8 +205,10 @@ def main() -> int:
         postcommit_revision = git("rev-parse", f"{args.postcommit_revision}^{{commit}}")
         if len(postcommit_revision) != 40 or any(character not in "0123456789abcdef" for character in postcommit_revision.lower()):
             raise SystemExit(f"postcommit revision cannot be resolved: {args.postcommit_revision}")
+        if postcommit_revision == parent_revision:
+            raise SystemExit("postcommit revision must be different from the precommit parent revision")
     candidate_revision = postcommit_revision or parent_revision
-    working_tree = "DIRTY" if git("status", "--short") else "CLEAN"
+    working_tree = source_worktree_status()
     digest = source_inputs_digest()
     tasks = build_tasks()
     live_evidence_path = ROOT / "Data/pt601-v2-live-manifest-evidence.json"
@@ -310,6 +261,18 @@ def main() -> int:
         "candidateRevisionKind": "POSTCOMMIT_EXTERNALLY_VERIFIED" if postcommit_revision else "PRECOMMIT_PARENT",
         "sourceInputsDigest": digest,
         "workingTree": working_tree,
+        "generationContext": {
+            "role": "PRECOMMIT_GENERATION",
+            "parentRevision": parent_revision,
+            "sourceInputsDigest": digest,
+            "workingTree": working_tree,
+        },
+        "postCommitVerification": {
+            "status": "EXTERNALLY_VERIFIED" if postcommit_revision else "PENDING_JAX",
+            "revision": postcommit_revision,
+            "sourceInputsDigest": digest if postcommit_revision else None,
+            "attestation": "external clean-checkout attestation required",
+        },
         "generatedAt": now(),
         "protectedTag": "6.0.0",
         "protectedTagRevision": git("rev-parse", "6.0.0^{commit}") or PROTECTED_TAG_REVISION,
@@ -344,6 +307,18 @@ def main() -> int:
         "protectedTag": "6.0.0",
         "protectedTagRevision": git("rev-parse", "6.0.0^{commit}") or PROTECTED_TAG_REVISION,
         "sourceInputsDigest": digest,
+        "generationContext": {
+            "role": "PRECOMMIT_GENERATION",
+            "parentRevision": parent_revision,
+            "sourceInputsDigest": digest,
+            "workingTree": working_tree,
+        },
+        "postCommitVerification": {
+            "status": "EXTERNALLY_VERIFIED" if postcommit_revision else "PENDING_JAX",
+            "revision": postcommit_revision,
+            "sourceInputsDigest": digest if postcommit_revision else None,
+            "attestation": "external clean-checkout attestation required",
+        },
         "generatedAt": now(),
         "canonicalInputs": [relative(path) for path in canonical_input_paths()],
         "historicalManifest": {

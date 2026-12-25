@@ -64,11 +64,14 @@ public extension NSImage {
     /// - Parameter data: The actual gif data
     /// - Parameter levelOfIntegrity: 0 to 1, 1 meaning no frame skipping
     func setGifFromData(_ data: Data, levelOfIntegrity: PTGifLevelOfIntegrity) throws {
-        guard let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else { return }
+        guard let metadata = ptReadGIFMetadata(data),
+              let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else {
+            throw PTGifParseError.invalidDimensions
+        }
         self.imageSource = imageSource
         imageData = data
-        
-        calculateFrameDelay(try delayTimes(imageSource), levelOfIntegrity: levelOfIntegrity)
+
+        calculateFrameDelay(metadata.delays, levelOfIntegrity: levelOfIntegrity)
         calculateFrameSize()
     }
     
@@ -116,69 +119,6 @@ public extension NSImage {
     }
     
     // MARK: Logic
-    
-    private func convertToDelay(_ pointer:UnsafeRawPointer?) -> Float? {
-        if pointer == nil {
-            return nil
-        }
-        
-        return unsafeBitCast(pointer, to:AnyObject.self).floatValue
-    }
-    
-    /// Get delay times for each frames
-    ///
-    /// - Parameter imageSource: reference to the gif image source
-    /// - Returns array of delays
-    private func delayTimes(_ imageSource:CGImageSource) throws -> [Float] {
-        let imageCount = CGImageSourceGetCount(imageSource)
-        
-        guard imageCount > 0 else {
-            throw PTGifParseError.noImages
-        }
-        
-        var imageProperties = [CFDictionary]()
-        
-        for i in 0..<imageCount {
-            if let dict = CGImageSourceCopyPropertiesAtIndex(imageSource, i, nil) {
-                imageProperties.append(dict)
-            } else {
-                throw PTGifParseError.noProperties
-            }
-        }
-        
-        let frameProperties = try imageProperties.map() { (dict: CFDictionary) -> CFDictionary in
-            let key = Unmanaged.passUnretained(kCGImagePropertyGIFDictionary).toOpaque()
-            let value = CFDictionaryGetValue(dict, key)
-            
-            if value == nil {
-                throw PTGifParseError.noGifDictionary
-            }
-            
-            return unsafeBitCast(value, to: CFDictionary.self)
-        }
-        
-        let EPS:Float = 1e-6
-        
-        let frameDelays:[Float] = try frameProperties.map() {
-            let unclampedKey = Unmanaged.passUnretained(kCGImagePropertyGIFUnclampedDelayTime).toOpaque()
-            let unclampedPointer:UnsafeRawPointer? = CFDictionaryGetValue($0, unclampedKey)
-            
-            if let value = convertToDelay(unclampedPointer), value >= EPS {
-                return value
-            }
-            
-            let clampedKey = Unmanaged.passUnretained(kCGImagePropertyGIFDelayTime).toOpaque()
-            let clampedPointer:UnsafeRawPointer? = CFDictionaryGetValue($0, clampedKey)
-            
-            if let value = convertToDelay(clampedPointer) {
-                return value
-            }
-            
-            throw PTGifParseError.noTimingInfo
-        }
-        
-        return frameDelays
-    }
     
     /// Compute backing data for this gif
     ///
@@ -249,8 +189,14 @@ public extension NSImage {
         }
         
         
-        let image = NSImage(cgImage: cgImage, size: .zero)
-        imageSize = Int(image.size.height * image.size.width * 4) * imageCount / 1_000_000
+        let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
+        let bytesPerFrame = pixels.partialValue.multipliedReportingOverflow(by: 4)
+        let totalBytes = bytesPerFrame.partialValue.multipliedReportingOverflow(by: imageCount)
+        guard !pixels.overflow, !bytesPerFrame.overflow, !totalBytes.overflow else {
+            imageSize = nil
+            return
+        }
+        imageSize = totalBytes.partialValue / 1_000_000
     }
 }
 

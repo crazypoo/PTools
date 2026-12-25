@@ -1,0 +1,120 @@
+{
+  "schema": "PT601-V5-Phase-D-Fixture/1",
+  "plan": "PT601-V5-033..043",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-033",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/UIImage+PTEX.swift"],
+      "needles": ["ptCheckedImagePixelDimensions", "ptCheckedImageBufferLayout", "vImageScale_ARGB8888", "premultipliedFirst"],
+      "behaviorTest": "STATIC_IMAGE_VIMAGE_GEOMETRY_CONTRACT",
+      "negative": "non-finite, negative, oversized and non-32-bit source geometry cannot create an unchecked destination allocation or stride",
+      "owner": "UIImage vImage canonical resize owner"
+    },
+    {
+      "id": "PT601-V5-034",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/UIImage+PTEX.swift"],
+      "needles": ["CGImageSourceThumbnailMaxPixelSize", "ptCheckedImagePixelDimensions", "orientation: .up", "bytesPerRow: 0"],
+      "behaviorTest": "STATIC_IMAGE_RESIZE_GEOMETRY_CONTRACT",
+      "negative": "resizeIO and resizeCG cannot use the original size or bytesPerRow when a different target geometry is requested",
+      "owner": "UIImage ImageIO/CoreGraphics geometry owner"
+    },
+    {
+      "id": "PT601-V5-035",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/SignView/PTEasySignatureView.swift"],
+      "needles": ["UIGraphicsImageRenderer", "touches.first", "intersection", "cropping(to: pixelRect)"],
+      "behaviorTest": "STATIC_SIGNATURE_RENDERER_CONTRACT",
+      "negative": "unlaid-out, empty and out-of-bounds signatures return a safe image instead of force-unwrapping a zero renderer or crop",
+      "owner": "PTEasySignatureView export owner"
+    },
+    {
+      "id": "PT601-V5-036",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/UINavigationBar+PTEX.swift", "PooToolsSource/Category/UIView+PTEX.swift", "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift", "PooToolsSource/C7Collector/C7CollectorCamera.swift", "PooToolsSource/DebugCategory/UIWindow+PTDebugEx.swift", "PooToolsSource/DebugPerformance/PTPerformanceLeakDetector.swift", "PooToolsSource/Inspector/UIImage+InspectorEX.swift", "PooToolsSource/Inspector/IconKit.swift"],
+      "needles": ["gradientColors", "UIGraphicsImageRenderer", "IconKit.renderIcon"],
+      "behaviorTest": "STATIC_UIGRAPHICS_RETIREMENT_CONTRACT",
+      "negative": "active view/icon/rotation renderers do not use legacy begin/get/end image-context APIs; PDF and print contexts remain explicit exceptions",
+      "owner": "UIKit renderer migration owner"
+    },
+    {
+      "id": "PT601-V5-037",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/PTVideoThumbnailService.swift", "PooToolsSource/Category/FileManager+PTEX.swift", "PooToolsSource/Category/String+PTEX.swift"],
+      "needles": ["imageAsync", "withTaskCancellationHandler", "cancelAllCGImageGeneration", "async -> UIImage?"],
+      "behaviorTest": "STATIC_VIDEO_THUMBNAIL_ASYNC_CONTRACT",
+      "negative": "thumbnail generation has no semaphore wait or synchronous seconds overload that can block a UI caller",
+      "owner": "PTVideoThumbnailService async owner"
+    },
+    {
+      "id": "PT601-V5-038",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/FileManager+PTEX.swift", "PooToolsSource/DebugFile/PTFileBrowserViewController.swift"],
+      "needles": ["PTFileTransactionService", "replaceItemAt", "staging", "contentsEqual", "Task.detached"],
+      "behaviorTest": "STATIC_FILE_TRANSACTION_CONTRACT",
+      "negative": "overwrite failures preserve the original destination; cross-volume move verifies the staged copy before deleting the source",
+      "owner": "FileManager staged URL transaction owner"
+    },
+    {
+      "id": "PT601-V5-039",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/FileManager+PTEX.swift", "PooToolsSource/DebugFile/PTFileBrowserViewController.swift", "PooToolsSource/Category/AVExport+PTEX.swift"],
+      "needles": ["PTFileScanService", "fileOrDirectorySingleSizeAsync", "addingReportingOverflow", "deepSearchAllFilesAsync", "DocumentsDirectory"],
+      "behaviorTest": "STATIC_FILE_SCAN_BUDGET_CONTRACT",
+      "negative": "deep scans are cancellable and bounded, UInt64 accumulation is checked, and missing/unreadable paths are not silently treated as valid zero-size results by new callers",
+      "owner": "Foundation file scan owner"
+    },
+    {
+      "id": "PT601-V5-040",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/ImageEditor/PTEditImageToolEngine.swift"],
+      "needles": ["sourceRevision", "filterRevision", "filterRenderGeneration", "imageCacheCost", "currentFilter === filter"],
+      "behaviorTest": "STATIC_IMAGE_EDITOR_CACHE_REVISION_CONTRACT",
+      "negative": "same filter type with different configuration or a reused source image cannot return a stale preview, and cache cost cannot overflow Int",
+      "owner": "PTFilterEngine cache and latest-result owner"
+    },
+    {
+      "id": "PT601-V5-041",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/PTGIFMetadata.swift", "PooToolsSource/Category/NSImage+PTEX.swift"],
+      "needles": ["ptReadGIFMetadata", "maximumDecodedBytes", "NSNumber", "multipliedReportingOverflow"],
+      "behaviorTest": "STATIC_NSIMAGE_GIF_BUDGET_CONTRACT",
+      "negative": "macOS GIF dimensions, frame count, delays and decoded bytes are checked without unsafe CF casts or unbounded multiplication",
+      "owner": "Shared ImageIO GIF metadata owner"
+    },
+    {
+      "id": "PT601-V5-042",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/PTGIFMetadata.swift", "PooToolsSource/Category/UIImage+PTEX+GIF.swift"],
+      "needles": ["ptReadGIFMetadata", "maximumDecodedBytes", "calculateFrameSize", "imageSource"],
+      "behaviorTest": "STATIC_UIIMAGE_GIF_BUDGET_CONTRACT",
+      "negative": "legacy UIImage GIF decoding rejects malformed/oversized metadata and normalizes zero delays without unsafe pointer casts",
+      "owner": "Shared ImageIO GIF metadata owner"
+    },
+    {
+      "id": "PT601-V5-043",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/UIScreen+PTEX.swift"],
+      "needles": ["PTUIScreenCaptureSubscription", "capturedDidChangeNotification", "cancel()", "activationState"],
+      "behaviorTest": "STATIC_SCREEN_CAPTURE_SUBSCRIPTION_CONTRACT",
+      "negative": "scene-owned observers are removed on cancel/deinit, inactive scenes do not receive another scene's capture event, and cancelled subscriptions emit nothing",
+      "owner": "UIScreen scene-bound observer owner"
+    }
+  ]
+}

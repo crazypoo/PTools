@@ -153,9 +153,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         isInvalidated = true
         generation &+= 1
         handlers.removeAll()
-        let outstandingRequests = self.outstandingRequests.values
-        self.outstandingRequests.removeAll()
-        outstandingRequests.forEach { $0.cancel() }
+        cancelOutstandingRequests()
         guard let webView else {
             self.webView = nil
             return
@@ -163,6 +161,21 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         let controller = webView.configuration.userContentController
         controller.removeScriptMessageHandler(forName: Self.messageName, contentWorld: .page)
         self.webView = nil
+    }
+
+    /// Advances the document epoch without destroying the bridge.  A top-level
+    /// navigation invalidates replies belonging to the previous document while
+    /// keeping the native handler available for the next document bootstrap.
+    public func beginDocumentNavigation() {
+        guard !isInvalidated else { return }
+        generation &+= 1
+        cancelOutstandingRequests()
+    }
+
+    private func cancelOutstandingRequests() {
+        let outstandingRequests = self.outstandingRequests.values
+        self.outstandingRequests.removeAll()
+        outstandingRequests.forEach { $0.cancel() }
     }
 
     public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data {
@@ -221,6 +234,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         guard !isInvalidated else { throw PTWebBridgeError.unavailable }
         guard let webView else { throw PTWebBridgeError.unavailable }
         let encodedArguments = try JSONEncoder().encode(arguments)
+        guard encodedArguments.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
         let object = try JSONSerialization.jsonObject(with: encodedArguments)
         let requestGeneration = generation
         let timeout = policy.timeout
@@ -292,8 +306,16 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
             return
         }
         let payload: Data
-        if let base64 = dictionary["payload"] as? String, let decoded = Data(base64Encoded: base64) {
-            payload = decoded
+        if let base64 = dictionary["payload"] as? String {
+            do {
+                payload = try decodeBase64Payload(base64)
+            } catch let error as PTWebBridgeError {
+                replyHandler(nil, String(describing: error))
+                return
+            } catch {
+                replyHandler(nil, String(describing: PTWebBridgeError.invalidPayload))
+                return
+            }
         } else if dictionary["payload"] == nil {
             payload = Data()
         } else {
@@ -319,19 +341,6 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                 replyHandler(nil, String(describing: error))
             }
         }
-    }
-
-    public func handleLegacyPrompt(method: String, payload: Data, origin: String?,
-                                   isMainFrame: Bool) async throws -> Data {
-        guard policy.legacyPromptEnabled else { throw PTWebBridgeError.legacyPromptDisabled }
-        let webMethod = PTWebMethod(method)
-        guard policy.allows(method: webMethod) else { throw PTWebBridgeError.methodNotAllowed }
-        guard !policy.mainFrameOnly || isMainFrame else { throw PTWebBridgeError.originNotAllowed }
-        guard let origin, policy.allows(origin: origin) else { throw PTWebBridgeError.originNotAllowed }
-        guard payload.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
-        guard let handler = handlers[method] else { throw PTWebBridgeError.methodNotAllowed }
-        let request = PTWebRequest(method: PTWebMethod(method), payload: payload)
-        return try await perform(handler: handler, request: request, generation: generation).payload
     }
 
     private func perform(handler: @escaping PTWebHandler,
@@ -411,13 +420,19 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
 
     private func data(fromJavaScriptValue value: Any?) throws -> Data {
         if let dictionary = value as? [String: Any],
-           let encodedPayload = dictionary["payload"] as? String,
-           let data = Data(base64Encoded: encodedPayload) {
-            return data
+           let encodedPayload = dictionary["payload"] as? String {
+            return try decodeBase64Payload(encodedPayload)
         }
         if let value = value as? String {
-            if let data = Data(base64Encoded: value) { return data }
-            return try JSONEncoder().encode(value)
+            do {
+                return try decodeBase64Payload(value)
+            } catch PTWebBridgeError.payloadTooLarge {
+                throw PTWebBridgeError.payloadTooLarge
+            } catch {
+                let data = try JSONEncoder().encode(value)
+                guard data.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
+                return data
+            }
         }
         if value == nil { return Data("null".utf8) }
         if let value, JSONSerialization.isValidJSONObject(value) {
@@ -427,5 +442,21 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
             return try JSONSerialization.data(withJSONObject: value)
         }
         throw PTWebBridgeError.invalidPayload
+    }
+
+    private func decodeBase64Payload(_ value: String) throws -> Data {
+        let encodedByteCount = value.utf8.count
+        let maximumEncodedByteCount = ((policy.maxPayloadBytes + 2) / 3) * 4 + 4
+        guard encodedByteCount <= maximumEncodedByteCount else {
+            throw PTWebBridgeError.payloadTooLarge
+        }
+        guard !value.unicodeScalars.contains(where: { scalar in
+            scalar.value > 0x7F || scalar.value == 0x09 || scalar.value == 0x0A || scalar.value == 0x0D || scalar.value == 0x20
+        }),
+              let data = Data(base64Encoded: value),
+              data.count <= policy.maxPayloadBytes else {
+            throw PTWebBridgeError.invalidPayload
+        }
+        return data
     }
 }

@@ -207,10 +207,13 @@ extension UIView {
             shapeLayer.fillColor = UIColor(white: 1 - 0.6 * 0.5, alpha: 1).cgColor
             checkerBoard.layer.addSublayer(shapeLayer)
         }
-        UIGraphicsBeginImageContextWithOptions(checkerBoard.bounds.size, false, 0)
-        checkerBoard.drawHierarchy(in: checkerBoard.bounds, afterScreenUpdates: true)
-        let checkerBoardImage = UIGraphicsGetImageFromCurrentImageContext() ?? UIImage()
-        UIGraphicsEndImageContext()
+        let checkerFormat = UIGraphicsImageRendererFormat()
+        checkerFormat.opaque = false
+        checkerFormat.scale = max(window?.screen.scale ?? 1, 1)
+        let checkerBoardImage = UIGraphicsImageRenderer(size: checkerBoard.bounds.size,
+                                                        format: checkerFormat).image { _ in
+            checkerBoard.drawHierarchy(in: checkerBoard.bounds, afterScreenUpdates: true)
+        }
 
         let wasAlpha = alpha
         let wasHidden = isHidden
@@ -274,10 +277,12 @@ extension UIView {
         let maxWidth: CGFloat = 240 - (iosOnMac ? 12 : 0)
         let imageSize = container2.frame.width <= maxWidth ? container2.frame.size : CGSize(width: maxWidth, height: maxWidth * (container2.frame.height / container2.frame.width))
 
-        UIGraphicsBeginImageContextWithOptions(imageSize, false, 0)
-        container2.drawHierarchy(in: CGRect(x: 0, y: 0, width: imageSize.width, height: imageSize.height), afterScreenUpdates: true)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
+        let imageFormat = UIGraphicsImageRendererFormat()
+        imageFormat.opaque = false
+        imageFormat.scale = max(window?.screen.scale ?? 1, 1)
+        let image = UIGraphicsImageRenderer(size: imageSize, format: imageFormat).image { _ in
+            container2.drawHierarchy(in: CGRect(origin: .zero, size: imageSize), afterScreenUpdates: true)
+        }
 
         alpha = wasAlpha
         isHidden = wasHidden

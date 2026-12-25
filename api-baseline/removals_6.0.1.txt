@@ -11,4 +11,52 @@ Core||public|let|kSCREEN_SIZE
 PToolsAppIntegrity|PTAppIntegrityChallengeLedger|public|init|public init()
 PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(_ mutation: PTSyncMutation)
 PToolsWebBridge|PTWebBridge|public|func|public func handleLegacyPrompt(method: String, payload: Data) async throws -> Data
+PToolsCore||public|typealias|public typealias PTLegacyStructModel = PTBaseStructModel<Any>
+PToolsWebBridge|PTWebBridge|public|func|public func handleLegacyPrompt(method: String, payload: Data, origin: String?, isMainFrame: Bool) async throws -> Data
+PToolsWebCore|PTWebSecurityPolicy|public|init|public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool)
+DarkMode|LegacyThemeProvider|public|init|public init()
+DarkMode|LegacyThemeProvider|public|func|public func updateTheme()
+DarkMode|LegacyThemeProvider|public|func|public func register<Observer: PTThemeable>(observer: Observer)
 Router||public|let|kSCocoaPodsSuffix
+DarkMode||public|class|LegacyThemeProvider
+PToolsBackgroundTasks|PTBackgroundTaskDiagnosticsSnapshot|public|init|public init(registration: PTBackgroundTaskRegistration, state: PTBackgroundTaskState, lastScheduledDate: Date?, lastLaunchedDate: Date?, lastCompletedDate: Date?, lastExpirationDate: Date?, lastResult: Bool?)
+PToolsBackgroundTasks|PTBackgroundTaskHostCoordinator|public|func|public func scheduleAll(earliestBeginDate: Date?, requiresNetworkConnectivity: Bool, requiresExternalPower: Bool)
+PToolsConfiguration|PTConfigurationSnapshot|public|init|public init(context: PTConfigurationContext, values: [String: Data], sources: [String: PTConfigurationSource], flags: [String: PTFeatureFlagState], createdAt: Date)
+PToolsDatabaseCore|PTDatabaseRuntimeSnapshot|public|init|public init(sqliteVersion: String, journalMode: String, synchronousMode: String, foreignKeysEnabled: Bool, schemaVersion: Int)
+PToolsDatabaseCore|opens.PTDatabaseRuntimeConfiguration|public|init|public init(foreignKeysEnabled: Bool, journalMode: JournalMode, synchronousMode: SynchronousMode, busyTimeoutMilliseconds: Int32, checkpointOnBackup: Bool, checkpointPolicy: CheckpointPolicy?)
+PToolsDeepLink|PTDeepLinkConfiguration|public|init|public init(schemes: Set<String>, universalLinkHosts: Set<String>)
+PToolsForm|PTFormValidationResult|public|init|public init(issues: [PTFormValidationIssue])
+PToolsHTTPFilePortal|PTHTTPFilePortalConfiguration|public|init|public init(rootDirectory: URL, allowsUpload: Bool, allowsDownload: Bool, allowsDelete: Bool, allowsCreateDirectory: Bool, allowsRename: Bool, allowedFileExtensions: Set<String>, maximumUploadBytes: Int64, sessionToken: String?, sessionTokenExpiresAt: Date?, allowsOverwrite: Bool)
+PToolsStorage|PTStorage|public|init|public init(namespace: PTStorageNamespace, backend: any PTStorageBackend)
+PToolsStoreKit|PTStoreVerificationPolicy|public|init|public init(finishVerifiedTransactions: Bool)
+PToolsWebCore|PTWebSecurityPolicy|public|init|public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool, allowLocalAppContent: Bool)
+PToolsModelCore||public|protocol|PTLegacyDefaultValueProviding
+PToolsWebCore|PTWebSecurityPolicy|public|let|legacyPromptEnabled
+PermissionCore|PTPermission.Kind|public|var|name
+PermissionCore|PTPermission.Status|public|var|description
+PermissionCore|PTPermissionAuthorizationState|public|var|isGranted
+PermissionCore|PTPermission|open|func|open func openSettingPage()
+PermissionCore|PTPermission|open|func|open func openSettings()
+PermissionCore|PTPermission|open|func|open func request(completion: @escaping PTActionTask)
+PermissionCore|PTPermission|open|var|authorizationState
+PermissionCore|PTPermission|open|var|authorized
+PermissionCore|PTPermission|open|var|canBePresentWithCustomInterface
+PermissionCore|PTPermission|open|var|debugName
+PermissionCore|PTPermission|open|var|denied
+PermissionCore|PTPermission|open|var|kind
+PermissionCore|PTPermission|open|var|localisedName
+PermissionCore|PTPermission|open|var|notDetermined
+PermissionCore|PTPermission|open|var|status
+PermissionCore|PTPermission|public|enum|CalendarAccess
+PermissionCore|PTPermission|public|enum|Kind
+PermissionCore|PTPermission|public|enum|LocationAccess
+PermissionCore|PTPermission|public|enum|Status
+PermissionCore|PTPermission|public|func|public func currentStatus() -> Status
+PermissionCore|PTPermission|public|func|public func request() async
+PermissionCore|PTPermission|public|func|public func requestAuthorizationState() async -> PTPermissionAuthorizationState
+PermissionCore|PTPermission|public|func|public func requestStatus() async -> Status
+PermissionCore|PTPermission|public|init|public init()
+PermissionCore||open|class|PTPermission
+PermissionCore||public|enum|PTBluetoothPermissionState
+PermissionCore||public|enum|PTFaceIDPermissionState
+PermissionCore||public|enum|PTPermissionAuthorizationState

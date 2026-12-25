@@ -10,10 +10,11 @@ import UIKit
 
 private final class PTResourceBundleAnchor: NSObject {}
 
-/// Canonical resource owner for SwiftPM, framework, and CocoaPods hosts.
-/// The legacy CocoaPods bundle name is intentionally private to this resolver;
-/// feature callers must not select a bundle by distribution mechanism.
+/// Canonical resource owner for SwiftPM and framework hosts.
+/// The framework-bundle fallback is platform-required for non-package hosts;
+/// feature callers never select a bundle by distribution mechanism.
 public enum PTResourceResolver {
+    // PLATFORM_REQUIRED: a framework host has no Bundle.module accessor.
     private static let legacyResourceBundleName = "PooToolsResource"
 
     public static let bundle: Bundle = {

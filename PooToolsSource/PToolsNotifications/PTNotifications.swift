@@ -205,12 +205,18 @@ private final class PTNotificationDelegate: NSObject, UNUserNotificationCenterDe
         routeLock.unlock()
         completionHandler()
 
+        // A tap without an installed route adapter must remain deliverable after
+        // the host installs one; do not consume it in the de-duplication ledger.
+        guard routeHandler != nil else { return }
+
         guard let encodedRoute = response.notification.request.content.userInfo["pt.route"] as? String,
               let data = Data(base64Encoded: encodedRoute),
               let route = try? JSONDecoder().decode(PTRouteRequest.self, from: data) else {
             return
         }
-        let eventID = "\(response.notification.request.identifier)|\(response.actionIdentifier)"
+        let revision = response.notification.request.content.userInfo["pt.eventRevision"] as? String ?? ""
+        let eventTimestamp = response.notification.date.timeIntervalSinceReferenceDate.bitPattern
+        let eventID = "\(response.notification.request.identifier)|\(response.actionIdentifier)|\(revision)|\(eventTimestamp)"
         routeLock.lock()
         let now = Date()
         handledRouteIDs = handledRouteIDs.filter { now.timeIntervalSince($0.value) < 10 * 60 }
@@ -235,6 +241,92 @@ private final class PTNotificationDelegate: NSObject, UNUserNotificationCenterDe
     }
 }
 
+// English: Forward notification callbacks to an existing host delegate instead of
+// silently replacing its ownership. PTools routes are merged exactly once.
+// Español: Reenvía callbacks al delegado del host existente en lugar de reemplazarlo
+// silenciosamente. Las rutas de PTools se combinan una sola vez.
+// 中文：把通知回调组合转发给宿主已有 delegate，避免静默夺取所有权；PTools 路由只处理一次。
+private final class PTNotificationDelegateMultiplexer: NSObject, UNUserNotificationCenterDelegate {
+    private weak var hostDelegate: UNUserNotificationCenterDelegate?
+    private let ptoolsDelegate: PTNotificationDelegate
+
+    init(hostDelegate: UNUserNotificationCenterDelegate?,
+         ptoolsDelegate: PTNotificationDelegate) {
+        self.hostDelegate = hostDelegate
+        self.ptoolsDelegate = ptoolsDelegate
+        super.init()
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        let merger = PTNotificationPresentationMerger(completion: completionHandler)
+        ptoolsDelegate.userNotificationCenter(center, willPresent: notification) { merger.submit($0) }
+        guard let hostDelegate,
+              hostDelegate.responds(to: #selector(UNUserNotificationCenterDelegate.userNotificationCenter(_:willPresent:withCompletionHandler:))) else {
+            merger.submit([])
+            return
+        }
+        hostDelegate.userNotificationCenter?(center,
+                                             willPresent: notification,
+                                             withCompletionHandler: { merger.submit($0) })
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let merger = PTNotificationCompletionMerger(completion: completionHandler)
+        ptoolsDelegate.userNotificationCenter(center, didReceive: response) { merger.submit() }
+        guard let hostDelegate,
+              hostDelegate.responds(to: #selector(UNUserNotificationCenterDelegate.userNotificationCenter(_:didReceive:withCompletionHandler:))) else {
+            merger.submit()
+            return
+        }
+        hostDelegate.userNotificationCenter?(center,
+                                             didReceive: response,
+                                             withCompletionHandler: { merger.submit() })
+    }
+}
+
+private final class PTNotificationPresentationMerger: @unchecked Sendable {
+    private let lock = NSLock()
+    private var remaining = 2
+    private var options: UNNotificationPresentationOptions = []
+    private let completion: (UNNotificationPresentationOptions) -> Void
+
+    init(completion: @escaping (UNNotificationPresentationOptions) -> Void) {
+        self.completion = completion
+    }
+
+    func submit(_ options: UNNotificationPresentationOptions) {
+        lock.lock()
+        self.options.formUnion(options)
+        remaining -= 1
+        let shouldComplete = remaining == 0
+        let result = self.options
+        lock.unlock()
+        if shouldComplete { completion(result) }
+    }
+}
+
+private final class PTNotificationCompletionMerger: @unchecked Sendable {
+    private let lock = NSLock()
+    private var remaining = 2
+    private let completion: () -> Void
+
+    init(completion: @escaping () -> Void) {
+        self.completion = completion
+    }
+
+    func submit() {
+        lock.lock()
+        remaining -= 1
+        let shouldComplete = remaining == 0
+        lock.unlock()
+        if shouldComplete { completion() }
+    }
+}
+
 @MainActor
 public final class PTNotificationCenter: NSObject {
     public static let shared = PTNotificationCenter()
@@ -243,6 +335,10 @@ public final class PTNotificationCenter: NSObject {
     }
     public weak var routeAdapter: (any PTNotificationRouteAdapter)? {
         didSet {
+            guard routeAdapter != nil else {
+                delegateProxy.setRouteHandler(nil)
+                return
+            }
             delegateProxy.setRouteHandler { [weak self] route in
                 await self?.routeAdapter?.open(route: route)
             }
@@ -254,16 +350,16 @@ public final class PTNotificationCenter: NSObject {
 
     private let center: UNUserNotificationCenter
     private let delegateProxy = PTNotificationDelegate()
+    private var delegateMultiplexer: PTNotificationDelegateMultiplexer!
     private let permission = PTPermissionNotification()
 
     public init(center: UNUserNotificationCenter = .current()) {
         self.center = center
         super.init()
         delegateProxy.setPolicy(presentationPolicy)
-        delegateProxy.setRouteHandler { [weak self] route in
-            await self?.routeAdapter?.open(route: route)
-        }
-        center.delegate = delegateProxy
+        delegateMultiplexer = PTNotificationDelegateMultiplexer(hostDelegate: center.delegate,
+                                                                 ptoolsDelegate: delegateProxy)
+        center.delegate = delegateMultiplexer
     }
 
     public func requestAuthorization(options: UNAuthorizationOptions = [.alert, .sound, .badge]) async throws -> Bool {
@@ -305,11 +401,23 @@ public final class PTNotificationCenter: NSObject {
         content.userInfo = request.payload.userInfo.reduce(into: [AnyHashable: Any]()) { result, item in
             result[item.key] = item.value
         }
+        // A newly scheduled request gets a fresh delivery revision even when
+        // its public identifier is reused.
+        content.userInfo["pt.eventRevision"] = UUID().uuidString
         if let route = request.payload.route,
            let data = try? JSONEncoder().encode(route) {
             content.userInfo["pt.route"] = data.base64EncodedString()
         }
+        guard request.attachments.count <= 4 else { throw PTNotificationError.invalidAttachment }
         content.attachments = try request.attachments.map { attachment in
+            guard !attachment.identifier.isEmpty,
+                  attachment.fileURL.isFileURL,
+                  FileManager.default.fileExists(atPath: attachment.fileURL.path),
+                  let fileSize = try? attachment.fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                  fileSize >= 0,
+                  fileSize <= 10 * 1024 * 1024 else {
+                throw PTNotificationError.invalidAttachment
+            }
             let options = attachment.typeIdentifier.map {
                 [UNNotificationAttachmentOptionsTypeHintKey: $0] as [AnyHashable: Any]
             }
@@ -321,11 +429,13 @@ public final class PTNotificationCenter: NSObject {
         let notificationTrigger: UNNotificationTrigger?
         switch request.trigger {
         case .remote:
-            notificationTrigger = nil
+            throw PTNotificationError.remoteRequiresServerDelivery
         case .timeInterval(let interval, let repeats):
-            guard interval > 0 else { throw PTNotificationError.invalidTrigger }
+            guard interval.isFinite, interval > 0,
+                  !repeats || interval >= 60 else { throw PTNotificationError.invalidTrigger }
             notificationTrigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: repeats)
         case .calendar(let components, let repeats):
+            guard !components.values.isEmpty else { throw PTNotificationError.invalidTrigger }
             var dateComponents = DateComponents()
             for (key, value) in components.values {
                 switch key {
@@ -344,9 +454,13 @@ public final class PTNotificationCenter: NSObject {
         case .location(let location):
 #if (os(iOS) || os(watchOS)) && canImport(CoreLocation)
             guard !location.identifier.isEmpty,
+                  location.latitude.isFinite,
+                  location.longitude.isFinite,
+                  location.radius.isFinite,
                   (-90...90).contains(location.latitude),
                   (-180...180).contains(location.longitude),
-                  location.radius > 0 else { throw PTNotificationError.invalidTrigger }
+                  location.radius > 0,
+                  location.radius <= 100_000 else { throw PTNotificationError.invalidTrigger }
             let region = CLCircularRegion(center: CLLocationCoordinate2D(latitude: location.latitude,
                                                                           longitude: location.longitude),
                                           radius: location.radius,
@@ -387,6 +501,8 @@ public final class PTNotificationCenter: NSObject {
 
 public enum PTNotificationError: Error, Sendable, Equatable {
     case invalidTrigger
+    case invalidAttachment
+    case remoteRequiresServerDelivery
     case locationUnavailable
 }
 

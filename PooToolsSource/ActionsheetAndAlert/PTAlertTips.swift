@@ -34,10 +34,12 @@ final class PTAlertTipsAutoDismiss {
     func schedule(after duration: TimeInterval,
                   action: @escaping @MainActor @Sendable () -> Void) {
         task?.cancel()
-        guard duration.isFinite,
-              duration >= 0,
-              duration <= TimeInterval(UInt64.max) / 1_000_000_000 else { return }
-        let nanoseconds = UInt64(duration * 1_000_000_000)
+        // Alert tips are short-lived UI. Reject NaN/negative/infinite input and
+        // clamp a finite extreme before converting to UInt64.
+        guard let bounded = PTTimeSchedulerDuration.clamped(duration,
+                                                             minimum: 0,
+                                                             maximum: 24 * 60 * 60),
+              let nanoseconds = PTTimeSchedulerDuration.nanoseconds(for: bounded) else { return }
         task = Task { @MainActor in
             do {
                 try await Task.sleep(nanoseconds: nanoseconds)

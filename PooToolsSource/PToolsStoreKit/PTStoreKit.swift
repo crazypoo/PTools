@@ -42,8 +42,14 @@ public enum PTStoreTransactionEvent: Sendable, Equatable {
 
 public struct PTStoreVerificationPolicy: Sendable, Equatable {
     public let finishVerifiedTransactions: Bool
-    public init(finishVerifiedTransactions: Bool = true) {
+    /// Monitor deliveries stay pending until the host acknowledges durable
+    /// entitlement persistence unless this explicit convenience is enabled.
+    public let automaticallyFinishMonitorTransactions: Bool
+
+    public init(finishVerifiedTransactions: Bool = true,
+                automaticallyFinishMonitorTransactions: Bool = false) {
         self.finishVerifiedTransactions = finishVerifiedTransactions
+        self.automaticallyFinishMonitorTransactions = automaticallyFinishMonitorTransactions
     }
 }
 
@@ -174,20 +180,32 @@ public actor PTStore {
         guard let product = try await Product.products(for: [productID]).first,
               let subscription = product.subscription else { return .unavailable }
         let statuses = try await subscription.status
-        guard let status = statuses.first else { return .unavailable }
+        guard !statuses.isEmpty else { return .unavailable }
+        let verifiedStatuses = statuses.compactMap { status -> (Product.SubscriptionInfo.Status, Transaction)? in
+            guard case .verified(let transaction) = status.transaction else { return nil }
+            return (status, transaction)
+        }
+        guard let selected = verifiedStatuses.max(by: { lhs, rhs in
+            if lhs.1.purchaseDate != rhs.1.purchaseDate {
+                return lhs.1.purchaseDate < rhs.1.purchaseDate
+            }
+            return lhs.1.id < rhs.1.id
+        }) else { throw PTStoreError.unverified }
+        let status = selected.0
+        let transaction = selected.1
+        let expirationDate = transaction.expirationDate
         switch status.state {
         case .subscribed:
-            let expirationDate = await latestTransaction(productID: productID)?.expirationDate
+            if let expirationDate, expirationDate <= now { return .expired }
             return .active(expirationDate: expirationDate)
         case .inGracePeriod:
-            let expirationDate = await latestTransaction(productID: productID)?.expirationDate
             return .inGracePeriod(expirationDate: expirationDate)
         case .inBillingRetryPeriod:
             return .inBillingRetryPeriod
         case .expired:
             return .expired
         case .revoked:
-            return .revoked(await latestTransaction(productID: productID)?.revocationDate)
+            return .revoked(transaction.revocationDate)
         default:
             return .unavailable
         }
@@ -206,77 +224,129 @@ public actor PTStore {
 
 public actor PTTransactionMonitor {
     private let verificationPolicy: PTStoreVerificationPolicy
-    private var continuation: AsyncStream<PTStoreEntitlement>.Continuation?
     private var task: Task<Void, Never>?
-    private var stream: AsyncStream<PTStoreEntitlement>?
-    private var eventContinuation: AsyncStream<PTStoreTransactionEvent>.Continuation?
-    private var eventStream: AsyncStream<PTStoreTransactionEvent>?
-    private var seenTransactionIDs: Set<UInt64> = []
+    private var entitlementSubscribers: [UUID: AsyncStream<PTStoreEntitlement>.Continuation] = [:]
+    private var eventSubscribers: [UUID: AsyncStream<PTStoreTransactionEvent>.Continuation] = [:]
+    private var seenTransactionKeys: Set<String> = []
+    private var pendingTransactions: [UInt64: Transaction] = [:]
+    private var listenerGeneration: UInt64 = 0
 
     public init(verificationPolicy: PTStoreVerificationPolicy = .init()) {
         self.verificationPolicy = verificationPolicy
     }
 
     public func start() -> AsyncStream<PTStoreEntitlement> {
-        if let stream { return stream }
-        let stream = AsyncStream<PTStoreEntitlement> { continuation in self.continuation = continuation }
-        self.stream = stream
+        let subscriberID = UUID()
+        let stream = AsyncStream<PTStoreEntitlement>(bufferingPolicy: .bufferingNewest(128)) { continuation in
+            self.entitlementSubscribers[subscriberID] = continuation
+            continuation.onTermination = { [weak self] _ in
+                Task { await self?.removeEntitlementSubscriber(subscriberID) }
+            }
+        }
         startTaskIfNeeded()
         return stream
     }
 
     public func startEvents() -> AsyncStream<PTStoreTransactionEvent> {
-        if let eventStream { return eventStream }
-        let stream = AsyncStream<PTStoreTransactionEvent> { continuation in self.eventContinuation = continuation }
-        eventStream = stream
+        let subscriberID = UUID()
+        let stream = AsyncStream<PTStoreTransactionEvent>(bufferingPolicy: .bufferingNewest(128)) { continuation in
+            self.eventSubscribers[subscriberID] = continuation
+            continuation.onTermination = { [weak self] _ in
+                Task { await self?.removeEventSubscriber(subscriberID) }
+            }
+        }
         startTaskIfNeeded()
         return stream
     }
 
     public func stop() {
+        listenerGeneration &+= 1
         task?.cancel()
         task = nil
-        continuation?.finish()
-        continuation = nil
-        stream = nil
-        eventContinuation?.finish()
-        eventContinuation = nil
-        eventStream = nil
-        seenTransactionIDs.removeAll(keepingCapacity: false)
+        entitlementSubscribers.values.forEach { $0.finish() }
+        entitlementSubscribers.removeAll(keepingCapacity: false)
+        eventSubscribers.values.forEach { $0.finish() }
+        eventSubscribers.removeAll(keepingCapacity: false)
     }
 
     private func startTaskIfNeeded() {
         guard task == nil else { return }
-        let shouldFinishVerifiedTransactions = verificationPolicy.finishVerifiedTransactions
+        listenerGeneration &+= 1
+        let generation = listenerGeneration
         task = Task { [weak self] in
             for await verification in Transaction.updates {
-                guard let self else { return }
-                switch verification {
-                case .verified(let transaction):
-                    guard await self.accept(transaction.id) else { continue }
-                    if shouldFinishVerifiedTransactions { await transaction.finish() }
-                    let snapshot = await self.snapshot(for: transaction)
-                    await self.yield(.verified(snapshot))
-                    await self.yieldEntitlement(PTStoreEntitlement(productID: transaction.productID,
-                                                                    transactionID: transaction.id,
-                                                                    expirationDate: transaction.expirationDate))
-                case .unverified(let transaction, let error):
-                    await self.yield(.unverified(productID: transaction.productID,
-                                                 reason: String(describing: error)))
-                @unknown default:
-                    continue
-                }
+                guard !Task.isCancelled,
+                      let self,
+                      await self.isCurrentListener(generation) else { return }
+                await self.handle(verification, generation: generation)
             }
+            await self?.finishListener(generation)
         }
     }
 
-    private func accept(_ transactionID: UInt64) -> Bool {
-        guard seenTransactionIDs.insert(transactionID).inserted else { return false }
-        return true
+    private func handle(_ verification: VerificationResult<Transaction>,
+                        generation: UInt64) async {
+        guard generation == listenerGeneration else { return }
+        switch verification {
+        case .verified(let transaction):
+            let snapshot = snapshot(for: transaction)
+            let key = transactionKey(for: snapshot)
+            guard seenTransactionKeys.insert(key).inserted else { return }
+            pendingTransactions[transaction.id] = transaction
+            yield(.verified(snapshot))
+            yieldEntitlement(PTStoreEntitlement(productID: transaction.productID,
+                                                 transactionID: transaction.id,
+                                                 expirationDate: transaction.expirationDate))
+            if verificationPolicy.automaticallyFinishMonitorTransactions {
+                await acknowledge(transactionID: transaction.id)
+            }
+        case .unverified(let transaction, let error):
+            yield(.unverified(productID: transaction.productID,
+                              reason: String(describing: error)))
+        @unknown default:
+            break
+        }
     }
 
-    private func yield(_ event: PTStoreTransactionEvent) { eventContinuation?.yield(event) }
-    private func yieldEntitlement(_ entitlement: PTStoreEntitlement) { continuation?.yield(entitlement) }
+    /// Call only after the host has durably persisted the entitlement.
+    public func acknowledge(transactionID: UInt64) async {
+        guard let transaction = pendingTransactions.removeValue(forKey: transactionID) else { return }
+        await transaction.finish()
+    }
+
+    private func yield(_ event: PTStoreTransactionEvent) {
+        eventSubscribers.values.forEach { _ = $0.yield(event) }
+    }
+
+    private func yieldEntitlement(_ entitlement: PTStoreEntitlement) {
+        entitlementSubscribers.values.forEach { _ = $0.yield(entitlement) }
+    }
+
+    private func isCurrentListener(_ generation: UInt64) -> Bool {
+        generation == listenerGeneration
+    }
+
+    private func finishListener(_ generation: UInt64) {
+        guard generation == listenerGeneration else { return }
+        task = nil
+    }
+
+    private func removeEntitlementSubscriber(_ id: UUID) {
+        entitlementSubscribers.removeValue(forKey: id)
+        stopIfUnobserved()
+    }
+
+    private func removeEventSubscriber(_ id: UUID) {
+        eventSubscribers.removeValue(forKey: id)
+        stopIfUnobserved()
+    }
+
+    private func stopIfUnobserved() {
+        guard entitlementSubscribers.isEmpty, eventSubscribers.isEmpty else { return }
+        listenerGeneration &+= 1
+        task?.cancel()
+        task = nil
+    }
 
     private func snapshot(for transaction: Transaction) -> PTStoreTransactionSnapshot {
         PTStoreTransactionSnapshot(productID: transaction.productID,
@@ -286,5 +356,13 @@ public actor PTTransactionMonitor {
                                    revocationDate: transaction.revocationDate,
                                    isUpgraded: transaction.isUpgraded,
                                    ownershipType: String(describing: transaction.ownershipType))
+    }
+
+    private func transactionKey(for snapshot: PTStoreTransactionSnapshot) -> String {
+        func dateKey(_ date: Date?) -> String {
+            guard let date else { return "nil" }
+            return String(date.timeIntervalSinceReferenceDate.bitPattern)
+        }
+        return "\(snapshot.transactionID)|\(dateKey(snapshot.expirationDate))|\(dateKey(snapshot.revocationDate))|\(snapshot.isUpgraded)|\(snapshot.ownershipType)"
     }
 }

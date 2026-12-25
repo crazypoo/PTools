@@ -23,22 +23,74 @@ public struct PTBackgroundTransferCapability: Sendable, Equatable {
 }
 
 private actor PTTransferResumeStoreCoordinator {
+    private struct Envelope: Codable, Sendable {
+        let owner: UUID
+        let data: Data
+    }
+
     private let store: any PTTransferResumeStore
+    private var owners: [PTTransferID: UUID] = [:]
 
     init(store: any PTTransferResumeStore) {
         self.store = store
     }
 
+    func begin(_ owner: UUID, for id: PTTransferID) {
+        owners[id] = owner
+    }
+
     func load(for id: PTTransferID) async throws -> Data? {
-        try await store.load(for: id)
+        guard let stored = try await store.load(for: id) else { return nil }
+        guard let envelope = try? JSONDecoder().decode(Envelope.self, from: stored) else {
+            // Raw records predate owner generations. They may be replaced by
+            // the current owner, but they are never handed back as resumable
+            // data because their account/source scope is unknowable.
+            return nil
+        }
+        guard let owner = owners[id], envelope.owner == owner else { return nil }
+        return envelope.data
     }
 
-    func save(_ data: Data, for id: PTTransferID) async throws {
-        try await store.save(data, for: id)
+    func save(_ data: Data, expected: Data?, for id: PTTransferID, owner: UUID) async throws {
+        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        let current = try await store.load(for: id)
+        let currentValue = logicalValue(current, owner: owner)
+        guard currentValue == expected else { throw PTTransferError.invalidResumeData }
+        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        let replacement = try JSONEncoder().encode(Envelope(owner: owner, data: data))
+        guard try await store.compareAndSwap(expected: current, replacement: replacement, for: id) else {
+            throw PTTransferError.invalidResumeData
+        }
     }
 
-    func remove(for id: PTTransferID) async throws {
-        try await store.remove(for: id)
+    func remove(for id: PTTransferID, owner: UUID) async throws {
+        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        let current = try await store.load(for: id)
+        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        guard try await store.compareAndSwap(expected: current, replacement: nil, for: id) else {
+            throw PTTransferError.invalidResumeData
+        }
+    }
+
+    func terminal(for id: PTTransferID, owner: UUID) async throws {
+        guard owners[id] == owner else { return }
+        let current = try await store.load(for: id)
+        guard owners[id] == owner else { return }
+        _ = try? await store.compareAndSwap(expected: current, replacement: nil, for: id)
+        // Keep a tombstone owner in memory. An older save that was already in
+        // the backend actor cannot resurrect usable resume data after a
+        // terminal transition; the next begin() replaces this tombstone.
+        if owners[id] == owner { owners[id] = UUID() }
+    }
+
+    private func logicalValue(_ stored: Data?, owner: UUID) -> Data? {
+        guard let stored else { return nil }
+        guard let envelope = try? JSONDecoder().decode(Envelope.self, from: stored) else {
+            // Legacy raw bytes have no owner scope and must be replaced rather
+            // than compared as if they belonged to the current generation.
+            return nil
+        }
+        return envelope.owner == owner ? envelope.data : nil
     }
 }
 
@@ -54,6 +106,18 @@ public actor PTTransferQueue: PTTransferService {
     private var continuations: [UUID: AsyncStream<PTTransferEvent>.Continuation] = [:]
     private let resumeStore: PTTransferResumeStoreCoordinator?
     private var progressStartedAt: [PTTransferID: Date] = [:]
+    private enum Completion: Sendable {
+        case succeeded(URL)
+        case failed(PTTransferError)
+
+        func get() throws -> URL {
+            switch self {
+            case .succeeded(let url): return url
+            case .failed(let error): throw error
+            }
+        }
+    }
+    private var terminalResults: [PTTransferID: Completion] = [:]
 
     public init(resumeStore: (any PTTransferResumeStore)? = nil) {
         self.resumeStore = resumeStore.map(PTTransferResumeStoreCoordinator.init)
@@ -71,6 +135,8 @@ public actor PTTransferQueue: PTTransferService {
         downloadControllers[request.id]?.cancel()
         let generation = UUID()
         transactionGenerations[request.id] = generation
+        await resumeStore?.begin(generation, for: request.id)
+        terminalResults[request.id] = nil
         requests[request.id] = request
         states[request.id] = .queued
         publish(.stateChanged(request.id, .queued))
@@ -108,6 +174,7 @@ public actor PTTransferQueue: PTTransferService {
             task = Task(priority: request.priority.taskPriority) { [request] in try await Self.perform(request) }
         }
         tasks[request.id] = task
+        observe(task: task, id: request.id, generation: generation)
         states[request.id] = .running
         publish(.stateChanged(request.id, .running))
         let initial = PTTransferProgress(completed: 0, fraction: 0)
@@ -117,64 +184,45 @@ public actor PTTransferQueue: PTTransferService {
     }
 
     public func wait(for id: PTTransferID) async throws -> URL {
+        if let terminal = terminalResults[id] {
+            return try terminal.get()
+        }
         guard let task = tasks[id], let generation = transactionGenerations[id] else {
             throw PTTransferError.destinationUnavailable
         }
         do {
             let url = try await task.value
-            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            states[id] = .completed(url)
-            publish(.stateChanged(id, .completed(url)))
-            let final = PTTransferProgress(completed: 1, fraction: 1)
-            progress[id] = final
-            publish(.progress(id, final))
-            if let resumeStore {
-                _ = try? await resumeStore.remove(for: id)
-                guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            }
-            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            tasks[id] = nil
-            downloadControllers[id] = nil
-            progressStartedAt[id] = nil
-            return url
+            await finish(id: id, generation: generation, completion: .succeeded(url))
         } catch is CancellationError {
-            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            let wasPaused = states[id] == .paused
-            if states[id] != .paused {
-                if let resumeStore {
-                    _ = try? await resumeStore.remove(for: id)
-                    guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-                }
-                guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-                states[id] = .cancelled
-                publish(.stateChanged(id, .cancelled))
-                downloadControllers[id] = nil
-                progressStartedAt[id] = nil
-            }
-            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            tasks[id] = nil
-            throw wasPaused ? PTTransferError.paused : PTTransferError.cancelled
+            await finish(id: id, generation: generation, completion: .failed(.cancelled))
         } catch {
-            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
-            states[id] = .failed(String(describing: error))
-            publish(.stateChanged(id, .failed(String(describing: error))))
-            tasks[id] = nil
-            downloadControllers[id] = nil
-            progressStartedAt[id] = nil
-            throw PTTransferError.failed(String(describing: error))
+            let transferError = error as? PTTransferError ?? .failed(String(describing: error))
+            await finish(id: id, generation: generation, completion: .failed(transferError))
         }
+        guard transactionGenerations[id] == generation else {
+            throw PTTransferError.cancelled
+        }
+        guard let terminal = terminalResults[id] else {
+            throw PTTransferError.failed("Transfer completed without a terminal result")
+        }
+        return try terminal.get()
     }
 
     public func cancel(_ id: PTTransferID) async {
         let generation = UUID()
         transactionGenerations[id] = generation
+        await resumeStore?.begin(generation, for: id)
         downloadControllers[id]?.cancel()
         tasks[id]?.cancel()
         states[id] = .cancelled
+        terminalResults[id] = .failed(.cancelled)
         if let resumeStore {
-            _ = try? await resumeStore.remove(for: id)
+            _ = try? await resumeStore.terminal(for: id, owner: generation)
             guard transactionGenerations[id] == generation else { return }
         }
+        tasks[id] = nil
+        downloadControllers[id] = nil
+        progressStartedAt[id] = nil
         publish(.stateChanged(id, .cancelled))
     }
 
@@ -187,7 +235,13 @@ public actor PTTransferQueue: PTTransferService {
             if let data = await controller.pause() {
                 guard transactionGenerations[id] == generation else { return }
                 do {
-                    try await resumeStore?.save(data, for: id)
+                    if let resumeStore {
+                        let expected = try? await resumeStore.load(for: id)
+                        try await resumeStore.save(data,
+                                                   expected: expected,
+                                                   for: id,
+                                                   owner: generation)
+                    }
                 } catch {
                     guard transactionGenerations[id] == generation else { return }
                     states[id] = .failed("Resume data persistence failed: \(error)")
@@ -198,7 +252,7 @@ public actor PTTransferQueue: PTTransferService {
             } else {
                 guard transactionGenerations[id] == generation else { return }
                 do {
-                    try await resumeStore?.remove(for: id)
+                    try await resumeStore?.remove(for: id, owner: generation)
                 } catch {
                     guard transactionGenerations[id] == generation else { return }
                     states[id] = .failed("Resume data cleanup failed: \(error)")
@@ -219,6 +273,7 @@ public actor PTTransferQueue: PTTransferService {
         guard let request = requests[id], states[id] == .paused else { throw PTTransferError.invalidRequest }
         let generation = UUID()
         transactionGenerations[id] = generation
+        await resumeStore?.begin(generation, for: id)
         states[id] = .resuming
         publish(.stateChanged(id, .resuming))
         let task: Task<URL, Error>
@@ -238,6 +293,8 @@ public actor PTTransferQueue: PTTransferService {
             task = Task(priority: request.priority.taskPriority) { [request] in try await Self.perform(request) }
         }
         tasks[id] = task
+        terminalResults[id] = nil
+        observe(task: task, id: id, generation: generation)
         states[id] = .running
         publish(.stateChanged(id, .running))
     }
@@ -262,6 +319,7 @@ public actor PTTransferQueue: PTTransferService {
         }
         let generation = UUID()
         transactionGenerations[id] = generation
+        await resumeStore?.begin(generation, for: id)
         states[id] = .retrying(attempt: 1)
         publish(.stateChanged(id, .retrying(attempt: 1)))
         let task: Task<URL, Error>
@@ -271,6 +329,8 @@ public actor PTTransferQueue: PTTransferService {
             task = Task(priority: request.priority.taskPriority) { [request] in try await Self.perform(request) }
         }
         tasks[id] = task
+        terminalResults[id] = nil
+        observe(task: task, id: id, generation: generation)
         states[id] = .running
         publish(.stateChanged(id, .running))
     }
@@ -290,6 +350,58 @@ public actor PTTransferQueue: PTTransferService {
                                          state: state,
                                          progress: progress[id] ?? .init(completed: 0, fraction: 0),
                                          canResume: state == .paused)
+    }
+
+    private func observe(task: Task<URL, Error>,
+                         id: PTTransferID,
+                         generation: UUID) {
+        Task { [weak self] in
+            do {
+                let url = try await task.value
+                await self?.finish(id: id, generation: generation, completion: .succeeded(url))
+            } catch is CancellationError {
+                await self?.finish(id: id, generation: generation, completion: .failed(.cancelled))
+            } catch let error as PTTransferError {
+                await self?.finish(id: id, generation: generation, completion: .failed(error))
+            } catch {
+                await self?.finish(id: id,
+                                  generation: generation,
+                                  completion: .failed(.failed(String(describing: error))))
+            }
+        }
+    }
+
+    private func finish(id: PTTransferID,
+                        generation: UUID,
+                        completion: Completion) async {
+        guard transactionGenerations[id] == generation,
+              terminalResults[id] == nil else { return }
+        if case .failed(.cancelled) = completion,
+           states[id] == .pausing || states[id] == .paused {
+            return
+        }
+        terminalResults[id] = completion
+        switch completion {
+        case .succeeded(let url):
+            states[id] = .completed(url)
+            publish(.stateChanged(id, .completed(url)))
+            let final = PTTransferProgress(completed: 1, fraction: 1)
+            progress[id] = final
+            publish(.progress(id, final))
+        case .failed(let error):
+            if error == .cancelled {
+                states[id] = .cancelled
+                publish(.stateChanged(id, .cancelled))
+            } else {
+                let message = String(describing: error)
+                states[id] = .failed(message)
+                publish(.stateChanged(id, .failed(message)))
+            }
+        }
+        tasks[id] = nil
+        downloadControllers[id] = nil
+        progressStartedAt[id] = nil
+        _ = try? await resumeStore?.terminal(for: id, owner: generation)
     }
 
     private func updateProgress(id: PTTransferID,

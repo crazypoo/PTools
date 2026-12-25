@@ -2228,8 +2228,11 @@ public extension UIView {
         let orientation = AppWindows?.windowScene?.interfaceOrientation
             ?? UIInterfaceOrientation(rawValue: UIDevice.current.orientation.rawValue)
             ?? .portrait
-        UIGraphicsBeginImageContextWithOptions(imageSize, false, 0)
-        if let context = UIGraphicsGetCurrentContext() {
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        format.scale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        let image = UIGraphicsImageRenderer(size: imageSize, format: format).image { rendererContext in
+            let context = rendererContext.cgContext
             context.saveGState()
             context.translateBy(x: center.x, y: center.y)
             context.concatenate(transform)
@@ -2251,9 +2254,7 @@ public extension UIView {
             }
             context.restoreGState()
         }
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return image ?? UIImage()
+        return image
     }
     
     func toImage() -> UIImage {

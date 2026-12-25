@@ -1546,7 +1546,10 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         let width = candidateWidth.isFinite ? max(0, candidateWidth) : 0
         let visibleHeight = pickerView.bounds.height.isFinite ? max(0, pickerView.bounds.height) : 0
         let font = pickerStyle.pickerTextFont
-        let safeSampleLimit = min(max(1, pickerStyle.treePickerMetricSampleLimit), 64)
+        // Measure the rendered neighbourhood as well as the configured sample.
+        // A long item outside the first 64 rows must not silently determine a
+        // too-small column when it is scrolled into view.
+        let safeSampleLimit = min(max(1, pickerStyle.treePickerMetricSampleLimit), 256)
         let sampledTexts = currentColumns.enumerated().map { component, column in
             sampledTexts(in: column, component: component)
         }
@@ -1625,11 +1628,17 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         }
         if selectedRows.indices.contains(component),
            column.indices.contains(selectedRows[component]) {
-            appendUnique(selectedRows[component])
+            let selected = selectedRows[component]
+            appendUnique(selected)
+            let rowHeight = max(1, pickerStyle.pickerRowHeight.isFinite ? pickerStyle.pickerRowHeight : 1)
+            let visibleRows = max(2, Int(ceil(max(0, pickerView.bounds.height) / rowHeight)) + 2)
+            for index in max(0, selected - visibleRows)...min(column.count - 1, selected + visibleRows) {
+                appendUnique(index)
+            }
         }
         appendUnique(0)
         appendUnique(column.count - 1)
-        let targetCount = min(max(limit, prioritized.count), 64)
+        let targetCount = min(max(limit, prioritized.count), 256)
         for index in column.indices where prioritized.count < targetCount {
             appendUnique(index)
         }

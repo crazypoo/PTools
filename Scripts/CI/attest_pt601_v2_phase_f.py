@@ -9,7 +9,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-from generate_pt601_v2_status import PROTECTED_TAG_REVISION, source_inputs_digest
+from generate_pt601_v2_status import PROTECTED_TAG_REVISION
+from pt601_provenance import source_inputs_digest, source_worktree_status
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +28,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    dirty = git("status", "--porcelain")
+    dirty = source_worktree_status() == "DIRTY"
     head = git("rev-parse", "HEAD")
     protected = git("rev-parse", "6.0.0^{commit}")
     if dirty or not head or protected != PROTECTED_TAG_REVISION:

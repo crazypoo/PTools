@@ -69,8 +69,11 @@ public class PTFileBrowserViewController: PTBaseViewController {
                     self.operateFilePath = self.currentDirectoryPath.appendingPathComponent(cellRealModel.name, isDirectory: false)
                     actionSheetDatas = ["PT Screen share".localized(), "PT File copy".localized(), "PT File move".localized(), "PT Button delete".localized(), "PT File hash".localized()]
                 }
+                // Read the logging preference on MainActor before entering the concurrent hash task.
+                let shouldWriteLog = PTLogRuntimeConfiguration.defaultWritesToFile
                 
-                let longTap = UILongPressGestureRecognizer { [weak self] sender in
+                let longTap = UILongPressGestureRecognizer()
+                longTap.pt.addAction { [weak self] sender in
                     guard let self = self else { return }
                     self.showAction = !self.showAction
                     if self.showAction {
@@ -94,42 +97,37 @@ public class PTFileBrowserViewController: PTBaseViewController {
                                 self.present(activityVC, animated: true, completion: nil)
                                 
                             case 1: // Copy
-                                let result = FileManager.pt.copyFile(type: .file, fromeFilePath: filePath.description, toFilePath: currentPath.description)
-                                if result.isSuccess { self.loadData() }
-                                else { PTNSLogConsole(result.error, levelType: .error, loggerType: .file) }
-                                
+                                self.copyAndMovefileAction(copy: true, filePath: filePath, currentPath: currentPath, shouldWriteLog: shouldWriteLog)
                             case 2: // Move
-                                let result = FileManager.pt.moveFile(type: .file, fromeFilePath: filePath.description, toFilePath: currentPath.description)
-                                if result.isSuccess { self.loadData() }
-                                else { PTNSLogConsole(result.error, levelType: .error, loggerType: .file) }
-                                
+                                self.copyAndMovefileAction(copy: false, filePath: filePath, currentPath: currentPath, shouldWriteLog: shouldWriteLog)
                             case 3: // Delete
                                 let result = FileManager.pt.removefile(filePath: filePath.description)
-                                if result.isSuccess { self.loadData() }
-                                else { PTNSLogConsole(result.error, levelType: .error, loggerType: .file) }
-                                
+                                if result.isSuccess {
+                                    self.loadData()
+                                } else {
+                                    PTNSLogConsole(result.error, isWriteLog: shouldWriteLog, levelType: .error, loggerType: .file)
+                                }
                             default: // Hash
                                 // 优化3：后台计算 Hash，防止大文件卡死主 UI
-                                DispatchQueue.global(qos: .userInitiated).async {
-                                    var hashValue = ""
+                                PTGCDManager.shared.runOnBackground(priority: .userInitiated) {
+                                    let hashValue: String
                                     do {
-                                        let data = try Data(contentsOf: filePath)
+                                        let data = try Data(contentsOf: filePath, options: [])
                                         hashValue = "MD5: \n\(data.pt.hashString(hashType: .md5))\n\n" +
                                                     "SHA1: \n\(data.pt.hashString(hashType: .sha1))\n\n" +
                                                     "SHA256: \n\(data.pt.hashString(hashType: .sha256))\n\n" +
                                                     "SHA384: \n\(data.pt.hashString(hashType: .sha384))\n\n" +
                                                     "SHA512: \n\(data.pt.hashString(hashType: .sha512))"
                                     } catch {
-                                        PTNSLogConsole(error, levelType: .error, loggerType: .file)
+                                        PTNSLogConsole(error, isWriteLog: shouldWriteLog, levelType: .error, loggerType: .file)
                                         hashValue = error.localizedDescription
                                     }
                                     
-                                    DispatchQueue.main.async {
+                                    // Explicit MainActor task keeps the alert factory and its defaults on one actor.
+                                    Task { @MainActor in
                                         UIAlertController.base_alertVC(title: "PT File hash".localized(), msg: hashValue, okBtns: ["PT File copy".localized()], cancelBtn: "PT Button cancel".localized()) {
                                         } moreBtn: { index, title in
-                                            Task { @MainActor in
-                                                hashValue.copyToPasteboard()
-                                            }
+                                            hashValue.copyToPasteboard()
                                         }
                                     }
                                 }
@@ -157,7 +155,6 @@ public class PTFileBrowserViewController: PTBaseViewController {
             default:
                 self.operateFilePath = self.currentDirectoryPath.appendingPathComponent(cellModel.name, isDirectory: false)
                 let previewVC = QLPreviewController()
-                previewVC.delegate = self
                 previewVC.dataSource = self
                 self.navigationController?.pushViewController(previewVC, animated: true)
             }
@@ -165,6 +162,28 @@ public class PTFileBrowserViewController: PTBaseViewController {
         return view
     }()
     
+    func copyAndMovefileAction(copy:Bool,filePath:URL,currentPath:URL,shouldWriteLog:Bool) {
+        Task { @MainActor in
+            var result:(isSuccess: Bool, error: String) = (false,"Unknown")
+            if copy {
+                result = await FileManager.pt.copyFile(type: .file,
+                                                       fromeFilePath: filePath.description,
+                                                       toFilePath: currentPath.description,
+                                                       isOverwrite: true)
+            } else {
+                result = await FileManager.pt.moveFile(type: .file,
+                                                            fromeFilePath: filePath.description,
+                                                            toFilePath: currentPath.description,
+                                                            isOverwrite: true)
+            }
+            if result.isSuccess {
+                self.loadData()
+            } else {
+                PTNSLogConsole(result.error, isWriteLog: shouldWriteLog, levelType: .error, loggerType: .file)
+            }
+        }
+    }
+        
     lazy var closeBtn: UIButton = {
         let view = baseButtonCreate(image: "❌".emojiToImage(emojiFont: .appfont(size: 20)))
         view.addActionHandlers { [weak self] sender in
@@ -216,9 +235,8 @@ public class PTFileBrowserViewController: PTBaseViewController {
             setCustomBackButtonView(back)
         }
         
-        // 优化2：将文件系统读取放入后台队列，避免文件过多时卡主 UI 导致掉帧
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            Task { @MainActor [weak self] in
+        // File sizes are calculated through the bounded async file service.
+        Task { @MainActor [weak self] in
                 guard let self = self else { return }
                 
                 var tempFileList = [PTFileModel]()
@@ -240,7 +258,7 @@ public class PTFileBrowserViewController: PTBaseViewController {
                             if let fileAttributes = FileManager.pt.fileAttributes(path: filePath) {
                                 fileModel.modificationDate = fileAttributes[FileAttributeKey.modificationDate] as? Date ?? Date()
                                 if isDirectory.boolValue {
-                                    fileModel.size = Int64(FileManager.pt.fileOrDirectorySingleSize(filePath: filePath))
+                                    fileModel.size = Int64((try? await FileManager.pt.fileOrDirectorySingleSizeAsync(filePath: filePath)) ?? 0)
                                 } else {
                                     fileModel.size = fileAttributes[FileAttributeKey.size] as? Int64 ?? 0
                                 }
@@ -250,37 +268,34 @@ public class PTFileBrowserViewController: PTBaseViewController {
                     }
                 }
                 
-                // 数据准备完毕后，切换回主线程更新 UI
-                DispatchQueue.main.async {
-                    self.dataList = tempFileList
-                    var mSections = [PTSection]()
-                    
-                    let rows = self.dataList.map { value in
-                        let fusionModel = PTFusionCellModel()
-                        fusionModel.leftImage = self.getImage(type: value.fileType)
-                        fusionModel.name = value.name
-                        
-                        // 优化4：直接使用我们在第一步优化中添加的属性，代码大幅简化！
-                        fusionModel.desc = "\(value.formattedSize) | \(value.formattedDate)"
-                        
-                        switch value.fileType {
-                        case .folder:
-                            fusionModel.accessoryType = .DisclosureIndicator
-                            fusionModel.disclosureIndicatorImage = "➡️".emojiToImage(emojiFont: .appfont(size: 14))
-                        default:
-                            fusionModel.accessoryType = .NoneAccessoryView
-                        }
+                // 当前 Task 已经运行在 MainActor，直接更新 UI，避免再创建一个未隔离的 GCD 闭包。
+                self.dataList = tempFileList
+                var mSections = [PTSection]()
 
-                        return PTRows(title: value.name, ID: PTFusionCell.ID, dataModel: fusionModel)
-                    }
+                let rows = self.dataList.map { value in
+                    let fusionModel = PTFusionCellModel()
+                    fusionModel.leftImage = self.getImage(type: value.fileType)
+                    fusionModel.name = value.name
+
+                    // 优化4：直接使用我们在第一步优化中添加的属性，代码大幅简化！
+                    fusionModel.desc = "\(value.formattedSize) | \(value.formattedDate)"
                     
-                    if !rows.isEmpty {
-                        mSections.append(PTSection(rows: rows))
+                    switch value.fileType {
+                    case .folder:
+                        fusionModel.accessoryType = .DisclosureIndicator
+                        fusionModel.disclosureIndicatorImage = "➡️".emojiToImage(emojiFont: .appfont(size: 14))
+                    default:
+                        fusionModel.accessoryType = .NoneAccessoryView
                     }
-                    // 去掉了原先硬编码的 PTGCDManager.gcdAfter(time: 0.5) 人为延迟，提升用户体验
-                    self.newCollectionView.showCollectionDetail(collectionData: mSections)
+
+                    return PTRows(title: value.name, ID: PTFusionCell.ID, dataModel: fusionModel)
                 }
-            }
+
+                if !rows.isEmpty {
+                    mSections.append(PTSection(rows: rows))
+                }
+                // 去掉了原先硬编码的 PTGCDManager.gcdAfter(time: 0.5) 人为延迟，提升用户体验
+                self.newCollectionView.showCollectionDetail(collectionData: mSections)
         }
     }
 
@@ -307,8 +322,12 @@ public class PTFileBrowserViewController: PTBaseViewController {
     }
 }
 
-// MARK: - QuickLook Delegate
-extension PTFileBrowserViewController: QLPreviewControllerDelegate, QLPreviewControllerDataSource {
+// MARK: - QuickLook Data Source
+// QuickLook's data source is the only protocol this controller implements.
+// It intentionally does not conform to QLPreviewControllerDelegate because no
+// delegate callbacks are used and that protocol has a different concurrency
+// isolation boundary in the current SDK.
+extension PTFileBrowserViewController: QLPreviewControllerDataSource {
     public func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
         return operateFilePath != nil ? 1 : 0 // 安全判断
     }

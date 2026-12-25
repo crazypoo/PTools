@@ -1579,6 +1579,10 @@ final public class PTTabBarView: UIView {
         let previous = tabBarState.dynamicSelection?.state.projection
         do {
             let ids = dynamicConfigs.map(\.dynamicIdentity)
+            guard ids.allSatisfy({ !$0.isEmpty }), Set(ids).count == ids.count else {
+                if dynamicSurface != nil { uninstallDynamicSurface() }
+                return
+            }
             if tabBarState.dynamicSelection?.state.ids != ids || tabBarState.dynamicSelection?.state.input != input {
                 try stageDynamicSelection(configs: dynamicConfigs, input: input)
             }

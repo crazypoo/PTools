@@ -31,6 +31,19 @@ public actor PTFileTransferResumeStore: PTTransferResumeStore {
         try FileManager.default.removeItem(at: url)
     }
 
+    public func compareAndSwap(expected: Data?, replacement: Data?, for id: PTTransferID) async throws -> Bool {
+        let url = fileURL(for: id)
+        let current = FileManager.default.fileExists(atPath: url.path) ? try Data(contentsOf: url) : nil
+        guard current == expected else { return false }
+        if let replacement {
+            try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+            try replacement.write(to: url, options: [.atomic])
+        } else if FileManager.default.fileExists(atPath: url.path) {
+            try FileManager.default.removeItem(at: url)
+        }
+        return true
+    }
+
     private func fileURL(for id: PTTransferID) -> URL {
         directoryURL.appendingPathComponent(id.rawValue.uuidString).appendingPathExtension("resume")
     }

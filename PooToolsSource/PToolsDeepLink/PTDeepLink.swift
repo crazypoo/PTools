@@ -10,10 +10,25 @@ import PToolsRouteCore
 public struct PTDeepLinkConfiguration: Sendable, Equatable {
     public let schemes: Set<String>
     public let universalLinkHosts: Set<String>
+    public let customSchemeHosts: [String: Set<String>]
+    public let customSchemePorts: [String: Set<Int>]
 
-    public init(schemes: Set<String> = [], universalLinkHosts: Set<String> = []) {
+    public init(schemes: Set<String> = [],
+                universalLinkHosts: Set<String> = [],
+                customSchemeHosts: [String: Set<String>] = [:],
+                customSchemePorts: [String: Set<Int>] = [:]) {
         self.schemes = Set(schemes.map(Self.normalize).filter { !$0.isEmpty })
         self.universalLinkHosts = Set(universalLinkHosts.map(Self.normalizeHost).filter { !$0.isEmpty })
+        var normalizedHosts: [String: Set<String>] = [:]
+        for (key, hosts) in customSchemeHosts {
+            normalizedHosts[Self.normalize(key), default: []].formUnion(hosts.map(Self.normalizeHost).filter { !$0.isEmpty })
+        }
+        self.customSchemeHosts = normalizedHosts
+        var normalizedPorts: [String: Set<Int>] = [:]
+        for (key, ports) in customSchemePorts {
+            normalizedPorts[Self.normalize(key), default: []].formUnion(ports.filter { (1...65_535).contains($0) })
+        }
+        self.customSchemePorts = normalizedPorts
     }
 
     private static func normalize(_ value: String) -> String {
@@ -46,11 +61,29 @@ public enum PTDeepLinkParser {
                   !host.isEmpty,
                   configuration.universalLinkHosts.contains(host),
                   components.user == nil,
-                  components.password == nil else {
+                  components.password == nil,
+                  Self.isASCIIHost(host),
+                  Self.isDefaultPort(components.port, scheme: scheme) else {
                 throw PTDeepLinkError.unsupportedHost
             }
-        } else if !configuration.schemes.contains(scheme) {
-            throw PTDeepLinkError.unsupportedScheme
+        } else {
+            guard configuration.schemes.contains(scheme),
+                  components.user == nil,
+                  components.password == nil else {
+                throw PTDeepLinkError.unsupportedScheme
+            }
+            if let host = components.host, !host.isEmpty {
+                let normalizedHost = PTDeepLinkConfiguration.normalizeHost(host)
+                guard Self.isASCIIHost(normalizedHost),
+                      configuration.customSchemeHosts[scheme].map({ $0.isEmpty || $0.contains(normalizedHost) }) ?? true else {
+                    throw PTDeepLinkError.unsupportedHost
+                }
+            }
+            if let port = components.port {
+                guard let allowedPorts = configuration.customSchemePorts[scheme], allowedPorts.contains(port) else {
+                    throw PTDeepLinkError.unsupportedHost
+                }
+            }
         }
 
         var segments: [String] = []
@@ -64,11 +97,18 @@ public enum PTDeepLinkParser {
 
         var parameters: [String: PTRouteParameter] = [:]
         for (index, value) in segments.dropFirst().enumerated() {
-            parameters["path\(index)"] = parameter(for: value)
+            parameters["path\(index)"] = try parameter(for: value)
         }
+        var seenQueryNames = Set<String>()
         for item in components.queryItems ?? [] {
             guard !item.name.isEmpty, let value = item.value else { continue }
-            parameters[item.name] = parameter(for: value)
+            let key = item.name.lowercased()
+            if !seenQueryNames.insert(key).inserted {
+                if Self.isSecuritySensitiveQueryKey(key) { throw PTDeepLinkError.invalidURL }
+                continue
+            }
+            if Self.isSecuritySensitiveQueryKey(key) { throw PTDeepLinkError.invalidURL }
+            parameters[item.name] = try parameter(for: value)
         }
 
         let source: PTRouteSource = isUniversalLink ? .universalLink : .urlScheme
@@ -93,12 +133,33 @@ public enum PTDeepLinkParser {
         try request(from: spotlightActivity, configuration: configuration).with(source: .spotlight)
     }
 
-    private static func parameter(for value: String) -> PTRouteParameter {
+    private static func parameter(for value: String) throws -> PTRouteParameter {
         if let bool = Bool(value.lowercased()) { return .boolean(bool) }
         if let integer = Int64(value) { return .integer(integer) }
-        if let double = Double(value) { return .double(double) }
+        if let double = Double(value) {
+            guard double.isFinite else { throw PTDeepLinkError.invalidURL }
+            return .double(double)
+        }
         if let url = URL(string: value), url.scheme != nil { return .url(url) }
         return .string(value)
+    }
+
+    private static func isSecuritySensitiveQueryKey(_ key: String) -> Bool {
+        key == "route" || key == "action" || key == "token" || key == "scheme" || key == "host" || key == "port" || key.hasPrefix("path")
+    }
+
+    private static func isASCIIHost(_ host: String) -> Bool {
+        !host.isEmpty && host.unicodeScalars.allSatisfy { scalar in
+            (scalar.value >= 0x30 && scalar.value <= 0x39) ||
+            (scalar.value >= 0x41 && scalar.value <= 0x5A) ||
+            (scalar.value >= 0x61 && scalar.value <= 0x7A) ||
+            scalar.value == 0x2D || scalar.value == 0x2E || scalar.value == 0x3A
+        }
+    }
+
+    private static func isDefaultPort(_ port: Int?, scheme: String) -> Bool {
+        guard let port else { return true }
+        return (scheme == "http" && port == 80) || (scheme == "https" && port == 443)
     }
 }
 

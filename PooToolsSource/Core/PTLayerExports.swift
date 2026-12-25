@@ -2,30 +2,20 @@
 //  PTLayerExports.swift
 //  PooTools
 //
-//  Re-export split SwiftPM layers while keeping CocoaPods source compatibility.
-//  Reexporta las capas SwiftPM separadas y conserva la compatibilidad con CocoaPods.
-//  重新导出拆分后的 SwiftPM 层，同时保持 CocoaPods 源码兼容。
+//  Re-export the canonical SwiftPM layers.
+//  Reexporta las capas SwiftPM canónicas.
+//  重新导出规范 SwiftPM 层。
 //
 
-// English: canImport keeps the legacy Xcode/CocoaPods source set buildable without split modules.
-// Español: canImport mantiene compilable el conjunto heredado de Xcode/CocoaPods sin módulos separados.
-// 中文：canImport 保证没有拆分模块的 Xcode/CocoaPods 源码集合仍可编译。
-#if canImport(PToolsCore)
+// English: PTools is distributed through SwiftPM; direct-source module bridges are not
+// an active ownership path anymore.
+// Español: PTools se distribuye mediante SwiftPM; los puentes de módulos por código directo
+// ya no son una ruta de propiedad activa.
+// 中文：PTools 只通过 SwiftPM 分发，direct-source 模块桥不再是 active ownership 路径。
+#if SWIFT_PACKAGE
 @_exported import PToolsCore
-#endif
-
-#if canImport(PToolsApplicationLinks)
 @_exported import PToolsApplicationLinks
-#endif
-
-#if canImport(PToolsDate)
 @_exported import PToolsDate
-#endif
-
-#if canImport(PToolsUIFoundation)
 @_exported import PToolsUIFoundation
-#endif
-
-#if canImport(PToolsPermissionCore)
 @_exported import PToolsPermissionCore
 #endif

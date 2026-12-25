@@ -172,16 +172,14 @@ class PTEasySignatureView: UIView {
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let touche = touches.first
-        if check3DTouch() {
-            touchForce = touche!.force
+        if check3DTouch(), let touche = touches.first {
+            touchForce = touche.force
         }
     }
     
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let touche = touches.first
-        if check3DTouch() {
-            touchForce = touche!.force
+        if check3DTouch(), let touche = touches.first {
+            touchForce = touche.force
         }
     }
     
@@ -209,24 +207,55 @@ class PTEasySignatureView: UIView {
     }
     
     func scaleToSize(image:UIImage) -> UIImage {
-        let rect:CGRect = CGRect(x: 0, y: 0, width: image.size.width, height: frame.size.height)
-        UIGraphicsBeginImageContext(rect.size)
-        image.draw(in: rect)
-        let scaledImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
+        guard image.size.width.isFinite, image.size.height.isFinite,
+              image.size.width > 0,
+              frame.size.height.isFinite, frame.size.height > 0,
+              image.size.width * frame.size.height <= 16_777_216 else {
+            return image
+        }
+        let rect = CGRect(x: 0, y: 0, width: image.size.width, height: frame.size.height)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = PTUIKitSceneResolver.displayScale(for: self)
+        format.opaque = false
+        let scaledImage = UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
+            image.draw(in: rect)
+        }
         self.setNeedsDisplay()
-        return scaledImage!
+        return scaledImage
     }
     
     func cutImage(image:UIImage) -> UIImage {
-        var rect:CGRect!
-        if minFloat == 0 && maxFloat == 0 {
-            rect = .zero
-        } else {
-            rect = CGRect(x: minFloat - 3, y: 0, width: maxFloat - minFloat + 6, height: frame.size.height)
+        guard let imageRef = image.cgImage,
+              image.size.width.isFinite, image.size.height.isFinite,
+              image.size.width > 0, image.size.height > 0 else {
+            return image
         }
-        let imageRef = image.cgImage!.cropping(to: rect)
-        let img = UIImage(cgImage: imageRef!)
+
+        let sourceBounds = CGRect(origin: .zero, size: image.size)
+        let requestedRect: CGRect
+        if minFloat == 0 && maxFloat == 0 {
+            requestedRect = sourceBounds
+        } else {
+            requestedRect = CGRect(x: minFloat - 3,
+                                   y: 0,
+                                   width: maxFloat - minFloat + 6,
+                                   height: min(frame.size.height, image.size.height))
+        }
+        let clippedRect = requestedRect.intersection(sourceBounds)
+        guard !clippedRect.isNull, !clippedRect.isEmpty else {
+            return image
+        }
+
+        let imageScale = image.scale.isFinite && image.scale > 0 ? image.scale : 1
+        let pixelRect = CGRect(x: clippedRect.minX * imageScale,
+                               y: clippedRect.minY * imageScale,
+                               width: clippedRect.width * imageScale,
+                               height: clippedRect.height * imageScale).integral
+        guard pixelRect.width > 0, pixelRect.height > 0,
+              let cropped = imageRef.cropping(to: pixelRect) else {
+            return image
+        }
+        let img = UIImage(cgImage: cropped, scale: imageScale, orientation: image.imageOrientation)
         let lastImage = addText(image: img, text: showMessage)
         self.setNeedsDisplay()
         return lastImage
@@ -235,25 +264,40 @@ class PTEasySignatureView: UIView {
     func addText(image:UIImage,text:String) -> UIImage {
         let imageW = image.size.width
         let imageH = image.size.height
+        guard imageW.isFinite, imageH.isFinite, imageW > 0, imageH > 0,
+              imageW * imageH <= 16_777_216 else {
+            return image
+        }
         let textFont = viewConfig.signContentTitleFont
         let sizeToFit = text.nsString.boundingRect(with: CGSize(width: 128, height: 30),options: NSStringDrawingOptions.usesLineFragmentOrigin,attributes: [NSAttributedString.Key.font:textFont], context: nil).size
-        
-        UIGraphicsBeginImageContext(image.size)
-        UIColor.red.set()
-        image.draw(in: CGRect(x: 0, y: 0, width: imageW, height: imageH))
-        text.nsString.draw(in: CGRect(x: (imageW - sizeToFit.width) / 2, y: (imageH - sizeToFit.height) / 2, width: sizeToFit.width, height: sizeToFit.height),withAttributes: [NSAttributedString.Key.font:textFont])
-        let aimage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return aimage!
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = image.scale.isFinite && image.scale > 0 ? image.scale : 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: image.size, format: format).image { _ in
+            image.draw(in: CGRect(x: 0, y: 0, width: imageW, height: imageH))
+            text.nsString.draw(in: CGRect(x: (imageW - sizeToFit.width) / 2,
+                                          y: (imageH - sizeToFit.height) / 2,
+                                          width: sizeToFit.width,
+                                          height: sizeToFit.height),
+                               withAttributes: [NSAttributedString.Key.font:textFont])
+        }
     }
 
     func imageRepresentation() {
-        UIGraphicsBeginImageContextWithOptions(bounds.size,
-                                               false,
-                                               PTUIKitSceneResolver.displayScale(for: self))
-        layer.render(in: UIGraphicsGetCurrentContext()!)
-        var images:UIImage = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        guard bounds.width.isFinite, bounds.height.isFinite,
+              bounds.width > 0, bounds.height > 0,
+              bounds.width * bounds.height <= 16_777_216 else {
+            SignatureImg = UIImage()
+            return
+        }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = PTUIKitSceneResolver.displayScale(for: self)
+        format.opaque = false
+        var images = UIGraphicsImageRenderer(bounds: bounds, format: format).image { context in
+            layer.render(in: context.cgContext)
+        }
         images = PTImageBlackToTransparent.imageBlackToTransparent(image: images) ?? UIImage()
         
         if showMessage.stringIsEmpty() {

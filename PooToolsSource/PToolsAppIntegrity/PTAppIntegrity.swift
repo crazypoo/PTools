@@ -167,7 +167,12 @@ public actor PTUserDefaultsAppIntegrityKeyStore: PTAppIntegrityKeyStore {
 }
 
 public actor PTAppIntegrityChallengeLedger {
-    private var consumedIdentifiers: [String: Date] = [:]
+    private struct ConsumedChallenge: Sendable {
+        let consumedAt: Date
+        let expiresAt: Date
+    }
+
+    private var consumedIdentifiers: [String: ConsumedChallenge] = [:]
     private let maximumEntries: Int
     private let retention: TimeInterval
 
@@ -181,7 +186,8 @@ public actor PTAppIntegrityChallengeLedger {
                         now: Date = .now) throws {
         guard challenge.isValid(at: now) else { throw PTAppIntegrityError.invalidChallenge }
         consumedIdentifiers = consumedIdentifiers.filter {
-            now.timeIntervalSince($0.value) < retention
+            let retentionDeadline = $0.value.consumedAt.addingTimeInterval(retention)
+            return now < retentionDeadline || now < $0.value.expiresAt
         }
         guard consumedIdentifiers[challenge.identifier] == nil else {
             throw PTAppIntegrityError.challengeReplayed
@@ -189,7 +195,16 @@ public actor PTAppIntegrityChallengeLedger {
         guard consumedIdentifiers.count < maximumEntries else {
             throw PTAppIntegrityError.failed("challenge ledger capacity reached")
         }
-        consumedIdentifiers[challenge.identifier] = now
+        consumedIdentifiers[challenge.identifier] = ConsumedChallenge(consumedAt: now,
+                                                                      expiresAt: challenge.expiresAt)
+    }
+
+    public func reset() {
+        consumedIdentifiers.removeAll(keepingCapacity: true)
+    }
+
+    public func retainedChallengeCount() -> Int {
+        consumedIdentifiers.count
     }
 }
 
@@ -227,6 +242,7 @@ public actor PTAppIntegrityService {
     private let challengeLedger: PTAppIntegrityChallengeLedger
     private var keyGenerationTask: Task<String, Error>?
     private var keyGenerationID: UUID?
+    private var keyGenerationEpoch: UInt64 = 0
     #if canImport(DeviceCheck)
     private let appAttest = DCAppAttestService.shared
     private let deviceCheck = DCDevice.current
@@ -252,7 +268,12 @@ public actor PTAppIntegrityService {
     }
 
     public func resetKey() async throws {
+        keyGenerationEpoch &+= 1
+        keyGenerationTask?.cancel()
+        keyGenerationTask = nil
+        keyGenerationID = nil
         try await keyStore.removeKey()
+        await challengeLedger.reset()
     }
 
     #if canImport(DeviceCheck)
@@ -261,9 +282,10 @@ public actor PTAppIntegrityService {
             return try await keyGenerationTask.value
         }
         let operationID = UUID()
+        let epoch = keyGenerationEpoch
         let task = Task { [weak self] in
             guard let self else { throw PTAppIntegrityError.unavailable }
-            return try await self.generateAndPersistKey()
+            return try await self.generateAndPersistKey(epoch: epoch)
         }
         keyGenerationID = operationID
         keyGenerationTask = task
@@ -276,7 +298,7 @@ public actor PTAppIntegrityService {
         return try await task.value
     }
 
-    private func generateAndPersistKey() async throws -> String {
+    private func generateAndPersistKey(epoch: UInt64) async throws -> String {
         guard appAttest.isSupported else { throw PTAppIntegrityError.unsupported }
         let keyID: String = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<String, Error>) in
             appAttest.generateKey { keyID, error in
@@ -285,9 +307,19 @@ public actor PTAppIntegrityService {
                 else { continuation.resume(throwing: PTAppIntegrityError.unavailable) }
             }
         }
+        guard epoch == keyGenerationEpoch else { throw PTAppIntegrityError.unavailable }
         // A generated key is not usable until its durable pointer is saved.
         // Do not return a success that cannot be recovered after relaunch.
         try await keyStore.save(keyID: keyID)
+        guard epoch == keyGenerationEpoch else {
+            // Reset may have raced the durable save. Remove only the key this
+            // generation wrote; never delete a newer generation's pointer.
+            let currentKeyID = try? await keyStore.keyID()
+            if currentKeyID == keyID {
+                try? await keyStore.removeKey()
+            }
+            throw PTAppIntegrityError.unavailable
+        }
         return keyID
     }
 

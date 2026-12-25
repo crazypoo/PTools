@@ -69,31 +69,14 @@ public extension UIImage {
     /// - Parameter data: The actual gif data
     /// - Parameter levelOfIntegrity: 0 to 1, 1 meaning no frame skipping
     @MainActor func setGifFromData(_ data: Data, levelOfIntegrity: PTGifLevelOfIntegrity) throws {
-        // Decode only resources that fit the bounded animation budget. This
-        // keeps malformed or decompression-bomb GIFs from allocating an
-        // unbounded frame set on the main actor.
-        let maximumInputBytes = 32 * 1024 * 1024
-        let maximumFrameCount = 1_000
-        let maximumDimension = 8_192
-        let maximumDecodedPixels = 64_000_000
-        guard data.count <= maximumInputBytes else { throw PTGifParseError.resourceTooLarge }
-        guard let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else { return }
-        let frameCount = CGImageSourceGetCount(imageSource)
-        guard frameCount > 0, frameCount <= maximumFrameCount else {
-            throw frameCount == 0 ? PTGifParseError.noImages : PTGifParseError.resourceTooLarge
-        }
-        guard let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
-              let width = properties[kCGImagePropertyPixelWidth] as? Int,
-              let height = properties[kCGImagePropertyPixelHeight] as? Int,
-              width > 0, height > 0,
-              width <= maximumDimension, height <= maximumDimension,
-              Int64(width) * Int64(height) * Int64(frameCount) <= Int64(maximumDecodedPixels) else {
+        guard let metadata = ptReadGIFMetadata(data),
+              let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else {
             throw PTGifParseError.invalidDimensions
         }
         self.imageSource = imageSource
         imageData = data
-        
-        calculateFrameDelay(try delayTimes(imageSource), levelOfIntegrity: levelOfIntegrity)
+
+        calculateFrameDelay(metadata.delays, levelOfIntegrity: levelOfIntegrity)
         calculateFrameSize()
     }
     
@@ -135,69 +118,6 @@ public extension UIImage {
     }
     
     // MARK: Logic
-    
-    private func convertToDelay(_ pointer:UnsafeRawPointer?) -> Float? {
-        if pointer == nil {
-            return nil
-        }
-        
-        return unsafeBitCast(pointer, to:AnyObject.self).floatValue
-    }
-    
-    /// Get delay times for each frames
-    ///
-    /// - Parameter imageSource: reference to the gif image source
-    /// - Returns array of delays
-    private func delayTimes(_ imageSource:CGImageSource) throws -> [Float] {
-        let imageCount = CGImageSourceGetCount(imageSource)
-        
-        guard imageCount > 0 else {
-            throw PTGifParseError.noImages
-        }
-        
-        var imageProperties = [CFDictionary]()
-        
-        for i in 0..<imageCount {
-            if let dict = CGImageSourceCopyPropertiesAtIndex(imageSource, i, nil) {
-                imageProperties.append(dict)
-            } else {
-                throw PTGifParseError.noProperties
-            }
-        }
-        
-        let frameProperties = try imageProperties.map() { (dict: CFDictionary) -> CFDictionary in
-            let key = Unmanaged.passUnretained(kCGImagePropertyGIFDictionary).toOpaque()
-            let value = CFDictionaryGetValue(dict, key)
-            
-            if value == nil {
-                throw PTGifParseError.noGifDictionary
-            }
-            
-            return unsafeBitCast(value, to: CFDictionary.self)
-        }
-        
-        let EPS:Float = 1e-6
-        
-        let frameDelays:[Float] = try frameProperties.map() {
-            let unclampedKey = Unmanaged.passUnretained(kCGImagePropertyGIFUnclampedDelayTime).toOpaque()
-            let unclampedPointer:UnsafeRawPointer? = CFDictionaryGetValue($0, unclampedKey)
-            
-            if let value = convertToDelay(unclampedPointer), value >= EPS {
-                return value
-            }
-            
-            let clampedKey = Unmanaged.passUnretained(kCGImagePropertyGIFDelayTime).toOpaque()
-            let clampedPointer:UnsafeRawPointer? = CFDictionaryGetValue($0, clampedKey)
-            
-            if let value = convertToDelay(clampedPointer) {
-                return value
-            }
-            
-            throw PTGifParseError.noTimingInfo
-        }
-        
-        return frameDelays
-    }
     
     /// Compute backing data for this gif
     ///
@@ -274,9 +194,16 @@ public extension UIImage {
             let cgImage = CGImageSourceCreateImageAtIndex(imageSource, 0, nil) else {
                 return
         }
-        
-        let image = UIImage(cgImage: cgImage)
-        imageSize = Int(image.size.height * image.size.width * 4) * imageCount / 1_000_000
+
+        let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
+        let bytesPerFrame = pixels.partialValue.multipliedReportingOverflow(by: 4)
+        let totalBytes = bytesPerFrame.partialValue.multipliedReportingOverflow(by: imageCount)
+        guard !pixels.overflow, !bytesPerFrame.overflow, !totalBytes.overflow,
+              totalBytes.partialValue <= Int.max else {
+            imageSize = nil
+            return
+        }
+        imageSize = totalBytes.partialValue / 1_000_000
     }
 }
 

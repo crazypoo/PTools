@@ -196,6 +196,16 @@ public protocol PTNetworkCredentialProvider: Sendable {
     func currentToken() async throws -> PTAuthToken?
     func refreshToken() async throws -> PTAuthToken
     func authorizationDidExpire() async
+    /// Stable account/session identity used to fence a 401 replay across an
+    /// account switch. The default keeps existing providers source-compatible
+    /// by deriving an identity from the current access token.
+    func sessionIdentity() async throws -> String?
+}
+
+public extension PTNetworkCredentialProvider {
+    func sessionIdentity() async throws -> String? {
+        try await currentToken()?.accessToken
+    }
 }
 
 public enum PTNetworkAuthorizationDecision: Sendable, Equatable {

@@ -108,8 +108,11 @@ public struct PTSSEParser: Sendable {
     private var persistentReconnectDelay: Duration?
     private var eventBytes = 0
     private var discardedEvent = false
+    private var lineBuffer: [UInt8] = []
+    private var discardedLine = false
     private let maximumEventBytes: Int
     private let maximumDataLines: Int
+    private let maximumLineBytes: Int
 
     public var reconnectDelay: Duration? { persistentReconnectDelay }
     public private(set) var didExceedBudget = false
@@ -122,6 +125,7 @@ public struct PTSSEParser: Sendable {
                 maximumDataLines: Int) {
         self.maximumEventBytes = min(max(1, maximumEventBytes), 4 * 1024 * 1024)
         self.maximumDataLines = min(max(1, maximumDataLines), 100_000)
+        self.maximumLineBytes = min(self.maximumEventBytes, 4 * 1024 * 1024)
     }
 
     public mutating func consume(_ line: String) -> PTRealtimeEvent? {
@@ -157,7 +161,8 @@ public struct PTSSEParser: Sendable {
         if line.hasPrefix("id:") { id = String(line.dropFirst(3)).trimmingCharacters(in: .whitespaces); return nil }
         if line.hasPrefix("retry:") {
             let milliseconds = Int(String(line.dropFirst(6)).trimmingCharacters(in: .whitespaces)) ?? 0
-            let delay = milliseconds > 0 ? Duration.milliseconds(milliseconds) : nil
+            let boundedMilliseconds = min(max(0, milliseconds), 7 * 24 * 60 * 60 * 1_000)
+            let delay = boundedMilliseconds > 0 ? Duration.milliseconds(boundedMilliseconds) : nil
             eventRetryAfter = delay
             persistentReconnectDelay = delay
             return nil
@@ -165,7 +170,39 @@ public struct PTSSEParser: Sendable {
         return nil
     }
 
-    public mutating func finish() -> PTRealtimeEvent? { consume("") }
+    /// Incrementally consumes a network byte before materializing a String.
+    /// This keeps an unterminated SSE line bounded even when the peer never
+    /// sends a newline.
+    public mutating func consume(byte: UInt8) -> PTRealtimeEvent? {
+        if byte == 0x0A {
+            let bytes = lineBuffer.last == 0x0D ? Array(lineBuffer.dropLast()) : lineBuffer
+            lineBuffer.removeAll(keepingCapacity: true)
+            let wasDiscarded = discardedLine
+            discardedLine = false
+            guard !wasDiscarded else { return nil }
+            guard let line = String(bytes: bytes, encoding: .utf8) else {
+                didExceedBudget = true
+                return nil
+            }
+            return consume(line)
+        }
+        guard !discardedLine else { return nil }
+        guard lineBuffer.count < maximumLineBytes else {
+            discardedLine = true
+            didExceedBudget = true
+            return nil
+        }
+        lineBuffer.append(byte)
+        return nil
+    }
+
+    public mutating func finish() -> PTRealtimeEvent? {
+        if !lineBuffer.isEmpty || discardedLine {
+            _ = consume(byte: 0x0A)
+            if didExceedBudget { return nil }
+        }
+        return consume("")
+    }
 
     private mutating func reset() {
         event = nil

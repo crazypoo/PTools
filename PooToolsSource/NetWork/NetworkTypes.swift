@@ -1,4 +1,65 @@
 import Foundation
+
+private enum PTNetworkSHA256 {
+    private static let constants: [UInt32] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]
+
+    static func hex(_ data: Data) -> String {
+        var bytes = Array(data)
+        let bitLength = UInt64(bytes.count) &* 8
+        bytes.append(0x80)
+        while (bytes.count + 8) % 64 != 0 { bytes.append(0) }
+        bytes.append(contentsOf: withUnsafeBytes(of: bitLength.bigEndian, Array.init))
+
+        var hash: [UInt32] = [
+            0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+            0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+        ]
+        for offset in stride(from: 0, to: bytes.count, by: 64) {
+            var words = [UInt32](repeating: 0, count: 64)
+            for index in 0..<16 {
+                let base = offset + index * 4
+                words[index] = UInt32(bytes[base]) << 24
+                    | UInt32(bytes[base + 1]) << 16
+                    | UInt32(bytes[base + 2]) << 8
+                    | UInt32(bytes[base + 3])
+            }
+            for index in 16..<64 {
+                let s0 = rotateRight(words[index - 15], 7) ^ rotateRight(words[index - 15], 18) ^ (words[index - 15] >> 3)
+                let s1 = rotateRight(words[index - 2], 17) ^ rotateRight(words[index - 2], 19) ^ (words[index - 2] >> 10)
+                words[index] = words[index - 16] &+ s0 &+ words[index - 7] &+ s1
+            }
+
+            var a = hash[0], b = hash[1], c = hash[2], d = hash[3]
+            var e = hash[4], f = hash[5], g = hash[6], h = hash[7]
+            for index in 0..<64 {
+                let s1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25)
+                let choose = (e & f) ^ ((~e) & g)
+                let first = h &+ s1 &+ choose &+ constants[index] &+ words[index]
+                let s0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22)
+                let majority = (a & b) ^ (a & c) ^ (b & c)
+                let second = s0 &+ majority
+                h = g; g = f; f = e; e = d &+ first
+                d = c; c = b; b = a; a = first &+ second
+            }
+            hash[0] &+= a; hash[1] &+= b; hash[2] &+= c; hash[3] &+= d
+            hash[4] &+= e; hash[5] &+= f; hash[6] &+= g; hash[7] &+= h
+        }
+        return hash.map { String(format: "%08x", $0) }.joined()
+    }
+
+    private static func rotateRight(_ value: UInt32, _ amount: UInt32) -> UInt32 {
+        (value >> amount) | (value << (32 - amount))
+    }
+}
 import Alamofire
 import os.lock
 #if canImport(CryptoKit)
@@ -146,6 +207,7 @@ public struct PTRetryPolicy: Sendable, Equatable {
     }
 
     public func allowsRetry(for request: URLRequest, statusCode: Int?, error: Error?) -> Bool {
+        guard request.httpBodyStream == nil || request.httpBody != nil else { return false }
         let method = (request.httpMethod ?? "GET").uppercased()
         let safeMethods = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS", "TRACE"]
         if requiresIdempotencyKeyForUnsafeMethods,
@@ -235,25 +297,38 @@ public struct PTNetworkRequestIdentity: Sendable, Hashable {
     public let namespace: String
     public let method: String
     public let responseType: String
-    // Raw URL/body/header identity material is kept private. Public callers
-    // receive only one-way digests and the redacted representation below.
-    public let url: String
-    private let bodyIdentity: String
-    private let headersIdentity: String
+    // Only one-way digests are retained. The stored `url` name is kept for
+    // source compatibility inside this file, but it is never the raw URL;
+    // Mirror, Hashable and debug descriptions therefore cannot expose it.
+    private let url: String
+    private let bodyDigestValue: String
+    private let headersDigestValue: String
+    private let bodyIsOpaqueStream: Bool
 
     public init(request: URLRequest,
                 responseTypeName: String = "Never",
                 namespace: String = "global",
                 ignoringHeaders: Set<String> = []) {
         self.namespace = namespace
-        self.url = request.url?.absoluteString ?? ""
+        let rawURL = request.url?.absoluteString ?? ""
+        self.url = Self.sha256Hex(Self.framed([rawURL]))
         self.method = (request.httpMethod ?? "GET").uppercased()
-        self.bodyIdentity = request.httpBody?.sortedJSONData()?.base64EncodedString()
-            ?? request.httpBody?.base64EncodedString()
-            ?? ""
+        let opaqueStream = request.httpBodyStream != nil && request.httpBody == nil
+        self.bodyIsOpaqueStream = opaqueStream
+        let bodyMaterial: String
+        if opaqueStream {
+            // A stream cannot be rewound or inspected here.  A unique opaque
+            // identity prevents accidental deduplication of two unknown bodies.
+            bodyMaterial = "opaque-stream:\(UUID().uuidString)"
+        } else {
+            bodyMaterial = request.httpBody?.sortedJSONData()?.base64EncodedString()
+                ?? request.httpBody?.base64EncodedString()
+                ?? ""
+        }
+        self.bodyDigestValue = Self.sha256Hex(Self.framed([bodyMaterial]))
         let headers = PTRequestIdentityPolicy.headerIdentity(in: request,
                                                              ignoring: ignoringHeaders)
-        self.headersIdentity = Data(headers.utf8).base64EncodedString()
+        self.headersDigestValue = Self.sha256Hex(Self.framed([headers]))
         self.responseType = responseTypeName
     }
 
@@ -265,27 +340,32 @@ public struct PTNetworkRequestIdentity: Sendable, Hashable {
     /// Raw URL/body/header identity material never crosses the public API.
     public var digest: String {
         Self.sha256Hex(Self.framed([
-            namespace, method, url, bodyIdentity, headersIdentity, responseType
+            namespace, method, url, bodyDigestValue, headersDigestValue, responseType
         ]))
     }
 
+    /// A one-way digest of the request URL. The raw URL is intentionally not
+    /// stored in this identity value; transport code remains the owner of it.
+    public var urlDigest: String { url }
+
     public var bodyDigest: String {
-        Self.sha256Hex(Self.framed([bodyIdentity]))
+        bodyDigestValue
     }
 
     public var headersDigest: String {
-        Self.sha256Hex(Self.framed([headersIdentity]))
+        headersDigestValue
     }
 
+    public var isReplaySafe: Bool { !bodyIsOpaqueStream }
+
     public var redactedCanonicalRepresentation: String {
-        let urlDigest = Self.sha256Hex(Self.framed([url]))
         return [
-            "namespace=\(Self.redacted(namespace))",
+            "namespaceDigest=\(Self.sha256Hex(Self.framed([namespace])))",
             "method=\(method)",
-            "urlDigest=\(urlDigest)",
+            "urlDigest=\(url)",
             "bodyDigest=\(bodyDigest)",
             "headersDigest=\(headersDigest)",
-            "response=\(Self.redacted(responseType))",
+            "responseTypeDigest=\(Self.sha256Hex(Self.framed([responseType])))",
             "identityDigest=\(digest)"
         ].joined(separator: ";")
     }
@@ -305,14 +385,7 @@ public struct PTNetworkRequestIdentity: Sendable, Hashable {
 #if canImport(CryptoKit)
         return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
 #else
-        // Deterministic fallback for non-Apple tooling. Apple builds use
-        // CryptoKit's SHA-256 implementation above.
-        var hash: UInt64 = 14695981039346656037
-        for byte in data {
-            hash ^= UInt64(byte)
-            hash &*= 1099511628211
-        }
-        return String(format: "%016llx", hash)
+        return PTNetworkSHA256.hex(data)
 #endif
     }
 }
@@ -332,7 +405,7 @@ public struct RequestKey: Hashable, Sendable {
                                                 responseTypeName: String(reflecting: responseType),
                                                 namespace: namespace)
         self.namespace = identity.namespace
-        self.url = identity.url
+        self.url = identity.urlDigest
         self.method = identity.method
         self.paramsHash = identity.bodyDigest
         self.headersHash = identity.headersDigest
@@ -431,6 +504,9 @@ public actor RequestDeduplicator {
         policy: PTNetworkDedupPolicy,
         task: @escaping @Sendable () async throws -> PTBaseStructModel<T>
     ) async throws -> PTBaseStructModel<T> {
+        guard request.httpBodyStream == nil || request.httpBody != nil else {
+            return try await task()
+        }
         switch policy {
         case .none:
             return try await task()
@@ -488,6 +564,9 @@ public actor RequestDeduplicator {
         namespace: String = "global",
         task: @escaping @Sendable () async throws -> PTNetworkResponseSnapshot
     ) async throws -> PTNetworkResponseSnapshot {
+        guard request.httpBodyStream == nil || request.httpBody != nil else {
+            return try await task()
+        }
         switch policy {
         case .none:
             return try await task()

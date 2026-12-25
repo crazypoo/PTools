@@ -241,6 +241,22 @@ public protocol PTTransferResumeStore: Sendable {
     func load(for id: PTTransferID) async throws -> Data?
     func save(_ data: Data, for id: PTTransferID) async throws
     func remove(for id: PTTransferID) async throws
+    /// Atomically replaces the current resume record only when it still equals
+    /// `expected`. The default keeps third-party stores source-compatible;
+    /// native stores should override it with a single actor/lock operation.
+    func compareAndSwap(expected: Data?, replacement: Data?, for id: PTTransferID) async throws -> Bool
+}
+
+public extension PTTransferResumeStore {
+    func compareAndSwap(expected: Data?, replacement: Data?, for id: PTTransferID) async throws -> Bool {
+        guard try await load(for: id) == expected else { return false }
+        if let replacement {
+            try await save(replacement, for: id)
+        } else {
+            try await remove(for: id)
+        }
+        return true
+    }
 }
 
 public protocol PTTransferService: Sendable {

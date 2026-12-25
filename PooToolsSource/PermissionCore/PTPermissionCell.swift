@@ -75,7 +75,7 @@ class PTPermissionCell: PTBaseNormalCell {
             cellIcon.image = PTResourceResolver.image(named: "icon_permission_bluetooth")
         case .siri:
             cellIcon.image = PTResourceResolver.image(named: "icon_permission_siri")
-#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
+#if SWIFT_PACKAGE
         case .custom:
             cellIcon.image = nil
 #endif

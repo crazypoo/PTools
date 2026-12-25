@@ -1,0 +1,73 @@
+{
+  "schema": "PT601-V5-Phase-A-Fixture/1",
+  "plan": "PT601-V5-001..007",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-001",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/pt601_provenance.py", "Scripts/CI/generate_pt601_v2_status.py", "Scripts/CI/attest_pt601_v2_phase_f.py", "Scripts/CI/validate_pt601_v2_phase_f.py"],
+      "behavior": "precommit parent, canonical digest and clean-checkout attestation are separate evidence roles",
+      "negative": "a stale checkout revision, tree object, digest, or protected tag is rejected",
+      "owner": "PT601 provenance boundary"
+    },
+    {
+      "id": "PT601-V5-002",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/pt601_provenance.py"],
+      "behavior": "Git-index canonical inputs include staged additions and exclude build/cache/generated artifacts with explicit file-kind records",
+      "negative": "Tests/FoundationOnlyPackage/.build and cache contents cannot change the source digest",
+      "owner": "shared canonical digest generator"
+    },
+    {
+      "id": "PT601-V5-003",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/NetWork/NetworkTypes.swift", "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift"],
+      "behavior": "request identity retains only one-way URL/body/header digests and exposes no raw credential material through Mirror or canonical logs",
+      "negative": "raw URL, token and body payload are absent from reflected identity and redacted representation",
+      "owner": "PTNetworkRequestIdentity"
+    },
+    {
+      "id": "PT601-V5-004",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v4_release_gate.py", "Data/pt601-v4-phase-f-governance.json"],
+      "behavior": "external release evidence is bound to exact HEAD SHA and records SDK, host, run, artifact, digest and capture date",
+      "negative": "status-only PASS or a mismatched SHA/artifact digest is rejected",
+      "owner": "release gate external attestation"
+    },
+    {
+      "id": "PT601-V5-005",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/FoundationOnlyPackage/Package.swift", "Tests/FoundationOnlyPackage/Tests/FoundationOnlyValidationTests/FoundationOnlyValidationTests.swift", "Scripts/CI/run_foundation_only_tests.sh"],
+      "behavior": "Foundation-only graph exercises JSON, transport, date and variant behavior with positive and negative cases",
+      "negative": "malformed JSON and oversized input fail deterministically",
+      "owner": "Foundation-only validation package"
+    },
+    {
+      "id": "PT601-V5-006",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v5_phase_a.py", "Data/pt601-v5-phase-a-fixtures.json"],
+      "behavior": "phase evidence is behavior-oriented and every row has source, behavior, negative and owner fields",
+      "negative": "missing behavior evidence or an unknown task ID fails closed",
+      "owner": "V5 phase contract validator"
+    },
+    {
+      "id": "PT601-V5-007",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["api-baseline/6.0.0/public_api.json", "api-baseline/removals_6.0.1.txt", "Data/pt601-v5-api-baseline-lock.json", "Scripts/CI/validate_pt6_api_diff_contract.py", "Scripts/CI/generate_pt601_v5_api_diff.py"],
+      "behavior": "6.0.0 public API snapshot and reviewed 6.0.1 removal manifest remain explicit inputs to the API gate",
+      "negative": "missing baseline or unreviewed removal evidence fails the static contract",
+      "owner": "public API governance"
+    }
+  ]
+}

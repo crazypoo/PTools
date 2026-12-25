@@ -113,7 +113,22 @@ final class PTNetworkPhaseDTests: XCTestCase {
         XCTAssertFalse(first.canonicalRepresentation.contains("account-a"))
         XCTAssertFalse(first.canonicalRepresentation.contains("payload"))
         XCTAssertFalse(first.canonicalRepresentation.contains("private=1"))
+        let reflected = String(reflecting: first)
+        XCTAssertFalse(reflected.contains("https://example.com"))
+        XCTAssertFalse(reflected.contains("account-a"))
+        XCTAssertFalse(reflected.contains("payload"))
+        XCTAssertEqual(first.urlDigest.count, 64)
         XCTAssertEqual(first.digest.count, 64)
+    }
+
+    func testStreamBodyIdentityIsOpaqueAndNotReplaySafe() throws {
+        var request = URLRequest(url: try XCTUnwrap(URL(string: "https://example.com/stream")))
+        request.httpBodyStream = InputStream(data: Data(repeating: 7, count: 16))
+        let identity = PTNetworkRequestIdentity(request: request)
+        XCTAssertFalse(identity.isReplaySafe)
+        XCTAssertEqual(identity.bodyDigest.count, 64)
+        XCTAssertNotEqual(identity,
+                          PTNetworkRequestIdentity(request: request))
     }
 
     func testExactAndCoreJSONBridgesRemainExplicit() throws {

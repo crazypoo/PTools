@@ -33,7 +33,7 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
     public let timeout: Duration
     public let maxPayloadBytes: Int
     public let allowedNavigationSchemes: Set<String>
-    public let legacyPromptEnabled: Bool
+    public let allowedExternalSchemes: Set<String>
     public let allowLocalAppContent: Bool
     public init(allowedMethods: Set<String> = [],
                 allowedOrigins: Set<String> = [],
@@ -41,7 +41,7 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
                 timeout: Duration = .seconds(15),
                 maxPayloadBytes: Int = 1_048_576,
                 allowedNavigationSchemes: Set<String> = ["https"],
-                legacyPromptEnabled: Bool = false,
+                allowedExternalSchemes: Set<String> = [],
                 allowLocalAppContent: Bool = false) {
         self.allowedMethods = Set(allowedMethods.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
         self.allowedOrigins = Set(allowedOrigins.compactMap(Self.normalizedOrigin))
@@ -51,35 +51,15 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
         self.timeout = timeoutValue.isFinite
             ? .seconds(min(max(timeoutValue, 0), Self.seconds(Self.maximumSupportedTimeout)))
             : .zero
-        self.maxPayloadBytes = max(1, maxPayloadBytes)
+        self.maxPayloadBytes = min(max(1, maxPayloadBytes), 64 * 1024 * 1024)
         self.allowedNavigationSchemes = Set(allowedNavigationSchemes.map { $0.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
-        self.legacyPromptEnabled = legacyPromptEnabled
+        self.allowedExternalSchemes = Set(allowedExternalSchemes.map { $0.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
         self.allowLocalAppContent = allowLocalAppContent
     }
 
     private static func seconds(_ duration: Duration) -> Double {
         Double(duration.components.seconds)
             + Double(duration.components.attoseconds) / 1_000_000_000_000_000_000
-    }
-
-    // English: Preserve the 5.x seven-argument initializer while keeping local content opt-in.
-    // Español: Conserva el inicializador de siete argumentos de 5.x y mantiene el contenido local como opt-in.
-    // 中文：保留 5.x 七参数初始化器，同时继续要求显式开启本地内容。
-    public init(allowedMethods: Set<String>,
-                allowedOrigins: Set<String>,
-                mainFrameOnly: Bool,
-                timeout: Duration,
-                maxPayloadBytes: Int,
-                allowedNavigationSchemes: Set<String>,
-                legacyPromptEnabled: Bool) {
-        self.init(allowedMethods: allowedMethods,
-                  allowedOrigins: allowedOrigins,
-                  mainFrameOnly: mainFrameOnly,
-                  timeout: timeout,
-                  maxPayloadBytes: maxPayloadBytes,
-                  allowedNavigationSchemes: allowedNavigationSchemes,
-                  legacyPromptEnabled: legacyPromptEnabled,
-                  allowLocalAppContent: false)
     }
 
     public func allows(method: PTWebMethod) -> Bool {
@@ -102,6 +82,19 @@ public struct PTWebSecurityPolicy: Sendable, Equatable {
         }
         guard let host = url.host, !host.isEmpty else { return false }
         return allows(origin: Self.origin(for: url))
+    }
+
+    /// External schemes are never opened solely because the device can handle
+    /// them.  A host must opt into the scheme and the navigation must originate
+    /// from a main-frame user gesture.
+    public func allows(externalNavigation url: URL,
+                       isMainFrame: Bool,
+                       hasUserGesture: Bool) -> Bool {
+        guard isMainFrame, hasUserGesture,
+              let scheme = url.scheme?.lowercased(),
+              allowedExternalSchemes.contains(scheme),
+              url.user == nil, url.password == nil else { return false }
+        return true
     }
 
     private static func normalizedOrigin(_ value: String) -> String? {
@@ -140,7 +133,6 @@ public enum PTWebBridgeError: Error, Sendable, Equatable {
     case unavailable
     case payloadTooLarge
     case navigationNotAllowed
-    case legacyPromptDisabled
     case executionFailed
 }
 

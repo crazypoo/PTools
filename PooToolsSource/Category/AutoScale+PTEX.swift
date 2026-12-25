@@ -46,8 +46,16 @@ public extension Double {
         guard UIDevice.current.userInterfaceIdiom == .phone else {
             return self
         }
+        return autoWidth(in: PTSceneContext.activeWindow(), inch: inch)
+    }
+
+    // English: Explicit window geometry is the preferred scene-aware overload.
+    // Español: La geometría explícita de la ventana es la sobrecarga preferida consciente de la escena.
+    // 中文：显式 Window 几何是优先使用的 Scene-aware 重载。
+    @MainActor func autoWidth(in window: UIWindow?, inch: InchWidth = .TouchIDNormalModel) -> Double {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return self }
         let base = inch.rawValue
-        let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds
+        let bounds = window?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
         let screenWidth = Double(bounds.width)
         let screenHeight = Double(bounds.height)
         // English: Keep the legacy screen-based API compatible, but never subtract one safe-area edge from the other.
@@ -62,8 +70,16 @@ public extension Double {
         guard UIDevice.current.userInterfaceIdiom == .phone else {
             return self
         }
+        return autoHeight(in: PTSceneContext.activeWindow(), inch: inch)
+    }
+
+    // English: Explicit window geometry avoids selecting another scene's display bounds.
+    // Español: La geometría explícita evita seleccionar los límites de pantalla de otra escena.
+    // 中文：显式 Window 几何避免误取其他 Scene 的屏幕尺寸。
+    @MainActor func autoHeight(in window: UIWindow?, inch: InchHeight = .TouchIDNormalModel) -> Double {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return self }
         let base = inch.rawValue
-        let bounds = PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds
+        let bounds = window?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
         let screenWidth = Double(bounds.width)
         let screenHeight = Double(bounds.height)
         // English: The old overload is retained for source compatibility; use autoHeight(in:) for view-local layout.

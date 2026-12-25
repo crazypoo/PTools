@@ -212,15 +212,26 @@ public struct PTLogFileConfiguration: Sendable {
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
         self.directoryURL = directoryURL
             ?? cachesURL.appendingPathComponent("PTools/Logs", isDirectory: true)
-        self.maximumFileSize = max(1, maximumFileSize)
-        self.maximumFileAge = max(1, maximumFileAge)
-        self.maximumFiles = max(1, maximumFiles)
-        self.retentionDays = max(0, retentionDays)
-        self.maximumTotalSize = max(1, maximumTotalSize)
-        self.bufferCapacity = max(1, bufferCapacity)
-        self.bufferSize = max(1, bufferSize)
-        self.flushInterval = max(0.1, flushInterval)
+        self.maximumFileSize = min(max(1, maximumFileSize), 1 * 1024 * 1024 * 1024)
+        self.maximumFileAge = maximumFileAge.isFinite
+            ? min(max(1, maximumFileAge), 30 * 24 * 60 * 60)
+            : 24 * 60 * 60
+        self.maximumFiles = min(max(1, maximumFiles), 10_000)
+        self.retentionDays = retentionDays.isFinite
+            ? min(max(0, retentionDays), 365 * 24 * 60 * 60)
+            : 7 * 24 * 60 * 60
+        self.maximumTotalSize = min(max(1, maximumTotalSize), 4 * 1024 * 1024 * 1024)
+        self.bufferCapacity = min(max(1, bufferCapacity), 100_000)
+        self.bufferSize = min(max(1, bufferSize), 1 * 1024 * 1024)
+        self.flushInterval = flushInterval.isFinite
+            ? min(max(0.1, flushInterval), 60)
+            : 1
     }
+}
+
+public enum PTLogFlushOutcome: Sendable, Equatable {
+    case durable
+    case incomplete
 }
 
 public protocol PTLogDestination: Sendable {

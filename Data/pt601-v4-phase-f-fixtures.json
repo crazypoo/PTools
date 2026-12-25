@@ -41,7 +41,7 @@
       "id": "PT601-V4-071",
       "status": "CODE_DONE",
       "source": ["PooToolsSource/NetWork/NetworkTypes.swift"],
-      "needles": ["private let url", "private let bodyIdentity", "public var redactedCanonicalRepresentation", "bodyDigest"],
+      "needles": ["private let url", "private let bodyDigestValue", "private let headersDigestValue", "public var urlDigest", "public var redactedCanonicalRepresentation", "bodyDigest"],
       "negative": "Raw URL/body/header identity material is private and public representations expose one-way digests only.",
       "owner": "PTNetworkRequestIdentity"
     },

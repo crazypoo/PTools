@@ -115,6 +115,49 @@
     ],
     "rule": "No FPS, latency, memory, or binary-size improvement is claimed without before/after measurements and a rollback route."
   },
+  "externalEvidence": {
+    "schema": "PT601-V5-ExternalEvidence/1",
+    "consumerMatrix": {
+      "status": "PENDING_JAX",
+      "candidateRevision": null,
+      "sdk": null,
+      "host": null,
+      "run": null,
+      "artifact": null,
+      "artifactDigest": null,
+      "capturedAt": null
+    },
+    "archive": {
+      "status": "PENDING_JAX",
+      "candidateRevision": null,
+      "sdk": null,
+      "host": null,
+      "run": null,
+      "artifact": null,
+      "artifactDigest": null,
+      "capturedAt": null
+    },
+    "runtime": {
+      "status": "PENDING_JAX",
+      "candidateRevision": null,
+      "sdk": null,
+      "host": null,
+      "run": null,
+      "artifact": null,
+      "artifactDigest": null,
+      "capturedAt": null
+    },
+    "device": {
+      "status": "PENDING_JAX",
+      "candidateRevision": null,
+      "sdk": null,
+      "host": null,
+      "run": null,
+      "artifact": null,
+      "artifactDigest": null,
+      "capturedAt": null
+    }
+  },
   "releaseGate": {
     "version": "6.0.1",
     "sourceStaticGate": "CODE_DONE",

@@ -1995,6 +1995,20 @@ class IconKit: NSObject {
 
     /// Icons
 
+    private class func renderIcon(size: CGSize, draw: () -> Void) -> UIImage {
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              size.width * size.height <= 16_777_216 else {
+            return UIImage()
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        format.scale = max(UIScreen.main.scale, 1)
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            draw()
+        }
+    }
+
     class func imageOfBorderStyleRoundedRect() -> UIImage {
         enum LocalCache {
             @MainActor static var image: UIImage!
@@ -2004,10 +2018,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 20, height: 16), false, 0)
-        IconKit.drawBorderStyleRoundedRect()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 20, height: 16)) {
+            IconKit.drawBorderStyleRoundedRect()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2022,10 +2035,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 20, height: 16), false, 0)
-        IconKit.drawBorderStyleBezel()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 20, height: 16)) {
+            IconKit.drawBorderStyleBezel()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2040,10 +2052,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 20, height: 16), false, 0)
-        IconKit.drawBorderStyleLine()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 20, height: 16)) {
+            IconKit.drawBorderStyleLine()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2058,10 +2069,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 20, height: 16), false, 0)
-        IconKit.drawBorderStyleNone()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 20, height: 16)) {
+            IconKit.drawBorderStyleNone()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2076,10 +2086,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawTextAlignmentNatural()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawTextAlignmentNatural()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2094,10 +2103,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawTextAlignmentJustified()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawTextAlignmentJustified()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2112,10 +2120,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawTextAlignmentRight()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawTextAlignmentRight()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2130,10 +2137,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawTextAlignmentCenter()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawTextAlignmentCenter()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2148,10 +2154,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawAppearanceDark()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawAppearanceDark()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2166,10 +2171,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawAppearanceMedium()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawAppearanceMedium()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2184,10 +2188,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 24, height: 24), false, 0)
-        IconKit.drawSliderHorizontal()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 24, height: 24)) {
+            IconKit.drawSliderHorizontal()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2202,10 +2205,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 24, height: 24), false, 0)
-        IconKit.drawSetSquareFill()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 24, height: 24)) {
+            IconKit.drawSetSquareFill()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2220,10 +2222,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawAppearanceLight()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawAppearanceLight()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2238,10 +2239,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 16, height: 16), false, 0)
-        IconKit.drawTextAlignmentLeft()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 16, height: 16)) {
+            IconKit.drawTextAlignmentLeft()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2256,10 +2256,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 32, height: 16), false, 0)
-        IconKit.drawColorGrid()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 32, height: 16)) {
+            IconKit.drawColorGrid()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2274,10 +2273,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 15, height: 11), false, 0)
-        IconKit.drawVerticalAlignmentTop()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 15, height: 11)) {
+            IconKit.drawVerticalAlignmentTop()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2292,10 +2290,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 15, height: 11), false, 0)
-        IconKit.drawVerticalAlignmentCenter()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 15, height: 11)) {
+            IconKit.drawVerticalAlignmentCenter()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2310,10 +2307,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 15, height: 11), false, 0)
-        IconKit.drawVerticalAlignmentBottom()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 15, height: 11)) {
+            IconKit.drawVerticalAlignmentBottom()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2328,10 +2324,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 11), false, 0)
-        IconKit.drawVerticalAlignmentFill()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 11)) {
+            IconKit.drawVerticalAlignmentFill()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2346,10 +2341,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 11), false, 0)
-        IconKit.drawHorizontalAlignmentFill()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 11)) {
+            IconKit.drawHorizontalAlignmentFill()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2364,10 +2358,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 15), false, 0)
-        IconKit.drawHorizontalAlignmentRight()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 15)) {
+            IconKit.drawHorizontalAlignmentRight()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2382,10 +2375,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 15), false, 0)
-        IconKit.drawHorizontalAlignmentTrailing()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 15)) {
+            IconKit.drawHorizontalAlignmentTrailing()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2400,10 +2392,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 15), false, 0)
-        IconKit.drawHorizontalAlignmentCenter()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 15)) {
+            IconKit.drawHorizontalAlignmentCenter()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2418,10 +2409,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 15), false, 0)
-        IconKit.drawHorizontalAlignmentLeft()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 15)) {
+            IconKit.drawHorizontalAlignmentLeft()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2436,10 +2426,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 11, height: 15), false, 0)
-        IconKit.drawHorizontalAlignmentLeading()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 11, height: 15)) {
+            IconKit.drawHorizontalAlignmentLeading()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2454,10 +2443,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawWifiExlusionMark()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawWifiExlusionMark()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2472,10 +2460,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawEyeSlashFill(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawEyeSlashFill(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2490,10 +2477,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawListBulletIndent(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawListBulletIndent(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2508,10 +2494,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawInfoCircleFill(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawInfoCircleFill(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2526,10 +2511,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawChevronUpDown(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawChevronUpDown(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2544,10 +2528,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 7, height: 9), false, 0)
-        IconKit.drawSizeArrowVertical()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 7, height: 9)) {
+            IconKit.drawSizeArrowVertical()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2562,10 +2545,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(CGSize(width: 9, height: 7), false, 0)
-        IconKit.drawSizeArrowHorizontal()
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: CGSize(width: 9, height: 7)) {
+            IconKit.drawSizeArrowHorizontal()
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2618,10 +2600,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawChevronDown(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawChevronDown(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image
@@ -2636,10 +2617,9 @@ class IconKit: NSObject {
         }
         var image: UIImage
 
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        IconKit.drawSearch(frame: CGRect(origin: .zero, size: size), resizing: resizing)
-        image = UIGraphicsGetImageFromCurrentImageContext()!
-        UIGraphicsEndImageContext()
+        image = IconKit.renderIcon(size: size) {
+            IconKit.drawSearch(frame: CGRect(origin: .zero, size: size), resizing: resizing)
+        }
 
         LocalCache.image = image.withRenderingMode(.alwaysTemplate)
         return image

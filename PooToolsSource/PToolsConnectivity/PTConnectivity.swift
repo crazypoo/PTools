@@ -107,6 +107,7 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
     private var lastRecoveryDate: Date?
     private var observers: [UUID: AsyncStream<PTConnectivitySnapshot>.Continuation] = [:]
     private var hasStarted = false
+    private var monitorGeneration: UInt64 = 0
 
 #if canImport(Network)
     private var pathMonitor: NWPathMonitor?
@@ -124,13 +125,15 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
     public func start() {
         guard !hasStarted else { return }
         hasStarted = true
+        monitorGeneration &+= 1
+        let generation = monitorGeneration
 
 #if canImport(Network)
         let monitor = NWPathMonitor()
         let queue = DispatchQueue(label: "com.pootools.connectivity", qos: .utility)
         monitor.pathUpdateHandler = { [weak self] path in
             let snapshot = Self.snapshot(from: path)
-            Task { await self?.publish(snapshot) }
+            Task { await self?.publish(snapshot, generation: generation) }
         }
         monitor.start(queue: queue)
         pathMonitor = monitor
@@ -139,6 +142,7 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
     }
 
     public func stop() {
+        monitorGeneration &+= 1
 #if canImport(Network)
         pathMonitor?.cancel()
         pathMonitor = nil
@@ -173,17 +177,13 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
 
     private func removeObserver(_ id: UUID) {
         observers[id] = nil
-#if canImport(Network)
         if observers.isEmpty {
-            pathMonitor?.cancel()
-            pathMonitor = nil
-            monitorQueue = nil
-            hasStarted = false
+            stop()
         }
-#endif
     }
 
-    private func publish(_ newSnapshot: PTConnectivitySnapshot) {
+    private func publish(_ newSnapshot: PTConnectivitySnapshot, generation: UInt64) {
+        guard hasStarted, generation == monitorGeneration else { return }
         let oldStatus = snapshot.status
         if oldStatus != newSnapshot.status {
             transitionCount &+= 1

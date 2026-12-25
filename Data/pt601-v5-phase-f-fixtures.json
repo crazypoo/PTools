@@ -1,0 +1,113 @@
+{
+  "schema": "PT601-V5-Phase-F-Fixture/1",
+  "plan": "PT601-V5-060..069",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-060",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsCore/PTCoreValueTypes.swift", "PooToolsSource/PToolsModelCore/PTModelTypes.swift", "Tests/PToolsModelTests/PTModelCoreTests.swift"],
+      "needles": ["public struct PTBaseStructModel<T>", "public struct PTDefaultValueProvider<Value: Sendable>", "PTDefaultValueProvider<Int>"],
+      "forbidden": ["PTLegacyStructModel", "PTLegacyDefaultValueProviding"],
+      "behaviorTest": "STATIC_TYPED_MODEL_DEFAULT_PROVIDER_CONTRACT",
+      "negative": "old erased model and legacy default-provider declarations are absent while typed Codable/default-provider paths remain",
+      "owner": "PTModel typed boundary owner"
+    },
+    {
+      "id": "PT601-V5-061",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsWebCore/PTWebCore.swift", "PooToolsSource/PToolsWebBridge/PTWebBridge.swift"],
+      "needles": ["WKScriptMessageHandlerWithReply", "public struct PTWebSecurityPolicy"],
+      "forbidden": ["legacyPromptEnabled", "handleLegacyPrompt", "legacyPromptDisabled"],
+      "behaviorTest": "STATIC_WEBBRIDGE_REPLY_ONLY_CONTRACT",
+      "negative": "legacy prompt entry points cannot bypass the reply handler's origin, frame, payload and generation checks",
+      "owner": "PTWebBridge canonical reply owner"
+    },
+    {
+      "id": "PT601-V5-062",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/Bundle+PTEX.swift", "PooToolsSource/PermissionCore/PTPermission.swift", "PooToolsSource/PermissionCore/PTPermissionText.swift", "PooToolsSource/PermissionCore/PTPermissionCell.swift", "PooToolsSource/PermissionCore/PTPermissionViewController.swift", "PooToolsSource/Core/PTLayerExports.swift", "Package.swift"],
+      "needles": ["Bundle.module", "PLATFORM_REQUIRED", "import PToolsPermissionCore", "#if SWIFT_PACKAGE", ".process(\"Resource\")"],
+      "forbidden": ["#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)"],
+      "behaviorTest": "STATIC_SWIFTPM_RESOURCE_PERMISSION_OWNER_CONTRACT",
+      "negative": "SwiftPM resources use Bundle.module, the framework fallback is explicitly platform-required, and PermissionCore has no duplicate direct-source implementation branch",
+      "owner": "SwiftPM resource and permission ownership owner"
+    },
+    {
+      "id": "PT601-V5-063",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Core/PTLayerExports.swift", "Data/pt601-v5-phase-f-dependency-registry.json", "Package.swift"],
+      "needles": ["#if SWIFT_PACKAGE", "PToolsCore", "SwiftPM-only", "confirmedUnusedEdgesRemoved"],
+      "behaviorTest": "STATIC_ACTIVE_IMPORT_BRIDGE_REGISTRY_CONTRACT",
+      "negative": "only manifest-backed SwiftPM module exports remain in the canonical layer bridge; platform availability checks are not treated as legacy Pods",
+      "owner": "active import bridge classification owner"
+    },
+    {
+      "id": "PT601-V5-064",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v5-phase-f-continuation-registry.json", "PooToolsSource/PToolsForm/PTForm.swift", "PooToolsSource/PToolsWebBridge/PTWebBridge.swift", "PooToolsSource/PToolsBluetooth/PTBluetooth.swift", "PooToolsSource/Category/PTVideoThumbnailService.swift"],
+      "needles": ["terminalPaths", "withCheckedThrowingContinuation", "Task.detached", "@unchecked Sendable"],
+      "behaviorTest": "STATIC_CONTINUATION_OWNER_INVENTORY_CONTRACT",
+      "negative": "each reviewed owner records completion, cancellation and stale-callback terminal paths; unreviewed owners remain pending instead of being called clean",
+      "owner": "continuation and detached-task owner registry"
+    },
+    {
+      "id": "PT601-V5-065",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["report/current/public_api.json", "Scripts/public_api_classification.json", "api-baseline/removals_6.0.1.txt", "Scripts/CI/generate_pt601_v5_api_diff.py"],
+      "needles": ["declarations", "PTLegacyStructModel", "PT601-V5-API-Diff/1", "approvedRemovals"],
+      "behaviorTest": "STATIC_PUBLIC_API_BOUNDARY_AUDIT_CONTRACT",
+      "negative": "an API removal must be present in the reviewed manifest or the comparison fails; aliases are not silently accepted as canonical",
+      "owner": "public API frozen-baseline owner"
+    },
+    {
+      "id": "PT601-V5-066",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Package.swift", "Podfile", "Podfile.lock", "Data/pt601-v5-phase-f-dependency-registry.json"],
+      "needles": ["SnapKit", "PhoneNumberKit", "IQKeyboardManager", "local Swift Package reference", "Podfile.lock"],
+      "behaviorTest": "STATIC_SWIFTPM_CONSUMER_GRAPH_CONTRACT",
+      "negative": "SnapKit remains available, optional roots are not forced into PTools targets, and the Demo lockfile is not deleted to manufacture a green graph",
+      "owner": "SwiftPM product and Demo dependency graph owner"
+    },
+    {
+      "id": "PT601-V5-067",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v5-phase-f-inventory.json", "Scripts/CI/validate_pt601_v5_phase_f.py"],
+      "needles": ["expectedSwiftDirectoryCount", "214", "PENDING_DEVICE", "rglob"],
+      "behaviorTest": "STATIC_FULL_SOURCE_DIRECTORY_INVENTORY_CONTRACT",
+      "negative": "a directory with no V5 diff is not automatically considered runtime-clean; it remains in the inventory and device hand-off",
+      "owner": "214-directory source owner inventory"
+    },
+    {
+      "id": "PT601-V5-068",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v5-phase-f-measurements.json"],
+      "needles": ["p50", "p95", "VoiceOver", "DynamicType", "PENDING_JAX"],
+      "behaviorTest": "STATIC_PERFORMANCE_ACCESSIBILITY_MEASUREMENT_CONTRACT",
+      "negative": "no performance or accessibility pass is claimed without identical hardware/SDK/fixture measurements and visual VoiceOver/RTL/Dynamic Type evidence",
+      "owner": "performance and accessibility measurement owner"
+    },
+    {
+      "id": "PT601-V5-069",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v5_release_gate.py", "Data/pt601-v5-release-governance.json", "Data/pt601-v5-phase-f-fixtures.json"],
+      "needles": ["PENDING_JAX", "JAX_DECIDES", "validate_pt601_v5_phase_f.py"],
+      "behaviorTest": "STATIC_V5_RELEASE_HANDOFF_CONTRACT",
+      "negative": "the final gate fails closed for dirty or externally unproven release state and never creates, moves or approves a Git tag",
+      "owner": "PT601 V5 release hand-off owner"
+    }
+  ]
+}

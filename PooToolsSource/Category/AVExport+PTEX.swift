@@ -91,7 +91,8 @@ public extension PTPOP where Base: AVAssetExportSession {
                 
                 // 导出完成后的回调处理
                 if exportSession.status == .completed {
-                    handler(exportSession, duration, FileManager.pt.fileOrDirectorySize(path: outputPath), outputPath)
+                    let formattedSize = (try? await FileManager.pt.fileOrDirectorySizeAsync(path: outputPath)) ?? "0MB"
+                    handler(exportSession, duration, formattedSize, outputPath)
                 } else {
                     handler(exportSession, duration, "", "")
                 }

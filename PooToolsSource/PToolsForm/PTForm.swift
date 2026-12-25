@@ -76,8 +76,15 @@ public struct PTFormValidationIssue: Codable, Hashable, Sendable {
 
 public struct PTFormValidationResult: Codable, Hashable, Sendable {
     public let issues: [PTFormValidationIssue]
-    public var isValid: Bool { issues.isEmpty }
-    public init(issues: [PTFormValidationIssue] = []) { self.issues = issues }
+    /// A cancelled or superseded validation is never considered valid.
+    public let isStale: Bool
+    public var isValid: Bool { issues.isEmpty && !isStale }
+    public init(issues: [PTFormValidationIssue] = [], isStale: Bool = false) {
+        self.issues = issues
+        self.isStale = isStale
+    }
+
+    public static var invalidated: Self { .init(isStale: true) }
 }
 
 public struct PTFormDependency: Codable, Hashable, Sendable {
@@ -276,6 +283,8 @@ public enum PTFormError: Error, Sendable, Equatable {
     case missingSection(String)
     case invalid(PTFormValidationResult)
     case cancelled
+    case validationInvalidated
+    case submissionInProgress
     case duplicateField(PTFormFieldID)
     case duplicateSection(String)
 }
@@ -288,6 +297,7 @@ public actor PTFormEngine {
     private var sectionVisibilityOverrides: [String: Bool] = [:]
     private var generations: [PTFormFieldID: UInt64] = [:]
     private var validationTasks: [PTFormFieldID: Task<PTFormValidationResult, Never>] = [:]
+    private var validationOperationIDs: [PTFormFieldID: UUID] = [:]
     private let crossValidators: [PTFormCrossValidator]
     private let messageProvider: PTFormValidationMessageProvider
     public let configuration: PTFormConfiguration
@@ -351,6 +361,7 @@ public actor PTFormEngine {
         generations[id, default: 0] &+= 1
         validationTasks[id]?.cancel()
         validationTasks[id] = nil
+        validationOperationIDs[id] = nil
     }
 
     public func value(for id: PTFormFieldID) -> PTFormValue? { fields[id]?.value }
@@ -362,6 +373,7 @@ public actor PTFormEngine {
         generations[field.id, default: 0] &+= 1
         validationTasks[field.id]?.cancel()
         validationTasks[field.id] = nil
+        validationOperationIDs[field.id] = nil
     }
 
     public func setFieldEnabled(_ enabled: Bool, for id: PTFormFieldID) throws {
@@ -435,6 +447,7 @@ public actor PTFormEngine {
         generations.removeValue(forKey: id)
         validationTasks[id]?.cancel()
         validationTasks.removeValue(forKey: id)
+        validationOperationIDs.removeValue(forKey: id)
         for index in sections.indices {
             sections[index].fieldIDs.removeAll { $0 == id }
         }
@@ -563,6 +576,7 @@ public actor PTFormEngine {
         revision &+= 1
         validationTasks.values.forEach { $0.cancel() }
         validationTasks.removeAll()
+        validationOperationIDs.removeAll()
     }
 
     public func reset(field id: PTFormFieldID) throws {
@@ -586,33 +600,52 @@ public actor PTFormEngine {
     private func validateFieldImplementation(_ id: PTFormFieldID,
                                              debounce: Duration?) async -> PTFormValidationResult {
         validationTasks[id]?.cancel()
+        guard let field = fields[id] else { return .invalidated }
         let generation = generations[id, default: 0]
         let capturedRevision = revision
         let delay = debounce ?? configuration.validationPolicy.debounce
-        let task = Task { [weak self] in
-            do { try await Task.sleep(for: delay) } catch { return PTFormValidationResult() }
-            guard let self else { return PTFormValidationResult() }
-            return await self.performValidation(id, generation: generation, revision: capturedRevision)
+        let operationID = UUID()
+        validationOperationIDs[id] = operationID
+        let task = Task { [weak self] () -> PTFormValidationResult in
+            do { try await Task.sleep(for: delay) }
+            catch { return .invalidated }
+            guard !Task.isCancelled, let self else { return .invalidated }
+            return await self.performValidation(field,
+                                                generation: generation,
+                                                revision: capturedRevision)
         }
         validationTasks[id] = task
         let result = await task.value
-        if generations[id, default: 0] == generation { validationTasks[id] = nil }
+        guard validationOperationIDs[id] == operationID,
+              generations[id, default: 0] == generation,
+              revision == capturedRevision else {
+            return .invalidated
+        }
+        validationTasks[id] = nil
+        validationOperationIDs[id] = nil
         return result
     }
 
     public func validateAll() async -> PTFormValidationResult {
-        let current = makeSnapshot().fields
+        let snapshot = makeSnapshot()
+        let current = snapshot.fields
+        let snapshotValues = current.reduce(into: [PTFormFieldID: PTFormValue]()) { result, field in
+            result[field.id] = field.value
+        }
         var issues: [PTFormValidationIssue] = []
         for field in current {
-            issues.append(contentsOf: await performValidation(field.id,
-                                                              generation: generations[field.id, default: 0],
-                                                              revision: revision).issues)
+            let result = await performValidation(field,
+                                                 generation: generations[field.id, default: 0],
+                                                 revision: snapshot.revision)
+            guard !result.isStale else { return .invalidated }
+            issues.append(contentsOf: result.issues)
         }
-        let context = PTFormValidationContext(values: fields.mapValues(\.value), revision: revision)
+        let context = PTFormValidationContext(values: snapshotValues, revision: snapshot.revision)
         for validator in crossValidators {
-            guard !Task.isCancelled else { return PTFormValidationResult(issues: issues) }
+            guard !Task.isCancelled, revision == snapshot.revision else { return .invalidated }
             issues.append(contentsOf: await validator.validate(context))
         }
+        guard !Task.isCancelled, revision == snapshot.revision else { return .invalidated }
         return PTFormValidationResult(issues: issues)
     }
 
@@ -622,15 +655,32 @@ public actor PTFormEngine {
         }
         let ids = Set(section.fields.map(\.id))
         let result = await validateAll()
+        guard !result.isStale else { return .invalidated }
         return PTFormValidationResult(issues: result.issues.filter { ids.contains($0.fieldID) })
     }
 
     public func submit(_ operation: @escaping @Sendable ([PTFormFieldID: PTFormValue]) async throws -> Void) async throws {
-        let result = await validateAll()
-        guard result.isValid else { submission = .failed("Validation failed"); throw PTFormError.invalid(result) }
+        guard submission != .submitting else { throw PTFormError.submissionInProgress }
+        let snapshot = makeSnapshot()
+        let values = snapshot.fields.reduce(into: [PTFormFieldID: PTFormValue]()) { result, field in
+            result[field.id] = field.value
+        }
         submission = .submitting
+        let result = await validateSnapshot(snapshot, values: values)
+        guard !result.isStale else {
+            submission = .failed("Validation invalidated")
+            throw Task.isCancelled ? PTFormError.cancelled : PTFormError.validationInvalidated
+        }
+        guard result.isValid else {
+            submission = .failed("Validation failed")
+            throw PTFormError.invalid(result)
+        }
+        guard revision == snapshot.revision else {
+            submission = .failed("Validation invalidated")
+            throw PTFormError.validationInvalidated
+        }
         do {
-            try await operation(fields.reduce(into: [:]) { $0[$1.key] = $1.value.value })
+            try await operation(values)
             submission = .succeeded
         } catch is CancellationError {
             submission = .failed("Cancelled"); throw PTFormError.cancelled
@@ -639,18 +689,41 @@ public actor PTFormEngine {
         }
     }
 
-    private func performValidation(_ id: PTFormFieldID,
+    private func validateSnapshot(_ snapshot: PTFormSnapshot,
+                                  values: [PTFormFieldID: PTFormValue]) async -> PTFormValidationResult {
+        var issues: [PTFormValidationIssue] = []
+        for field in snapshot.fields {
+            let result = await performValidation(field,
+                                                 generation: generations[field.id, default: 0],
+                                                 revision: snapshot.revision)
+            guard !result.isStale else { return .invalidated }
+            issues.append(contentsOf: result.issues)
+        }
+        let context = PTFormValidationContext(values: values, revision: snapshot.revision)
+        for validator in crossValidators {
+            guard !Task.isCancelled, revision == snapshot.revision else { return .invalidated }
+            issues.append(contentsOf: await validator.validate(context))
+        }
+        guard !Task.isCancelled, revision == snapshot.revision else { return .invalidated }
+        return PTFormValidationResult(issues: issues)
+    }
+
+    private func performValidation(_ field: PTFormField,
                                    generation: UInt64,
                                    revision: UInt64) async -> PTFormValidationResult {
-        guard let field = fields[id],
-              generations[id, default: 0] == generation,
-              self.revision == revision else { return PTFormValidationResult() }
+        let id = field.id
+        guard generations[id, default: 0] == generation,
+              self.revision == revision else { return .invalidated }
         var issues = Self.validate(field, messageProvider: messageProvider)
         for validator in field.validators {
             guard generations[id, default: 0] == generation,
-                  self.revision == revision else { return PTFormValidationResult() }
+                  self.revision == revision,
+                  !Task.isCancelled else { return .invalidated }
             if let message = await validator.validate(field.value) { issues.append(.init(fieldID: id, message: message)) }
         }
+        guard generations[id, default: 0] == generation,
+              self.revision == revision,
+              !Task.isCancelled else { return .invalidated }
         return PTFormValidationResult(issues: issues)
     }
 

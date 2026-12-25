@@ -259,9 +259,19 @@ public actor PTStorage {
     private let backend: any PTStorageBackend
     public let namespace: PTStorageNamespace
     private var observers: [String: [UUID: AsyncStream<Data?>.Continuation]] = [:]
-    private var mutationVersion: UInt64 = 0
+    // Per-key revisions keep an unrelated write from suppressing a key's
+    // initial snapshot. Mutation tickets also keep notifications ordered when
+    // the backend suspends and the actor is re-entered by another write.
+    private var keyRevisions: [String: UInt64] = [:]
+    private var nextMutationTicket: [String: UInt64] = [:]
+    private var nextTicketToPublish: [String: UInt64] = [:]
+    private var mutationTurnWaiters: [String: [UInt64: [CheckedContinuation<Void, Never>]]] = [:]
+    private var activeOperations = 0
     private var migrationInFlight = false
+    private var migrationRequested = false
     private var migrationWaiters: [CheckedContinuation<Void, Never>] = []
+    private var migrationDrainWaiters: [CheckedContinuation<Void, Never>] = []
+    private var migrationSlotWaiters: [CheckedContinuation<Void, Never>] = []
 
     public init(namespace: PTStorageNamespace,
                 backend: any PTStorageBackend = PTMemoryStorage()) {
@@ -294,52 +304,84 @@ public actor PTStorage {
     }
 
     public func data(for key: String) async throws -> Data? {
-        await waitForMigrationIfNeeded()
+        await beginOperation()
+        defer { endOperation() }
         return try await backend.data(for: namespace.scopedKey(key))
     }
 
     public func set(_ data: Data, for key: String) async throws {
-        await waitForMigrationIfNeeded()
-        try await backend.set(data, for: namespace.scopedKey(key))
-        mutationVersion &+= 1
-        notify(key: key, value: data)
+        await beginOperation()
+        let ticket = reserveMutation(for: key)
+        do {
+            try await backend.set(data, for: namespace.scopedKey(key))
+            await waitForMutationTurn(key: key, ticket: ticket)
+            keyRevisions[key, default: 0] &+= 1
+            notify(key: key, value: data)
+            finishMutationTurn(key: key, ticket: ticket)
+            endOperation()
+        } catch {
+            // A failed backend call must still release its ticket so a later
+            // same-key mutation cannot remain suspended forever.
+            await waitForMutationTurn(key: key, ticket: ticket)
+            finishMutationTurn(key: key, ticket: ticket)
+            endOperation()
+            throw error
+        }
     }
 
     public func remove(for key: String) async throws {
-        await waitForMigrationIfNeeded()
-        try await backend.removeValue(for: namespace.scopedKey(key))
-        mutationVersion &+= 1
-        notify(key: key, value: nil)
+        await beginOperation()
+        let ticket = reserveMutation(for: key)
+        do {
+            try await backend.removeValue(for: namespace.scopedKey(key))
+            await waitForMutationTurn(key: key, ticket: ticket)
+            keyRevisions[key, default: 0] &+= 1
+            notify(key: key, value: nil)
+            finishMutationTurn(key: key, ticket: ticket)
+            endOperation()
+        } catch {
+            await waitForMutationTurn(key: key, ticket: ticket)
+            finishMutationTurn(key: key, ticket: ticket)
+            endOperation()
+            throw error
+        }
     }
 
     public func values(for key: String) async throws -> AsyncStream<Data?> {
-        await waitForMigrationIfNeeded()
+        await beginOperation()
         let id = UUID()
         var streamContinuation: AsyncStream<Data?>.Continuation?
         let stream = AsyncStream<Data?> { continuation in
             streamContinuation = continuation
         }
-        guard let streamContinuation else { return stream }
+        guard let streamContinuation else {
+            endOperation()
+            return stream
+        }
         observers[key, default: [:]][id] = streamContinuation
         streamContinuation.onTermination = { @Sendable [weak self] _ in
             Task { await self?.removeObserver(id, for: key) }
         }
-        let versionBeforeRead = mutationVersion
+        let revisionBeforeRead = keyRevisions[key, default: 0]
         do {
             let current = try await backend.data(for: namespace.scopedKey(key))
-            if versionBeforeRead == mutationVersion {
+            if revisionBeforeRead == keyRevisions[key, default: 0] {
                 streamContinuation.yield(current)
             }
+            endOperation()
             return stream
         } catch {
             removeObserver(id, for: key)
+            endOperation()
             throw error
         }
     }
 
     public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {
-        await waitForMigrationIfNeeded()
+        await acquireMigrationSlot()
+        await waitForOperationsToDrain()
         migrationInFlight = true
+        migrationRequested = false
         defer { finishMigration() }
 
         let storedVersion: Int?
@@ -411,8 +453,8 @@ public actor PTStorage {
                 let suffix = rollbackErrors.isEmpty ? "" : "; rollback=\(rollbackErrors.joined(separator: ", "))"
                 throw PTStorageError.migrationFailed("\(migration.identifier): \(error)\(suffix)")
             }
-            mutationVersion &+= 1
             for key in changedKeys.snapshot() {
+                keyRevisions[key, default: 0] &+= 1
                 do {
                     let value = try await backend.data(for: namespace.scopedKey(key))
                     notify(key: key, value: value)
@@ -427,18 +469,78 @@ public actor PTStorage {
         return version
     }
 
-    private func waitForMigrationIfNeeded() async {
-        guard migrationInFlight else { return }
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            migrationWaiters.append(continuation)
+    private func beginOperation() async {
+        while migrationInFlight || migrationRequested {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                migrationWaiters.append(continuation)
+            }
         }
+        activeOperations += 1
+    }
+
+    private func endOperation() {
+        activeOperations = max(0, activeOperations - 1)
+        guard activeOperations == 0 else { return }
+        let waiters = migrationDrainWaiters
+        migrationDrainWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
+    }
+
+    private func waitForOperationsToDrain() async {
+        guard activeOperations > 0 else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            migrationDrainWaiters.append(continuation)
+        }
+    }
+
+    private func reserveMutation(for key: String) -> UInt64 {
+        let ticket = nextMutationTicket[key, default: 0] &+ 1
+        nextMutationTicket[key] = ticket
+        if nextTicketToPublish[key] == nil {
+            nextTicketToPublish[key] = 1
+        }
+        return ticket
+    }
+
+    private func waitForMutationTurn(key: String, ticket: UInt64) async {
+        guard nextTicketToPublish[key, default: 1] != ticket else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            var waiters = mutationTurnWaiters[key, default: [:]]
+            waiters[ticket, default: []].append(continuation)
+            mutationTurnWaiters[key] = waiters
+        }
+    }
+
+    private func finishMutationTurn(key: String, ticket: UInt64) {
+        guard nextTicketToPublish[key, default: 1] == ticket else { return }
+        let next = ticket &+ 1
+        nextTicketToPublish[key] = next
+        let waiters = mutationTurnWaiters[key]?[next] ?? []
+        mutationTurnWaiters[key]?[next] = nil
+        if mutationTurnWaiters[key]?.isEmpty == true {
+            mutationTurnWaiters[key] = nil
+        }
+        waiters.forEach { $0.resume() }
+    }
+
+    private func acquireMigrationSlot() async {
+        while migrationInFlight || migrationRequested {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                migrationSlotWaiters.append(continuation)
+            }
+        }
+        migrationRequested = true
     }
 
     private func finishMigration() {
         migrationInFlight = false
+        migrationRequested = false
         let waiters = migrationWaiters
         migrationWaiters.removeAll(keepingCapacity: true)
         waiters.forEach { $0.resume() }
+        let slotWaiters = migrationSlotWaiters
+        migrationSlotWaiters.removeAll(keepingCapacity: true)
+        slotWaiters.forEach { $0.resume() }
     }
 
     private func notify(key: String, value: Data?) {

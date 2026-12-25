@@ -9,7 +9,6 @@
 
 import AVFoundation
 import UIKit
-import os
 
 // English: A value request lets media adapters share thumbnail policy without transporting AVAsset instances.
 // Español: Una solicitud de valor permite compartir la política de miniaturas sin transportar instancias AVAsset.
@@ -157,46 +156,6 @@ public enum PTVideoThumbnailService {
         } catch {
             return nil
         }
-    }
-
-    /// Preserves the legacy synchronous seconds-based API for compatibility.
-    /// Conserva la API síncrona heredada basada en segundos para mantener la compatibilidad.
-    /// 保留旧的按秒同步 API 以维持兼容性。
-    public static func image(for url: URL,
-                             at seconds: Double = 1,
-                             preferredTimescale: CMTimeScale = 10,
-                             maximumSize: CGSize? = nil,
-                             appliesPreferredTrackTransform: Bool = true) -> UIImage? {
-        guard seconds.isFinite, seconds >= 0 else { return nil }
-
-        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
-        generator.appliesPreferredTrackTransform = appliesPreferredTrackTransform
-        if let maximumSize,
-           maximumSize.width.isFinite,
-           maximumSize.height.isFinite,
-           maximumSize.width > 0,
-           maximumSize.height > 0 {
-            generator.maximumSize = maximumSize
-        }
-
-        let safeTimescale = preferredTimescale > 0 ? preferredTimescale : 600
-        let time = CMTime(seconds: seconds, preferredTimescale: safeTimescale)
-        let imageStorage = OSAllocatedUnfairLock<UIImage?>(initialState: nil)
-        let semaphore = DispatchSemaphore(value: 0)
-
-        generator.generateCGImageAsynchronously(for: time) { image, _, _ in
-            if let image {
-                imageStorage.withLock { $0 = UIImage(cgImage: image) }
-            }
-            semaphore.signal()
-        }
-
-        guard semaphore.wait(timeout: .now() + 15) == .success else {
-            generator.cancelAllCGImageGeneration()
-            return nil
-        }
-
-        return imageStorage.withLock { $0 }
     }
 
     /// Preserves the legacy callback API, which returns the first frame.

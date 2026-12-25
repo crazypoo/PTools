@@ -1,0 +1,16 @@
+{
+  "schema": "PT601-V5-Release-Governance/1",
+  "version": "6.0.1",
+  "tagPolicy": "JAX_DECIDES",
+  "sourceStatic": "PENDING_STATIC_GATE",
+  "externalEvidence": {
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "notes": [
+    "This file does not self-attest consumer builds, Archive, runtime or device evidence.",
+    "The 6.0.0 tag remains immutable and no tag is created by the validator."
+  ]
+}

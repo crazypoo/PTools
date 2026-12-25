@@ -53,6 +53,10 @@ public actor PTTransferFileDownloadService {
     }
 
     private var activeDownloads: [DownloadKey: ActiveDownload] = [:]
+    // A destination may be shared only by identical requests that join the
+    // same active task. Different source/header scopes must fail before they
+    // can touch the common .part/.meta pair.
+    private var destinationLeases: [String: DownloadKey] = [:]
     private let concurrencyLimiter = PTTransferConcurrencyLimiter()
 
     public init() {}
@@ -107,6 +111,11 @@ public actor PTTransferFileDownloadService {
             activeDownloads[key] = active
             task = active.task
         } else {
+            let destinationKey = destinationURL.standardizedFileURL.path
+            if let existing = destinationLeases[destinationKey], existing != key {
+                throw PTTransferError.destinationUnavailable
+            }
+            destinationLeases[destinationKey] = key
             let request = PTTransferRequest(source: .download(sourceURL),
                                             destination: destinationURL,
                                             checksum: checksum,
@@ -161,6 +170,10 @@ public actor PTTransferFileDownloadService {
         if active.subscribers.isEmpty {
             active.task.cancel()
             activeDownloads[key] = nil
+            let destinationKey = key.destination.standardizedFileURL.path
+            if destinationLeases[destinationKey] == key {
+                destinationLeases[destinationKey] = nil
+            }
         } else {
             activeDownloads[key] = active
         }
@@ -240,7 +253,11 @@ public actor PTTransferFileDownloadService {
         let metadataURL = temporaryURL.appendingPathExtension("meta")
         let ownerMetadata = ResumeMetadata(source: sourceURL.absoluteString,
                                            destination: destination.standardizedFileURL.path,
+                                           ownerDigest: ownerDigest(source: sourceURL,
+                                                                    destination: destination,
+                                                                    headers: request.headers),
                                            etag: nil)
+        var storedResumeMetadata: ResumeMetadata?
         if request.allowsResume,
            fileManager.fileExists(atPath: temporaryURL.path) {
             let matchesOwner: Bool = {
@@ -248,12 +265,16 @@ public actor PTTransferFileDownloadService {
                       let metadata = try? JSONDecoder().decode(ResumeMetadata.self, from: data) else {
                     return false
                 }
-                return metadata.source == ownerMetadata.source && metadata.destination == ownerMetadata.destination
+                storedResumeMetadata = metadata
+                return metadata.source == ownerMetadata.source &&
+                    metadata.destination == ownerMetadata.destination &&
+                    metadata.ownerDigest == ownerMetadata.ownerDigest
             }()
             if !matchesOwner {
                 // Never append an unowned .part file to a new URL or account.
                 try? fileManager.removeItem(at: temporaryURL)
                 try? fileManager.removeItem(at: metadataURL)
+                storedResumeMetadata = nil
             }
         }
 
@@ -287,9 +308,7 @@ public actor PTTransferFileDownloadService {
         }
         if existingBytes > 0 {
             urlRequest.setValue("bytes=\(existingBytes)-", forHTTPHeaderField: "Range")
-            if let data = try? Data(contentsOf: metadataURL),
-               let metadata = try? JSONDecoder().decode(ResumeMetadata.self, from: data),
-               let etag = metadata.etag,
+            if let etag = storedResumeMetadata?.etag,
                !etag.isEmpty {
                 urlRequest.setValue(etag, forHTTPHeaderField: "If-Range")
             }
@@ -307,13 +326,38 @@ public actor PTTransferFileDownloadService {
         let session = URLSession(configuration: sessionConfiguration)
         defer { session.invalidateAndCancel() }
         let (bytes, response) = try await session.bytes(for: urlRequest)
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200..<300).contains(httpResponse.statusCode) else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw HTTPStatusError(statusCode: 0)
+        }
+        if httpResponse.statusCode == 416, existingBytes > 0 {
+            try? fileManager.removeItem(at: temporaryURL)
+            try? fileManager.removeItem(at: metadataURL)
+            throw PTTransferError.invalidResumeData
+        }
+        guard (200..<300).contains(httpResponse.statusCode) else {
             let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
             throw HTTPStatusError(statusCode: statusCode)
         }
 
-        let shouldAppend = request.allowsResume && existingBytes > 0 && httpResponse.statusCode == 206
+        let shouldAppend: Bool
+        if existingBytes > 0, httpResponse.statusCode == 206 {
+            guard Self.partialResponseIsCompatible(httpResponse,
+                                                   existingBytes: existingBytes,
+                                                   previousETag: storedResumeMetadata?.etag) else {
+                try? fileManager.removeItem(at: temporaryURL)
+                try? fileManager.removeItem(at: metadataURL)
+                throw PTTransferError.invalidResumeData
+            }
+            shouldAppend = true
+        } else if existingBytes > 0, httpResponse.statusCode == 200 {
+            shouldAppend = false
+        } else if existingBytes == 0, httpResponse.statusCode == 200 {
+            shouldAppend = false
+        } else {
+            try? fileManager.removeItem(at: temporaryURL)
+            try? fileManager.removeItem(at: metadataURL)
+            throw PTTransferError.invalidResumeData
+        }
         if existingBytes > 0 && !shouldAppend {
             existingBytes = 0
             try fileManager.removeItem(at: temporaryURL)
@@ -327,6 +371,7 @@ public actor PTTransferFileDownloadService {
         if request.allowsResume {
             try? writeResumeMetadata(ResumeMetadata(source: ownerMetadata.source,
                                                      destination: ownerMetadata.destination,
+                                                     ownerDigest: ownerMetadata.ownerDigest,
                                                      etag: httpResponse.value(forHTTPHeaderField: "ETag")),
                                      to: metadataURL)
         }
@@ -373,6 +418,17 @@ public actor PTTransferFileDownloadService {
         try fileHandle.close()
         isClosed = true
 
+        if shouldAppend {
+            let total = httpResponse.value(forHTTPHeaderField: "Content-Range")?
+                .split(separator: "/", maxSplits: 1)
+                .last
+                .flatMap { Int64($0) }
+            guard let total, receivedBytes == total else {
+                try? fileManager.removeItem(at: temporaryURL)
+                try? fileManager.removeItem(at: metadataURL)
+                throw PTTransferError.invalidResumeData
+            }
+        }
         guard receivedBytes > 0 else { throw URLError(.zeroByteResource) }
         if let checksum = request.checksum, !checksum.isEmpty {
             guard try streamingChecksum(for: temporaryURL).caseInsensitiveCompare(checksum) == .orderedSame else {
@@ -431,7 +487,55 @@ public actor PTTransferFileDownloadService {
     private struct ResumeMetadata: Codable, Sendable {
         let source: String
         let destination: String
+        let ownerDigest: String
         let etag: String?
+    }
+
+    private static func ownerDigest(source: URL,
+                                    destination: URL,
+                                    headers: [String: String]) -> String {
+        let excluded = Set(["range", "if-range", "date", "x-request-nonce"])
+        let headerMaterial = headers
+            .filter { !excluded.contains($0.key.lowercased()) }
+            .map { "\($0.key.lowercased())=\($0.value)" }
+            .sorted()
+            .joined(separator: "\n")
+        let material = [source.absoluteString, destination.standardizedFileURL.path, headerMaterial]
+            .joined(separator: "\0")
+#if canImport(CryptoKit)
+        return SHA256.hash(data: Data(material.utf8)).map { String(format: "%02x", $0) }.joined()
+#else
+        var hash: UInt64 = 14695981039346656037
+        for byte in material.utf8 {
+            hash ^= UInt64(byte)
+            hash &*= 1099511628211
+        }
+        return String(format: "%016llx", hash)
+#endif
+    }
+
+    private static func partialResponseIsCompatible(_ response: HTTPURLResponse,
+                                                    existingBytes: Int64,
+                                                    previousETag: String?) -> Bool {
+        guard let previousETag, !previousETag.isEmpty,
+              let contentRange = response.value(forHTTPHeaderField: "Content-Range") else { return false }
+        let parts = contentRange.split(separator: "/", maxSplits: 1).map(String.init)
+        guard parts.count == 2, parts[0].hasPrefix("bytes ") else { return false }
+        let range = parts[0].dropFirst("bytes ".count).split(separator: "-", maxSplits: 1).map(String.init)
+        guard range.count == 2,
+              let start = Int64(range[0]),
+              let end = Int64(range[1]),
+              let total = Int64(parts[1]),
+              start == existingBytes,
+              end >= start,
+              total > end,
+              end + 1 == total,
+              response.expectedContentLength < 0 || response.expectedContentLength == end - start + 1,
+              let responseETag = response.value(forHTTPHeaderField: "ETag"),
+              responseETag == previousETag else {
+            return false
+        }
+        return true
     }
 
     private static func writeResumeMetadata(_ metadata: ResumeMetadata, to url: URL) throws {

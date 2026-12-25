@@ -122,21 +122,21 @@ private extension UIImage {
 
 extension UIImage {
     func maskImage(with mask: UIImage) -> UIImage? {
-        guard let cgImage = cgImage else { return .none }
+        guard let cgImage = cgImage,
+              size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              size.width * size.height <= 16_777_216 else { return .none }
         let bounds = CGRect(origin: .zero, size: size)
-
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        guard let context = UIGraphicsGetCurrentContext() else { return .none }
-        context.translateBy(x: 0.0, y: size.height)
-        context.scaleBy(x: 1.0, y: -1.0)
-
         guard let mask = mask.cgImage else { return .none }
-        context.clip(to: bounds, mask: mask)
-        context.draw(cgImage, in: bounds)
-
-        let maskedImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return maskedImage
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        format.scale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+            context.cgContext.translateBy(x: 0, y: size.height)
+            context.cgContext.scaleBy(x: 1, y: -1)
+            context.cgContext.clip(to: bounds, mask: mask)
+            context.cgContext.draw(cgImage, in: bounds)
+        }
     }
 }
 

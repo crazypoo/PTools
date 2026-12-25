@@ -857,19 +857,19 @@ extension UIImage {
         newSize.width = floor(newSize.width / 2) * 2
         newSize.height = floor(newSize.height / 2) * 2
         
-        UIGraphicsBeginImageContextWithOptions(newSize, false, self.scale)
-        let context = UIGraphicsGetCurrentContext()!
-        
-        // Move origin to the middle of the new size
-        context.translateBy(x: newSize.width / 2, y: newSize.height / 2)
-        // Rotate the context
-        context.rotate(by: radians)
-        // Draw the original image at the rotated position
-        self.draw(in: CGRect(x: -self.size.width / 2, y: -self.size.height / 2, width: self.size.width, height: self.size.height))
-        
-        let rotatedImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        
-        return rotatedImage
+        guard newSize.width > 0, newSize.height > 0,
+              newSize.width.isFinite, newSize.height.isFinite,
+              newSize.width * newSize.height <= 16_777_216 else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: newSize, format: format).image { context in
+            context.cgContext.translateBy(x: newSize.width / 2, y: newSize.height / 2)
+            context.cgContext.rotate(by: radians)
+            self.draw(in: CGRect(x: -self.size.width / 2,
+                                 y: -self.size.height / 2,
+                                 width: self.size.width,
+                                 height: self.size.height))
+        }
     }
 }

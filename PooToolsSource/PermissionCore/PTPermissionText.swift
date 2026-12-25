@@ -45,7 +45,7 @@ enum PTPermissionText {
             return "PT Permission siri".localized()
         case .health:
             return "PT Permission health".localized()
-#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
+#if SWIFT_PACKAGE
         case .custom(let value):
             // English: Preserve custom permission labels in the split core without requiring a new localization key.
             // Español: Conserva las etiquetas de permisos personalizados sin exigir una nueva clave de localización.

@@ -11,13 +11,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
 GOVERNANCE = ROOT / "Data/pt601-v4-phase-f-governance.json"
+EXTERNAL_KEYS = ("consumerMatrix", "archive", "runtime", "device")
+PENDING_STATUSES = {"PENDING_JAX", "BLOCKED_ENV"}
+SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+SHA1_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 
 
 def run(command: list[str]) -> tuple[int, str]:
@@ -34,6 +40,67 @@ def load_governance() -> dict:
     if not isinstance(value, dict) or value.get("schema") != "PT601-V4-Phase-F-Governance/1":
         raise SystemExit("FAIL [PT601_V4_RELEASE_GATE] governance schema mismatch")
     return value
+
+
+def external_evidence(governance: dict, head: str) -> tuple[dict[str, str], list[str]]:
+    """Read external evidence without allowing a status-only green claim.
+
+    The old releaseGate strings remain as display metadata for compatibility.
+    A PASS now requires an independently captured record bound to this exact
+    checkout SHA and carrying toolchain, host, run, artifact and capture-date
+    provenance.  Missing records intentionally remain PENDING_JAX.
+    """
+
+    configured = governance.get("externalEvidence")
+    statuses: dict[str, str] = {}
+    failures: list[str] = []
+    if configured is None:
+        configured = {}
+    if not isinstance(configured, dict):
+        return {}, ["externalEvidence must be an object"]
+
+    release_gate = governance.get("releaseGate", {})
+    if not isinstance(release_gate, dict):
+        release_gate = {}
+
+    for key in EXTERNAL_KEYS:
+        entry = configured.get(key)
+        if entry is None:
+            status = "PENDING_JAX"
+            statuses[key] = status
+            if release_gate.get(key) == "PASS":
+                failures.append(f"releaseGate.{key}=PASS has no externalEvidence record")
+            continue
+        if not isinstance(entry, dict):
+            failures.append(f"externalEvidence.{key} must be an object")
+            continue
+        status = str(entry.get("status", "PENDING_JAX"))
+        statuses[key] = status
+        if status in PENDING_STATUSES:
+            if release_gate.get(key) == "PASS":
+                failures.append(f"releaseGate.{key}=PASS conflicts with externalEvidence.{key}={status}")
+            continue
+        if status != "PASS":
+            failures.append(f"unsupported externalEvidence.{key} status: {status}")
+            continue
+
+        candidate = str(entry.get("candidateRevision", ""))
+        if not SHA1_RE.fullmatch(candidate) or candidate.lower() != head.lower():
+            failures.append(f"externalEvidence.{key} candidateRevision must equal exact HEAD SHA")
+        for field in ("sdk", "host", "run", "artifact"):
+            if not str(entry.get(field, "")).strip():
+                failures.append(f"externalEvidence.{key} missing {field}")
+        artifact_digest = str(entry.get("artifactDigest", ""))
+        if not SHA256_RE.fullmatch(artifact_digest):
+            failures.append(f"externalEvidence.{key} artifactDigest must be a SHA-256")
+        captured_at = str(entry.get("capturedAt", ""))
+        try:
+            datetime.fromisoformat(captured_at.replace("Z", "+00:00"))
+        except ValueError:
+            failures.append(f"externalEvidence.{key} capturedAt must be an ISO-8601 date")
+        if release_gate.get(key) != "PASS":
+            failures.append(f"externalEvidence.{key}=PASS requires releaseGate.{key}=PASS")
+    return statuses, failures
 
 
 def main() -> int:
@@ -71,13 +138,15 @@ def main() -> int:
         failures.append("git diff --check failed")
 
     status = governance.get("releaseGate", {})
-    external_keys = ("consumerMatrix", "archive", "runtime", "device")
-    pending = [key for key in external_keys if status.get(key) != "PASS"]
     porcelain_code, porcelain_output = run(["git", "status", "--porcelain"])
     clean = porcelain_code == 0 and not porcelain_output
     head_code, head = run(["git", "rev-parse", "HEAD"])
     if head_code != 0:
         failures.append("cannot resolve HEAD")
+
+    evidence_status, evidence_failures = external_evidence(governance, head if head_code == 0 else "")
+    failures.extend(evidence_failures)
+    pending = [key for key in EXTERNAL_KEYS if evidence_status.get(key, "PENDING_JAX") != "PASS"]
 
     if args.require_complete:
         if pending:
@@ -97,10 +166,11 @@ def main() -> int:
         "head": head if head_code == 0 else None,
         "worktree": "CLEAN" if clean else "DIRTY",
         "sourceStatic": "PASS" if static_code == 0 and diff_code == 0 else "FAIL",
-        "consumerMatrix": status.get("consumerMatrix", "PENDING_JAX"),
-        "archive": status.get("archive", "PENDING_JAX"),
-        "runtime": status.get("runtime", "PENDING_JAX"),
-        "device": status.get("device", "PENDING_JAX"),
+        "consumerMatrix": evidence_status.get("consumerMatrix", "PENDING_JAX"),
+        "archive": evidence_status.get("archive", "PENDING_JAX"),
+        "runtime": evidence_status.get("runtime", "PENDING_JAX"),
+        "device": evidence_status.get("device", "PENDING_JAX"),
+        "externalEvidence": evidence_status,
         "tagPolicy": status.get("tag", "JAX_DECIDES"),
         "mode": "complete" if args.require_complete else "static",
         "pending": pending,

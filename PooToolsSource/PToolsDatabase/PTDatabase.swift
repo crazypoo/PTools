@@ -42,12 +42,49 @@ private final class PTSQLiteHandle: @unchecked Sendable {
     deinit { sqlite3_close(pointer) }
 }
 
+// English: A small synchronous fence protects the filesystem replacement
+// boundary from an async transaction commit. Restore invalidates the revision;
+// a transaction must hold this fence while issuing COMMIT.
+// Español: Una barrera síncrona protege el reemplazo de archivos frente al
+// commit de una transacción asíncrona.
+// 中文：同步栅栏保护文件替换边界，避免异步事务在 restore 期间提交。
+private final class PTDatabaseLifecycleFence: @unchecked Sendable {
+    private let lock = NSLock()
+    private var revision: UInt64 = 0
+
+    func currentRevision() -> UInt64 {
+        lock.lock()
+        defer { lock.unlock() }
+        return revision
+    }
+
+    func invalidate() {
+        lock.lock()
+        revision &+= 1
+        lock.unlock()
+    }
+
+    func lockForCommit(expectedRevision: UInt64) throws {
+        lock.lock()
+        guard revision == expectedRevision else {
+            lock.unlock()
+            throw PTDatabaseError.transactionFailed("Database lifecycle changed before commit")
+        }
+    }
+
+    func unlockAfterCommit() {
+        lock.unlock()
+    }
+}
+
 public actor PTDatabase {
     private static let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
     public let fileURL: URL
     public let configuration: PTDatabaseRuntimeConfiguration
     private let sqlitePath: String
     private var handle: PTSQLiteHandle?
+    private let lifecycleFence = PTDatabaseLifecycleFence()
+    private var transactionLeaseActive = false
     private var observers: [UUID: AsyncStream<PTDatabaseChange>.Continuation] = [:]
     private var observationObservers: [UUID: (table: String?, continuation: AsyncStream<PTDatabaseObservation>.Continuation)] = [:]
 
@@ -59,10 +96,13 @@ public actor PTDatabase {
     public init(fileURL: URL? = nil,
                 configuration: PTDatabaseRuntimeConfiguration = .init()) throws {
         let url = fileURL ?? URL(fileURLWithPath: ":memory:")
+        let resolvedConfiguration = fileURL == nil || configuration.storageMode == .memory
+            ? configuration.forMemoryDatabase()
+            : configuration
         self.fileURL = url
-        self.configuration = configuration
-        self.sqlitePath = Self.makeSQLitePath(for: url)
-        self.handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
+        self.configuration = resolvedConfiguration
+        self.sqlitePath = Self.makeSQLitePath(for: url, storageMode: resolvedConfiguration.storageMode)
+        self.handle = try Self.openHandle(path: sqlitePath, configuration: resolvedConfiguration)
     }
 
     private init(fileURL: URL,
@@ -290,11 +330,30 @@ public actor PTDatabase {
         // The operation receives a dedicated connection. Passing `self` here
         // allowed actor reentrancy to run unrelated queries on the same SQLite
         // handle while a transaction was suspended at `await`.
+        guard handle != nil else { throw PTDatabaseError.closed }
+        guard !transactionActive, !transactionLeaseActive else {
+            throw PTDatabaseError.transactionFailed("Nested transactions are not supported")
+        }
+        transactionLeaseActive = true
+        defer { transactionLeaseActive = false }
+        let lifecycleRevision = lifecycleFence.currentRevision()
         let transactionDatabase = try PTDatabase(fileURL: fileURL,
                                                   configuration: configuration,
                                                   sqlitePath: sqlitePath)
-        let result = try await transactionDatabase.runIsolatedTransaction(mode: mode,
+        let result: T
+        do {
+            result = try await transactionDatabase.runIsolatedTransaction(mode: mode,
+                                                                            lifecycleFence: lifecycleFence,
+                                                                            expectedRevision: lifecycleRevision,
                                                                             operation)
+            await transactionDatabase.close()
+        } catch {
+            await transactionDatabase.close()
+            throw error
+        }
+        guard lifecycleFence.currentRevision() == lifecycleRevision else {
+            throw PTDatabaseError.transactionFailed("Database lifecycle changed after commit")
+        }
         publish(.executed(sql: "TRANSACTION COMMIT"), table: nil)
         return result
     }
@@ -302,6 +361,8 @@ public actor PTDatabase {
     private var transactionActive = false
 
     private func runIsolatedTransaction<T: Sendable>(mode: PTDatabaseTransactionMode,
+                                                     lifecycleFence: PTDatabaseLifecycleFence,
+                                                     expectedRevision: UInt64,
                                                      _ operation: @Sendable (PTDatabase) async throws -> T) async throws -> T {
         guard !transactionActive else {
             throw PTDatabaseError.transactionFailed("Nested transactions are not supported")
@@ -312,6 +373,8 @@ public actor PTDatabase {
         try execute(PTDatabaseQuery(begin))
         do {
             let result = try await operation(self)
+            try lifecycleFence.lockForCommit(expectedRevision: expectedRevision)
+            defer { lifecycleFence.unlockAfterCommit() }
             try execute(PTDatabaseQuery("COMMIT"))
             return result
         } catch {
@@ -420,15 +483,18 @@ public actor PTDatabase {
                                   journalMode: try scalarText("PRAGMA journal_mode"),
                                   synchronousMode: try scalarText("PRAGMA synchronous"),
                                   foreignKeysEnabled: try scalarInteger("PRAGMA foreign_keys") != 0,
-                                  schemaVersion: try schemaVersion())
+                                  schemaVersion: try schemaVersion(),
+                                  storageMode: configuration.storageMode)
     }
 
     public func close() {
+        lifecycleFence.invalidate()
         handle = nil
     }
 
     public func reopen() throws {
         guard handle == nil else { return }
+        lifecycleFence.invalidate()
         handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
     }
 
@@ -517,7 +583,8 @@ public actor PTDatabase {
     }
 
     public func restore(from source: URL, policy: PTDatabaseRestorePolicy = .replaceExisting) throws {
-        guard fileURL.path != ":memory:", FileManager.default.fileExists(atPath: source.path) else {
+        guard configuration.storageMode == .persistent,
+              FileManager.default.fileExists(atPath: source.path) else {
             throw PTDatabaseError.restoreFailed("Source database is unavailable")
         }
         if policy == .failIfExisting, FileManager.default.fileExists(atPath: fileURL.path) {
@@ -526,6 +593,7 @@ public actor PTDatabase {
         let parent = fileURL.deletingLastPathComponent()
         let staged = parent.appendingPathComponent(".\(fileURL.lastPathComponent).\(UUID().uuidString).restore")
         do {
+            lifecycleFence.invalidate()
             try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
             try FileManager.default.copyItem(at: source, to: staged)
             let report = try Self.integrityReport(for: staged)
@@ -561,8 +629,9 @@ public actor PTDatabase {
         }
     }
 
-    private static func makeSQLitePath(for url: URL) -> String {
-        guard url.path == ":memory:" else { return url.path }
+    private static func makeSQLitePath(for url: URL,
+                                       storageMode: PTDatabaseRuntimeConfiguration.StorageMode) -> String {
+        guard storageMode == .memory else { return url.standardizedFileURL.path }
         return "file:ptools-\(UUID().uuidString)?mode=memory&cache=shared"
     }
 

@@ -53,9 +53,13 @@ public final class PTWebViewController: UIViewController, WKNavigationDelegate {
     public func webView(_ webView: WKWebView,
                         decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = navigationAction.request.url else { return .cancel }
+        let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
+        if isMainFrame { bridge?.beginDocumentNavigation() }
         if securityPolicy.allows(navigation: url) { return .allow }
-        if let scheme = url.scheme?.lowercased(),
-           !["http", "https", "file"].contains(scheme),
+        let hasUserGesture = navigationAction.navigationType == .linkActivated
+        if securityPolicy.allows(externalNavigation: url,
+                                 isMainFrame: isMainFrame,
+                                 hasUserGesture: hasUserGesture),
            UIApplication.shared.canOpenURL(url) {
             await UIApplication.shared.open(url)
         }

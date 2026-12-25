@@ -377,6 +377,7 @@ let package = Package(
         // 中文：让日志层位于 UIKit、Debug 和功能模块之下。
         .target(
             name: "PToolsLogging",
+            dependencies: ["PToolsCore"],
             path: "PooToolsSource/PToolsLogging",
             swiftSettings: [
                 .enableUpcomingFeature("StrictConcurrency")
@@ -970,6 +971,7 @@ let package = Package(
                 "PToolsConstraintLayout",
                 "PToolsDate",
                 "PToolsUIFoundation",
+                "PToolsTheme",
                 "PToolsPermissionCore",
                 "PToolsDevice",
                 "PToolsFontCatalogCore",
@@ -1594,7 +1596,7 @@ let package = Package(
                 "PToolsTransferCore", "PToolsTransfer", "PToolsSyncCore", "PToolsSync",
                 "PToolsStoreKit", "PToolsObservabilityCore", "PToolsObservability",
                 "PToolsWebCore", "PToolsWebBridge", "PToolsMapCore", "PToolsMap",
-                "PToolsAppIntegrity", "PToolsConfiguration"
+                "PToolsAppIntegrity", "PToolsConfiguration", "PToolsStorage", "PooToolsRouter"
             ],
             path: "Tests/PToolsApplicationInfrastructureTests",
             swiftSettings: [

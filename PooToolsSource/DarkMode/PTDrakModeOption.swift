@@ -368,7 +368,7 @@ public class PTDarkModeOption {
         updateStatusBar()
 
         if shouldNotify {
-            LegacyThemeProvider.shared.updateTheme()
+            PTThemeRegistryProvider.shared.updateTheme()
         }
     }
 

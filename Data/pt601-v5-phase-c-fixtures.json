@@ -1,0 +1,130 @@
+{
+  "schema": "PT601-V5-Phase-C-Fixture/1",
+  "plan": "PT601-V5-021..032",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-021",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"],
+      "needles": ["listenerGeneration", "startContinuationGeneration", "cancelStart(generation:", "accept(transport, generation:"],
+      "behaviorTest": "STATIC_HTTP_LISTENER_GENERATION_CONTRACT",
+      "negative": "late ready/failed/cancel callbacks from listener A cannot mutate listener B or resume B's continuation",
+      "owner": "PTHTTPServer listener generation owner"
+    },
+    {
+      "id": "PT601-V5-022",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift", "PooToolsSource/PToolsHTTPServer/PTHTTPParser.swift", "Tests/PToolsHTTPServerTests/PTHTTPParserTests.swift"],
+      "needles": ["validateResponseHeaders", "Content-Length", "Transfer-Encoding", "headOnly", "statusForbidsBody"],
+      "behaviorTest": "PTHTTPParserTests.testConflictingFramingIsRejected",
+      "negative": "conflicting framing, invalid CRLF headers, HEAD, 204 and 304 cannot emit an ambiguous response body",
+      "owner": "PTHTTPServer canonical response writer"
+    },
+    {
+      "id": "PT601-V5-023",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"],
+      "needles": ["mutationURL(for:", "safeURL(for:", "replaceItemAt", "MutationError.unsafePath"],
+      "behaviorTest": "STATIC_FILEPORTAL_MUTATION_ATOMICITY_CONTRACT",
+      "negative": "symlink, parent replacement or rename/delete races cannot mutate outside the configured root or destroy the original on staging failure",
+      "owner": "PTHTTPFilePortal mutation owner"
+    },
+    {
+      "id": "PT601-V5-024",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"],
+      "needles": ["maximumListItems", "maximumListBytes", "FileListPage", "X-PTools-List-Has-More"],
+      "behaviorTest": "STATIC_FILEPORTAL_DIRECTORY_BUDGET_CONTRACT",
+      "negative": "large directories and permission/removal races return bounded pages instead of loading an unbounded listing into the actor",
+      "owner": "PTHTTPFilePortal listing budget owner"
+    },
+    {
+      "id": "PT601-V5-025",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsRealtime/PTRealtime.swift"],
+      "needles": ["wireSubscriptions", "subscriptionRevisions", "reconcileSubscription", "nextSubscriptionRevision"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testRealtimeSubscriptionAndRetryValueTypes",
+      "negative": "late subscribe/unsubscribe acknowledgements cannot overwrite the current desired subscription for the same ID",
+      "owner": "PTWebSocketRealtimeAdapter subscription owner"
+    },
+    {
+      "id": "PT601-V5-026",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift", "PooToolsSource/PToolsRealtime/PTRealtime.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["consume(byte:", "maximumLineBytes", "waitForReconnect", "retryLimitReached"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testSSEParserConsumesBoundedBytesAndFlushesEOF",
+      "negative": "unterminated oversized lines fail before unbounded allocation and EOF reconnects with bounded backoff instead of a busy loop",
+      "owner": "PTSSEParser and PTRealtimeClient reconnect owner"
+    },
+    {
+      "id": "PT601-V5-027",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsRealtime/PTRealtime.swift"],
+      "needles": ["PTRealtimeHeartbeatGate", "connectionGeneration", "heartbeatFailed(generation:", "pingWithTimeout"],
+      "behaviorTest": "STATIC_WEBSOCKET_HEARTBEAT_GENERATION_CONTRACT",
+      "negative": "a timed-out heartbeat from connection A cannot stop connection B and a non-cooperative ping cannot hold the timeout continuation",
+      "owner": "PTRealtime WebSocket heartbeat owner"
+    },
+    {
+      "id": "PT601-V5-028",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsConnectivity/PTConnectivity.swift"],
+      "needles": ["monitorGeneration", "publish(_ newSnapshot: PTConnectivitySnapshot, generation:", "hasStarted", "stop()"],
+      "behaviorTest": "STATIC_CONNECTIVITY_LATE_CALLBACK_GENERATION_CONTRACT",
+      "negative": "a late NWPath snapshot from monitor A cannot publish into monitor B or stop an unrelated subscriber",
+      "owner": "PTConnectivityMonitor lifecycle owner"
+    },
+    {
+      "id": "PT601-V5-029",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsWebCore/PTWebCore.swift", "PooToolsSource/PToolsWeb/PTWeb.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["allowedExternalSchemes", "allows(externalNavigation", "hasUserGesture", "canOpenURL"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testWebExternalNavigationRequiresAllowlistMainFrameAndGesture",
+      "negative": "blocked iframe, redirect or unknown external schemes cannot launch an application merely because canOpenURL returns true",
+      "owner": "PTWebViewController external scheme policy owner"
+    },
+    {
+      "id": "PT601-V5-030",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsWebBridge/PTWebBridge.swift", "PooToolsSource/PToolsWeb/PTWeb.swift"],
+      "needles": ["beginDocumentNavigation", "decodeBase64Payload", "maximumEncodedByteCount", "cancelOutstandingRequests"],
+      "behaviorTest": "STATIC_WEBBRIDGE_DOCUMENT_EPOCH_CONTRACT",
+      "negative": "oversized base64 and replies from document A cannot allocate or callback into document B",
+      "owner": "PTWebBridge document epoch owner"
+    },
+    {
+      "id": "PT601-V5-031",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsDeepLink/PTDeepLink.swift", "Tests/PToolsPlatformTests/PTPlatformTests.swift"],
+      "needles": ["customSchemeHosts", "customSchemePorts", "isSecuritySensitiveQueryKey", "double.isFinite"],
+      "behaviorTest": "PTPlatformTests.testDeepLinkRejectsReservedOverridesDuplicatesNonFiniteValuesAndUnsafePorts",
+      "negative": "path parameters, security keys, non-finite numbers, userinfo and unauthorized ports cannot be rewritten by external query input",
+      "owner": "PTDeepLinkParser typed route boundary"
+    },
+    {
+      "id": "PT601-V5-032",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/NetWork/NetworkTypes.swift", "PooToolsSource/NetWork/Network.swift", "Tests/PToolsNetworkTests/PTNetworkPhaseDTests.swift"],
+      "needles": ["PTNetworkSHA256", "isReplaySafe", "httpBodyStream", "namespaceDigest"],
+      "behaviorTest": "PTNetworkPhaseDTests.testStreamBodyIdentityIsOpaqueAndNotReplaySafe",
+      "negative": "unknown stream bodies cannot deduplicate or replay, and digest/log output never exposes URL, credentials or payload material",
+      "owner": "PTNetwork request identity and replay boundary"
+    }
+  ]
+}

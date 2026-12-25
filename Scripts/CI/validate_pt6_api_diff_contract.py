@@ -5,11 +5,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+BASELINE = ROOT / "api-baseline/6.0.0/public_api.json"
+ALLOWLIST = ROOT / "api-baseline/removals_6.0.1.txt"
+BASELINE_LOCK = ROOT / "Data/pt601-v5-api-baseline-lock.json"
 
 
 def load(relative_path: str) -> dict:
@@ -35,6 +40,37 @@ def main() -> int:
     except ValueError as error:
         print(f"FAIL: {error}")
         return 1
+
+    try:
+        lock = load("Data/pt601-v5-api-baseline-lock.json")
+    except ValueError as error:
+        print(f"FAIL: {error}")
+        return 1
+
+    if lock.get("schema") != "PT601-V5-API-Baseline-Lock/1":
+        failures.append("PT601-V5 API baseline lock schema mismatch")
+    if lock.get("baseline") != "api-baseline/6.0.0/public_api.json":
+        failures.append("PT601-V5 API gate must use the exact 6.0.0 baseline")
+    if lock.get("removalManifest") != "api-baseline/removals_6.0.1.txt":
+        failures.append("PT601-V5 API gate must use the reviewed 6.0.1 removal manifest")
+    if BASELINE.is_file() and hashlib.sha256(BASELINE.read_bytes()).hexdigest() != lock.get("baselineSHA256"):
+        failures.append("6.0.0 API baseline bytes changed from the immutable lock")
+    if ALLOWLIST.is_file() and hashlib.sha256(ALLOWLIST.read_bytes()).hexdigest() != lock.get("removalManifestSHA256"):
+        failures.append("6.0.1 removal manifest bytes changed from the immutable lock")
+
+    if BASELINE.is_file() and ALLOWLIST.is_file() and (ROOT / "report/current/public_api.json").is_file():
+        comparison = subprocess.run(
+            [
+                "ruby", "Scripts/compare_public_api.rb",
+                "api-baseline/6.0.0/public_api.json",
+                "report/current/public_api.json",
+                "--allow-removals-file=api-baseline/removals_6.0.1.txt",
+            ], cwd=ROOT, capture_output=True, text=True, check=False
+        )
+        if comparison.returncode != 0:
+            failures.append("exact 6.0.0-to-current API comparison failed or contains unapproved removals")
+    else:
+        failures.append("exact 6.0.0 API comparison inputs are incomplete")
 
     baseline = freeze.get("baseline")
     if baseline != "report/current/public_api.json":

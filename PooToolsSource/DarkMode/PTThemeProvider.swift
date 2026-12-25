@@ -8,6 +8,9 @@
 
 import Foundation
 import UIKit
+#if canImport(PToolsTheme)
+import PToolsTheme
+#endif
 
 // English: Keep visual style selection as one enum instead of growing legacy Boolean flags.
 // Español: Mantiene la selección visual en un enum en lugar de aumentar las banderas heredadas.
@@ -18,7 +21,6 @@ public enum PTTabBarVisualStyle: Sendable {
     case glass
     case automatic
 }
-
 // English: Bridge the legacy TabBar style enum to the Core visual style without changing the public legacy type.
 // Español: Conecta el enum visual heredado del TabBar con el estilo visual de Core sin cambiar el tipo público heredado.
 // 中文：在不改变旧公开类型的前提下，将 TabBar 视觉枚举转换为 Core 统一视觉类型。
@@ -41,7 +43,6 @@ extension PTTabBarVisualStyle {
         }
     }
 }
-
 // English: Immutable appearance snapshots keep frequently used UI components independent from the mutable legacy config.
 // Español: Las instantáneas inmutables de apariencia desacoplan los componentes UI frecuentes de la configuración heredada mutable.
 // 中文：不可变外观快照让高频 UI 组件不再直接依赖可变的旧配置。
@@ -438,34 +439,37 @@ public protocol PTThemeable: AnyObject {
 // MARK: - 设置遵守UITraitEnvironment的可以使用协议PTThemeable
 public extension PTThemeable where Self: UITraitEnvironment {
     @MainActor var themeProvider: PTThemeProvider {
-        LegacyThemeProvider.shared
+        PTThemeRegistryProvider.shared
     }
 }
 
-// MARK: - LegacyThemeProvider
+// MARK: - PTThemeRegistryProvider
+// English: Keep one observer owner while routing new theme reads through the canonical
+// PToolsTheme registry. The weak observer bridge preserves the old PTThemeable lifecycle.
+// Español: Mantiene un único propietario de observadores y enruta las lecturas nuevas
+// mediante el registro canónico PToolsTheme, conservando el ciclo de vida heredado.
+// 中文：统一观察者所有权，并把新的主题读取路由到 PToolsTheme 规范注册表，同时保留旧 PTThemeable 生命周期。
 @MainActor
-public class LegacyThemeProvider: @MainActor PTThemeProvider {
-    
-    /// 单粒
-    public static let shared = LegacyThemeProvider()
+public final class PTThemeRegistryProvider: @MainActor PTThemeProvider {
+    public static let shared = PTThemeRegistryProvider()
 
     public init() {}
-    /// 监听对象数组
     private var observers: NSHashTable<AnyObject> = NSHashTable.weakObjects()
-    /// 更新主题
+
     public func updateTheme() {
+        // Touch the canonical registry at the boundary so all new consumers
+        // resolve from the same owner. Legacy PTAppBaseConfig-backed snapshots
+        // continue to work for pre-6.0 callers through their own adapters.
+#if canImport(PToolsTheme)
+        _ = PTThemeRegistry.shared.resolver()
+#endif
         notifyObservers()
     }
-    
-    // MARK: 注册监听
-    /// 注册监听
-    /// - Parameter observer: 监听对象
+
     public func register<Observer: PTThemeable>(observer: Observer) {
         observers.add(observer)
     }
-    
-    // MARK: 通知监听对象更新theme
-    /// 通知监听对象更新theme
+
     private func notifyObservers() {
         // 当前类型已经隔离在主线程，直接通知可以避免嵌套任务造成的时序延迟。
         observers.allObjects

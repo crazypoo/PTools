@@ -1614,13 +1614,14 @@ public extension String {
 
     //MARK: 获取视频的一个图片
     ///获取视频的一个图片
-    func thumbnailImage() -> UIImage {
+    @MainActor
+    func thumbnailImage() async -> UIImage {
         if self.isEmpty {
             //默认封面图
             return UIColor.randomColor.createImageWithColor()
         }
-        
-        if let image = FileManager.pt.getLocalVideoImage(videoPath: self) {
+
+        if let image = await FileManager.pt.getLocalVideoImage(videoPath: self) {
             return image
         } else {
             return UIColor.randomColor.createImageWithColor()

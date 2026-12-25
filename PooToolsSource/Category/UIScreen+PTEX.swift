@@ -15,6 +15,82 @@ public enum UIScreenShotType {
     case Video
 }
 
+/// Owns screenshot and capture observers for one window scene. Notification
+/// center tokens are removed on cancellation and during deallocation.
+public final class PTUIScreenCaptureSubscription: @unchecked Sendable {
+    private let lock = NSLock()
+    private var observerTokens: [NSObjectProtocol] = []
+    private var cancelled = false
+    private weak var scene: UIWindowScene?
+    private let action: @MainActor @Sendable (UIScreenShotType) -> Void
+
+    init(scene: UIWindowScene?, action: @escaping @MainActor @Sendable (UIScreenShotType) -> Void) {
+        self.scene = scene
+        self.action = action
+
+        let screenshotToken = NotificationCenter.default.addObserver(
+            forName: UIApplication.userDidTakeScreenshotNotification,
+            object: nil,
+            queue: .main) { [weak self] _ in
+                PTMainActorBridge.perform { [weak self] in
+                    self?.emit(.Normal, screenIdentifier: nil)
+                }
+            }
+        let captureToken = NotificationCenter.default.addObserver(
+            forName: UIScreen.capturedDidChangeNotification,
+            object: nil,
+            queue: .main) { [weak self] notification in
+                let identifier = (notification.object as? UIScreen).map(ObjectIdentifier.init)
+                PTMainActorBridge.perform { [weak self, identifier] in
+                    self?.emit(.Video, screenIdentifier: identifier)
+                }
+            }
+        observerTokens = [screenshotToken, captureToken]
+
+        if let scene, scene.screen.isCaptured {
+            PTMainActorBridge.perform { [weak self] in
+                self?.emit(.Video, screenIdentifier: ObjectIdentifier(scene.screen))
+            }
+        }
+    }
+
+    public func cancel() {
+        lock.lock()
+        guard !cancelled else {
+            lock.unlock()
+            return
+        }
+        cancelled = true
+        let tokens = observerTokens
+        observerTokens.removeAll(keepingCapacity: false)
+        lock.unlock()
+
+        for token in tokens {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+
+    deinit {
+        cancel()
+    }
+
+    @MainActor
+    private func emit(_ type: UIScreenShotType, screenIdentifier: ObjectIdentifier?) {
+        lock.lock()
+        let isCancelled = cancelled
+        lock.unlock()
+        guard !isCancelled else { return }
+        if let scene {
+            guard scene.activationState != .unattached else { return }
+            if let screenIdentifier,
+               ObjectIdentifier(scene.screen) != screenIdentifier {
+                return
+            }
+        }
+        action(type)
+    }
+}
+
 public extension UIScreen {
     
     //MARK: 獲取屏幕的Size
@@ -56,25 +132,9 @@ public extension PTPOP where Base: UIScreen {
     // English: Screenshot notifications are delivered to MainActor because every consumer updates UIKit state.
     // Español: Las notificaciones de captura se entregan en MainActor porque todos los consumidores actualizan UIKit.
     // 中文：截图通知统一回到 MainActor，因为所有调用方都会更新 UIKit 状态。
-    static func detectScreenShot(_ action: @escaping @MainActor @Sendable (UIScreenShotType) -> Void) {
-        let mainQueue = OperationQueue.main
-        NotificationCenter.default.addObserver(forName: UIApplication.userDidTakeScreenshotNotification, object: nil, queue: mainQueue) { _ in
-            PTMainActorBridge.perform {
-                action(UIScreenShotType.Normal)
-            }
-        }
-        //监听录屏通知,iOS 11后才有录屏
-        //如果正在捕获此屏幕（例如，录制、空中播放、镜像等），则为真
-        PTGCDManager.shared.runOnMain {
-            if UIScreen.main.isCaptured {
-                action(UIScreenShotType.Video)
-            }
-        }
-        //捕获的屏幕状态发生变化时,会发送UIScreenCapturedDidChange通知,监听该通知
-        NotificationCenter.default.addObserver(forName: UIScreen.capturedDidChangeNotification, object: nil, queue: mainQueue) { _ in
-            PTMainActorBridge.perform {
-                action(UIScreenShotType.Video)
-            }
-        }
+    @discardableResult
+    static func detectScreenShot(in scene: UIWindowScene? = nil,
+                                 _ action: @escaping @MainActor @Sendable (UIScreenShotType) -> Void) -> PTUIScreenCaptureSubscription {
+        PTUIScreenCaptureSubscription(scene: scene, action: action)
     }
 }

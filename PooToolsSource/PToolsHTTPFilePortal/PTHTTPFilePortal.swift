@@ -19,12 +19,16 @@ public struct PTHTTPFilePortalConfiguration: Sendable {
     public var sessionToken: String?
     public var sessionTokenExpiresAt: Date?
     public var allowsOverwrite: Bool
+    public let maximumListItems: Int
+    public let maximumListBytes: Int
 
     public init(rootDirectory: URL, allowsUpload: Bool = false, allowsDownload: Bool = true,
                 allowsDelete: Bool = false, allowsCreateDirectory: Bool = false, allowsRename: Bool = false,
                 allowedFileExtensions: Set<String> = [], maximumUploadBytes: Int64 = 256 * 1024 * 1024,
                 sessionToken: String? = nil, sessionTokenExpiresAt: Date? = nil,
-                allowsOverwrite: Bool = false) {
+                allowsOverwrite: Bool = false,
+                maximumListItems: Int = 1_000,
+                maximumListBytes: Int = 4 * 1024 * 1024) {
         self.rootDirectory = rootDirectory.standardizedFileURL
         self.allowsUpload = allowsUpload
         self.allowsDownload = allowsDownload
@@ -36,6 +40,8 @@ public struct PTHTTPFilePortalConfiguration: Sendable {
         self.sessionToken = sessionToken
         self.sessionTokenExpiresAt = sessionTokenExpiresAt
         self.allowsOverwrite = allowsOverwrite
+        self.maximumListItems = min(max(1, maximumListItems), 100_000)
+        self.maximumListBytes = min(max(16 * 1024, maximumListBytes), 32 * 1024 * 1024)
     }
 
     // English: Preserve the 5.x initializer shape without restoring its unsafe upload default.
@@ -154,8 +160,19 @@ public actor PTHTTPFilePortal {
 
     private func listResponse(_ request: PTHTTPRequest) async -> PTHTTPResponse {
         guard authorized(request) else { return .error(.unauthorized) }
-        let items = listFiles(at: configuration.rootDirectory)
-        do { return try .json(items) }
+        let offset = max(0, Int(request.query["offset"] ?? "0") ?? 0)
+        let requestedLimit = max(1, Int(request.query["limit"] ?? "\(configuration.maximumListItems)") ?? configuration.maximumListItems)
+        let page = listFiles(at: configuration.rootDirectory,
+                             offset: offset,
+                             limit: min(requestedLimit, configuration.maximumListItems))
+        do {
+            var response = try PTHTTPResponse.json(page.items)
+            response.headers = response.headers
+                .setting(String(offset), for: "X-PTools-List-Offset")
+                .setting(String(page.items.count), for: "X-PTools-List-Count")
+                .setting(page.hasMore ? "true" : "false", for: "X-PTools-List-Has-More")
+            return response
+        }
         catch { return .error(.internalServerError) }
     }
 
@@ -182,10 +199,12 @@ public actor PTHTTPFilePortal {
         }
         guard isAllowedExtension(name) else { return .error(.forbidden) }
         do {
-            try commitUpload(request.body, to: destination)
+            try commitUpload(request.body, to: destination, relativePath: name)
             return .text("uploaded", status: .created)
         } catch UploadError.conflict {
             return .error(.conflict)
+        } catch MutationError.unsafePath {
+            return .error(.forbidden)
         } catch {
             return .error(.internalServerError)
         }
@@ -195,14 +214,19 @@ public actor PTHTTPFilePortal {
         guard authorized(request) else { return .error(.unauthorized) }
         guard configuration.allowsDelete else { return .error(.forbidden) }
         guard let path = normalizedRelativePath(request.parameters["path"] ?? ""),
-              !path.isEmpty, let url = safeURL(for: path), !isRoot(url) else {
+              !path.isEmpty, safeURL(for: path) != nil else {
             return .error(.forbidden)
         }
         do {
-            try FileManager.default.removeItem(at: url)
+            let target = try mutationURL(for: path, mustExist: true)
+            try FileManager.default.removeItem(at: target)
             return PTHTTPResponse(status: .noContent)
-        } catch {
+        } catch MutationError.notFound {
             return .error(.notFound)
+        } catch MutationError.unsafePath {
+            return .error(.forbidden)
+        } catch {
+            return .error(.internalServerError)
         }
     }
 
@@ -213,9 +237,21 @@ public actor PTHTTPFilePortal {
               let path = normalizedRelativePath(relativePath), !path.isEmpty,
               let url = safeURL(for: path), !isRoot(url) else { return .error(.badRequest) }
         do {
-            if FileManager.default.fileExists(atPath: url.path) { return .error(.conflict) }
-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
+            let target = try mutationURL(for: path, mustExist: false)
+            if FileManager.default.fileExists(atPath: target.path) { return .error(.conflict) }
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: target.deletingLastPathComponent().path,
+                                                 isDirectory: &isDirectory), isDirectory.boolValue else {
+                return .error(.notFound)
+            }
+            try FileManager.default.createDirectory(at: target, withIntermediateDirectories: false)
             return .text("created", status: .created)
+        } catch MutationError.unsafePath {
+            return .error(.forbidden)
+        } catch MutationError.notFound {
+            return .error(.notFound)
+        } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            return .error(.notFound)
         } catch {
             return .error(.internalServerError)
         }
@@ -228,15 +264,21 @@ public actor PTHTTPFilePortal {
               let sourcePath = normalizedRelativePath(rawSourcePath),
               let newName = request.query["name"],
               let sanitizedName = sanitizedFileName(newName),
-              let sourceURL = safeURL(for: sourcePath),
-              !isRoot(sourceURL),
               let destinationPath = siblingPath(for: sourcePath, name: sanitizedName),
-              let safeDestination = safeURL(for: destinationPath),
-              !isRoot(safeDestination) else { return .error(.badRequest) }
+              safeURL(for: sourcePath) != nil,
+              safeURL(for: destinationPath) != nil else { return .error(.badRequest) }
         do {
-            if FileManager.default.fileExists(atPath: safeDestination.path) { return .error(.conflict) }
-            try FileManager.default.moveItem(at: sourceURL, to: safeDestination)
+            let source = try mutationURL(for: sourcePath, mustExist: true)
+            let destination = try mutationURL(for: destinationPath, mustExist: false)
+            if FileManager.default.fileExists(atPath: destination.path) { return .error(.conflict) }
+            try FileManager.default.moveItem(at: source, to: destination)
             return PTHTTPResponse(status: .noContent)
+        } catch MutationError.notFound {
+            return .error(.notFound)
+        } catch MutationError.unsafePath {
+            return .error(.forbidden)
+        } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            return .error(.notFound)
         } catch {
             return .error(.internalServerError)
         }
@@ -295,24 +337,67 @@ public actor PTHTTPFilePortal {
         configuration.allowedFileExtensions.isEmpty || configuration.allowedFileExtensions.contains(URL(fileURLWithPath: name).pathExtension.lowercased())
     }
 
-    private func listFiles(at directory: URL) -> [PTHTTPFilePortalItem] {
-        let urls = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey], options: [.skipsHiddenFiles])) ?? []
-        return urls.compactMap { url in
-            guard safeURL(for: url.lastPathComponent) != nil else { return nil }
-            let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey])
+    private struct FileListPage {
+        let items: [PTHTTPFilePortalItem]
+        let hasMore: Bool
+    }
+
+    private func listFiles(at directory: URL, offset: Int, limit: Int) -> FileListPage {
+        let fileManager = FileManager.default
+        let rootPath = directory.standardizedFileURL.path
+        let keys: [URLResourceKey] = [.isDirectoryKey, .fileSizeKey]
+        guard let enumerator = fileManager.enumerator(at: directory,
+                                                       includingPropertiesForKeys: keys,
+                                                       options: [.skipsHiddenFiles, .skipsPackageDescendants]) else {
+            return FileListPage(items: [], hasMore: false)
+        }
+        var candidates: [PTHTTPFilePortalItem] = []
+        var byteBudget = 0
+        var hasMore = false
+        while let url = enumerator.nextObject() as? URL {
+            guard url.deletingLastPathComponent().standardizedFileURL.path == rootPath else {
+                enumerator.skipDescendants()
+                continue
+            }
+            enumerator.skipDescendants()
+            guard safeURL(for: url.lastPathComponent) != nil else { continue }
+            let values = try? url.resourceValues(forKeys: Set(keys))
             let isDirectory = values?.isDirectory == true
-            guard isDirectory || values?.fileSize != nil else { return nil }
-            return PTHTTPFilePortalItem(name: url.lastPathComponent,
-                                        path: url.lastPathComponent,
-                                        isDirectory: isDirectory,
-                                        byteCount: Int64(values?.fileSize ?? 0))
-        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            guard isDirectory || values?.fileSize != nil else { continue }
+            let size = max(0, Int64(values?.fileSize ?? 0))
+            let estimatedBytes = url.lastPathComponent.utf8.count + 64
+            let candidateLimit: Int
+            if offset >= configuration.maximumListItems {
+                candidateLimit = configuration.maximumListItems
+            } else {
+                candidateLimit = min(configuration.maximumListItems, offset + limit)
+            }
+            if candidates.count >= candidateLimit || byteBudget + estimatedBytes > configuration.maximumListBytes {
+                hasMore = true
+                break
+            }
+            byteBudget += estimatedBytes
+            candidates.append(PTHTTPFilePortalItem(name: url.lastPathComponent,
+                                                   path: url.lastPathComponent,
+                                                   isDirectory: isDirectory,
+                                                   byteCount: size))
+        }
+        candidates.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        let items = Array(candidates.dropFirst(min(offset, candidates.count)).prefix(limit))
+        if items.isEmpty || offset >= candidates.count { hasMore = false }
+        return FileListPage(items: items, hasMore: hasMore)
     }
 
     private enum UploadError: Error { case conflict }
+    private enum MutationError: Error { case conflict, notFound, unsafePath }
 
-    private func commitUpload(_ body: PTHTTPRequestBody, to destination: URL) throws {
+    private func commitUpload(_ body: PTHTTPRequestBody, to destination: URL, relativePath: String) throws {
         let fileManager = FileManager.default
+        guard let validatedDestination = try? mutationURL(for: relativePath, mustExist: false),
+              validatedDestination.standardizedFileURL == destination.standardizedFileURL else {
+            throw MutationError.unsafePath
+        }
+        let destination = validatedDestination
         if fileManager.fileExists(atPath: destination.path), !configuration.allowsOverwrite {
             throw UploadError.conflict
         }
@@ -341,6 +426,37 @@ public actor PTHTTPFilePortal {
         } else {
             try fileManager.moveItem(at: temporary, to: destination)
         }
+    }
+
+    private func mutationURL(for relativePath: String, mustExist: Bool) throws -> URL {
+        guard let normalized = normalizedRelativePath(relativePath),
+              !normalized.isEmpty,
+              let target = safeURL(for: normalized),
+              !isRoot(target) else {
+            throw MutationError.unsafePath
+        }
+        let parentPath = normalized.split(separator: "/", omittingEmptySubsequences: true).dropLast().joined(separator: "/")
+        let rootPath = configuration.rootDirectory.resolvingSymlinksInPath().standardizedFileURL.path
+        guard let parent = safeURL(for: String(parentPath)),
+              parent.resolvingSymlinksInPath().standardizedFileURL.path == rootPath ||
+              parent.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(rootPath + "/") else {
+            throw MutationError.unsafePath
+        }
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: parent.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            throw MutationError.notFound
+        }
+        if mustExist && !FileManager.default.fileExists(atPath: target.path) {
+            throw MutationError.notFound
+        }
+        // Re-resolve immediately before the mutation.  The portal actor
+        // serializes its own mutations; a changed symlink or parent is rejected
+        // instead of operating on a path that has escaped the configured root.
+        guard let revalidated = safeURL(for: normalized),
+              revalidated.standardizedFileURL == target.standardizedFileURL else {
+            throw MutationError.unsafePath
+        }
+        return revalidated
     }
 
     private func siblingPath(for path: String, name: String) -> String? {

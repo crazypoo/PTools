@@ -22,7 +22,7 @@ public final class PTLegacyRouterServiceBox: Sendable {
 
 public typealias PTServiceCreator = @Sendable () -> any Sendable
 // 1. 服务生命周期定义
-public enum PTServiceScope {
+public enum PTServiceScope: Sendable {
     case singleton  // 单例：全局唯一，强缓存
     case prototype  // 原型：每次获取都生成新实例，不占用缓存
 }
@@ -42,6 +42,7 @@ public actor PTRouterServiceManager {
     public func registerService<Service>(_ serviceType: Service.Type, scope: PTServiceScope = .singleton, creator: @Sendable @escaping () -> Service) {
         let key = PTRouterServiceManager.serviceName(of: serviceType)
         creatorsMap[key] = (scope, creator)
+        servicesCache[key] = nil
     }
     
     public func getService<Service: Sendable>(_ serviceType: Service.Type) -> Service? {
@@ -68,21 +69,24 @@ public extension PTRouterServiceManager {
     
     // 静态方法不受 Actor 实例隔离限制，可以直接用
     static func serviceName<T>(of value: T) -> String {
-        return String(describing: value)
+        String(reflecting: value)
     }
     
     // MARK: - Register With Service Name
     // ⚠️ 扩展里的方法在 Actor 内部默认是隔离的，直接赋值绝对安全！
     func registerService(named: String, scope: PTServiceScope = .singleton, creator: @escaping PTServiceCreator) {
         self.creatorsMap[named] = (scope, creator)
+        self.servicesCache[named] = nil
     }
     
     func registerService(named: String, instance: Sendable) {
         // 直接传实例的话，强制当做 singleton 存入缓存
+        self.creatorsMap[named] = nil
         self.servicesCache[named] = instance
     }
 
     func registerLegacyService(named: String, box: PTLegacyRouterServiceBox) {
+        self.creatorsMap[named] = nil
         servicesCache[named] = box
     }
     
@@ -120,6 +124,7 @@ public extension PTRouterServiceManager {
         // 字典合并，自动装配上 scope
         let mappedServices = services.mapValues { (scope, $0) }
         self.creatorsMap.merge(mappedServices, uniquingKeysWith: { _, v2 in v2 })
+        for key in mappedServices.keys { self.servicesCache[key] = nil }
     }
     
     func registerService(scope: PTServiceScope = .singleton, entryLiteral entries: ServiceEntry ...) {

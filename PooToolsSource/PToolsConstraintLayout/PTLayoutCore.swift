@@ -1255,6 +1255,10 @@ internal final class PTLayoutConstraintStore {
         handles.filter { $0.owner?.identity == owner.identity && !$0.isInvalidated }
     }
 
+    func contains(_ handle: PTLayoutConstraint) -> Bool {
+        handles.contains { $0 === handle && !$0.isInvalidated }
+    }
+
     func allHandles() -> [PTLayoutConstraint] {
         prune()
         return handles

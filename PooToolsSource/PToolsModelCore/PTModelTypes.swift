@@ -397,20 +397,6 @@ public struct PTDefaultValueProvider<Value: Sendable>: Sendable {
     }
 }
 
-// English: Keep the old provider shape available under an explicit compatibility name.
-// Español: Conserva la forma antigua del proveedor bajo un nombre de compatibilidad explícito.
-// 中文：通过明确的兼容名称保留旧版 provider 形态。
-public protocol PTLegacyDefaultValueProviding: Sendable {
-    associatedtype Value: Sendable
-    static var defaultValue: Value { get }
-}
-
-public extension PTLegacyDefaultValueProviding {
-    static var ptDefaultValueProvider: PTDefaultValueProvider<Value> {
-        PTDefaultValueProvider(Self.defaultValue)
-    }
-}
-
 // English: Recovery reasons are stable values for diagnostics, metrics, and migration reports.
 // Español: Las razones de recuperación son valores estables para diagnósticos, métricas e informes de migración.
 // 中文：恢复原因是稳定值，可用于诊断、指标和迁移报告。

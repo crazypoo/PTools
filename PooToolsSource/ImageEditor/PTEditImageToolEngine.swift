@@ -1445,7 +1445,8 @@ public class PTFilterEngine: NSObject, PTEditImageToolEngine {
     public var currentFilter: PTHarBethFilter = .none
     public var thumbnailFilterImages: [UIImage] = []
     private var filterRenderTask: Task<Void, Never>?
-    private var filterSourceIdentity: ObjectIdentifier?
+    private var filterSourceRevision: String?
+    private var filterRenderGeneration: UInt64 = 0
     
     // English: Filter previews use an explicit bounded cache policy.
     // Español: Las previsualizaciones de filtros usan una política de caché acotada explícita.
@@ -1512,20 +1513,23 @@ public class PTFilterEngine: NSObject, PTEditImageToolEngine {
     }
     
     /// 切换滤镜
+    @MainActor
     public func changeFilter(_ filter: PTHarBethFilter) {
         filterRenderTask?.cancel()
+        filterRenderGeneration &+= 1
+        let generation = filterRenderGeneration
         currentFilter = filter
         filterRenderTask = Task { @MainActor [weak self] in
             await Task.yield()
             guard let self, !Task.isCancelled, let context = self.context else { return }
 
             let sourceImage = context.engineOriginalImage
-            let sourceIdentity = ObjectIdentifier(sourceImage)
-            if self.filterSourceIdentity != sourceIdentity {
+            let sourceRevision = self.sourceRevision(for: sourceImage)
+            if self.filterSourceRevision != sourceRevision {
                 self.filterCache.removeAllObjects()
-                self.filterSourceIdentity = sourceIdentity
+                self.filterSourceRevision = sourceRevision
             }
-            let cacheKey = "\(filter.type.rawValue)-\(Int(sourceImage.size.width))-\(Int(sourceImage.size.height))-\(Int(sourceImage.scale))".nsString
+            let cacheKey = "\(sourceRevision)|\(self.filterRevision(for: filter))".nsString
             let resultImage: UIImage
             if filter.type == .none {
                 resultImage = sourceImage
@@ -1533,13 +1537,39 @@ public class PTFilterEngine: NSObject, PTEditImageToolEngine {
                 resultImage = cachedImage
             } else {
                 resultImage = filter.getCurrentFilterImage(image: sourceImage)
-                let cost = max(1, Int(sourceImage.size.width * sourceImage.size.height * 4))
+                let cost = self.imageCacheCost(resultImage)
                 self.filterCache.setObject(resultImage, forKey: cacheKey, cost: cost)
             }
 
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled,
+                  generation == self.filterRenderGeneration,
+                  self.currentFilter === filter else { return }
             context.engineDidUpdateFilteredBaseImage(resultImage)
         }
+    }
+
+    @MainActor
+    private func sourceRevision(for image: UIImage) -> String {
+        let cgIdentity = image.cgImage.map { String(ObjectIdentifier($0).hashValue) } ?? "none"
+        let scale = image.scale.isFinite && image.scale > 0 ? image.scale : 1
+        return "image:\(ObjectIdentifier(image).hashValue)|cg:\(cgIdentity)|size:\(image.size.width)x\(image.size.height)|scale:\(scale)|orientation:\(image.imageOrientation.rawValue)"
+    }
+
+    @MainActor
+    private func filterRevision(for filter: PTHarBethFilter) -> String {
+        let texture = filter.texureSize
+        let toolValues = filter.tools.map { String($0.rawValue) }.joined(separator: ",")
+        return "name:\(filter.name)|type:\(filter.type.rawValue)|texture:\(texture.width)x\(texture.height)|tools:\(toolValues)"
+    }
+
+    @MainActor
+    private func imageCacheCost(_ image: UIImage) -> Int {
+        guard let cgImage = image.cgImage,
+              cgImage.bytesPerRow > 0,
+              cgImage.height > 0 else { return 1 }
+        let result = cgImage.bytesPerRow.multipliedReportingOverflow(by: cgImage.height)
+        guard !result.overflow else { return filterCachePolicy.costLimit }
+        return min(max(result.partialValue, 1), filterCachePolicy.costLimit)
     }
 }
 

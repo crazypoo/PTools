@@ -64,6 +64,7 @@ public class PTCodeView: UIView {
     private var changeString = ""
     private var displaySource: DisplaySource = .generated
     private var refreshTask: Task<Void, Never>?
+    private var refreshGeneration: UInt64 = 0
     private var isInBackground = false
     private var isAttachedToWindow = false
     private var lastTapDate: Date?
@@ -412,12 +413,21 @@ public class PTCodeView: UIView {
         stopRefreshTask()
         guard isAttachedToWindow, !isInBackground, changeTime > 0 else { return }
 
-        let nanoseconds = UInt64(max(0.01, changeTime) * 1_000_000_000)
+        guard let interval = PTTimeSchedulerDuration.clamped(changeTime,
+                                                             minimum: 0.01,
+                                                             maximum: 24 * 60 * 60),
+              let nanoseconds = PTTimeSchedulerDuration.nanoseconds(for: interval),
+              nanoseconds > 0 else { return }
+        let generation = refreshGeneration
         refreshTask = Task { @MainActor [weak self] in
             do {
                 while !Task.isCancelled {
                     try await Task.sleep(nanoseconds: nanoseconds)
-                    guard let self, !Task.isCancelled, self.isAttachedToWindow, !self.isInBackground else {
+                    guard let self,
+                          !Task.isCancelled,
+                          self.refreshGeneration == generation,
+                          self.isAttachedToWindow,
+                          !self.isInBackground else {
                         return
                     }
                     self.handleRefresh(reason: .timer)
@@ -435,6 +445,7 @@ public class PTCodeView: UIView {
     }
 
     private func stopRefreshTask() {
+        refreshGeneration &+= 1
         refreshTask?.cancel()
         refreshTask = nil
     }

@@ -1,0 +1,140 @@
+{
+  "schema": "PT601-V5-Phase-B-Fixture/1",
+  "plan": "PT601-V5-008..020",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-008",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAuth/PTAuth.swift"],
+      "needles": ["PTAuthCredentialStoreCoordinator", "credentialStore.saveToken", "beginSessionOperation"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testAuthUnauthorizedReplayUsesSingleFlightRefresh",
+      "negative": "concurrent refresh waiters cannot each commit an independently stale credential",
+      "owner": "PTAuthService durable credential coordinator"
+    },
+    {
+      "id": "PT601-V5-009",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAuth/PTAuth.swift"],
+      "needles": ["sessionGeneration", "refreshOperation?.task.cancel()", "generation == sessionGeneration"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testAuthUnauthorizedReplayUsesSingleFlightRefresh",
+      "negative": "a stale refresh waiter cannot transition a newer session back to expired",
+      "owner": "PTAuthService session generation"
+    },
+    {
+      "id": "PT601-V5-010",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAuth/PTAuth.swift", "PooToolsSource/PToolsAuthCore/PTAuthCore.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["sessionIdentity", "PTAuthError.sessionChanged", "currentToken() == refreshed"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testAuthUnauthorizedReplayRejectsAnAccountSwitchBeforeReplay",
+      "negative": "a 401 from account A cannot refresh or replay after account B becomes current",
+      "owner": "PTNetworkAuthorizationAdapter session fence"
+    },
+    {
+      "id": "PT601-V5-011",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsDatabaseCore/PTDatabaseCore.swift", "PooToolsSource/PToolsDatabase/PTDatabase.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["StorageMode", "forMemoryDatabase", "makeSQLitePath(for: url, storageMode:"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testMemoryDatabasesAreIsolatedAndTransactionScopeRejectsNestedUse",
+      "negative": "two default in-memory databases cannot share a file or accidentally share another database's tables",
+      "owner": "PTDatabase explicit storage mode"
+    },
+    {
+      "id": "PT601-V5-012",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsDatabase/PTDatabase.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["PTDatabaseLifecycleFence", "Nested transactions are not supported", "lockForCommit"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testMemoryDatabasesAreIsolatedAndTransactionScopeRejectsNestedUse",
+      "negative": "an escaped or nested transaction handle cannot commit after lifecycle close or restore changes the database revision",
+      "owner": "PTDatabase transaction lease and restore fence"
+    },
+    {
+      "id": "PT601-V5-013",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStorage/PTStorage.swift", "Tests/PToolsPlatformTests/PTPlatformTests.swift"],
+      "needles": ["migrationRequested", "waitForOperationsToDrain", "finishMigration"],
+      "behaviorTest": "PTPlatformTests.testStorageMigrationDrainsAnInFlightMutationBeforeStarting",
+      "negative": "a mutation admitted before migration is drained and is never silently undone by a later migration rollback",
+      "owner": "PTStorage namespace migration gate"
+    },
+    {
+      "id": "PT601-V5-014",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStorage/PTStorage.swift", "Tests/PToolsPlatformTests/PTPlatformTests.swift"],
+      "needles": ["keyRevisions", "waitForMutationTurn", "revisionBeforeRead"],
+      "behaviorTest": "PTPlatformTests.testStorageObservationInitialValueSurvivesAnUnrelatedKeyWrite",
+      "negative": "an unrelated key write cannot suppress the initial value or reorder same-key observer notifications",
+      "owner": "PTStorage per-key observation owner"
+    },
+    {
+      "id": "PT601-V5-015",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransferCore/PTTransferCore.swift", "PooToolsSource/PToolsTransfer/PTTransfer.swift", "PooToolsSource/PToolsTransfer/PTTransferResumeStore.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["compareAndSwap", "PTTransferResumeStoreCoordinator", "terminal(for", "transactionGenerations"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testTransferResumeStoreCompareAndSwapIsAtomicAtTheNativeStoreBoundary",
+      "negative": "a late pause, cancel or cleanup from owner A cannot remove or resurrect owner B resume data",
+      "owner": "PTTransferQueue resume owner"
+    },
+    {
+      "id": "PT601-V5-016",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift"],
+      "needles": ["storedResumeMetadata", "If-Range", "partialResponseIsCompatible", "Content-Range"],
+      "behaviorTest": "STATIC_TRANSFER_HTTP_206_CONTENT_RANGE_ETAG_CONTRACT",
+      "negative": "a 206 with a wrong offset, changed ETag, or missing range validator cannot be appended to a partial file",
+      "owner": "PTTransferFileDownloadService resume validator"
+    },
+    {
+      "id": "PT601-V5-017",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift"],
+      "needles": ["ownerDigest", "source.absoluteString", "destination.standardizedFileURL.path"],
+      "behaviorTest": "STATIC_TRANSFER_DESTINATION_SCOPE_CONTRACT",
+      "negative": "the same URL with different authorization scope cannot reuse another account's partial destination",
+      "owner": "PTTransferFileDownloadService destination lease"
+    },
+    {
+      "id": "PT601-V5-018",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["keyGenerationEpoch", "retainedChallengeCount", "challenge.expiresAt"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testAppIntegrityChallengeLedgerRetainsLongLivedConsumedChallenges",
+      "negative": "reset cannot allow an old key generation to repopulate storage and a long-lived challenge cannot expire from the replay ledger early",
+      "owner": "PTAppIntegrityService and challenge ledger"
+    },
+    {
+      "id": "PT601-V5-019",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsConfiguration/PTConfiguration.swift", "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["persistenceKeySuffix", "persistedSnapshotKey", "revision"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testConfigurationSnapshotsUseContextScopedPersistenceAndRevision",
+      "negative": "two contexts sharing a storage backend cannot overwrite or restore each other's last-known-good snapshot",
+      "owner": "PTConfigurationStore persisted revision"
+    },
+    {
+      "id": "PT601-V5-020",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Router/PTRouterServiceManager.swift", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift"],
+      "needles": ["String(reflecting: value)", "servicesCache[key] = nil", "creatorsMap[named] = nil"],
+      "behaviorTest": "PTApplicationInfrastructureTests.testRouterRegistrationInvalidatesThePreviousSingletonCache",
+      "negative": "re-registering a singleton or changing scope cannot return the old cached instance or collide on short type names",
+      "owner": "PTRouterServiceManager service key and cache"
+    }
+  ]
+}

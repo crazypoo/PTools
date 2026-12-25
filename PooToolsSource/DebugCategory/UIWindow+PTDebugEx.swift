@@ -79,37 +79,37 @@ extension UIWindow {
     }
 
     var _snapshot: UIImage? {
-        guard Thread.isMainThread else { return nil }
-        UIGraphicsBeginImageContextWithOptions(layer.frame.size, false, .zero)
-        guard let context = UIGraphicsGetCurrentContext() else { return nil }
-        layer.render(in: context)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return image
+        guard Thread.isMainThread,
+              bounds.width > 0, bounds.height > 0,
+              bounds.width.isFinite, bounds.height.isFinite else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        format.scale = max(window?.screen.scale ?? 1, 1)
+        return UIGraphicsImageRenderer(size: bounds.size, format: format).image { context in
+            layer.render(in: context.cgContext)
+        }
     }
 
     var _snapshotWithTouch: UIImage? {
-        UIGraphicsBeginImageContextWithOptions(layer.frame.size, false, .zero)
-        guard let context = UIGraphicsGetCurrentContext() else { return nil }
-
-        // Draw the original snapshot
-        layer.render(in: context)
-
-        if let circleCenter = Self.lastTouch {
-            // Draw a circle in the center of the image
-            let circleRadius: CGFloat = 20
-
-            context.setLineWidth(2)
-            context.setStrokeColor(UIColor.red.cgColor)
-            context.addArc(center: circleCenter,radius: circleRadius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
-            context.strokePath()
+        guard bounds.width > 0, bounds.height > 0,
+              bounds.width.isFinite, bounds.height.isFinite else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        format.scale = max(window?.screen.scale ?? 1, 1)
+        return UIGraphicsImageRenderer(size: bounds.size, format: format).image { context in
+            let cgContext = context.cgContext
+            layer.render(in: cgContext)
+            if let circleCenter = Self.lastTouch {
+                cgContext.setLineWidth(2)
+                cgContext.setStrokeColor(UIColor.red.cgColor)
+                cgContext.addArc(center: circleCenter,
+                                 radius: 20,
+                                 startAngle: 0,
+                                 endAngle: CGFloat.pi * 2,
+                                 clockwise: true)
+                cgContext.strokePath()
+            }
         }
-
-        // Get the modified image
-        let imageWithCircle = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-
-        return imageWithCircle
     }
 }
 

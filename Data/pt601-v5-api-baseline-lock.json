@@ -1,0 +1,8 @@
+{
+  "schema": "PT601-V5-API-Baseline-Lock/1",
+  "baseline": "api-baseline/6.0.0/public_api.json",
+  "baselineSHA256": "910a34c436eaff41e1c41f79bf652d10c33a41c067a7d2e647c8286fe056956c",
+  "removalManifest": "api-baseline/removals_6.0.1.txt",
+  "removalManifestSHA256": "c607f7912abf7aa7c2f8873627a9549e0f5ba4906dc1acde0b10d7645eb252b3",
+  "policy": "The 6.0.0 baseline and reviewed removal manifest are immutable inputs; generated timestamps and local revision metadata are not API identity."
+}

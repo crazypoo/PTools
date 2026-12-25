@@ -143,6 +143,11 @@ public actor PTHTTPServer {
     private var metrics = PTHTTPServerMetrics()
     private var endpoint: PTHTTPServerEndpoint?
     private var isStopping = false
+    // Every listener attempt owns a generation.  Network.framework may deliver
+    // a late state callback after cancel; that callback must never mutate the
+    // state of a newer listener attempt.
+    private var listenerGeneration: UInt64 = 0
+    private var startContinuationGeneration: UInt64?
 
     public init(configuration: PTHTTPServerConfiguration = PTHTTPServerConfiguration()) {
         self.configuration = configuration
@@ -197,6 +202,8 @@ public actor PTHTTPServer {
     public func start() async throws -> PTHTTPServerEndpoint {
         guard listener == nil else { throw PTHTTPServerError.alreadyRunning }
         guard configuration.port <= 65_535 else { throw PTHTTPServerError.invalidConfiguration("端口无效 / Invalid port / Puerto inválido") }
+        listenerGeneration &+= 1
+        let generation = listenerGeneration
         let parameters = try makeParameters()
         let listener: NWListener
         if configuration.port == 0 {
@@ -221,16 +228,25 @@ public actor PTHTTPServer {
             case .cancelled: event = .cancelled
             default: return
             }
-            Task { await self?.handleListenerEvent(event) }
+            Task { await self?.handleListenerEvent(event, generation: generation) }
         }
         listener.newConnectionHandler = { [weak self] (connection: NWConnection) in
             let transport = PTHTTPNetworkConnectionTransport(connection: connection)
-            Task { await self?.accept(transport) }
+            Task { await self?.accept(transport, generation: generation) }
         }
-        listener.start(queue: DispatchQueue(label: "com.pootools.http.listener", qos: .userInitiated))
-        return try await withCheckedThrowingContinuation { continuation in
-            startContinuation = continuation
-        }
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { continuation in
+                guard generation == listenerGeneration, self.listener != nil else {
+                    continuation.resume(throwing: PTHTTPServerError.cancelled)
+                    return
+                }
+                startContinuation = continuation
+                startContinuationGeneration = generation
+                listener.start(queue: DispatchQueue(label: "com.pootools.http.listener", qos: .userInitiated))
+            }
+        }, onCancel: {
+            Task { await self.cancelStart(generation: generation) }
+        })
     }
 
     public func stop() async {
@@ -245,12 +261,18 @@ public actor PTHTTPServer {
     }
 
     public func forceStop() async {
-        for connection in connections.values { await connection.stop() }
+        listenerGeneration &+= 1
+        let oldConnections = Array(connections.values)
+        let oldListener = listener
+        let oldContinuation = startContinuation
         connections.removeAll()
-        if let continuation = startContinuation {
-            continuation.resume(throwing: PTHTTPServerError.cancelled)
-            startContinuation = nil
+        startContinuation = nil
+        startContinuationGeneration = nil
+        if let oldContinuation {
+            oldContinuation.resume(throwing: PTHTTPServerError.cancelled)
         }
+        oldListener?.cancel()
+        for connection in oldConnections { await connection.stop() }
         listener = nil
         endpoint = nil
         state = .stopped
@@ -311,7 +333,22 @@ public actor PTHTTPServer {
         }
     }
 
-    private func handleListenerEvent(_ event: PTHTTPListenerEvent) {
+    private func cancelStart(generation: UInt64) {
+        guard generation == listenerGeneration,
+              startContinuationGeneration == generation else { return }
+        listenerGeneration &+= 1
+        listener?.cancel()
+        startContinuation?.resume(throwing: PTHTTPServerError.cancelled)
+        startContinuation = nil
+        startContinuationGeneration = nil
+        listener = nil
+        endpoint = nil
+        state = .stopped
+        isStopping = false
+    }
+
+    private func handleListenerEvent(_ event: PTHTTPListenerEvent, generation: UInt64) {
+        guard generation == listenerGeneration else { return }
         switch event {
         case .ready:
             let port = listener?.port?.rawValue ?? configuration.port
@@ -322,22 +359,26 @@ public actor PTHTTPServer {
             state = .ready(endpoint)
             startContinuation?.resume(returning: endpoint)
             startContinuation = nil
+            startContinuationGeneration = nil
         case .failed(let message):
             listener = nil
             state = .failed(message)
             startContinuation?.resume(throwing: PTHTTPServerError.listenerFailed(message))
             startContinuation = nil
+            startContinuationGeneration = nil
         case .cancelled:
-            if state == .starting {
+            if state == .starting, startContinuationGeneration == generation {
                 state = .failed("监听器被取消 / Listener cancelled / El listener fue cancelado")
                 startContinuation?.resume(throwing: PTHTTPServerError.cancelled)
                 startContinuation = nil
+                startContinuationGeneration = nil
             }
         }
     }
 
-    private func accept(_ transport: PTHTTPNetworkConnectionTransport) async {
-        guard !isStopping, connections.count < configuration.maxConnections else {
+    private func accept(_ transport: PTHTTPNetworkConnectionTransport, generation: UInt64) async {
+        guard generation == listenerGeneration, !isStopping, listener != nil,
+              connections.count < configuration.maxConnections else {
             transport.cancel()
             return
         }
@@ -394,6 +435,7 @@ private extension PTHTTPResponse {
 
 private enum PTHTTPResponseWriteError: Error {
     case fileShortRead
+    case invalidHeader
 }
 
 private final class PTHTTPBodyLease: @unchecked Sendable {
@@ -557,6 +599,10 @@ private actor PTHTTPConnection {
                        headOnly: Bool,
                        keepAlive: Bool,
                        httpVersion: String = "HTTP/1.1") async throws -> Bool {
+        guard Self.isValidReasonPhrase(response.status.reasonPhrase) else {
+            throw PTHTTPResponseWriteError.invalidHeader
+        }
+        try Self.validateResponseHeaders(response.headers)
         var headers = response.headers
         let bodyLength: UInt64?
         switch response.body {
@@ -586,6 +632,11 @@ private actor PTHTTPConnection {
             // A known-length body always wins over handler-supplied framing.
             headers = headers.removing("Transfer-Encoding")
                 .setting(String(bodyLength), for: "Content-Length")
+        } else if headOnly {
+            // HEAD has the metadata of the selected representation but never
+            // carries a body.  Unknown-length streams cannot safely advertise
+            // chunk framing for a body that will not be sent.
+            headers = headers.removing("Content-Length").removing("Transfer-Encoding")
         } else {
             // HTTP/1.1 streams are emitted as chunks. HTTP/1.0 has no chunked
             // framing, so the connection is closed after the raw stream ends.
@@ -723,6 +774,47 @@ private actor PTHTTPConnection {
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
         formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss 'GMT'"
         return formatter.string(from: date)
+    }
+
+    private static func isTokenByte(_ byte: UInt8) -> Bool {
+        switch byte {
+        case 33, 35...39, 42...43, 45...46, 48...57, 65...90, 94...122, 124, 126:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private static func isValidReasonPhrase(_ value: String) -> Bool {
+        value.unicodeScalars.allSatisfy { scalar in
+            scalar.value >= 0x20 && scalar.value != 0x7F && scalar.value != 0x0A && scalar.value != 0x0D
+        }
+    }
+
+    private static func validateResponseHeaders(_ headers: PTHTTPHeaders) throws {
+        let contentLengths = headers.values(for: "Content-Length")
+        let transferEncodings = headers.values(for: "Transfer-Encoding")
+        guard contentLengths.count <= 1, transferEncodings.count <= 1,
+              !(contentLengths.isEmpty == false && transferEncodings.isEmpty == false) else {
+            throw PTHTTPResponseWriteError.invalidHeader
+        }
+        for (name, value) in headers.all {
+            guard !name.isEmpty, name.utf8.allSatisfy(isTokenByte),
+                  !value.contains("\r"), !value.contains("\n"),
+                  value.unicodeScalars.allSatisfy({ scalar in
+                      scalar.value == 0x09 || scalar.value >= 0x20 && scalar.value != 0x7F
+                  }) else {
+                throw PTHTTPResponseWriteError.invalidHeader
+            }
+        }
+        if let contentLength = contentLengths.first,
+           (Int64(contentLength.trimmingCharacters(in: .whitespacesAndNewlines)) ?? -1) < 0 {
+            throw PTHTTPResponseWriteError.invalidHeader
+        }
+        if let transferEncoding = transferEncodings.first,
+           transferEncoding.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare("chunked") != .orderedSame {
+            throw PTHTTPResponseWriteError.invalidHeader
+        }
     }
 }
 

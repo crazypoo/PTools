@@ -159,9 +159,9 @@ public protocol PTLocationProviding: Sendable {
     func currentLocation() async -> PTLocationSnapshot?
 }
 
-// English: Preserve the legacy erased model while keeping new value types typed.
-// Español: Conserva el modelo borrado heredado y mantiene tipados los nuevos valores.
-// 中文：保留旧版擦除模型，同时让新的值类型保持明确类型。
+// English: Keep the response model typed at every active API boundary.
+// Español: Mantiene el modelo de respuesta tipado en cada límite activo de la API.
+// 中文：所有 active API 边界都使用明确类型的响应模型。
 public struct PTBaseStructModel<T> {
     public var originalString: String = ""
     public var customerModel: T?
@@ -171,5 +171,3 @@ public struct PTBaseStructModel<T> {
 }
 
 extension PTBaseStructModel: Sendable where T: Sendable {}
-
-public typealias PTLegacyStructModel = PTBaseStructModel<Any>

@@ -65,27 +65,31 @@ public extension UINavigationBar {
     /// Creates a gradient image with the given settings
     static func gradient(size : CGSize, 
                          colors : [UIColor]) -> UIImage? {
-        // Turn the colors into CGColors
-        let cgcolors = colors.map { $0.cgColor }
-        
-        // Begin the graphics context
-        UIGraphicsBeginImageContextWithOptions(size, true, 0.0)
-        
-        // If no context was retrieved, then it failed
-        guard let context = UIGraphicsGetCurrentContext() else { return nil }
-        
-        // From now on, the context gets ended if any return happens
-        defer { UIGraphicsEndImageContext() }
-        
-        // Create the Coregraphics gradient
-        var locations : [CGFloat] = [0.0, 1.0]
-        guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cgcolors as NSArray as CFArray, locations: &locations) else { return nil }
-        
-        // Draw the gradient
-        context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: 0.0), options: [])
-        
-        // Generate the image (the defer takes care of closing the context)
-        return UIGraphicsGetImageFromCurrentImageContext()
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              size.width * size.height <= 16_777_216,
+              !colors.isEmpty else { return nil }
+
+        let gradientColors = colors.count == 1 ? [colors[0], colors[0]] : colors
+        let locations: [CGFloat]
+        if gradientColors.count == 1 {
+            locations = [0]
+        } else {
+            let divisor = CGFloat(gradientColors.count - 1)
+            locations = gradientColors.indices.map { CGFloat($0) / divisor }
+        }
+        guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                                        colors: (gradientColors.map { $0.cgColor } as NSArray) as CFArray,
+                                        locations: locations) else { return nil }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+            context.cgContext.drawLinearGradient(gradient,
+                                                 start: .zero,
+                                                 end: CGPoint(x: size.width, y: 0),
+                                                 options: [])
+        }
     }
     
     /**

@@ -13,24 +13,26 @@ import Foundation
 // Español: Aísla un único waiter de flush para resolverlo con seguridad ante presión acotada.
 // 中文：用 actor 隔离单个 flush 等待方，安全处理有界背压下的完成通知。
 actor PTFileFlushRequest {
-    private var continuation: CheckedContinuation<Void, Never>?
+    private var continuation: CheckedContinuation<PTLogFlushOutcome, Never>?
     private var resolved = false
+    private var outcome: PTLogFlushOutcome = .incomplete
 
-    func wait() async {
+    func wait() async -> PTLogFlushOutcome {
         await withCheckedContinuation { continuation in
             if resolved {
-                continuation.resume()
+                continuation.resume(returning: outcome)
             } else {
                 self.continuation = continuation
             }
         }
     }
 
-    func resolve() {
+    func resolve(_ outcome: PTLogFlushOutcome) {
         let continuation = self.continuation
         self.continuation = nil
+        self.outcome = outcome
         resolved = true
-        continuation?.resume()
+        continuation?.resume(returning: outcome)
     }
 }
 
@@ -68,12 +70,12 @@ actor PTLogFileWriter {
             case let .record(record, flushAfter):
                 append(record)
                 if flushAfter {
-                    flush()
+                    _ = flush()
                 }
             case let .flush(request):
-                flush()
+                let outcome: PTLogFlushOutcome = flush() ? .durable : .incomplete
                 if let request {
-                    await request.resolve()
+                    await request.resolve(outcome)
                 }
             }
         }
@@ -81,12 +83,14 @@ actor PTLogFileWriter {
         closeCurrentFile()
     }
 
-    func flush() {
-        guard !disabled else { return }
+    func flush() -> Bool {
+        guard !disabled else { return false }
         do {
             try flushBuffer()
+            return true
         } catch {
             disable(error: error, operation: "flush")
+            return false
         }
     }
 
@@ -94,10 +98,16 @@ actor PTLogFileWriter {
         guard !disabled else { return }
 
         let line = formattedLine(for: record)
-        guard let data = line.data(using: .utf8) else {
+        guard let encodedData = line.data(using: .utf8) else {
             PTLoggerInternalDiagnostics.report("Unable to encode a log record as UTF-8")
             return
         }
+        // One record is never allowed to grow the in-memory buffer beyond the
+        // configured hard budget. UTF-8 data is intentionally bounded before
+        // it reaches Data.append; the line remains diagnostic-only if truncated.
+        let data = encodedData.count > configuration.bufferSize
+            ? Data(encodedData.prefix(configuration.bufferSize))
+            : encodedData
 
         do {
             try prepareFile(for: data.count)
@@ -117,8 +127,12 @@ actor PTLogFileWriter {
         } else if let fileOpenedAt,
                   now.timeIntervalSince(fileOpenedAt) >= configuration.maximumFileAge {
             try rollover(at: now)
-        } else if currentFileSize + UInt64(buffer.count) + UInt64(incomingByteCount) > configuration.maximumFileSize {
-            try rollover(at: now)
+        } else {
+            let (buffered, firstOverflow) = UInt64(buffer.count).addingReportingOverflow(UInt64(incomingByteCount))
+            let (projected, secondOverflow) = currentFileSize.addingReportingOverflow(buffered)
+            if firstOverflow || secondOverflow || projected > configuration.maximumFileSize {
+                try rollover(at: now)
+            }
         }
     }
 
@@ -155,7 +169,9 @@ actor PTLogFileWriter {
 
         try fileHandle.seekToEnd()
         try fileHandle.write(contentsOf: buffer)
-        currentFileSize += UInt64(buffer.count)
+        let (newSize, overflow) = currentFileSize.addingReportingOverflow(UInt64(buffer.count))
+        guard !overflow else { throw CocoaError(.fileWriteOutOfSpace) }
+        currentFileSize = newSize
         buffer.removeAll(keepingCapacity: true)
     }
 
@@ -223,7 +239,11 @@ actor PTLogFileWriter {
             }
 
             files = existingFiles(in: configuration.directoryURL)
-            var totalSize = files.reduce(UInt64(0)) { $0 + $1.size }
+            var totalSize: UInt64 = 0
+            for file in files {
+                let (next, overflow) = totalSize.addingReportingOverflow(file.size)
+                totalSize = overflow ? UInt64.max : next
+            }
             while totalSize > configuration.maximumTotalSize {
                 guard let file = files.first(where: { $0.url != currentURL }) else { break }
                 remove(file.url)

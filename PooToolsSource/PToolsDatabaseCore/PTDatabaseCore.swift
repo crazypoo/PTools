@@ -99,6 +99,11 @@ public enum PTDatabaseMigrationBackupPolicy: Sendable, Equatable {
 // Español: La configuración de SQLite es inmutable y se aplica al abrir el handle del actor.
 // 中文：SQLite 运行时配置是不可变值，并在 actor 打开句柄时应用。
 public struct PTDatabaseRuntimeConfiguration: Sendable, Equatable, Codable {
+    public enum StorageMode: String, Sendable, Codable {
+        case persistent
+        case memory
+    }
+
     public enum JournalMode: String, Sendable, Codable {
         case wal
         case delete
@@ -120,6 +125,7 @@ public struct PTDatabaseRuntimeConfiguration: Sendable, Equatable, Codable {
     }
 
     public let foreignKeysEnabled: Bool
+    public let storageMode: StorageMode
     public let journalMode: JournalMode
     public let synchronousMode: SynchronousMode
     public let busyTimeoutMilliseconds: Int32
@@ -131,13 +137,48 @@ public struct PTDatabaseRuntimeConfiguration: Sendable, Equatable, Codable {
                 synchronousMode: SynchronousMode = .normal,
                 busyTimeoutMilliseconds: Int32 = 5_000,
                 checkpointOnBackup: Bool = true,
-                checkpointPolicy: CheckpointPolicy? = nil) {
+                checkpointPolicy: CheckpointPolicy? = nil,
+                storageMode: StorageMode = .persistent) {
         self.foreignKeysEnabled = foreignKeysEnabled
+        self.storageMode = storageMode
         self.journalMode = journalMode
         self.synchronousMode = synchronousMode
         self.busyTimeoutMilliseconds = max(0, busyTimeoutMilliseconds)
         self.checkpointPolicy = checkpointPolicy ?? (checkpointOnBackup ? .beforeBackup : .never)
         self.checkpointOnBackup = self.checkpointPolicy == .beforeBackup
+    }
+
+    /// Returns an explicit memory configuration instead of silently applying
+    /// file-oriented WAL defaults to a transient database.
+    public func forMemoryDatabase() -> Self {
+        Self(foreignKeysEnabled: foreignKeysEnabled,
+             journalMode: .memory,
+             synchronousMode: synchronousMode,
+             busyTimeoutMilliseconds: busyTimeoutMilliseconds,
+             checkpointOnBackup: false,
+             checkpointPolicy: .never,
+             storageMode: .memory)
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(foreignKeysEnabled: try container.decodeIfPresent(Bool.self, forKey: .foreignKeysEnabled) ?? true,
+                  journalMode: try container.decodeIfPresent(JournalMode.self, forKey: .journalMode) ?? .wal,
+                  synchronousMode: try container.decodeIfPresent(SynchronousMode.self, forKey: .synchronousMode) ?? .normal,
+                  busyTimeoutMilliseconds: try container.decodeIfPresent(Int32.self, forKey: .busyTimeoutMilliseconds) ?? 5_000,
+                  checkpointOnBackup: try container.decodeIfPresent(Bool.self, forKey: .checkpointOnBackup) ?? true,
+                  checkpointPolicy: try container.decodeIfPresent(CheckpointPolicy.self, forKey: .checkpointPolicy),
+                  storageMode: try container.decodeIfPresent(StorageMode.self, forKey: .storageMode) ?? .persistent)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case foreignKeysEnabled
+        case storageMode
+        case journalMode
+        case synchronousMode
+        case busyTimeoutMilliseconds
+        case checkpointPolicy
+        case checkpointOnBackup
     }
 }
 
@@ -166,17 +207,35 @@ public struct PTDatabaseRuntimeSnapshot: Sendable, Equatable, Codable {
     public let synchronousMode: String
     public let foreignKeysEnabled: Bool
     public let schemaVersion: Int
+    public let storageMode: PTDatabaseRuntimeConfiguration.StorageMode
 
     public init(sqliteVersion: String,
                 journalMode: String,
                 synchronousMode: String,
                 foreignKeysEnabled: Bool,
-                schemaVersion: Int) {
+                schemaVersion: Int,
+                storageMode: PTDatabaseRuntimeConfiguration.StorageMode = .persistent) {
         self.sqliteVersion = sqliteVersion
         self.journalMode = journalMode
         self.synchronousMode = synchronousMode
         self.foreignKeysEnabled = foreignKeysEnabled
         self.schemaVersion = max(0, schemaVersion)
+        self.storageMode = storageMode
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(sqliteVersion: try container.decode(String.self, forKey: .sqliteVersion),
+                  journalMode: try container.decode(String.self, forKey: .journalMode),
+                  synchronousMode: try container.decode(String.self, forKey: .synchronousMode),
+                  foreignKeysEnabled: try container.decode(Bool.self, forKey: .foreignKeysEnabled),
+                  schemaVersion: try container.decode(Int.self, forKey: .schemaVersion),
+                  storageMode: try container.decodeIfPresent(PTDatabaseRuntimeConfiguration.StorageMode.self,
+                                                             forKey: .storageMode) ?? .persistent)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case sqliteVersion, journalMode, synchronousMode, foreignKeysEnabled, schemaVersion, storageMode
     }
 }
 

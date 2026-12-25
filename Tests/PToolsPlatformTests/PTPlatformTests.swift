@@ -43,6 +43,22 @@ final class PTPlatformTests: XCTestCase {
         XCTAssertEqual(request.source, .universalLink)
     }
 
+    func testDeepLinkRejectsReservedOverridesDuplicatesNonFiniteValuesAndUnsafePorts() throws {
+        let configuration = PTDeepLinkConfiguration(schemes: ["myapp"])
+        for rawValue in [
+            "myapp://orders/42?path0=evil",
+            "myapp://orders/42?token=a&token=b",
+            "myapp://orders/42?price=nan"
+        ] {
+            XCTAssertThrowsError(try PTDeepLinkParser.request(from: XCTUnwrap(URL(string: rawValue)),
+                                                               configuration: configuration))
+        }
+        let portURL = try XCTUnwrap(URL(string: "myapp://orders:8443/42"))
+        XCTAssertThrowsError(try PTDeepLinkParser.request(from: portURL, configuration: configuration)) { error in
+            XCTAssertEqual(error as? PTDeepLinkError, .unsupportedHost)
+        }
+    }
+
     func testTypedStorageUsesNamespaceAndRoundTripsValue() async throws {
         let storage = PTStorage(namespace: PTStorageNamespace(module: "tests", feature: "platform"),
                                  backend: PTMemoryStorage())
@@ -54,6 +70,49 @@ final class PTPlatformTests: XCTestCase {
         let otherValue = try await storage.data(for: "other-name")
         XCTAssertEqual(value, "PTools")
         XCTAssertNil(otherValue)
+    }
+
+    func testStorageObservationInitialValueSurvivesAnUnrelatedKeyWrite() async throws {
+        let gate = PTStorageReadGate()
+        let backend = PTDelayedStorageBackend(gate: gate)
+        let storage = PTStorage(namespace: PTStorageNamespace(module: "tests", feature: "observation"),
+                                 backend: backend)
+        let expected = Data("watched".utf8)
+        try await storage.set(expected, for: "watched")
+
+        let streamTask = Task { try await storage.values(for: "watched") }
+        await gate.waitUntilEntered()
+        try await storage.set(Data("unrelated".utf8), for: "other")
+        await gate.release()
+
+        let stream = try await streamTask.value
+        var iterator = stream.makeAsyncIterator()
+        let initial = await iterator.next() ?? nil
+        XCTAssertEqual(initial, expected)
+    }
+
+    func testStorageMigrationDrainsAnInFlightMutationBeforeStarting() async throws {
+        let gate = PTMigrationGate()
+        let backend = PTMemoryStorage()
+        let storage = PTStorage(namespace: PTStorageNamespace(module: "tests", feature: "migration"),
+                                 backend: backend)
+        let migration = PTBlockingStorageMigration(gate: gate)
+        let migrationTask = Task { try await storage.apply([migration], fromVersion: 0) }
+        await gate.waitUntilEntered()
+
+        let mutationTask = Task {
+            try await storage.set(Data("after-migration".utf8), for: "value")
+            return true
+        }
+        await Task.yield()
+        XCTAssertFalse(mutationTask.isCancelled)
+        await gate.release()
+        let finalVersion = try await migrationTask.value
+        let mutationCompleted = try await mutationTask.value
+        let stored = try await storage.data(for: "value")
+        XCTAssertEqual(finalVersion, 1)
+        XCTAssertTrue(mutationCompleted)
+        XCTAssertEqual(stored, Data("after-migration".utf8))
     }
 
     func testConnectivitySnapshotKeepsNewAddressFamilyFlags() throws {
@@ -110,4 +169,94 @@ final class PTPlatformTests: XCTestCase {
         XCTAssertEqual(decoded, trigger)
     }
 #endif
+}
+
+private actor PTStorageReadGate {
+    private var blocked = true
+    private var entered = false
+    private var enteredWaiters: [CheckedContinuation<Void, Never>] = []
+    private var releaseWaiters: [CheckedContinuation<Void, Never>] = []
+
+    func waitUntilEntered() async {
+        if entered { return }
+        await withCheckedContinuation { enteredWaiters.append($0) }
+    }
+
+    func wait() async {
+        entered = true
+        let waiters = enteredWaiters
+        enteredWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
+        guard blocked else { return }
+        await withCheckedContinuation { releaseWaiters.append($0) }
+    }
+
+    func release() {
+        blocked = false
+        let waiters = releaseWaiters
+        releaseWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
+    }
+}
+
+private actor PTDelayedStorageBackend: PTStorageBackend {
+    private let gate: PTStorageReadGate
+    private var values: [String: Data] = [:]
+
+    init(gate: PTStorageReadGate) {
+        self.gate = gate
+    }
+
+    func data(for key: String) async throws -> Data? {
+        await gate.wait()
+        return values[key]
+    }
+
+    func set(_ data: Data, for key: String) async throws {
+        values[key] = data
+    }
+
+    func removeValue(for key: String) async throws {
+        values[key] = nil
+    }
+}
+
+private actor PTMigrationGate {
+    private var entered = false
+    private var released = false
+    private var enteredWaiters: [CheckedContinuation<Void, Never>] = []
+    private var releaseWaiters: [CheckedContinuation<Void, Never>] = []
+
+    func waitUntilEntered() async {
+        if entered { return }
+        await withCheckedContinuation { enteredWaiters.append($0) }
+    }
+
+    func wait() async {
+        entered = true
+        let waiters = enteredWaiters
+        enteredWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
+        if released { return }
+        await withCheckedContinuation { releaseWaiters.append($0) }
+    }
+
+    func release() {
+        released = true
+        let waiters = releaseWaiters
+        releaseWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
+    }
+}
+
+private struct PTBlockingStorageMigration: PTStorageMigration {
+    let gate: PTMigrationGate
+    let identifier = "phase-b-blocking-migration"
+    let fromVersion = 0
+    let toVersion = 1
+
+    func migrate(using context: PTStorageMigrationContext) async throws {
+        await gate.wait()
+        try await context.write("migrated", Data("yes".utf8))
+    }
 }

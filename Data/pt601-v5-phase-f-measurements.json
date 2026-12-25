@@ -1,0 +1,16 @@
+{
+  "schema": "PT601-V5-Phase-F-Measurement-Registry/1",
+  "version": "6.0.1",
+  "status": "PENDING_JAX",
+  "comparisonRule": "same device, OS, SDK, build configuration, data fixture, network/cache condition and measurement duration",
+  "scenarios": [
+    {"id": "form-submit", "metrics": ["p50", "p95", "peakMemory"], "accessibility": ["DynamicType", "VoiceOver"], "status": "PENDING_JAX"},
+    {"id": "tree-picker-long-name", "metrics": ["layoutTime", "frameTime", "peakMemory"], "accessibility": ["VoiceOver", "RTL", "DynamicType"], "status": "PENDING_JAX"},
+    {"id": "tabbar-drag", "metrics": ["frameTime", "hitches", "peakMemory"], "accessibility": ["VoiceOver", "ReduceMotion"], "status": "PENDING_JAX"},
+    {"id": "banner-cache", "metrics": ["p50", "p95", "cacheHitRate", "peakMemory"], "accessibility": ["DynamicType", "VoiceOver"], "status": "PENDING_JAX"},
+    {"id": "constraint-layout", "metrics": ["layoutTime", "p95", "peakMemory"], "accessibility": ["DynamicType", "RTL"], "status": "PENDING_JAX"},
+    {"id": "media-thumbnail", "metrics": ["p50", "p95", "peakMemory", "cancellationCount"], "accessibility": ["VoiceOver"], "status": "PENDING_JAX"},
+    {"id": "storekit-notification-logging", "metrics": ["p50", "p95", "droppedFlushes", "peakMemory"], "accessibility": [], "status": "PENDING_JAX"},
+    {"id": "release-archive", "metrics": ["archiveSize", "startupTime", "warningCount"], "accessibility": ["PrivacyManifest"], "status": "PENDING_JAX"}
+  ]
+}

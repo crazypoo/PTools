@@ -243,7 +243,7 @@ public struct PTStorageLastKnownGoodStore: PTLastKnownGoodStore {
     }
 
     private func key(for context: PTConfigurationContext) -> String {
-        "\(keyPrefix).\(context.environment.rawValue).\(context.deviceFamily)"
+        "\(keyPrefix).\(context.persistenceKeySuffix)"
     }
 }
 
@@ -301,15 +301,16 @@ public actor PTPersistentLastKnownGoodConfigurationProvider: PTConfigurationProv
     }
 
     public func values(for context: PTConfigurationContext) async throws -> [String: Data] {
+        let scopedKey = PTStorageKey<[String: Data]>("\(key.rawValue).\(context.persistenceKeySuffix)")
         do {
             let values = try await remote.values(for: context)
             if let verifier, try await verifier.verify(values: values, context: context) == false {
                 throw PTConfigurationError.remoteProviderFailed
             }
-            try? await storage.set(values, for: key)
+            try? await storage.set(values, for: scopedKey)
             return values
         } catch {
-            return try await storage.value(for: key) ?? [:]
+            return try await storage.value(for: scopedKey) ?? [:]
         }
     }
 }

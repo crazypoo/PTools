@@ -21,7 +21,7 @@ import PooToolsHud
 import PooToolsLoading
 #endif
 
-public let OutputFilePath = FileManager.pt.DocumnetsDirectory() + "/AudioEditor"
+public let OutputFilePath = FileManager.pt.DocumentsDirectory() + "/AudioEditor"
 
 /// 基于 Swift Actor 的现代化防抖器，保证高并发下的线程安全
 public actor PTDebouncer {
@@ -62,14 +62,20 @@ extension UIImage {
         var newSize = CGRect(origin: .zero, size: self.size).applying(CGAffineTransform(rotationAngle: CGFloat(radians))).size
         newSize.width = floor(newSize.width)
         newSize.height = floor(newSize.height)
-        UIGraphicsBeginImageContextWithOptions(newSize, false, self.scale)
-        let context = UIGraphicsGetCurrentContext()
-        context?.translateBy(x: newSize.width/2, y: newSize.height/2)
-        context?.rotate(by: CGFloat(radians))
-        self.draw(in: CGRect(x: -self.size.width/2, y: -self.size.height/2, width: self.size.width, height: self.size.height))
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return newImage
+        guard newSize.width > 0, newSize.height > 0,
+              newSize.width.isFinite, newSize.height.isFinite,
+              newSize.width * newSize.height <= 16_777_216 else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: newSize, format: format).image { context in
+            context.cgContext.translateBy(x: newSize.width / 2, y: newSize.height / 2)
+            context.cgContext.rotate(by: CGFloat(radians))
+            self.draw(in: CGRect(x: -self.size.width / 2,
+                                 y: -self.size.height / 2,
+                                 width: self.size.width,
+                                 height: self.size.height))
+        }
     }
 }
 
@@ -925,7 +931,7 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
 
             var resultURL = convertedURL
             if !configuration.isOnlyAudio, configuration.filterType != .none {
-                let outputURL = URL(fileURLWithPath: FileManager.pt.DocumnetsDirectory())
+                let outputURL = URL(fileURLWithPath: FileManager.pt.DocumentsDirectory())
                     .appendingPathComponent("PTVideoEditor_\(UUID().uuidString).\(configuration.outputType.name)")
                 cleanupURLs.insert(outputURL)
                 resultURL = try await harbethExportAsync(sourceURL: convertedURL,

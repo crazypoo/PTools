@@ -110,6 +110,17 @@ public struct PTConfigurationContext: Codable, Hashable, Sendable {
         self.deviceFamily = deviceFamily
         self.locale = locale
     }
+
+    /// Stable, context-complete suffix for persisted configuration records.
+    /// App/build/OS/locale changes must not reuse another context's snapshot.
+    public var persistenceKeySuffix: String {
+        let material = [environment.rawValue, appVersion, buildNumber, osVersion, deviceFamily, locale]
+            .joined(separator: "\u{1F}")
+        return Data(material.utf8).base64EncodedString()
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "=", with: "")
+    }
 }
 
 public struct PTConfigurationSnapshot: Codable, Hashable, Sendable {
@@ -118,17 +129,20 @@ public struct PTConfigurationSnapshot: Codable, Hashable, Sendable {
     public let sources: [String: PTConfigurationSource]
     public let flags: [String: PTFeatureFlagState]
     public let createdAt: Date
+    public let revision: UInt64
 
     public init(context: PTConfigurationContext,
                 values: [String: Data] = [:],
                 sources: [String: PTConfigurationSource] = [:],
                 flags: [String: PTFeatureFlagState] = [:],
-                createdAt: Date = .now) {
+                createdAt: Date = .now,
+                revision: UInt64 = 0) {
         self.context = context
         self.values = values
         self.sources = sources
         self.flags = flags
         self.createdAt = createdAt
+        self.revision = revision
     }
 
     public init(from decoder: Decoder) throws {
@@ -138,10 +152,11 @@ public struct PTConfigurationSnapshot: Codable, Hashable, Sendable {
         sources = try container.decodeIfPresent([String: PTConfigurationSource].self, forKey: .sources) ?? [:]
         flags = try container.decodeIfPresent([String: PTFeatureFlagState].self, forKey: .flags) ?? [:]
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? .now
+        revision = try container.decodeIfPresent(UInt64.self, forKey: .revision) ?? 0
     }
 
     private enum CodingKeys: String, CodingKey {
-        case context, values, sources, flags, createdAt
+        case context, values, sources, flags, createdAt, revision
     }
 
     public func value<Value: Codable & Sendable>(for key: PTConfigKey<Value>) throws -> Value {
@@ -307,6 +322,12 @@ public actor PTConfigurationStore {
     private var currentSnapshot: PTConfigurationSnapshot
     private var refreshGeneration = 0
 
+    private var persistedSnapshotKey: PTStorageKey<PTConfigurationSnapshot> {
+        PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot.\(context.persistenceKeySuffix)")
+    }
+
+    private let legacySnapshotKey = PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")
+
     public init(context: PTConfigurationContext = .init(),
                 defaults: [String: Data] = [:],
                 bundle: [String: Data] = [:],
@@ -361,7 +382,7 @@ public actor PTConfigurationStore {
                     throw error
                 }
                 if let storage,
-                   let cached = try? await storage.value(for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")),
+                   let cached = try? await loadPersistedSnapshot(from: storage),
                    cached.context == context {
                     guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
                     currentSnapshot = cached
@@ -403,11 +424,12 @@ public actor PTConfigurationStore {
         let snapshot = PTConfigurationSnapshot(context: context,
                                                values: resolved,
                                                sources: resolvedSources,
-                                               flags: resolvedFlags)
+                                               flags: resolvedFlags,
+                                               revision: UInt64(max(0, generation)))
         if let storage {
             do {
                 try await storage.set(snapshot,
-                                      for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot"))
+                                      for: persistedSnapshotKey)
             } catch {
                 if generation == refreshGeneration {
                     layers[.remote] = previousRemoteLayer
@@ -457,12 +479,25 @@ public actor PTConfigurationStore {
 
     public func loadCachedSnapshot() async throws -> PTConfigurationSnapshot? {
         guard let storage,
-              let cached = try await storage.value(for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")) else {
+              let cached = try await loadPersistedSnapshot(from: storage) else {
             return nil
         }
         guard cached.context == context else { return nil }
+        refreshGeneration = max(refreshGeneration, Int(min(cached.revision, UInt64(Int.max))))
         currentSnapshot = cached
         return cached
+    }
+
+    private func loadPersistedSnapshot(from storage: PTStorage) async throws -> PTConfigurationSnapshot? {
+        if let scoped = try await storage.value(for: persistedSnapshotKey) {
+            return scoped
+        }
+        // Read the pre-V5 key only as a migration source, and only accept a
+        // snapshot whose embedded context is an exact match.
+        guard let legacy = try await storage.value(for: legacySnapshotKey),
+              legacy.context == context else { return nil }
+        try? await storage.set(legacy, for: persistedSnapshotKey)
+        return legacy
     }
 
 #if DEBUG

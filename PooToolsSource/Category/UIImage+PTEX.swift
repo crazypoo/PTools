@@ -45,6 +45,47 @@ private func ptCheckedImagePixelCount(size: CGSize, scale: CGFloat) -> Int64? {
     return result.partialValue
 }
 
+// Keep all bitmap allocations behind checked geometry.  vImage works in pixels,
+// while UIImage sizes are normally expressed in points, so callers must choose
+// the scale explicitly instead of mixing the two units in an Int conversion.
+private func ptCheckedImagePixelDimensions(size: CGSize, scale: CGFloat) -> (width: Int, height: Int)? {
+    guard size.width.isFinite, size.height.isFinite,
+          size.width > 0, size.height > 0,
+          scale.isFinite, scale > 0 else { return nil }
+
+    let pixelWidth = (size.width * scale).rounded(.up)
+    let pixelHeight = (size.height * scale).rounded(.up)
+    guard pixelWidth.isFinite, pixelHeight.isFinite,
+          pixelWidth > 0, pixelHeight > 0,
+          Double(pixelWidth) <= Double(Int.max),
+          Double(pixelHeight) <= Double(Int.max) else { return nil }
+
+    let width = Int(pixelWidth)
+    let height = Int(pixelHeight)
+    let pixels = width.multipliedReportingOverflow(by: height)
+    guard !pixels.overflow,
+          Int64(pixels.partialValue) <= ptMaximumImagePixelCount else { return nil }
+    return (width, height)
+}
+
+private func ptCheckedImageBufferLayout(width: Int,
+                                        height: Int,
+                                        bytesPerPixel: Int = 4,
+                                        alignment: Int = 16) -> (bytesPerRow: Int, byteCount: Int)? {
+    guard width > 0, height > 0, bytesPerPixel > 0, alignment > 0 else { return nil }
+    let unaligned = width.multipliedReportingOverflow(by: bytesPerPixel)
+    guard !unaligned.overflow else { return nil }
+    let padding = alignment - 1
+    let padded = unaligned.partialValue.addingReportingOverflow(padding)
+    guard !padded.overflow else { return nil }
+    let bytesPerRow = (padded.partialValue / alignment) * alignment
+    let total = height.multipliedReportingOverflow(by: bytesPerRow)
+    guard !total.overflow,
+          total.partialValue > 0,
+          Int64(total.partialValue) <= ptMaximumImageByteCount else { return nil }
+    return (bytesPerRow, total.partialValue)
+}
+
 // English: Keep GIF decoding limits as a value passed into the low-level decoder.
 // Español: Mantiene los límites de decodificación GIF como un valor que recibe el decodificador de bajo nivel.
 // 中文：将 GIF 解码限制作为值传入底层解码器，避免底层反向依赖 ImageEditor。
@@ -1050,61 +1091,21 @@ public extension PTPOP where Base: UIImage {
     }
 
     func fixOrientation() -> UIImage {
-        if base.imageOrientation == .up {
+        guard base.imageOrientation != .up,
+              base.cgImage != nil,
+              let pixelCount = ptCheckedImagePixelCount(size: base.size,
+                                                        scale: base.scale.isFinite && base.scale > 0 ? base.scale : 1),
+              pixelCount > 0 else {
             return base
         }
-        
-        var transform = CGAffineTransform.identity
-        
-        switch base.imageOrientation {
-        case .down, .downMirrored:
-            transform = CGAffineTransform(translationX: base.size.width, y: base.size.height)
-            transform = transform.rotated(by: .pi)
-        case .left, .leftMirrored:
-            transform = CGAffineTransform(translationX: base.size.width, y: 0)
-            transform = transform.rotated(by: CGFloat.pi / 2)
-        case .right, .rightMirrored:
-            transform = CGAffineTransform(translationX: 0, y: base.size.height)
-            transform = transform.rotated(by: -CGFloat.pi / 2)
-        default:
-            break
+
+        let scale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: base.size, format: format).image { _ in
+            base.draw(in: CGRect(origin: .zero, size: base.size))
         }
-        
-        switch base.imageOrientation {
-        case .upMirrored, .downMirrored:
-            transform = transform.translatedBy(x: base.size.width, y: 0)
-            transform = transform.scaledBy(x: -1, y: 1)
-        case .leftMirrored, .rightMirrored:
-            transform = transform.translatedBy(x: base.size.height, y: 0)
-            transform = transform.scaledBy(x: -1, y: 1)
-        default:
-            break
-        }
-        
-        guard let cgImage = base.cgImage, let colorSpace = cgImage.colorSpace else {
-            return base
-        }
-        let context = CGContext(
-            data: nil,
-            width: Int(base.size.width),
-            height: Int(base.size.height),
-            bitsPerComponent: cgImage.bitsPerComponent,
-            bytesPerRow: 0,
-            space: colorSpace,
-            bitmapInfo: cgImage.bitmapInfo.rawValue
-        )
-        context?.concatenate(transform)
-        switch base.imageOrientation {
-        case .left, .leftMirrored, .right, .rightMirrored:
-            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: base.size.height, height: base.size.width))
-        default:
-            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: base.size.width, height: base.size.height))
-        }
-        
-        guard let newCgImage = context?.makeImage() else {
-            return base
-        }
-        return UIImage(cgImage: newCgImage)
     }
 
     /// Resize image. Processing speed is better than resize(:) method
@@ -1113,11 +1114,17 @@ public extension PTPOP where Base: UIImage {
     ///   - scale: The scale factor of the image
     func resize_vI(_ size: CGSize, scale: CGFloat? = nil) -> UIImage? {
         guard let cgImage = base.cgImage else { return nil }
-        
+
+        guard let dimensions = ptCheckedImagePixelDimensions(size: size, scale: 1),
+              let layout = ptCheckedImageBufferLayout(width: dimensions.width,
+                                                       height: dimensions.height) else {
+            return nil
+        }
+
         var format = vImage_CGImageFormat(bitsPerComponent: 8,
                                           bitsPerPixel: 32,
                                           colorSpace: nil,
-                                          bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.first.rawValue),
+                                          bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue),
                                           version: 0,
                                           decode: nil,
                                           renderingIntent: .defaultIntent)
@@ -1130,16 +1137,18 @@ public extension PTPOP where Base: UIImage {
         var error = vImageBuffer_InitWithCGImage(&sourceBuffer, &format, nil, cgImage, numericCast(kvImageNoFlags))
         guard error == kvImageNoError else { return nil }
         
-        let destWidth = Int(size.width)
-        let destHeight = Int(size.height)
-        let bytesPerPixel = cgImage.bitsPerPixel / 8
-        let destBytesPerRow = destWidth * bytesPerPixel
-        
-        let destData = UnsafeMutablePointer<UInt8>.allocate(capacity: destHeight * destBytesPerRow)
+        let destData = UnsafeMutablePointer<UInt8>.allocate(capacity: layout.byteCount)
+        destData.initialize(repeating: 0, count: layout.byteCount)
+        var ownsDestinationBuffer = true
         defer {
-            destData.deallocate()
+            if ownsDestinationBuffer {
+                destData.deallocate()
+            }
         }
-        var destBuffer = vImage_Buffer(data: destData, height: vImagePixelCount(destHeight), width: vImagePixelCount(destWidth), rowBytes: destBytesPerRow)
+        var destBuffer = vImage_Buffer(data: destData,
+                                       height: vImagePixelCount(dimensions.height),
+                                       width: vImagePixelCount(dimensions.width),
+                                       rowBytes: layout.bytesPerRow)
         
         // scale the image
         error = vImageScale_ARGB8888(&sourceBuffer, &destBuffer, nil, numericCast(kvImageHighQualityResampling))
@@ -1148,9 +1157,14 @@ public extension PTPOP where Base: UIImage {
         // create a CGImage from vImage_Buffer
         guard let destCGImage = vImageCreateCGImageFromBuffer(&destBuffer, &format, nil, nil, numericCast(kvImageNoFlags), &error)?.takeRetainedValue() else { return nil }
         guard error == kvImageNoError else { return nil }
-        
+        // With a nil data provider vImage owns the destination buffer after a
+        // successful image creation.  Do not free it a second time.
+        ownsDestinationBuffer = false
+
         // create a UIImage
-        return UIImage(cgImage: destCGImage, scale: scale ?? base.scale, orientation: base.imageOrientation)
+        let outputScale = scale.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+            ?? (base.scale.isFinite && base.scale > 0 ? base.scale : 1)
+        return UIImage(cgImage: destCGImage, scale: outputScale, orientation: .up)
     }
 
 
@@ -1501,19 +1515,23 @@ public extension PTPOP where Base: UIImage {
     ///  - resizeSize: 图片调整Size
     /// - Returns: 调整后图片
     func resizeIO(resizeSize: CGSize) -> UIImage? {
+        let outputScale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        guard let target = ptCheckedImagePixelDimensions(size: resizeSize, scale: outputScale) else {
+            return nil
+        }
         if base.size == resizeSize {
             return base
         }
         guard let imageData = base.pngData() else { return nil }
         guard let imageSource = CGImageSourceCreateWithData(imageData as CFData, nil) else { return nil }
-        
-        let maxPixelSize = max(base.size.width, base.size.height)
+
+        let maxPixelSize = max(target.width, target.height)
         let options = [kCGImageSourceCreateThumbnailWithTransform: true,
                    kCGImageSourceCreateThumbnailFromImageIfAbsent: true,
                               kCGImageSourceThumbnailMaxPixelSize: maxPixelSize] as [CFString : Any]
         
-        let resizedImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary).flatMap{
-            UIImage(cgImage: $0)
+        let resizedImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary).flatMap {
+            UIImage(cgImage: $0, scale: outputScale, orientation: .up)
         }
         return resizedImage
     }
@@ -1524,22 +1542,26 @@ public extension PTPOP where Base: UIImage {
     ///  - resizeSize: 图片调整Size
     /// - Returns: 调整后图片
     func resizeCG(resizeSize: CGSize) -> UIImage? {
+        let outputScale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        guard let target = ptCheckedImagePixelDimensions(size: resizeSize, scale: outputScale) else {
+            return nil
+        }
         if base.size == resizeSize {
             return base
         }
-        guard  let cgImage = base.cgImage else { return nil }
-        guard  let colorSpace = cgImage.colorSpace else { return nil }
-        guard let context = CGContext(data: nil,
-                                      width: Int(resizeSize.width),
-                                      height: Int(resizeSize.height),
-                                      bitsPerComponent: cgImage.bitsPerComponent,
-                                      bytesPerRow: cgImage.bytesPerRow,
+        guard let cgImage = base.cgImage,
+              let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil,
+                                      width: target.width,
+                                      height: target.height,
+                                      bitsPerComponent: 8,
+                                      bytesPerRow: 0,
                                       space: colorSpace,
-                                      bitmapInfo: cgImage.bitmapInfo.rawValue) else { return nil }
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else { return nil }
         context.interpolationQuality = .high
-        context.draw(cgImage, in: CGRect(origin: .zero, size: resizeSize))
+        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: target.width, height: target.height))
         let resizedImage = context.makeImage().flatMap {
-            UIImage(cgImage: $0)
+            UIImage(cgImage: $0, scale: outputScale, orientation: .up)
         }
         return resizedImage
     }

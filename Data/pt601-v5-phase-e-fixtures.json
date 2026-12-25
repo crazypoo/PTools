@@ -1,0 +1,170 @@
+{
+  "schema": "PT601-V5-Phase-E-Fixture/1",
+  "plan": "PT601-V5-044..059",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V5-044",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsForm/PTForm.swift"],
+      "needles": ["isStale", "validateSnapshot", "submissionInProgress"],
+      "behaviorTest": "STATIC_FORM_SUBMITTED_SNAPSHOT_CONTRACT",
+      "negative": "a validation result from a superseded field generation cannot submit values that were not in the captured snapshot",
+      "owner": "PTForm immutable submit snapshot owner"
+    },
+    {
+      "id": "PT601-V5-045",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsForm/PTForm.swift"],
+      "needles": ["validationOperationIDs", "operationID", "validationTasks"],
+      "behaviorTest": "STATIC_FORM_DEBOUNCE_GENERATION_CONTRACT",
+      "negative": "cancelling an old field validation cannot clear or replace the newer task and operation identity",
+      "owner": "PTForm field validation generation owner"
+    },
+    {
+      "id": "PT601-V5-046",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsCore/PTTimeScheduler.swift", "PooToolsSource/Banner/PTBannerPresenter.swift"],
+      "needles": ["PTTimeSchedulerDuration", "startedAtNanoseconds", "PTSystemClock"],
+      "behaviorTest": "STATIC_BANNER_MONOTONIC_DURATION_CONTRACT",
+      "negative": "NaN, infinity, negative and oversized banner durations do not trap or extend from a wall-clock jump",
+      "owner": "PTBanner monotonic timer owner"
+    },
+    {
+      "id": "PT601-V5-047",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsCore/PTTimeScheduler.swift", "PooToolsSource/ActionsheetAndAlert/PTAlertTips.swift"],
+      "needles": ["PTTimeSchedulerDuration.nanoseconds", "isFinite", "maximum: 24 * 60 * 60"],
+      "behaviorTest": "STATIC_ALERT_TIMER_BOUNDARY_CONTRACT",
+      "negative": "floating-point timer values are checked and bounded before UInt64 conversion",
+      "owner": "PTAlertTips checked duration owner"
+    },
+    {
+      "id": "PT601-V5-048",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsCore/PTTimeScheduler.swift", "PooToolsSource/CodeView/PTCodeView.swift"],
+      "needles": ["refreshGeneration", "stopRefreshTask", "PTTimeSchedulerDuration.clamped"],
+      "behaviorTest": "STATIC_CODEVIEW_TIMER_GENERATION_CONTRACT",
+      "negative": "restarting or stopping the refresh timer cannot leave an old repeating task active after a new interval is installed",
+      "owner": "PTCodeView refresh generation owner"
+    },
+    {
+      "id": "PT601-V5-049",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift", "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift"],
+      "needles": ["registeredHandles", "store.remove", "func contains"],
+      "behaviorTest": "STATIC_CONSTRAINT_LAYOUT_TRANSACTION_CONTRACT",
+      "negative": "a failed registration rolls back only handles introduced by that activation and restores native state",
+      "owner": "PTConstraintLayout transactional activation owner"
+    },
+    {
+      "id": "PT601-V5-050",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Picker/PTBasePickerView.swift"],
+      "needles": ["safeSampleLimit", "visibleRows", "sampledTexts"],
+      "behaviorTest": "STATIC_TREE_PICKER_LONG_NAME_CONTRACT",
+      "negative": "long non-selected names remain in a bounded measurement sample and retain a readable width path",
+      "owner": "PTTreePicker measurement owner"
+    },
+    {
+      "id": "PT601-V5-051",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarSelectionCoordinator.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "needles": ["ids.allSatisfy", "Set(ids).count", "duplicateIdentity", "selectionAnimationGeneration"],
+      "behaviorTest": "STATIC_TABBAR_IDENTITY_GENERATION_CONTRACT",
+      "negative": "empty or duplicate dynamic IDs cannot create a partial projection, and stale animation generations cannot complete a newer transaction",
+      "owner": "PTTabBar projection and animation generation owner"
+    },
+    {
+      "id": "PT601-V5-052",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/DarkMode/PTThemeProvider.swift", "PooToolsSource/DarkMode/PTDrakModeOption.swift", "Package.swift"],
+      "needles": ["PTThemeRegistryProvider", "NSHashTable.weakObjects", "PToolsTheme"],
+      "behaviorTest": "STATIC_THEME_PROVIDER_OWNER_CONTRACT",
+      "negative": "theme updates have one canonical provider and weak observer ownership instead of duplicate mutable registries",
+      "owner": "PTTheme registry provider owner"
+    },
+    {
+      "id": "PT601-V5-053",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/AutoScale+PTEX.swift"],
+      "needles": ["autoWidth(in window", "autoHeight(in window", "PTSceneContext.activeWindow"],
+      "behaviorTest": "STATIC_SCENE_GEOMETRY_CONTRACT",
+      "negative": "scene-bound scale calculations do not use UIScreen as the primary geometry source when a host window exists",
+      "owner": "scene-aware AutoScale geometry owner"
+    },
+    {
+      "id": "PT601-V5-054",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsNotifications/PTNotifications.swift"],
+      "needles": ["invalidAttachment", "remoteRequiresServerDelivery", "repeats", "timeInterval"],
+      "behaviorTest": "STATIC_NOTIFICATION_TRIGGER_BOUNDARY_CONTRACT",
+      "negative": "invalid attachments, remote-only delivery, non-finite intervals and invalid calendar/location triggers fail explicitly",
+      "owner": "PTNotification trigger policy owner"
+    },
+    {
+      "id": "PT601-V5-055",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsNotifications/PTNotifications.swift"],
+      "needles": ["PTNotificationDelegateMultiplexer", "pt.eventRevision", "routeAdapter"],
+      "behaviorTest": "STATIC_NOTIFICATION_DELEGATE_DEDUP_CONTRACT",
+      "negative": "the same notification event is not routed twice and an existing host delegate is not overwritten without forwarding",
+      "owner": "PTNotification host delegate and route dedup owner"
+    },
+    {
+      "id": "PT601-V5-056",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStoreKit/PTStoreKit.swift"],
+      "needles": ["listenerGeneration", "pendingTransactions", "acknowledge(transactionID:"],
+      "behaviorTest": "STATIC_STOREKIT_MONITOR_ACK_CONTRACT",
+      "negative": "listener restart cannot publish stale events and a verified transaction is finished only after durable host acknowledgement",
+      "owner": "PTTransactionMonitor generation and acknowledgement owner"
+    },
+    {
+      "id": "PT601-V5-057",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStoreKit/PTStoreKit.swift"],
+      "needles": ["verifiedStatuses", "status.transaction", "purchaseDate"],
+      "behaviorTest": "STATIC_STOREKIT_SUBSCRIPTION_STATUS_CONTRACT",
+      "negative": "unverified subscription statuses cannot determine entitlement and selection is based on the latest verified transaction",
+      "owner": "verified StoreKit subscription selection owner"
+    },
+    {
+      "id": "PT601-V5-058",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift"],
+      "needles": ["registrationFailed", "PTBackgroundTaskScheduleOutcome", "scheduleAll"],
+      "behaviorTest": "STATIC_BACKGROUND_TASK_REGISTRATION_CONTRACT",
+      "negative": "failed registration never pollutes the owner registry and scheduleAll reports each independent failure",
+      "owner": "PTBackgroundTasks registration ownership owner"
+    },
+    {
+      "id": "PT601-V5-059",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsLogging/Core/PTLogTypes.swift", "PooToolsSource/PToolsLogging/File/PTLogFileWriter.swift", "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift"],
+      "needles": ["PTLogFlushOutcome", "flushDurably", "addingReportingOverflow", "PTTimeSchedulerDuration"],
+      "behaviorTest": "STATIC_LOG_FLUSH_BACKPRESSURE_CONTRACT",
+      "negative": "flush reports incomplete when a request is dropped or a write fails, and oversized records/budgets cannot overflow arithmetic",
+      "owner": "PTFileLogDestination durable flush owner"
+    }
+  ]
+}

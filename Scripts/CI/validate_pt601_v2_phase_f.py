@@ -14,10 +14,8 @@ from generate_pt601_v2_status import (
     BASE_REVISION,
     GENERATED_PATHS,
     PROTECTED_TAG_REVISION,
-    canonical_input_paths,
-    sha256_path,
-    source_inputs_digest,
 )
+from pt601_provenance import canonical_input_paths, sha256_path, source_inputs_digest, source_worktree_status
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,7 +81,7 @@ def check_external_attestation(ledger: dict[str, object]) -> None:
     head = git("rev-parse", "HEAD")
     if attestation.get("checkoutRevision") != head:
         fail("external attestation checkoutRevision does not match this checkout")
-    if attestation.get("workingTree") != "CLEAN" or git("status", "--short"):
+    if attestation.get("workingTree") != "CLEAN" or source_worktree_status() != "CLEAN":
         fail("external attestation requires a clean working tree")
     expected_tree = git("write-tree")
     if attestation.get("treeObject") != expected_tree:
@@ -182,7 +180,7 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
             fail("postcommit revision is not a descendant of the recorded precommit parent")
     else:
         fail("ledger candidateRevisionKind must be PRECOMMIT_PARENT or POSTCOMMIT_EXTERNALLY_VERIFIED")
-    expected_worktree = "DIRTY" if git("status", "--short") else "CLEAN"
+    expected_worktree = source_worktree_status()
     if ledger.get("workingTree") != expected_worktree:
         fail(f"ledger workingTree={ledger.get('workingTree')!r} but repository is {expected_worktree}")
     if ledger.get("sourceInputsDigest") != source_inputs_digest():

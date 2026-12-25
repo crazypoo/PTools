@@ -58,8 +58,34 @@ public actor PTAuthRefreshCoordinator {
     }
 }
 
+// English: Serialize durable credential reads and writes independently from
+// the session actor so a slow keychain implementation cannot reorder a stale
+// sign-in, refresh, or sign-out write.
+// Español: Serializa las lecturas y escrituras duraderas de credenciales fuera
+// del actor de sesión para que un Keychain lento no reordene escrituras obsoletas.
+// 中文：在会话 actor 之外串行化凭据持久化读写，避免慢速 Keychain 让旧登录、刷新或登出写入乱序。
+private actor PTAuthCredentialStoreCoordinator {
+    private let store: any PTAuthCredentialStore
+
+    init(store: any PTAuthCredentialStore) {
+        self.store = store
+    }
+
+    func loadToken() async throws -> PTAuthToken? {
+        try await store.loadToken()
+    }
+
+    func saveToken(_ token: PTAuthToken) async throws {
+        try await store.saveToken(token)
+    }
+
+    func removeToken() async throws {
+        try await store.removeToken()
+    }
+}
+
 public actor PTAuthService {
-    private let credentialStore: any PTAuthCredentialStore
+    private let credentialStore: PTAuthCredentialStoreCoordinator
     private let remoteProvider: (any PTAuthRemoteProvider)?
     private let refreshCoordinator = PTAuthRefreshCoordinator()
     private var session: PTAuthSession?
@@ -70,7 +96,7 @@ public actor PTAuthService {
 
     public init(credentialStore: any PTAuthCredentialStore = PTKeychainAuthCredentialStore(),
                 remoteProvider: (any PTAuthRemoteProvider)? = nil) {
-        self.credentialStore = credentialStore
+        self.credentialStore = PTAuthCredentialStoreCoordinator(store: credentialStore)
         self.remoteProvider = remoteProvider
     }
 
@@ -246,6 +272,11 @@ extension PTAuthService: PTNetworkCredentialProvider {
             transition(.signedOut)
         }
     }
+
+    public func sessionIdentity() async throws -> String? {
+        guard let session else { return nil }
+        return session.userID
+    }
 }
 
 // English: URLSession adapter keeps authorization transport typed and independent from the network module.
@@ -336,7 +367,7 @@ public actor PTAuthUnauthorizedReplayCoordinator {
 public actor PTNetworkAuthorizationAdapter {
     private let credentials: any PTNetworkCredentialProvider
     private let policy: PTAuthRetryPolicy
-    private var refreshTask: (token: PTAuthToken?, id: UUID, task: Task<PTAuthToken, Error>)?
+    private var refreshTask: (token: PTAuthToken?, sessionIdentity: String?, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init(credentials: any PTNetworkCredentialProvider,
                 policy: PTAuthRetryPolicy = .init()) {
@@ -352,6 +383,7 @@ public actor PTNetworkAuthorizationAdapter {
     public func sendWithDecision(_ request: PTAuthNetworkRequest,
                                  using transport: any PTAuthNetworkAdapter) async throws -> (response: PTAuthNetworkResponse, decision: PTNetworkAuthorizationDecision) {
         let token = try await credentials.currentToken()
+        let sessionIdentity = try await credentials.sessionIdentity()
         let firstResponse = try await transport.send(Self.authorized(request, token: token))
         guard firstResponse.statusCode == 401,
               !request.isRefreshRequest,
@@ -362,29 +394,33 @@ public actor PTNetworkAuthorizationAdapter {
 
         // A 401 may outlive an account switch. Never refresh or replay an
         // old account's request after the credential provider has changed.
-        guard try await credentials.currentToken() == token else {
+        guard try await credentials.currentToken() == token,
+              try await credentials.sessionIdentity() == sessionIdentity else {
             throw PTAuthError.sessionChanged
         }
 
         let refreshed: PTAuthToken
         do {
-            refreshed = try await refresh(for: token)
+            refreshed = try await refresh(for: token, sessionIdentity: sessionIdentity)
         } catch is CancellationError {
             throw CancellationError()
         } catch let error as PTAuthError where error == .sessionChanged {
             throw error
         } catch {
-            if try await credentials.currentToken() == token {
+            if try await credentials.currentToken() == token,
+               try await credentials.sessionIdentity() == sessionIdentity {
                 await credentials.authorizationDidExpire()
             }
             throw error
         }
-        guard try await credentials.currentToken() == refreshed else {
+        guard try await credentials.currentToken() == refreshed,
+              try await credentials.sessionIdentity() == sessionIdentity else {
             throw PTAuthError.sessionChanged
         }
         let replayedResponse = try await transport.send(Self.authorized(request, token: refreshed))
         guard replayedResponse.statusCode != 401 else {
-            if try await credentials.currentToken() == refreshed {
+            if try await credentials.currentToken() == refreshed,
+               try await credentials.sessionIdentity() == sessionIdentity {
                 await credentials.authorizationDidExpire()
             }
             return (replayedResponse, .expired)
@@ -392,12 +428,16 @@ public actor PTNetworkAuthorizationAdapter {
         return (replayedResponse, .replayed)
     }
 
-    private func refresh(for token: PTAuthToken?) async throws -> PTAuthToken {
-        if let refreshTask, refreshTask.token == token { return try await refreshTask.task.value }
+    private func refresh(for token: PTAuthToken?, sessionIdentity: String?) async throws -> PTAuthToken {
+        if let refreshTask,
+           refreshTask.token == token,
+           refreshTask.sessionIdentity == sessionIdentity {
+            return try await refreshTask.task.value
+        }
         refreshTask?.task.cancel()
         let id = UUID()
         let task = Task { try await credentials.refreshToken() }
-        refreshTask = (token: token, id: id, task: task)
+        refreshTask = (token: token, sessionIdentity: sessionIdentity, id: id, task: task)
         defer {
             if self.refreshTask?.id == id { self.refreshTask = nil }
         }

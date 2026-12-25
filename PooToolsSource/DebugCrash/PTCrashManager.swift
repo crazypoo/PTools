@@ -91,7 +91,7 @@ enum PTCrashManager {
     }
 
     private static func getDocumentsDirectory() -> URL {
-        FileManager.pt.getFileDirectory(type: .Documnets)
+        FileManager.pt.getFileDirectory(type: .Documents)
     }
 }
 

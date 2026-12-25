@@ -8,6 +8,9 @@
 //
 
 import Foundation
+#if canImport(PToolsCore)
+import PToolsCore
+#endif
 
 public final class PTFileLogDestination: PTLogDestination, Sendable {
     public let identifier: String
@@ -47,7 +50,7 @@ public final class PTFileLogDestination: PTLogDestination, Sendable {
     private static func resolve(_ request: PTFileFlushRequest?) {
         guard let request else { return }
         Task {
-            await request.resolve()
+            await request.resolve(.incomplete)
         }
     }
 
@@ -68,7 +71,9 @@ public final class PTFileLogDestination: PTLogDestination, Sendable {
         self.timer = Task.detached(priority: .utility) { [continuation = streamPair.continuation] in
             while !Task.isCancelled {
                 do {
-                    try await Task.sleep(nanoseconds: UInt64(configuration.flushInterval * 1_000_000_000))
+                    guard let nanoseconds = PTTimeSchedulerDuration.nanoseconds(for: configuration.flushInterval),
+                          nanoseconds > 0 else { return }
+                    try await Task.sleep(nanoseconds: nanoseconds)
                 } catch {
                     return
                 }
@@ -88,9 +93,15 @@ public final class PTFileLogDestination: PTLogDestination, Sendable {
     }
 
     public func flush() async {
+        _ = await flushDurably()
+    }
+
+    /// Returns durable only after the writer has completed the current file write.
+    /// A dropped, cancelled, disabled or failed request is explicitly incomplete.
+    public func flushDurably() async -> PTLogFlushOutcome {
         let request = PTFileFlushRequest()
         Self.yield(.flush(request), to: continuation)
-        await request.wait()
+        return await request.wait()
     }
 
     public static func logFiles(configuration: PTLogFileConfiguration = PTLogFileConfiguration()) async -> [URL] {

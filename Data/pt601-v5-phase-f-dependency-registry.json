@@ -1,0 +1,16 @@
+{
+  "schema": "PT601-V5-Phase-F-Dependency-Registry/1",
+  "ptoolsDistribution": "SwiftPM-only",
+  "demoPToolsLink": "repository-root-local-SwiftPM",
+  "thirdPartyPodsPolicy": "preserve-existing-Demo-Pods-and-Podfile.lock",
+  "overlapPolicy": "when a dependency is provided by SwiftPM and a Demo Pod, use the SwiftPM edge for PTools and keep the unrelated Demo Pod edge",
+  "requiredRoots": ["SnapKit"],
+  "optionalRoots": ["PhoneNumberKit", "IQKeyboardManager"],
+  "confirmedUnusedEdgesRemoved": [],
+  "consumerBuildEvidence": "PENDING_JAX",
+  "notes": [
+    "SnapKit remains because PToolsConstraintLayout is not proven equivalent for existing consumers.",
+    "PhoneNumberKit and IQKeyboardManager remain available as optional roots and are not forced into PTools target dependencies.",
+    "Podfile.lock is retained so the Demo host remains reproducible."
+  ]
+}

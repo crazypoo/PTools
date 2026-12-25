@@ -137,15 +137,13 @@ public actor PTRealtimeClient {
                                                           contentType: contentType)
                 }
                 guard generation == connectionGeneration, !Task.isCancelled else { return }
-                reconnectAttempt = 0
                 statusContinuation?.yield(.connected)
                 var parser = PTSSEParser()
-                for try await line in bytes.lines {
+                for try await byte in bytes {
                     guard generation == connectionGeneration, !Task.isCancelled else { return }
-                    if let event = parser.consume(line) {
-                        lastEventID = event.id ?? lastEventID
-                        if let retryAfter = event.retryAfter { serverReconnectDelay = retryAfter }
-                        continuation?.yield(event)
+                    if let event = parser.consume(byte: byte) {
+                        publish(event)
+                        reconnectAttempt = 0
                     }
                     if parser.didExceedBudget {
                         throw PTRealtimeError.parseFailed
@@ -153,21 +151,41 @@ public actor PTRealtimeClient {
                 }
                 guard generation == connectionGeneration, !Task.isCancelled else { return }
                 if let retryAfter = parser.reconnectDelay { serverReconnectDelay = retryAfter }
-                if let event = parser.finish() { continuation?.yield(event) }
+                if let event = parser.finish() {
+                    publish(event)
+                    reconnectAttempt = 0
+                }
+                guard await waitForReconnect(generation: generation) else { return }
             } catch is CancellationError {
                 return
             } catch {
                 guard generation == connectionGeneration, !Task.isCancelled else { return }
-                reconnectAttempt += 1
-                if configuration.maxReconnectAttempts > 0,
-                   reconnectAttempt > configuration.maxReconnectAttempts {
-                    statusContinuation?.yield(.failed(.retryLimitReached))
-                    return
-                }
-                let delay = nextReconnectDelay(for: reconnectAttempt)
-                statusContinuation?.yield(.reconnecting(attempt: reconnectAttempt, delay: delay))
-                do { try await Task.sleep(for: delay) } catch { return }
+                guard await waitForReconnect(generation: generation) else { return }
             }
+        }
+    }
+
+    private func publish(_ event: PTRealtimeEvent) {
+        lastEventID = event.id ?? lastEventID
+        if let retryAfter = event.retryAfter { serverReconnectDelay = retryAfter }
+        continuation?.yield(event)
+    }
+
+    private func waitForReconnect(generation: UInt64) async -> Bool {
+        guard generation == connectionGeneration, !Task.isCancelled else { return false }
+        reconnectAttempt += 1
+        if configuration.maxReconnectAttempts > 0,
+           reconnectAttempt > configuration.maxReconnectAttempts {
+            statusContinuation?.yield(.failed(.retryLimitReached))
+            return false
+        }
+        let delay = nextReconnectDelay(for: reconnectAttempt)
+        statusContinuation?.yield(.reconnecting(attempt: reconnectAttempt, delay: delay))
+        do {
+            try await Task.sleep(for: delay)
+            return generation == connectionGeneration && !Task.isCancelled
+        } catch {
+            return false
         }
     }
 
@@ -190,6 +208,85 @@ public actor PTRealtimeClient {
     }
 }
 
+private final class PTRealtimeHeartbeatGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Duration, Error>?
+    private var pingTask: Task<Void, Never>?
+    private var timeoutTask: Task<Void, Never>?
+    private var didFinish = false
+
+    init(_ continuation: CheckedContinuation<Duration, Error>) {
+        self.continuation = continuation
+    }
+
+    func install(pingTask: Task<Void, Never>, timeoutTask: Task<Void, Never>) {
+        let shouldCancel = withLock { () -> Bool in
+            guard !didFinish else { return true }
+            self.pingTask = pingTask
+            self.timeoutTask = timeoutTask
+            return false
+        }
+        if shouldCancel {
+            pingTask.cancel()
+            timeoutTask.cancel()
+        }
+    }
+
+    func resolve(_ result: Result<Duration, Error>) {
+        let values = withLock { () -> (CheckedContinuation<Duration, Error>?, Task<Void, Never>?, Task<Void, Never>?) in
+            guard !didFinish else { return (nil, nil, nil) }
+            didFinish = true
+            let values = (continuation, pingTask, timeoutTask)
+            continuation = nil
+            pingTask = nil
+            timeoutTask = nil
+            return values
+        }
+        values.1?.cancel()
+        values.2?.cancel()
+        values.0?.resume(with: result)
+    }
+
+    func cancel() { resolve(.failure(CancellationError())) }
+
+    private func withLock<T>(_ operation: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation()
+    }
+}
+
+private final class PTRealtimeHeartbeatCancellationBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var gate: PTRealtimeHeartbeatGate?
+    private var cancellationRequested = false
+
+    func install(_ gate: PTRealtimeHeartbeatGate) {
+        let shouldCancel = withLock { () -> Bool in
+            if cancellationRequested { return true }
+            self.gate = gate
+            return false
+        }
+        if shouldCancel { gate.cancel() }
+    }
+
+    func cancel() {
+        let gate = withLock { () -> PTRealtimeHeartbeatGate? in
+            cancellationRequested = true
+            let gate = self.gate
+            self.gate = nil
+            return gate
+        }
+        gate?.cancel()
+    }
+
+    private func withLock<T>(_ operation: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation()
+    }
+}
+
 // English: Reuse the existing PTools WebSocket actor instead of introducing a second socket implementation.
 // Español: Reutiliza el actor WebSocket existente de PTools en lugar de introducir otra implementación de sockets.
 // 中文：复用 PTools 现有 WebSocket actor，不再创建第二套 Socket 实现。
@@ -199,6 +296,9 @@ public actor PTWebSocketRealtimeAdapter {
     private let heartbeatTimeout: Duration
     private var heartbeatTask: Task<Void, Never>?
     private var subscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
+    private var wireSubscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
+    private var subscriptionRevisions: [PTRealtimeSubscriptionID: UInt64] = [:]
+    private var connectionGeneration: UInt64 = 0
 
     public init(client: PTWebSocketClient,
                 heartbeatInterval: Duration? = nil,
@@ -209,11 +309,15 @@ public actor PTWebSocketRealtimeAdapter {
     }
 
     public func start() async throws {
+        connectionGeneration &+= 1
+        let generation = connectionGeneration
         try await client.connect()
-        startHeartbeatIfNeeded()
+        guard generation == connectionGeneration else { return }
+        startHeartbeatIfNeeded(generation: generation)
     }
 
     public func stop() async {
+        connectionGeneration &+= 1
         heartbeatTask?.cancel()
         heartbeatTask = nil
         await client.disconnect(clearQueue: false)
@@ -227,16 +331,16 @@ public actor PTWebSocketRealtimeAdapter {
         guard !subscription.topic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw PTRealtimeError.invalidSubscription
         }
-        let payload = "{\"type\":\"subscribe\",\"topic\":\(jsonLiteral(subscription.topic))}"
-        try await client.send(.text(payload))
         subscriptions[subscription.id] = subscription
+        let revision = nextSubscriptionRevision(for: subscription.id)
+        try await reconcileSubscription(subscription.id, expectedRevision: revision)
     }
 
     public func unsubscribe(_ id: PTRealtimeSubscriptionID) async throws {
-        guard let subscription = subscriptions[id] else { return }
-        let payload = "{\"type\":\"unsubscribe\",\"topic\":\(jsonLiteral(subscription.topic))}"
-        try await client.send(.text(payload))
+        guard subscriptions[id] != nil || wireSubscriptions[id] != nil else { return }
         subscriptions.removeValue(forKey: id)
+        let revision = nextSubscriptionRevision(for: id)
+        try await reconcileSubscription(id, expectedRevision: revision)
     }
 
     public func activeSubscriptions() -> [PTRealtimeSubscription] {
@@ -261,37 +365,96 @@ public actor PTWebSocketRealtimeAdapter {
         }
     }
 
-    private func startHeartbeatIfNeeded() {
+    private func startHeartbeatIfNeeded(generation: UInt64) {
         guard heartbeatTask == nil, let heartbeatInterval else { return }
         let timeout = heartbeatTimeout
         heartbeatTask = Task { [weak self, client] in
             while !Task.isCancelled {
                 do {
                     try await Task.sleep(for: heartbeatInterval)
-                    _ = try await withThrowingTaskGroup(of: Duration.self) { group in
-                        group.addTask { try await client.ping() }
-                        group.addTask {
-                            try await Task.sleep(for: timeout)
-                            throw PTRealtimeError.heartbeatTimeout
-                        }
-                        defer { group.cancelAll() }
-                        guard let result = try await group.next() else {
-                            throw PTRealtimeError.heartbeatTimeout
-                        }
-                        return result
-                    }
+                    _ = try await self?.pingWithTimeout(client: client, timeout: timeout)
                 } catch is CancellationError {
                     return
                 } catch {
-                    await self?.stop()
+                    await self?.heartbeatFailed(generation: generation)
                     return
                 }
             }
         }
     }
 
+    private func heartbeatFailed(generation: UInt64) async {
+        guard generation == connectionGeneration else { return }
+        await stop()
+    }
+
+    private func pingWithTimeout(client: PTWebSocketClient, timeout: Duration) async throws -> Duration {
+        let cancellationBox = PTRealtimeHeartbeatCancellationBox()
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Duration, Error>) in
+                let gate = PTRealtimeHeartbeatGate(continuation)
+                cancellationBox.install(gate)
+                let pingTask = Task {
+                    do { gate.resolve(.success(try await client.ping())) }
+                    catch { gate.resolve(.failure(error)) }
+                }
+                let timeoutTask = Task {
+                    do {
+                        try await Task.sleep(for: timeout)
+                        gate.resolve(.failure(PTRealtimeError.heartbeatTimeout))
+                    } catch {
+                        // The gate cancels this task when the ping resolves.
+                    }
+                }
+                gate.install(pingTask: pingTask, timeoutTask: timeoutTask)
+            }
+        }, onCancel: {
+            cancellationBox.cancel()
+        })
+    }
+
     private func jsonLiteral(_ value: String) -> String {
         let data = (try? JSONEncoder().encode(value)) ?? Data("\"\"".utf8)
         return String(data: data, encoding: .utf8) ?? "\"\""
+    }
+
+    private func nextSubscriptionRevision(for id: PTRealtimeSubscriptionID) -> UInt64 {
+        let revision = subscriptionRevisions[id, default: 0] &+ 1
+        subscriptionRevisions[id] = revision
+        return revision
+    }
+
+    private func reconcileSubscription(_ id: PTRealtimeSubscriptionID,
+                                       expectedRevision: UInt64) async throws {
+        let desired = subscriptions[id]
+        let sent = wireSubscriptions[id]
+        if let sent, sent != desired {
+            // Mark the wire state before awaiting so a re-entrant subscribe or
+            // unsubscribe sees the in-flight owner and cannot be overwritten by
+            // a late completion.
+            wireSubscriptions[id] = nil
+            let payload = "{\"type\":\"unsubscribe\",\"topic\":\(jsonLiteral(sent.topic))}"
+            do {
+                try await client.send(.text(payload))
+            } catch {
+                if subscriptionRevisions[id] == expectedRevision { wireSubscriptions[id] = sent }
+                throw error
+            }
+        }
+
+        if let desired, wireSubscriptions[id] != desired {
+            wireSubscriptions[id] = desired
+            let payload = "{\"type\":\"subscribe\",\"topic\":\(jsonLiteral(desired.topic))}"
+            do {
+                try await client.send(.text(payload))
+            } catch {
+                if subscriptionRevisions[id] == expectedRevision { wireSubscriptions[id] = sent }
+                throw error
+            }
+        }
+
+        guard let currentRevision = subscriptionRevisions[id],
+              currentRevision != expectedRevision else { return }
+        try await reconcileSubscription(id, expectedRevision: currentRevision)
     }
 }

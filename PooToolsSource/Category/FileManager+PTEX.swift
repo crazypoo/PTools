@@ -11,6 +11,206 @@ import Foundation
 import AVKit
 
 extension FileManager: PTProtocolCompatible {}
+
+// File mutations are staged beside the destination and committed only after
+// the source copy has succeeded.  Keeping this service Foundation-only makes
+// it safe to run off the main actor and avoids the old remove-then-copy gap.
+private enum PTFileTransactionService {
+    enum Code: String {
+        case sourceMissing
+        case destinationExists
+        case samePath
+        case failed
+    }
+
+    static func copy(sourcePath: String, destinationPath: String, overwrite: Bool) -> Code? {
+        let manager = FileManager()
+        let source = URL(fileURLWithPath: sourcePath).standardizedFileURL
+        let destination = URL(fileURLWithPath: destinationPath).standardizedFileURL
+        guard manager.fileExists(atPath: source.path) else { return .sourceMissing }
+        guard source != destination else { return .samePath }
+        if manager.fileExists(atPath: destination.path), !overwrite {
+            return .destinationExists
+        }
+
+        do {
+            try manager.createDirectory(at: destination.deletingLastPathComponent(),
+                                        withIntermediateDirectories: true)
+            let staging = destination.deletingLastPathComponent()
+                .appendingPathComponent(".pt-file-transaction-\(UUID().uuidString)")
+            defer { try? manager.removeItem(at: staging) }
+
+            try manager.copyItem(at: source, to: staging)
+            guard manager.contentsEqual(atPath: source.path, andPath: staging.path) else {
+                return .failed
+            }
+            try commit(staging: staging, destination: destination, manager: manager, overwrite: overwrite)
+            return nil
+        } catch {
+            return .failed
+        }
+    }
+
+    static func move(sourcePath: String, destinationPath: String, overwrite: Bool) -> Code? {
+        let manager = FileManager()
+        let source = URL(fileURLWithPath: sourcePath).standardizedFileURL
+        let destination = URL(fileURLWithPath: destinationPath).standardizedFileURL
+        guard manager.fileExists(atPath: source.path) else { return .sourceMissing }
+        guard source != destination else { return .samePath }
+        if manager.fileExists(atPath: destination.path), !overwrite {
+            return .destinationExists
+        }
+
+        do {
+            try manager.createDirectory(at: destination.deletingLastPathComponent(),
+                                        withIntermediateDirectories: true)
+            let staging = destination.deletingLastPathComponent()
+                .appendingPathComponent(".pt-file-transaction-\(UUID().uuidString)")
+
+            // Same-volume moves retain the source until the destination commit
+            // succeeds.  If the volume rejects the move, use verified copy +
+            // source deletion as the cross-volume path.
+            do {
+                try manager.moveItem(at: source, to: staging)
+            } catch {
+                return moveAcrossVolumes(source: source,
+                                         destination: destination,
+                                         overwrite: overwrite,
+                                         manager: manager)
+            }
+
+            do {
+                try commit(staging: staging, destination: destination, manager: manager, overwrite: overwrite)
+                return nil
+            } catch {
+                try? manager.moveItem(at: staging, to: source)
+                return .failed
+            }
+        } catch {
+            return .failed
+        }
+    }
+
+    private static func moveAcrossVolumes(source: URL,
+                                          destination: URL,
+                                          overwrite: Bool,
+                                          manager: FileManager) -> Code? {
+        let staging = destination.deletingLastPathComponent()
+            .appendingPathComponent(".pt-file-transaction-\(UUID().uuidString)")
+        defer { try? manager.removeItem(at: staging) }
+        do {
+            try manager.copyItem(at: source, to: staging)
+            guard manager.contentsEqual(atPath: source.path, andPath: staging.path) else {
+                return .failed
+            }
+            try commit(staging: staging, destination: destination, manager: manager, overwrite: overwrite)
+            do {
+                try manager.removeItem(at: source)
+            } catch {
+                return .failed
+            }
+            return nil
+        } catch {
+            return .failed
+        }
+    }
+
+    private static func commit(staging: URL,
+                               destination: URL,
+                               manager: FileManager,
+                               overwrite: Bool) throws {
+        if manager.fileExists(atPath: destination.path) {
+            guard overwrite else { throw CocoaError(.fileWriteFileExists) }
+            try manager.replaceItemAt(destination,
+                                      withItemAt: staging,
+                                      backupItemName: nil,
+                                      options: .usingNewMetadataOnly)
+        } else {
+            try manager.moveItem(at: staging, to: destination)
+        }
+    }
+}
+
+private enum PTFileScanError: Error {
+    case notFound
+    case notReadable
+    case tooManyEntries
+    case sizeOverflow
+}
+
+private enum PTFileScanService {
+    static func size(at path: String, maximumEntries: Int) throws -> UInt64 {
+        let manager = FileManager()
+        let url = URL(fileURLWithPath: path).standardizedFileURL
+        var isDirectory = ObjCBool(false)
+        guard manager.fileExists(atPath: url.path, isDirectory: &isDirectory) else {
+            throw PTFileScanError.notFound
+        }
+
+        let keys: Set<URLResourceKey> = [.isDirectoryKey, .isRegularFileKey,
+                                         .isSymbolicLinkKey, .fileSizeKey]
+        if !isDirectory.boolValue {
+            let values = try url.resourceValues(forKeys: keys)
+            guard let fileSize = values.fileSize, fileSize >= 0 else {
+                throw PTFileScanError.notReadable
+            }
+            return UInt64(fileSize)
+        }
+
+        guard let enumerator = manager.enumerator(at: url,
+                                                   includingPropertiesForKeys: Array(keys),
+                                                   options: [],
+                                                   errorHandler: { _, _ in false }) else {
+            throw PTFileScanError.notReadable
+        }
+
+        var total: UInt64 = 0
+        var entryCount = 0
+        for case let childURL as URL in enumerator {
+            try Task.checkCancellation()
+            entryCount += 1
+            guard entryCount <= maximumEntries else { throw PTFileScanError.tooManyEntries }
+            let values = try childURL.resourceValues(forKeys: keys)
+            if values.isSymbolicLink == true || values.isRegularFile != true {
+                continue
+            }
+            guard let fileSize = values.fileSize, fileSize >= 0 else {
+                throw PTFileScanError.notReadable
+            }
+            let next = total.addingReportingOverflow(UInt64(fileSize))
+            guard !next.overflow else { throw PTFileScanError.sizeOverflow }
+            total = next.partialValue
+        }
+        return total
+    }
+
+    static func paths(at path: String, maximumEntries: Int) throws -> [String] {
+        let manager = FileManager()
+        let url = URL(fileURLWithPath: path).standardizedFileURL
+        var isDirectory = ObjCBool(false)
+        guard manager.fileExists(atPath: url.path, isDirectory: &isDirectory),
+              isDirectory.boolValue else { throw PTFileScanError.notFound }
+        guard let enumerator = manager.enumerator(at: url,
+                                                   includingPropertiesForKeys: [.isSymbolicLinkKey],
+                                                   options: [],
+                                                   errorHandler: { _, _ in false }) else {
+            throw PTFileScanError.notReadable
+        }
+
+        var result: [String] = []
+        var entryCount = 0
+        for case let childURL as URL in enumerator {
+            try Task.checkCancellation()
+            entryCount += 1
+            guard entryCount <= maximumEntries else { throw PTFileScanError.tooManyEntries }
+            let values = try childURL.resourceValues(forKeys: [.isSymbolicLinkKey])
+            guard values.isSymbolicLink != true else { continue }
+            result.append(childURL.path.replacingOccurrences(of: url.path + "/", with: ""))
+        }
+        return result
+    }
+}
+
 // MARK: 沙盒路径的获取
 /*x
  - 1、Home(应用程序包)目录
@@ -40,6 +240,8 @@ extension FileManager: PTProtocolCompatible {}
 
 public enum BasePath {
     case Directory
+    case Documents
+    @available(*, deprecated, renamed: "Documents")
     case Documnets
     case Library
     case Caches
@@ -63,8 +265,8 @@ public extension PTPOP where Base: FileManager {
         switch type {
         case .Directory:
             return URL(fileURLWithPath: homeDirectory())
-        case .Documnets:
-            return URL(fileURLWithPath: DocumnetsDirectory())
+        case .Documents, .Documnets:
+            return URL(fileURLWithPath: DocumentsDirectory())
         case .Library:
             return URL(fileURLWithPath: LibraryDirectory())
         case .Tmp:
@@ -76,15 +278,20 @@ public extension PTPOP where Base: FileManager {
         }
     }
     
-    //MARK: 获取Documnets的完整路径名
-    ///获取Documnets的完整路径名
-    /// - Returns: Documnets的完整路径名
-    static func DocumnetsDirectory() -> String {
+    //MARK: 获取 Documents 的完整路径名
+    /// Returns the canonical Documents directory without hand-built sandbox paths.
+    static func DocumentsDirectory() -> String {
         // 推荐使用系统 API 获取，如果获取失败再降级使用硬拼接
         guard let url = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first else {
             return NSHomeDirectory() + "/Documents"
         }
         return url.path
+    }
+
+    /// Compatibility spelling. New callers must use `DocumentsDirectory()`.
+    @available(*, deprecated, renamed: "DocumentsDirectory()")
+    static func DocumnetsDirectory() -> String {
+        DocumentsDirectory()
     }
     
     //MARK: 获取Library的完整路径名
@@ -384,13 +591,9 @@ public extension PTPOP where Base: FileManager {
         }
     }
     
-    //MARK: 拷贝(文件夹/文件)的内容 到另外一个(文件夹/文件)，新的(文件夹/文件)如果存在就先删除再 拷贝
-    /**
-     几个小注意点：
-     1、目标路径，要带上文件夹名称，而不能只写父路径
-     2、如果是覆盖拷贝，就是说目标路径已存在此文件夹，我们必须先删除，否则提示make directory error（当然这里最好做一个容错处理，比如拷贝前先转移到其他路径，如果失败，再拿回来）
-     */
-    ///拷贝(文件夹/文件)的内容 到另外一个(文件夹/文件)，新的(文件夹/文件)如果存在就先删除再 拷贝
+    //MARK: 拷贝(文件夹/文件)的内容 到另外一个(文件夹/文件)
+    /// Uses a staged URL transaction.  Existing destinations are replaced only
+    /// after the new copy has been verified.
     /// - Parameters:
     ///   - fromeFile: 拷贝的(文件夹/文件)路径
     ///   - toFile: 拷贝后的(文件夹/文件)路径
@@ -399,36 +602,18 @@ public extension PTPOP where Base: FileManager {
     ///   - toFilePath:
     ///   - isOverwrite: 当要拷贝到的(文件夹/文件)路径存在，会拷贝失败，这里传入是否覆盖
     /// - Returns: 拷贝的结果
-    @MainActor
     @discardableResult
     static func copyFile(type: MoveOrCopyType,
                          fromeFilePath: String,
                          toFilePath: String,
-                         isOverwrite: Bool = true) -> (isSuccess: Bool, error: String) {
-        // 1、先判断被拷贝路径是否存在
-        guard judgeFileOrFolderExists(filePath: fromeFilePath) else {
-            return (false, "PT FileManager copy no path".localized())
-        }
-        // 2、判断拷贝后的文件路径的前一个文件夹路径是否存在，不存在就进行创建
-        let toFileFolderPath = directoryAtPath(path: toFilePath)
-        if !judgeFileOrFolderExists(filePath: toFileFolderPath), type == .file ? !createFile(filePath: toFilePath).isSuccess : !createFolder(folderPath: toFileFolderPath).isSuccess {
-            return (false, "PT FileManager copy no forward path".localized())
-        }
-        // 3、如果被拷贝的(文件夹/文件)已存在，先删除，否则拷贝不了
-        if isOverwrite, judgeFileOrFolderExists(filePath: toFilePath) {
-            do {
-                try fileManager.removeItem(atPath: toFilePath)
-            } catch _ {
-                return (false, "PT FileManager copy fail".localized())
-            }
-        }
-        // 4、拷贝(文件夹/文件)
-        do {
-            try fileManager.copyItem(atPath: fromeFilePath, toPath: toFilePath)
-        } catch _ {
-            return (false, "PT FileManager copy fail".localized())
-        }
-        return (true, "PT FileManager copy success".localized())
+                         isOverwrite: Bool = true) async -> (isSuccess: Bool, error: String) {
+        _ = type
+        let code = await Task.detached(priority: .utility) {
+            PTFileTransactionService.copy(sourcePath: fromeFilePath,
+                                          destinationPath: toFilePath,
+                                          overwrite: isOverwrite)
+        }.value
+        return fileTransactionResult(code, operation: "copy")
     }
     
     //MARK: 移动(文件夹/文件)的内容 到另外一个(文件夹/文件)，新的(文件夹/文件)如果存在就先删除再 移动
@@ -436,36 +621,35 @@ public extension PTPOP where Base: FileManager {
     /// - Parameters:
     ///   - fromeFile: 被移动的文件路径
     ///   - toFile: 移动后的文件路径
-    @MainActor
     @discardableResult
     static func moveFile(type: MoveOrCopyType,
                          fromeFilePath: String,
                          toFilePath: String,
-                         isOverwrite: Bool = true) -> (isSuccess: Bool, error: String) {
-        // 1、先判断被拷贝路径是否存在
-        guard judgeFileOrFolderExists(filePath: fromeFilePath) else {
-            return (false, "PT FileManager move no path".localized())
+                         isOverwrite: Bool = true) async -> (isSuccess: Bool, error: String) {
+        _ = type
+        let code = await Task.detached(priority: .utility) {
+            PTFileTransactionService.move(sourcePath: fromeFilePath,
+                                          destinationPath: toFilePath,
+                                          overwrite: isOverwrite)
+        }.value
+        return fileTransactionResult(code, operation: "move")
+    }
+
+    private static func fileTransactionResult(_ code: PTFileTransactionService.Code?,
+                                              operation: String) -> (isSuccess: Bool, error: String) {
+        guard let code else {
+            return (true, "PT FileManager \(operation) success".localized())
         }
-        // 2、判断拷贝后的文件路径的前一个文件夹路径是否存在，不存在就进行创建
-        let toFileFolderPath = directoryAtPath(path: toFilePath)
-        if !judgeFileOrFolderExists(filePath: toFileFolderPath), type == .file ? !createFile(filePath: toFilePath).isSuccess : !createFolder(folderPath: toFileFolderPath).isSuccess {
-            return (false, "PT FileManager move no forward path".localized())
+        switch code {
+        case .sourceMissing:
+            return (false, "PT FileManager \(operation) no path".localized())
+        case .destinationExists:
+            return (false, "PT FileManager \(operation) destination exists".localized())
+        case .samePath:
+            return (false, "PT FileManager \(operation) same path".localized())
+        case .failed:
+            return (false, "PT FileManager \(operation) fail".localized())
         }
-        // 3、如果被移动的(文件夹/文件)已存在，先删除，否则拷贝不了
-        if isOverwrite, judgeFileOrFolderExists(filePath: toFilePath) {
-            do {
-                try fileManager.removeItem(atPath: toFilePath)
-            } catch _ {
-                return (false, "PT FileManager move fail".localized())
-            }
-        }
-        // 4、移动(文件夹/文件)
-        do {
-            try fileManager.moveItem(atPath: fromeFilePath, toPath: toFilePath)
-        } catch _ {
-            return (false, "PT FileManager move fail".localized())
-        }
-        return (true, "PT FileManager move success".localized())
     }
     
     //MARK: 判断 (文件夹/文件) 是否存在
@@ -489,24 +673,36 @@ public extension PTPOP where Base: FileManager {
     }
     
     //MARK: 判断目录是否可读
-    static func judegeIsReadableFile(path: String) -> Bool {
+    static func isReadableFile(path: String) -> Bool {
         fileManager.isReadableFile(atPath: path)
     }
     
     //MARK: 判断目录是否可写
-    static func judegeIsWritableFile(path: String) -> Bool {
-        fileManager.isReadableFile(atPath: path)
+    static func isWritableFile(path: String) -> Bool {
+        fileManager.isWritableFile(atPath: path)
     }
     
     //MARK: 判断目录是否可执行
-    static func judegeIsExecutableFile(path: String) -> Bool {
+    static func isExecutableFile(path: String) -> Bool {
         fileManager.isExecutableFile(atPath: path)
     }
     
     //MARK: 判断目录是否可删除
-    static func judegeIsDeletableFile(path: String) -> Bool {
+    static func isDeletableFile(path: String) -> Bool {
         fileManager.isDeletableFile(atPath: path)
     }
+
+    @available(*, deprecated, renamed: "isReadableFile(path:)")
+    static func judegeIsReadableFile(path: String) -> Bool { isReadableFile(path: path) }
+
+    @available(*, deprecated, renamed: "isWritableFile(path:)")
+    static func judegeIsWritableFile(path: String) -> Bool { isWritableFile(path: path) }
+
+    @available(*, deprecated, renamed: "isExecutableFile(path:)")
+    static func judegeIsExecutableFile(path: String) -> Bool { isExecutableFile(path: path) }
+
+    @available(*, deprecated, renamed: "isDeletableFile(path:)")
+    static func judegeIsDeletableFile(path: String) -> Bool { isDeletableFile(path: path) }
     
     //MARK: 根据文件路径获取文件扩展类型
     ///根据文件路径获取文件扩展类型
@@ -563,40 +759,34 @@ public extension PTPOP where Base: FileManager {
         }
         return contentsOfPathArray.allObjects
     }
+
+    /// Bounded, cancellable deep scan. Symbolic links are never followed.
+    static func deepSearchAllFilesAsync(folderPath: String,
+                                        maximumEntries: Int = 100_000) async throws -> [String] {
+        let limit = max(1, min(maximumEntries, 1_000_000))
+        return try await Task.detached(priority: .utility) {
+            try PTFileScanService.paths(at: folderPath, maximumEntries: limit)
+        }.value
+    }
     
     //MARK: 计算单个 (文件夹/文件) 的大小，单位为字节(bytes) （没有进行转换的）
     ///计算单个 (文件夹/文件) 的大小，单位为字节 （没有进行转换的）
     /// - Parameters:
     ///  - filePath: (文件夹/文件) 路径
     /// - Returns: 单个文件或文件夹的大小
+    static func fileOrDirectorySingleSizeAsync(filePath: String,
+                                               maximumEntries: Int = 100_000) async throws -> UInt64 {
+        let limit = max(1, min(maximumEntries, 1_000_000))
+        return try await Task.detached(priority: .utility) {
+            try PTFileScanService.size(at: filePath, maximumEntries: limit)
+        }.value
+    }
+
+    /// Compatibility wrapper. New code must use the throwing async API so a
+    /// missing path and an unreadable/overflowed tree are not confused with 0.
+    @available(*, deprecated, message: "Use fileOrDirectorySingleSizeAsync(filePath:) and handle errors")
     static func fileOrDirectorySingleSize(filePath: String) -> UInt64 {
-        // 1、先判断文件路径是否存在
-        guard judgeFileOrFolderExists(filePath: filePath) else { return 0 }
-        // 判断是否为文件夹
-        var totalSize: UInt64 = 0
-        var isDirectory: ObjCBool = false
-        if fileManager.fileExists(atPath: filePath, isDirectory: &isDirectory) {
-            if isDirectory.boolValue {
-                // 如果是文件夹，使用 enumerator 高效遍历其下所有内容（包括子文件夹中的文件）
-                guard let enumerator = fileManager.enumerator(atPath: filePath) else { return 0 }
-                for file in enumerator {
-                    if let fileName = file as? String {
-                        let fullPath = (filePath as NSString).appendingPathComponent(fileName)
-                        if let fileAttributes = try? fileManager.attributesOfItem(atPath: fullPath),
-                           let fileSize = fileAttributes[.size] as? UInt64 {
-                            totalSize += fileSize
-                        }
-                    }
-                }
-            } else {
-                // 如果只是单文件
-                if let fileAttributes = try? fileManager.attributesOfItem(atPath: filePath),
-                   let fileSize = fileAttributes[.size] as? UInt64 {
-                    totalSize += fileSize
-                }
-            }
-        }
-        return totalSize
+        (try? PTFileScanService.size(at: filePath, maximumEntries: 100_000)) ?? 0
     }
     
     //MARK: 计算 (文件夹/文件) 的大小（转换过的）
@@ -604,23 +794,19 @@ public extension PTPOP where Base: FileManager {
     /// - Parameters:
     ///   - path: (文件夹/文件) 的路径
     /// - Returns: (文件夹/文件) 的大小
+    static func fileOrDirectorySizeAsync(path: String,
+                                         maximumEntries: Int = 100_000) async throws -> String {
+        let fileSize = try await fileOrDirectorySingleSizeAsync(filePath: path,
+                                                                 maximumEntries: maximumEntries)
+        return covertUInt64ToString(with: fileSize)
+    }
+
+    @available(*, deprecated, message: "Use fileOrDirectorySizeAsync(path:) and handle errors")
     static func fileOrDirectorySize(path: String) -> String {
-        if path.count == 0, !fileManager.fileExists(atPath: path) {
+        guard let size = try? PTFileScanService.size(at: path, maximumEntries: 100_000) else {
             return "0MB"
         }
-        // (文件夹/文件) 的实际大小
-        var fileSize: UInt64 = 0
-        do {
-            let files = try fileManager.contentsOfDirectory(atPath: path)
-            for file in files {
-                let path = path + "/\(file)"
-                fileSize = fileSize + fileOrDirectorySingleSize(filePath: path)
-            }
-        } catch {
-            fileSize = fileSize + fileOrDirectorySingleSize(filePath: path)
-        }
-        // 转换后的大小 ["bytes", "KB", "MB", "GB", "TB", "PB",  "EB",  "ZB", "YB"]
-        return covertUInt64ToString(with: fileSize)
+        return covertUInt64ToString(with: size)
     }
 
     //MARK: 获取(文件夹/文件)属性集合
@@ -714,11 +900,16 @@ public extension PTPOP where Base: FileManager {
     ///   - videoPath: 视频在沙盒的路径
     ///   - preferredTrackTransform: 缩略图的方向
     /// - Returns: 视频的缩略图
+    @MainActor
     static func getLocalVideoImage(videoPath: String,
-                                   preferredTrackTransform: Bool = true) -> UIImage? {
+                                   preferredTrackTransform: Bool = true) async -> UIImage? {
         //  获取截图
-        let videoImage = getVideoImage(videoUrlSouceType: .local, path: videoPath, seconds: 1, preferredTimescale: 10, maximumSize: nil, preferredTrackTransform: preferredTrackTransform)
-        return videoImage
+        return await getVideoImage(videoUrlSouceType: .local,
+                                   path: videoPath,
+                                   seconds: 1,
+                                   preferredTimescale: 10,
+                                   maximumSize: nil,
+                                   preferredTrackTransform: preferredTrackTransform)
     }
     
     //MARK: 通过本地(沙盒)视频文件路径数组获取截图数组
@@ -727,12 +918,19 @@ public extension PTPOP where Base: FileManager {
     ///   - videoPaths: 视频在沙盒的路径数组
     ///   - preferredTrackTransform: 缩略图的方向
     /// - Returns: 视频的缩略图数组
+    @MainActor
     static func getLocalVideoImages(videoPaths: [String],
-                                    preferredTrackTransform: Bool = true) -> [UIImage?] {
+                                    preferredTrackTransform: Bool = true) async -> [UIImage?] {
         //  获取截图
         var allImageArray: [UIImage?] = []
         for path in videoPaths {
-            let videoImage = getVideoImage(videoUrlSouceType: .local, path: path, seconds: 1, preferredTimescale: 10, maximumSize: nil, preferredTrackTransform: preferredTrackTransform)
+            guard !Task.isCancelled else { break }
+            let videoImage = await getVideoImage(videoUrlSouceType: .local,
+                                                 path: path,
+                                                 seconds: 1,
+                                                 preferredTimescale: 10,
+                                                 maximumSize: nil,
+                                                 preferredTrackTransform: preferredTrackTransform)
             allImageArray.append(videoImage)
         }
         return allImageArray
@@ -830,12 +1028,13 @@ public extension PTPOP where Base: FileManager {
     ///   - maximumSize: 设置图片的最大size(分辨率)
     ///   - preferredTrackTransform: 设定缩略图的方向，如果不设定，可能会在视频旋转90/180/270°时，获取到的缩略图是被旋转过的，而不是正向的
     /// - Returns: 返回获取的图片
+    @MainActor
     private static func getVideoImage(videoUrlSouceType: PTVideoUrlType = .local,
                                       path: String,
                                       seconds: Double = 1,
                                       preferredTimescale: CMTimeScale = 10,
-                                      maximumSize: CGSize?, 
-                                      preferredTrackTransform: Bool = true) -> UIImage? {
+                                      maximumSize: CGSize?,
+                                      preferredTrackTransform: Bool = true) async -> UIImage? {
         var videoURL: URL?
         
         if videoUrlSouceType == .local {
@@ -850,11 +1049,11 @@ public extension PTPOP where Base: FileManager {
         }
         
         guard let videoURL else { return nil }
-        guard let image = PTVideoThumbnailService.image(for: videoURL,
-                                                        at: seconds,
-                                                        preferredTimescale: preferredTimescale,
-                                                        maximumSize: maximumSize,
-                                                        appliesPreferredTrackTransform: preferredTrackTransform) else {
+        guard let image = await PTVideoThumbnailService.imageAsync(for: videoURL,
+                                                                   at: seconds,
+                                                                   preferredTimescale: preferredTimescale,
+                                                                   maximumSize: maximumSize,
+                                                                   appliesPreferredTrackTransform: preferredTrackTransform) else {
             PTNSLogConsole("获取缩略图失败", levelType: .error, loggerType: .fileManager)
             return nil
         }
