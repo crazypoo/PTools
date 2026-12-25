@@ -64,6 +64,48 @@ private enum PTVisionRecognitionError: Error {
 
 private final class PTVisionImageViewState: NSObject {
     var generation: UInt = 0
+    var task: Task<Void, Never>?
+}
+
+private final class PTVisionRequestCancellationBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var request: VNRecognizeTextRequest?
+    private var isCancelled = false
+    private var cancellationHandler: (() -> Void)?
+
+    func install(request: VNRecognizeTextRequest) {
+        lock.lock()
+        if isCancelled {
+            lock.unlock()
+            request.cancel()
+            return
+        }
+        self.request = request
+        lock.unlock()
+    }
+
+    func installCancellationHandler(_ handler: @escaping () -> Void) {
+        lock.lock()
+        if isCancelled {
+            lock.unlock()
+            handler()
+            return
+        }
+        cancellationHandler = handler
+        lock.unlock()
+    }
+
+    func cancel() {
+        lock.lock()
+        isCancelled = true
+        let request = self.request
+        let handler = cancellationHandler
+        self.request = nil
+        cancellationHandler = nil
+        lock.unlock()
+        request?.cancel()
+        handler?()
+    }
 }
 
 // The associated-object key is only accessed from the UIImageView APIs, which
@@ -116,7 +158,6 @@ public final class PTVision: NSObject {
                 for barcode in results {
                     if barcode.symbology == type {
                         let payload = barcode.payloadStringValue ?? ""
-                        PTNSLogConsole("Detected barcode: \(payload)")
                         completion.finish(payload)
                         return
                     }
@@ -157,7 +198,6 @@ public final class PTVision: NSObject {
                 let payload = try await Self.performTextRecognition(image: image,
                                                                      revision: revision,
                                                                      recognitionLanguages: recognitionLanguages)
-                PTNSLogConsole(payload.text, levelType: PTLogMode, loggerType: .vision)
                 resultBlock?(payload.text, payload.observations.items)
             } catch {
                 PTNSLogConsole("Failed to perform text detection request: \(error)", levelType: .error, loggerType: .vision)
@@ -202,31 +242,39 @@ public final class PTVision: NSObject {
             state = PTVisionImageViewState()
             objc_setAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState, state, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
+        state.task?.cancel()
         state.generation &+= 1
         let generation = state.generation
         imageView.layer.sublayers?.filter { $0.name == "PTVisionTextHighlight" }.forEach { $0.removeFromSuperlayer() }
 
         guard let image = imageView.image else {
+            state.task = nil
             PTNSLogConsole("ImageView does not contain an image", levelType: .error, loggerType: .vision)
             resultBlock?("")
             return
         }
 
-        Task { @MainActor [weak self, weak imageView] in
-            guard let self, let imageView else { return }
+        state.task = Task { @MainActor [weak self, weak imageView] in
+            guard let imageView else { return }
             do {
                 let payload = try await Self.performTextRecognition(image: image,
                                                                      revision: revision,
                                                                      recognitionLanguages: recognitionLanguages)
                 guard let currentState = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState,
-                      currentState.generation == generation else { return }
+                      currentState.generation == generation,
+                      imageView.image === image else { return }
                 resultBlock?(payload.text)
-                let textLayers = self.addShapeToText(observations: payload.observations.items, textImageView: imageView)
+                let textLayers = self?.addShapeToText(observations: payload.observations.items, textImageView: imageView) ?? []
                 textLayers.forEach { imageView.layer.addSublayer($0) }
             } catch {
                 guard let currentState = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState,
-                      currentState.generation == generation else { return }
+                      currentState.generation == generation,
+                      imageView.image === image else { return }
                 resultBlock?("")
+            }
+            if let currentState = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState,
+               currentState.generation == generation {
+                currentState.task = nil
             }
         }
     }
@@ -235,9 +283,14 @@ public final class PTVision: NSObject {
                                                revision: Int,
                                                recognitionLanguages: [String]) async throws -> PTVisionTextPayload {
         guard let cgImage = image.cgImage else { throw PTVisionRecognitionError.invalidImage }
-        return try await withCheckedThrowingContinuation { continuation in
+        let cancellation = PTVisionRequestCancellationBox()
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { continuation in
             let once = PTVisionOnce<Result<PTVisionTextPayload, Error>> { result in
                 continuation.resume(with: result)
+            }
+            cancellation.installCancellationHandler {
+                once.finish(.failure(CancellationError()))
             }
             Task.detached(priority: .userInitiated) {
                 let request = VNRecognizeTextRequest { request, error in
@@ -255,13 +308,17 @@ public final class PTVision: NSObject {
                 request.recognitionLanguages = recognitionLanguages
                 request.recognitionLevel = .accurate
                 request.revision = revision
+                cancellation.install(request: request)
                 do {
                     try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
                 } catch {
                     once.finish(.failure(error))
                 }
             }
-        }
+            }
+        }, onCancel: {
+            cancellation.cancel()
+        })
     }
     
     // 辅助 UI 绘制的方法，标记为 @MainActor

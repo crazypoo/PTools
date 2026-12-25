@@ -78,7 +78,15 @@ public enum PTImageDownsampler {
         }
 
         let size = max(targetSize.width, targetSize.height) * safeScale
-        guard size.isFinite else { return budget.maximumPixelSize }
-        return max(1, min(budget.maximumPixelSize, Int(ceil(size))))
+        guard size.isFinite, size > 0 else { return budget.maximumPixelSize }
+
+        // Clamp in the floating-point domain before converting to Int. A
+        // finite CGFloat can still be larger than Int.max, so converting first
+        // is not a safe overflow check.
+        let clampedSize = min(size, CGFloat(budget.maximumPixelSize))
+        guard clampedSize.isFinite, clampedSize > 0 else {
+            return budget.maximumPixelSize
+        }
+        return max(1, Int(clampedSize.rounded(.up)))
     }
 }

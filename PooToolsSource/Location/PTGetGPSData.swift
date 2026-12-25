@@ -37,6 +37,9 @@ public class PTGetGPSData: NSObject {
     private var isInvalidated = false
     private var sessionGeneration: UInt64 = 0
     private var geocoder: CLGeocoder?
+    private var pendingLocationCandidate: PTLocationSnapshot?
+    private var pendingLocationGeneration: UInt64?
+    private var canonicalStorageLoaded = false
     private let storage = PTStorage(namespace: PTStorageNamespace(module: "PooTools", feature: "location"),
                                      backend: PTUserDefaultsStorage())
     private let storageKey = PTStorageKey<PTLocationSnapshot>("current")
@@ -49,6 +52,26 @@ public class PTGetGPSData: NSObject {
         currentSnapshot = Self.legacySnapshot()
         lat = currentSnapshot?.latitude ?? 0
         lon = currentSnapshot?.longitude ?? 0
+        loadCanonicalSnapshot()
+    }
+
+    private func loadCanonicalSnapshot() {
+        Task { [weak self, storage, storageKey] in
+            let stored = try? await storage.value(for: storageKey)
+            await MainActor.run {
+                guard let self, !self.isInvalidated else { return }
+                self.canonicalStorageLoaded = true
+                if let stored {
+                    self.currentSnapshot = stored
+                    self.lat = stored.latitude
+                    self.lon = stored.longitude
+                } else if let snapshot = self.currentSnapshot {
+                    // One-way migration: after this write, the legacy keys are no
+                    // longer used as the source of truth.
+                    self.persistCanonical(snapshot)
+                }
+            }
+        }
     }
 
     // English: Start one location session and keep its delegate on MainActor.
@@ -75,6 +98,9 @@ public class PTGetGPSData: NSObject {
         locationManager.stopUpdatingLocation()
         geocoder?.cancel()
         geocoder = nil
+        pendingLocationCandidate = nil
+        pendingLocationGeneration = nil
+        isShow = 0
         locationManager.delegate = nil
     }
 
@@ -94,28 +120,25 @@ public class PTGetGPSData: NSObject {
         let city = snapshot?.city ?? "Unnkow city"
         block?(String(latitude), String(longitude), city)
 
-        // English: Migrate the legacy keys once without changing the synchronous callback contract.
-        // Español: Migra las claves heredadas una vez sin cambiar el contrato síncrono del callback.
-        // 中文：在不改变同步回调契约的前提下，一次性迁移旧键值。
-        if let snapshot {
-            persist(snapshot)
-        }
+        if let snapshot, !canonicalStorageLoaded { persistCanonical(snapshot) }
     }
     
     func setObjectFunction(city:String) {
         let snapshot = PTLocationSnapshot(latitude: lat, longitude: lon, city: city)
-        currentSnapshot = snapshot
-        persist(snapshot)
+        commit(snapshot)
     }
 
-    private func persist(_ snapshot: PTLocationSnapshot) {
+    private func commit(_ snapshot: PTLocationSnapshot) {
+        currentSnapshot = snapshot
+        lat = snapshot.latitude
+        lon = snapshot.longitude
+        persistCanonical(snapshot)
+    }
+
+    private func persistCanonical(_ snapshot: PTLocationSnapshot) {
         Task { [storage, storageKey] in
             try? await storage.set(snapshot, for: storageKey)
         }
-        // Keep the legacy values for one migration window for existing consumers.
-        UserDefaults.standard.set(String(snapshot.longitude), forKey: "lon")
-        UserDefaults.standard.set(String(snapshot.latitude), forKey: "lat")
-        UserDefaults.standard.set(snapshot.city, forKey: "locCity")
     }
 
     private static func legacySnapshot() -> PTLocationSnapshot? {
@@ -162,35 +185,39 @@ extension PTGetGPSData:@preconcurrency CLLocationManagerDelegate {
             Task { @MainActor in
                 guard !self.isInvalidated, self.sessionGeneration == generation else { return }
                 self.geocoder = nil
-                var distance:CLLocationDistance = 0
                 var cityStr = "PT Location fail".localized()
                 if let city = placeMark.locality, !city.isEmpty {
-                    self.lat = placeLocation.coordinate.latitude
-                    self.lon = placeLocation.coordinate.longitude
                     cityStr = city
-                    let loc1 = CLLocation(latitude: self.lat, longitude: self.lon)
-                    distance = loc1.distance(from: placeLocation)
+                    let candidate = PTLocationSnapshot(latitude: currentLocation.coordinate.latitude,
+                                                       longitude: currentLocation.coordinate.longitude,
+                                                       city: cityStr)
+                    let distance: CLLocationDistance
+                    if let saved = self.currentSnapshot {
+                        let savedLocation = CLLocation(latitude: saved.latitude, longitude: saved.longitude)
+                        distance = savedLocation.distance(from: currentLocation)
+                    } else {
+                        distance = .greatestFiniteMagnitude
+                    }
                     
                     if self.showChangeAlert {
-                        let savedCity = UserDefaults.standard.string(forKey: "locCity") ?? ""
+                        let savedCity = self.currentSnapshot?.city ?? ""
                         if savedCity != cityStr {
-                            self.showChangeCityAlert(newCity: cityStr, oldCity: savedCity)
+                            self.showChangeCityAlert(candidate: candidate,
+                                                     oldCity: savedCity,
+                                                     generation: generation)
                         } else {
-                            self.setObjectFunction(city: cityStr)
+                            self.commit(candidate)
                             Task { @MainActor in
                                 self.selectNewBlock?()
                             }
                         }
                     } else {
-                        self.setObjectFunction(city: cityStr)
+                        self.commit(candidate)
                         Task { @MainActor in
                             self.selectNewBlock?()
                         }
                     }
-                }
-                
-                if distance > 1000 {
-                    Task { @MainActor in
+                    if distance > 1000, self.showChangeAlert, self.currentSnapshot?.city == cityStr {
                         self.selectNewBlock?()
                     }
                 }
@@ -207,23 +234,31 @@ extension PTGetGPSData:@preconcurrency CLLocationManagerDelegate {
         }
     }
     
-    private func showChangeCityAlert(newCity: String, oldCity: String) {
+    private func showChangeCityAlert(candidate: PTLocationSnapshot, oldCity: String, generation: UInt64) {
         if isShow < 2 {
             isShow += 1
+            pendingLocationCandidate = candidate
+            pendingLocationGeneration = generation
             let cancelStr = "\("PT Location continue select".localized())\(oldCity)"
-            let doneStr = "\("PT Location change to".localized())\(newCity)"
+            let doneStr = "\("PT Location change to".localized())\(candidate.city)"
             
             UIAlertController.base_alertVC(title: "PT Alert Opps".localized(),msg: "PT Location change".localized(),okBtns: [doneStr],cancelBtn: cancelStr,cancelBtnColor: .black,doneBtnColors: [.black]) {
-                Task { @MainActor in
-                    self.selectCurrentBlock?()
-                    self.isShow = 0
-                }
-            } moreBtn: { _, _ in
-                self.setObjectFunction(city: newCity)
+                guard self.sessionGeneration == generation,
+                      self.pendingLocationGeneration == generation,
+                      self.pendingLocationCandidate == candidate else { return }
+                self.pendingLocationCandidate = nil
+                self.pendingLocationGeneration = nil
+                self.selectCurrentBlock?()
                 self.isShow = 0
-                Task { @MainActor in
-                    self.selectNewBlock?()
-                }
+            } moreBtn: { _, _ in
+                guard self.sessionGeneration == generation,
+                      self.pendingLocationGeneration == generation,
+                      self.pendingLocationCandidate == candidate else { return }
+                self.pendingLocationCandidate = nil
+                self.pendingLocationGeneration = nil
+                self.commit(candidate)
+                self.isShow = 0
+                self.selectNewBlock?()
             }
         }
     }

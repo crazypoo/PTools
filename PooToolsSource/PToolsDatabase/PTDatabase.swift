@@ -46,6 +46,7 @@ public actor PTDatabase {
     private static let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
     public let fileURL: URL
     public let configuration: PTDatabaseRuntimeConfiguration
+    private let sqlitePath: String
     private var handle: PTSQLiteHandle?
     private var observers: [UUID: AsyncStream<PTDatabaseChange>.Continuation] = [:]
     private var observationObservers: [UUID: (table: String?, continuation: AsyncStream<PTDatabaseObservation>.Continuation)] = [:]
@@ -60,7 +61,17 @@ public actor PTDatabase {
         let url = fileURL ?? URL(fileURLWithPath: ":memory:")
         self.fileURL = url
         self.configuration = configuration
-        self.handle = try Self.openHandle(for: url, configuration: configuration)
+        self.sqlitePath = Self.makeSQLitePath(for: url)
+        self.handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
+    }
+
+    private init(fileURL: URL,
+                 configuration: PTDatabaseRuntimeConfiguration,
+                 sqlitePath: String) throws {
+        self.fileURL = fileURL
+        self.configuration = configuration
+        self.sqlitePath = sqlitePath
+        self.handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
     }
 
     public func execute(_ query: PTDatabaseQuery) throws {
@@ -276,6 +287,27 @@ public actor PTDatabase {
 
     public func transaction<T: Sendable>(mode: PTDatabaseTransactionMode = .immediate,
                                          _ operation: @Sendable (PTDatabase) async throws -> T) async throws -> T {
+        // The operation receives a dedicated connection. Passing `self` here
+        // allowed actor reentrancy to run unrelated queries on the same SQLite
+        // handle while a transaction was suspended at `await`.
+        let transactionDatabase = try PTDatabase(fileURL: fileURL,
+                                                  configuration: configuration,
+                                                  sqlitePath: sqlitePath)
+        let result = try await transactionDatabase.runIsolatedTransaction(mode: mode,
+                                                                            operation)
+        publish(.executed(sql: "TRANSACTION COMMIT"), table: nil)
+        return result
+    }
+
+    private var transactionActive = false
+
+    private func runIsolatedTransaction<T: Sendable>(mode: PTDatabaseTransactionMode,
+                                                     _ operation: @Sendable (PTDatabase) async throws -> T) async throws -> T {
+        guard !transactionActive else {
+            throw PTDatabaseError.transactionFailed("Nested transactions are not supported")
+        }
+        transactionActive = true
+        defer { transactionActive = false }
         let begin = "BEGIN \(mode.rawValue.uppercased()) TRANSACTION"
         try execute(PTDatabaseQuery(begin))
         do {
@@ -397,7 +429,7 @@ public actor PTDatabase {
 
     public func reopen() throws {
         guard handle == nil else { return }
-        handle = try Self.openHandle(for: fileURL, configuration: configuration)
+        handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
     }
 
     public func changes() -> AsyncStream<PTDatabaseChange> {
@@ -511,14 +543,14 @@ public actor PTDatabase {
                 throw error
             }
             do {
-                handle = try Self.openHandle(for: fileURL, configuration: configuration)
+                handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
             } catch {
                 close()
                 try? FileManager.default.removeItem(at: fileURL)
                 if FileManager.default.fileExists(atPath: replacement.path) {
                     try? FileManager.default.moveItem(at: replacement, to: fileURL)
                 }
-                handle = try? Self.openHandle(for: fileURL, configuration: configuration)
+                handle = try? Self.openHandle(path: sqlitePath, configuration: configuration)
                 throw error
             }
             try? FileManager.default.removeItem(at: replacement)
@@ -529,14 +561,22 @@ public actor PTDatabase {
         }
     }
 
-    private static func openHandle(for url: URL,
+    private static func makeSQLitePath(for url: URL) -> String {
+        guard url.path == ":memory:" else { return url.path }
+        return "file:ptools-\(UUID().uuidString)?mode=memory&cache=shared"
+    }
+
+    private static func openHandle(path: String,
                                    configuration: PTDatabaseRuntimeConfiguration = .init()) throws -> PTSQLiteHandle {
-        if url.path != ":memory:" {
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(),
+        if !path.hasPrefix("file:") && path != ":memory:" {
+            try FileManager.default.createDirectory(at: URL(fileURLWithPath: path).deletingLastPathComponent(),
                                                     withIntermediateDirectories: true)
         }
         var candidate: OpaquePointer?
-        let result = sqlite3_open_v2(url.path, &candidate, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nil)
+        let uriFlag: Int32 = path.hasPrefix("file:") ? SQLITE_OPEN_URI : 0
+        let result = sqlite3_open_v2(path, &candidate,
+                                     SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX | uriFlag,
+                                     nil)
         guard result == SQLITE_OK, let candidate else {
             let error = candidate.map { String(cString: sqlite3_errmsg($0)) } ?? "SQLite open failed"
             if let candidate { sqlite3_close(candidate) }

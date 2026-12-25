@@ -32,6 +32,12 @@ private struct PTAsyncImageRequestState: Sendable {
     var didFinish = false
 }
 
+private struct PTAsyncAVURLRequestState: Sendable {
+    var requestID = PHInvalidImageRequestID
+    var continuation: CheckedContinuation<URL?, Error>?
+    var didFinish = false
+}
+
 public extension PHAsset {
     // 使用 objc_Association 来存储状态
     @MainActor
@@ -208,11 +214,69 @@ public extension PHAsset {
     }
             
     func converPHAssetToAVURLAssetAsync() async -> AVURLAsset? {
-        await withCheckedContinuation { continuation in
-            converPHAssetToAVURLAsset { aSet in
-                continuation.resume(returning: aSet)
+        try? await converPHAssetToAVURLAssetURLAsync().map(AVURLAsset.init(url:))
+    }
+
+    // English: Make PhotoKit AVAsset preparation cancellable so an abandoned upload does not keep a request alive.
+    // Español: Hace cancelable la preparación de AVAsset de PhotoKit para que una carga abandonada no mantenga la solicitud.
+    // 中文：让 PhotoKit AVAsset 准备支持取消，避免放弃上传后请求继续存活。
+    func converPHAssetToAVURLAssetURLAsync() async throws -> URL? {
+        let state = OSAllocatedUnfairLock(initialState: PTAsyncAVURLRequestState())
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<URL?, Error>) in
+                let shouldResumeImmediately = state.withLock { state -> Bool in
+                    guard !state.didFinish else { return true }
+                    state.continuation = continuation
+                    return false
+                }
+                guard !shouldResumeImmediately else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+
+                let options = PHVideoRequestOptions()
+                options.version = .current
+                options.isNetworkAccessAllowed = true
+                let requestID = PHImageManager.default().requestAVAsset(forVideo: self, options: options) { asset, _, _ in
+                    let continuation = state.withLock { state -> CheckedContinuation<URL?, Error>? in
+                        guard !state.didFinish else { return nil }
+                        state.didFinish = true
+                        state.requestID = PHInvalidImageRequestID
+                        let continuation = state.continuation
+                        state.continuation = nil
+                        return continuation
+                    }
+                    continuation?.resume(returning: (asset as? AVURLAsset)?.url)
+                }
+
+                let shouldCancelImmediately = state.withLock { state -> Bool in
+                    guard !state.didFinish else { return true }
+                    state.requestID = requestID
+                    return false
+                }
+                if shouldCancelImmediately, requestID != PHInvalidImageRequestID {
+                    PHImageManager.default().cancelImageRequest(requestID)
+                }
             }
-        }
+        }, onCancel: {
+            Task { @MainActor in
+                let cancellation = state.withLock { state -> (PHImageRequestID, CheckedContinuation<URL?, Error>?) in
+                    guard !state.didFinish else {
+                        return (PHInvalidImageRequestID, nil)
+                    }
+                    state.didFinish = true
+                    let requestID = state.requestID
+                    state.requestID = PHInvalidImageRequestID
+                    let continuation = state.continuation
+                    state.continuation = nil
+                    return (requestID, continuation)
+                }
+                if cancellation.0 != PHInvalidImageRequestID {
+                    PHImageManager.default().cancelImageRequest(cancellation.0)
+                }
+                cancellation.1?.resume(throwing: CancellationError())
+            }
+        })
     }
     
     // 🌟 修复 4：适配新的 Task 取消机制

@@ -1,0 +1,148 @@
+{
+  "schema": "PT601-V4-Phase-F-Fixture/1",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V4-067",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"],
+      "needles": ["parseASCIIDecimal", "guard value.count >= 7", "size > 0"],
+      "negative": "Malformed, empty, overflow, zero-length, multi-range, suffix, open-ended, and closed ranges have explicit branches.",
+      "owner": "PTHTTPRange"
+    },
+    {
+      "id": "PT601-V4-068",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"],
+      "needles": ["PTHTTPResponseWriteError", "effectiveKeepAlive", "canUseChunkedFraming", "HTTP/1.0"],
+      "negative": "File short reads throw before the connection can be reused; HEAD and body-forbidden status framing is owned by the writer.",
+      "owner": "PTHTTPConnection.write"
+    },
+    {
+      "id": "PT601-V4-069",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift", "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"],
+      "needles": ["checkedByteCount()", "PTHTTPFilePortalTokenPolicy.maximumByteCount", "fileAttributesUnavailable"],
+      "negative": "Unknown file attributes fail the upload path; token generation is bounded by the same policy as upload validation.",
+      "owner": "PTHTTPRequestBody/PTHTTPFilePortal"
+    },
+    {
+      "id": "PT601-V4-070",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"],
+      "needles": ["PTHTTPBodyLease", "defer { lease.cleanup() }", "handlerTask.cancel()"],
+      "negative": "Parser cleanup and request-body ownership are separated; a timed-out non-cooperative handler retains the lease until it actually exits.",
+      "owner": "PTHTTPConnection.process"
+    },
+    {
+      "id": "PT601-V4-071",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/NetWork/NetworkTypes.swift"],
+      "needles": ["private let url", "private let bodyIdentity", "public var redactedCanonicalRepresentation", "bodyDigest"],
+      "negative": "Raw URL/body/header identity material is private and public representations expose one-way digests only.",
+      "owner": "PTNetworkRequestIdentity"
+    },
+    {
+      "id": "PT601-V4-072",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/Category/Bundle+PTEX.swift", "PooToolsSource/Core/PTMarcos_swift.swift", "PooToolsSource/Core/PTUtils.swift"],
+      "needles": ["PTResourceResolver", "Bundle.module", "PooToolsResource"],
+      "forbidden": ["CorePodBundleName", "podBundleImage", "podBundleResource", "podCoreBundle"],
+      "negative": "Resource ownership has one resolver and the retired CocoaPods resource entry points are absent from active source.",
+      "owner": "PTResourceResolver"
+    },
+    {
+      "id": "PT601-V4-073",
+      "status": "CODE_DONE",
+      "source": ["Podfile", "Podfile.lock"],
+      "needles": ["FLEX", "LookinServer", "SwiftLint"],
+      "forbidden": ["legacy_swift5_targets", "verify_no_static_framework_transitive_dependencies", "KituraContracts"],
+      "negative": "Only real third-party Demo pods remain; retired Kitura/Harbeth overrides and dead release comments are removed.",
+      "owner": "Podfile"
+    },
+    {
+      "id": "PT601-V4-074",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": ["Package.swift", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["PToolsPermissionCore", "optionalRoots", "liveConsumerBuild"],
+      "negative": "No dependency edge or alias policy is changed without a live manifest/import-ownership result.",
+      "owner": "Package.swift"
+    },
+    {
+      "id": "PT601-V4-075",
+      "status": "CODE_DONE",
+      "source": ["Scripts/CI/quality_gate.sh", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["RELEASE", "GOVERNANCE", "PENDING_JAX", "archiveEvidence"],
+      "negative": "Static privacy/debug ownership is recorded; archive linkage and startup listener checks remain explicit external evidence.",
+      "owner": "Release/Governance gates"
+    },
+    {
+      "id": "PT601-V4-076",
+      "status": "CODE_DONE",
+      "source": ["Data/pt601-v4-phase-f-governance.json", "PooToolsSource/C7Collector/C7CollectorCamera.swift", "PooToolsSource/Motion/PTDeviceMotionSession.swift", "PooToolsSource/PToolsBluetooth/PTBluetooth.swift", "PooToolsSource/NFC/PTNFCToolKit.swift", "PooToolsSource/PToolsAudio/PTAudio.swift"],
+      "needles": ["ownerRegistry", "PTCaptureSessionLifecycleGate", "PTDeviceMotionSession", "withTaskCancellationHandler", "invalidate"],
+      "negative": "Continuation and unchecked-Sendable boundaries are assigned to owners with terminal-path invariants; fake late/duplicate callbacks still require device/runtime evidence.",
+      "owner": "Media/Sensor lifecycle registry"
+    },
+    {
+      "id": "PT601-V4-077",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": ["Package.swift", "PooToolsSource/PToolsModelCore/PTModelTypes.swift", "PooToolsSource/PToolsCore/PTCoreConcurrency.swift", "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift", "PooToolsSource/PToolsUIFoundation/PTRichText.swift", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["PToolsModelCore", "PToolsNetworkCore", "PToolsUIFoundation", "Foundation-only"],
+      "negative": "Canonical PTModel and foundational targets remain the owner; no active SmartCodable/KakaJSON source is reintroduced.",
+      "owner": "Foundational SwiftPM targets"
+    },
+    {
+      "id": "PT601-V4-078",
+      "status": "CODE_DONE",
+      "source": ["Package.swift", "Scripts/validate_swiftpm_source_warnings.sh", "Scripts/validate_xcode_source_warnings.sh", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["swift-tools-version: 6.0", "swiftLanguageModes: [.v6]", "enableUpcomingFeature(\"StrictConcurrency\")", "unsafeSendablePolicy"],
+      "negative": "Strict concurrency is enabled per target and every remaining escape is classified; no blanket actor isolation or unsafe escape is added.",
+      "owner": "SwiftPM/Xcode warning gates"
+    },
+    {
+      "id": "PT601-V4-079",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": ["docs/archive/README.md", "docs/migration/MIGRATION_6.md", "Scripts/CI/final_pt6_v6_scan.py", "PooToolsSource/Category/Bundle+PTEX.swift", "Data/pt601-v1-status.json", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["historicalSources", "activePolicy", "6.0.0", "PENDING_JAX"],
+      "negative": "Historical docs and migration evidence remain; only active superseded entry points are eligible for deletion.",
+      "owner": "Legacy compatibility policy"
+    },
+    {
+      "id": "PT601-V4-080",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/Router/PTRouterManager.swift"],
+      "needles": ["forEachLoadedClass", "routerMap-v2.json", "registerServices", "continue"],
+      "forbidden": ["excludeCocoapods", "kSCocoaPodsSuffix"],
+      "negative": "All class-name allocations have one owner, unrelated classes are skipped instead of aborting the scan, and cache identity includes app/build scope.",
+      "owner": "PTRouterManager"
+    },
+    {
+      "id": "PT601-V4-081",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": ["PooToolsSource/PermissionCore/PTPermission.swift", "PooToolsSource/PermissionCore/PTPermissionText.swift", "PooToolsSource/Core/PTLayerExports.swift", "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift", "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift", "Package.swift", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["POOTOOLS_SPLIT_PERMISSION_CORE", "canImport(PToolsPermissionCore)", "PToolsPermissionCore", "fallbackPolicy"],
+      "negative": "The SwiftPM owner is unique; the direct-source fallback remains only for hosts without the standalone module and is not deleted without a real CocoaPods/source-host migration.",
+      "owner": "Permission graph"
+    },
+    {
+      "id": "PT601-V4-082",
+      "status": "CODE_DONE",
+      "source": ["PooToolsSource/Base/PTNavigationBarManager.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Category/UIImage+PTEX.swift", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["performanceBaseline", "before/after", "NavigationBar cold start", "TabBar drag selection"],
+      "negative": "No performance number is claimed from LOC or static markers; the four baseline scenarios and rollback rule are recorded for Jax's measurement pass.",
+      "owner": "Performance baseline registry"
+    },
+    {
+      "id": "PT601-V4-083",
+      "status": "CODE_DONE",
+      "source": ["Scripts/CI/validate_pt601_v4_release_gate.py", "Scripts/CI/validate_pt6_consumer_release_contract.py", "Scripts/CI/validate_pt6_v6_contract.py", ".github/workflows/release-validation.yml", "VERSION", "Data/pt601-v4-phase-f-governance.json"],
+      "needles": ["--require-complete", "PT601_V4_RELEASE_GATE", "PENDING_JAX", "6.0.1", "JAX_DECIDES"],
+      "negative": "The release gate is fail-closed for complete release evidence and never creates or approves a tag from static code work.",
+      "owner": "PT601 V4 release gate"
+    }
+  ]
+}

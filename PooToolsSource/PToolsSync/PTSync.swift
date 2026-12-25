@@ -10,14 +10,15 @@ import PToolsDatabaseCore
 import PToolsConnectivity
 #endif
 
-public actor PTSyncMemoryStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore {
+public actor PTSyncMemoryStore: PTSyncCheckpointStore, PTSyncAtomicMutationStore {
     private var values: [UUID: PTSyncMutation] = [:]
+    private var storedCheckpoint: PTSyncCheckpoint?
     public init() {}
-    public func append(_ mutation: PTSyncMutation) {
+    public func append(_ mutation: PTSyncMutation) throws {
         if let existing = values.values.first(where: {
             $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
         }), existing.id != mutation.id {
-            return
+            throw PTSyncError.storageFailed
         }
         values[mutation.id] = mutation
     }
@@ -30,21 +31,61 @@ public actor PTSyncMemoryStore: PTSyncBatchMutationStore, PTSyncAtomicMutationSt
     }
     public func remove(_ id: UUID) { values[id] = nil }
 
-    public func replace(_ id: UUID, with mutation: PTSyncMutation) {
+    public func replace(_ id: UUID, with mutation: PTSyncMutation) throws {
         if let existing = values.values.first(where: {
             $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
         }), existing.id != mutation.id {
-            return
+            throw PTSyncError.storageFailed
         }
-        values[id] = nil
-        values[mutation.id] = mutation
+        if mutation.id == id {
+            values[id] = mutation
+        } else {
+            values[mutation.id] = mutation
+            values[id] = nil
+        }
+    }
+
+    public func append(contentsOf mutations: [PTSyncMutation]) throws {
+        var staged = values
+        for mutation in mutations {
+            if let existing = staged.values.first(where: {
+                $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
+            }), existing.id != mutation.id {
+                throw PTSyncError.storageFailed
+            }
+            staged[mutation.id] = mutation
+        }
+        values = staged
+    }
+
+    public func loadCheckpoint() -> PTSyncCheckpoint? {
+        storedCheckpoint
+    }
+
+    public func saveCheckpoint(_ checkpoint: PTSyncCheckpoint) {
+        storedCheckpoint = checkpoint
+    }
+
+    public func append(contentsOf mutations: [PTSyncMutation],
+                      checkpoint: PTSyncCheckpoint) throws {
+        var staged = values
+        for mutation in mutations {
+            if let existing = staged.values.first(where: {
+                $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
+            }), existing.id != mutation.id {
+                throw PTSyncError.storageFailed
+            }
+            staged[mutation.id] = mutation
+        }
+        values = staged
+        storedCheckpoint = checkpoint
     }
 }
 
 // English: SQLite-backed mutation storage survives process termination without coupling SyncCore to SQLite.
 // Español: El almacenamiento SQLite de mutaciones sobrevive al proceso sin acoplar SyncCore a SQLite.
 // 中文：SQLite 变更存储可跨进程重启保留数据，同时不让 SyncCore 依赖 SQLite。
-public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore {
+public actor PTSyncDatabaseStore: PTSyncCheckpointStore, PTSyncAtomicMutationStore {
     private let database: PTDatabase
 
     public init(database: PTDatabase) async throws {
@@ -53,15 +94,28 @@ public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutation
         // English: Add new queue columns without breaking databases created by the first 5.62 release.
         // Español: Añade columnas nuevas sin romper bases creadas por la primera versión 5.62.
         // 中文：补充新队列字段，同时兼容 5.62 首版已创建的数据库。
-        for statement in [
-            "ALTER TABLE ptools_sync_mutations ADD COLUMN account_id TEXT NOT NULL DEFAULT ''",
-            "ALTER TABLE ptools_sync_mutations ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0",
-            "ALTER TABLE ptools_sync_mutations ADD COLUMN next_retry_at REAL",
-            "ALTER TABLE ptools_sync_mutations ADD COLUMN last_error TEXT",
-            "ALTER TABLE ptools_sync_mutations ADD COLUMN state TEXT NOT NULL DEFAULT 'pending'"
-        ] {
-            try? await database.execute(statement)
+        let columns = try await database.query("PRAGMA table_info(ptools_sync_mutations)")
+            .compactMap { row -> String? in
+                guard case .text(let name) = row["name"] else { return nil }
+                return name
+            }
+        let existingColumns = Set(columns)
+        let missingColumns: [(name: String, definition: String)] = [
+            ("account_id", "account_id TEXT NOT NULL DEFAULT ''"),
+            ("retry_count", "retry_count INTEGER NOT NULL DEFAULT 0"),
+            ("next_retry_at", "next_retry_at REAL"),
+            ("last_error", "last_error TEXT"),
+            ("state", "state TEXT NOT NULL DEFAULT 'pending'")
+        ]
+        for column in missingColumns where !existingColumns.contains(column.name) {
+            try await database.execute("ALTER TABLE ptools_sync_mutations ADD COLUMN \(column.definition)")
         }
+        let duplicateRows = try await database.query("SELECT account_id, idempotency_key, COUNT(*) AS duplicate_count FROM ptools_sync_mutations GROUP BY account_id, idempotency_key HAVING COUNT(*) > 1")
+        guard duplicateRows.isEmpty else {
+            throw PTSyncError.storageFailed
+        }
+        try await database.execute("CREATE UNIQUE INDEX IF NOT EXISTS ptools_sync_mutations_account_idempotency_uq ON ptools_sync_mutations(account_id, idempotency_key)")
+        try await database.execute("CREATE TABLE IF NOT EXISTS ptools_sync_checkpoint (id INTEGER PRIMARY KEY CHECK (id = 1), cursor TEXT, page_token TEXT, etag TEXT, delta_token TEXT, updated_at REAL NOT NULL)")
     }
 
     public func append(_ mutation: PTSyncMutation) async throws {
@@ -73,8 +127,43 @@ public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutation
         let values = try mutations.map(Self.databaseValues)
         try await database.transaction { database in
             for value in values {
-                _ = try await Self.insert(value, into: database)
+                guard try await Self.insert(value, into: database) else {
+                    throw PTSyncError.storageFailed
+                }
             }
+        }
+    }
+
+    public func loadCheckpoint() async throws -> PTSyncCheckpoint? {
+        guard let row = try await database.query("SELECT cursor, page_token, etag, delta_token, updated_at FROM ptools_sync_checkpoint WHERE id = 1").first else {
+            return nil
+        }
+        let cursor = Self.text(row["cursor"])
+        let pageToken = Self.text(row["page_token"])
+        let etag = Self.text(row["etag"])
+        let deltaToken = Self.text(row["delta_token"])
+        guard case .real(let updatedAt) = row["updated_at"] else { throw PTSyncError.storageFailed }
+        return PTSyncCheckpoint(cursor: cursor,
+                                pageToken: pageToken,
+                                etag: etag,
+                                deltaToken: deltaToken,
+                                updatedAt: Date(timeIntervalSince1970: updatedAt))
+    }
+
+    public func saveCheckpoint(_ checkpoint: PTSyncCheckpoint) async throws {
+        try await Self.saveCheckpoint(checkpoint, into: database)
+    }
+
+    public func append(contentsOf mutations: [PTSyncMutation],
+                      checkpoint: PTSyncCheckpoint) async throws {
+        let values = try mutations.map(Self.databaseValues)
+        try await database.transaction { database in
+            for value in values {
+                guard try await Self.insert(value, into: database) else {
+                    throw PTSyncError.storageFailed
+                }
+            }
+            try await Self.saveCheckpoint(checkpoint, into: database)
         }
     }
 
@@ -178,6 +267,22 @@ public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutation
         return true
     }
 
+    private static func saveCheckpoint(_ checkpoint: PTSyncCheckpoint,
+                                       into database: PTDatabase) async throws {
+        try await database.execute(PTDatabaseQuery(
+            "INSERT INTO ptools_sync_checkpoint (id, cursor, page_token, etag, delta_token, updated_at) VALUES (1, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET cursor = excluded.cursor, page_token = excluded.page_token, etag = excluded.etag, delta_token = excluded.delta_token, updated_at = excluded.updated_at",
+            arguments: [checkpoint.cursor.map(PTDatabaseValue.text) ?? .null,
+                        checkpoint.pageToken.map(PTDatabaseValue.text) ?? .null,
+                        checkpoint.etag.map(PTDatabaseValue.text) ?? .null,
+                        checkpoint.deltaToken.map(PTDatabaseValue.text) ?? .null,
+                        .real(checkpoint.updatedAt.timeIntervalSince1970)]))
+    }
+
+    private static func text(_ value: PTDatabaseValue?) -> String? {
+        guard case .text(let value) = value else { return nil }
+        return value
+    }
+
     private static func stateValue(_ state: PTSyncMutationState) -> String {
         switch state {
         case .pending: return "pending"
@@ -211,7 +316,9 @@ public actor PTSyncEngine {
     private var checkpoint = PTSyncCheckpoint()
     private var continuations: [UUID: AsyncStream<PTSyncEvent>.Continuation] = [:]
     private var syncInFlight = false
-    private var pullInFlight = false
+    private var checkpointLoaded = false
+    private var pullTask: Task<PTSyncPullPage, Error>?
+    private var pullTaskID: UUID?
 
     public init(store: any PTSyncMutationStore = PTSyncMemoryStore(),
                 remote: any PTSyncRemoteAdapter,
@@ -236,8 +343,12 @@ public actor PTSyncEngine {
         try await store.append(scoped)
         publish(.enqueued(scoped))
         publish(.stateChanged(scoped.id, .pending))
-        let queueCount = (try? await store.pending())?.count ?? 0
-        publish(.queueChanged(queueCount))
+        do {
+            let queueCount = try await store.pending().count
+            publish(.queueChanged(queueCount))
+        } catch {
+            publish(.storageFailed("queue count: \(error)"))
+        }
     }
 
     public func sync() async -> [PTSyncResult] {
@@ -246,17 +357,34 @@ public actor PTSyncEngine {
         defer { syncInFlight = false }
         if let connectivity, !(await connectivity.current().isReachable) { return [] }
         publish(.syncStarted)
-        let pending = ((try? await store.pending()) ?? []).filter { mutation in
-            guard mutation.accountID == accountID else { return false }
-            guard let nextRetryAt = mutation.nextRetryAt else { return true }
-            return nextRetryAt <= .now
+        let pending: [PTSyncMutation]
+        do {
+            let loaded = try await store.pending()
+            pending = loaded.filter { mutation in
+                guard mutation.accountID == accountID else { return false }
+                guard let nextRetryAt = mutation.nextRetryAt else { return true }
+                return nextRetryAt <= .now
+            }
+        } catch {
+            publish(.storageFailed("pending mutations: \(error)"))
+            return []
         }
         var results: [PTSyncResult] = []
         for mutation in pending {
             publish(.stateChanged(mutation.id, .syncing))
             do {
                 try await pushWithRetry(mutation)
-                try await store.remove(mutation.id)
+                do {
+                    try await store.remove(mutation.id)
+                } catch {
+                    let message = "remote acknowledged; local removal failed: \(error)"
+                    publish(.storageFailed(message))
+                    let result = PTSyncResult(mutationID: mutation.id, state: .failed(message))
+                    results.append(result)
+                    publish(.failed(mutation.id, message))
+                    publish(.completed(result))
+                    continue
+                }
                 retryCounts[mutation.id] = nil
                 let result = PTSyncResult(mutationID: mutation.id, state: .completed)
                 results.append(result)
@@ -291,6 +419,7 @@ public actor PTSyncEngine {
                         results.append(result)
                         publish(.completed(result))
                     } catch {
+                        publish(.storageFailed("server-wins removal: \(error)"))
                         let result = PTSyncResult(mutationID: mutation.id,
                                                  state: .failed(String(describing: error)))
                         results.append(result)
@@ -329,7 +458,19 @@ public actor PTSyncEngine {
                                              nextRetryAt: nextRetryAt,
                                              lastError: String(describing: error),
                                              state: state)
-                try? await store.append(updated)
+                do {
+                    try await store.append(updated)
+                } catch {
+                    retryCounts[mutation.id] = nil
+                    let message = "retry state persistence failed: \(error)"
+                    publish(.storageFailed(message))
+                    let result = PTSyncResult(mutationID: mutation.id,
+                                             state: .failed(message))
+                    results.append(result)
+                    publish(.failed(mutation.id, message))
+                    publish(.completed(result))
+                    continue
+                }
                 let result = PTSyncResult(mutationID: mutation.id, state: state)
                 results.append(result)
                 publish(.stateChanged(mutation.id, state))
@@ -342,14 +483,33 @@ public actor PTSyncEngine {
     }
 
     public func pull() async throws -> PTSyncPullPage {
-        guard !pullInFlight else {
-            return PTSyncPullPage(mutations: [],
-                                  nextCursor: cursor,
-                                  hasMore: false,
-                                  receivedAt: .now)
+        if let pullTask {
+            return try await pullTask.value
         }
-        pullInFlight = true
-        defer { pullInFlight = false }
+        let taskID = UUID()
+        let task = Task { [weak self] in
+            guard let self else { throw PTSyncError.storageFailed }
+            return try await self.performPull()
+        }
+        pullTask = task
+        pullTaskID = taskID
+        defer {
+            if pullTaskID == taskID {
+                pullTaskID = nil
+                pullTask = nil
+            }
+        }
+        return try await task.value
+    }
+
+    private func performPull() async throws -> PTSyncPullPage {
+        if !checkpointLoaded {
+            if let checkpointStore = store as? any PTSyncCheckpointStore {
+                checkpoint = try await checkpointStore.loadCheckpoint() ?? PTSyncCheckpoint()
+                cursor = checkpoint.cursor
+            }
+            checkpointLoaded = true
+        }
         let page = try await remote.pull(cursor: cursor)
         var seen = Set<String>()
         let scopedMutations = page.mutations.compactMap { mutation -> PTSyncMutation? in
@@ -359,17 +519,21 @@ public actor PTSyncEngine {
             guard seen.insert(key).inserted else { return nil }
             return scoped
         }
-        if let batchStore = store as? any PTSyncBatchMutationStore {
+        let nextCheckpoint = PTSyncCheckpoint(cursor: page.nextCursor ?? cursor,
+                                              pageToken: page.pageToken,
+                                              etag: page.etag,
+                                              deltaToken: page.deltaToken,
+                                              updatedAt: page.receivedAt)
+        if let checkpointStore = store as? any PTSyncCheckpointStore {
+            try await checkpointStore.append(contentsOf: scopedMutations,
+                                             checkpoint: nextCheckpoint)
+        } else if let batchStore = store as? any PTSyncBatchMutationStore {
             try await batchStore.append(contentsOf: scopedMutations)
         } else {
             for mutation in scopedMutations { try await store.append(mutation) }
         }
-        cursor = page.nextCursor ?? cursor
-        checkpoint = PTSyncCheckpoint(cursor: cursor,
-                                      pageToken: page.pageToken,
-                                      etag: page.etag,
-                                      deltaToken: page.deltaToken,
-                                      updatedAt: page.receivedAt)
+        cursor = nextCheckpoint.cursor
+        checkpoint = nextCheckpoint
         let storedPage = PTSyncPullPage(mutations: scopedMutations,
                                         nextCursor: page.nextCursor,
                                         hasMore: page.hasMore,

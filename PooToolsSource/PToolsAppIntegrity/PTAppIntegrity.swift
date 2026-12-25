@@ -167,16 +167,29 @@ public actor PTUserDefaultsAppIntegrityKeyStore: PTAppIntegrityKeyStore {
 }
 
 public actor PTAppIntegrityChallengeLedger {
-    private var consumedIdentifiers: Set<String> = []
+    private var consumedIdentifiers: [String: Date] = [:]
+    private let maximumEntries: Int
+    private let retention: TimeInterval
 
-    public init() {}
+    public init(maximumEntries: Int = 1_024,
+                retention: TimeInterval = 24 * 60 * 60) {
+        self.maximumEntries = max(1, maximumEntries)
+        self.retention = max(1, retention.isFinite ? retention : 24 * 60 * 60)
+    }
 
     public func consume(_ challenge: PTAppIntegrityChallenge,
                         now: Date = .now) throws {
         guard challenge.isValid(at: now) else { throw PTAppIntegrityError.invalidChallenge }
-        guard consumedIdentifiers.insert(challenge.identifier).inserted else {
+        consumedIdentifiers = consumedIdentifiers.filter {
+            now.timeIntervalSince($0.value) < retention
+        }
+        guard consumedIdentifiers[challenge.identifier] == nil else {
             throw PTAppIntegrityError.challengeReplayed
         }
+        guard consumedIdentifiers.count < maximumEntries else {
+            throw PTAppIntegrityError.failed("challenge ledger capacity reached")
+        }
+        consumedIdentifiers[challenge.identifier] = now
     }
 }
 
@@ -212,6 +225,8 @@ public struct PTNetworkIntegrityAdapter: PTAppIntegrityUploader {
 public actor PTAppIntegrityService {
     private let keyStore: any PTAppIntegrityKeyStore
     private let challengeLedger: PTAppIntegrityChallengeLedger
+    private var keyGenerationTask: Task<String, Error>?
+    private var keyGenerationID: UUID?
     #if canImport(DeviceCheck)
     private let appAttest = DCAppAttestService.shared
     private let deviceCheck = DCDevice.current
@@ -242,6 +257,26 @@ public actor PTAppIntegrityService {
 
     #if canImport(DeviceCheck)
     public func generateKey() async throws -> String {
+        if let keyGenerationTask {
+            return try await keyGenerationTask.value
+        }
+        let operationID = UUID()
+        let task = Task { [weak self] in
+            guard let self else { throw PTAppIntegrityError.unavailable }
+            return try await self.generateAndPersistKey()
+        }
+        keyGenerationID = operationID
+        keyGenerationTask = task
+        defer {
+            if keyGenerationID == operationID {
+                keyGenerationID = nil
+                keyGenerationTask = nil
+            }
+        }
+        return try await task.value
+    }
+
+    private func generateAndPersistKey() async throws -> String {
         guard appAttest.isSupported else { throw PTAppIntegrityError.unsupported }
         let keyID: String = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<String, Error>) in
             appAttest.generateKey { keyID, error in
@@ -250,7 +285,9 @@ public actor PTAppIntegrityService {
                 else { continuation.resume(throwing: PTAppIntegrityError.unavailable) }
             }
         }
-        try? await keyStore.save(keyID: keyID)
+        // A generated key is not usable until its durable pointer is saved.
+        // Do not return a success that cannot be recovered after relaunch.
+        try await keyStore.save(keyID: keyID)
         return keyID
     }
 
@@ -263,7 +300,8 @@ public actor PTAppIntegrityService {
     #if canImport(DeviceCheck)
 
     public func rotateKey() async throws -> String {
-        try? await keyStore.removeKey()
+        // Keep the old pointer until the replacement has been generated and
+        // durably saved. A failed rotation therefore does not strand the app.
         return try await generateKey()
     }
 
@@ -304,7 +342,6 @@ public actor PTAppIntegrityService {
     public func assert(challenge: PTAppIntegrityChallenge,
                        artifact: Data,
                        keyID: String? = nil) async throws -> PTAppIntegrityPayload {
-        try await challengeLedger.consume(challenge)
         let resolvedKeyID: String?
         if let keyID {
             resolvedKeyID = keyID
@@ -314,6 +351,9 @@ public actor PTAppIntegrityService {
         guard let keyID = resolvedKeyID else {
             throw PTAppIntegrityError.keyUnavailable
         }
+        // Resolve the key before consuming the nonce. A transient key-store
+        // failure must be retryable and must not burn a valid challenge.
+        try await challengeLedger.consume(challenge)
         return PTAppIntegrityPayload(keyID: keyID, challenge: challenge, artifact: artifact)
     }
 }

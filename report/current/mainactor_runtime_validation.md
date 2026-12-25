@@ -3,17 +3,17 @@ Current report metadata.
 AUTO-GENERATED FILE.
 Repository: crazypoo/PTools
 Branch: master
-Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
+Source revision: de8b0879687cee5db346a64d1dd734302fd3bf60
 Source version: 6.0.1
-Source inputs digest: 2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a
+Source inputs digest: 6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5
 Generator version: 1
 Generator: current-report-normalizer
-Generated at: 2026-12-24T12:27:23Z
+Generated at: 2026-12-25T07:23:43Z
 -->
 
 # MainActor Runtime Validation
 
-Source inputs digest: `ef24539ed296e426997eee65980feecea0b0d2bc770b8deda45e3dd2ee2094e0`
+Source inputs digest: `abf7e8d64cec3ba31b90fc8628fba5d9ec634efd8b5c4e88a0d5b6e897afd479`
 
 This report intentionally does not claim runtime proof. Execute the listed flows with Instruments or on a real iOS device before the 6.0 release gate.
 

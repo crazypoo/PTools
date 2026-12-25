@@ -2,12 +2,12 @@
   "schema_version": 1,
   "baseline": "current working-tree scan",
   "generator": "Scripts/report_concurrency.rb",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
   "counts": {
     "main_queue_async": 24,
     "task_detached": 42,
-    "unchecked_sendable": 62
+    "unchecked_sendable": 68
   },
   "locations": [
     {
@@ -121,25 +121,25 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 45,
+      "line": 51,
       "text": "private struct PTSendableExportSession: @unchecked Sendable {"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 147,
+      "line": 153,
       "text": "DispatchQueue.main.async {"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 262,
+      "line": 326,
       "text": "DispatchQueue.main.async { completion(nil) }"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 277,
+      "line": 341,
       "text": "DispatchQueue.main.async {"
     },
     {
@@ -181,7 +181,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/Core/OSSVoice.swift",
-      "line": 162,
+      "line": 161,
       "text": "public class OSSVoice: AVSpeechSynthesisVoice, @unchecked Sendable {"
     },
     {
@@ -301,13 +301,13 @@
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 306,
+      "line": 309,
       "text": "DispatchQueue.main.async { self.updateIndicators() }"
     },
     {
       "rule": "main_queue_async",
       "path": "PooToolsSource/Hud/PTProgressHUD.swift",
-      "line": 492,
+      "line": 496,
       "text": "DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in"
     },
     {
@@ -319,7 +319,7 @@
     {
       "rule": "task_detached",
       "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
-      "line": 500,
+      "line": 527,
       "text": "let copiedURL = try await Task.detached(priority: .userInitiated) {"
     },
     {
@@ -457,7 +457,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 153,
+      "line": 164,
       "text": "public final class Network: @unchecked Sendable {"
     },
     {
@@ -529,7 +529,7 @@
     {
       "rule": "task_detached",
       "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
-      "line": 257,
+      "line": 283,
       "text": "tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in"
     },
     {
@@ -570,14 +570,20 @@
     },
     {
       "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 399,
+      "text": "private final class PTHTTPBodyLease: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 302,
+      "line": 336,
       "text": "public struct PTTLSIdentity: @unchecked Sendable {"
     },
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 308,
+      "line": 342,
       "text": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {"
     },
     {
@@ -613,8 +619,14 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 203,
+      "line": 206,
       "text": "private final class PTStorageUndoLog: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 240,
+      "text": "private final class PTStorageChangedKeyLog: @unchecked Sendable {"
     },
     {
       "rule": "unchecked_sendable",
@@ -633,6 +645,12 @@
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
       "line": 11,
       "text": "private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 77,
+      "text": "private final class PTWebBridgeCancellationBox<Value: Sendable>: @unchecked Sendable {"
     },
     {
       "rule": "unchecked_sendable",
@@ -691,7 +709,7 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
-      "line": 365,
+      "line": 382,
       "text": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {"
     },
     {
@@ -751,19 +769,37 @@
     {
       "rule": "unchecked_sendable",
       "path": "PooToolsSource/Vision/PTVision.swift",
-      "line": 30,
+      "line": 31,
       "text": "private struct PTObservationBox: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 35,
+      "text": "private struct PTVisionTextPayload: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 40,
+      "text": "private final class PTVisionOnce<Value: Sendable>: @unchecked Sendable {"
+    },
+    {
+      "rule": "unchecked_sendable",
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 70,
+      "text": "private final class PTVisionRequestCancellationBox: @unchecked Sendable {"
     },
     {
       "rule": "task_detached",
       "path": "PooToolsSource/Vision/PTVision.swift",
-      "line": 62,
+      "line": 145,
       "text": "Task.detached(priority: .userInitiated) {"
     },
     {
       "rule": "task_detached",
       "path": "PooToolsSource/Vision/PTVision.swift",
-      "line": 119,
+      "line": 295,
       "text": "Task.detached(priority: .userInitiated) {"
     },
     {
@@ -780,11 +816,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_concurrency.rb",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

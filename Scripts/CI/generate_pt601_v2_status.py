@@ -269,6 +269,15 @@ def main() -> int:
                 live_evidence = candidate
         except json.JSONDecodeError:
             live_evidence = None
+    live_status = "BLOCKED_ENV_OR_PENDING_JAX"
+    if live_evidence:
+        live_status = str(live_evidence.get("status", live_status))
+        if live_evidence.get("sourceInputsDigest") != digest:
+            # A dump-package capture belongs to the exact source snapshot that
+            # produced it.  Keep the artifact for history but downgrade it to
+            # an explicit drift state instead of letting the old capture prove
+            # the new candidate.
+            live_status = "CAPTURED_DRIFT"
     counts = {
         "tasks": len(tasks),
         "CODE_DONE": sum(item["implementationStatus"] == "CODE_DONE" for item in tasks),
@@ -312,6 +321,11 @@ def main() -> int:
             "xcodeConsumerArchiveDevicePerformance": "PENDING_JAX",
             "publish": "requires separate authorization",
         },
+        "externalAttestation": {
+            "status": "PENDING_JAX",
+            "artifact": "Data/pt601-v2-phase-f-attestation.json",
+            "source": "externally generated from a clean checkout; never self-written by this ledger generator",
+        },
         "tasks": tasks,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -340,7 +354,7 @@ def main() -> int:
             "targetCount": 212,
         },
         "liveManifest": {
-            "status": live_evidence.get("status", "BLOCKED_ENV_OR_PENDING_JAX") if live_evidence else "BLOCKED_ENV_OR_PENDING_JAX",
+            "status": live_status,
             "command": "source Scripts/CI/pt6_swiftpm_env.sh && pt6_swift_package dump-package",
             "evidencePath": "Data/pt601-v2-live-manifest-evidence.json" if live_evidence else None,
             "productCount": live_evidence.get("productCount") if live_evidence else None,
@@ -353,6 +367,11 @@ def main() -> int:
             "device": "PENDING_JAX",
             "performance": "PENDING_JAX",
             "formalTag": "PENDING_JAX",
+        },
+        "externalAttestation": {
+            "status": "PENDING_JAX",
+            "artifact": "Data/pt601-v2-phase-f-attestation.json",
+            "source": "externally generated from a clean checkout; never self-written by this ledger generator",
         },
         "commitPolicy": "No commit, push or tag is created by this implementation run.",
     }

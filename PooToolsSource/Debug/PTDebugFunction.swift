@@ -30,13 +30,7 @@ public class PTDebugFunction: NSObject {
         PTDebugRuntimeAdapter.install()
         let bundleSelected: Bundle
         if pod {
-            let bundle = PTUtils.cgBaseBundle()
-            let podBundle = bundle.path(forResource: CorePodBundleName, ofType: "bundle")
-            guard let podBundle, let resolvedBundle = Bundle(path: podBundle) else {
-                PTNSLogConsole("无法加载 PooTools 资源 Bundle", levelType: .error, loggerType: .settings)
-                return
-            }
-            bundleSelected = resolvedBundle
+            bundleSelected = PTResourceResolver.bundle
         } else {
             bundleSelected = Bundle.main
         }

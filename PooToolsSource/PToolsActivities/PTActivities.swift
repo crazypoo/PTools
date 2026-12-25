@@ -93,6 +93,12 @@ private final class PTActivityKitSendableBox<Value>: @unchecked Sendable {
     }
 }
 
+private struct PTActivityContentFingerprint: Codable, Sendable {
+    let state: Data
+    let staleDate: Date?
+    let relevanceScore: Double
+}
+
 // English: Keep ActivityKit's @concurrent calls outside the MainActor while the coordinator remains UI-safe.
 // Español: Mantiene las llamadas @concurrent de ActivityKit fuera de MainActor mientras el coordinador sigue siendo seguro para UI.
 // 中文：将 ActivityKit 的 @concurrent 调用移出 MainActor，同时保持协调器的 UI 状态安全。
@@ -124,7 +130,8 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
 
     private let updatePolicy: PTActivityUpdatePolicy
     private var activity: Activity<Attributes>?
-    private var lastStateData: Data?
+    private var lastContentData: Data?
+    private var updateSerial: UInt64 = 0
     private var tokenTask: Task<Void, Never>?
     private var pushTokenContinuations: [UUID: AsyncStream<Data>.Continuation] = [:]
 
@@ -152,17 +159,23 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
                                                              pushType: nil)
             self.activity = activity
             self.pushToken = nil
-            self.lastStateData = try? JSONEncoder().encode(state)
+            self.lastContentData = try? contentFingerprint(state: state,
+                                                           staleDate: staleDate,
+                                                           relevanceScore: relevanceScore ?? 0)
             let identifier = PTActivityID(rawValue: activity.id)
             diagnostics = PTActivityDiagnostics(identifier: identifier,
                                                 lifecycle: .active,
                                                 generation: generation,
                                                 lastUpdateAt: .now,
                                                 staleDate: staleDate)
-            observePushToken(from: activity)
+            observePushToken(from: activity, generation: generation)
             await backgroundAdapter?.scheduleRefresh(for: identifier, staleDate: staleDate)
+            guard self.generation == generation, self.activity?.id == activity.id else {
+                throw PTActivityError.staleUpdate
+            }
             return identifier
         } catch {
+            guard self.generation == generation else { throw PTActivityError.staleUpdate }
             diagnostics = PTActivityDiagnostics(lifecycle: .idle,
                                                 generation: generation,
                                                 lastError: error.localizedDescription)
@@ -181,8 +194,11 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
             throw PTActivityError.staleUpdate
         }
         let updateGeneration = generation
-        let encodedState = try JSONEncoder().encode(state)
-        if updatePolicy == .deduplicated, encodedState == lastStateData {
+        let activityIdentifier = activity.id
+        let encodedContent = try contentFingerprint(state: state,
+                                                    staleDate: staleDate,
+                                                    relevanceScore: 0)
+        if updatePolicy == .deduplicated, encodedContent == lastContentData {
             throw PTActivityError.duplicateUpdate
         }
         if case .throttled(let seconds) = updatePolicy,
@@ -190,15 +206,19 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
            Date.now.timeIntervalSince(lastUpdateAt) < seconds {
             throw PTActivityError.throttled
         }
+        updateSerial &+= 1
+        let updateSequence = updateSerial
         let activityBox = PTActivityKitSendableBox(activity)
         let contentBox = PTActivityKitSendableBox(ActivityContent(state: state,
                                                                    staleDate: staleDate,
                                                                    relevanceScore: 0))
         await PTActivityKitConcurrencyBridge.update(activity: activityBox, content: contentBox)
-        guard updateGeneration == generation, self.activity != nil else {
+        guard updateGeneration == generation,
+              self.activity?.id == activityIdentifier,
+              updateSequence == self.updateSerial else {
             throw PTActivityError.staleUpdate
         }
-        lastStateData = encodedState
+        lastContentData = encodedContent
         diagnostics = PTActivityDiagnostics(identifier: diagnostics.identifier,
                                             lifecycle: .active,
                                             generation: generation,
@@ -215,6 +235,7 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
         guard let activity else { throw PTActivityError.notStarted }
         let identifier = PTActivityID(rawValue: activity.id)
         generation &+= 1
+        let endingGeneration = generation
         let dismissal: ActivityUIDismissalPolicy
         switch policy {
         case .immediate:
@@ -227,14 +248,18 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
         await PTActivityKitConcurrencyBridge.end(activity: activityBox,
                                                  content: content,
                                                  dismissalPolicy: dismissal)
-        tokenTask?.cancel()
-        self.activity = nil
-        diagnostics = PTActivityDiagnostics(identifier: diagnostics.identifier,
-                                            lifecycle: .ended,
-                                            generation: generation,
-                                            lastUpdateAt: diagnostics.lastUpdateAt,
-                                            pushTokenAvailable: pushToken != nil,
-                                            staleDate: staleDate)
+        let isStillCurrent = self.generation == endingGeneration && self.activity?.id == identifier.rawValue
+        if isStillCurrent {
+            tokenTask?.cancel()
+            self.activity = nil
+            self.lastContentData = nil
+            diagnostics = PTActivityDiagnostics(identifier: diagnostics.identifier,
+                                                lifecycle: .ended,
+                                                generation: generation,
+                                                lastUpdateAt: diagnostics.lastUpdateAt,
+                                                pushTokenAvailable: pushToken != nil,
+                                                staleDate: staleDate)
+        }
         await backgroundAdapter?.cancelRefresh(for: identifier)
     }
 
@@ -251,19 +276,21 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
         }
     }
 
-    private func observePushToken(from activity: Activity<Attributes>) {
+    private func observePushToken(from activity: Activity<Attributes>, generation: UInt64) {
         tokenTask?.cancel()
         let activityBox = PTActivityKitSendableBox(activity)
+        let activityID = activity.id
         tokenTask = Task.detached(priority: nil) { [weak self, activityBox] in
             for await token in activityBox.value.pushTokenUpdates {
                 guard !Task.isCancelled else { break }
-                await self?.receivePushToken(token)
+                await self?.receivePushToken(token, activityID: activityID, generation: generation)
             }
         }
     }
 
     @MainActor
-    private func receivePushToken(_ token: Data) {
+    private func receivePushToken(_ token: Data, activityID: String, generation: UInt64) {
+        guard self.generation == generation, activity?.id == activityID else { return }
         pushToken = token
         pushTokenContinuations.values.forEach { $0.yield(token) }
         diagnostics = PTActivityDiagnostics(identifier: diagnostics.identifier,
@@ -273,6 +300,15 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
                                             lastError: diagnostics.lastError,
                                             pushTokenAvailable: true,
                                             staleDate: diagnostics.staleDate)
+    }
+
+    private func contentFingerprint(state: Attributes.ContentState,
+                                    staleDate: Date?,
+                                    relevanceScore: Double) throws -> Data {
+        let stateData = try JSONEncoder().encode(state)
+        return try JSONEncoder().encode(PTActivityContentFingerprint(state: stateData,
+                                                                       staleDate: staleDate,
+                                                                       relevanceScore: relevanceScore))
     }
 }
 

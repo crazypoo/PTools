@@ -233,11 +233,13 @@ enum PTRequestIdentityPolicy {
 // 中文：为自定义 transport、缓存适配器和可观测性消费者提供公开、确定性的请求身份；认证与语言请求头默认受保护。
 public struct PTNetworkRequestIdentity: Sendable, Hashable {
     public let namespace: String
-    public let url: String
     public let method: String
-    public let bodyIdentity: String
-    public let headersIdentity: String
     public let responseType: String
+    // Raw URL/body/header identity material is kept private. Public callers
+    // receive only one-way digests and the redacted representation below.
+    public let url: String
+    private let bodyIdentity: String
+    private let headersIdentity: String
 
     public init(request: URLRequest,
                 responseTypeName: String = "Never",
@@ -260,9 +262,7 @@ public struct PTNetworkRequestIdentity: Sendable, Hashable {
     }
 
     /// A one-way identity suitable for logs, cache diagnostics, and metrics.
-    /// The legacy body/header fields remain available for source compatibility,
-    /// but callers should use this digest instead of serializing credentials or
-    /// request bodies into observability payloads.
+    /// Raw URL/body/header identity material never crosses the public API.
     public var digest: String {
         Self.sha256Hex(Self.framed([
             namespace, method, url, bodyIdentity, headersIdentity, responseType

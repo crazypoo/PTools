@@ -26,13 +26,13 @@ open class PTImagePageControl: PTBasePageControl {
     
     // MARK: - Appearance (Dot 图片属性)
     
-    public var currentPageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "lldotInActive") {
+    public var currentPageImage: Any = PTResourceResolver.image(named: "lldotInActive") {
         didSet {
             contentGeneration &+= 1
             updateDots(at: currentPage)
         }
     }
-    public var pageImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "lldotActive") {
+    public var pageImage: Any = PTResourceResolver.image(named: "lldotActive") {
         didSet {
             contentGeneration &+= 1
             updateDots()

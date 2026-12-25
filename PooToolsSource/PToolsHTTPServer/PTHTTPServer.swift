@@ -392,6 +392,34 @@ private extension PTHTTPResponse {
     }
 }
 
+private enum PTHTTPResponseWriteError: Error {
+    case fileShortRead
+}
+
+private final class PTHTTPBodyLease: @unchecked Sendable {
+    private let lock = NSLock()
+    private let body: PTHTTPRequestBody
+    private var didCleanup = false
+
+    init(_ body: PTHTTPRequestBody) {
+        self.body = body
+    }
+
+    func cleanup() {
+        let shouldCleanup = lock.withLock {
+            guard !didCleanup else { return false }
+            didCleanup = true
+            return true
+        }
+        guard shouldCleanup else { return }
+        if case .file(let url) = body {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    deinit { cleanup() }
+}
+
 private actor PTHTTPConnection {
     private let id: UUID
     private let transport: PTHTTPNetworkConnectionTransport
@@ -451,12 +479,18 @@ private actor PTHTTPConnection {
                     let keepAlive = shouldKeepAlive(request)
                     let response = await process(request)
                     do {
-                        try await write(response, headOnly: request.method == .head, keepAlive: keepAlive)
+                        let responseKeepAlive = try await write(response,
+                                                                headOnly: request.method == .head,
+                                                                keepAlive: keepAlive,
+                                                                httpVersion: request.httpVersion)
+                        if !responseKeepAlive {
+                            close()
+                            return
+                        }
                     } catch {
                         close()
                         return
                     }
-                    cleanup(request.body)
                     if !keepAlive || requestCount >= configuration.maxRequestsPerConnection {
                         close()
                         return
@@ -484,11 +518,15 @@ private actor PTHTTPConnection {
 
     private func process(_ request: PTHTTPRequest) async -> PTHTTPResponse {
         guard let timeout = configuration.handlerTimeout else {
+            let lease = PTHTTPBodyLease(request.body)
+            defer { lease.cleanup() }
             return await server.process(request)
         }
 
         let race = PTHTTPResponseRace()
-        let handlerTask = Task {
+        let lease = PTHTTPBodyLease(request.body)
+        let handlerTask = Task { [server, request, lease] in
+            defer { lease.cleanup() }
             let response = await server.process(request)
             await race.resolve(response)
         }
@@ -514,7 +552,11 @@ private actor PTHTTPConnection {
         return connection?.contains("close") != true
     }
 
-    private func write(_ response: PTHTTPResponse, headOnly: Bool, keepAlive: Bool) async throws {
+    @discardableResult
+    private func write(_ response: PTHTTPResponse,
+                       headOnly: Bool,
+                       keepAlive: Bool,
+                       httpVersion: String = "HTTP/1.1") async throws -> Bool {
         var headers = response.headers
         let bodyLength: UInt64?
         switch response.body {
@@ -525,29 +567,43 @@ private actor PTHTTPConnection {
         case .stream, .sse: bodyLength = nil
         }
 
-        let statusForbidsBody = response.status.rawValue == 204 || response.status.rawValue == 304
+        let statusForbidsBody = (100...199).contains(response.status.rawValue) ||
+            response.status.rawValue == 204 || response.status.rawValue == 304
+        let isStreamBody: Bool = {
+            guard !statusForbidsBody else { return false }
+            switch response.body {
+            case .stream, .sse: return true
+            default: return false
+            }
+        }()
+        let canUseChunkedFraming = httpVersion != "HTTP/1.0"
+        let effectiveKeepAlive = keepAlive && !(isStreamBody && !canUseChunkedFraming)
         if statusForbidsBody {
             // RFC 9110 forbids a message body, Content-Length, and framing for
-            // 204/304 responses. The writer, not individual handlers, owns this.
+            // 1xx/204/304 responses. The writer, not individual handlers, owns this.
             headers = headers.removing("Content-Length").removing("Transfer-Encoding")
         } else if let bodyLength {
             // A known-length body always wins over handler-supplied framing.
             headers = headers.removing("Transfer-Encoding")
                 .setting(String(bodyLength), for: "Content-Length")
         } else {
-            // Streams are emitted as HTTP/1.1 chunks and must not retain a
-            // stale Content-Length from a middleware or a reused response.
+            // HTTP/1.1 streams are emitted as chunks. HTTP/1.0 has no chunked
+            // framing, so the connection is closed after the raw stream ends.
             headers = headers.removing("Content-Length")
-                .setting("chunked", for: "Transfer-Encoding")
+            if canUseChunkedFraming {
+                headers = headers.setting("chunked", for: "Transfer-Encoding")
+            } else {
+                headers = headers.removing("Transfer-Encoding")
+            }
         }
-        if !keepAlive { headers = headers.setting("close", for: "Connection") }
+        if !effectiveKeepAlive { headers = headers.setting("close", for: "Connection") }
         if !headers.contains("Date") { headers = headers.setting(Self.httpDate(Date()), for: "Date") }
         if !headers.contains("Server") { headers = headers.setting("PToolsHTTPServer", for: "Server") }
-        let statusLine = "HTTP/1.1 \(response.status.rawValue) \(response.status.reasonPhrase)\r\n"
+        let statusLine = "\(httpVersion) \(response.status.rawValue) \(response.status.reasonPhrase)\r\n"
         let headerData = Data((statusLine + headers.serialized() + "\r\n").utf8)
         try await transport.send(headerData)
         sentBytes += UInt64(headerData.count)
-        guard !headOnly, !statusForbidsBody else { return }
+        guard !headOnly, !statusForbidsBody else { return effectiveKeepAlive }
         switch response.body {
         case .empty: break
         case .data(let data): try await sendData(data)
@@ -556,9 +612,13 @@ private actor PTHTTPConnection {
         case .stream(let stream):
             for try await chunk in stream {
                 guard !chunk.isEmpty else { continue }
-                try await sendChunk(chunk)
+                if canUseChunkedFraming {
+                    try await sendChunk(chunk)
+                } else {
+                    try await sendData(chunk)
+                }
             }
-            try await sendData(Data("0\r\n\r\n".utf8))
+            if canUseChunkedFraming { try await sendData(Data("0\r\n\r\n".utf8)) }
         case .sse(let stream):
             await server.startSSEClient()
             defer { Task { await server.finishSSEClient() } }
@@ -566,14 +626,19 @@ private actor PTHTTPConnection {
                 try await withTaskCancellationHandler(operation: {
                     for try await chunk in stream.stream {
                         guard !chunk.isEmpty else { continue }
-                        try await sendChunk(chunk)
+                        if canUseChunkedFraming {
+                            try await sendChunk(chunk)
+                        } else {
+                            try await sendData(chunk)
+                        }
                     }
                 }, onCancel: {
                     stream.finish()
                 })
-                try await sendData(Data("0\r\n\r\n".utf8))
+                if canUseChunkedFraming { try await sendData(Data("0\r\n\r\n".utf8)) }
             } catch { throw error }
         }
+        return effectiveKeepAlive
     }
 
     private func sendData(_ data: Data) async throws {
@@ -591,18 +656,25 @@ private actor PTHTTPConnection {
     private func sendFile(_ file: PTHTTPFileBody) async throws {
         guard let handle = try? FileHandle(forReadingFrom: file.url) else { throw PTHTTPServerError.listenerFailed("文件无法读取 / File cannot be read / No se puede leer el archivo") }
         defer { try? handle.close() }
+        let attributes = try FileManager.default.attributesOfItem(atPath: file.url.path)
+        guard let number = attributes[.size] as? NSNumber else { throw PTHTTPResponseWriteError.fileShortRead }
+        let actualLength = number.uint64Value
+        guard file.offset <= actualLength,
+              file.length <= actualLength - file.offset else {
+            throw PTHTTPResponseWriteError.fileShortRead
+        }
         try handle.seek(toOffset: file.offset)
         var remaining = file.length
         while remaining > 0 {
             let count = min(UInt64(64 * 1024), remaining)
-            guard let data = try handle.read(upToCount: Int(count)), !data.isEmpty else { break }
+            guard let data = try handle.read(upToCount: Int(count)), !data.isEmpty else {
+                throw PTHTTPResponseWriteError.fileShortRead
+            }
+            guard UInt64(data.count) <= remaining else { throw PTHTTPResponseWriteError.fileShortRead }
             try await sendData(data)
             remaining -= UInt64(data.count)
         }
-    }
-
-    private func cleanup(_ body: PTHTTPRequestBody) {
-        if case .file(let url) = body { try? FileManager.default.removeItem(at: url) }
+        guard remaining == 0 else { throw PTHTTPResponseWriteError.fileShortRead }
     }
 
     private func cleanupParserFiles() {
@@ -688,18 +760,39 @@ public struct PTHTTPRange: Sendable, Equatable {
     }
 
     public static func parse(_ value: String, size: UInt64) -> Self? {
-        guard value.lowercased().hasPrefix("bytes="), !value.contains(",") else { return nil }
+        guard value.count >= 7,
+              value.prefix(6).lowercased() == "bytes=",
+              !value.contains(","),
+              size > 0 else { return nil }
         let part = value.dropFirst(6)
         let pieces = part.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
-        guard pieces.count == 2, size > 0 else { return nil }
-        if pieces[0].isEmpty, let suffix = UInt64(pieces[1]), suffix > 0 {
+        guard pieces.count == 2 else { return nil }
+        if pieces[0].isEmpty {
+            guard let suffix = parseASCIIDecimal(pieces[1]), suffix > 0 else { return nil }
             let length = min(suffix, size)
             return Self(offset: size - length, length: length)
         }
-        guard let start = UInt64(pieces[0]), start < size else { return nil }
-        let end = pieces[1].isEmpty ? size - 1 : (UInt64(pieces[1]) ?? 0)
-        guard end >= start else { return nil }
-        return Self(offset: start, length: min(end, size - 1) - start + 1)
+        guard let start = parseASCIIDecimal(pieces[0]), start < size else { return nil }
+        let end: UInt64
+        if pieces[1].isEmpty {
+            end = size - 1
+        } else {
+            guard let parsedEnd = parseASCIIDecimal(pieces[1]), parsedEnd >= start else { return nil }
+            end = min(parsedEnd, size - 1)
+        }
+        return Self(offset: start, length: end - start + 1)
+    }
+
+    private static func parseASCIIDecimal(_ value: Substring) -> UInt64? {
+        guard !value.isEmpty else { return nil }
+        var result: UInt64 = 0
+        for byte in value.utf8 {
+            guard byte >= 48, byte <= 57 else { return nil }
+            let digit = UInt64(byte - 48)
+            guard result <= (UInt64.max - digit) / 10 else { return nil }
+            result = result * 10 + digit
+        }
+        return result
     }
 }
 

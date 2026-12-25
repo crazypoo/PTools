@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 
@@ -15,10 +16,48 @@ def fail(message: str) -> None:
     raise SystemExit(f"FAIL [PT601_V2_PHASE_E] {message}")
 
 
-def read(relative: str) -> str:
+def indexed_path(relative: str) -> Path:
+    """Resolve only the exact path recorded in the Git index.
+
+    The repository contains ignored compatibility copies whose spelling differs
+    only by case on the author's default filesystem.  Those copies must never
+    satisfy a release validator.  Resolving through `git ls-files` makes the
+    check deterministic on both case-sensitive CI and case-insensitive Macs.
+    """
+    result = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", "--", relative],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    indexed = result.stdout.strip().splitlines()
     path = ROOT / relative
     if not path.exists():
         fail(f"missing source {relative}")
+    if path.is_dir():
+        prefix = relative.rstrip("/") + "/"
+        directory_entries = subprocess.run(
+            ["git", "ls-files", "--", prefix],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.splitlines()
+        if not directory_entries or any(not entry.startswith(prefix) for entry in directory_entries):
+            fail(f"source is not an exact tracked directory: {relative}")
+        return path
+    if result.returncode != 0 or indexed != [relative]:
+        # New V4 source files are allowed while the implementation worktree is
+        # dirty; existing release sources must always resolve through the index.
+        if not result.returncode and path.is_file():
+            return path
+        fail(f"source is not an exact tracked path: {relative}")
+    return path
+
+
+def read(relative: str) -> str:
+    path = indexed_path(relative)
     if path.is_dir():
         return "\n".join(
             child.read_text(encoding="utf-8")
@@ -68,8 +107,7 @@ def main() -> None:
         if item.get("status") not in {"CODE_DONE", "NO_CHANGE_VERIFIED"}:
             fail(f"unsupported status for {item.get('id')}")
         for source in item.get("source", []):
-            if not (ROOT / source).exists():
-                fail(f"{item.get('id')} references missing source {source}")
+            indexed_path(str(source))
 
     label = read("PooToolsSource/Category/UILabel+PTEX.swift")
     for needle in ("PTUILabelCountDisplayLinkProxy", "countGeneration", "cancelCountAnimation", "value.isFinite"):
@@ -85,7 +123,7 @@ def main() -> None:
     progress = read("PooToolsSource/ProgressBar/PTProgressBar.swift")
     for needle in ("PTProgressBarDisplayLinkProxy", "animationGeneration", "safeProgressValue", "guard self.animationGeneration == generation"):
         require(progress, needle, "PTProgressBar.swift")
-    hud = read("PooToolsSource/HUD/PTProgressHUD.swift")
+    hud = read("PooToolsSource/Hud/PTProgressHUD.swift")
     for needle in ("storedProgress", "newValue.isFinite", "presentationGeneration &+= 1", "graceTime.isFinite"):
         require(hud, needle, "PTProgressHUD.swift")
     loading = read("PooToolsSource/Loading/PTHudView.swift")
@@ -154,8 +192,8 @@ def main() -> None:
     for needle in ("PTChatReadReceipt", "receiptBatch", "authoritative"):
         require(message_state, needle, "PTChatStateTransaction.swift")
 
-    snapshot = read("PooToolsSource/Screenshot/PTSnapShotKitProtocol.swift")
-    web_snapshot = read("PooToolsSource/Screenshot/WKWebView+PTSnapShot.swift")
+    snapshot = read("PooToolsSource/ScreenShot/PTSnapShotKitProtocol.swift")
+    web_snapshot = read("PooToolsSource/ScreenShot/WKWebView+PTSnapShot.swift")
     for needle in ("maximumPixelCount", "pixelCount.isFinite", "withCheckedContinuation"):
         require(snapshot, needle, "PTSnapShotKitProtocol.swift")
     for needle in ("Task.isCancelled", "try await Task.sleep"):

@@ -732,16 +732,35 @@ public class PTLoadImageFunction: NSObject {
         }
 
         let count = CGImageSourceGetCount(source)
+        guard count > 0, count <= 200 else { return nil }
         var images: [UIImage] = []
         images.reserveCapacity(count)
         var totalDuration: TimeInterval = 0
+        var totalPixelCount: Int64 = 0
+        var decodeFailed = false
 
         let options = imageDecodeOptions(maximumPixelSize: maximumPixelSize)
         for i in 0..<count {
             autoreleasepool {
                 guard let cgImage = CGImageSourceCreateImageAtIndex(source, i, options) else {
+                    decodeFailed = true
                     return
                 }
+
+                let width = Int64(cgImage.width)
+                let height = Int64(cgImage.height)
+                let framePixels = width.multipliedReportingOverflow(by: height)
+                guard !framePixels.overflow, framePixels.partialValue > 0 else {
+                    decodeFailed = true
+                    return
+                }
+                let totalPixels = totalPixelCount.addingReportingOverflow(framePixels.partialValue)
+                guard !totalPixels.overflow,
+                      totalPixels.partialValue <= 16_777_216 else {
+                    decodeFailed = true
+                    return
+                }
+                totalPixelCount = totalPixels.partialValue
 
                 let frameDuration = PTLoadImageFunction.gifFrameDuration(source: source, index: i)
                 totalDuration += frameDuration
@@ -751,6 +770,7 @@ public class PTLoadImageFunction: NSObject {
             }
         }
 
+        guard !decodeFailed, images.count == count else { return nil }
         return (images, totalDuration)
     }
 
@@ -819,8 +839,10 @@ public class PTLoadImageFunction: NSObject {
         guard let size = size, let validSize = validatedTargetSize(size) else { return nil }
         let dimension = max(validSize.width, validSize.height)
         let pixelSize = dimension * normalizedDisplayScale(displayScale)
-        guard pixelSize.isFinite else { return nil }
-        return max(1, min(PTImageDownsampler.defaultMaximumPixelSize, Int(ceil(pixelSize))))
+        guard pixelSize.isFinite, pixelSize > 0 else { return nil }
+        let clampedPixelSize = min(pixelSize, CGFloat(PTImageDownsampler.defaultMaximumPixelSize))
+        guard clampedPixelSize.isFinite, clampedPixelSize > 0 else { return nil }
+        return max(1, Int(clampedPixelSize.rounded(.up)))
     }
 
     private nonisolated static func gifFrameDuration(source: CGImageSource, index: Int) -> TimeInterval {

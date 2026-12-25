@@ -219,13 +219,21 @@ public extension UILabel {
         let labelFont = self.font ?? UIFont.systemFont(ofSize: UIFont.labelFontSize)
         let labelText = self.text ?? ""
 
-        let maxSize = CGSize(width: labelWidth, height: CGFloat.infinity)
+        guard labelWidth.isFinite, labelWidth > 0,
+              labelHeight.isFinite, labelHeight >= 0,
+              labelFont.lineHeight.isFinite, labelFont.lineHeight > 0 else {
+            return 0
+        }
+        let maxSize = CGSize(width: labelWidth, height: CGFloat.greatestFiniteMagnitude)
         let textRect = (labelText as NSString).boundingRect(with: maxSize,
                                                             options: .usesLineFragmentOrigin,
                                                             attributes: [NSAttributedString.Key.font: labelFont],
                                                             context: nil)
 
-        let numberOfLines = Int(ceil(textRect.height / labelFont.lineHeight))
+        guard textRect.height.isFinite, textRect.height >= 0 else { return 0 }
+        let rawNumberOfLines = ceil(textRect.height / labelFont.lineHeight)
+        guard rawNumberOfLines.isFinite, rawNumberOfLines <= CGFloat(Int.max) else { return 0 }
+        let numberOfLines = Int(rawNumberOfLines)
 
         let visibleLines = min(numberOfLines, Int(labelHeight / labelFont.lineHeight))
         return visibleLines

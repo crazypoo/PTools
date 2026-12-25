@@ -18,3 +18,5 @@ jobs:
           fetch-depth: 0
       - name: Validate Release
         run: bash Scripts/validate_release.sh
+      - name: Validate PT601 V4 release hand-off
+        run: python3 Scripts/CI/validate_pt601_v4_release_gate.py --require-complete

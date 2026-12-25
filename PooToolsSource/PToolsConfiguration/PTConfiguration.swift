@@ -181,6 +181,9 @@ public enum PTConfigurationError: Error, Codable, Hashable, Sendable {
     case killSwitchActive(String)
     case signedConfigurationExpired
     case signatureInvalid
+    case duplicateFlag(String)
+    case refreshSuperseded
+    case storageFailed(String)
 }
 
 // English: Targeting values are evaluated before a feature becomes visible to the caller.
@@ -300,7 +303,9 @@ public actor PTConfigurationStore {
     private let storage: PTStorage?
     private var layers: [PTConfigurationSource: [String: Data]]
     private var definitions: [String: PTFeatureFlagDefinition]
+    private let invalidFlagNames: Set<String>
     private var currentSnapshot: PTConfigurationSnapshot
+    private var refreshGeneration = 0
 
     public init(context: PTConfigurationContext = .init(),
                 defaults: [String: Data] = [:],
@@ -319,24 +324,50 @@ public actor PTConfigurationStore {
             .environment: environment,
             .localOverride: localOverrides
         ]
-        self.definitions = Dictionary(uniqueKeysWithValues: flags.map { ($0.name, $0) })
+        var definitions: [String: PTFeatureFlagDefinition] = [:]
+        var invalidFlagNames: Set<String> = []
+        for flag in flags {
+            let name = flag.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty else {
+                invalidFlagNames.insert(flag.name)
+                continue
+            }
+            guard definitions[name] == nil else {
+                invalidFlagNames.insert(name)
+                continue
+            }
+            definitions[name] = flag
+        }
+        self.definitions = definitions
+        self.invalidFlagNames = invalidFlagNames
         self.currentSnapshot = PTConfigurationSnapshot(context: context)
     }
 
     public func refresh() async throws -> PTConfigurationSnapshot {
+        guard invalidFlagNames.isEmpty else {
+            throw PTConfigurationError.duplicateFlag(invalidFlagNames.sorted().first ?? "")
+        }
+        refreshGeneration &+= 1
+        let generation = refreshGeneration
+        let previousRemoteLayer = layers[.remote]
         if let provider {
             do {
                 let values = try await provider.values(for: context)
+                guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
                 try validateRemoteValues(values)
                 layers[.remote] = values
             } catch {
+                if let error = error as? PTConfigurationError, error == .refreshSuperseded {
+                    throw error
+                }
                 if let storage,
                    let cached = try? await storage.value(for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")),
-                   cached.context.environment == context.environment,
-                   cached.context.deviceFamily == context.deviceFamily {
+                   cached.context == context {
+                    guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
                     currentSnapshot = cached
                     return cached
                 }
+                guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
                 if !currentSnapshot.values.isEmpty { return currentSnapshot }
                 throw PTConfigurationError.remoteProviderFailed
             }
@@ -368,15 +399,28 @@ public actor PTConfigurationStore {
             }
         }
 
-        currentSnapshot = PTConfigurationSnapshot(context: context,
-                                                  values: resolved,
-                                                  sources: resolvedSources,
-                                                  flags: resolvedFlags)
+        guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
+        let snapshot = PTConfigurationSnapshot(context: context,
+                                               values: resolved,
+                                               sources: resolvedSources,
+                                               flags: resolvedFlags)
         if let storage {
-            _ = try? await storage.set(currentSnapshot,
-                                       for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot"))
+            do {
+                try await storage.set(snapshot,
+                                      for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot"))
+            } catch {
+                if generation == refreshGeneration {
+                    layers[.remote] = previousRemoteLayer
+                }
+                if generation != refreshGeneration {
+                    throw PTConfigurationError.refreshSuperseded
+                }
+                throw PTConfigurationError.storageFailed(String(describing: error))
+            }
+            guard generation == refreshGeneration else { throw PTConfigurationError.refreshSuperseded }
         }
-        return currentSnapshot
+        currentSnapshot = snapshot
+        return snapshot
     }
 
     public func snapshot() -> PTConfigurationSnapshot {
@@ -416,6 +460,7 @@ public actor PTConfigurationStore {
               let cached = try await storage.value(for: PTStorageKey<PTConfigurationSnapshot>("configuration.snapshot")) else {
             return nil
         }
+        guard cached.context == context else { return nil }
         currentSnapshot = cached
         return cached
     }

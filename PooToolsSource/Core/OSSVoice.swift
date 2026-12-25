@@ -144,14 +144,15 @@ public enum OSSVoiceEnum: String, CaseIterable, Sendable {
     }
 
 #if canImport(UIKit)
+    @MainActor
     public var flag: UIImage? {
         if let mainBundleImage = UIImage(named: rawValue, in: Bundle.main, compatibleWith: nil) {
             return mainBundleImage
         }
-        // 需确保上游存在 Bundle.podBundleImage 实现
-        return UIImage(named: rawValue)
+        return PTResourceResolver.image(named: rawValue)
     }
 #elseif canImport(AppKit)
+    @MainActor
     public var flag: NSImage? {
         return NSImage(named: rawValue)
     }

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generator": "Scripts/report_singletons.rb",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
-  "shared_call_count": 1507,
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
+  "shared_call_count": 1503,
   "declarations": [
     {
       "path": "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -295,7 +295,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 109,
+      "line": 103,
       "declaration": "public static let shared = PTDebugPreferences()",
       "name": "shared",
       "category": "C",
@@ -304,7 +304,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 353,
+      "line": 347,
       "declaration": "public static let shared = PTDebugManager()",
       "name": "shared",
       "category": "C",
@@ -313,7 +313,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 470,
+      "line": 464,
       "declaration": "static let shared = PTDebugPluginManager()",
       "name": "shared",
       "category": "C",
@@ -322,7 +322,7 @@
     },
     {
       "path": "PooToolsSource/Debug/PTDebugFunction.swift",
-      "line": 496,
+      "line": 490,
       "declaration": "public static let shared = PTDebugWindowCoordinator()",
       "name": "shared",
       "category": "C",
@@ -592,7 +592,7 @@
     },
     {
       "path": "PooToolsSource/Language/PTLanguage.swift",
-      "line": 300,
+      "line": 286,
       "declaration": "public static let share = PTLanguage()",
       "name": "share",
       "category": "C",
@@ -637,7 +637,7 @@
     },
     {
       "path": "PooToolsSource/Loading/PTHudView.swift",
-      "line": 41,
+      "line": 54,
       "declaration": "public static let share = PTHudConfig()",
       "name": "share",
       "category": "D",
@@ -790,7 +790,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 319,
+      "line": 414,
       "declaration": "public static let shared = RequestDeduplicator()",
       "name": "shared",
       "category": "C",
@@ -799,7 +799,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/PTNetworkArchitecture.swift",
-      "line": 214,
+      "line": 217,
       "declaration": "public static let shared = PTNetworkExecutor(network: .share)",
       "name": "shared",
       "category": "C",
@@ -952,7 +952,7 @@
     },
     {
       "path": "PooToolsSource/PToolsDocuments/PTDocuments.swift",
-      "line": 156,
+      "line": 166,
       "declaration": "public static let shared = PTDocumentPickerCoordinator()",
       "name": "shared",
       "category": "C",
@@ -1051,7 +1051,7 @@
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift",
-      "line": 206,
+      "line": 268,
       "declaration": "public static let share = PTMediaLibConfig()",
       "name": "share",
       "category": "D",
@@ -1060,7 +1060,7 @@
     },
     {
       "path": "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift",
-      "line": 372,
+      "line": 434,
       "declaration": "public static let share = PTMediaLibUIConfig()",
       "name": "share",
       "category": "D",
@@ -1069,7 +1069,7 @@
     },
     {
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 168,
+      "line": 187,
       "declaration": "public static var shared = PTPickerStyle()",
       "name": "shared",
       "category": "D",
@@ -1222,7 +1222,7 @@
     },
     {
       "path": "PooToolsSource/Vision/PTVision.swift",
-      "line": 39,
+      "line": 124,
       "declaration": "public static var share: PTVision {",
       "name": "share",
       "category": "C",
@@ -1258,11 +1258,11 @@
     }
   ],
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_singletons.rb",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_accessibility.rb",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
   "counts": {
-    "reduce_motion": 84,
+    "reduce_motion": 85,
     "accessibility": 385,
     "reduce_transparency": 16,
     "dynamic_type": 29
@@ -33,27 +33,27 @@
     {
       "rule": "reduce_transparency",
       "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
-      "line": 40
+      "line": 43
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
-      "line": 89
+      "line": 92
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
-      "line": 110
+      "line": 113
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
-      "line": 135
+      "line": 138
     },
     {
       "rule": "reduce_transparency",
       "path": "PooToolsSource/ActionsheetAndAlert/PTCustomerAlertBackgroundView.swift",
-      "line": 158
+      "line": 161
     },
     {
       "rule": "accessibility",
@@ -168,7 +168,7 @@
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/Animation/PTWaterWaveView.swift",
-      "line": 104
+      "line": 101
     },
     {
       "rule": "reduce_motion",
@@ -1451,6 +1451,11 @@
       "line": 280
     },
     {
+      "rule": "reduce_motion",
+      "path": "PooToolsSource/Loading/PTHudView.swift",
+      "line": 332
+    },
+    {
       "rule": "accessibility",
       "path": "PooToolsSource/MessageKit/PTChatBaseCell.swift",
       "line": 63
@@ -1813,37 +1818,37 @@
     {
       "rule": "dynamic_type",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 70
+      "line": 107
     },
     {
       "rule": "dynamic_type",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 175
+      "line": 212
     },
     {
       "rule": "dynamic_type",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 461
+      "line": 518
     },
     {
       "rule": "dynamic_type",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 472
+      "line": 529
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 488
+      "line": 545
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 489
+      "line": 546
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/PToolsForm/PTFormRenderers.swift",
-      "line": 490
+      "line": 547
     },
     {
       "rule": "dynamic_type",
@@ -2068,72 +2073,72 @@
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 261
+      "line": 280
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 357
+      "line": 376
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 361
+      "line": 380
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 366
+      "line": 385
     },
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 460
+      "line": 479
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 533
+      "line": 552
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 577
+      "line": 596
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1269
+      "line": 1291
     },
     {
       "rule": "dynamic_type",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1275
+      "line": 1297
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1294
+      "line": 1316
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1295
+      "line": 1317
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1374
+      "line": 1399
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1627
+      "line": 1665
     },
     {
       "rule": "accessibility",
       "path": "PooToolsSource/Picker/PTBasePickerView.swift",
-      "line": 1694
+      "line": 1733
     },
     {
       "rule": "accessibility",
@@ -2358,12 +2363,12 @@
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/SegmentControl/PTSegmentedView.swift",
-      "line": 542
+      "line": 563
     },
     {
       "rule": "reduce_motion",
       "path": "PooToolsSource/SegmentControl/PTSegmentedView.swift",
-      "line": 547
+      "line": 568
     },
     {
       "rule": "accessibility",
@@ -2582,11 +2587,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_accessibility.rb",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

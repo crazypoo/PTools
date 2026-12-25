@@ -22,15 +22,15 @@ extension CGFloat: PTProtocolCompatible {}
 public extension CGFloat {
     //MARK: 屏幕分辨率
     /// 屏幕分辨率
-    @MainActor static let kScreenScale: CGFloat = UIScreen.main.scale
+    @MainActor static var kScreenScale: CGFloat { kSCREEN_SCALE }
 
     //MARK: 獲取屏幕寬度
     ///獲取屏幕寬度
-    @MainActor static let kSCREEN_WIDTH = kSCREEN_SIZE.width
+    @MainActor static var kSCREEN_WIDTH: CGFloat { kSCREEN_SIZE.width }
     
     //MARK: 獲取屏幕高度
     ///獲取屏幕高度
-    @MainActor static let kSCREEN_HEIGHT = kSCREEN_SIZE.height
+    @MainActor static var kSCREEN_HEIGHT: CGFloat { kSCREEN_SIZE.height }
     
     //MARK: 等比例调整
     ///等比例调整

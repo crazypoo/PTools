@@ -34,6 +34,43 @@ import PooToolsStepper
 #endif
 #endif
 
+private struct PTFormNormalizedNumeric {
+    let minimum: Int
+    let maximum: Int
+    let step: Int
+    let initial: Int
+
+    init(configuration: PTFormNumericControlConfiguration?, value: Double?) {
+        let rawMinimum = Self.finite(configuration?.minimum, fallback: 0)
+        let rawMaximum = Self.finite(configuration?.maximum, fallback: rawMinimum)
+        let lower = Self.safeInteger(min(rawMinimum, rawMaximum), fallback: 0)
+        let upper = Self.safeInteger(max(rawMinimum, rawMaximum), fallback: lower)
+        minimum = min(lower, upper)
+        maximum = max(lower, upper)
+
+        let rawStep = Self.finite(configuration?.step, fallback: 1)
+        let normalizedStep = Self.safeInteger(rawStep, fallback: 1)
+        step = max(1, normalizedStep)
+
+        let rawValue = Self.finite(value, fallback: Double(minimum))
+        let normalizedValue = Self.safeInteger(rawValue, fallback: minimum)
+        initial = min(max(normalizedValue, minimum), maximum)
+    }
+
+    private static func finite(_ value: Double?, fallback: Double) -> Double {
+        guard let value, value.isFinite else { return fallback }
+        return value
+    }
+
+    private static func safeInteger(_ value: Double, fallback: Int) -> Int {
+        guard value.isFinite else { return fallback }
+        let rounded = value.rounded(.towardZero)
+        if rounded >= Double(Int.max) { return Int.max }
+        if rounded <= Double(Int.min) { return Int.min }
+        return Int(rounded)
+    }
+}
+
 @MainActor
 open class PTFormRendererBase: PTFormFieldRenderer {
     public let kind: PTFormFieldKind
@@ -274,27 +311,47 @@ public final class PTFormStepperRenderer: PTFormRendererBase {
     public init() { super.init(kind: .stepper) }
     public override func makeView(for field: PTFormField,
                                   onChange: @escaping @MainActor @Sendable (PTFormValue) -> Void) -> UIView {
+        let currentValue: Double? = {
+            if case .number(let value) = field.value { return value }
+            return nil
+        }()
 #if canImport(PooToolsStepper)
         let control = PTStepper()
-        if case .number(let value) = field.value { control.baseNum = String(Int(value)) }
-        control.canText = field.isEnabled && !field.isReadOnly
+        let numeric = PTFormNormalizedNumeric(configuration: field.configuration?.numeric,
+                                              value: currentValue)
+        control.minNum = numeric.minimum
+        control.maxNum = numeric.maximum
+        control.multipleNum = numeric.step
+        control.baseNum = String(numeric.initial)
+        let isInteractive = field.isEnabled && !field.isReadOnly
+        control.canText = isInteractive
+        control.isUserInteractionEnabled = isInteractive
         control.valueBlock = { value, _ in
             Task { @MainActor in
-                onChange(.number(Double(value) ?? 0))
+                guard let number = Double(value), number.isFinite else { return }
+                onChange(.number(number))
                 PTFeedbackCenter.shared.emit(.selectionChanged)
             }
         }
+        PTFormAccessibilityAdapter.apply(field: field,
+                                         value: String(numeric.initial),
+                                         issue: nil,
+                                         to: control)
         return control
 #else
         let control = UIStepper()
-        if let numeric = field.configuration?.numeric {
-            control.minimumValue = numeric.minimum
-            control.maximumValue = numeric.maximum
-            control.stepValue = max(0.01, numeric.step)
-        }
-        if case .number(let value) = field.value { control.value = value }
+        let numeric = PTFormNormalizedNumeric(configuration: field.configuration?.numeric,
+                                              value: currentValue)
+        control.minimumValue = Double(numeric.minimum)
+        control.maximumValue = Double(numeric.maximum)
+        control.stepValue = Double(numeric.step)
+        control.value = Double(numeric.initial)
         control.isEnabled = field.isEnabled && !field.isReadOnly
         control.addAction(UIAction { [weak control] _ in onChange(.number(control?.value ?? 0)) }, for: .valueChanged)
+        PTFormAccessibilityAdapter.apply(field: field,
+                                         value: String(numeric.initial),
+                                         issue: nil,
+                                         to: control)
         return control
 #endif
     }

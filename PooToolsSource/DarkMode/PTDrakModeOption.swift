@@ -240,9 +240,9 @@ public class PTDarkModeOption {
     public static var timeRangePickerCornerRadius: CGFloat = 0
 
     /// 选中。
-    public static var tradeValidperiodSelected = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_cycle_selected@3x")
+    public static var tradeValidperiodSelected = PTResourceResolver.image(named: "icon_cycle_selected@3x")
     /// 没有选中。
-    public static var tradeValidperiod = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_cycle_unselected@3x")
+    public static var tradeValidperiod = PTResourceResolver.image(named: "icon_cycle_unselected@3x")
 
     public static var smartCellName = "PT Theme smart".localized()
     public static var followSystemCellName = "PT Theme follow system".localized()

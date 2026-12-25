@@ -174,30 +174,24 @@ extension Network {
             case .image:
                 let image = await phasset.asyncImage()
                 guard let findImage = image else { throw PTNetworkError.uploadDataError("Image data error") }
-                let canPNG = findImage.pngData() != nil
-                guard let imageData = findImage.pngData() ?? findImage.jpegData(compressionQuality: 0.6) else {
+                try Task.checkCancellation()
+                let pngData = findImage.pngData()
+                let imageData = pngData ?? findImage.jpegData(compressionQuality: 0.6)
+                guard let imageData else {
                     throw PTNetworkError.uploadDataError("Image data error")
                 }
-                let ext = canPNG ? "png" : "jpg"
-                let fileName = "image_\(Int(Date().timeIntervalSince1970)).\(ext)"
+                let ext = pngData == nil ? "jpg" : "png"
+                let fileName = "image_\(UUID().uuidString).\(ext)"
                 return .data(imageData, mimeType: MimeTypeHelper.mimeType(for: ext), fileName: fileName)
                 
             case .video, .audio:
-                // 使用 withCheckedThrowingContinuation 将基于闭包的回调转换为 Swift 的 async/await
-                let urlAsset: AVURLAsset = try await withCheckedThrowingContinuation { cont in
-                    phasset.converPHAssetToAVURLAsset { asset in
-                        if let asset = asset {
-                            cont.resume(returning: asset)
-                        } else {
-                            cont.resume(throwing: PTNetworkError.uploadDataError("Video/Audio data error"))
-                        }
-                    }
+                guard let url = try await phasset.converPHAssetToAVURLAssetURLAsync() else {
+                    throw PTNetworkError.uploadDataError("Video/Audio data error")
                 }
-                
-                let url = urlAsset.url
                 let ext = url.pathExtension.lowercased()
                 let prefix = phasset.mediaType == .video ? "video" : "audio"
-                let fileName = "\(prefix)_\(Int(Date().timeIntervalSince1970)).\(ext)"
+                try Task.checkCancellation()
+                let fileName = "\(prefix)_\(UUID().uuidString).\(ext)"
                 return .fileURL(url, mimeType: MimeTypeHelper.mimeType(for: ext), fileName: fileName)
                 
             default:
@@ -224,9 +218,11 @@ extension Network {
         
         let uploadURL: URL
         if findUrl.path.contains("File Provider Storage") || findUrl.path.contains("com.apple.FileProvider") {
-            let tmpURL = FileManager.default.temporaryDirectory.appendingPathComponent(findUrl.lastPathComponent)
-            try? FileManager.default.removeItem(at: tmpURL)
-            try? FileManager.default.copyItem(at: findUrl, to: tmpURL)
+            // FileProvider may hand out the same basename for concurrent uploads.
+            // A UUID-owned staging name prevents one request from replacing another.
+            let temporaryName = "ptools-upload-\(UUID().uuidString)-\(findUrl.lastPathComponent)"
+            let tmpURL = FileManager.default.temporaryDirectory.appendingPathComponent(temporaryName)
+            try FileManager.default.copyItem(at: findUrl, to: tmpURL)
             uploadURL = tmpURL
         } else {
             uploadURL = findUrl

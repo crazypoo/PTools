@@ -62,10 +62,14 @@ public extension PTPOP where Base: ExpressibleByStringLiteral {
                   encode: Bool,
                   encryptIV: String = "1") -> String? {
         let strData = encode ? cryptoStringValue.data(using: .utf8) : Data(base64Encoded: cryptoStringValue)
+        let outputLength = strData?.count.addingReportingOverflow(cryptType.infoTuple.digLength)
         guard let strData,
               let keyData = key?.data(using: .utf8),
               let encryptIVData = encryptIV.data(using: .utf8),
-              let cryptData = NSMutableData(length: strData.count + cryptType.infoTuple.digLength) else {
+              keyData.count == cryptType.infoTuple.keyLength,
+              let outputLength,
+              !outputLength.overflow,
+              let cryptData = NSMutableData(length: outputLength.partialValue) else {
             return nil
         }
         // 创建数据编码后的指针
@@ -80,7 +84,6 @@ public extension PTPOP where Base: ExpressibleByStringLiteral {
         // 设置密钥的长度
         let keyLength = cryptType.infoTuple.keyLength
         /// 3、后台对应的加密 IV，这个是跟后台商量的iv偏移量
-        let encryptIVDataBytes = UnsafeRawPointer((encryptIVData as NSData).bytes)
         // 获取返回数据(cryptData)的指针
         let cryptPointer = UnsafeMutableRawPointer(mutating: cryptData.mutableBytes)
         // 获取接收数据的长度
@@ -94,7 +97,11 @@ public extension PTPOP where Base: ExpressibleByStringLiteral {
         // 设置密码的填充规则（ PKCS7 & ECB 两种填充规则）
         let options: CCOptions = UInt32(kCCOptionPKCS7Padding) | UInt32(kCCOptionECBMode)
         // 执行算法处理
-        let cryptStatus = CCCrypt(operation, algoritm, options, keyPointer, keyLength, encryptIVDataBytes, dataPointer, dataLength, cryptPointer, cryptDataLength, &cryptBytesLength)
+        // ECB mode intentionally keeps the legacy ciphertext contract; the IV
+        // argument is not meaningful in that mode and must not be treated as
+        // an additional security input.
+        _ = encryptIVData
+        let cryptStatus = CCCrypt(operation, algoritm, options, keyPointer, keyLength, nil, dataPointer, dataLength, cryptPointer, cryptDataLength, &cryptBytesLength)
         // 结果字符串初始化
         var resultString: String?
         // 通过返回状态判断加密或者解密是否成功
@@ -141,42 +148,48 @@ public extension PTPOP where Base: ExpressibleByStringLiteral {
     //MARK: SHA1, SHA224, SHA256, SHA384, SHA512 加密
     ///SHA1, SHA224, SHA256, SHA384, SHA512 加密
     /// - Parameters:
-    ///   - cryptType: 加密类型，默认是 SHA1 加密
+    ///   - cryptType: 加密类型，默认使用 SHA256；SHA1 仅用于明确的旧协议/校验场景
     ///   - key: 加密的key
     ///   - lower: 大写还是小写，默认小写
     /// - Returns: 加密以后的字符串
-    func shaCrypt(cryptType: DDYSHAType = .SHA1,
+    func shaCrypt(cryptType: DDYSHAType = .SHA256,
                   key: String?,
                   lower: Bool = true) -> String? {
-        guard let cStr = cryptoStringValue.cString(using: String.Encoding.utf8) else {
-            return nil
-        }
-        let strLen  = strlen(cStr)
+        let message = Data(cryptoStringValue.utf8)
+        guard message.count <= Int(UInt32.max) else { return nil }
         let digLen = cryptType.infoTuple.length
-        let buffer = UnsafeMutablePointer<CUnsignedChar>.allocate(capacity: digLen)
-        let hash = NSMutableString()
-        
-        if let key, !key.isEmpty, let cKey = key.cString(using: String.Encoding.utf8) {
-            let keyLen = key.lengthOfBytes(using: String.Encoding.utf8)
-            CCHmac(cryptType.infoTuple.algorithm, cKey, keyLen, cStr, strLen, buffer)
-        } else {
-            switch cryptType {
-            case .SHA1:     CC_SHA1(cStr,   (CC_LONG)(strlen(cStr)), buffer)
-            case .SHA224:   CC_SHA224(cStr, (CC_LONG)(strlen(cStr)), buffer)
-            case .SHA256:   CC_SHA256(cStr, (CC_LONG)(strlen(cStr)), buffer)
-            case .SHA384:   CC_SHA384(cStr, (CC_LONG)(strlen(cStr)), buffer)
-            case .SHA512:   CC_SHA512(cStr, (CC_LONG)(strlen(cStr)), buffer)
+        var digest = Data(repeating: 0, count: digLen)
+
+        digest.withUnsafeMutableBytes { digestBuffer in
+            message.withUnsafeBytes { messageBuffer in
+                if let key, !key.isEmpty {
+                    let keyData = Data(key.utf8)
+                    keyData.withUnsafeBytes { keyBuffer in
+                        CCHmac(cryptType.infoTuple.algorithm,
+                               keyBuffer.baseAddress,
+                               keyData.count,
+                               messageBuffer.baseAddress,
+                               message.count,
+                               digestBuffer.baseAddress)
+                    }
+                    return
+                }
+
+                let length = CC_LONG(message.count)
+                let output = digestBuffer.bindMemory(to: UInt8.self).baseAddress
+                switch cryptType {
+                case .SHA1:   _ = CC_SHA1(messageBuffer.baseAddress, length, output)
+                case .SHA224: _ = CC_SHA224(messageBuffer.baseAddress, length, output)
+                case .SHA256: _ = CC_SHA256(messageBuffer.baseAddress, length, output)
+                case .SHA384: _ = CC_SHA384(messageBuffer.baseAddress, length, output)
+                case .SHA512: _ = CC_SHA512(messageBuffer.baseAddress, length, output)
+                }
             }
         }
-        for i in 0..<digLen {
-            if lower {
-                hash.appendFormat("%02x", buffer[i])
-            } else {
-                hash.appendFormat("%02X", buffer[i])
-            }
-        }
-        buffer.deallocate()
-        return hash as String
+
+        return digest.map { byte in
+            String(format: lower ? "%02x" : "%02X", byte)
+        }.joined()
     }
 }
 

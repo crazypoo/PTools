@@ -78,11 +78,14 @@ def main() -> int:
         failures.append("image pixel lookup still uses the old point-size offset")
 
     scroll = (ROOT / "PooToolsSource/Category/UIScrollView+PTEX.swift").read_text(encoding="utf-8")
-    for marker in ("maximumPixelCount", "lastPageIndex", "UIGraphicsEndImageContext", "setContentOffset(originOffset"):
-        if marker not in scroll:
+    snapshot_engine = (ROOT / "PooToolsSource/ScreenShot/UIScrollView+PTSnapShot.swift").read_text(encoding="utf-8")
+    snapshot_contract = f"{scroll}\n{snapshot_engine}"
+    for marker in ("pt_scrollAsyncSnapshot", "pt_renderFullSnapshot", "PTSnapshotOperationRegistry"):
+        if marker not in snapshot_contract:
             failures.append(f"scroll snapshot missing {marker}")
-    if "maxIndex: page)" in scroll:
-        failures.append("scroll snapshot still renders the old extra page")
+    for marker in ("UIGraphicsBeginImageContext", "UIGraphicsEndImageContext", "maxIndex: page)"):
+        if marker in snapshot_contract:
+            failures.append(f"scroll snapshot retains retired marker {marker}")
 
     speed = (ROOT / "PooToolsSource/SpeedPanel/PTSpeedPanel.swift").read_text(encoding="utf-8")
     for marker in ("viewConfig: PTSpeedPanelConfig =", "tickLabels", "1.0 / 60.0", "didMoveToWindow"):

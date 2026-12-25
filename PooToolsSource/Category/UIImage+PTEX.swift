@@ -19,20 +19,54 @@ import CoreImage
 extension UIImage : PTProtocolCompatible {}
 extension CIImage : PTProtocolCompatible {}
 
+private let ptMaximumImagePixelCount: Int64 = 16_777_216
+private let ptMaximumImageByteCount: Int64 = 64 * 1024 * 1024
+
+private func ptCheckedImagePixelCount(size: CGSize, scale: CGFloat) -> Int64? {
+    guard size.width.isFinite, size.height.isFinite,
+          size.width > 0, size.height > 0,
+          scale.isFinite, scale > 0 else { return nil }
+
+    let pixelWidth = size.width * scale
+    let pixelHeight = size.height * scale
+    let pixelArea = pixelWidth * pixelHeight
+    guard pixelWidth.isFinite, pixelHeight.isFinite, pixelArea.isFinite,
+          pixelWidth > 0, pixelHeight > 0,
+          pixelArea <= CGFloat(ptMaximumImagePixelCount) else { return nil }
+
+    let roundedWidth = pixelWidth.rounded(.up)
+    let roundedHeight = pixelHeight.rounded(.up)
+    guard roundedWidth <= CGFloat(Int64.max), roundedHeight <= CGFloat(Int64.max) else { return nil }
+    let width = Int64(roundedWidth)
+    let height = Int64(roundedHeight)
+    let result = width.multipliedReportingOverflow(by: height)
+    guard !result.overflow, result.partialValue > 0,
+          result.partialValue <= ptMaximumImagePixelCount else { return nil }
+    return result.partialValue
+}
+
 // English: Keep GIF decoding limits as a value passed into the low-level decoder.
 // Español: Mantiene los límites de decodificación GIF como un valor que recibe el decodificador de bajo nivel.
 // 中文：将 GIF 解码限制作为值传入底层解码器，避免底层反向依赖 ImageEditor。
 public struct PTGIFDecodeConfiguration: Sendable, Equatable {
     public var maxFrameCount: Int
+    public var maximumTotalPixelBytes: Int
 
-    public init(maxFrameCount: Int = 50) {
+    public init(maxFrameCount: Int = 50,
+                maximumTotalPixelBytes: Int = 64 * 1024 * 1024) {
         self.maxFrameCount = maxFrameCount
+        self.maximumTotalPixelBytes = maximumTotalPixelBytes
     }
 
     public static let `default` = PTGIFDecodeConfiguration()
 
     fileprivate var boundedMaxFrameCount: Int {
         min(max(maxFrameCount, 1), 50)
+    }
+
+    fileprivate var boundedMaximumTotalPixelBytes: Int64 {
+        let value = max(maximumTotalPixelBytes, 1)
+        return Int64(min(value, 64 * 1024 * 1024))
     }
 }
 
@@ -342,11 +376,11 @@ public extension UIImage {
               size.width.isFinite, size.height.isFinite,
               size.width > 0, size.height > 0 else { return self }
         let targetSize = CGSize(width: size.width * scaleSize, height: size.height * scaleSize)
-        let pixelCount = targetSize.width * targetSize.height * 4
-        guard targetSize.width.isFinite, targetSize.height.isFinite,
-              pixelCount.isFinite, pixelCount <= 64 * 1024 * 1024 else { return self }
+        let rendererScale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        guard let pixelCount = ptCheckedImagePixelCount(size: targetSize, scale: rendererScale),
+              pixelCount <= ptMaximumImageByteCount / 4 else { return self }
         let format = UIGraphicsImageRendererFormat()
-        format.scale = max(0.1, self.scale)
+        format.scale = rendererScale
         format.opaque = false
         return UIGraphicsImageRenderer(size: targetSize, format: format).image { _ in
             self.draw(in: CGRect(origin: .zero, size: targetSize))
@@ -356,23 +390,29 @@ public extension UIImage {
     func imageMask(text:NSString,
                    point:CGPoint,
                    attributed:NSDictionary) -> UIImage {
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        self.draw(in: CGRect(x: 0, y: 0, width: size.width, height: size.height))
-        let attributes = attributed as? [NSAttributedString.Key: Any] ?? [:]
-        text.draw(at: point, withAttributes: attributes)
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return newImage ?? self
+        guard ptCheckedImagePixelCount(size: size, scale: self.scale > 0 ? self.scale : 1) != nil else {
+            return self
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            self.draw(in: CGRect(origin: .zero, size: size))
+            let attributes = attributed as? [NSAttributedString.Key: Any] ?? [:]
+            text.draw(at: point, withAttributes: attributes)
+        }
     }
     
     func imageMask(maskImage:UIImage,
                    maskRect:CGRect) -> UIImage {
-        UIGraphicsBeginImageContextWithOptions(size, false, 0)
-        self.draw(in: CGRect(x: 0, y: 0, width: size.width, height: size.height))
-        maskImage.draw(in: maskRect)
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return newImage ?? self
+        guard ptCheckedImagePixelCount(size: size, scale: self.scale > 0 ? self.scale : 1) != nil else {
+            return self
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = self.scale.isFinite && self.scale > 0 ? self.scale : 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            self.draw(in: CGRect(origin: .zero, size: size))
+            maskImage.draw(in: maskRect)
+        }
     }
     
     //MARK: 獲取圖片中大部分占有的顏色
@@ -566,8 +606,10 @@ public extension UIImage {
               cgImage.width > 0, cgImage.height > 0,
               cgImage.width <= 16_384, cgImage.height <= 16_384 else { return nil }
 
-        let pixelCount = Int64(cgImage.width) * Int64(cgImage.height)
-        guard pixelCount > 0, pixelCount <= 64 * 1024 * 1024 else { return nil }
+        guard let pixelCount = ptCheckedImagePixelCount(size: CGSize(width: cgImage.width,
+                                                                     height: cgImage.height),
+                                                        scale: 1),
+              pixelCount <= ptMaximumImageByteCount / 4 else { return nil }
 
         let colorSpace = CGColorSpaceCreateDeviceRGB()
         var format = vImage_CGImageFormat(
@@ -584,8 +626,10 @@ public extension UIImage {
         var error = vImageBuffer_InitWithCGImage(&sourceBuffer, &format, nil, cgImage, vImage_Flags(kvImageNoFlags))
         guard error == kvImageNoError else { return nil }
 
-        let sourceByteCount = Int64(sourceBuffer.rowBytes) * Int64(sourceBuffer.height)
-        guard sourceByteCount > 0, sourceByteCount <= 64 * 1024 * 1024 else {
+        let sourceByteCountResult = Int64(sourceBuffer.rowBytes).multipliedReportingOverflow(by: Int64(sourceBuffer.height))
+        guard !sourceByteCountResult.overflow,
+              sourceByteCountResult.partialValue > 0,
+              sourceByteCountResult.partialValue <= ptMaximumImageByteCount else {
             free(sourceBuffer.data)
             return nil
         }
@@ -690,6 +734,9 @@ public extension UIImage {
     ///   - radius: corner radius (optional), resulting image will be round if unspecified.
     /// - Returns: UIImage with all corners rounded.
     func withRoundedCorners(radius: CGFloat? = nil) -> UIImage? {
+        guard ptCheckedImagePixelCount(size: size, scale: scale.isFinite && scale > 0 ? scale : 1) != nil else {
+            return nil
+        }
         let maxRadius = min(size.width, size.height) / 2
         let cornerRadius: CGFloat = if let radius, radius > 0, radius <= maxRadius {
             radius
@@ -703,18 +750,11 @@ public extension UIImage {
             self.draw(in: rect)
         }
 
-        #if os(watchOS)
-        UIGraphicsBeginImageContextWithOptions(size, false, scale)
-        defer { UIGraphicsEndImageContext() }
-        actions()
-        return UIGraphicsGetImageFromCurrentImageContext()
-        #else
         let format = UIGraphicsImageRendererFormat()
-        format.scale = scale
+        format.scale = scale.isFinite && scale > 0 ? scale : 1
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in
             actions()
         }
-        #endif
     }
 }
 
@@ -731,30 +771,25 @@ public extension PTPOP where Base: UIImage {
                        imageSize: CGSize?) -> UIImage? {
         let weakSize = imageSize ?? base.size
         let rect = CGRect(origin: CGPoint(x: 0, y: 0), size: weakSize)
-        // 开始图形上下文
-        UIGraphicsBeginImageContextWithOptions(weakSize, false, 0)
-        guard let contentRef: CGContext = UIGraphicsGetCurrentContext() else {
-            // 关闭上下文
-            UIGraphicsEndImageContext()
+        guard weakSize.width.isFinite, weakSize.height.isFinite,
+              weakSize.width > 0, weakSize.height > 0,
+              radius.isFinite, radius >= 0,
+              ptCheckedImagePixelCount(size: weakSize,
+                                       scale: base.scale.isFinite && base.scale > 0 ? base.scale : 1) != nil else {
             return nil
         }
-        // 绘制路线
-        contentRef.addPath(UIBezierPath(roundedRect: rect,
-                                        byRoundingCorners: UIRectCorner.allCorners,
-                                        cornerRadii: CGSize(width: radius, height: radius)).cgPath)
-        // 裁剪
-        contentRef.clip()
-        // 将原图片画到图形上下文
-        base.draw(in: rect)
-        contentRef.drawPath(using: .fillStroke)
-        guard let output = UIGraphicsGetImageFromCurrentImageContext() else {
-            // 关闭上下文
-            UIGraphicsEndImageContext()
-            return nil
+        let boundedRadius = min(radius, min(weakSize.width, weakSize.height) / 2)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        return UIGraphicsImageRenderer(size: weakSize, format: format).image { context in
+            let path = UIBezierPath(roundedRect: rect,
+                                    byRoundingCorners: corners,
+                                    cornerRadii: CGSize(width: boundedRadius, height: boundedRadius))
+            path.addClip()
+            base.draw(in: rect)
+            context.cgContext.addPath(path.cgPath)
+            context.cgContext.drawPath(using: .stroke)
         }
-        // 关闭上下文
-        UIGraphicsEndImageContext()
-        return output
     }
     
     //MARK: 获取视频的第一帧
@@ -782,19 +817,21 @@ public extension PTPOP where Base: UIImage {
     ///  - alpha: 透明度
     /// - Returns: newImage
     func imageByApplayingAlpha(_ alpha: CGFloat) -> UIImage {
-        UIGraphicsBeginImageContext(base.size)
-        let context = UIGraphicsGetCurrentContext()
-        let area = CGRect(x: 0, y: 0, width: base.size.width, height: base.size.height)
-        context?.scaleBy(x: 1, y: -1)
-        context?.translateBy(x: 0, y: -area.height)
-        context?.setBlendMode(.multiply)
-        context?.setAlpha(alpha)
-        if let image = base.cgImage {
-            context?.draw(image, in: area)
+        guard alpha.isFinite,
+              ptCheckedImagePixelCount(size: base.size,
+                                       scale: base.scale.isFinite && base.scale > 0 ? base.scale : 1) != nil else {
+            return base
         }
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return newImage ?? base
+        let area = CGRect(origin: .zero, size: base.size)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        return UIGraphicsImageRenderer(size: base.size, format: format).image { context in
+            context.cgContext.saveGState()
+            context.cgContext.setBlendMode(.multiply)
+            context.cgContext.setAlpha(max(0, min(alpha, 1)))
+            base.draw(in: area)
+            context.cgContext.restoreGState()
+        }
     }
     
     //MARK: 更改图片颜色
@@ -808,18 +845,18 @@ public extension PTPOP where Base: UIImage {
         /**
          有时我们的App需要能切换不同的主题和场景，希望图片能动态的改变颜色以配合对应场景的色调。虽然我们可以根据不同主题事先创建不同颜色的图片供调用，但既然用的图片素材都一样，还一个个转换显得太麻烦，而且不便于维护。使用blendMode变可以满足这个需求。
          */
-        defer {
-            UIGraphicsEndImageContext()
-        }
         let drawRect = CGRect(x: 0, y: 0, width: base.size.width, height: base.size.height)
-        UIGraphicsBeginImageContextWithOptions(base.size, false, base.scale)
-        color.setFill()
-        UIRectFill(drawRect)
-        base.draw(in: drawRect, blendMode: CGBlendMode.destinationIn, alpha: 1.0)
-        guard let tintedImage = UIGraphicsGetImageFromCurrentImageContext() else {
+        guard ptCheckedImagePixelCount(size: base.size,
+                                       scale: base.scale.isFinite && base.scale > 0 ? base.scale : 1) != nil else {
             return nil
         }
-        return tintedImage
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        return UIGraphicsImageRenderer(size: base.size, format: format).image { context in
+            color.setFill()
+            context.fill(drawRect)
+            base.draw(in: drawRect, blendMode: blendMode, alpha: 1.0)
+        }
     }
     
     static func getAssetURL(from localIdentifier: String, completion: @escaping (URL?) -> Void) {
@@ -909,14 +946,24 @@ public extension PTPOP where Base: UIImage {
         } else if a == -270 {
             newImage = rotate(orientation: .right)
         }
-        guard editRect.size != newImage.size || isCircle else {
+        let imageBounds = CGRect(origin: .zero, size: newImage.size)
+        let clippedRect = editRect.intersection(imageBounds)
+        guard !clippedRect.isNull,
+              clippedRect.width.isFinite, clippedRect.height.isFinite,
+              clippedRect.width > 0, clippedRect.height > 0,
+              ptCheckedImagePixelCount(size: clippedRect.size,
+                                       scale: newImage.scale > 0 ? newImage.scale : 1) != nil else {
+            return newImage
+        }
+        guard clippedRect.size != newImage.size || isCircle else {
             return newImage
         }
         
-        let origin = CGPoint(x: -editRect.minX, y: -editRect.minY)
+        let origin = CGPoint(x: -clippedRect.minX, y: -clippedRect.minY)
         
-        let temp = UIGraphicsImageRenderer.pt.renderImage(size: editRect.size) { format in
-            format.scale = newImage.scale
+        let renderScale = newImage.scale.isFinite && newImage.scale > 0 ? newImage.scale : 1
+        let temp = UIGraphicsImageRenderer.pt.renderImage(size: clippedRect.size) { format in
+            format.scale = renderScale
         } imageActions: { context in
             if isCircle {
                 context.addEllipse(in: CGRect(origin: .zero, size: editRect.size))
@@ -975,22 +1022,24 @@ public extension PTPOP where Base: UIImage {
             return base
         }
         
-        UIGraphicsBeginImageContext(bnds.size)
-        let context = UIGraphicsGetCurrentContext()
-        switch orientation {
-        case .left, .leftMirrored, .right, .rightMirrored:
-            context?.scaleBy(x: -1, y: 1)
-            context?.translateBy(x: -rect.height, y: 0)
-        default:
-            context?.scaleBy(x: 1, y: -1)
-            context?.translateBy(x: 0, y: -rect.height)
+        guard ptCheckedImagePixelCount(size: bnds.size,
+                                       scale: base.scale > 0 ? base.scale : 1) != nil else {
+            return base
         }
-        context?.concatenate(transform)
-        context?.draw(imagRef, in: rect)
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        
-        return newImage ?? base
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = base.scale.isFinite && base.scale > 0 ? base.scale : 1
+        return UIGraphicsImageRenderer(size: bnds.size, format: format).image { context in
+            switch orientation {
+            case .left, .leftMirrored, .right, .rightMirrored:
+                context.cgContext.scaleBy(x: -1, y: 1)
+                context.cgContext.translateBy(x: -rect.height, y: 0)
+            default:
+                context.cgContext.scaleBy(x: 1, y: -1)
+                context.cgContext.translateBy(x: 0, y: -rect.height)
+            }
+            context.cgContext.concatenate(transform)
+            context.cgContext.draw(imagRef, in: rect)
+        }
     }
 
     func swapRectWidthAndHeight(_ rect: CGRect) -> CGRect {
@@ -1126,12 +1175,19 @@ public extension PTPOP where Base: UIImage {
         ]
 
         guard let imageSource = CGImageSourceCreateWithData(data as CFData, info as CFDictionary) else {
-            return UIImage(data: data)
+            return nil
         }
 
         var frameCount = CGImageSourceGetCount(imageSource)
         guard frameCount > 1 else {
-            return UIImage(data: data)
+            guard let imageRef = CGImageSourceCreateImageAtIndex(imageSource, 0, info as CFDictionary),
+                  let firstPixelCount = ptCheckedImagePixelCount(size: CGSize(width: imageRef.width,
+                                                                               height: imageRef.height),
+                                                                 scale: 1),
+                  firstPixelCount <= configuration.boundedMaximumTotalPixelBytes / 4 else {
+                return nil
+            }
+            return UIImage(cgImage: imageRef, scale: 1, orientation: .up)
         }
 
         let maxFrameCount = configuration.boundedMaxFrameCount
@@ -1140,6 +1196,7 @@ public extension PTPOP where Base: UIImage {
 
         var images = [UIImage]()
         var frameDuration = [Int]()
+        var totalPixelBytes: Int64 = 0
 
         for i in 0..<frameCount {
             let index = Int(floor(CGFloat(i) * ratio))
@@ -1160,8 +1217,18 @@ public extension PTPOP where Base: UIImage {
                 let milliseconds = min(max(currFrameDuration * 1_000, 1), Double(Int.max))
                 frameDuration.append(Int(milliseconds.rounded()))
 
-                let pixelCount = Int64(imageRef.width) * Int64(imageRef.height)
-                guard pixelCount > 0, pixelCount <= 16 * 1024 * 1024 else { return nil }
+                guard let pixelCount = ptCheckedImagePixelCount(size: CGSize(width: imageRef.width,
+                                                                              height: imageRef.height),
+                                                                scale: 1) else { return nil }
+                let pixelBytesResult = pixelCount.multipliedReportingOverflow(by: 4)
+                guard !pixelBytesResult.overflow, pixelBytesResult.partialValue > 0 else { return nil }
+                let pixelBytes = pixelBytesResult.partialValue
+                let totalResult = totalPixelBytes.addingReportingOverflow(pixelBytes)
+                guard !totalResult.overflow,
+                      totalResult.partialValue <= configuration.boundedMaximumTotalPixelBytes else {
+                    return nil
+                }
+                totalPixelBytes = totalResult.partialValue
 
                 return UIImage(cgImage: imageRef, scale: 1, orientation: .up)
             }
@@ -1174,7 +1241,7 @@ public extension PTPOP where Base: UIImage {
         var sum = 0
         for val in frameDuration {
             let (next, overflow) = sum.addingReportingOverflow(val)
-            guard !overflow else { return UIImage(data: data) }
+            guard !overflow else { return nil }
             sum = next
         }
 
@@ -1186,11 +1253,11 @@ public extension PTPOP where Base: UIImage {
         var expandedFrameCount = 0
         for value in frameDuration {
             let (next, overflow) = expandedFrameCount.addingReportingOverflow(value / gcd)
-            guard !overflow else { return UIImage(data: data) }
+            guard !overflow else { return nil }
             expandedFrameCount = next
         }
         guard expandedFrameCount > 0, expandedFrameCount <= 2_000 else {
-            return UIImage(data: data)
+            return nil
         }
 
         for i in 0..<frameCount {

@@ -42,6 +42,24 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Pin validation runtimes
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Pin Ruby runtime
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Capture clean-checkout provenance attestation
+        run: |
+          python3 Scripts/CI/attest_pt601_v2_phase_f.py \
+            --output "$RUNNER_TEMP/pt601-v2-phase-f-attestation.json"
+          python3 Scripts/CI/validate_pt601_v4_environment.py
 
       - name: Validate PT601-V2 Phase A
         run: python3 Scripts/CI/validate_pt601_v2_phase_a.py
@@ -54,6 +72,8 @@ jobs:
       - name: Validate PT601-V2 Phase E
         run: python3 Scripts/CI/validate_pt601_v2_phase_e.py
       - name: Validate PT601-V2 Phase F
+        env:
+          PT601_V2_PHASE_F_ATTESTATION: ${{ runner.temp }}/pt601-v2-phase-f-attestation.json
         run: python3 Scripts/CI/validate_pt601_v2_phase_f.py
       - name: Validate PT601-V3 Phase B 027-030
         run: python3 Scripts/CI/validate_pt601_v3_phase_b.py

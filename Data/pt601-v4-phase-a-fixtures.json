@@ -1,0 +1,17 @@
+{
+  "schema": "PT601-V4-Phase-A-Fixture/1",
+  "plan": "PT601-V4-001..007",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    { "id": "PT601-V4-001", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": ["Scripts/CI/validate_pt601_v2_phase_e.py", "Data/pt601-v2-phase-e-fixtures.json"], "negative": "case-mismatched HUD/Screenshot paths are rejected by exact Git-index resolution", "owner": "V2 phase E validator" },
+    { "id": "PT601-V4-002", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": ["Scripts/CI/validate_pt601_v2_phase_f.py", "Scripts/CI/generate_pt601_v2_status.py", "Scripts/CI/attest_pt601_v2_phase_f.py"], "negative": "stale revision, tree, digest, protected tag, or dirty attestation is rejected", "owner": "V2 phase F provenance" },
+    { "id": "PT601-V4-003", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": [".github/workflows/pt601-v3-safety.yml", "Scripts/CI/validate_pt601_v4_environment.py"], "negative": "missing history or validation runtime is reported as BLOCKED_ENV rather than pass", "owner": "safety workflow" },
+    { "id": "PT601-V4-004", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": [".github/workflows/spm-full-module-matrix.yml", "Scripts/CI/validate_pt6_xcode_toolchain.sh"], "negative": "missing Xcode or simulator SDK is fail-closed and workflow changes trigger the matrix", "owner": "SwiftPM matrix" },
+    { "id": "PT601-V4-005", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": ["Tests/FoundationOnlyPackage/Package.swift", "Scripts/CI/run_foundation_only_tests.sh", "Scripts/CI/quality_gate.sh"], "negative": "Foundation graph does not invoke UIKit test targets; unavailable Swift is BLOCKED_ENV", "owner": "quality test graph" },
+    { "id": "PT601-V4-006", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": ["api-baseline/6.0.0/public_api.json", "api-baseline/removals_6.0.1.txt", "Scripts/CI/validate_pt6_api_diff_contract.py", "Scripts/Governance/compare_current_reports.rb"], "negative": "unapproved API removal or non-reproducible report output remains visible", "owner": "API/report governance" },
+    { "id": "PT601-V4-007", "status": "CODE_DONE", "staticStatus": "STATIC_PASS", "source": ["Data/pt601-v4-v3-crosswalk.json", "Data/pt601-v3-phase-b-fixtures.json", "Scripts/CI/validate_pt601_v4_contract.py"], "negative": "missing, duplicate, or owner-less V3 row fails the crosswalk gate", "owner": "V3/V4 ledger" }
+  ]
+}

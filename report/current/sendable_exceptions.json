@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_sendable_exceptions.rb",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
   "generated_from": "PooToolsSource/**/*.swift",
   "allowlist": [
     "PooToolsSource/Category/AVExport+PTEX.swift",
@@ -128,7 +128,7 @@
     },
     {
       "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
-      "line": 45,
+      "line": 51,
       "declaration": "private struct PTSendableExportSession: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -140,7 +140,7 @@
     },
     {
       "path": "PooToolsSource/Core/OSSVoice.swift",
-      "line": 162,
+      "line": 161,
       "declaration": "public class OSSVoice: AVSpeechSynthesisVoice, @unchecked Sendable {",
       "allowlisted": true
     },
@@ -248,7 +248,7 @@
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 153,
+      "line": 164,
       "declaration": "public final class Network: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -307,14 +307,20 @@
       "allowlisted": true
     },
     {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "line": 399,
+      "declaration": "private final class PTHTTPBodyLease: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 302,
+      "line": 336,
       "declaration": "public struct PTTLSIdentity: @unchecked Sendable {",
       "allowlisted": true
     },
     {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 308,
+      "line": 342,
       "declaration": "public enum PTHTTPTLSConfiguration: @unchecked Sendable {",
       "allowlisted": true
     },
@@ -326,8 +332,14 @@
     },
     {
       "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
-      "line": 203,
+      "line": 206,
       "declaration": "private final class PTStorageUndoLog: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "line": 240,
+      "declaration": "private final class PTStorageChangedKeyLog: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -346,6 +358,12 @@
       "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
       "line": 11,
       "declaration": "private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "line": 77,
+      "declaration": "private final class PTWebBridgeCancellationBox<Value: Sendable>: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -368,7 +386,7 @@
     },
     {
       "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
-      "line": 365,
+      "line": 382,
       "declaration": "private final class PTURLSessionWebSocketDelegateProxy: NSObject, URLSessionWebSocketDelegate, URLSessionTaskDelegate, @unchecked Sendable {",
       "allowlisted": true
     },
@@ -416,8 +434,26 @@
     },
     {
       "path": "PooToolsSource/Vision/PTVision.swift",
-      "line": 30,
+      "line": 31,
       "declaration": "private struct PTObservationBox: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 35,
+      "declaration": "private struct PTVisionTextPayload: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 40,
+      "declaration": "private final class PTVisionOnce<Value: Sendable>: @unchecked Sendable {",
+      "allowlisted": true
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "line": 70,
+      "declaration": "private final class PTVisionRequestCancellationBox: @unchecked Sendable {",
       "allowlisted": true
     },
     {
@@ -428,11 +464,11 @@
     }
   ],
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_sendable_exceptions.rb",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

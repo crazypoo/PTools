@@ -63,9 +63,9 @@ public class PTGuidePageModel: NSObject {
     // 🌟 修复 2：移除了单独的 @MainActor，因为整个类已经是主线程隔离的了
     
     /// 普通图片(.system)
-    public var pageControlActiveImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "lldotActive")
+    public var pageControlActiveImage: Any = PTResourceResolver.image(named: "lldotActive")
     /// 选中图片(.system)
-    public var pageControlInActiveImage: Any = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "lldotInActive")
+    public var pageControlInActiveImage: Any = PTResourceResolver.image(named: "lldotInActive")
     
     /// 自定义Pagecontrol普通颜色
     public var customPageControlTintColor: UIColor = UIColor.white
@@ -370,22 +370,25 @@ fileprivate extension PTGuidePageHUD {
     // 中文：在折叠、旋转或安全区变化后，根据 HUD 实际 bounds 重新计算页面和控件。
     private func updatePageLayoutIfNeeded() {
         guard !isUpdatingPageLayout,
+              bounds.width.isFinite,
+              bounds.height.isFinite,
               bounds.width > 0,
               bounds.height > 0 else { return }
 
         let pageWidth = guidePageView.bounds.width
         let pageHeight = guidePageView.bounds.height
-        guard pageWidth > 0, pageHeight > 0 else { return }
+        guard pageWidth.isFinite, pageHeight.isFinite, pageWidth > 0, pageHeight > 0 else { return }
 
         let region = PTAdaptiveVisibleRegionResolver.region(for: self, minimumMargin: 4)
         let signature = region.signature + "|\(pageWidth)|\(pageHeight)|\(contentImageViews.count)"
         guard signature != pageLayoutSignature else { return }
 
+        let contentWidth = pageWidth * CGFloat(contentImageViews.count)
+        guard contentWidth.isFinite, contentWidth >= 0 else { return }
         isUpdatingPageLayout = true
-        let currentPage = pageWidth > 0
-            ? min(max(Int((guidePageView.contentOffset.x / pageWidth).rounded()), 0), max(0, contentImageViews.count - 1))
-            : 0
-        guidePageView.contentSize = CGSize(width: pageWidth * CGFloat(contentImageViews.count), height: pageHeight)
+        defer { isUpdatingPageLayout = false }
+        let currentPage = pageIndex(for: guidePageView, pageWidth: pageWidth, pageCount: contentImageViews.count)
+        guidePageView.contentSize = CGSize(width: contentWidth, height: pageHeight)
         for (index, imageView) in contentImageViews.enumerated() {
             imageView.snp.updateConstraints { make in
                 make.top.equalToSuperview()
@@ -427,11 +430,17 @@ fileprivate extension PTGuidePageHUD {
         guidePageView.layoutIfNeeded()
         guidePageView.setContentOffset(CGPoint(x: pageWidth * CGFloat(currentPage), y: 0), animated: false)
         pageLayoutSignature = signature
-        isUpdatingPageLayout = false
     }
 
     private func skipButtonWidth() -> CGFloat {
         max(44, UIView.sizeFor(string: viewModel.skipName, font: viewModel.skipFont, height: 44).width + 25)
+    }
+
+    private func pageIndex(for scrollView: UIScrollView, pageWidth: CGFloat, pageCount: Int) -> Int {
+        guard pageCount > 0, pageWidth.isFinite, pageWidth > 0 else { return 0 }
+        let raw = scrollView.contentOffset.x / pageWidth
+        guard raw.isFinite else { return 0 }
+        return min(max(Int(raw.rounded()), 0), pageCount - 1)
     }
 }
 
@@ -468,6 +477,13 @@ extension PTGuidePageHUD {
     
     fileprivate func pageControlAction(page: Int) {
         guard let images = imageArray else { return }
+        guard !images.isEmpty else {
+            pageControlProgressSet(currentIndex: 0)
+            forwardButton.isHidden = true
+            forwardButton.isUserInteractionEnabled = false
+            return
+        }
+        let page = min(max(page, 0), images.count - 1)
         
         if images.count > 0 && page == (images.count - 1) && !slideInto {
             // 到达最后一页，但不支持滑动进入，通常不直接 dismiss，由按钮控制
@@ -503,7 +519,9 @@ extension PTGuidePageHUD {
 // MARK: - UIScrollViewDelegate
 extension PTGuidePageHUD: UIScrollViewDelegate {
     public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-        let page: Int = Int(scrollView.contentOffset.x / scrollView.frame.size.width)
+        let page = pageIndex(for: scrollView,
+                             pageWidth: scrollView.frame.width,
+                             pageCount: imageArray?.count ?? contentImageViews.count)
         pageControlAction(page: page)
     }
     
@@ -623,7 +641,7 @@ fileprivate extension PTGuidePageHUD {
     }
     
     func pageControlTap(currentControl:UIControl) {
-        var currentPage:CGFloat = 0
+        var currentPage: CGFloat = 0
         switch currentControl {
         case let system as UIPageControl:
             currentPage = CGFloat(system.currentPage)
@@ -639,9 +657,13 @@ fileprivate extension PTGuidePageHUD {
             currentPage = scrol.progress
         default:break
         }
-        let targetX = currentPage * self.guidePageView.bounds.width
+        let pageCount = imageArray?.count ?? contentImageViews.count
+        guard pageCount > 0, guidePageView.bounds.width.isFinite, guidePageView.bounds.width > 0 else { return }
+        let rawPage = currentPage.isFinite ? Int(currentPage.rounded()) : 0
+        let page = min(max(rawPage, 0), pageCount - 1)
+        let targetX = CGFloat(page) * guidePageView.bounds.width
         self.guidePageView.setContentOffset(CGPoint(x: targetX, y: 0), animated: true)
-        if currentPage >= 1 {
+        if page >= 1 {
             self.forwardButton.isHidden = false
             self.forwardButton.isUserInteractionEnabled = true
         } else {

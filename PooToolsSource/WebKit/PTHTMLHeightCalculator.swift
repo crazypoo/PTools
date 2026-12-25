@@ -57,34 +57,42 @@ public final class PTHTMLHeightCalculator: NSObject {
     /// - Parameter html: 原始 HTML 字符串
     /// - Returns: 计算出的实际渲染高度
     public func calculateHeight(for html: String, containerWidth: CGFloat? = nil) async -> CGFloat {
+        try? Task.checkCancellation()
         if let containerWidth, containerWidth.isFinite, containerWidth > 0 {
             webView.frame.size.width = containerWidth
         }
         webView.stopLoading()
+        cancelActiveCalculation()
         calculationGeneration &+= 1
         let generation = calculationGeneration
-        timeoutTask?.cancel()
-        // 确保上一个未完成的任务安全释放（防止重复调用挂起）
-        activeContinuation?.resume(returning: 0)
-        activeContinuation = nil
         
         let processedHTML = Self.resetHtmlTag(rawHTML: html)
         
-        return await withCheckedContinuation { continuation in
-            self.activeContinuation = continuation
-            self.activeNavigation = self.webView.loadHTMLString(processedHTML, baseURL: nil)
-            self.timeoutTask = Task { @MainActor [weak self] in
-                do {
-                    try await Task.sleep(for: .seconds(15))
-                    guard let self,
-                          self.calculationGeneration == generation,
-                          self.activeContinuation != nil else { return }
-                    self.finishCalculation(with: 0)
-                } catch {
-                    // Cancellation is expected when navigation completes or is replaced.
+        return await withTaskCancellationHandler(operation: {
+            await withCheckedContinuation { continuation in
+                guard !Task.isCancelled, self.calculationGeneration == generation else {
+                    continuation.resume(returning: 0)
+                    return
+                }
+                self.activeContinuation = continuation
+                self.activeNavigation = self.webView.loadHTMLString(processedHTML, baseURL: nil)
+                self.timeoutTask = Task { @MainActor [weak self] in
+                    do {
+                        try await Task.sleep(for: .seconds(15))
+                        guard let self,
+                              self.calculationGeneration == generation,
+                              self.activeContinuation != nil else { return }
+                        self.finishCalculation(for: self.activeNavigation, with: 0)
+                    } catch {
+                        // Cancellation is expected when navigation completes or is replaced.
+                    }
                 }
             }
-        }
+        }, onCancel: { [weak self] in
+            Task { @MainActor in
+                self?.cancelCalculation(generation: generation)
+            }
+        })
     }
     
     // ✅ 遵循 Sendable 的静态纯函数，安全且无副作用
@@ -142,16 +150,21 @@ extension PTHTMLHeightCalculator: WKNavigationDelegate {
                 let result = try await webView.evaluateJavaScript("document.documentElement.scrollHeight")
                 guard self.isCurrentNavigation(navigation) else { return }
                 let height = (result as? NSNumber).map { CGFloat(truncating: $0) } ?? 0
-                finishCalculation(with: height)
+                guard height.isFinite, height >= 0 else {
+                    finishCalculation(for: navigation, with: 0)
+                    return
+                }
+                finishCalculation(for: navigation, with: height)
             } catch {
-                finishCalculation(with: 0)
+                guard isCurrentNavigation(navigation) else { return }
+                finishCalculation(for: navigation, with: 0)
             }
         }
     }
     
     public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         guard isCurrentNavigation(navigation) else { return }
-        finishCalculation(with: 0)
+        finishCalculation(for: navigation, with: 0)
     }
 
     public func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
@@ -159,10 +172,26 @@ extension PTHTMLHeightCalculator: WKNavigationDelegate {
         activeNavigation = webView.reload()
     }
     
-    private func finishCalculation(with height: CGFloat) {
+    private func finishCalculation(for navigation: WKNavigation?, with height: CGFloat) {
+        guard isCurrentNavigation(navigation) else { return }
         timeoutTask?.cancel()
         timeoutTask = nil
-        activeContinuation?.resume(returning: height)
+        let safeHeight = height.isFinite && height >= 0 ? height : 0
+        activeContinuation?.resume(returning: safeHeight)
+        activeContinuation = nil
+        activeNavigation = nil
+    }
+
+    private func cancelCalculation(generation: UInt64) {
+        guard calculationGeneration == generation, activeContinuation != nil else { return }
+        cancelActiveCalculation()
+    }
+
+    private func cancelActiveCalculation() {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        webView.stopLoading()
+        activeContinuation?.resume(returning: 0)
         activeContinuation = nil
         activeNavigation = nil
     }

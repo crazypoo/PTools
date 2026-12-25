@@ -42,6 +42,7 @@ public class PTSpeech: NSObject {
     private var currentTask:SFSpeechRecognitionTask?
     var buffer:String = ""
     private var tapInstalled = false
+    private var recognitionGeneration: UInt64 = 0
     
     public override init() {
         super.init()
@@ -99,6 +100,8 @@ public class PTSpeech: NSObject {
             return false
         }
         let recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
+        recognitionGeneration &+= 1
+        buffer = ""
         request = recognitionRequest
         let node = audioEndine.inputNode
         if !tapInstalled {
@@ -136,7 +139,8 @@ public class PTSpeech: NSObject {
         request?.endAudio()
         currentTask?.finish()
         audioEndine.stop()
-        cleanupRecognition(removeTask: false)
+        recognitionGeneration &+= 1
+        cleanupRecognition()
     }
 
     private func cleanupRecognition(removeTask: Bool = true) {
@@ -151,10 +155,14 @@ public class PTSpeech: NSObject {
 
 extension PTSpeech:@preconcurrency SFSpeechRecognitionTaskDelegate {
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishRecognition recognitionResult: SFSpeechRecognitionResult) {
+        guard currentTask === task else { return }
         buffer = recognitionResult.bestTranscription.formattedString
     }
     
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishSuccessfully successfully: Bool) {
+        // A finished task can report back after stop/start has already created a
+        // replacement. Never let the old delegate clear or complete the new task.
+        guard currentTask === task else { return }
         if !successfully {
             if let error = task.error {
                 errorBlock?(error as NSError)

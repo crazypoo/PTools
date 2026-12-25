@@ -95,21 +95,7 @@ public extension Array {
     //MARK: 數組冒泡排序
     ///數組冒泡排序
     func bubbleSort(_ filterCall: (Element) -> Int) -> [Element] {
-        guard count > 1 else { return self }
-        var temp: [Element] = self
-        for i in 0..<(count - 1) {
-            for j in (i + 1..<count).reversed() {
-                // rs 必须写到内循环里边
-                let rs = filterCall(temp[i])
-                let js = filterCall(temp[j])
-                if rs > js {
-                    let t = temp[i]
-                    temp[i] = temp[j]
-                    temp[j] = t
-                }
-            }
-        }
-        return temp
+        sorted { filterCall($0) < filterCall($1) }
     }
     
 /*
@@ -118,22 +104,8 @@ public extension Array {
      Ejemplo: usa conversiones condicionales y compactMap al ordenar para evitar fallos por datos inválidos.
 */
     func sorted_oc(by :(Any, Any) -> Bool) -> [Any] {
-        guard count > 1 else {
-            return self
-        }
-        
         var arr = self
-        //Bubble Sort
-        for i in 0..<count-1 {
-            for j in 0..<count-1-i {
-                let correct = by(arr[j], arr[j+1])
-                if !correct {
-                    (arr[j], arr[j+1]) = (arr[j+1], arr[j])
-                } else {
-                    continue
-                }
-            }
-        }
+        arr.sort { by($0, $1) }
         return arr
     }
 
@@ -215,28 +187,65 @@ public extension Array {
     /// 中文：按照转换值和调用方提供的比较规则排序。
     func sorted<Key>(matching key: (Element) throws -> Key,
                      by areInIncreasingOrder: (Key, Key) throws -> Bool) rethrows -> [Element] {
-        var decorated: [(element: Element, key: Key)] = []
+        var decorated: [(element: Element, key: Key, originalIndex: Int)] = []
         decorated.reserveCapacity(count)
-        for element in self {
-            decorated.append((element, try key(element)))
+        for (index, element) in enumerated() {
+            decorated.append((element, try key(element), index))
         }
 
-        // English: Stable insertion sort keeps the throwing comparator outside Swift's non-throwing sort closure.
-        // Español: La ordenación por inserción estable mantiene el comparador que puede lanzar errores fuera del cierre no lanzable de Swift.
-        // 中文：使用稳定插入排序，使可抛出比较器不必进入 Swift 的非抛出排序闭包。
-        var result: [(element: Element, key: Key)] = []
-        result.reserveCapacity(decorated.count)
-        for item in decorated {
-            var insertionIndex = result.endIndex
-            for index in result.indices {
-                if try areInIncreasingOrder(item.key, result[index].key) {
-                    insertionIndex = index
-                    break
+        // English: Bottom-up merge sort keeps the throwing comparator out of a
+        // non-throwing standard-library closure while retaining O(n log n)
+        // behavior and a deterministic original-index tie break.
+        // Español: La ordenación por mezcla ascendente mantiene el comparador
+        // lanzable fuera de un cierre no lanzable y conserva O(n log n).
+        // 中文：自底向上的归并排序避免把可抛出比较器塞入非抛出闭包，复杂度为
+        // O(n log n)，相等键按原始下标稳定排序。
+        var width = 1
+        while width < decorated.count {
+            var merged: [(element: Element, key: Key, originalIndex: Int)] = []
+            merged.reserveCapacity(decorated.count)
+
+            var start = 0
+            while start < decorated.count {
+                let middle = Swift.min(start + width, decorated.count)
+                let end = Swift.min(start + width * 2, decorated.count)
+                var left = start
+                var right = middle
+
+                while left < middle || right < end {
+                    if left == middle {
+                        merged.append(decorated[right])
+                        right += 1
+                    } else if right == end {
+                        merged.append(decorated[left])
+                        left += 1
+                    } else {
+                        let rightBeforeLeft = try areInIncreasingOrder(decorated[right].key,
+                                                                       decorated[left].key)
+                        let leftBeforeRight = rightBeforeLeft
+                            ? false
+                            : try areInIncreasingOrder(decorated[left].key,
+                                                       decorated[right].key)
+                        if rightBeforeLeft || (!leftBeforeRight &&
+                                               decorated[right].originalIndex < decorated[left].originalIndex) {
+                            merged.append(decorated[right])
+                            right += 1
+                        } else {
+                            merged.append(decorated[left])
+                            left += 1
+                        }
+                    }
                 }
+                start += width * 2
             }
-            result.insert(item, at: insertionIndex)
+
+            decorated = merged
+            if width > decorated.count / 2 {
+                break
+            }
+            width *= 2
         }
-        return result.map(\.element)
+        return decorated.map(\.element)
     }
     
     /// 获取数组中的元素,增加了数组越界的判断
@@ -269,10 +278,12 @@ public extension Array {
     
     /// 随机取出几个元素
     subscript (randomPick n: Int) -> [Element] {
+        guard n >= 0 else { return [] }
         guard n <= self.count else { return self }
+        guard n > 0 else { return [] }
         var copy = self
-        for i in stride(from: count - 1, to: count - n - 1, by: -1) {
-            copy.swapAt(i, Int(arc4random_uniform(UInt32(i + 1))))
+        for i in stride(from: count - 1, through: count - n, by: -1) {
+            copy.swapAt(i, Int.random(in: 0...i))
         }
         return Array(copy.suffix(n))
     }

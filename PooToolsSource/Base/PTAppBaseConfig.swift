@@ -28,7 +28,7 @@ public class PTAppBaseConfig: NSObject {
     ///App的全局加載圖片的底圖
     public var defaultPlaceholderImage:UIImage = UIImage()
     ///没有获取到图片
-    public var defaultEmptyImage:UIImage = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_placeholder")
+    public var defaultEmptyImage:UIImage = PTResourceResolver.image(named: "icon_placeholder")
     ///图片加载的进度条框颜色
     public var loadImageProgressBorderColor:UIColor = .purple
     public var loadImageProgressBorderWidth:CGFloat = 1.5

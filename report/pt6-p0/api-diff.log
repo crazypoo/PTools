@@ -1,23 +1,27 @@
 $ ruby Scripts/compare_public_api.rb api-baseline/6.0.0/public_api.json report/current/public_api.json --allow-removals-file=api-baseline/removals_6.0.1.txt
 Public API comparison
   old=13751
-  new=13824
-  added=73
-  removed=0
+  new=13839
+  added=96
+  removed=8
 Added declarations:
 + C7Collector|C7CollectorVideo|public|func|public func stop()
-+ Category|PTGIFDecodeConfiguration|public|init|public init(maxFrameCount: Int)
++ Category|PTGIFDecodeConfiguration|public|init|public init(maxFrameCount: Int, maximumTotalPixelBytes: Int)
 + Category|PTGIFDecodeConfiguration|public|var|maxFrameCount
++ Category|PTGIFDecodeConfiguration|public|var|maximumTotalPixelBytes
++ Category|PTTimestampParseError|public|var|errorDescription
++ Category||public|enum|PTResourceResolver
++ Category||public|enum|PTTimestampParseError
 + Category||public|struct|PTGIFDecodeConfiguration
++ Core||public|var|kSCREEN_BOUNDS
++ Core||public|var|kSCREEN_SCALE
++ Core||public|var|kSCREEN_SIZE
 + ImageEditor|PTImageEditorConfig|public|var|gifDecodeConfiguration
 + NetWork|PTNetworkExecutor|public|init|public init(network: Network, transport: (any PTNetworkTransport)?)
 + NetWork|PTNetworkRequestIdentity|public|init|public init(request: URLRequest, responseTypeName: String, namespace: String, ignoringHeaders: Set<String>)
-+ NetWork|PTNetworkRequestIdentity|public|let|bodyIdentity
-+ NetWork|PTNetworkRequestIdentity|public|let|headersIdentity
 + NetWork|PTNetworkRequestIdentity|public|let|method
 + NetWork|PTNetworkRequestIdentity|public|let|namespace
 + NetWork|PTNetworkRequestIdentity|public|let|responseType
-+ NetWork|PTNetworkRequestIdentity|public|let|url
 + NetWork|PTNetworkRequestIdentity|public|var|bodyDigest
 + NetWork|PTNetworkRequestIdentity|public|var|canonicalRepresentation
 + NetWork|PTNetworkRequestIdentity|public|var|digest
@@ -25,6 +29,7 @@ Added declarations:
 + NetWork|PTNetworkRequestIdentity|public|var|redactedCanonicalRepresentation
 + NetWork||public|enum|PTNetworkJSONValueBridge
 + NetWork||public|struct|PTNetworkRequestIdentity
++ PToolsAppIntegrity|PTAppIntegrityChallengeLedger|public|init|public init(maximumEntries: Int, retention: TimeInterval)
 + PToolsAppz||public|enum|PTApplicationCatalogIssue
 + PToolsAppz||public|enum|PTApplicationCatalogValidator
 + PToolsAuthCore|PTAuthNetworkRequest|public|init|public init(url: URL, method: String, headers: [String: String], body: Data?, isRefreshRequest: Bool, allowsUnauthorizedReplay: Bool?)
@@ -51,14 +56,29 @@ Added declarations:
 + PToolsCore||public|struct|PTPerformanceComparisonResult
 + PToolsCore||public|struct|PTPerformanceRegressionPolicy
 + PToolsCore||public|struct|PTPerformanceSampleSet
++ PToolsDocuments|PTDocumentAccessLease|public|func|public func start() -> Bool
++ PToolsHTTPServer|PTHTTPRequestBodySizeError|public|var|errorDescription
++ PToolsHTTPServer|PTHTTPRequestBody|public|func|public func checkedByteCount() throws -> Int64
++ PToolsHTTPServer||public|enum|PTHTTPRequestBodySizeError
 + PToolsRealtimeCore|PTSSEParser|public|init|public init(maximumEventBytes: Int, maximumDataLines: Int)
 + PToolsSyncCore||public|protocol|PTSyncAtomicMutationStore
++ PToolsSyncCore||public|protocol|PTSyncCheckpointStore
++ PToolsSync|PTSyncDatabaseStore|public|func|public func append(contentsOf mutations: [PTSyncMutation], checkpoint: PTSyncCheckpoint) async throws
++ PToolsSync|PTSyncDatabaseStore|public|func|public func loadCheckpoint() async throws -> PTSyncCheckpoint?
 + PToolsSync|PTSyncDatabaseStore|public|func|public func replace(_ id: UUID, with mutation: PTSyncMutation) async throws
-+ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func replace(_ id: UUID, with mutation: PTSyncMutation)
++ PToolsSync|PTSyncDatabaseStore|public|func|public func saveCheckpoint(_ checkpoint: PTSyncCheckpoint) async throws
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(_ mutation: PTSyncMutation) throws
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(contentsOf mutations: [PTSyncMutation]) throws
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(contentsOf mutations: [PTSyncMutation], checkpoint: PTSyncCheckpoint) throws
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func loadCheckpoint() -> PTSyncCheckpoint?
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func replace(_ id: UUID, with mutation: PTSyncMutation) throws
++ PToolsSync|isolation.PTSyncMemoryStore|public|func|public func saveCheckpoint(_ checkpoint: PTSyncCheckpoint)
 + PToolsUIFoundation||public|enum|PTUIKitSceneResolver
 + PhotoPicker|PTMediaLibSelectionOptions|public|init|public init(allowSelectImage: Bool, allowSelectVideo: Bool, allowSelectGif: Bool, maxSelectCount: Int, allowEditImage: Bool, allowMixSelect: Bool, allowTakePhotoInLibrary: Bool, cameraOptions: PTMediaLibCameraOptions, imageFilter: PTMediaLibImageFilter, minVideoSelectCount: Int, maxVideoSelectCount: Int, minSelectVideoDuration: Int, maxSelectVideoDuration: Int, minSelectVideoDataSize: CGFloat, maxSelectVideoDataSize: CGFloat, downloadVideoBeforeSelecting: Bool, allowEditVideo: Bool, saveNewImageAfterEdit: Bool, allowSelectOriginal: Bool, alwaysRequestOriginal: Bool, showSelectBtnWhenSingleSelect: Bool, sortAscending: Bool, cameraCellAtTop: Bool, iCloudRequestTimeout: TimeInterval, gifDecodeConfiguration: PTGIFDecodeConfiguration)
 + PhotoPicker|PTMediaLibSelectionOptions|public|var|gifDecodeConfiguration
 + Picker|PTBasePickerView|open|func|open func pickerStyleDidChange()
++ Picker|PTPickerResult|public|init|public init(index: Int, value: String, originalModel: PTPickerStringModel, identity: String?)
++ Picker|PTPickerResult|public|let|identity
 + Picker|PTPickerStyle|public|var|treePickerCloseButtonTitle
 + Picker|PTPickerStyle|public|var|treePickerColumnSpacing
 + Picker|PTPickerStyle|public|var|treePickerFullNameAlertTitle
@@ -77,8 +97,19 @@ Added declarations:
 + Picker|PTTreePickerView|public|var|onFullNameRequested
 + Picker||public|enum|PTTreePickerTextOverflowPolicy
 + ScrollBanner|PTBannerModel|public|init|public init(identifier: String)
++ SegmentControl|PTSegmentedView|public|var|duplicateIDPolicy
++ SegmentControl|PTSegmentedView|public|var|onDuplicateIDs
++ SegmentControl||public|enum|PTSegmentDuplicateIDPolicy
 + Vision|PTVision|public|func|public func findText(withImageView imageView: UIImageView, revision: Int, recognitionLanguages: [String], resultBlock: (@Sendable (_ resultText: String) -> Void)?)
-Allowlisted removals: 0
+Allowlisted removals: 8
+Removed declarations:
+- Core||public|let|CorePodBundleName
+- Core||public|let|kSCREEN_BOUNDS
+- Core||public|let|kSCREEN_SCALE
+- Core||public|let|kSCREEN_SIZE
+- PToolsAppIntegrity|PTAppIntegrityChallengeLedger|public|init|public init()
+- PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(_ mutation: PTSyncMutation)
+- PToolsWebBridge|PTWebBridge|public|func|public func handleLegacyPrompt(method: String, payload: Data) async throws -> Data
+- Router||public|let|kSCocoaPodsSuffix
 
-
-removed=0 approved=0 unexpected=0 stale=0
+removed=8 approved=8 unexpected=0 stale=0

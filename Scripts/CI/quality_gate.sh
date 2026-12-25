@@ -157,27 +157,7 @@ run_named_gate() {
         # English: XCTest targets are not standalone --test-product artifacts; use the supported SwiftPM test filter.
         # Español: Los targets XCTest no son productos --test-product; selecciónalos con --filter.
         # 中文：XCTest target 并非可直接 --test-product 选择的产品，使用 SwiftPM 支持的 --filter。
-        foundation_test_products=(
-          PToolsPlatformTests
-          PToolsAdvancedTests
-          PToolsModelTests
-          PToolsNetworkTests
-          PToolsFontTests
-          PToolsDebugCoreTests
-          PToolsDebugConsoleCoreTests
-          PToolsDebugInventoryCoreTests
-          PToolsDebugStorageCoreTests
-          PToolsDebugInspectorCoreTests
-          PToolsDebugNetworkCoreTests
-          PToolsStudioProtocolCoreTests
-        )
-        for test_product in "${foundation_test_products[@]}"; do
-          swift test \
-            --filter "^${test_product}\." \
-            --enable-xctest \
-            --disable-swift-testing \
-            --no-parallel
-        done
+        bash Scripts/CI/run_foundation_only_tests.sh
         for test_target in PToolsP2Tests PToolsMediaTests PToolsNetworkRuntimeTests PToolsFontRuntimeTests PToolsDebugTests PToolsDebugStudioBridgeTests PToolsUIFoundationTests; do
           swift build \
             --triple arm64-apple-ios17.0-simulator \
@@ -214,12 +194,14 @@ run_named_gate() {
       '
       ;;
     pt601)
-      run_gate PT601_V3 bash -c '
+      run_gate PT601_V4 bash -c '
         set -euo pipefail
         for phase in a b c d e f; do
           python3 "Scripts/CI/validate_pt601_v2_phase_${phase}.py"
         done
         python3 Scripts/CI/validate_pt601_v3_phase_b.py
+        python3 Scripts/CI/validate_pt601_v4_contract.py --phase all
+        python3 Scripts/CI/validate_pt601_v4_release_gate.py
         git diff --check
       '
       ;;

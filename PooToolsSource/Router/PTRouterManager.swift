@@ -20,9 +20,6 @@ public let kSADelegateClassSensorsSuffix = "_CN.SENSORSDATA"
 /// 排除苹果系统类
 public let kSAppleSuffix = "com.apple"
 
-/// 排除cocoaPods相关库
-public let kSCocoaPodsSuffix = "org.cocoapods"
-
 @MainActor
 public class PTRouterManager: NSObject {
     
@@ -32,8 +29,7 @@ public class PTRouterManager: NSObject {
     public var useCache: Bool = false
 
     // MARK: - 注册路由
-    public static func addGlobalRouter(_ excludeCocoapods: Bool = false,
-                                       _ urlPath: String,
+    public static func addGlobalRouter(_ urlPath: String,
                                        _ userInfo: [String: any Any & Sendable],
                                        forceCheckEnable: Bool = false) async -> (any Sendable)? {
         
@@ -43,7 +39,7 @@ public class PTRouterManager: NSObject {
             PTRouter.shareInstance.logcat?("PTRouter: globalOpenFailedHandler", .logError, "\(matchFailedKey)")
         }
         
-        return await PTRouterManager.registerRouterMap(excludeCocoapods, urlPath, userInfo,forceCheckEnable: forceCheckEnable)
+        return await PTRouterManager.registerRouterMap(urlPath, userInfo, forceCheckEnable: forceCheckEnable)
     }
 
     // MARK: -注册web与服务调用
@@ -60,14 +56,38 @@ extension PTRouterManager {
     static var registerRouterList: Array = [[String: String]]()
     private static var registeredRouterSignature: String?
 
+    /// Owns the Objective-C runtime image scan and every allocated class-name
+    /// buffer. Callers apply their own typed protocol filter to each class.
+    private class func forEachLoadedClass(_ body: (AnyClass) -> Void) {
+        let bundles = CFBundleGetAllBundles() as? [CFBundle] ?? []
+        for bundle in bundles {
+            if let identifier = CFBundleGetIdentifier(bundle) as? String,
+               identifier.hasPrefix(kSAppleSuffix) {
+                continue
+            }
+            guard let executableURL = CFBundleCopyExecutableURL(bundle) as NSURL? else { continue }
+            let classCount = UnsafeMutablePointer<UInt32>.allocate(capacity: MemoryLayout<UInt32>.stride)
+            defer { classCount.deallocate() }
+            guard let classNames = objc_copyClassNamesForImage(executableURL.fileSystemRepresentation, classCount) else {
+                continue
+            }
+            defer { free(classNames) }
+            for index in 0..<classCount.pointee {
+                guard let currentClass = NSClassFromString(String(cString: classNames[Int(index)])) else {
+                    continue
+                }
+                body(currentClass)
+            }
+        }
+    }
+
     // MARK: - 自动注册路由
-    public class func registerRouterMap(_ excludeCocoapods: Bool = false,
-                                        _ urlPath: String,
+    public class func registerRouterMap(_ urlPath: String,
                                         _ userInfo: [String: Sendable],
                                         forceCheckEnable: Bool = false) async -> (any Sendable)? {
         let beginRegisterTime = CFAbsoluteTimeGetCurrent()
         if registerRouterList.isEmpty {
-            registerRouterList = fetchRouterRegisterClass(excludeCocoapods)
+            registerRouterList = fetchRouterRegisterClass()
         }
         let signature = registerRouterList
             .map { "\($0[PTRouterPath] ?? "")|\($0[PTRouterClassName] ?? "")|\($0[PTRouterPriority] ?? "0")" }
@@ -92,7 +112,7 @@ extension PTRouterManager {
                 }
                 if forceCheckEnable {
         #if DEBUG
-                    routerForceRecheck(excludeCocoapods)
+                    routerForceRecheck()
         #endif
                 }
                 do {
@@ -104,8 +124,8 @@ extension PTRouterManager {
     }
     
     // MARK: - 客户端强制校验，是否匹配
-    public static func routerForceRecheck(_ excludeCocoapods: Bool = false) {
-        PTRouterManager.runtimeRouterList(excludeCocoapods)
+    public static func routerForceRecheck() {
+        PTRouterManager.runtimeRouterList()
         let paths = registerRouterList.compactMap { $0[PTRouterPath] }
         let patternArray = Set(paths)
         let apiPathArray = Set(apiArray)
@@ -122,56 +142,25 @@ extension PTRouterManager {
         assert(diffClassesArray.count == 0, "classes 拼写错误，请确认差集中的class是否匹配")
     }
     
-    class func runtimeRouterList(_ excludeCocoapods: Bool = false) {
+    class func runtimeRouterList() {
         
         apiArray.removeAll(keepingCapacity: true)
         classMapArray.removeAll(keepingCapacity: true)
-        let bundles = CFBundleGetAllBundles() as? [CFBundle]
-        for bundle in bundles ?? [] {
-            let identifier = CFBundleGetIdentifier(bundle);
-            
-            if let id = identifier as? String {
-                if excludeCocoapods {
-                    if  id.hasPrefix(kSAppleSuffix) || id.hasPrefix(kSCocoaPodsSuffix) {
-                        continue
-                    }
-                } else {
-                    if  id.hasPrefix(kSAppleSuffix) {
-                        continue
-                    }
-                }
-            }
-            
-            guard let execURL = CFBundleCopyExecutableURL(bundle) as NSURL? else { continue }
-            let imageURL = execURL.fileSystemRepresentation
-            let classCount = UnsafeMutablePointer<UInt32>.allocate(capacity: MemoryLayout<UInt32>.stride)
-            guard let classNames = objc_copyClassNamesForImage(imageURL, classCount) else {
-                continue
-            }
-            
-            for idx in 0..<classCount.pointee {
-                let currentClassName = String(cString: classNames[Int(idx)])
-                guard let currentClass = NSClassFromString(currentClassName) else {
-                    continue
-                }
-                
-                if class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
-                   class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil  {
-                    if let clss = currentClass as? CustomRouterInfo.Type {
-                        apiArray.append(clss.patternString)
-                        classMapArray.append(clss.routerClass)
-                    }
-                }
+        forEachLoadedClass { currentClass in
+            if class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
+               class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil,
+               let info = currentClass as? CustomRouterInfo.Type {
+                apiArray.append(info.patternString)
+                classMapArray.append(info.routerClass)
             }
         }
     }
 
-    public class func loadRouterClass(excludeCocoapods: Bool = false,
-                                      useCache: Bool = false) {
+    public class func loadRouterClass(useCache: Bool = false) {
         PTRouterManager.shareInstance.useCache = useCache
 
         if PTRouterDebugTool.checkTracing() || !useCache {
-            registerRouterList = fetchRouterRegisterClass(excludeCocoapods)
+            registerRouterList = fetchRouterRegisterClass()
         } else {
             let cachePath = fetchCurrentVersionRouterCachePath()
             let fileExists = FileManager.pt.judgeFileOrFolderExists(filePath: cachePath)
@@ -183,7 +172,7 @@ extension PTRouterManager {
             if useCache && fileExists && !cacheData.isEmpty {
                 registerRouterList = cacheData
             } else {
-                registerRouterList = fetchRouterRegisterClass(excludeCocoapods)
+                registerRouterList = fetchRouterRegisterClass()
             }
         }
     }
@@ -195,7 +184,9 @@ extension PTRouterManager {
         // 获得Documents路径，使用NSString对象的appendingPathComponent()方法拼接路径
         let plistPath = home.appendingPathComponent("Documents") as NSString
         // 输出plist文件到指定的路径
-        let resultJSONPath = "\(plistPath)/\(appVersion)_routerMap.json"
+        let build = (Bundle.main.object(forInfoDictionaryKey: kCFBundleVersionKey as String) as? String) ?? "0"
+        let bundleID = (Bundle.main.bundleIdentifier ?? "app").replacingOccurrences(of: "/", with: "_")
+        let resultJSONPath = "\(plistPath)/\(bundleID)-\(appVersion)-\(build)-routerMap-v2.json"
         PTRouter.shareInstance.logcat?("路由缓存文件地址：\(resultJSONPath)", .logNormal, "")
         return resultJSONPath
     }
@@ -216,57 +207,24 @@ extension PTRouterManager {
 
 
     // MARK: - 提前获取工程中符合路由注册条件的类
-    public class func fetchRouterRegisterClass(_ excludeCocoapods: Bool = false,
-                                               _ localCache: Bool = false) -> [[String: String]] {
+    public class func fetchRouterRegisterClass() -> [[String: String]] {
         let beginRegisterTime = CFAbsoluteTimeGetCurrent()
-        
+        registerRouterList.removeAll(keepingCapacity: true)
+        apiArray.removeAll(keepingCapacity: true)
+        classMapArray.removeAll(keepingCapacity: true)
         var resultXLClass = [AnyClass]()
-        
-        let bundles = CFBundleGetAllBundles() as? [CFBundle]
-        for bundle in bundles ?? [] {
-            let identifier = CFBundleGetIdentifier(bundle);
-            
-            if let id = identifier as? String {
-                if excludeCocoapods {
-                    if  id.hasPrefix(kSAppleSuffix) || id.hasPrefix(kSCocoaPodsSuffix) {
-                        continue
-                    }
-                } else {
-                    if  id.hasPrefix(kSAppleSuffix) {
-                        continue
-                    }
+        forEachLoadedClass { currentClass in
+            if class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
+               class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil {
+                if let cls = currentClass as? UIViewController.Type {
+                    resultXLClass.append(cls)
                 }
-            }
-            
-            guard let execURL = CFBundleCopyExecutableURL(bundle) as NSURL? else { continue }
-            let imageURL = execURL.fileSystemRepresentation
-            let classCount = UnsafeMutablePointer<UInt32>.allocate(capacity: MemoryLayout<UInt32>.stride)
-            defer { classCount.deallocate() }
-            guard let classNames = objc_copyClassNamesForImage(imageURL, classCount) else {
-                continue
-            }
-            defer { free(classNames) }
-            
-            
-            for idx in 0..<classCount.pointee {
-                let currentClassName = String(cString: classNames[Int(idx)])
-                guard let currentClass = NSClassFromString(currentClassName) else {
-                    continue
-                }
-                
-                if class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
-                   class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil {
-                    if let cls =  currentClass as? UIViewController.Type {
-                        resultXLClass.append(cls)
-                    }
-                    
 #if DEBUG
-                    if let clss = currentClass as? CustomRouterInfo.Type {
-                        apiArray.append(clss.patternString)
-                        classMapArray.append(clss.routerClass)
-                    }
-#endif
+                if let clss = currentClass as? CustomRouterInfo.Type {
+                    apiArray.append(clss.patternString)
+                    classMapArray.append(clss.routerClass)
                 }
+#endif
             }
         }
         
@@ -276,9 +234,7 @@ extension PTRouterManager {
          
             if let cls = currentClass as? PTRouterable.Type {
                 let fullName: String = NSStringFromClass(currentClass.self)
-                if fullName.contains(kSADelegateClassSensorsSuffix)  {
-                    break
-                }
+                if fullName.contains(kSADelegateClassSensorsSuffix)  { continue }
                 
                 for s in 0 ..< cls.patternString.count {
                     if fullName.contains(NSKVONotifyingPrefix) {
@@ -291,9 +247,7 @@ extension PTRouterManager {
                 }
             } else if let proxyClass = currentClass as? PTRouterableProxy.Type {
                 let fullName: String = NSStringFromClass(currentClass.self)
-                if fullName.contains(kSADelegateClassSensorsSuffix)  {
-                    break
-                }
+                if fullName.contains(kSADelegateClassSensorsSuffix)  { continue }
                 
                 let patternStrings = proxyClass.patternString()
                 for s in 0 ..< patternStrings.count {
@@ -316,50 +270,21 @@ extension PTRouterManager {
     
     // MARK: - 自动注册服务
     @MainActor
-    public class func registerServices(excludeCocoapods: Bool = false) {
+    public class func registerServices() {
         
         let beginRegisterTime = CFAbsoluteTimeGetCurrent()
-        let bundles = CFBundleGetAllBundles() as? [CFBundle]
-        for bundle in bundles ?? [] {
-            let identifier = CFBundleGetIdentifier(bundle);
-            
-            if let id = identifier as? String {
-                if excludeCocoapods {
-                    if  id.hasPrefix(kSAppleSuffix) || id.hasPrefix(kSCocoaPodsSuffix) {
-                        continue
-                    }
-                } else {
-                    if  id.hasPrefix(kSAppleSuffix) {
-                        continue
-                    }
-                }
+        forEachLoadedClass { currentClass in
+            guard class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
+                  class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil,
+                  let cls = currentClass as? PTRouterServiceProtocol.Type,
+                  let nsClass = cls as? NSObject.Type else {
+                return
             }
-            
-            guard let execURL = CFBundleCopyExecutableURL(bundle) as NSURL? else { continue }
-            let imageURL = execURL.fileSystemRepresentation
-            let classCount = UnsafeMutablePointer<UInt32>.allocate(capacity: MemoryLayout<UInt32>.stride)
-            defer { classCount.deallocate() }
-            guard let classNames = objc_copyClassNamesForImage(imageURL, classCount) else {
-                continue
-            }
-            defer { free(classNames) }
-            
-            for idx in 0..<classCount.pointee {
-                let currentClassName = String(cString: classNames[Int(idx)])
-                guard let currentClass = NSClassFromString(currentClassName) else {
-                    continue
-                }
-                if class_getInstanceMethod(currentClass, NSSelectorFromString("methodSignatureForSelector:")) != nil,
-                   class_getInstanceMethod(currentClass, NSSelectorFromString("doesNotRecognizeSelector:")) != nil,
-                   let cls = currentClass as? PTRouterServiceProtocol.Type {
-                   let serviceName = cls.seriverName
-                    guard let nsClass = cls as? NSObject.Type else { return }
-                    let serviceInstance = nsClass.init()
-                    let box = PTLegacyRouterServiceBox(instance: serviceInstance)
-                    Task {
-                        await PTRouterServiceManager.shared.registerLegacyService(named: serviceName, box: box)
-                    }
-                }
+            let serviceName = cls.seriverName
+            let serviceInstance = nsClass.init()
+            let box = PTLegacyRouterServiceBox(instance: serviceInstance)
+            Task {
+                await PTRouterServiceManager.shared.registerLegacyService(named: serviceName, box: box)
             }
         }
         

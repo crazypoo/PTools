@@ -8,42 +8,62 @@
 
 import UIKit
 
-public extension Bundle {
+private final class PTResourceBundleAnchor: NSObject {}
 
-    @MainActor class func podBundleImage(bundleName:String,
-                               imageName:String) -> UIImage {
-        let bundle = PTUtils.cgBaseBundle()
-        let resourcePath = bundle.path(forResource: bundleName, ofType: "bundle")
-        let resourceBundle = Bundle(path: resourcePath ?? Bundle.main.bundlePath)
-        let image = UIImage(named: imageName, in: resourceBundle, compatibleWith: nil)
-        return image ?? UIImage()
-    }
+/// Canonical resource owner for SwiftPM, framework, and CocoaPods hosts.
+/// The legacy CocoaPods bundle name is intentionally private to this resolver;
+/// feature callers must not select a bundle by distribution mechanism.
+public enum PTResourceResolver {
+    private static let legacyResourceBundleName = "PooToolsResource"
 
-    class func podBundleResource(bundleName:String,
-                                 sourceName:String,
-                                 type:String) -> String? {
-        let bundle = Bundle.main
-        let resourcePath = bundle.path(forResource: bundleName, ofType: "bundle")
-        let resourceBundle = Bundle(path: resourcePath ?? "") ?? bundle
-        let filePath = resourceBundle.path(forResource: sourceName, ofType: type)
-        return filePath
-    }
-
-    @MainActor class func bundleResource(bundle:String,resourceName:String,type:String) -> String? {
-        guard let path = PTUtils.cgBaseBundle().path(forResource: bundle, ofType: "bundle") else {
-            return nil
+    public static let bundle: Bundle = {
+#if SWIFT_PACKAGE
+        return Bundle.module
+#else
+        let frameworkBundle = Bundle(for: PTResourceBundleAnchor.self)
+        let candidates = [frameworkBundle, Bundle.main]
+        for candidate in candidates {
+            if let url = candidate.url(forResource: legacyResourceBundleName, withExtension: "bundle"),
+               let resourceBundle = Bundle(url: url) {
+                return resourceBundle
+            }
         }
-        let bundlePath = Bundle(path: path)
-        let filePath = bundlePath?.path(forResource: resourceName, ofType: type)
-        return filePath
+        return frameworkBundle
+#endif
+    }()
+
+    public static func resourcePath(forResource name: String, ofType type: String?) -> String? {
+        let candidates = [bundle, Bundle.main]
+        for candidate in candidates {
+            if let path = candidate.path(forResource: name, ofType: type) {
+                return path
+            }
+        }
+        return nil
     }
-    
-    @MainActor class func podCoreBundle() -> Bundle? {
-        Bundle.podBundle(bundleName: CorePodBundleName)
+
+    @MainActor
+    public static func image(named name: String) -> UIImage {
+        let candidates = [bundle, Bundle.main]
+        for candidate in candidates {
+            if let image = UIImage(named: name, in: candidate, compatibleWith: nil) {
+                return image
+            }
+        }
+        PTNSLogConsole("[PTResourceResolver] missing image: \(name)",
+                       levelType: .warning,
+                       loggerType: .utils)
+        return UIImage()
     }
-    
-    @MainActor class func podBundle(bundleName:String) -> Bundle? {
-        Bundle(path: PTUtils.cgBaseBundle().path(forResource: bundleName, ofType: "bundle") ?? Bundle.main.bundlePath)
+}
+
+public extension Bundle {
+    @MainActor class func bundleResource(bundle:String,resourceName:String,type:String) -> String? {
+        if let path = PTResourceResolver.bundle.path(forResource: bundle, ofType: "bundle"),
+           let nestedBundle = Bundle(path: path) {
+            return nestedBundle.path(forResource: resourceName, ofType: type)
+        }
+        return PTResourceResolver.resourcePath(forResource: resourceName, ofType: type)
     }
     
     class func appScheme() -> [String] {

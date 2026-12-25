@@ -130,17 +130,27 @@ public enum PTDocumentExport {
 }
 
 #if canImport(UIKit)
-@MainActor
 public final class PTDocumentAccessLease {
     public let url: URL
+    private let lock = NSLock()
     private var isAccessing = false
 
     public init(url: URL) {
         self.url = url
-        if url.isFileURL { isAccessing = url.startAccessingSecurityScopedResource() }
+    }
+
+    @discardableResult
+    public func start() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !isAccessing, url.isFileURL else { return isAccessing }
+        isAccessing = url.startAccessingSecurityScopedResource()
+        return isAccessing
     }
 
     public func stop() {
+        lock.lock()
+        defer { lock.unlock() }
         guard isAccessing else { return }
         url.stopAccessingSecurityScopedResource()
         isAccessing = false
@@ -154,26 +164,42 @@ public final class PTDocumentAccessLease {
 @MainActor
 public final class PTDocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate {
     public static let shared = PTDocumentPickerCoordinator()
-    private weak var presenter: UIViewController?
-    private var completion: (@MainActor @Sendable ([PTDocumentSelection]) -> Void)?
-    private var request: PTDocumentRequest?
+
+    private final class Context {
+        let request: PTDocumentRequest
+        let completion: @MainActor @Sendable ([PTDocumentSelection]) -> Void
+
+        init(request: PTDocumentRequest,
+             completion: @escaping @MainActor @Sendable ([PTDocumentSelection]) -> Void) {
+            self.request = request
+            self.completion = completion
+        }
+    }
+
+    // UIDocumentPicker callbacks identify the picker instance. Keep one context per
+    // picker so a second presentation cannot overwrite the first completion block.
+    private var contexts: [ObjectIdentifier: Context] = [:]
 
     public func present(from presenter: UIViewController,
                         request: PTDocumentRequest = .init(),
                         completion: @escaping @MainActor @Sendable ([PTDocumentSelection]) -> Void) {
-        self.presenter = presenter; self.request = request; self.completion = completion
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: request.allowedContentTypes.isEmpty ? [.item] : request.allowedContentTypes, asCopy: request.shouldCopyImportedFiles)
-        picker.allowsMultipleSelection = request.allowsMultipleSelection; picker.delegate = self
+        picker.allowsMultipleSelection = request.allowsMultipleSelection
+        picker.delegate = self
+        contexts[ObjectIdentifier(picker)] = Context(request: request, completion: completion)
         presenter.present(picker, animated: true)
     }
 
     public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        let copy = request?.shouldCopyImportedFiles ?? false
-        completion?(urls.map { PTDocumentSelection(url: $0, isImportedCopy: copy) }); clear()
+        guard let context = contexts.removeValue(forKey: ObjectIdentifier(controller)) else { return }
+        let copy = context.request.shouldCopyImportedFiles
+        context.completion(urls.map { PTDocumentSelection(url: $0, isImportedCopy: copy) })
     }
 
-    public func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { completion?([]); clear() }
-    private func clear() { presenter = nil; completion = nil; request = nil }
+    public func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        guard let context = contexts.removeValue(forKey: ObjectIdentifier(controller)) else { return }
+        context.completion([])
+    }
 }
 
 @MainActor
@@ -198,7 +224,16 @@ public final class PTDocumentPreviewController: QLPreviewController, QLPreviewCo
         accessLeases.forEach { $0.stop() }
     }
     public func numberOfPreviewItems(in controller: QLPreviewController) -> Int { urls.count }
-    public func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem { urls[index] as NSURL }
+    public func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+        guard urls.indices.contains(index) else { return NSURL(fileURLWithPath: "/") }
+        _ = accessLeases[index].start()
+        return urls[index] as NSURL
+    }
+
+    public override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        accessLeases.forEach { _ = $0.start() }
+    }
 }
 
 @MainActor

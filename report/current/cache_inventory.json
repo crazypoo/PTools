@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "Scripts/report_cache_inventory.rb",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
   "entries": [
     {
       "path": "PooToolsSource/Base/PTAudioCache.swift",
@@ -378,85 +378,85 @@
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 198,
+      "line": 206,
       "kind": "NSCache",
       "text": "let frameCache = NSCache<AnyObject, AnyObject>()"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 201,
+      "line": 209,
       "kind": "disk or custom cache",
       "text": "cache = frameCache"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 380,
+      "line": 388,
       "kind": "disk or custom cache",
       "text": "/// Update cache for the current imageView."
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 388,
+      "line": 396,
       "kind": "disk or custom cache",
       "text": "cache?.removeAllObjects()"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 415,
+      "line": 423,
       "kind": "disk or custom cache",
       "text": "if haveCache, let image = cache?.object(forKey: displayOrderIndex as AnyObject) as? UIImage {"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 480,
+      "line": 488,
       "kind": "disk or custom cache",
       "text": "cache?.removeAllObjects()"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 512,
+      "line": 520,
       "kind": "NSCache",
       "text": "/// Prepare the cache by adding every images of the gif to an NSCache object."
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 514,
+      "line": 522,
       "kind": "disk or custom cache",
       "text": "guard let cache = self.cache else { return }"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 515,
+      "line": 523,
       "kind": "disk or custom cache",
       "text": "cache.removeAllObjects()"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 525,
+      "line": 533,
       "kind": "disk or custom cache",
       "text": "cache.setObject(image, forKey: i as AnyObject, cost: cost)"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 541,
+      "line": 550,
       "kind": "disk or custom cache",
       "text": "static var cache: UInt8 = 0"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 629,
+      "line": 638,
       "kind": "NSCache",
       "text": "private var cache: NSCache<AnyObject, AnyObject>? {"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 630,
+      "line": 639,
       "kind": "NSCache",
       "text": "get { objc_getAssociatedObject(self, &AssociatedKeys.cache) as? NSCache }"
     },
     {
       "path": "PooToolsSource/Category/UIImageView+PTEX.swift",
-      "line": 631,
+      "line": 640,
       "kind": "disk or custom cache",
       "text": "set { objc_setAssociatedObject(self, &AssociatedKeys.cache, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }"
     },
@@ -480,19 +480,19 @@
     },
     {
       "path": "PooToolsSource/Core/PTGifManager.swift",
-      "line": 185,
+      "line": 220,
       "kind": "disk or custom cache",
       "text": "/// Check if this manager has cache for an imageView"
     },
     {
       "path": "PooToolsSource/Core/PTGifManager.swift",
-      "line": 186,
+      "line": 221,
       "kind": "disk or custom cache",
       "text": "/// - Parameter imageView: The image view we're searching cache for"
     },
     {
       "path": "PooToolsSource/Core/PTGifManager.swift",
-      "line": 187,
+      "line": 222,
       "kind": "disk or custom cache",
       "text": "/// - Returns : a boolean for wether we have cache for the imageView"
     },
@@ -702,43 +702,43 @@
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 65,
+      "line": 60,
       "kind": "disk or custom cache",
       "text": "case cache(String)"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 93,
+      "line": 88,
       "kind": "disk or custom cache",
       "text": "case .cache(let message): return \"PT Network cache failed: \\(message)\""
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 120,
+      "line": 115,
       "kind": "disk or custom cache",
       "text": "case .cache: return 9999999912"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 289,
+      "line": 300,
       "kind": "URLCache",
       "text": "urlConfiguration.urlCache = URLCache(memoryCapacity: configurationSnapshot.memoryCapacity,"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 463,
+      "line": 474,
       "kind": "disk or custom cache",
       "text": "// Configure cache/dedup identity at the execution boundary, not in API headers."
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 499,
+      "line": 510,
       "kind": "disk or custom cache",
       "text": "throw PTNetworkError.cache(\"cacheOnly 没有可用缓存 / cacheOnly has no usable entry / cacheOnly no tiene una entrada utilizable\")"
     },
     {
       "path": "PooToolsSource/NetWork/Network.swift",
-      "line": 597,
+      "line": 608,
       "kind": "disk or custom cache",
       "text": "// Identity metadata affects local cache/dedup keys only. Never send it to a server."
     },
@@ -852,13 +852,19 @@
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 190,
+      "line": 229,
       "kind": "disk or custom cache",
       "text": "// English: Public, deterministic request identity for custom transports, cache adapters,"
     },
     {
       "path": "PooToolsSource/NetWork/NetworkTypes.swift",
-      "line": 266,
+      "line": 264,
+      "kind": "disk or custom cache",
+      "text": "/// A one-way identity suitable for logs, cache diagnostics, and metrics."
+    },
+    {
+      "path": "PooToolsSource/NetWork/NetworkTypes.swift",
+      "line": 361,
       "kind": "disk or custom cache",
       "text": "/// Header names excluded from cache and in-flight request identity, not from the wire."
     },
@@ -924,25 +930,25 @@
     },
     {
       "path": "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift",
-      "line": 177,
+      "line": 198,
       "kind": "disk or custom cache",
       "text": "public let cache: any PTConfigurationProvider"
     },
     {
       "path": "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift",
-      "line": 178,
+      "line": 199,
       "kind": "disk or custom cache",
       "text": "public init(remote: any PTConfigurationProvider, cache: any PTConfigurationProvider) {"
     },
     {
       "path": "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift",
-      "line": 179,
+      "line": 200,
       "kind": "disk or custom cache",
       "text": "self.remote = remote; self.cache = cache"
     },
     {
       "path": "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift",
-      "line": 183,
+      "line": 204,
       "kind": "disk or custom cache",
       "text": "catch { return try await cache.values(for: context) }"
     },
@@ -977,14 +983,44 @@
       "text": "// English: A temporary-file lease is the only permission a cache maintainer"
     },
     {
+      "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+      "line": 566,
+      "kind": "disk or custom cache",
+      "text": "return \"file:ptools-\\(UUID().uuidString)?mode=memory&cache=shared\""
+    },
+    {
       "path": "PooToolsSource/PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift",
       "line": 13,
       "kind": "disk or custom cache",
       "text": "// not once per visible track. Do not cache across trait changes."
     },
     {
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 143,
+      "kind": "disk or custom cache",
+      "text": "\"Cache-Control\": \"no-store, max-age=0\","
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 144,
+      "kind": "disk or custom cache",
+      "text": "\"Pragma\": \"no-cache\","
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 420,
+      "kind": "disk or custom cache",
+      "text": "? #\"document.getElementById('uploadButton').addEventListener('click', upload); async function upload(){const input=document.getElementById('file');const file=input && input.files ? input.files[0] : null;if(!file)return;const response=await fetch('/api/upload?name='+encodeURIComponent(file.name),{method:'POST',body:file,cache:'no-store'});if(!response.ok)throw new Error('Upload failed');await refresh();input.value=''}\"#"
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift",
+      "line": 439,
+      "kind": "disk or custom cache",
+      "text": "async function refresh(){const response=await fetch('/api/files',{cache:'no-store'});if(!response.ok)throw new Error('Unable to list files');renderFiles(await response.json())}"
+    },
+    {
       "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
-      "line": 269,
+      "line": 303,
       "kind": "disk or custom cache",
       "text": ".setting(\"no-cache\", for: \"Cache-Control\")"
     },
@@ -1020,9 +1056,15 @@
     },
     {
       "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
-      "line": 141,
+      "line": 143,
       "kind": "disk or custom cache",
       "text": "/// A small URLSession transport. Authentication refresh, retry, caching and UI presentation"
+    },
+    {
+      "path": "PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift",
+      "line": 190,
+      "kind": "disk or custom cache",
+      "text": "/// cache-valid response; headless callers may opt out explicitly."
     },
     {
       "path": "PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift",
@@ -1169,6 +1211,12 @@
       "text": "PTNSLogConsole(\"Video cache export failed: \\(String(describing: error))\")"
     },
     {
+      "path": "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift",
+      "line": 7,
+      "kind": "disk or custom cache",
+      "text": "// English: Hashable, finite metric identity for TreePicker layout caching."
+    },
+    {
       "path": "PooToolsSource/Router/PTRouterServiceManager.swift",
       "line": 159,
       "kind": "disk or custom cache",
@@ -1213,11 +1261,11 @@
   ],
   "bounded_memory_caches": 27,
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/report_cache_inventory.rb",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

@@ -19,6 +19,13 @@ import ptools
 public protocol PTPickerStringModel: Sendable {
     /// 告訴選擇器，滾輪上應該顯示什麼文字
     var pickerDisplayText: String { get }
+    /// Stable business identity used by selection results. The display text is
+    /// the compatibility fallback for legacy models that have no separate ID.
+    var pickerIdentity: String { get }
+}
+
+public extension PTPickerStringModel {
+    var pickerIdentity: String { pickerDisplayText }
 }
 
 /// 讓原生的 String 直接遵守協議，保證向後兼容！
@@ -38,8 +45,20 @@ public struct PTPickerResult: Sendable {
     public let index: Int
     /// 顯示的文字內容
     public let value: String
+    /// Stable model identity; callers should use this instead of matching UI text.
+    public let identity: String
     
     public let originalModel: PTPickerStringModel
+
+    public init(index: Int,
+                value: String,
+                originalModel: PTPickerStringModel,
+                identity: String? = nil) {
+        self.index = index
+        self.value = value
+        self.identity = identity ?? originalModel.pickerIdentity
+        self.originalModel = originalModel
+    }
 }
 
 fileprivate enum PTDateComponent: Sendable {
@@ -619,7 +638,10 @@ public class PTStringPickerView: PTBasePickerView, UIPickerViewDelegate, UIPicke
             guard dataSource.indices.contains(component),
                   dataSource[component].indices.contains(row) else { return nil }
             let model = dataSource[component][row]
-            return PTPickerResult(index: row, value: model.pickerDisplayText, originalModel: model)
+            return PTPickerResult(index: row,
+                                  value: model.pickerDisplayText,
+                                  originalModel: model,
+                                  identity: model.pickerIdentity)
         }
     }
 
@@ -1324,7 +1346,10 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
             guard currentColumns.indices.contains(component),
                   currentColumns[component].indices.contains(row) else { return nil }
             let model = currentColumns[component][row]
-            return PTPickerResult(index: row, value: model.pickerDisplayText, originalModel: model)
+            return PTPickerResult(index: row,
+                                  value: model.pickerDisplayText,
+                                  originalModel: model,
+                                  identity: model.pickerIdentity)
         }
     }
 

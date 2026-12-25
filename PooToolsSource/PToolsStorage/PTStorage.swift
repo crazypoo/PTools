@@ -237,11 +237,31 @@ private final class PTStorageUndoLog: @unchecked Sendable {
     }
 }
 
+private final class PTStorageChangedKeyLog: @unchecked Sendable {
+    private let lock = NSLock()
+    private var keys: Set<String> = []
+
+    func insert(_ key: String) {
+        lock.lock()
+        keys.insert(key)
+        lock.unlock()
+    }
+
+    func snapshot() -> Set<String> {
+        lock.lock()
+        defer { lock.unlock() }
+        return keys
+    }
+}
+
 public actor PTStorage {
     private static let schemaVersionKey = "__ptools_storage_schema_version"
     private let backend: any PTStorageBackend
     public let namespace: PTStorageNamespace
     private var observers: [String: [UUID: AsyncStream<Data?>.Continuation]] = [:]
+    private var mutationVersion: UInt64 = 0
+    private var migrationInFlight = false
+    private var migrationWaiters: [CheckedContinuation<Void, Never>] = []
 
     public init(namespace: PTStorageNamespace,
                 backend: any PTStorageBackend = PTMemoryStorage()) {
@@ -274,34 +294,56 @@ public actor PTStorage {
     }
 
     public func data(for key: String) async throws -> Data? {
-        try await backend.data(for: namespace.scopedKey(key))
+        await waitForMigrationIfNeeded()
+        return try await backend.data(for: namespace.scopedKey(key))
     }
 
     public func set(_ data: Data, for key: String) async throws {
+        await waitForMigrationIfNeeded()
         try await backend.set(data, for: namespace.scopedKey(key))
+        mutationVersion &+= 1
         notify(key: key, value: data)
     }
 
     public func remove(for key: String) async throws {
+        await waitForMigrationIfNeeded()
         try await backend.removeValue(for: namespace.scopedKey(key))
+        mutationVersion &+= 1
         notify(key: key, value: nil)
     }
 
     public func values(for key: String) async throws -> AsyncStream<Data?> {
+        await waitForMigrationIfNeeded()
         let id = UUID()
-        let current = try await data(for: key)
-        return AsyncStream { continuation in
-            observers[key, default: [:]][id] = continuation
-            continuation.yield(current)
-            continuation.onTermination = { @Sendable [weak self] _ in
-                Task { await self?.removeObserver(id, for: key) }
+        var streamContinuation: AsyncStream<Data?>.Continuation?
+        let stream = AsyncStream<Data?> { continuation in
+            streamContinuation = continuation
+        }
+        guard let streamContinuation else { return stream }
+        observers[key, default: [:]][id] = streamContinuation
+        streamContinuation.onTermination = { @Sendable [weak self] _ in
+            Task { await self?.removeObserver(id, for: key) }
+        }
+        let versionBeforeRead = mutationVersion
+        do {
+            let current = try await backend.data(for: namespace.scopedKey(key))
+            if versionBeforeRead == mutationVersion {
+                streamContinuation.yield(current)
             }
+            return stream
+        } catch {
+            removeObserver(id, for: key)
+            throw error
         }
     }
 
     public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {
+        await waitForMigrationIfNeeded()
+        migrationInFlight = true
+        defer { finishMigration() }
+
         let storedVersion: Int?
-        if let data = try await data(for: Self.schemaVersionKey),
+        if let data = try await backend.data(for: namespace.scopedKey(Self.schemaVersionKey)),
            let value = String(data: data, encoding: .utf8),
            let parsed = Int(value), parsed >= 0 {
             storedVersion = parsed
@@ -324,32 +366,37 @@ public actor PTStorage {
 
         while let migration = migrationBySource[version] {
             let undo = PTStorageUndoLog()
+            let changedKeys = PTStorageChangedKeyLog()
             let captureOriginal: @Sendable (String) async throws -> Void = { [self] key in
                 guard !undo.contains(key) else { return }
-                undo.record(key, value: try await data(for: key))
+                undo.record(key, value: try await backend.data(for: namespace.scopedKey(key)))
             }
             let context = PTStorageMigrationContext(
                 namespace: namespace,
                 fromVersion: migration.fromVersion,
                 toVersion: migration.toVersion,
-                read: { [self] key in try await data(for: key) },
+                read: { [self] key in
+                    try await backend.data(for: namespace.scopedKey(key))
+                },
                 write: { [self] key, value in
                     try await captureOriginal(key)
-                    try await set(value, for: key)
+                    try await backend.set(value, for: namespace.scopedKey(key))
+                    changedKeys.insert(key)
                 },
                 remove: { [self] key in
                     try await captureOriginal(key)
-                    try await remove(for: key)
+                    try await backend.removeValue(for: namespace.scopedKey(key))
+                    changedKeys.insert(key)
                 }
             )
             do {
-                // Capture the version marker before any user migration code runs.
-                // If the migration or marker write fails, the namespace returns to
-                // the exact pre-migration state instead of advancing partially.
                 try await captureOriginal(Self.schemaVersionKey)
                 try await migration.migrate(using: context)
-                try await set(Data(String(migration.toVersion).utf8), for: Self.schemaVersionKey)
+                try await backend.set(Data(String(migration.toVersion).utf8),
+                                      for: namespace.scopedKey(Self.schemaVersionKey))
+                changedKeys.insert(Self.schemaVersionKey)
             } catch {
+                var rollbackErrors: [String] = []
                 for (key, original) in undo.snapshot() {
                     do {
                         if let original {
@@ -358,16 +405,40 @@ public actor PTStorage {
                             try await backend.removeValue(for: namespace.scopedKey(key))
                         }
                     } catch {
-                        // Preserve the original migration error; the backend
-                        // remains unavailable rather than falling back to data
-                        // from another namespace.
+                        rollbackErrors.append("\(key): \(error)")
                     }
                 }
-                throw PTStorageError.migrationFailed(migration.identifier)
+                let suffix = rollbackErrors.isEmpty ? "" : "; rollback=\(rollbackErrors.joined(separator: ", "))"
+                throw PTStorageError.migrationFailed("\(migration.identifier): \(error)\(suffix)")
+            }
+            mutationVersion &+= 1
+            for key in changedKeys.snapshot() {
+                do {
+                    let value = try await backend.data(for: namespace.scopedKey(key))
+                    notify(key: key, value: value)
+                } catch {
+                    // The migration is already committed. Do not turn a
+                    // post-commit observation read failure into a false
+                    // migration failure or attempt a second rollback.
+                }
             }
             version = migration.toVersion
         }
         return version
+    }
+
+    private func waitForMigrationIfNeeded() async {
+        guard migrationInFlight else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            migrationWaiters.append(continuation)
+        }
+    }
+
+    private func finishMigration() {
+        migrationInFlight = false
+        let waiters = migrationWaiters
+        migrationWaiters.removeAll(keepingCapacity: true)
+        waiters.forEach { $0.resume() }
     }
 
     private func notify(key: String, value: Data?) {

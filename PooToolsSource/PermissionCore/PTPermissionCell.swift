@@ -40,41 +40,41 @@ class PTPermissionCell: PTBaseNormalCell {
         let permissionName = PTPermissionText.permission_name(for: cellModel.type)
         switch cellModel.type {
         case .tracking:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_tracking")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_tracking")
         case .camera:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_camera")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_camera")
         case .photoLibrary:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_photoLibrary")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_photoLibrary")
         case .calendar(access: .full):
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_calendar")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_calendar")
         case .calendar(access: .write):
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_calendar")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_calendar")
         case .reminders:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_reminders")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_reminders")
         case .notification:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_notification")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_notification")
         case .location(access: .whenInUse):
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_location")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_location")
         case .location(access: .always):
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_location")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_location")
         case .speech:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_speech")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_speech")
         case .health:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_health")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_health")
         case .faceID:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_faceid")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_faceid")
         case .motion:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_motion")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_motion")
         case .contacts:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_contact")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_contact")
         case .microphone:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_mic")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_mic")
         case .mediaLibrary:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_media")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_media")
         case .bluetooth:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_bluetooth")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_bluetooth")
         case .siri:
-            cellIcon.image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_permission_siri")
+            cellIcon.image = PTResourceResolver.image(named: "icon_permission_siri")
 #if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)
         case .custom:
             cellIcon.image = nil

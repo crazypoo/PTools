@@ -61,7 +61,9 @@ public struct PTHTTPFilePortalConfiguration: Sendable {
     /// Generates a URL-safe token suitable for a short-lived local portal session.
     public static func generateSessionToken(byteCount: Int = 32) -> String {
         var generator = SystemRandomNumberGenerator()
-        let bytes = (0..<max(32, byteCount)).map { _ in
+        let count = min(max(PTHTTPFilePortalTokenPolicy.minimumByteCount, byteCount),
+                        PTHTTPFilePortalTokenPolicy.maximumByteCount)
+        let bytes = (0..<count).map { _ in
             UInt8.random(in: UInt8.min...UInt8.max, using: &generator)
         }
         return Data(bytes)
@@ -170,7 +172,10 @@ public actor PTHTTPFilePortal {
     private func uploadResponse(_ request: PTHTTPRequest) -> PTHTTPResponse {
         guard authorized(request) else { return .error(.unauthorized) }
         guard configuration.allowsUpload else { return .error(.forbidden) }
-        guard request.body.byteCount <= configuration.maximumUploadBytes else { return .error(.requestEntityTooLarge) }
+        guard let byteCount = try? request.body.checkedByteCount() else {
+            return .error(.internalServerError)
+        }
+        guard byteCount <= configuration.maximumUploadBytes else { return .error(.requestEntityTooLarge) }
         let requestedName = request.query["name"] ?? "upload-\(UUID().uuidString)"
         guard let name = sanitizedFileName(requestedName), let destination = safeURL(for: name), !isRoot(destination) else {
             return .error(.badRequest)
@@ -295,7 +300,12 @@ public actor PTHTTPFilePortal {
         return urls.compactMap { url in
             guard safeURL(for: url.lastPathComponent) != nil else { return nil }
             let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey])
-            return PTHTTPFilePortalItem(name: url.lastPathComponent, path: url.lastPathComponent, isDirectory: values?.isDirectory == true, byteCount: Int64(values?.fileSize ?? 0))
+            let isDirectory = values?.isDirectory == true
+            guard isDirectory || values?.fileSize != nil else { return nil }
+            return PTHTTPFilePortalItem(name: url.lastPathComponent,
+                                        path: url.lastPathComponent,
+                                        isDirectory: isDirectory,
+                                        byteCount: Int64(values?.fileSize ?? 0))
         }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 

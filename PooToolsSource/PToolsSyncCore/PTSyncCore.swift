@@ -172,6 +172,7 @@ public enum PTSyncEvent: Sendable, Equatable {
     case conflict(PTSyncConflict)
     case completed(PTSyncResult)
     case failed(UUID, String)
+    case storageFailed(String)
 }
 
 public protocol PTSyncRemoteAdapter: Sendable {
@@ -208,6 +209,24 @@ public protocol PTSyncBatchMutationStore: PTSyncMutationStore {
 public extension PTSyncBatchMutationStore {
     func append(contentsOf mutations: [PTSyncMutation]) async throws {
         for mutation in mutations { try await append(mutation) }
+    }
+}
+
+/// A store that persists the pull checkpoint together with the pulled page.
+/// Implementations backed by a transaction must override the combined method;
+/// the default preserves source compatibility for older stores.
+public protocol PTSyncCheckpointStore: PTSyncBatchMutationStore {
+    func loadCheckpoint() async throws -> PTSyncCheckpoint?
+    func saveCheckpoint(_ checkpoint: PTSyncCheckpoint) async throws
+    func append(contentsOf mutations: [PTSyncMutation],
+                checkpoint: PTSyncCheckpoint) async throws
+}
+
+public extension PTSyncCheckpointStore {
+    func append(contentsOf mutations: [PTSyncMutation],
+                checkpoint: PTSyncCheckpoint) async throws {
+        try await append(contentsOf: mutations)
+        try await saveCheckpoint(checkpoint)
     }
 }
 

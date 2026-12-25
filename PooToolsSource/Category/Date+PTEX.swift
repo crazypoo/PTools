@@ -18,6 +18,36 @@ public enum PTTimestampType: Int {
     case millisecond
 }
 
+/// A timestamp parser failure is data, not a signal to silently substitute
+/// the current time.
+public enum PTTimestampParseError: Error, LocalizedError, Sendable, Equatable {
+    case invalidShape
+    case notAnInteger
+    case outOfRange
+
+    public var errorDescription: String? {
+        switch self {
+        case .invalidShape: return "时间戳格式无效 / Invalid timestamp shape"
+        case .notAnInteger: return "时间戳不是整数 / Timestamp is not an integer"
+        case .outOfRange: return "时间戳超出范围 / Timestamp is out of range"
+        }
+    }
+}
+
+private func ptTimestampString(from date: Date, type: PTTimestampType) -> String {
+    let interval = date.timeIntervalSince1970
+    guard interval.isFinite else { return "" }
+
+    let value = type == .second ? interval.rounded(.towardZero) : (interval * 1_000).rounded()
+    guard value.isFinite,
+          value >= Double(Int64.min),
+          value <= Double(Int64.max),
+          let integer = Int64(exactly: value) else {
+        return ""
+    }
+    return String(integer)
+}
+
 //MARK: 時間對比狀態
 ///時間對比狀態
 @objc public enum CheckContractTimeRelationships: Int {
@@ -169,32 +199,44 @@ public extension PTPOP where Base == Date {
     /// - Parameter timestampType: 返回的时间戳类型，默认是秒 10 为的时间戳字符串
     /// - Returns: 时间戳
     func dateToTimeStamp(timestampType: PTTimestampType = .second) -> String {
-        // 10位数时间戳 和 13位数时间戳
-        let interval = timestampType == .second ? CLongLong(Int(base.timeIntervalSince1970)) : CLongLong(round(base.timeIntervalSince1970 * 1000))
-        return "\(interval)"
+        ptTimestampString(from: base, type: timestampType)
     }
     
     // MARK: 时间戳(支持 10 位 和 13 位) 转 Date
     /// 时间戳(支持 10 位 和 13 位) 转 Date
     /// - Parameter timestamp: 时间戳
     /// - Returns: 返回 Date
+    static func timestampToDate(timestamp: String) throws -> Date {
+        let value = timestamp.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty else { throw PTTimestampParseError.invalidShape }
+
+        let signOffset = value.first == "-" || value.first == "+" ? 1 : 0
+        let digitCount = value.count - signOffset
+        guard digitCount == 10 || digitCount == 13,
+              value.dropFirst(signOffset).allSatisfy({ $0.isNumber }) else {
+            throw PTTimestampParseError.invalidShape
+        }
+        guard let timestampInt = Int64(value) else {
+            throw PTTimestampParseError.notAnInteger
+        }
+        let divisor: Double = digitCount == 10 ? 1 : 1_000
+        let seconds = Double(timestampInt) / divisor
+        guard seconds.isFinite else { throw PTTimestampParseError.outOfRange }
+        return Date(timeIntervalSince1970: seconds)
+    }
+
+    /// Compatibility wrapper. New code should use `timestampToDate` so the
+    /// typed failure is preserved. The legacy wrapper never substitutes now;
+    /// invalid data maps to a deterministic distant-past sentinel.
     static func timestampToFormatterDate(timestamp: String) -> Date {
-        guard timestamp.count == 10 ||  timestamp.count == 13 else {
-            PTNSLogConsole("时间戳位数不是 10 或 13：\(timestamp)",
+        do {
+            return try timestampToDate(timestamp: timestamp)
+        } catch {
+            PTNSLogConsole("时间戳无法解析：\(timestamp)，错误：\(error)",
                            levelType: .error,
                            loggerType: .other)
-            return Date()
+            return .distantPast
         }
-        guard let timestampInt = timestamp.int else {
-            PTNSLogConsole("时间戳无法解析：\(timestamp)",
-                           levelType: .error,
-                           loggerType: .other)
-            return Date()
-        }
-        let timestampValue = timestamp.count == 10 ? timestampInt : timestampInt / 1000
-        // 时间戳转为Date
-        let date = Date(timeIntervalSince1970: TimeInterval(timestampValue))
-        return date
     }
     
     // MARK: 时间戳(支持10位和13位)按照对应的格式 转化为 对应时间的字符串
@@ -205,8 +247,12 @@ public extension PTPOP where Base == Date {
     /// - Returns: 对应时间的字符串
     static func timestampToFormatterTimeString(timestamp: String,
                                                format: String = "yyyy-MM-dd HH:mm:ss") -> String {
-        // 时间戳转为Date
-        let date = timestampToFormatterDate(timestamp: timestamp)
+        guard let date = try? timestampToDate(timestamp: timestamp) else {
+            PTNSLogConsole("时间戳无法格式化：\(timestamp)",
+                           levelType: .error,
+                           loggerType: .other)
+            return ""
+        }
         // English: Keep the legacy formatter public, but use a call-local formatter to avoid shared mutable state.
         // Español: Conserva público el formateador heredado, pero usa uno local para evitar estado mutable compartido.
         // 中文：保留旧的公开格式化器，但每次调用使用局部实例，避免共享可变状态。
@@ -240,9 +286,6 @@ public extension PTPOP where Base == Date {
                            loggerType: .other)
             return ""
         }
-        if timestampType == .second {
-            return "\(Int(date.timeIntervalSince1970))"
-        }
-        return "\(Int((date.timeIntervalSince1970) * 1000))"
+        return ptTimestampString(from: date, type: timestampType)
     }
 }

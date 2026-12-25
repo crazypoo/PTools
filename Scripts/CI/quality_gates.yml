@@ -28,6 +28,9 @@ gates:
   - id: CONCURRENCY
     script: Scripts/validate_swiftpm_source_warnings.sh
     workflowJob: strict-concurrency
+  - id: PT601_V4
+    script: Scripts/CI/quality_gate.sh pt601
+    workflowJob: pt601-v3-safety
   - id: PT601_V3
     script: Scripts/CI/quality_gate.sh pt601
     workflowJob: pt601-v3-safety

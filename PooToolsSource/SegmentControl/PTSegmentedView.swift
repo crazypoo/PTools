@@ -4,6 +4,10 @@
 
 import UIKit
 
+public enum PTSegmentDuplicateIDPolicy: Sendable {
+    case dropLater
+}
+
 @MainActor
 private enum PTIndicatorLayout {
     static func frame(for id: AnyHashable,
@@ -371,6 +375,9 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
         didSet { rebuildIndicators() }
     }
     public private(set) var items: [PTSegmentItem] = []
+    public var duplicateIDPolicy: PTSegmentDuplicateIDPolicy = .dropLater
+    public private(set) var duplicateIDs: [AnyHashable] = []
+    public var onDuplicateIDs: (([AnyHashable]) -> Void)?
     public private(set) var selectionState = PTSegmentSelectionState()
     public var onSelectionChanged: ((PTSegmentSelectionEvent) -> Void)?
     public var onTransition: ((PTSegmentTransition) -> Void)?
@@ -480,7 +487,21 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
                       animatingDifferences: Bool = true,
                       completion: (() -> Void)? = nil) {
         var seen = Set<AnyHashable>()
-        items = newItems.filter { seen.insert($0.id).inserted }
+        var duplicates = Set<AnyHashable>()
+        switch duplicateIDPolicy {
+        case .dropLater:
+            items = newItems.filter { item in
+                guard seen.insert(item.id).inserted else {
+                    duplicates.insert(item.id)
+                    return false
+                }
+                return true
+            }
+        }
+        duplicateIDs = Array(duplicates)
+        // The collection remains fail-closed by dropping later duplicates;
+        // diagnostics make the policy observable without changing the legal fast path.
+        if !duplicateIDs.isEmpty { onDuplicateIDs?(duplicateIDs) }
         let oldSelection = selectionState
         if let selectedID = selectionState.selectedID,
            let index = items.firstIndex(where: { $0.id == selectedID }) {

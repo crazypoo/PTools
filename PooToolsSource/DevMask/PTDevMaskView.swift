@@ -98,7 +98,7 @@ public class PTDevMaskView: PTBaseMaskView {
         viewConfig = (config == nil ? PTDevMaskConfig() : config)!
         isMask = viewConfig.isMask
         
-        let image = Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: "icon_clear")
+        let image = PTResourceResolver.image(named: "icon_clear")
 
         let imageContent = UIImageView()
         addSubview(imageContent)

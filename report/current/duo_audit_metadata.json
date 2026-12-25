@@ -2,8 +2,8 @@
   "generator": "Scripts/audit_duo_uikit_coverage.py",
   "report_kind": "ci-generated",
   "snapshot_of": "402216bd4881cb54a662143977c464064c604b92",
-  "source_revision": "9194bed5b854db037aab1812ce176667c1f73cc5",
-  "generated_at": "2026-12-24T12:27:23Z",
+  "source_revision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "generated_at": "2026-12-25T07:23:43Z",
   "rule_version": "5.69.0-duo-2026-10-24-r4",
   "tool_version": "5.69.0-duo-2026-10-24-r4",
   "source_manifest_hash": "50e3963653fc1d3f39c92d670e1192c4a37a80bec38e3df57a9e669832463389",
@@ -239,11 +239,11 @@
     }
   },
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:27:23Z",
+  "generatedAt": "2026-12-25T07:23:43Z",
   "repository": "crazypoo/PTools",
   "branch": "master",
-  "sourceRevision": "9194bed5b854db037aab1812ce176667c1f73cc5",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
   "sourceVersion": "6.0.1",
   "generatorVersion": "Scripts/audit_duo_uikit_coverage.py",
-  "sourceInputsDigest": "2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a"
+  "sourceInputsDigest": "6a1b33ce0eb256c2725a34c725be56fa0c06da8419bbc7a9dd925c7095eb8ba5"
 }

@@ -30,12 +30,7 @@ import PToolsNetworkModelCore
 import PToolsNetworkCore
 #endif
 private let PTNetworkLocalizationBundle: Bundle = {
-    let mainBundle = Bundle.main
-    guard let path = mainBundle.path(forResource: CorePodBundleName, ofType: "bundle"),
-          let resourceBundle = Bundle(path: path) else {
-        return mainBundle
-    }
-    return resourceBundle
+    PTResourceResolver.bundle
 }()
 
 public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable {

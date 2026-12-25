@@ -11,8 +11,6 @@ import UIKit
 import PToolsDevice
 #endif
 
-public let CorePodBundleName = "PooToolsResource"
-
 // 2. 新增：专门用于后台/全局线程的 Task（不带 @MainActor，避免线程冲突警告）
 public typealias PTBackgroundTask = @Sendable () -> Void
 
@@ -64,18 +62,24 @@ public var isXModel: Bool {
     return deviceInfo.isFaceIDCapable
 }
 
-// English: PTLegacyScreenGeometry is a compatibility namespace for display metadata and old callers only.
-// Español: PTLegacyScreenGeometry es un espacio de compatibilidad solo para metadatos y callers antiguos.
-// 中文：PTLegacyScreenGeometry 仅作为显示元数据和旧调用方的兼容命名空间。
+// English: PTLegacyScreenGeometry is a compatibility namespace; values are resolved
+// at read time so scene rotation or an external display does not freeze startup data.
+// Español: PTLegacyScreenGeometry es un espacio de compatibilidad; los valores se
+// resuelven al leerlos para no congelar los datos del inicio.
+// 中文：PTLegacyScreenGeometry 仅用于兼容；读取时重新解析，避免旋转或外接屏继续使用启动快照。
 //MARK: 当前屏幕Bounds
 ///当前屏幕Bounds
-@MainActor public let kSCREEN_BOUNDS = UIScreen.main.bounds
+@MainActor public var kSCREEN_BOUNDS: CGRect {
+    PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds
+}
 //MARK: 当前屏幕Size
 ///当前屏幕Size
-@MainActor public let kSCREEN_SIZE = kSCREEN_BOUNDS.size
+@MainActor public var kSCREEN_SIZE: CGSize { kSCREEN_BOUNDS.size }
 //MARK: 当前屏幕比例
 ///当前屏幕比例
-@MainActor public let kSCREEN_SCALE = UIScreen.main.scale
+@MainActor public var kSCREEN_SCALE: CGFloat {
+    PTSceneContext.activeWindow()?.screen.scale ?? UIScreen.main.scale
+}
 
 // MARK: App版本&设备系统版本
 @MainActor public let infoDictionary            = Bundle.main.infoDictionary

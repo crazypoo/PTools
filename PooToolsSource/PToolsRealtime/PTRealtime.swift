@@ -13,6 +13,8 @@ public actor PTRealtimeClient {
     private var task: Task<Void, Never>?
     private var continuation: AsyncStream<PTRealtimeEvent>.Continuation?
     private var statusContinuation: AsyncStream<PTRealtimeStatus>.Continuation?
+    private var eventStreamID: UUID?
+    private var statusStreamID: UUID?
     private var lastEventID: String?
     private var serverReconnectDelay: Duration?
     private var reconnectAttempt = 0
@@ -26,12 +28,26 @@ public actor PTRealtimeClient {
 
     public func events() -> AsyncStream<PTRealtimeEvent> {
         continuation?.finish()
-        return AsyncStream { continuation in self.continuation = continuation }
+        let id = UUID()
+        let pair = AsyncStream<PTRealtimeEvent>.makeStream()
+        continuation = pair.continuation
+        eventStreamID = id
+        pair.continuation.onTermination = { @Sendable [weak self] _ in
+            Task { await self?.clearEventStream(id: id) }
+        }
+        return pair.stream
     }
 
     public func statuses() -> AsyncStream<PTRealtimeStatus> {
         statusContinuation?.finish()
-        return AsyncStream { continuation in self.statusContinuation = continuation }
+        let id = UUID()
+        let pair = AsyncStream<PTRealtimeStatus>.makeStream()
+        statusContinuation = pair.continuation
+        statusStreamID = id
+        pair.continuation.onTermination = { @Sendable [weak self] _ in
+            Task { await self?.clearStatusStream(id: id) }
+        }
+        return pair.stream
     }
 
     public func start() {
@@ -49,9 +65,11 @@ public actor PTRealtimeClient {
         task = nil
         continuation?.finish()
         continuation = nil
+        eventStreamID = nil
         statusContinuation?.yield(.stopped)
         statusContinuation?.finish()
         statusContinuation = nil
+        statusStreamID = nil
     }
 
     public func reconnectNow() {
@@ -86,6 +104,18 @@ public actor PTRealtimeClient {
 
     public func activeSubscriptions() -> [PTRealtimeSubscription] {
         Array(subscriptions.values).sorted { $0.id.rawValue < $1.id.rawValue }
+    }
+
+    private func clearEventStream(id: UUID) {
+        guard eventStreamID == id else { return }
+        continuation = nil
+        eventStreamID = nil
+    }
+
+    private func clearStatusStream(id: UUID) {
+        guard statusStreamID == id else { return }
+        statusContinuation = nil
+        statusStreamID = nil
     }
 
     private func runSSE(generation: UInt64) async {
@@ -197,15 +227,16 @@ public actor PTWebSocketRealtimeAdapter {
         guard !subscription.topic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw PTRealtimeError.invalidSubscription
         }
-        subscriptions[subscription.id] = subscription
         let payload = "{\"type\":\"subscribe\",\"topic\":\(jsonLiteral(subscription.topic))}"
         try await client.send(.text(payload))
+        subscriptions[subscription.id] = subscription
     }
 
     public func unsubscribe(_ id: PTRealtimeSubscriptionID) async throws {
-        guard let subscription = subscriptions.removeValue(forKey: id) else { return }
+        guard let subscription = subscriptions[id] else { return }
         let payload = "{\"type\":\"unsubscribe\",\"topic\":\(jsonLiteral(subscription.topic))}"
         try await client.send(.text(payload))
+        subscriptions.removeValue(forKey: id)
     }
 
     public func activeSubscriptions() -> [PTRealtimeSubscription] {
@@ -215,8 +246,9 @@ public actor PTWebSocketRealtimeAdapter {
     public func events() -> AsyncStream<PTRealtimeEvent> {
         let messages = client.messages
         return AsyncStream { continuation in
-            Task {
+            let relayTask = Task {
                 for await message in messages {
+                    guard !Task.isCancelled else { return }
                     switch message {
                     case .text(let value): continuation.yield(PTRealtimeEvent(data: value))
                     case .data(let value):
@@ -225,6 +257,7 @@ public actor PTWebSocketRealtimeAdapter {
                 }
                 continuation.finish()
             }
+            continuation.onTermination = { @Sendable _ in relayTask.cancel() }
         }
     }
 

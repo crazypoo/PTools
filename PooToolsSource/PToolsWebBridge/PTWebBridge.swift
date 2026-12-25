@@ -12,6 +12,7 @@ private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sen
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Value, Error>?
     private var timeoutTask: Task<Void, Never>?
+    private var ownedTask: Task<Void, Never>?
     private var didFinish = false
 
     init(_ continuation: CheckedContinuation<Value, Error>) {
@@ -27,29 +28,42 @@ private final class PTWebBridgeContinuationGate<Value: Sendable>: @unchecked Sen
         if shouldCancel { task.cancel() }
     }
 
+    func setOwnedTask(_ task: Task<Void, Never>) {
+        let shouldCancel = withLock { () -> Bool in
+            if didFinish { return true }
+            ownedTask = task
+            return false
+        }
+        if shouldCancel { task.cancel() }
+    }
+
     func finishSuccess(_ value: Value) {
-        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?) in
-            guard !didFinish else { return (nil, nil) }
+        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?, Task<Void, Never>?) in
+            guard !didFinish else { return (nil, nil, nil) }
             didFinish = true
-            let values = (continuation, timeoutTask)
+            let values = (continuation, timeoutTask, ownedTask)
             continuation = nil
             timeoutTask = nil
+            ownedTask = nil
             return values
         }
         values.1?.cancel()
+        values.2?.cancel()
         values.0?.resume(returning: value)
     }
 
     func finishFailure(_ error: PTWebBridgeError) {
-        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?) in
-            guard !didFinish else { return (nil, nil) }
+        let values = withLock { () -> (CheckedContinuation<Value, Error>?, Task<Void, Never>?, Task<Void, Never>?) in
+            guard !didFinish else { return (nil, nil, nil) }
             didFinish = true
-            let values = (continuation, timeoutTask)
+            let values = (continuation, timeoutTask, ownedTask)
             continuation = nil
             timeoutTask = nil
+            ownedTask = nil
             return values
         }
         values.1?.cancel()
+        values.2?.cancel()
         values.0?.resume(throwing: error)
     }
 
@@ -100,6 +114,8 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     private var isInvalidated = false
     private var bootstrapInstalled = false
     private var generation: UInt64 = 0
+    private let maximumOutstandingRequests = 32
+    private var outstandingRequests: [UUID: PTWebBridgeCancellationBox<PTWebResponse>] = [:]
 
     public init(webView: WKWebView,
                 policy: PTWebSecurityPolicy = .init()) {
@@ -137,6 +153,9 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         isInvalidated = true
         generation &+= 1
         handlers.removeAll()
+        let outstandingRequests = self.outstandingRequests.values
+        self.outstandingRequests.removeAll()
+        outstandingRequests.forEach { $0.cancel() }
         guard let webView else {
             self.webView = nil
             return
@@ -302,15 +321,6 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
     }
 
-    // English: The legacy two-argument entry point remains available but fails closed because
-    // it has no trusted page origin to authorize.
-    // Español: El punto de entrada heredado de dos argumentos permanece disponible, pero falla
-    // de forma segura porque no tiene un origen de página confiable para autorizar.
-    // 中文：保留旧的双参数入口，但由于没有可信页面 origin 可校验，它会安全失败。
-    public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data {
-        try await handleLegacyPrompt(method: method, payload: payload, origin: nil, isMainFrame: true)
-    }
-
     public func handleLegacyPrompt(method: String, payload: Data, origin: String?,
                                    isMainFrame: Bool) async throws -> Data {
         guard policy.legacyPromptEnabled else { throw PTWebBridgeError.legacyPromptDisabled }
@@ -328,20 +338,70 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                          request: PTWebRequest,
                          generation: UInt64) async throws -> PTWebResponse {
         guard !isInvalidated, generation == self.generation else { throw PTWebBridgeError.unavailable }
+        guard outstandingRequests.count < maximumOutstandingRequests else {
+            throw PTWebBridgeError.unavailable
+        }
         let timeout = policy.timeout
-        return try await withThrowingTaskGroup(of: PTWebResponse.self) { group in
-            group.addTask { try await handler(request) }
-            group.addTask {
-                try await Task.sleep(for: timeout)
-                throw PTWebBridgeError.timedOut
-            }
-            defer { group.cancelAll() }
-            guard let response = try await group.next() else {
-                throw PTWebBridgeError.unavailable
-            }
+        let requestID = request.requestID
+        let cancellationBox = PTWebBridgeCancellationBox<PTWebResponse>()
+        outstandingRequests[requestID] = cancellationBox
+
+        do {
+            let response = try await withTaskCancellationHandler(operation: {
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<PTWebResponse, Error>) in
+                    let gate = PTWebBridgeContinuationGate(continuation)
+                    cancellationBox.set(gate)
+                    guard !Task.isCancelled else {
+                        cancellationBox.cancel()
+                        releaseOutstanding(requestID)
+                        return
+                    }
+
+                    let handlerTask = Task { @MainActor [weak self] in
+                        defer { self?.releaseOutstanding(requestID) }
+                        do {
+                            let response = try await handler(request)
+                            guard let self,
+                                  !self.isInvalidated,
+                                  generation == self.generation else {
+                                gate.finishFailure(.unavailable)
+                                return
+                            }
+                            gate.finishSuccess(response)
+                        } catch is CancellationError {
+                            gate.finishFailure(.unavailable)
+                        } catch {
+                            gate.finishFailure(.executionFailed)
+                        }
+                    }
+                    gate.setOwnedTask(handlerTask)
+
+                    let timeoutTask = Task { @MainActor in
+                        do {
+                            try await Task.sleep(for: timeout)
+                            gate.finishFailure(.timedOut)
+                        } catch {
+                            // Cancellation is expected when the handler completes or is replaced.
+                        }
+                    }
+                    gate.setTimeoutTask(timeoutTask)
+                }
+            }, onCancel: {
+                cancellationBox.cancel()
+                Task { @MainActor [weak self] in
+                    self?.releaseOutstanding(requestID)
+                }
+            })
             guard !isInvalidated, generation == self.generation else { throw PTWebBridgeError.unavailable }
             return response
+        } catch {
+            releaseOutstanding(requestID)
+            throw error
         }
+    }
+
+    private func releaseOutstanding(_ requestID: UUID) {
+        outstandingRequests.removeValue(forKey: requestID)
     }
 
     private func jsonLiteral(_ string: String) -> String {

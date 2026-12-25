@@ -186,17 +186,23 @@ enum PTCollectionSkeletonLayoutResolver {
             return min(max(value, 1), maximumViewportItemCount)
         case .fillViewport(let extraRows):
             let safeExtraRows = min(max(extraRows, 0), 50)
-            let columns = max(1, layout.columnCount ?? viewConfig.rowCount)
+            let columns = min(max(1, layout.columnCount ?? viewConfig.rowCount), 50)
             switch type {
             case .Horizontal, .HorizontalLayoutSystem:
                 let width = max(1, safe(layout.itemWidth ?? viewConfig.itemWidth))
                 let spacing = safe(layout.horizontalSpacing ?? viewConfig.cellLeadingSpace)
-                return min(max(1, Int(ceil((contentRect.width + spacing) / max(1, width + spacing))) + safeExtraRows), maximumViewportItemCount)
+                let rawItems = (contentRect.width + spacing) / max(1, width + spacing)
+                let items = boundedCount(rawItems, cap: maximumViewportItemCount)
+                return min(max(1, items + safeExtraRows), maximumViewportItemCount)
             default:
                 let height = max(1, safe(layout.itemHeight ?? viewConfig.itemHeight))
                 let spacing = safe(layout.verticalSpacing ?? viewConfig.cellTrailingSpace)
-                let rows = max(1, Int(ceil((contentRect.height + spacing) / max(1, height + spacing))) + safeExtraRows)
-                return min(max(1, rows * columns), maximumViewportItemCount)
+                let rawRows = (contentRect.height + spacing) / max(1, height + spacing)
+                let rows = min(max(1, boundedCount(rawRows, cap: maximumViewportItemCount)), maximumViewportItemCount)
+                let rowBudget = min(rows + safeExtraRows, maximumViewportItemCount)
+                let product = rowBudget.multipliedReportingOverflow(by: columns)
+                return min(product.overflow ? maximumViewportItemCount : product.partialValue,
+                           maximumViewportItemCount)
             }
         }
     }
@@ -357,6 +363,13 @@ enum PTCollectionSkeletonLayoutResolver {
 
     private static func safe(_ value: CGFloat) -> CGFloat {
         value.isFinite ? max(0, min(value, 10_000)) : 0
+    }
+
+    private static func boundedCount(_ value: CGFloat, cap: Int) -> Int {
+        guard value.isFinite else { return cap }
+        let roundedUp = ceil(max(0, value))
+        guard roundedUp < CGFloat(cap) else { return cap }
+        return Int(roundedUp)
     }
 
     private static func isFinite(_ rect: CGRect) -> Bool {

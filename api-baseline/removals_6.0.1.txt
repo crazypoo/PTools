@@ -1,6 +1,14 @@
-# PT601-V3-023 reviewed 6.0.1 public API removal manifest.
+# PT601-V4-083 reviewed 6.0.1 public API removal manifest.
 #
-# The five legacy spellings reviewed by PT601-V3-016..020 were not present in
-# the immutable 6.0.0 public API snapshot, so this release has no baseline API
-# removals to allowlist. Do not add a name here unless it appears in the frozen
-# 6.0.0 snapshot and has an explicit migration record.
+# These removals are intentional 6.0.1 closures.  They are limited to the
+# legacy resource/router names removed by PT601-V4-072/080 and the previously
+# implemented 6.0.1 source cleanups that were not present in the frozen 6.0.0
+# snapshot.  This file is an approval boundary, not a compatibility promise.
+Core||public|let|CorePodBundleName
+Core||public|let|kSCREEN_BOUNDS
+Core||public|let|kSCREEN_SCALE
+Core||public|let|kSCREEN_SIZE
+PToolsAppIntegrity|PTAppIntegrityChallengeLedger|public|init|public init()
+PToolsSync|isolation.PTSyncMemoryStore|public|func|public func append(_ mutation: PTSyncMutation)
+PToolsWebBridge|PTWebBridge|public|func|public func handleLegacyPrompt(method: String, payload: Data) async throws -> Data
+Router||public|let|kSCocoaPodsSuffix

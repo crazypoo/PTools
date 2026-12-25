@@ -163,17 +163,51 @@ public struct PTHTTPQuery: Sendable, Equatable {
     }
 }
 
+public enum PTHTTPRequestBodySizeError: Error, LocalizedError, Sendable, Equatable {
+    case fileAttributesUnavailable(String)
+    case fileSizeUnavailable(String)
+
+    public var errorDescription: String? {
+        switch self {
+        case .fileAttributesUnavailable(let path):
+            return "无法读取请求体文件属性 / Request body file attributes unavailable: \(path)"
+        case .fileSizeUnavailable(let path):
+            return "请求体文件大小无效 / Request body file size unavailable: \(path)"
+        }
+    }
+}
+
 public enum PTHTTPRequestBody: Sendable, Equatable {
     case empty
     case data(Data)
     case file(URL)
 
-    public var byteCount: Int64 {
+    public func checkedByteCount() throws -> Int64 {
         switch self {
-        case .empty: return 0
-        case .data(let data): return Int64(data.count)
-        case .file(let url): return (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
+        case .empty:
+            return 0
+        case .data(let data):
+            return Int64(data.count)
+        case .file(let url):
+            let attributes: [FileAttributeKey: Any]
+            do {
+                attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            } catch {
+                throw PTHTTPRequestBodySizeError.fileAttributesUnavailable(url.path)
+            }
+            guard let number = attributes[.size] as? NSNumber else {
+                throw PTHTTPRequestBodySizeError.fileSizeUnavailable(url.path)
+            }
+            let size = number.uint64Value
+            guard size <= UInt64(Int64.max) else {
+                throw PTHTTPRequestBodySizeError.fileSizeUnavailable(url.path)
+            }
+            return Int64(size)
         }
+    }
+
+    public var byteCount: Int64 {
+        (try? checkedByteCount()) ?? 0
     }
 }
 

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "plan": "PT6-P0-032",
   "version": "6.0.1",
-  "generatedAt": "2026-12-25T13:24:13+08:00",
-  "sourceRevision": "8a5a0a5a38d5c743614d4cd1a3b2cd85700a8cf5",
-  "sourceInputsDigest": "6c5e150b9d6d7d00319a47f06b57ad98a4f10731c0d03f0a997019190820aa0f",
-  "workingTreeDiffSHA256": "7ad2f066da3b4e355ee7fb5199cbed507160fff627738d73ec3b8004513322da",
+  "generatedAt": "2026-12-25T15:26:45+08:00",
+  "sourceRevision": "de8b0879687cee5db346a64d1dd734302fd3bf60",
+  "sourceInputsDigest": "e4290c23ffbe9aa8e9c39079f6d23840db75589fb78fe72f138aed31a35f33d5",
+  "workingTreeDiffSHA256": "cc5020a67b3145e77af763ef13414f8c1715144599ae863659989fc1c21f7b5a",
   "latestFormalTag": "6.0.0",
   "latestFrozenBaselineTag": "6.0.0",
   "baselineFallback": false,
@@ -13,14 +13,14 @@
   "current": "report/current/public_api.json",
   "allowlist": "api-baseline/removals_6.0.1.txt",
   "baselineSHA256": "910a34c436eaff41e1c41f79bf652d10c33a41c067a7d2e647c8286fe056956c",
-  "currentSHA256": "eb0ad948738ae6faeb89149c2a369574caab5f579740c21a92a9c51df45713be",
-  "allowlistSHA256": "7607e98f123ece87a205aae560dae1f02b911ce093416972ec429ee66aaa334d",
+  "currentSHA256": "881d35f4f43e6682f6cfe14efe787a83075f6441f1a8490ff9119dad9db2f43c",
+  "allowlistSHA256": "66ebb4e66579ef514b2d16af0289acf74375fcfb3a129ac6c35838b178ab0786",
   "status": "PASS",
   "comparison": {
     "old": 13751,
-    "new": 13824,
-    "added": 73,
-    "removed": 0
+    "new": 13839,
+    "added": 96,
+    "removed": 8
   },
   "unexpectedRemovals": [],
   "staleAllowlistEntries": [],
@@ -33,6 +33,6 @@
     "--allow-removals-file=api-baseline/removals_6.0.1.txt"
   ],
   "comparisonExitCode": 0,
-  "removedDeclarationCount": 0,
-  "approvedRemovalCount": 0
+  "removedDeclarationCount": 8,
+  "approvedRemovalCount": 8
 }

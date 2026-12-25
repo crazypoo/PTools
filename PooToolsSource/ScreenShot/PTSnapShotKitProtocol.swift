@@ -101,6 +101,32 @@ public extension SnapshotKitProtocol {
     }
 }
 
+// English: A per-view generation prevents an older async capture from
+// restoring offsets or publishing pixels after a newer capture replaced it.
+// Español: Una generación por vista impide que una captura antigua restaure
+// offsets o publique píxeles después de ser reemplazada.
+// 中文：按视图记录 generation，防止旧截图在新截图开始后恢复 offset 或发布结果。
+@MainActor
+internal enum PTSnapshotOperationRegistry {
+    private static var generations: [ObjectIdentifier: UUID] = [:]
+
+    static func begin(for view: UIView) -> UUID {
+        let token = UUID()
+        generations[ObjectIdentifier(view)] = token
+        return token
+    }
+
+    static func isCurrent(_ token: UUID, for view: UIView) -> Bool {
+        generations[ObjectIdentifier(view)] == token
+    }
+
+    static func finish(_ token: UUID, for view: UIView) {
+        let identifier = ObjectIdentifier(view)
+        guard generations[identifier] == token else { return }
+        generations.removeValue(forKey: identifier)
+    }
+}
+
 // English: Keep validation and renderer setup in one MainActor-owned implementation.
 // Español: Mantén la validación y la configuración del renderizador en una implementación única del MainActor.
 // 中文：将校验和渲染器配置集中到一个由 MainActor 管理的实现中。

@@ -20,6 +20,21 @@ extension UIScrollView {
     }
 
     internal func pt_scrollFullSnapshot(configuration: SnapshotConfiguration) -> UIImage? {
+        let token = PTSnapshotOperationRegistry.begin(for: self)
+        let originalOffset = contentOffset
+        defer {
+            if PTSnapshotOperationRegistry.isCurrent(token, for: self) {
+                setContentOffset(originalOffset, animated: false)
+            }
+            PTSnapshotOperationRegistry.finish(token, for: self)
+        }
+        return pt_renderFullSnapshot(configuration: configuration, token: token)
+    }
+
+    private func pt_renderFullSnapshot(configuration: SnapshotConfiguration,
+                                       token: UUID) -> UIImage? {
+        guard PTSnapshotOperationRegistry.isCurrent(token, for: self),
+              !Task.isCancelled else { return nil }
         let contentWidth = max(contentSize.width, bounds.width)
         let contentHeight = max(contentSize.height, bounds.height)
         let totalSize = CGSize(width: contentWidth, height: contentHeight)
@@ -30,26 +45,30 @@ extension UIScrollView {
             return nil
         }
 
-        let originalOffset = contentOffset
         let format = UIGraphicsImageRendererFormat()
         format.scale = scale
         format.opaque = configuration.isOpaque
         let renderer = UIGraphicsImageRenderer(size: renderSize, format: format)
 
-        defer {
-            setContentOffset(originalOffset, animated: false)
-        }
-
-        return renderer.image { context in
+        var aborted = false
+        let image = renderer.image { context in
             if configuration.isOpaque {
                 (backgroundColor ?? UIColor.systemBackground).setFill()
                 context.fill(CGRect(origin: .zero, size: renderSize))
             }
 
-            let pageWidth = max(bounds.width, 1)
-            let pageHeight = max(bounds.height, 1)
-            let horizontalPages = max(Int(ceil(contentWidth / pageWidth)), 1)
-            let verticalPages = max(Int(ceil(contentHeight / pageHeight)), 1)
+            let pageWidth = bounds.width
+            let pageHeight = bounds.height
+            let horizontalPageValue = ceil(contentWidth / pageWidth)
+            let verticalPageValue = ceil(contentHeight / pageHeight)
+            guard horizontalPageValue.isFinite, verticalPageValue.isFinite,
+                  horizontalPageValue >= 1, verticalPageValue >= 1,
+                  horizontalPageValue <= 4_096, verticalPageValue <= 4_096 else {
+                aborted = true
+                return
+            }
+            let horizontalPages = Int(horizontalPageValue)
+            let verticalPages = Int(verticalPageValue)
 
             // English: Render each viewport into its final position without changing the view hierarchy.
             // Español: Renderiza cada ventana en su posición final sin cambiar la jerarquía de vistas.
@@ -57,7 +76,11 @@ extension UIScrollView {
             UIView.performWithoutAnimation {
                 for row in 0..<verticalPages {
                     for column in 0..<horizontalPages {
-                        guard !Task.isCancelled else { return }
+                        guard !Task.isCancelled,
+                              PTSnapshotOperationRegistry.isCurrent(token, for: self) else {
+                            aborted = true
+                            return
+                        }
 
                         let origin = CGPoint(x: CGFloat(column) * pageWidth,
                                              y: CGFloat(row) * pageHeight)
@@ -81,13 +104,24 @@ extension UIScrollView {
                 }
             }
         }
+        return aborted ? nil : image
     }
 
     internal func pt_scrollAsyncSnapshot(configuration: SnapshotConfiguration) async -> UIImage? {
-        guard !Task.isCancelled else { return nil }
+        let token = PTSnapshotOperationRegistry.begin(for: self)
+        let originalOffset = contentOffset
+        defer {
+            if PTSnapshotOperationRegistry.isCurrent(token, for: self) {
+                setContentOffset(originalOffset, animated: false)
+            }
+            PTSnapshotOperationRegistry.finish(token, for: self)
+        }
+        guard !Task.isCancelled,
+              PTSnapshotOperationRegistry.isCurrent(token, for: self) else { return nil }
         await Task.yield()
-        guard !Task.isCancelled else { return nil }
-        return pt_scrollFullSnapshot(configuration: configuration)
+        guard !Task.isCancelled,
+              PTSnapshotOperationRegistry.isCurrent(token, for: self) else { return nil }
+        return pt_renderFullSnapshot(configuration: configuration, token: token)
     }
 
     // MARK: - Compatibility entry points / Entradas de compatibilidad / 兼容入口

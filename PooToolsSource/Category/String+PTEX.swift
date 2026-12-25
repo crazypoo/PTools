@@ -22,6 +22,23 @@ import CoreLocation
 
 extension String:PTProtocolCompatible {}
 
+private func ptIsCJKCharacter(_ character: Character) -> Bool {
+    character.unicodeScalars.contains { scalar in
+        switch scalar.value {
+        case 0x2E80...0x9FFF, 0xF900...0xFAFF, 0x20000...0x2FA1F:
+            return true
+        default:
+            return false
+        }
+    }
+}
+
+private func ptWeightedCharacterCount(_ value: String) -> Int {
+    value.reduce(into: 0) { result, character in
+        result += ptIsCJKCharacter(character) ? 2 : 1
+    }
+}
+
 public extension String {
     #if canImport(UIKit)
     /// English: Copies the string to the system pasteboard on the main actor.
@@ -613,17 +630,7 @@ public extension String {
     /// 计算字符个数（英文 = 1，数字 = 1，汉语 = 2）
     /// - Returns: 返回字符的个数
     func countOfChars() -> Int {
-        reduce(into: 0) { result, character in
-            let isCJK = character.unicodeScalars.contains { scalar in
-                switch scalar.value {
-                case 0x2E80...0x9FFF, 0xF900...0xFAFF, 0x20000...0x2FA1F:
-                    return true
-                default:
-                    return false
-                }
-            }
-            result += isCJK ? 2 : 1
-        }
+        ptWeightedCharacterCount(self)
     }
     
     //MARK: 根据字符个数返回从指定位置向后截取的字符串（英文 = 1，数字 = 1，汉语 = 2）
@@ -883,6 +890,44 @@ public extension String {
         return self
     }
 
+    /// Privacy-facing phone redaction. Invalid configuration never returns the
+    /// original value, unlike the historical UI helper `hidePhone`.
+    func privacyRedactedPhone(combine: String = "*",
+                              digitsBefore: Int = 2,
+                              digitsAfter: Int = 2) -> String {
+        let marker = "[REDACTED]"
+        guard !isEmpty, !combine.isEmpty, combine.count <= 8,
+              digitsBefore >= 0, digitsAfter >= 0,
+              digitsBefore <= count, digitsAfter <= count,
+              digitsBefore <= count - digitsAfter,
+              count > digitsBefore + digitsAfter else {
+            return marker
+        }
+        let hiddenCount = count - digitsBefore - digitsAfter
+        guard hiddenCount > 0, hiddenCount <= 64 else { return marker }
+        return String(prefix(digitsBefore))
+            + String(repeating: combine, count: hiddenCount)
+            + (digitsAfter == 0 ? "" : String(suffix(digitsAfter)))
+    }
+
+    /// Privacy-facing email redaction. Malformed email input is fail-closed.
+    func privacyRedactedEmail(combine: String = "*",
+                              digitsBefore: Int = 1,
+                              digitsAfter: Int = 1) -> String {
+        let marker = "[REDACTED]"
+        let parts = split(separator: "@", omittingEmptySubsequences: false)
+        guard parts.count == 2,
+              !parts[0].isEmpty,
+              !parts[1].isEmpty else {
+            return marker
+        }
+        let local = String(parts[0])
+        let redactedLocal = local.privacyRedactedPhone(combine: combine,
+                                                       digitsBefore: digitsBefore,
+                                                       digitsAfter: digitsAfter)
+        return redactedLocal == marker ? marker : redactedLocal + "@" + parts[1]
+    }
+
     //MARK: 判断一个Class是否存在
     ///判断一个Class是否存在
     func checkClass() -> Bool {
@@ -908,7 +953,9 @@ public extension String {
         let lineHeight = UIView.sizeFor(string: "A", font: font,lineSpacing: lineSpacing, width: labelShowWidth).height
         let totalHeight = UIView.sizeFor(string: self, font: font,lineSpacing: lineSpacing, width: labelShowWidth).height
         guard lineHeight.isFinite, lineHeight > 0, totalHeight.isFinite, totalHeight >= 0 else { return 0 }
-        return max(0, Int((totalHeight / lineHeight).rounded(.up)))
+        let rawLineCount = (totalHeight / lineHeight).rounded(.up)
+        guard rawLineCount.isFinite, rawLineCount <= CGFloat(Int.max) else { return 0 }
+        return max(0, Int(rawLineCount))
     }
     
     @MainActor func truncatedText(maxLineNumber:Int,
@@ -1171,10 +1218,26 @@ fileprivate extension PTUtils {
     class func createNoneInterpolatedUIImage(ciImage:CIImage,
                                              size:CGFloat) -> UIImage? {
         let extent = ciImage.extent.integral
-        let scale = size / max(extent.width, extent.height)
+        let maximumPixelCount: CGFloat = 16_777_216
+        let maximumDimension: CGFloat = 16_384
+        guard size.isFinite, size > 0,
+              extent.width.isFinite, extent.height.isFinite,
+              extent.width > 0, extent.height > 0 else { return nil }
 
-        let width = Int(extent.width * scale)
-        let height = Int(extent.height * scale)
+        let extentArea = extent.width * extent.height
+        guard extentArea.isFinite, extentArea > 0 else { return nil }
+        let requestedScale = size / max(extent.width, extent.height)
+        let budgetScale = sqrt(maximumPixelCount / extentArea)
+        let scale = min(requestedScale, budgetScale)
+        guard scale.isFinite, scale > 0 else { return nil }
+
+        let widthValue = min(maximumDimension, ceil(extent.width * scale))
+        let heightValue = min(maximumDimension, ceil(extent.height * scale))
+        guard widthValue.isFinite, heightValue.isFinite,
+              widthValue >= 1, heightValue >= 1,
+              widthValue * heightValue <= maximumPixelCount else { return nil }
+        let width = Int(widthValue)
+        let height = Int(heightValue)
 
         let context = CIContext()
         let colorSpace = CGColorSpaceCreateDeviceGray()
@@ -1841,9 +1904,7 @@ public extension PTPOP where Base: ExpressibleByStringLiteral {
     ///计算字符个数（英文 = 1，数字 = 1，汉语 = 2）
     /// - Returns: 返回字符的个数
     func countOfChars() -> Int {
-        ptStringValue.unicodeScalars.reduce(into: 0) { result, scalar in
-            result += scalar.value >= 0x4E00 ? 2 : 1
-        }
+        ptWeightedCharacterCount(ptStringValue)
     }
 
     //MARK: 将金额字符串转化为带逗号的金额 按照千分位划分，如  "1234567" => 1,234,567   1234567.56 => 1,234,567.56

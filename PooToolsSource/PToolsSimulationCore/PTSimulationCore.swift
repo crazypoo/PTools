@@ -64,7 +64,16 @@ public actor PTSimulationClock {
         if duration <= .zero { return }
         let deadline = current + duration
         if mode == .instant { current = deadline; return }
+        if mode == .accelerated {
+            let seconds = duration.ptSeconds
+            let wallSeconds = seconds / acceleration
+            guard wallSeconds.isFinite else { throw CancellationError() }
+            try await Task.sleep(for: .seconds(max(0, wallSeconds)))
+            current = max(current, deadline)
+            return
+        }
         let id = UUID()
+        try Task.checkCancellation()
         try await withTaskCancellationHandler(operation: {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
                 waiters[id] = (deadline, continuation)
@@ -76,6 +85,12 @@ public actor PTSimulationClock {
 
     private func cancelWaiter(_ id: UUID) {
         waiters.removeValue(forKey: id)?.continuation.resume(throwing: CancellationError())
+    }
+}
+
+extension Duration {
+    var ptSeconds: Double {
+        Double(components.seconds) + Double(components.attoseconds) / 1_000_000_000_000_000_000
     }
 }
 

@@ -1,0 +1,127 @@
+{
+  "schema": "PT601-V4-Phase-F-Governance/1",
+  "release": "6.0.1",
+  "scope": "067-083",
+  "staticScan": {
+    "continuationOwnerFiles": 3,
+    "uncheckedSendableOwnerFiles": 9,
+    "policy": "Every escape is classified by owner and invariant; no blanket MainActor or blanket unchecked Sendable was added.",
+    "runtimeEvidence": "PENDING_JAX",
+    "consumerBuildEvidence": "PENDING_JAX",
+    "archiveEvidence": "PENDING_JAX",
+    "deviceEvidence": "PENDING_JAX"
+  },
+  "ownerRegistry": [
+    {
+      "owner": "PhotoPicker",
+      "sources": [
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibAlbumListViewController.swift"
+      ],
+      "invariant": "One PhotoKit request state finishes once; cancel and picker close release the request before late callbacks can mutate UI.",
+      "terminalPaths": ["success", "error", "cancel", "picker-close"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "C7Collector",
+      "sources": [
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+        "PooToolsSource/C7Collector/C7Collector.swift",
+        "PooToolsSource/C7Collector/PTC7VideoExportService.swift"
+      ],
+      "invariant": "Capture generation invalidates late frames; pixel and compositor boxes are scoped to the AVFoundation boundary.",
+      "terminalPaths": ["stop", "deinit", "permission-denied", "interruption", "late-frame"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "Bluetooth",
+      "sources": ["PooToolsSource/PToolsBluetooth/PTBluetooth.swift"],
+      "invariant": "A pending operation owns its continuation until success, timeout, cancellation, disconnect, or system failure; stale callbacks are fenced by token/link state.",
+      "terminalPaths": ["success", "timeout", "cancel", "disconnect", "powered-off"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "NFC",
+      "sources": ["PooToolsSource/NFC/PTNFCToolKit.swift"],
+      "invariant": "The MainActor session owner invalidates and clears callbacks before replacement; only immutable payload snapshots cross the delegate boundary.",
+      "terminalPaths": ["success", "error", "invalidate", "late-delegate"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "Motion",
+      "sources": [
+        "PooToolsSource/Motion/PTDeviceMotionSession.swift",
+        "PooToolsSource/Motion/PTMotion.swift"
+      ],
+      "invariant": "Sensor managers and observers have one owner; stop, background transition, cancellation, and deallocation stop updates and finish the stream.",
+      "terminalPaths": ["stop", "background", "no-samples", "cancel", "deinit"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "QRCodeScan",
+      "sources": ["PooToolsSource/QRCodeScan/PTScanQRController.swift"],
+      "invariant": "Scan generation and pending result task are cancelled on disappearance and replacement; UIKit rendering remains MainActor-owned.",
+      "terminalPaths": ["result", "cancel", "view-disappear", "permission-denied"],
+      "status": "CODE_DONE"
+    },
+    {
+      "owner": "Audio",
+      "sources": ["PooToolsSource/PToolsAudio/PTAudio.swift"],
+      "invariant": "Recorder/player session tasks are cancelled and audio resources stop on deinit, explicit stop, and interruption; permission completion is bridged exactly once.",
+      "terminalPaths": ["finish", "stop", "interruption", "permission-denied", "deinit"],
+      "status": "CODE_DONE"
+    }
+  ],
+  "dependencyGraph": {
+    "manifestSource": "Package.swift",
+    "canonicalPermissionOwner": "PToolsPermissionCore",
+    "optionalRoots": ["PhoneNumberKit", "IQKeyboardManager"],
+    "policy": "Use live dump-package/import ownership before changing an edge; no dependency or alias policy change is authorized by this audit.",
+    "status": "NO_CHANGE_VERIFIED",
+    "liveConsumerBuild": "PENDING_JAX"
+  },
+  "permissionGraph": {
+    "swiftPMOwner": "PToolsPermissionCore",
+    "umbrellaCompatibility": "PooToolsSource/PermissionCore/PTPermission.swift",
+    "fallbackPolicy": "Retain only for direct-source hosts that do not provide the standalone module; SwiftPM ptools and permission products select the canonical branch.",
+    "layerExports": [
+      "PooToolsSource/Core/PTLayerExports.swift",
+      "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift",
+      "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift"
+    ],
+    "status": "NO_CHANGE_VERIFIED"
+  },
+  "strictConcurrency": {
+    "swiftTools": "6.0",
+    "languageMode": "v6",
+    "unsafeSendablePolicy": "classified-by-boundary-and-owner",
+    "actorPolicy": "UI stays MainActor-owned; pure core stays value/lock based without blanket actor isolation",
+    "status": "CODE_DONE"
+  },
+  "legacyCompatibility": {
+    "activePolicy": "Canonical 6.0.1 APIs only",
+    "historicalSources": ["docs/archive", "docs/migration", "Data/pt601-v1-status.json"],
+    "rule": "Delete only superseded active entry points; retain migration, persisted-schema, platform-bridge, and historical release evidence.",
+    "status": "NO_CHANGE_VERIFIED"
+  },
+  "performanceBaseline": {
+    "status": "PENDING_JAX",
+    "scenarios": [
+      "NavigationBar cold start and repeated layout",
+      "TabBar drag selection and relayout",
+      "UIImage decode/downsample peak memory",
+      "Inspector/debug instrumentation opt-in startup cost"
+    ],
+    "rule": "No FPS, latency, memory, or binary-size improvement is claimed without before/after measurements and a rollback route."
+  },
+  "releaseGate": {
+    "version": "6.0.1",
+    "sourceStaticGate": "CODE_DONE",
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX",
+    "tag": "JAX_DECIDES"
+  }
+}

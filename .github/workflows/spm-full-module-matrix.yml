@@ -12,12 +12,15 @@ on:
       - PooToolsSource/**
       - Scripts/CI/**
       - Tests/SPMConsumerFixtures/**
+      - .github/workflows/spm-full-module-matrix.yml
 
 jobs:
   inventory:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Prepare SwiftPM inventory
         run: bash Scripts/CI/run_spm_onepass_audit.sh --inventory-only
       - uses: actions/upload-artifact@v4
@@ -33,6 +36,8 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: ptools-spm-inventory

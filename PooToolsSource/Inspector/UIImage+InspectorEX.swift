@@ -142,7 +142,7 @@ extension UIImage {
 
 extension UIImage {
     @MainActor static func icon(_ name: String) -> UIImage? {
-        Bundle.podBundleImage(bundleName: CorePodBundleName, imageName: name)
+    PTResourceResolver.image(named: name)
     }
 }
 

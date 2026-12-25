@@ -23,7 +23,7 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
     private var pauseRequested = false
     private var resumedFromData = false
     private var didFallbackFromResumeData = false
-    private let progressHandler: @Sendable (Int64, Int64, Int64) -> Void
+    private var progressHandler: @Sendable (Int64, Int64, Int64) -> Void
 
     init(request: PTTransferRequest,
          resumeData: Data? = nil,
@@ -63,6 +63,10 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
         nextTask.resume()
     }
 
+    func setProgressHandler(_ handler: @escaping @Sendable (Int64, Int64, Int64) -> Void) {
+        withStateLock { progressHandler = handler }
+    }
+
     func value() async throws -> URL {
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
@@ -94,6 +98,7 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
                 let pending = self?.withStateLock { () -> CheckedContinuation<Data?, Never>? in
                     self?.resumeData = data
                     self?.isPausing = false
+                    self?.task = nil
                     let pending = self?.pauseContinuation
                     self?.pauseContinuation = nil
                     return pending
@@ -133,23 +138,36 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
                     didWriteData bytesWritten: Int64,
                     totalBytesWritten: Int64,
                     totalBytesExpectedToWrite: Int64) {
-        progressHandler(bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
+        guard isCurrentTask(downloadTask) else { return }
+        let handler = withStateLock { progressHandler }
+        handler(bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
     }
 
     func urlSession(_ session: URLSession,
                     downloadTask: URLSessionDownloadTask,
                     didFinishDownloadingTo location: URL) {
+        guard isCurrentTask(downloadTask) else { return }
         let destination = request.destination
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("ptools-\(request.id.rawValue.uuidString)")
+        let staging = destination.deletingLastPathComponent()
+            .appendingPathComponent(".\(destination.lastPathComponent).\(UUID().uuidString).download")
         do {
             let parent = destination.deletingLastPathComponent()
             try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+            try FileManager.default.moveItem(at: location, to: staging)
+            let reader = try FileHandle(forReadingFrom: staging)
+            try reader.close()
             if FileManager.default.fileExists(atPath: destination.path) {
-                try FileManager.default.removeItem(at: destination)
+                _ = try FileManager.default.replaceItemAt(destination,
+                                                           withItemAt: staging,
+                                                           backupItemName: nil,
+                                                           options: .usingNewMetadataOnly)
+            } else {
+                try FileManager.default.moveItem(at: staging, to: destination)
             }
-            try FileManager.default.moveItem(at: location, to: destination)
             finish(.success(destination))
         } catch {
+            try? FileManager.default.removeItem(at: staging)
             finish(.failure(error))
         }
     }
@@ -157,6 +175,7 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
     func urlSession(_ session: URLSession,
                     task: URLSessionTask,
                     didCompleteWithError error: Error?) {
+        guard isCurrentTask(task) else { return }
         if let error {
             if shouldFallbackFromResumeData(error) {
                 withStateLock {
@@ -198,6 +217,10 @@ final class PTTransferDownloadController: NSObject, URLSessionDownloadDelegate, 
         let pendingResumeData = values.2
         pauseContinuation?.resume(returning: pendingResumeData)
         continuation?.resume(with: result)
+    }
+
+    private func isCurrentTask(_ candidate: URLSessionTask) -> Bool {
+        withStateLock { task === candidate }
     }
 
     private func withStateLock<Value>(_ body: () -> Value) -> Value {

@@ -120,24 +120,10 @@ public enum PTLocale: String, CaseIterable, Sendable {
     }
 }
 
-private final class PTLanguageBundleToken: NSObject {}
-
 // MARK: - 2. 本地化解析器
 private enum PTLocalizationResolver {
     static let coreBundle: Bundle = {
-#if SWIFT_PACKAGE
-        return Bundle.module
-#else
-        let frameworkBundle = Bundle(for: PTLanguageBundleToken.self)
-        let candidateBundles = [frameworkBundle, Bundle.main]
-        for bundle in candidateBundles {
-            if let resourceURL = bundle.url(forResource: CorePodBundleName, withExtension: "bundle"),
-               let resourceBundle = Bundle(url: resourceURL) {
-                return resourceBundle
-            }
-        }
-        return frameworkBundle
-#endif
+        PTResourceResolver.bundle
     }()
 
     static let coreLanguageBundles: [String: Bundle] = {

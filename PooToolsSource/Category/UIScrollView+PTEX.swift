@@ -8,6 +8,81 @@
 
 import UIKit
 
+// Keep the legacy PTools namespace API independent from the optional
+// PooToolsSmartScreenshot target. The latter depends on `ptools`, so the core
+// target cannot call its internal snapshot helpers without creating a target
+// boundary violation.
+@MainActor
+private func pt_makeLegacyScrollSnapshot(_ scrollView: UIScrollView) -> UIImage? {
+    let pageWidth = scrollView.bounds.width
+    let pageHeight = scrollView.bounds.height
+    let contentSize = CGSize(
+        width: max(scrollView.contentSize.width, pageWidth),
+        height: max(scrollView.contentSize.height, pageHeight)
+    )
+
+    guard pageWidth.isFinite, pageHeight.isFinite,
+          pageWidth > 0, pageHeight > 0,
+          contentSize.width.isFinite, contentSize.height.isFinite,
+          contentSize.width > 0, contentSize.height > 0 else {
+        return nil
+    }
+
+    let scale = max(scrollView.window?.screen.scale ?? UIScreen.main.scale, 1)
+    let pixelCount = contentSize.width * scale * contentSize.height * scale
+    guard scale.isFinite, pixelCount.isFinite, pixelCount <= 20_000_000 else {
+        return nil
+    }
+
+    let columnValue = ceil(contentSize.width / pageWidth)
+    let rowValue = ceil(contentSize.height / pageHeight)
+    guard columnValue.isFinite, rowValue.isFinite,
+          columnValue >= 1, rowValue >= 1,
+          columnValue <= 4_096, rowValue <= 4_096 else {
+        return nil
+    }
+
+    let columnCount = max(1, Int(columnValue))
+    let rowCount = max(1, Int(rowValue))
+    let originalOffset = scrollView.contentOffset
+    defer {
+        scrollView.setContentOffset(originalOffset, animated: false)
+    }
+
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = scale
+    format.opaque = scrollView.isOpaque
+    let renderer = UIGraphicsImageRenderer(size: contentSize, format: format)
+
+    return renderer.image { context in
+        UIView.performWithoutAnimation {
+            for row in 0..<rowCount {
+                for column in 0..<columnCount {
+                    let origin = CGPoint(
+                        x: CGFloat(column) * pageWidth,
+                        y: CGFloat(row) * pageHeight
+                    )
+                    let tileSize = CGSize(
+                        width: min(pageWidth, contentSize.width - origin.x),
+                        height: min(pageHeight, contentSize.height - origin.y)
+                    )
+                    guard tileSize.width > 0, tileSize.height > 0 else { continue }
+
+                    scrollView.setContentOffset(origin, animated: false)
+                    scrollView.layoutIfNeeded()
+
+                    context.cgContext.saveGState()
+                    context.cgContext.translateBy(x: origin.x, y: origin.y)
+                    context.cgContext.addRect(CGRect(origin: .zero, size: tileSize))
+                    context.cgContext.clip()
+                    scrollView.drawHierarchy(in: scrollView.bounds, afterScreenUpdates: true)
+                    context.cgContext.restoreGState()
+                }
+            }
+        }
+    }
+}
+
 public extension PTPOP where Base : UIScrollView {
     
     @MainActor var visibleRect: CGRect {
@@ -49,101 +124,19 @@ public extension PTPOP where Base : UIScrollView {
         base.setContentOffset(point, animated: animated)
     }
     
-    //MARK: 根据偏移量和页数绘制
-    ///根据偏移量和页数绘制
-    /// 此方法为绘图，根据偏移量和页数可能会递归调用insideraw
-    @MainActor private func snapShotContentScrollPage(index: Int,
-                                           maxIndex: Int,
-                                           callback: @escaping PTActionTask) {
-        let viewportHeight = base.bounds.height
-        let contentHeight = max(base.contentSize.height, viewportHeight)
-        let requestedOffset = CGFloat(index) * viewportHeight
-        let maximumOffset = max(0, contentHeight - viewportHeight)
-        let offsetY = min(requestedOffset, maximumOffset)
-        base.setContentOffset(CGPoint(x: base.contentOffset.x, y: offsetY), animated: false)
-        let splitFrame = CGRect(x: 0,
-                                y: offsetY,
-                                width: base.bounds.size.width,
-                                height: viewportHeight)
-        PTGCDManager.shared.delayOnMain(time: 0.3) {
-            base.drawHierarchy(in: splitFrame, afterScreenUpdates: true)
-            if index < maxIndex {
-                snapShotContentScrollPage(index: index + 1, maxIndex: maxIndex, callback: callback)
-            } else {
-                callback()
-            }
-        }
-    }
-    
     /// 获取 ScrollView 长截图
     /// - Parameter completionHandler: 截图完成后的回调，返回生成的 UIImage
     @MainActor
     func snapShotContentScroll(_ completionHandler: @escaping @MainActor @Sendable (_ screenShotImage: UIImage?) -> Void) {
-        
-        // 1. 安全解包：防止 snapshotView 为 nil 时引发强制解包崩溃
-        guard let snapShotView = base.snapshotView(afterScreenUpdates: true) else {
-            completionHandler(nil)
-            return
-        }
-        
-        // 2. 设置假封面的 frame 并添加到父视图
-        snapShotView.frame = CGRect(
-            x: base.frame.origin.x,
-            y: base.frame.origin.y,
-            width: snapShotView.frame.size.width,
-            height: snapShotView.frame.size.height
-        )
-        base.superview?.addSubview(snapShotView)
-        
-        /// 记录初始的原点偏移
-        let originOffset = base.contentOffset
-        
-        // 3. Validate dimensions before allocating a full-content bitmap.
-        let contentWidth = base.contentSize.width
-        let contentHeight = base.contentSize.height
-        let viewportHeight = base.bounds.height
-        guard contentWidth.isFinite, contentHeight.isFinite,
-              contentWidth > 0, contentHeight > 0,
-              viewportHeight.isFinite, viewportHeight > 0 else {
-            snapShotView.removeFromSuperview()
-            completionHandler(nil)
-            return
-        }
-
-        let displayScale = max(base.window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
-        let pixelCount = contentWidth * displayScale * contentHeight * displayScale
-        let maximumPixelCount: CGFloat = 20_000_000
-        guard displayScale.isFinite, pixelCount.isFinite, pixelCount <= maximumPixelCount else {
-            snapShotView.removeFromSuperview()
-            completionHandler(nil)
-            return
-        }
-
-        // 4. The last page is pageCount - 1. The old maxIndex=page rendered an
-        // extra blank page and could also recurse without a practical bound.
-        let rawPageCount = ceil(contentHeight / viewportHeight)
-        guard rawPageCount.isFinite, rawPageCount >= 1, rawPageCount <= 4_096 else {
-            snapShotView.removeFromSuperview()
-            completionHandler(nil)
-            return
-        }
-        let pageCount = max(1, Int(rawPageCount))
-        let lastPageIndex = pageCount - 1
-        
-        /// 打开位图上下文，大小为 ScrollView 的真实内容大小
-        UIGraphicsBeginImageContextWithOptions(base.contentSize, false, displayScale)
-        
-        /// 执行可能包含异步等待的递归绘图方法
-        snapShotContentScrollPage(index: 0, maxIndex: lastPageIndex) {
-            PTGCDManager.shared.runOnMain {
-                // 5. The page callback already runs on the main actor. Finish the
-                // bitmap exactly once and always restore the scroll view.
-                let screenShotImage = UIGraphicsGetImageFromCurrentImageContext()
-                UIGraphicsEndImageContext()
-                base.setContentOffset(originOffset, animated: false)
-                snapShotView.removeFromSuperview()
-                completionHandler(screenShotImage)
+        // Keep this compatibility API inside the core target. The optional
+        // SmartScreenshot target cannot be referenced from `ptools` because it
+        // depends on `ptools` itself.
+        Task { @MainActor [weak base] in
+            guard let base else {
+                completionHandler(nil)
+                return
             }
+            completionHandler(pt_makeLegacyScrollSnapshot(base))
         }
     }
 
