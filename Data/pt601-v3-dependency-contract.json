@@ -1,0 +1,58 @@
+{
+  "aliasOwnership": {
+    "PooToolsVideoCache": [
+      "ptools"
+    ]
+  },
+  "demoRemoteImports": [
+    "Alamofire",
+    "CryptoSwift",
+    "IQKeyboardToolbarManager",
+    "SnapKit"
+  ],
+  "demoRemoteProducts": [
+    "Alamofire",
+    "CryptoSwift",
+    "IQKeyboardToolbarManager",
+    "SnapKit"
+  ],
+  "demoSource": "PooTools.xcodeproj + PooTools/**/*.swift",
+  "directEdgeCounts": {
+    "SnapKit": 44,
+    "ptools": 74
+  },
+  "manifestSource": "Package.swift via swift package dump-package",
+  "optionalRootDependencies": {
+    "IQKeyboardManager": {
+      "forcedTargetEdges": 0,
+      "policy": "HOST_OPTIONAL",
+      "rootDeclared": true
+    },
+    "PhoneNumberKit": {
+      "forcedTargetEdges": 0,
+      "policy": "HOST_OPTIONAL",
+      "rootDeclared": true
+    }
+  },
+  "plan": "PT601-V3-027..030",
+  "resolutionSource": "Package.resolved",
+  "resolvedRootIdentities": [
+    "iqkeyboardmanager",
+    "phonenumberkit",
+    "snapkit"
+  ],
+  "schemaVersion": 1,
+  "snapKitPolicy": {
+    "constraintLayoutDirectDependencies": [],
+    "ptoolsDirectEdge": true,
+    "rootDeclared": true
+  },
+  "targetClosureCounts": {
+    "PToolsConstraintLayout": 0,
+    "PooToolsImageEditor": 23,
+    "PooToolsPhotoPicker": 16,
+    "ptools": 11
+  },
+  "targetCount": 212,
+  "targetCycles": []
+}

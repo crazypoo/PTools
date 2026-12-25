@@ -54,4 +54,14 @@ class CurrentReportComparisonTest < Minitest::Test
       assert_includes stdout + stderr, "unexpected generated report: new.md"
     end
   end
+
+  def test_material_reports_are_classified_without_classifying_provenance
+    with_reports do |left, right|
+      File.write(File.join(left, "public_api.json"), JSON.generate({"declarations" => [1]}))
+      File.write(File.join(right, "public_api.json"), JSON.generate({"declarations" => [2]}))
+      stdout, stderr, status = compare(left, right)
+      refute status.success?
+      assert_includes stdout + stderr, "changed report [API]: public_api.json"
+    end
+  end
 end

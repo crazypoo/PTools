@@ -50,6 +50,13 @@ public class PTImageEditorConfig: NSObject {
     /// The maximum number of frames for GIF images. To avoid crashes due to memory spikes caused by loading GIF images with too many frames, it is recommended that this value is not too large. Defaults to 50.
     public var maxFrameCountForGIF = 50
 
+    // English: Export the editor's GIF limit as a value for the lower-level decoder.
+    // Español: Expone el límite GIF del editor como un valor para el decodificador de bajo nivel.
+    // 中文：将编辑器的 GIF 限制显式导出为底层解码器使用的值。
+    public var gifDecodeConfiguration: PTGIFDecodeConfiguration {
+        PTGIFDecodeConfiguration(maxFrameCount: maxFrameCountForGIF)
+    }
+
     //MARK: Text Sticker
     /// The default text sticker color. If this color not in textStickerTextColors, will pick the first color in textStickerTextColors as the default.
     public var textStickerDefaultTextColor = UIColor.white

@@ -524,8 +524,22 @@ private actor PTHTTPConnection {
         case .file(let file): bodyLength = file.length
         case .stream, .sse: bodyLength = nil
         }
-        if let bodyLength, !headers.contains("Content-Length") { headers = headers.setting(String(bodyLength), for: "Content-Length") }
-        if bodyLength == nil && !headers.contains("Transfer-Encoding") { headers = headers.setting("chunked", for: "Transfer-Encoding") }
+
+        let statusForbidsBody = response.status.rawValue == 204 || response.status.rawValue == 304
+        if statusForbidsBody {
+            // RFC 9110 forbids a message body, Content-Length, and framing for
+            // 204/304 responses. The writer, not individual handlers, owns this.
+            headers = headers.removing("Content-Length").removing("Transfer-Encoding")
+        } else if let bodyLength {
+            // A known-length body always wins over handler-supplied framing.
+            headers = headers.removing("Transfer-Encoding")
+                .setting(String(bodyLength), for: "Content-Length")
+        } else {
+            // Streams are emitted as HTTP/1.1 chunks and must not retain a
+            // stale Content-Length from a middleware or a reused response.
+            headers = headers.removing("Content-Length")
+                .setting("chunked", for: "Transfer-Encoding")
+        }
         if !keepAlive { headers = headers.setting("close", for: "Connection") }
         if !headers.contains("Date") { headers = headers.setting(Self.httpDate(Date()), for: "Date") }
         if !headers.contains("Server") { headers = headers.setting("PToolsHTTPServer", for: "Server") }
@@ -533,7 +547,7 @@ private actor PTHTTPConnection {
         let headerData = Data((statusLine + headers.serialized() + "\r\n").utf8)
         try await transport.send(headerData)
         sentBytes += UInt64(headerData.count)
-        guard !headOnly else { return }
+        guard !headOnly, !statusForbidsBody else { return }
         switch response.body {
         case .empty: break
         case .data(let data): try await sendData(data)
@@ -783,20 +797,71 @@ public struct PTHTTPMultipartPart: Sendable, Equatable {
 }
 
 public enum PTHTTPMultipartParser {
-    public static func parse(_ body: PTHTTPRequestBody, boundary: String, maximumParts: Int = 100) -> [PTHTTPMultipartPart] {
-        guard case .data(let data) = body, !boundary.isEmpty, let text = String(data: data, encoding: .isoLatin1) else { return [] }
-        let marker = "--\(boundary)"
-        let sections = text.components(separatedBy: marker).dropFirst().dropLast()
-        return sections.prefix(maximumParts).compactMap { section -> PTHTTPMultipartPart? in
-            let normalized = section.trimmingCharacters(in: CharacterSet(charactersIn: "\r\n-"))
-            guard let separator = normalized.range(of: "\r\n\r\n") else { return nil }
-            let headerText = String(normalized[..<separator.lowerBound])
-            let bodyText = String(normalized[separator.upperBound...])
-            let headerValues = headerText.split(separator: "\r\n").compactMap { line -> (String, String)? in
-                let parts = line.split(separator: ":", maxSplits: 1).map(String.init)
-                return parts.count == 2 ? (parts[0], parts[1].trimmingCharacters(in: .whitespaces)) : nil
+    public static func parse(_ body: PTHTTPRequestBody,
+                             boundary: String,
+                             maximumParts: Int = 100,
+                             maximumPartBytes: Int = 10 * 1024 * 1024) -> [PTHTTPMultipartPart] {
+        guard case .data(let data) = body,
+              !data.isEmpty,
+              !boundary.isEmpty,
+              maximumParts > 0,
+              maximumPartBytes >= 0,
+              boundary.unicodeScalars.allSatisfy({ $0.value < 128 }) else { return [] }
+
+        let delimiter = Data("--\(boundary)".utf8)
+        let headerSeparator = Data([13, 10, 13, 10])
+        guard data.count >= delimiter.count,
+              data.subdata(in: 0..<delimiter.count) == delimiter else { return [] }
+
+        var cursor = delimiter.count
+        if cursor + 2 <= data.count, data[cursor] == 45, data[cursor + 1] == 45 { return [] }
+        guard cursor + 2 <= data.count, data[cursor] == 13, data[cursor + 1] == 10 else { return [] }
+        cursor += 2
+
+        func nextBoundary(from start: Int) -> Range<Data.Index>? {
+            var searchStart = start
+            while searchStart < data.count,
+                  let range = data.range(of: delimiter, options: [], in: searchStart..<data.count) {
+                guard range.lowerBound >= 2,
+                      data[range.lowerBound - 2] == 13,
+                      data[range.lowerBound - 1] == 10 else {
+                    searchStart = range.upperBound
+                    continue
+                }
+                return range
             }
-            return PTHTTPMultipartPart(headers: PTHTTPHeaders(values: headerValues), body: bodyText.data(using: .isoLatin1) ?? Data())
+            return nil
         }
+
+        var parts: [PTHTTPMultipartPart] = []
+        while cursor < data.count, parts.count < maximumParts {
+            guard let separator = data.range(of: headerSeparator, options: [], in: cursor..<data.count),
+                  let boundaryRange = nextBoundary(from: separator.upperBound),
+                  boundaryRange.lowerBound >= separator.upperBound + 2 else { return [] }
+
+            let headerData = data.subdata(in: cursor..<separator.lowerBound)
+            guard let headerText = String(data: headerData, encoding: .utf8) else { return [] }
+            let headerValues = headerText.components(separatedBy: "\r\n").compactMap { line -> (String, String)? in
+                let pieces = line.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+                guard pieces.count == 2 else { return nil }
+                return (String(pieces[0]), String(pieces[1]).trimmingCharacters(in: .whitespaces))
+            }
+
+            let bodyStart = separator.upperBound
+            let bodyEnd = boundaryRange.lowerBound - 2
+            guard bodyEnd >= bodyStart,
+                  bodyEnd - bodyStart <= maximumPartBytes else { return [] }
+            parts.append(PTHTTPMultipartPart(headers: PTHTTPHeaders(values: headerValues),
+                                              body: data.subdata(in: bodyStart..<bodyEnd)))
+
+            cursor = boundaryRange.upperBound
+            if cursor + 2 <= data.count, data[cursor] == 45, data[cursor + 1] == 45 {
+                cursor += 2
+                break
+            }
+            guard cursor + 2 <= data.count, data[cursor] == 13, data[cursor + 1] == 10 else { return [] }
+            cursor += 2
+        }
+        return parts
     }
 }

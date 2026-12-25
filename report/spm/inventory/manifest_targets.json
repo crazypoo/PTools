@@ -7878,7 +7878,7 @@
         }
       }
     ],
-    "source_count": 339,
+    "source_count": 338,
     "sources": [
       "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
       "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -7987,6 +7987,7 @@
       "PooToolsSource/Base/PTListViewController.swift",
       "PooToolsSource/Base/PTNavBar.swift",
       "PooToolsSource/Base/PTNavigationBarManager+Components.swift",
+      "PooToolsSource/Base/PTNavigationBarManager+Metrics.swift",
       "PooToolsSource/Base/PTNavigationBarManager.swift",
       "PooToolsSource/Base/PTNavigationBarManagerSupport.swift",
       "PooToolsSource/Base/PTNavigationConfiguration.swift",
@@ -7994,9 +7995,7 @@
       "PooToolsSource/Base/PTNavigationTitleLayoutResolver.swift",
       "PooToolsSource/Base/PTNavigationTitleSizeResolver.swift",
       "PooToolsSource/Base/PTPlayerViewController.swift",
-      "PooToolsSource/Base/PTSnapKitEX.swift",
       "PooToolsSource/Base/PTTabBarDynamicBadgeStore.swift",
-      "PooToolsSource/Base/PTTabBarDynamicCore.swift",
       "PooToolsSource/Base/PTTabBarDynamicLifecycle.swift",
       "PooToolsSource/Base/PTTabBarDynamicMenuView.swift",
       "PooToolsSource/Base/PTTabBarDynamicPanDriver.swift",

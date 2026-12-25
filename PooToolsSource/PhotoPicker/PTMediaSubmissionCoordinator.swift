@@ -147,7 +147,10 @@ final class PTMediaSubmissionCoordinator {
                             return
                         }
                         guard !result.isDegraded else { return }
-                        let image = result.data.flatMap { UIImage.pt.animateGifImage(data: $0) }
+                        let image = result.data.flatMap {
+                            UIImage.pt.animateGifImage(data: $0,
+                                                      configuration: selectionOptions.gifDecodeConfiguration)
+                        }
                         state.finish?(image, image == nil ? asset : nil)
                     }
                 } else {

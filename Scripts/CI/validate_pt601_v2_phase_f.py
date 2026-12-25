@@ -121,8 +121,29 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
         fail("ledger protected 6.0.0 tag revision mismatch")
     if git("rev-parse", "6.0.0^{commit}") != PROTECTED_TAG_REVISION:
         fail("repository protected 6.0.0 tag revision changed")
-    if ledger.get("candidateRevision") != (git("rev-parse", "HEAD") or "working-tree"):
-        fail("ledger candidate revision is stale")
+    head_revision = git("rev-parse", "HEAD") or "working-tree"
+    parent_revision = ledger.get("precommitParentRevision")
+    if ledger.get("precommitInputDigest") != ledger.get("sourceInputsDigest"):
+        fail("precommit input digest does not match the canonical source digest")
+    if ledger.get("candidateRevisionKind") == "PRECOMMIT_PARENT":
+        if ledger.get("candidateRevision") != parent_revision or parent_revision != head_revision:
+            fail("precommit ledger must bind candidateRevision to the checked-out parent revision")
+        if ledger.get("postCommitRevision") is not None:
+            fail("precommit ledger unexpectedly contains a postcommit revision")
+    elif ledger.get("candidateRevisionKind") == "POSTCOMMIT_EXTERNALLY_VERIFIED":
+        postcommit = str(ledger.get("postCommitRevision") or "")
+        if ledger.get("candidateRevision") != postcommit or len(postcommit) != 40:
+            fail("postcommit ledger does not bind candidateRevision to the external SHA")
+        ancestor = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", str(parent_revision), postcommit],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,
+        )
+        if ancestor.returncode != 0:
+            fail("postcommit revision is not a descendant of the recorded precommit parent")
+    else:
+        fail("ledger candidateRevisionKind must be PRECOMMIT_PARENT or POSTCOMMIT_EXTERNALLY_VERIFIED")
     expected_worktree = "DIRTY" if git("status", "--short") else "CLEAN"
     if ledger.get("workingTree") != expected_worktree:
         fail(f"ledger workingTree={ledger.get('workingTree')!r} but repository is {expected_worktree}")
@@ -208,6 +229,9 @@ def check_provenance(ledger: dict[str, object]) -> None:
     for key in ("schemaVersion", "plan", "version", "baseRevision", "protectedTagRevision", "sourceInputsDigest"):
         ledger_key = "currentVersion" if key == "version" else key
         if provenance.get(key) != (ledger.get(ledger_key) if key == "version" else ledger.get(key)):
+            fail(f"provenance {key} disagrees with ledger")
+    for key in ("precommitParentRevision", "precommitInputDigest", "postCommitRevision", "candidateRevisionKind"):
+        if provenance.get(key) != ledger.get(key):
             fail(f"provenance {key} disagrees with ledger")
     if provenance.get("candidateRevision") != ledger.get("candidateRevision"):
         fail("provenance candidate revision disagrees with ledger")

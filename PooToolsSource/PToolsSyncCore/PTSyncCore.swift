@@ -191,6 +191,13 @@ public protocol PTSyncMutationStore: Sendable {
     func remove(_ id: UUID) async throws
 }
 
+/// Replaces a conflicted queue record as one storage operation. Implementations
+/// should keep the old record until the replacement is durable, so a failed
+/// conflict resolution cannot silently lose the local mutation.
+public protocol PTSyncAtomicMutationStore: PTSyncMutationStore {
+    func replace(_ id: UUID, with mutation: PTSyncMutation) async throws
+}
+
 /// Stores a pulled page as one durable unit when the backend supports a transaction.
 /// The default keeps source compatibility for older stores while still deduplicating
 /// the page at the engine boundary.

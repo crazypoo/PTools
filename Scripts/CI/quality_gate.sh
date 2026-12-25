@@ -187,7 +187,7 @@ run_named_gate() {
       '
       ;;
     concurrency)
-      run_gate CONCURRENCY env PTOOLS_STRICT_CONCURRENCY=1 bash Scripts/validate_xcode_source_warnings.sh
+      run_gate CONCURRENCY env PTOOLS_STRICT_CONCURRENCY=1 bash Scripts/validate_swiftpm_source_warnings.sh
       ;;
     governance)
       run_gate GOVERNANCE bash -c '
@@ -211,6 +211,16 @@ run_named_gate() {
         # Runtime XCTest/device execution belongs to the external validation owner for PT6-V6.
         # Keep the governance gate deterministic by checking the PTModel/Network static contract here.
         PT6_SKIP_RUNTIME_VALIDATION=1 bash Scripts/validate_ptmodel_network.sh
+      '
+      ;;
+    pt601)
+      run_gate PT601_V3 bash -c '
+        set -euo pipefail
+        for phase in a b c d e f; do
+          python3 "Scripts/CI/validate_pt601_v2_phase_${phase}.py"
+        done
+        python3 Scripts/CI/validate_pt601_v3_phase_b.py
+        git diff --check
       '
       ;;
     spm)
@@ -266,7 +276,7 @@ require "fileutils"
 # 中文：汇总独立任务结果，不重复执行检查。
 
 report_dir, version_path = ARGV
-  required = %w[VERSION DOCS EXAMPLE FONT ARCHITECTURE TESTS CONCURRENCY GOVERNANCE SPM XCODE RELEASE]
+  required = %w[VERSION DOCS EXAMPLE FONT ARCHITECTURE TESTS CONCURRENCY GOVERNANCE PT601_V3 SPM XCODE RELEASE]
 results = Dir.glob(File.join(report_dir, "**", "*.json")).map do |path|
   next if File.basename(path) == "quality-report.json"
   JSON.parse(File.read(path))
@@ -309,7 +319,7 @@ case "$gate" in
   all)
     export QUALITY_REPORT_DIR="$report_dir"
     overall_status=0
-    for gate_name in version docs example font architecture tests concurrency governance spm xcode release; do
+    for gate_name in version docs example font architecture tests concurrency governance pt601 spm xcode release; do
       if ! "$0" "$gate_name"; then
         overall_status=1
       fi
@@ -330,11 +340,11 @@ case "$gate" in
       exit 1
     fi
     ;;
-  version|docs|example|font|architecture|tests|concurrency|governance|spm|xcode|release)
+  version|docs|example|font|architecture|tests|concurrency|governance|pt601|spm|xcode|release)
     run_named_gate "$gate"
     ;;
   *)
-    printf 'Usage: Scripts/CI/quality_gate.sh [version|docs|example|font|architecture|tests|concurrency|governance|spm|xcode|release|all|summary]\n' >&2
+    printf 'Usage: Scripts/CI/quality_gate.sh [version|docs|example|font|architecture|tests|concurrency|governance|pt601|spm|xcode|release|all|summary]\n' >&2
     exit 64
     ;;
 esac

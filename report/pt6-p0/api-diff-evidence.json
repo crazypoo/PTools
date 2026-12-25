@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "plan": "PT6-P0-032",
-  "version": "6.0.0",
-  "generatedAt": "2026-12-24T16:04:15+08:00",
-  "sourceRevision": "402216bd4881cb54a662143977c464064c604b92",
-  "sourceInputsDigest": "52a1f53e308b7631fb6d19dd11de9203494ba67106573c795d5df4c0d8136a0c",
-  "workingTreeDiffSHA256": "905af11866509122295744e75f60f2aeda589c6b4fa084bcf96f69f8d37794e5",
-  "latestFormalTag": "5.67.3",
-  "latestFrozenBaselineTag": "5.64.4",
-  "baselineFallback": true,
-  "baseline": "api-baseline/5.64.4/public_api.json",
+  "version": "6.0.1",
+  "generatedAt": "2026-12-25T13:24:13+08:00",
+  "sourceRevision": "8a5a0a5a38d5c743614d4cd1a3b2cd85700a8cf5",
+  "sourceInputsDigest": "6c5e150b9d6d7d00319a47f06b57ad98a4f10731c0d03f0a997019190820aa0f",
+  "workingTreeDiffSHA256": "7ad2f066da3b4e355ee7fb5199cbed507160fff627738d73ec3b8004513322da",
+  "latestFormalTag": "6.0.0",
+  "latestFrozenBaselineTag": "6.0.0",
+  "baselineFallback": false,
+  "baseline": "api-baseline/6.0.0/public_api.json",
   "current": "report/current/public_api.json",
-  "allowlist": "api-baseline/removals_6.0.0-dev.txt",
-  "baselineSHA256": "c150ab52061cd1316e33fa745ad0333786989252a58331484213458f76fb0498",
-  "currentSHA256": "cc35d95e41b45890a792061bc9e3b59ae22bf3669f8589d62f07fe92a04403b1",
-  "allowlistSHA256": "6647e1e710100cf62d0a8bff323f9d53a902a4f52c91b9c2d2f05e6725c29b5c",
+  "allowlist": "api-baseline/removals_6.0.1.txt",
+  "baselineSHA256": "910a34c436eaff41e1c41f79bf652d10c33a41c067a7d2e647c8286fe056956c",
+  "currentSHA256": "eb0ad948738ae6faeb89149c2a369574caab5f579740c21a92a9c51df45713be",
+  "allowlistSHA256": "7607e98f123ece87a205aae560dae1f02b911ce093416972ec429ee66aaa334d",
   "status": "PASS",
   "comparison": {
-    "old": 8870,
-    "new": 10452,
-    "added": 1806,
-    "removed": 224
+    "old": 13751,
+    "new": 13824,
+    "added": 73,
+    "removed": 0
   },
   "unexpectedRemovals": [],
   "staleAllowlistEntries": [],
@@ -28,11 +28,11 @@
   "command": [
     "ruby",
     "Scripts/compare_public_api.rb",
-    "api-baseline/5.64.4/public_api.json",
+    "api-baseline/6.0.0/public_api.json",
     "report/current/public_api.json",
-    "--allow-removals-file=api-baseline/removals_6.0.0-dev.txt"
+    "--allow-removals-file=api-baseline/removals_6.0.1.txt"
   ],
   "comparisonExitCode": 0,
-  "removedDeclarationCount": 224,
-  "approvedRemovalCount": 224
+  "removedDeclarationCount": 0,
+  "approvedRemovalCount": 0
 }

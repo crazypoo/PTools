@@ -613,24 +613,23 @@ public extension String {
     /// 计算字符个数（英文 = 1，数字 = 1，汉语 = 2）
     /// - Returns: 返回字符的个数
     func countOfChars() -> Int {
-        var count = 0
-        guard self.count > 0 else { return 0}
-        
-        for i in 0...self.count - 1 {
-            let c: unichar = self.nsString.character(at: i)
-            if (c >= 0x4E00) {
-                count += 2
-            }else {
-                count += 1
+        reduce(into: 0) { result, character in
+            let isCJK = character.unicodeScalars.contains { scalar in
+                switch scalar.value {
+                case 0x2E80...0x9FFF, 0xF900...0xFAFF, 0x20000...0x2FA1F:
+                    return true
+                default:
+                    return false
+                }
             }
+            result += isCJK ? 2 : 1
         }
-        return count
     }
     
     //MARK: 根据字符个数返回从指定位置向后截取的字符串（英文 = 1，数字 = 1，汉语 = 2）
     /// 根据字符个数返回从指定位置向后截取的字符串（英文 = 1，数字 = 1，汉语 = 2）
     func sub(from index: Int) -> String {
-        if self.count == 0 {
+        guard index > 0, !isEmpty else {
             return ""
         }
         
@@ -834,14 +833,12 @@ public extension String {
     ///   - length: 长度
     /// - Returns: 截取后的字符串
     func sub(start: Int, length: Int = -1) -> String {
-        var len = length
-        if len == -1 {
-            len = self.count - start
-        }
-        let st = self.index(self.startIndex, offsetBy: start)
-        let en = self.index(st, offsetBy: len)
-        let range = st ..< en
-        return String(self[range])
+        guard start >= 0, start <= count, length >= -1 else { return "" }
+        let len = length == -1 ? count - start : length
+        guard len <= count - start else { return "" }
+        let st = index(startIndex, offsetBy: start)
+        let en = index(st, offsetBy: len)
+        return String(self[st..<en])
     }
     
     //MARK: 隐藏手机号中间的几位(保留前几位和后几位)
@@ -855,18 +852,14 @@ public extension String {
                    digitsBefore: Int = 2,
                    digitsAfter: Int = 2) -> String {
         let phoneLength: Int = self.count
-        if phoneLength > digitsBefore + digitsAfter {
-            let combineCount: Int = phoneLength - digitsBefore - digitsAfter
-            var combineContent: String = ""
-            for _ in 0..<combineCount {
-                combineContent = combineContent + combine
-            }
-            let pre = self.sub(start: 0, length: digitsBefore)
-            let post = self.sub(start: phoneLength - digitsAfter, length: digitsAfter)
-            return pre + "\(combineContent)" + post
-        } else {
-            return self
-        }
+        guard digitsBefore >= 0, digitsAfter >= 0,
+              digitsBefore <= phoneLength, digitsAfter <= phoneLength,
+              digitsBefore <= phoneLength - digitsAfter,
+              phoneLength > digitsBefore + digitsAfter else { return self }
+        let combineCount = phoneLength - digitsBefore - digitsAfter
+        let prefix = String(prefix(digitsBefore))
+        let suffix = digitsAfter == 0 ? "" : String(suffix(digitsAfter))
+        return prefix + String(repeating: combine, count: combineCount) + suffix
     }
     
     //MARK:  隐藏邮箱中间的几位(保留前几位和后几位)
@@ -882,7 +875,9 @@ public extension String {
         let emailArray = separatedByString(with: "@")
         if emailArray.count == 2 {
             let fistContent = emailArray[0]
-            let encryptionContent = fistContent.hidePhone(combine: "*", digitsBefore: 1, digitsAfter: 1)
+            let encryptionContent = fistContent.hidePhone(combine: combine,
+                                                         digitsBefore: max(0, digitsBefore),
+                                                         digitsAfter: max(0, digitsAfter))
             return encryptionContent + "@" +  emailArray[1]
         }
         return self
@@ -908,16 +903,19 @@ public extension String {
     @MainActor func numberOfLines(font:UIFont,
                        labelShowWidth:CGFloat,
                        lineSpacing:CGFloat = 2.5) -> Int {
+        guard labelShowWidth.isFinite, labelShowWidth > 0,
+              lineSpacing.isFinite, lineSpacing >= 0 else { return 0 }
         let lineHeight = UIView.sizeFor(string: "A", font: font,lineSpacing: lineSpacing, width: labelShowWidth).height
         let totalHeight = UIView.sizeFor(string: self, font: font,lineSpacing: lineSpacing, width: labelShowWidth).height
-
-        return Int(totalHeight / lineHeight)
+        guard lineHeight.isFinite, lineHeight > 0, totalHeight.isFinite, totalHeight >= 0 else { return 0 }
+        return max(0, Int((totalHeight / lineHeight).rounded(.up)))
     }
     
     @MainActor func truncatedText(maxLineNumber:Int,
                        font:UIFont,
                        labelShowWidth:CGFloat,
                        lineSpacing:CGFloat = 2.5) -> String {
+       guard maxLineNumber > 0 else { return "" }
        var truncatedText = self
 
         guard numberOfLines(font: font, labelShowWidth: labelShowWidth, lineSpacing: lineSpacing) > maxLineNumber else {
@@ -925,7 +923,8 @@ public extension String {
        }
 
        // Perform quick "rough cut"
-       while truncatedText.numberOfLines(font: font, labelShowWidth: labelShowWidth, lineSpacing: lineSpacing) > (maxLineNumber * 2) {
+       let roughLimit = maxLineNumber > Int.max / 2 ? Int.max : maxLineNumber * 2
+       while truncatedText.numberOfLines(font: font, labelShowWidth: labelShowWidth, lineSpacing: lineSpacing) > roughLimit {
            truncatedText = String(truncatedText.prefix(truncatedText.count / 2))
        }
 
@@ -948,7 +947,9 @@ public extension String {
 
     //MARK: 用于类似推文的操作
     func trim(to maximumCharacters: Int) -> String {
-        "\(self[..<index(startIndex, offsetBy: maximumCharacters)])" + "..."
+        guard maximumCharacters >= 0 else { return self }
+        guard maximumCharacters < count else { return self }
+        return "\(self[..<index(startIndex, offsetBy: maximumCharacters)])..."
     }
     
     //MARK: 强制第一个大写

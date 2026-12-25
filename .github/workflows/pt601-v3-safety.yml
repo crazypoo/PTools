@@ -1,0 +1,59 @@
+name: PT601 V3 Safety Gates
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "PooToolsSource/**"
+      - "PooTools/**"
+      - "Package.swift"
+      - "Package.resolved"
+      - "PooTools.xcodeproj/project.pbxproj"
+      - "Scripts/CI/validate_pt601_v2_phase_*.py"
+      - "Scripts/CI/validate_pt601_v3_*.py"
+      - "Scripts/CI/quality_gate.sh"
+      - "Scripts/CI/quality_gates.yml"
+      - "Data/pt601-v2-*.json"
+      - "Data/pt601-v3-*.json"
+      - ".github/workflows/pt601-v3-safety.yml"
+  pull_request:
+    paths:
+      - "PooToolsSource/**"
+      - "PooTools/**"
+      - "Package.swift"
+      - "Package.resolved"
+      - "PooTools.xcodeproj/project.pbxproj"
+      - "Scripts/CI/validate_pt601_v2_phase_*.py"
+      - "Scripts/CI/validate_pt601_v3_*.py"
+      - "Scripts/CI/quality_gate.sh"
+      - "Scripts/CI/quality_gates.yml"
+      - "Data/pt601-v2-*.json"
+      - "Data/pt601-v3-*.json"
+      - ".github/workflows/pt601-v3-safety.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pt601-v3-safety:
+    name: PT601 V2 A-F and V3 027-030
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate PT601-V2 Phase A
+        run: python3 Scripts/CI/validate_pt601_v2_phase_a.py
+      - name: Validate PT601-V2 Phase B
+        run: python3 Scripts/CI/validate_pt601_v2_phase_b.py
+      - name: Validate PT601-V2 Phase C
+        run: python3 Scripts/CI/validate_pt601_v2_phase_c.py
+      - name: Validate PT601-V2 Phase D
+        run: python3 Scripts/CI/validate_pt601_v2_phase_d.py
+      - name: Validate PT601-V2 Phase E
+        run: python3 Scripts/CI/validate_pt601_v2_phase_e.py
+      - name: Validate PT601-V2 Phase F
+        run: python3 Scripts/CI/validate_pt601_v2_phase_f.py
+      - name: Validate PT601-V3 Phase B 027-030
+        run: python3 Scripts/CI/validate_pt601_v3_phase_b.py

@@ -46,18 +46,6 @@ public class PTRouterManager: NSObject {
         return await PTRouterManager.registerRouterMap(excludeCocoapods, urlPath, userInfo,forceCheckEnable: forceCheckEnable)
     }
 
-    /// Legacy misspelling kept as a source-compatible bridge.
-    @available(*, deprecated, renamed: "addGlobalRouter(_:_:_:forceCheckEnable:)")
-    public static func addGloableRouter(_ excludeCocoapods: Bool = false,
-                                        _ urlPath: String,
-                                        _ userInfo: [String: any Any & Sendable],
-                                        forceCheckEnable: Bool = false) async -> (any Sendable)? {
-        await addGlobalRouter(excludeCocoapods,
-                              urlPath,
-                              userInfo,
-                              forceCheckEnable: forceCheckEnable)
-    }
-    
     // MARK: -注册web与服务调用
     public static func injectRouterServiceConfig(_ webPath: String?, _ serviceHost: String) {
         PTRouter.injectRouterServiceConfig(webPath, serviceHost)

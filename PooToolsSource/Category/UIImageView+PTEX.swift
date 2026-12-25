@@ -36,8 +36,17 @@ public extension UIImageView {
     @objc func pt_setWebImage(imageString: String,
                               placeholder: UIImage? = nil,
                               loadedHandler: PTImageLoadHandler? = nil) {
+        let requestID = UUID()
+        objc_setAssociatedObject(self, &AssociatedKeys.webImageRequestID, requestID, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         let empty = placeholder ?? PTAppBaseConfig.share.defaultPlaceholderImage
-        kf.setImage(with: URL(string: imageString),placeholder: empty,options: PTAppBaseConfig.share.webImageLoadOptions()) { result in
+        guard let url = URL(string: imageString) else {
+            loadedHandler?(PTImageLoadingError.unsupportedSource, nil, nil)
+            return
+        }
+        kf.setImage(with: url, placeholder: empty, options: PTAppBaseConfig.share.webImageLoadOptions()) { [weak self] result in
+            guard let self,
+                  let currentID = objc_getAssociatedObject(self, &AssociatedKeys.webImageRequestID) as? UUID,
+                  currentID == requestID else { return }
             switch result {
             case .success(let result):
                 loadedHandler?(nil,result.originalSource.url,result.image)
@@ -45,16 +54,6 @@ public extension UIImageView {
                 loadedHandler?(error,nil,nil)
             }
         }
-    }
-
-    /// Legacy SDWebImage name kept for source compatibility.
-    @available(*, deprecated, renamed: "pt_setWebImage(imageString:placeholder:loadedHandler:)")
-    @objc func pt_SDWebImage(imageString: String,
-                             placeholder: UIImage? = nil,
-                             loadedHandler: PTImageLoadHandler? = nil) {
-        pt_setWebImage(imageString: imageString,
-                       placeholder: placeholder,
-                       loadedHandler: loadedHandler)
     }
     
     // MARK: - Runtime
@@ -541,6 +540,7 @@ public extension UIImageView {
     // 优化：彻底移除了极度危险的 malloc(4)，改用 Swift 标准的安全指针绑定方式
     @MainActor
     private struct AssociatedKeys {
+        static var webImageRequestID: UInt8 = 0
         static var gifDidStart: UInt8 = 0
         static var gifDidLoop: UInt8 = 0
         static var gifDidStop: UInt8 = 0

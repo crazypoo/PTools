@@ -1,0 +1,6 @@
+# PT601-V3-023 reviewed 6.0.1 public API removal manifest.
+#
+# The five legacy spellings reviewed by PT601-V3-016..020 were not present in
+# the immutable 6.0.0 public API snapshot, so this release has no baseline API
+# removals to allowlist. Do not add a name here unless it appears in the frozen
+# 6.0.0 snapshot and has an explicit migration record.

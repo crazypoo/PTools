@@ -10,7 +10,7 @@ import PToolsDatabaseCore
 import PToolsConnectivity
 #endif
 
-public actor PTSyncMemoryStore: PTSyncBatchMutationStore {
+public actor PTSyncMemoryStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore {
     private var values: [UUID: PTSyncMutation] = [:]
     public init() {}
     public func append(_ mutation: PTSyncMutation) {
@@ -29,12 +29,22 @@ public actor PTSyncMemoryStore: PTSyncBatchMutationStore {
         }.sorted { $0.createdAt < $1.createdAt }
     }
     public func remove(_ id: UUID) { values[id] = nil }
+
+    public func replace(_ id: UUID, with mutation: PTSyncMutation) {
+        if let existing = values.values.first(where: {
+            $0.accountID == mutation.accountID && $0.idempotencyKey == mutation.idempotencyKey
+        }), existing.id != mutation.id {
+            return
+        }
+        values[id] = nil
+        values[mutation.id] = mutation
+    }
 }
 
 // English: SQLite-backed mutation storage survives process termination without coupling SyncCore to SQLite.
 // Español: El almacenamiento SQLite de mutaciones sobrevive al proceso sin acoplar SyncCore a SQLite.
 // 中文：SQLite 变更存储可跨进程重启保留数据，同时不让 SyncCore 依赖 SQLite。
-public actor PTSyncDatabaseStore: PTSyncBatchMutationStore {
+public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore {
     private let database: PTDatabase
 
     public init(database: PTDatabase) async throws {
@@ -63,29 +73,23 @@ public actor PTSyncDatabaseStore: PTSyncBatchMutationStore {
         let values = try mutations.map(Self.databaseValues)
         try await database.transaction { database in
             for value in values {
-                let existing = try await database.query(PTDatabaseQuery(
-                    "SELECT id FROM ptools_sync_mutations WHERE account_id = ? AND idempotency_key = ? LIMIT 1",
-                    arguments: [.text(value.accountID), .text(value.idempotencyKey)]))
-                if let row = existing.first,
-                   case .text(let existingID) = row["id"],
-                   existingID != value.id {
-                    // Same idempotency key in one account is one logical mutation.
-                    continue
-                }
-                try await database.execute(PTDatabaseQuery(
-                    "INSERT INTO ptools_sync_mutations (id, account_id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET account_id = excluded.account_id, key = excluded.key, payload = excluded.payload, idempotency_key = excluded.idempotency_key, created_at = excluded.created_at, retry_count = excluded.retry_count, next_retry_at = excluded.next_retry_at, last_error = excluded.last_error, state = excluded.state",
-                    arguments: [.text(value.id),
-                                .text(value.accountID),
-                                .text(value.key),
-                                .blob(value.payload),
-                                .text(value.idempotencyKey),
-                                .real(value.createdAt),
-                                .integer(Int64(value.retryCount)),
-                                value.nextRetryAt.map { .real($0) } ?? .null,
-                                value.lastError.map(PTDatabaseValue.text) ?? .null,
-                                .text(value.state)]))
+                _ = try await Self.insert(value, into: database)
             }
         }
+    }
+
+    public func replace(_ id: UUID, with mutation: PTSyncMutation) async throws {
+        let value = try Self.databaseValues(mutation)
+        let inserted = try await database.transaction { database in
+            if mutation.id == id {
+                return try await Self.insert(value, into: database)
+            }
+            guard try await Self.insert(value, into: database) else { return false }
+            try await database.execute(PTDatabaseQuery("DELETE FROM ptools_sync_mutations WHERE id = ?",
+                                                       arguments: [.text(id.uuidString)]))
+            return true
+        }
+        guard inserted else { throw PTSyncError.storageFailed }
     }
 
     public func pending() async throws -> [PTSyncMutation] {
@@ -147,6 +151,31 @@ public actor PTSyncDatabaseStore: PTSyncBatchMutationStore {
                                nextRetryAt: mutation.nextRetryAt?.timeIntervalSince1970,
                                lastError: mutation.lastError,
                                state: stateValue(mutation.state))
+    }
+
+    private static func insert(_ value: DatabaseMutationValues, into database: PTDatabase) async throws -> Bool {
+        let existing = try await database.query(PTDatabaseQuery(
+            "SELECT id FROM ptools_sync_mutations WHERE account_id = ? AND idempotency_key = ? LIMIT 1",
+            arguments: [.text(value.accountID), .text(value.idempotencyKey)]))
+        if let row = existing.first,
+           case .text(let existingID) = row["id"],
+           existingID != value.id {
+            // Same idempotency key in one account is one logical mutation.
+            return false
+        }
+        try await database.execute(PTDatabaseQuery(
+            "INSERT INTO ptools_sync_mutations (id, account_id, key, payload, idempotency_key, created_at, retry_count, next_retry_at, last_error, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET account_id = excluded.account_id, key = excluded.key, payload = excluded.payload, idempotency_key = excluded.idempotency_key, created_at = excluded.created_at, retry_count = excluded.retry_count, next_retry_at = excluded.next_retry_at, last_error = excluded.last_error, state = excluded.state",
+            arguments: [.text(value.id),
+                        .text(value.accountID),
+                        .text(value.key),
+                        .blob(value.payload),
+                        .text(value.idempotencyKey),
+                        .real(value.createdAt),
+                        .integer(Int64(value.retryCount)),
+                        value.nextRetryAt.map { .real($0) } ?? .null,
+                        value.lastError.map(PTDatabaseValue.text) ?? .null,
+                        .text(value.state)]))
+        return true
     }
 
     private static func stateValue(_ state: PTSyncMutationState) -> String {
@@ -235,19 +264,39 @@ public actor PTSyncEngine {
             } catch let error as PTSyncError where error == .conflict {
                 let conflict = PTSyncConflict(local: mutation)
                 publish(.conflict(conflict))
-                if let conflictResolver,
-                   let resolved = try? await conflictResolver.resolve(conflict) {
-                    try? await store.remove(mutation.id)
-                    try? await store.append(resolved)
-                    publish(.stateChanged(mutation.id, .pending))
-                    continue
+                if let conflictResolver {
+                    do {
+                        if let resolved = try await conflictResolver.resolve(conflict) {
+                            try await replaceConflictMutation(mutation, with: resolved)
+                            publish(.stateChanged(mutation.id, .pending))
+                            continue
+                        }
+                    } catch {
+                        // Keep the original record when resolution or storage
+                        // fails; reporting a completed conflict here would
+                        // otherwise lose the local mutation silently.
+                        let result = PTSyncResult(mutationID: mutation.id,
+                                                 state: .failed(String(describing: error)))
+                        results.append(result)
+                        publish(.failed(mutation.id, String(describing: error)))
+                        publish(.completed(result))
+                        continue
+                    }
                 }
                 switch policy {
                 case .serverWins:
-                    try? await store.remove(mutation.id)
-                    let result = PTSyncResult(mutationID: mutation.id, state: .completed)
-                    results.append(result)
-                    publish(.completed(result))
+                    do {
+                        try await store.remove(mutation.id)
+                        let result = PTSyncResult(mutationID: mutation.id, state: .completed)
+                        results.append(result)
+                        publish(.completed(result))
+                    } catch {
+                        let result = PTSyncResult(mutationID: mutation.id,
+                                                 state: .failed(String(describing: error)))
+                        results.append(result)
+                        publish(.failed(mutation.id, String(describing: error)))
+                        publish(.completed(result))
+                    }
                 case .clientWins:
                     let result = PTSyncResult(mutationID: mutation.id, state: .failed("Conflict requires client-wins remote support"))
                     results.append(result)
@@ -391,6 +440,22 @@ public actor PTSyncEngine {
                               nextRetryAt: mutation.nextRetryAt,
                               lastError: mutation.lastError,
                               state: mutation.state)
+    }
+
+    private func replaceConflictMutation(_ original: PTSyncMutation,
+                                         with resolved: PTSyncMutation) async throws {
+        let scoped = scopedMutation(resolved)
+        if let atomicStore = store as? any PTSyncAtomicMutationStore {
+            try await atomicStore.replace(original.id, with: scoped)
+        } else {
+            // Append first, then remove. If the removal fails, the original
+            // remains durable and the sync pass reports failure instead of
+            // claiming a successful replacement.
+            try await store.append(scoped)
+            if scoped.id != original.id {
+                try await store.remove(original.id)
+            }
+        }
     }
 
     private func publish(_ event: PTSyncEvent) {

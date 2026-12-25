@@ -141,17 +141,35 @@ public struct PTAuthNetworkRequest: Sendable, Equatable {
     public let headers: [String: String]
     public let body: Data?
     public let isRefreshRequest: Bool
+    /// Caller opt-in for replaying a request whose method is not safely idempotent.
+    /// GET/HEAD/OPTIONS remain replay-safe by default; POST/PATCH/DELETE require opt-in.
+    public let allowsUnauthorizedReplay: Bool
+
+    public init(url: URL,
+                method: String,
+                headers: [String: String],
+                body: Data?,
+                isRefreshRequest: Bool) {
+        self.init(url: url,
+                  method: method,
+                  headers: headers,
+                  body: body,
+                  isRefreshRequest: isRefreshRequest,
+                  allowsUnauthorizedReplay: nil)
+    }
 
     public init(url: URL,
                 method: String = "GET",
                 headers: [String: String] = [:],
                 body: Data? = nil,
-                isRefreshRequest: Bool = false) {
+                isRefreshRequest: Bool = false,
+                allowsUnauthorizedReplay: Bool? = nil) {
         self.url = url
         self.method = method
         self.headers = headers
         self.body = body
         self.isRefreshRequest = isRefreshRequest
+        self.allowsUnauthorizedReplay = allowsUnauthorizedReplay ?? ["GET", "HEAD", "OPTIONS"].contains(method.uppercased())
     }
 }
 

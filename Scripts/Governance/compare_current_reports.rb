@@ -38,7 +38,9 @@ def canonicalize(source, destination)
             value
           end
         end
-        File.write(output, JSON.pretty_generate(scrub.call(payload)) + "\n")
+        normalized = scrub.call(payload)
+        normalized = normalized.keys.sort.each_with_object({}) { |key, result| result[key] = normalized[key] }
+        File.write(output, JSON.pretty_generate(normalized) + "\n")
       rescue JSON::ParserError
         FileUtils.cp(path, output)
       end
@@ -75,7 +77,15 @@ begin
     # only the generic failure header and hides every changed path.
     changed = (left_files & right_files)
       .reject { |path| File.binread(File.join(left_canonical, path)) == File.binread(File.join(right_canonical, path)) }
-      .map { |path| "changed report: #{path}" }
+      .map do |path|
+        category = case path
+                   when /public_api/ then "API"
+                   when /dependency_graph|module_parity/ then "DEPENDENCY"
+                   when /accessibility/ then "ACCESSIBILITY"
+                   else nil
+                   end
+        category ? "changed report [#{category}]: #{path}" : "changed report: #{path}"
+      end
     abort "FAIL [CURRENT_REPORT_DRIFT]\n#{(missing + extra + changed).join("\n")}"
   end
 ensure

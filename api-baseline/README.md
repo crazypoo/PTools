@@ -20,6 +20,9 @@ api-baseline/
 │   └── public_api.json
 ├── 5.64.4/
 │   └── public_api.json
+├── 6.0.0/
+│   ├── public_api.json
+│   └── public_api.md
 └── removals_<version>.txt
 ```
 

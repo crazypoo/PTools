@@ -1182,7 +1182,11 @@ extension PTEditImageViewController {
         self.imageReplacementCompletion = completion
 
         let vc = PTMediaLibViewController()
-        vc.selectionOptions = .singleImage
+        var selectionOptions = PTMediaLibSelectionOptions.singleImage
+        // Keep the editor's GIF policy explicit at the picker boundary. The
+        // PhotoPicker owns decoding and never imports the ImageEditor target.
+        selectionOptions.gifDecodeConfiguration = PTImageEditorConfig.share.gifDecodeConfiguration
+        vc.selectionOptions = selectionOptions
         vc.mediaLibShow()
         vc.selectImageBlock = { [weak self] item,isOriginal in
             guard let self else { return }

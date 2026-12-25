@@ -63,7 +63,7 @@ public class PTStepper: UIView {
     // MARK: 初始顯示值,默認0
     open var baseNum:String = "0" {
         didSet {
-            numberText.text = baseNum
+            numberText.text = normalizedText(baseNum)
         }
     }
     
@@ -235,43 +235,40 @@ public class PTStepper: UIView {
     }
     
     @objc private func textNumberChange(textField: UITextField) {
-        guard let text = textField.text, let value = Int(text) else {
+        guard let text = textField.text, let value = Int(text), value >= lowerBound, value <= upperBound else {
             alertAction(max: false)
-            textField.text = ""
+            textField.text = normalizedText(textField.text ?? "")
             return
         }
-
-        if value < minNum {
-            alertAction(max: false)
-            textField.text = "\(minNum)"
-        } else if value > maxNum {
-            alertAction(max: true)
-            textField.text = "\(maxNum)"
-        }
+        textField.text = "\(value)"
     }
     
     private func handleAddButtonTap(sender: UIButton) {
         self.numberText.resignFirstResponder()
-        if let currentValue = Int(self.numberText.text ?? ""), currentValue < self.maxNum {
-            self.numberText.text = "\(currentValue + self.multipleNum)"
-        } else {
+        let currentValue = Int(self.numberText.text ?? "") ?? lowerBound
+        let step = safeStep
+        guard currentValue < upperBound,
+              let candidate = checkedAdd(currentValue, step),
+              candidate > currentValue else {
             self.shakeAnimation()
             alertAction(max: true)
             return
         }
-        self.callBack(value: self.numberText.text ?? "", type: .Add)
+        commit(candidate, type: .Add)
     }
     
     private func handleReduceButtonTap(sender: UIButton) {
         self.numberText.resignFirstResponder()
-        if let currentValue = Int(self.numberText.text ?? ""), currentValue > self.minNum {
-            self.numberText.text = "\(currentValue - self.multipleNum)"
-        } else {
+        let currentValue = Int(self.numberText.text ?? "") ?? upperBound
+        let step = safeStep
+        guard currentValue > lowerBound,
+              let candidate = checkedSubtract(currentValue, step),
+              candidate < currentValue else {
             self.shakeAnimation()
             alertAction(max: false)
             return
         }
-        self.callBack(value: self.numberText.text ?? "", type: .Reduce)
+        commit(candidate, type: .Reduce)
     }
     
     private func shakeAnimation() {
@@ -293,6 +290,36 @@ public class PTStepper: UIView {
     private func alertAction(max:Bool) {
         alertBlock?(max)
     }
+
+    private var lowerBound: Int { min(minNum, maxNum) }
+    private var upperBound: Int { max(minNum, maxNum) }
+    private var safeStep: Int {
+        if multipleNum == Int.min { return Int.max }
+        return max(1, abs(multipleNum))
+    }
+
+    private func checkedAdd(_ lhs: Int, _ rhs: Int) -> Int? {
+        let (value, overflow) = lhs.addingReportingOverflow(rhs)
+        return overflow ? nil : min(value, upperBound)
+    }
+
+    private func checkedSubtract(_ lhs: Int, _ rhs: Int) -> Int? {
+        let (value, overflow) = lhs.subtractingReportingOverflow(rhs)
+        return overflow ? nil : max(value, lowerBound)
+    }
+
+    private func normalizedText(_ text: String) -> String {
+        let value = min(max(Int(text) ?? lowerBound, lowerBound), upperBound)
+        return String(value)
+    }
+
+    private func commit(_ value: Int, type: PTStepperVahleChangeType) {
+        let normalized = min(max(value, lowerBound), upperBound)
+        let previous = Int(numberText.text ?? "")
+        numberText.text = String(normalized)
+        guard previous != normalized else { return }
+        callBack(value: numberText.text ?? "", type: type)
+    }
 }
 
 extension PTStepper: UITextFieldDelegate {
@@ -302,18 +329,16 @@ extension PTStepper: UITextFieldDelegate {
     }
     
     public func textFieldDidEndEditing(_ textField: UITextField) {
-        if textField.text?.isEmpty ?? true {
-            textField.text = recordNumber
+        let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let fallback = recordNumber.isEmpty ? baseNum : recordNumber
+        let value = Int(text).flatMap { min(max($0, lowerBound), upperBound) }
+            ?? Int(fallback).flatMap { min(max($0, lowerBound), upperBound) }
+            ?? lowerBound
+        let previous = Int(recordNumber)
+        textField.text = String(value)
+        if previous != value {
+            self.callBack(value: textField.text ?? "", type: .Input)
         }
-        
-        if let text = textField.text,!text.stringIsEmpty(),let intValue = text.int,intValue == 0 {
-            textField.text = baseNum
-        } else if (textField.text ?? "").stringIsEmpty() {
-            textField.text = baseNum
-        } else if let text = textField.text,!text.stringIsEmpty(),let intValue = text.int,intValue > self.maxNum {
-            textField.text = baseNum
-        }
-        self.callBack(value: textField.text ?? "", type: .Input)
      }
      
      public func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {

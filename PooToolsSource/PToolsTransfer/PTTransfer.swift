@@ -24,6 +24,9 @@ public struct PTBackgroundTransferCapability: Sendable, Equatable {
 
 public actor PTTransferQueue: PTTransferService {
     private var tasks: [PTTransferID: Task<URL, Error>] = [:]
+    // Every owner of an ID gets a generation. A waiter from an older
+    // transaction must never clear or publish state for a newer one.
+    private var transactionGenerations: [PTTransferID: UUID] = [:]
     private var downloadControllers: [PTTransferID: PTTransferDownloadController] = [:]
     private var states: [PTTransferID: PTTransferState] = [:]
     private var requests: [PTTransferID: PTTransferRequest] = [:]
@@ -44,6 +47,10 @@ public actor PTTransferQueue: PTTransferService {
         } else if request.destination == nil {
             throw PTTransferError.invalidRequest
         }
+        tasks[request.id]?.cancel()
+        downloadControllers[request.id]?.cancel()
+        let generation = UUID()
+        transactionGenerations[request.id] = generation
         requests[request.id] = request
         states[request.id] = .queued
         publish(.stateChanged(request.id, .queued))
@@ -52,7 +59,7 @@ public actor PTTransferQueue: PTTransferService {
         let task: Task<URL, Error>
         if case .download = request.source {
             if case .foreground = request.executionMode {
-                task = makeForegroundDownloadTask(for: request)
+                task = makeForegroundDownloadTask(for: request, generation: generation)
             } else {
                 let storedResumeData = try? await resumeStore?.load(for: request.id)
                 let controller = PTTransferDownloadController(request: request,
@@ -60,6 +67,7 @@ public actor PTTransferQueue: PTTransferService {
                                                                session: Self.makeSession(for: request.executionMode,
                                                                                          policy: request.policy)) { [weak self] written, completed, expected in
                     Task { await self?.updateProgress(id: request.id,
+                                                      generation: generation,
                                                       written: written,
                                                       completed: completed,
                                                       expected: expected) }
@@ -81,9 +89,12 @@ public actor PTTransferQueue: PTTransferService {
     }
 
     public func wait(for id: PTTransferID) async throws -> URL {
-        guard let task = tasks[id] else { throw PTTransferError.destinationUnavailable }
+        guard let task = tasks[id], let generation = transactionGenerations[id] else {
+            throw PTTransferError.destinationUnavailable
+        }
         do {
             let url = try await task.value
+            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
             states[id] = .completed(url)
             publish(.stateChanged(id, .completed(url)))
             let final = PTTransferProgress(completed: 1, fraction: 1)
@@ -95,6 +106,7 @@ public actor PTTransferQueue: PTTransferService {
             try? await resumeStore?.remove(for: id)
             return url
         } catch is CancellationError {
+            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
             if states[id] != .paused {
                 states[id] = .cancelled
                 publish(.stateChanged(id, .cancelled))
@@ -105,6 +117,7 @@ public actor PTTransferQueue: PTTransferService {
             tasks[id] = nil
             throw states[id] == .paused ? PTTransferError.paused : PTTransferError.cancelled
         } catch {
+            guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
             states[id] = .failed(String(describing: error))
             publish(.stateChanged(id, .failed(String(describing: error))))
             tasks[id] = nil
@@ -124,23 +137,29 @@ public actor PTTransferQueue: PTTransferService {
 
     public func pause(_ id: PTTransferID) async {
         guard tasks[id] != nil, states[id] == .running else { return }
+        guard let generation = transactionGenerations[id] else { return }
         states[id] = .pausing
         publish(.stateChanged(id, .pausing))
         if let controller = downloadControllers[id] {
             if let data = await controller.pause() {
+                guard transactionGenerations[id] == generation else { return }
                 try? await resumeStore?.save(data, for: id)
             } else {
+                guard transactionGenerations[id] == generation else { return }
                 try? await resumeStore?.remove(for: id)
             }
         } else {
             tasks[id]?.cancel()
         }
+        guard transactionGenerations[id] == generation else { return }
         states[id] = .paused
         publish(.stateChanged(id, .paused))
     }
 
     public func resume(_ id: PTTransferID) async throws {
         guard let request = requests[id], states[id] == .paused else { throw PTTransferError.invalidRequest }
+        let generation = UUID()
+        transactionGenerations[id] = generation
         states[id] = .resuming
         publish(.stateChanged(id, .resuming))
         let task: Task<URL, Error>
@@ -148,7 +167,7 @@ public actor PTTransferQueue: PTTransferService {
             controller.resume()
             task = Task(priority: request.priority.taskPriority) { try await controller.value() }
         } else if case .download = request.source, case .foreground = request.executionMode {
-            task = makeForegroundDownloadTask(for: request)
+            task = makeForegroundDownloadTask(for: request, generation: generation)
         } else {
             task = Task(priority: request.priority.taskPriority) { [request] in try await Self.perform(request) }
         }
@@ -175,11 +194,13 @@ public actor PTTransferQueue: PTTransferService {
         guard let request = requests[id], states[id].map({ if case .failed = $0 { true } else { false } }) == true else {
             throw PTTransferError.invalidRequest
         }
+        let generation = UUID()
+        transactionGenerations[id] = generation
         states[id] = .retrying(attempt: 1)
         publish(.stateChanged(id, .retrying(attempt: 1)))
         let task: Task<URL, Error>
         if case .download = request.source, case .foreground = request.executionMode {
-            task = makeForegroundDownloadTask(for: request)
+            task = makeForegroundDownloadTask(for: request, generation: generation)
         } else {
             task = Task(priority: request.priority.taskPriority) { [request] in try await Self.perform(request) }
         }
@@ -206,9 +227,11 @@ public actor PTTransferQueue: PTTransferService {
     }
 
     private func updateProgress(id: PTTransferID,
+                                generation: UUID,
                                 written: Int64,
                                 completed: Int64,
                                 expected: Int64) {
+        guard transactionGenerations[id] == generation else { return }
         let startedAt = progressStartedAt[id] ?? .now
         progressStartedAt[id] = startedAt
         let total = expected > 0 ? expected : nil
@@ -229,12 +252,13 @@ public actor PTTransferQueue: PTTransferService {
         _ = written
     }
 
-    private func updateProgress(id: PTTransferID, snapshot: PTTransferProgress) {
+    private func updateProgress(id: PTTransferID, generation: UUID, snapshot: PTTransferProgress) {
+        guard transactionGenerations[id] == generation else { return }
         progress[id] = snapshot
         publish(.progress(id, snapshot))
     }
 
-    private func makeForegroundDownloadTask(for request: PTTransferRequest) -> Task<URL, Error> {
+    private func makeForegroundDownloadTask(for request: PTTransferRequest, generation: UUID) -> Task<URL, Error> {
         let queue = self
         return Task(priority: request.priority.taskPriority) {
             guard case .download(let url) = request.source,
@@ -251,7 +275,7 @@ public actor PTTransferQueue: PTTransferService {
                 policy: request.policy,
                 configuration: request.downloadConfiguration,
                 progress: { snapshot in
-                    await queue.updateProgress(id: request.id, snapshot: snapshot)
+                    await queue.updateProgress(id: request.id, generation: generation, snapshot: snapshot)
                 }
             )
         }

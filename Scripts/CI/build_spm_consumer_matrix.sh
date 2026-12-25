@@ -12,6 +12,10 @@ product_filter=""
 changed_only=0
 configurations=(Debug Release)
 host_project="Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj"
+swift_settings=()
+if [[ "${PTOOLS_STRICT_CONCURRENCY:-0}" == "1" ]]; then
+  swift_settings+=(SWIFT_STRICT_CONCURRENCY=complete SWIFT_VERSION=6.0)
+fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -95,7 +99,7 @@ while IFS=$'\t' read -r product target modules; do
       xcodebuild -project "$host_project" "${build_selector[@]}" -configuration "$configuration" \
         -destination 'generic/platform=iOS Simulator' -derivedDataPath "$derived_path" \
         -resultBundlePath "$result_path" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
-        CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build >"$log_path" 2>&1
+        CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO "${swift_settings[@]}" build >"$log_path" 2>&1
       build_rc=$?
       set -e
     else

@@ -1,0 +1,55 @@
+{
+  "schema": "PT601-V3-Phase-B-Fixture/1",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V3-027",
+      "status": "CODE_DONE",
+      "source": [
+        ".github/workflows/pt601-v3-safety.yml",
+        "Scripts/CI/quality_gate.sh",
+        "Scripts/CI/quality_gates.yml",
+        "Scripts/CI/validate_pt601_v3_phase_b.py"
+      ],
+      "expected": "V2 phases A-F and the V3 phase-B gate are active only for relevant source/manifest/evidence changes with fail-closed child diagnostics."
+    },
+    {
+      "id": "PT601-V3-028",
+      "status": "CODE_DONE",
+      "source": [
+        "PooToolsSource/Category/UIImage+PTEX.swift",
+        "PooToolsSource/ImageEditor/PTImageEditorConfig.swift",
+        "PooToolsSource/ImageEditor/PTEditImageViewController.swift",
+        "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift",
+        "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift"
+      ],
+      "expected": "GIF frame limits are value-injected into the low-level decoder; ImageEditor passes an explicit configuration without a reverse target import."
+    },
+    {
+      "id": "PT601-V3-029",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": [
+        "Package.swift",
+        "Scripts/CI/validate_pt601_v3_dependency_contract.py",
+        "Data/pt601-v3-dependency-contract.json"
+      ],
+      "expected": "Manifest closure has no cycles, SnapKit remains owned by the existing UI edges, PToolsConstraintLayout stays independent, and the VideoCache alias remains owned by ptools."
+    },
+    {
+      "id": "PT601-V3-030",
+      "status": "NO_CHANGE_VERIFIED",
+      "source": [
+        "Package.swift",
+        "Package.resolved",
+        "PooTools.xcodeproj/project.pbxproj",
+        "Scripts/CI/validate_pt6_demo_direct_dependencies.py",
+        "Scripts/CI/validate_pt601_v3_dependency_contract.py",
+        "Data/pt601-v3-dependency-contract.json"
+      ],
+      "expected": "PhoneNumberKit and IQKeyboardManager remain root-level optional dependencies with zero forced PTools target edges; Demo remote products match actual imports and resolve through SwiftPM."
+    }
+  ]
+}

@@ -35,21 +35,26 @@ public actor PTKeychainAuthCredentialStore: PTAuthCredentialStore {
 }
 
 public actor PTAuthRefreshCoordinator {
-    private var inFlight: Task<PTAuthToken, Error>?
+    private var inFlight: (token: PTAuthToken, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init() {}
 
     public func refresh(token: PTAuthToken, using provider: any PTAuthRemoteProvider) async throws -> PTAuthToken {
-        if let inFlight { return try await inFlight.value }
+        if let inFlight, inFlight.token == token { return try await inFlight.task.value }
+        inFlight?.task.cancel()
+        let id = UUID()
         let task = Task { try await provider.refresh(token: token) }
-        inFlight = task
-        defer { inFlight = nil }
+        inFlight = (token: token, id: id, task: task)
+        defer {
+            if self.inFlight?.id == id { self.inFlight = nil }
+        }
         return try await task.value
     }
 
     public func cancel() {
-        inFlight?.cancel()
+        let task = inFlight?.task
         inFlight = nil
+        task?.cancel()
     }
 }
 
@@ -69,14 +74,16 @@ public actor PTAuthService {
     }
 
     public func restore(userID: String) async throws -> PTAuthState {
-        sessionGeneration &+= 1
+        let generation = beginSessionOperation()
         await refreshCoordinator.cancel()
         transition(.anonymous)
         guard let token = try await credentialStore.loadToken() else {
+            guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
             session = nil
             transition(.signedOut)
             return .signedOut
         }
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         let restored = PTAuthSession(userID: userID, token: token)
         session = restored
         let restoredState: PTAuthState = token.isExpired ? .expired(restored) : .authenticated(restored)
@@ -85,18 +92,20 @@ public actor PTAuthService {
     }
 
     public func signIn(_ session: PTAuthSession) async throws {
-        sessionGeneration &+= 1
+        let generation = beginSessionOperation()
         await refreshCoordinator.cancel()
         transition(.authenticating)
         try await credentialStore.saveToken(session.token)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         self.session = session
         transition(.authenticated(session))
     }
 
     public func signOut() async throws {
-        sessionGeneration &+= 1
+        let generation = beginSessionOperation()
         await refreshCoordinator.cancel()
         try await credentialStore.removeToken()
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         session = nil
         transition(.signedOut)
     }
@@ -116,16 +125,19 @@ public actor PTAuthService {
 
     public func authenticate(using provider: any PTAuthProvider,
                              request: PTAuthAuthorizationRequest) async throws -> PTAuthSession {
+        let generation = beginSessionOperation()
+        await refreshCoordinator.cancel()
         transition(.authenticating)
         do {
             let authenticated = try await provider.authenticate(using: request)
+            guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
             try await signIn(authenticated)
             return authenticated
         } catch is CancellationError {
-            transition(.signedOut)
+            if generation == sessionGeneration { transition(.signedOut) }
             throw PTAuthError.cancelled
         } catch {
-            transition(.signedOut)
+            if generation == sessionGeneration { transition(.signedOut) }
             throw error
         }
     }
@@ -147,6 +159,9 @@ public actor PTAuthService {
             }
             let updated = PTAuthSession(userID: session.userID, token: token)
             try await credentialStore.saveToken(token)
+            guard generation == sessionGeneration, self.session == session else {
+                throw PTAuthError.sessionChanged
+            }
             self.session = updated
             transition(.authenticated(updated))
             return token
@@ -174,6 +189,11 @@ public actor PTAuthService {
 
     private func removeStateContinuation(_ id: UUID) {
         stateContinuations[id] = nil
+    }
+
+    private func beginSessionOperation() -> Int {
+        sessionGeneration &+= 1
+        return sessionGeneration
     }
 }
 
@@ -225,7 +245,7 @@ public struct PTURLSessionAuthNetworkAdapter: PTAuthNetworkAdapter {
 // 中文：401 single-flight 重放避免并发请求重复刷新同一个令牌。
 public actor PTAuthUnauthorizedReplayCoordinator {
     private let policy: PTAuthRetryPolicy
-    private var refreshTask: Task<PTAuthToken, Error>?
+    private var refreshTask: (token: PTAuthToken?, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init(policy: PTAuthRetryPolicy = .init()) {
         self.policy = policy
@@ -238,14 +258,19 @@ public actor PTAuthUnauthorizedReplayCoordinator {
         var response = try await adapter.send(Self.authorized(request, token: token))
         guard response.statusCode == 401,
               !request.isRefreshRequest,
+              request.allowsUnauthorizedReplay,
               policy.maxUnauthorizedReplay > 0 else { return response }
         let refreshed: PTAuthToken
-        if let refreshTask {
-            refreshed = try await refreshTask.value
+        if let refreshTask, refreshTask.token == token {
+            refreshed = try await refreshTask.task.value
         } else {
+            refreshTask?.task.cancel()
+            let id = UUID()
             let task = Task { try await refresh() }
-            refreshTask = task
-            defer { refreshTask = nil }
+            refreshTask = (token: token, id: id, task: task)
+            defer {
+                if self.refreshTask?.id == id { self.refreshTask = nil }
+            }
             refreshed = try await task.value
         }
         response = try await adapter.send(Self.authorized(request, token: refreshed))
@@ -259,9 +284,16 @@ public actor PTAuthUnauthorizedReplayCoordinator {
         headers["Authorization"] = "\(token.tokenType) \(token.accessToken)"
         return PTAuthNetworkRequest(url: request.url,
                                     method: request.method,
-                                    headers: headers,
+                                    headers: Self.canonicalAuthorizationHeaders(headers, token: token),
                                     body: request.body,
-                                    isRefreshRequest: request.isRefreshRequest)
+                                    isRefreshRequest: request.isRefreshRequest,
+                                    allowsUnauthorizedReplay: request.allowsUnauthorizedReplay)
+    }
+
+    private static func canonicalAuthorizationHeaders(_ headers: [String: String], token: PTAuthToken?) -> [String: String] {
+        var result = headers.filter { $0.key.caseInsensitiveCompare("Authorization") != .orderedSame }
+        if let token { result["Authorization"] = "\(token.tokenType) \(token.accessToken)" }
+        return result
     }
 }
 
@@ -271,7 +303,7 @@ public actor PTAuthUnauthorizedReplayCoordinator {
 public actor PTNetworkAuthorizationAdapter {
     private let credentials: any PTNetworkCredentialProvider
     private let policy: PTAuthRetryPolicy
-    private var refreshTask: Task<PTAuthToken, Error>?
+    private var refreshTask: (token: PTAuthToken?, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init(credentials: any PTNetworkCredentialProvider,
                 policy: PTAuthRetryPolicy = .init()) {
@@ -290,13 +322,14 @@ public actor PTNetworkAuthorizationAdapter {
         let firstResponse = try await transport.send(Self.authorized(request, token: token))
         guard firstResponse.statusCode == 401,
               !request.isRefreshRequest,
+              request.allowsUnauthorizedReplay,
               policy.maxUnauthorizedReplay > 0 else {
             return (firstResponse, .authorized)
         }
 
         let refreshed: PTAuthToken
         do {
-            refreshed = try await refresh()
+            refreshed = try await refresh(for: token)
         } catch is CancellationError {
             throw CancellationError()
         } catch {
@@ -311,24 +344,29 @@ public actor PTNetworkAuthorizationAdapter {
         return (replayedResponse, .replayed)
     }
 
-    private func refresh() async throws -> PTAuthToken {
-        if let refreshTask { return try await refreshTask.value }
+    private func refresh(for token: PTAuthToken?) async throws -> PTAuthToken {
+        if let refreshTask, refreshTask.token == token { return try await refreshTask.task.value }
+        refreshTask?.task.cancel()
+        let id = UUID()
         let task = Task { try await credentials.refreshToken() }
-        refreshTask = task
-        defer { refreshTask = nil }
+        refreshTask = (token: token, id: id, task: task)
+        defer {
+            if self.refreshTask?.id == id { self.refreshTask = nil }
+        }
         return try await task.value
     }
 
     private static func authorized(_ request: PTAuthNetworkRequest,
                                    token: PTAuthToken?) -> PTAuthNetworkRequest {
         guard let token else { return request }
-        var headers = request.headers
+        var headers = request.headers.filter { $0.key.caseInsensitiveCompare("Authorization") != .orderedSame }
         headers["Authorization"] = "\(token.tokenType) \(token.accessToken)"
         return PTAuthNetworkRequest(url: request.url,
                                     method: request.method,
                                     headers: headers,
                                     body: request.body,
-                                    isRefreshRequest: request.isRefreshRequest)
+                                    isRefreshRequest: request.isRefreshRequest,
+                                    allowsUnauthorizedReplay: request.allowsUnauthorizedReplay)
     }
 }
 
@@ -350,17 +388,37 @@ public enum PTOAuthPKCE {
 
     public static func validate(callbackURL: URL,
                                 expectedState: String,
-                                expectedNonce: String? = nil) throws -> PTAuthCallback {
+                                expectedNonce: String? = nil,
+                                expectedRedirectURL: URL? = nil) throws -> PTAuthCallback {
         guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false),
               let queryItems = components.queryItems else { throw PTAuthError.invalidCallback }
-        let values = Dictionary(uniqueKeysWithValues: queryItems.compactMap { item -> (String, String)? in
-            guard let value = item.value else { return nil }
-            return (item.name, value)
-        })
-        guard let code = values["code"], !code.isEmpty else { throw PTAuthError.invalidCallback }
-        guard values["state"] == expectedState else { throw PTAuthError.stateMismatch }
-        if let expectedNonce, values["nonce"] != expectedNonce { throw PTAuthError.nonceMismatch }
-        return PTAuthCallback(code: code, state: expectedState, nonce: values["nonce"])
+        if let expectedRedirectURL,
+           let expected = URLComponents(url: expectedRedirectURL, resolvingAgainstBaseURL: false) {
+            let schemeMatches = (components.scheme ?? "").caseInsensitiveCompare(expected.scheme ?? "") == .orderedSame
+            let hostMatches = (components.host ?? "").caseInsensitiveCompare(expected.host ?? "") == .orderedSame
+            guard schemeMatches, hostMatches, components.path == expected.path else {
+                throw PTAuthError.invalidCallback
+            }
+        }
+
+        var values: [String: [String]] = [:]
+        for item in queryItems {
+            guard let value = item.value else {
+                if ["code", "state", "nonce"].contains(item.name) { throw PTAuthError.invalidCallback }
+                continue
+            }
+            values[item.name, default: []].append(value)
+        }
+        func sensitiveValue(_ key: String) throws -> String? {
+            let matches = values[key] ?? []
+            guard matches.count <= 1 else { throw PTAuthError.invalidCallback }
+            return matches.first
+        }
+        guard let code = try sensitiveValue("code"), !code.isEmpty else { throw PTAuthError.invalidCallback }
+        guard try sensitiveValue("state") == expectedState else { throw PTAuthError.stateMismatch }
+        let nonce = try sensitiveValue("nonce")
+        if let expectedNonce, nonce != expectedNonce { throw PTAuthError.nonceMismatch }
+        return PTAuthCallback(code: code, state: expectedState, nonce: nonce)
     }
 }
 
@@ -376,10 +434,12 @@ public enum PTOAuthPKCEGenerator {
 public enum PTOAuthCallbackValidator {
     public static func validate(callbackURL: URL,
                                 expectedState: String,
-                                expectedNonce: String? = nil) throws -> PTAuthCallback {
+                                expectedNonce: String? = nil,
+                                expectedRedirectURL: URL? = nil) throws -> PTAuthCallback {
         try PTOAuthPKCE.validate(callbackURL: callbackURL,
                                  expectedState: expectedState,
-                                 expectedNonce: expectedNonce)
+                                 expectedNonce: expectedNonce,
+                                 expectedRedirectURL: expectedRedirectURL)
     }
 }
 
@@ -402,7 +462,8 @@ public struct PTOAuthPKCEProvider: PTAuthProvider {
         let callbackURL = try await authorize(try authorizationURL(challenge: challenge))
         let callback = try PTOAuthCallbackValidator.validate(callbackURL: callbackURL,
                                                              expectedState: challenge.state,
-                                                             expectedNonce: configuration.nonce ?? request.nonce)
+                                                             expectedNonce: configuration.nonce ?? request.nonce,
+                                                             expectedRedirectURL: configuration.redirectURL)
         let exchangeRequest = PTOAuthPKCETokenExchangeRequest(callback: callback,
                                                               clientID: configuration.clientID,
                                                               redirectURL: configuration.redirectURL,

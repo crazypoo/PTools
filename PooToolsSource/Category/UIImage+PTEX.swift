@@ -19,6 +19,23 @@ import CoreImage
 extension UIImage : PTProtocolCompatible {}
 extension CIImage : PTProtocolCompatible {}
 
+// English: Keep GIF decoding limits as a value passed into the low-level decoder.
+// Español: Mantiene los límites de decodificación GIF como un valor que recibe el decodificador de bajo nivel.
+// 中文：将 GIF 解码限制作为值传入底层解码器，避免底层反向依赖 ImageEditor。
+public struct PTGIFDecodeConfiguration: Sendable, Equatable {
+    public var maxFrameCount: Int
+
+    public init(maxFrameCount: Int = 50) {
+        self.maxFrameCount = maxFrameCount
+    }
+
+    public static let `default` = PTGIFDecodeConfiguration()
+
+    fileprivate var boundedMaxFrameCount: Int {
+        min(max(maxFrameCount, 1), 50)
+    }
+}
+
 public extension UIImage {
     
     // MARK: - 1. 基础初始化与主题支持
@@ -321,10 +338,19 @@ public extension UIImage {
     }
     
     func imageScale(scaleSize:CGFloat) -> UIImage {
-        UIGraphicsBeginImageContext(CGSize(width: size.width * scaleSize, height: size.height * scaleSize))
-        self.draw(in: CGRect(x: 0, y: 0, width: size.width * scaleSize, height: size.height * scaleSize))
-        UIGraphicsEndImageContext()
-        return self
+        guard scaleSize.isFinite, scaleSize > 0,
+              size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0 else { return self }
+        let targetSize = CGSize(width: size.width * scaleSize, height: size.height * scaleSize)
+        let pixelCount = targetSize.width * targetSize.height * 4
+        guard targetSize.width.isFinite, targetSize.height.isFinite,
+              pixelCount.isFinite, pixelCount <= 64 * 1024 * 1024 else { return self }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = max(0.1, self.scale)
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: targetSize, format: format).image { _ in
+            self.draw(in: CGRect(origin: .zero, size: targetSize))
+        }
     }
     
     func imageMask(text:NSString,
@@ -427,12 +453,6 @@ public extension UIImage {
         return UIColor(red: red, green: green, blue: blue, alpha: alpha)
     }
 
-    /// Legacy misspelling kept as a source-compatible bridge.
-    @available(*, deprecated, renamed: "getImagePointColor(point:)")
-    func getImgePointColor(point: CGPoint) -> UIColor {
-        getImagePointColor(point: point)
-    }
-    
     func getImageContext() -> CGContext? {
         guard size.width.isFinite, size.height.isFinite,
               size.width > 0, size.height > 0 else { return nil }
@@ -541,12 +561,19 @@ public extension UIImage {
     
     /// 使用vImage对图像进行高斯模糊处理
     static func applyGaussianBlur(to image: UIImage, withRadius radius: Float) -> UIImage? {
-        guard let cgImage = image.cgImage else { return nil }
-        // 创建图像格式
+        guard let cgImage = image.cgImage,
+              radius.isFinite, radius >= 0,
+              cgImage.width > 0, cgImage.height > 0,
+              cgImage.width <= 16_384, cgImage.height <= 16_384 else { return nil }
+
+        let pixelCount = Int64(cgImage.width) * Int64(cgImage.height)
+        guard pixelCount > 0, pixelCount <= 64 * 1024 * 1024 else { return nil }
+
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
         var format = vImage_CGImageFormat(
             bitsPerComponent: 8,
             bitsPerPixel: 32,
-            colorSpace: Unmanaged.passRetained(CGColorSpaceCreateDeviceRGB()),
+            colorSpace: Unmanaged.passUnretained(colorSpace),
             bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue),
             version: 0,
             decode: nil,
@@ -556,9 +583,22 @@ public extension UIImage {
         var sourceBuffer = vImage_Buffer()
         var error = vImageBuffer_InitWithCGImage(&sourceBuffer, &format, nil, cgImage, vImage_Flags(kvImageNoFlags))
         guard error == kvImageNoError else { return nil }
+
+        let sourceByteCount = Int64(sourceBuffer.rowBytes) * Int64(sourceBuffer.height)
+        guard sourceByteCount > 0, sourceByteCount <= 64 * 1024 * 1024 else {
+            free(sourceBuffer.data)
+            return nil
+        }
+
         // 创建目标缓冲区
         var destinationBuffer = vImage_Buffer()
-        destinationBuffer.data = malloc(sourceBuffer.rowBytes * Int(sourceBuffer.height))
+        let destinationByteCount = Int(sourceBuffer.rowBytes).multipliedReportingOverflow(by: Int(sourceBuffer.height))
+        guard !destinationByteCount.overflow, destinationByteCount.partialValue > 0,
+              destinationByteCount.partialValue <= 64 * 1024 * 1024 else {
+            free(sourceBuffer.data)
+            return nil
+        }
+        destinationBuffer.data = malloc(destinationByteCount.partialValue)
         destinationBuffer.width = sourceBuffer.width
         destinationBuffer.height = sourceBuffer.height
         destinationBuffer.rowBytes = sourceBuffer.rowBytes
@@ -567,7 +607,8 @@ public extension UIImage {
             return nil
         }
         // 卷积核大小
-        let kernelSize = UInt32(max(3, Int(radius) | 1))
+        let roundedRadius = Int(min(radius.rounded(.up), Float(1_023)))
+        let kernelSize = UInt32(max(3, min(1_023, roundedRadius | 1)))
         // 应用高斯模糊
         error = vImageTentConvolve_ARGB8888(&sourceBuffer,
                                             &destinationBuffer,
@@ -587,17 +628,14 @@ public extension UIImage {
                                                                nil,
                                                                nil,
                                                                vImage_Flags(kvImageNoFlags),
-                                                               &error) else {
+                                                               &error),
+              error == kvImageNoError else {
             free(sourceBuffer.data)
             free(destinationBuffer.data)
             return nil
         }
-        // 释放内存
+        // vImage transfers destination ownership to the created CGImage.
         free(sourceBuffer.data)
-        free(destinationBuffer.data)
-        if error != kvImageNoError {
-            return nil
-        }
         // 从CGImage创建UIImage
         return UIImage(cgImage: blurredImage.takeRetainedValue())
     }
@@ -853,7 +891,16 @@ public extension PTPOP where Base: UIImage {
     }
     
     func clipImage(angle: CGFloat, editRect: CGRect, isCircle: Bool) -> UIImage {
-        let a = ((Int(angle) % 360) - 360) % 360
+        guard angle.isFinite,
+              editRect.origin.x.isFinite, editRect.origin.y.isFinite,
+              editRect.width.isFinite, editRect.height.isFinite,
+              editRect.width > 0, editRect.height > 0,
+              editRect.width <= 16_384, editRect.height <= 16_384 else {
+            return base
+        }
+        var normalizedAngle = angle.truncatingRemainder(dividingBy: 360).rounded()
+        if normalizedAngle > 0 { normalizedAngle -= 360 }
+        let a = Int(normalizedAngle)
         var newImage: UIImage = base
         if a == -90 {
             newImage = rotate(orientation: .left)
@@ -862,7 +909,7 @@ public extension PTPOP where Base: UIImage {
         } else if a == -270 {
             newImage = rotate(orientation: .right)
         }
-        guard editRect.size != newImage.size else {
+        guard editRect.size != newImage.size || isCircle else {
             return newImage
         }
         
@@ -1067,7 +1114,8 @@ public extension PTPOP where Base: UIImage {
     }
 
     @MainActor
-    static func animateGifImage(data: Data) -> UIImage? {
+    static func animateGifImage(data: Data,
+                                configuration: PTGIFDecodeConfiguration = .default) -> UIImage? {
         // English: Decode one frame at a time so ImageIO does not eagerly retain every decoded frame.
         // Español: Decodifica un fotograma cada vez para que ImageIO no retenga todos los fotogramas de forma anticipada.
         // 中文：逐帧解码，避免 ImageIO 提前长期持有所有已解码帧。
@@ -1086,11 +1134,7 @@ public extension PTPOP where Base: UIImage {
             return UIImage(data: data)
         }
 
-        var maxFrameCount = 50
-        #if POOTOOLS_IMAGEEDITOR
-        maxFrameCount = PTImageEditorConfig.share.maxFrameCountForGIF
-        #endif
-        
+        let maxFrameCount = configuration.boundedMaxFrameCount
         let ratio = CGFloat(max(frameCount, maxFrameCount)) / CGFloat(maxFrameCount)
         frameCount = min(frameCount, maxFrameCount)
 
@@ -1108,11 +1152,16 @@ public extension PTPOP where Base: UIImage {
                 // Get current animated GIF frame duration
                 // Obtiene la duración actual del fotograma GIF animado.
                 // 获取当前 GIF 动画帧的显示时长。
-                let currFrameDuration = getFrameDuration(from: imageSource, at: index) * min(ratio, 3)
+                let currFrameDuration = getFrameDuration(from: imageSource, at: index) * Double(min(ratio, 3))
                 // Second to ms
                 // Convierte los segundos a milisegundos.
                 // 将秒转换为毫秒。
-                frameDuration.append(Int(currFrameDuration * 1000))
+                guard currFrameDuration.isFinite else { return nil }
+                let milliseconds = min(max(currFrameDuration * 1_000, 1), Double(Int.max))
+                frameDuration.append(Int(milliseconds.rounded()))
+
+                let pixelCount = Int64(imageRef.width) * Int64(imageRef.height)
+                guard pixelCount > 0, pixelCount <= 16 * 1024 * 1024 else { return nil }
 
                 return UIImage(cgImage: imageRef, scale: 1, orientation: .up)
             }
@@ -1124,7 +1173,9 @@ public extension PTPOP where Base: UIImage {
         }
         var sum = 0
         for val in frameDuration {
-            sum += val
+            let (next, overflow) = sum.addingReportingOverflow(val)
+            guard !overflow else { return UIImage(data: data) }
+            sum = next
         }
 
         let duration: Int = sum
@@ -1132,6 +1183,15 @@ public extension PTPOP where Base: UIImage {
         // 求出每一帧的最大公约数
         let gcd = gcdForArray(frameDuration)
         var frames = [UIImage]()
+        var expandedFrameCount = 0
+        for value in frameDuration {
+            let (next, overflow) = expandedFrameCount.addingReportingOverflow(value / gcd)
+            guard !overflow else { return UIImage(data: data) }
+            expandedFrameCount = next
+        }
+        guard expandedFrameCount > 0, expandedFrameCount <= 2_000 else {
+            return UIImage(data: data)
+        }
 
         for i in 0..<frameCount {
             let frameImage = images[i]
@@ -1167,7 +1227,9 @@ public extension PTPOP where Base: UIImage {
         guard let frameDuration = duration else {
             return defaultFrameDuration
         }
-        return frameDuration.doubleValue > 0.011 ? frameDuration.doubleValue : defaultFrameDuration
+        let value = frameDuration.doubleValue
+        guard value.isFinite, value > 0 else { return defaultFrameDuration }
+        return min(max(value, 0.011), 60)
     }
 
     private static func gcdForArray(_ array: [Int]) -> Int {
@@ -1175,7 +1237,7 @@ public extension PTPOP where Base: UIImage {
             return 1
         }
 
-        var gcd = array[0]
+        var gcd = max(0, array[0])
 
         for val in array {
             gcd = gcdForPair(val, gcd)
@@ -1186,24 +1248,17 @@ public extension PTPOP where Base: UIImage {
 
     private static func gcdForPair(_ num1: Int?, _ num2: Int?) -> Int {
         guard var num1 = num1, var num2 = num2 else {
-            return num1 ?? (num2 ?? 0)
+            return max(0, num1 ?? (num2 ?? 0))
         }
-        
-        if num1 < num2 {
-            swap(&num1, &num2)
+        num1 = max(0, num1)
+        num2 = max(0, num2)
+        guard num1 != 0 || num2 != 0 else { return 1 }
+        while num2 != 0 {
+            let remainder = num1 % num2
+            num1 = num2
+            num2 = remainder
         }
-
-        var rest: Int
-        while true {
-            rest = num1 % num2
-
-            if rest == 0 {
-                return num2
-            } else {
-                num1 = num2
-                num2 = rest
-            }
-        }
+        return max(1, num1)
     }
 }
 

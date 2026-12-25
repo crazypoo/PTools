@@ -22,6 +22,7 @@ public extension UIButton {
     @MainActor
     private struct AssociatedKeys {
         static var CountdownTimerKey: UInt8 = 0
+        static var webImageRequestID: UInt8 = 0
     }
     
     // MARK: - Runtime
@@ -44,11 +45,19 @@ public extension UIButton {
                               forState: UIControl.State = .normal,
                               loadedHandler: PTImageLoadHandler? = nil) {
         let empty = placeholder ?? PTAppBaseConfig.share.defaultPlaceholderImage
-        guard let _ = URL(string: imageString) else {
-            loadedHandler?(nil, nil, nil)
+        let requestID = UUID()
+        var requestIDs = objc_getAssociatedObject(self, &AssociatedKeys.webImageRequestID) as? [UInt: UUID] ?? [:]
+        requestIDs[forState.rawValue] = requestID
+        objc_setAssociatedObject(self, &AssociatedKeys.webImageRequestID, requestIDs, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        guard let url = URL(string: imageString) else {
+            loadedHandler?(PTImageLoadingError.unsupportedSource, nil, nil)
             return
         }
-        kf.setImage(with: URL(string: imageString), for: forState,placeholder: empty,options: PTAppBaseConfig.share.webImageLoadOptions(),completionHandler: { result in
+        kf.setImage(with: url, for: forState, placeholder: empty, options: PTAppBaseConfig.share.webImageLoadOptions(), completionHandler: { [weak self] result in
+            guard let self,
+                  let requestIDs = objc_getAssociatedObject(self, &AssociatedKeys.webImageRequestID) as? [UInt: UUID],
+                  let currentID = requestIDs[forState.rawValue],
+                  currentID == requestID else { return }
             switch result {
             case .success(let result):
                 loadedHandler?(nil,result.originalSource.url,result.image)
@@ -56,18 +65,6 @@ public extension UIButton {
                 loadedHandler?(error,nil,nil)
             }
         })
-    }
-
-    /// Legacy SDWebImage name kept for source compatibility.
-    @available(*, deprecated, renamed: "pt_setWebImage(imageString:placeholder:forState:loadedHandler:)")
-    @objc func pt_SDWebImage(imageString: String,
-                             placeholder: UIImage? = nil,
-                             forState: UIControl.State = .normal,
-                             loadedHandler: PTImageLoadHandler? = nil) {
-        pt_setWebImage(imageString: imageString,
-                       placeholder: placeholder,
-                       forState: forState,
-                       loadedHandler: loadedHandler)
     }
     
     func layoutButtonWithEdgeInsets(style:PTLayoutButtonStyle,

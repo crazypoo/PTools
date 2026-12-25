@@ -26,8 +26,11 @@ gates:
     script: Scripts/validate_ptmodel_network.sh
     workflowJob: unit-tests
   - id: CONCURRENCY
-    script: Scripts/validate_xcode_source_warnings.sh
+    script: Scripts/validate_swiftpm_source_warnings.sh
     workflowJob: strict-concurrency
+  - id: PT601_V3
+    script: Scripts/CI/quality_gate.sh pt601
+    workflowJob: pt601-v3-safety
   - id: SPM
     script: Scripts/validate_spm_module_contract.sh --check && Scripts/validate_spm_distribution_contract.sh && python3 Scripts/CI/validate_pt6_v6_contract.py
     workflowJob: spm

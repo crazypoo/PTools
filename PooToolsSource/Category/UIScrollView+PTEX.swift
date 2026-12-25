@@ -150,12 +150,6 @@ public extension PTPOP where Base : UIScrollView {
     @MainActor func scrollToLeftAnimation(animation: Bool) {
         var off = base.contentOffset
         off.x = 0 - base.contentInset.left
-        base.setContentOffset(off, animated: true)
-    }
-
-    /// Legacy misspelling kept as a source-compatible bridge.
-    @available(*, deprecated, renamed: "scrollToLeftAnimation(animation:)")
-    @MainActor func scrolToLeftAnimation(animation: Bool) {
-        scrollToLeftAnimation(animation: animation)
+        base.setContentOffset(off, animated: animation)
     }
 }

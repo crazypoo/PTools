@@ -103,9 +103,18 @@ public extension URL {
             return nil
         }
 
-        let dict = Dictionary(uniqueKeysWithValues: queryItems.compactMap { item in
-            item.value.map { (item.name, $0) }
-        })
+        var dict: [String: Any] = [:]
+        for item in queryItems {
+            guard let value = item.value, !item.name.isEmpty else { continue }
+            if let existing = dict[item.name] as? [String] {
+                dict[item.name] = existing + [value]
+            } else if let existing = dict[item.name] as? String {
+                dict[item.name] = [existing, value]
+            } else {
+                dict[item.name] = value
+            }
+        }
+        guard !dict.isEmpty else { return nil }
 
         if let data = try? JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted]),
            let jsonString = String(data: data, encoding: .utf8) {

@@ -349,6 +349,9 @@
     "PooToolsSource/Base/PTNavigationBarManager+Components.swift": [
       "ptools"
     ],
+    "PooToolsSource/Base/PTNavigationBarManager+Metrics.swift": [
+      "ptools"
+    ],
     "PooToolsSource/Base/PTNavigationBarManager.swift": [
       "ptools"
     ],
@@ -370,13 +373,7 @@
     "PooToolsSource/Base/PTPlayerViewController.swift": [
       "ptools"
     ],
-    "PooToolsSource/Base/PTSnapKitEX.swift": [
-      "ptools"
-    ],
     "PooToolsSource/Base/PTTabBarDynamicBadgeStore.swift": [
-      "ptools"
-    ],
-    "PooToolsSource/Base/PTTabBarDynamicCore.swift": [
       "ptools"
     ],
     "PooToolsSource/Base/PTTabBarDynamicLifecycle.swift": [
@@ -4640,5 +4637,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1546
+  "source_count": 1545
 }

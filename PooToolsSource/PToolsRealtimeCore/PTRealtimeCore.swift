@@ -114,8 +114,12 @@ public struct PTSSEParser: Sendable {
     public var reconnectDelay: Duration? { persistentReconnectDelay }
     public private(set) var didExceedBudget = false
 
-    public init(maximumEventBytes: Int = 1 * 1024 * 1024,
-                maximumDataLines: Int = 10_000) {
+    public init() {
+        self.init(maximumEventBytes: 1 * 1024 * 1024, maximumDataLines: 10_000)
+    }
+
+    public init(maximumEventBytes: Int,
+                maximumDataLines: Int) {
         self.maximumEventBytes = min(max(1, maximumEventBytes), 4 * 1024 * 1024)
         self.maximumDataLines = min(max(1, maximumDataLines), 100_000)
     }

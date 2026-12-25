@@ -244,9 +244,19 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "Data/pt601-v2-status.json")
     parser.add_argument("--provenance-output", type=Path, default=ROOT / "Data/pt601-v2-provenance.json")
+    parser.add_argument(
+        "--postcommit-revision",
+        help="Optional externally verified commit SHA. Without it, the ledger records only the precommit parent.",
+    )
     args = parser.parse_args()
 
-    current_revision = git("rev-parse", "HEAD") or "working-tree"
+    parent_revision = git("rev-parse", "HEAD") or "working-tree"
+    postcommit_revision = None
+    if args.postcommit_revision:
+        postcommit_revision = git("rev-parse", f"{args.postcommit_revision}^{{commit}}")
+        if len(postcommit_revision) != 40 or any(character not in "0123456789abcdef" for character in postcommit_revision.lower()):
+            raise SystemExit(f"postcommit revision cannot be resolved: {args.postcommit_revision}")
+    candidate_revision = postcommit_revision or parent_revision
     working_tree = "DIRTY" if git("status", "--short") else "CLEAN"
     digest = source_inputs_digest()
     tasks = build_tasks()
@@ -284,8 +294,11 @@ def main() -> int:
         "currentVersion": "6.0.1",
         "targetVersion": "6.0.1",
         "baseRevision": BASE_REVISION,
-        "candidateRevision": current_revision,
-        "candidateRevisionKind": "HEAD_WITH_WORKTREE" if working_tree == "DIRTY" else "CLEAN_HEAD",
+        "precommitParentRevision": parent_revision,
+        "precommitInputDigest": digest,
+        "postCommitRevision": postcommit_revision,
+        "candidateRevision": candidate_revision,
+        "candidateRevisionKind": "POSTCOMMIT_EXTERNALLY_VERIFIED" if postcommit_revision else "PRECOMMIT_PARENT",
         "sourceInputsDigest": digest,
         "workingTree": working_tree,
         "generatedAt": now(),
@@ -309,8 +322,11 @@ def main() -> int:
         "plan": "PT601-V2-001..097",
         "version": "6.0.1",
         "baseRevision": BASE_REVISION,
-        "candidateRevision": current_revision,
-        "candidateRevisionKind": "HEAD_WITH_WORKTREE" if working_tree == "DIRTY" else "CLEAN_HEAD",
+        "precommitParentRevision": parent_revision,
+        "precommitInputDigest": digest,
+        "postCommitRevision": postcommit_revision,
+        "candidateRevision": candidate_revision,
+        "candidateRevisionKind": "POSTCOMMIT_EXTERNALLY_VERIFIED" if postcommit_revision else "PRECOMMIT_PARENT",
         "protectedTag": "6.0.0",
         "protectedTagRevision": git("rev-parse", "6.0.0^{commit}") or PROTECTED_TAG_REVISION,
         "sourceInputsDigest": digest,

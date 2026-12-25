@@ -1,14 +1,10 @@
 <!--
-Current report metadata.
 AUTO-GENERATED FILE.
-Repository: crazypoo/PTools
-Branch: master
-Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
-Source version: 6.0.1
-Source inputs digest: 2f67a6c8c47314660e0f589c6dc44f9efabc03879667518f53a9b8ea9378f20a
-Generator version: 1
+DO NOT EDIT MANUALLY.
+
 Generator: Scripts/report_public_api.rb
-Generated at: 2026-12-24T12:27:23Z
+Source revision: 8a5a0a5a38d5c743614d4cd1a3b2cd85700a8cf5
+Generated at: 2026-12-25T05:23:48Z
 -->
 
 # PTools 当前公开 API 清单
@@ -224,15 +220,15 @@ Generated at: 2026-12-24T12:27:23Z
 | Animation | (module) | PooToolsSource/Animation/PTPurchaseCarAnimationTool.swift:11 | public typealias AnimationFinishBlock = (_ finish: Bool) -> Void |
 | Animation | (module) | PooToolsSource/Animation/PTPurchaseCarAnimationTool.swift:14 | public enum PTPurchaseCarAnimationTool { |
 | Animation | (module) | PooToolsSource/Animation/PTWaterWaveView.swift:12 | public class PTWaterWaveView: UIView { |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:52 | open var waveWidth:CGFloat = 0 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:53 | open var waveheight:CGFloat = 10 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:56 | open var waveColor:UIColor = .white |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:59 | open var waveSpeed:CGFloat = 2.5 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:62 | open var waveOffsetX:CGFloat = 0 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:63 | open var wavePointY:CGFloat = 208 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:66 | open var waveAmplitude:CGFloat = 10 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:69 | open var waveCycle:CGFloat = 0 |
-| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:72 | public init(startColor:UIColor, endColor:UIColor) { |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:49 | open var waveWidth:CGFloat = 0 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:50 | open var waveheight:CGFloat = 10 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:53 | open var waveColor:UIColor = .white |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:56 | open var waveSpeed:CGFloat = 2.5 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:59 | open var waveOffsetX:CGFloat = 0 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:60 | open var wavePointY:CGFloat = 208 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:63 | open var waveAmplitude:CGFloat = 10 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:66 | open var waveCycle:CGFloat = 0 |
+| Animation | PTWaterWaveView | PooToolsSource/Animation/PTWaterWaveView.swift:69 | public init(startColor:UIColor, endColor:UIColor) { |
 | AppDelegate | (module) | PooToolsSource/AppDelegate/PTAppDelegate.swift:11 | open class PTAppDelegate: UIResponder,UIApplicationDelegate { |
 | AppDelegate | PTAppDelegate | PooToolsSource/AppDelegate/PTAppDelegate.swift:12 | open var window: UIWindow? |
 | AppDelegate | (module) | PooToolsSource/AppDelegate/PTAppScenesDelegate.swift:12 | open class PTAppScenesDelegate: PTAppDelegate {} |
@@ -1435,6 +1431,10 @@ Generated at: 2026-12-24T12:27:23Z
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Components.swift:111 | public func setLeftView(_ views: [UIView], spacing: CGFloat = 8) { |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Components.swift:138 | public func setRightViews(_ views: [UIView], spacing: CGFloat = 8) { |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Components.swift:162 | public func setTitleView(_ view: UIView?, fillSpace: Bool = false) { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Metrics.swift:14 | public func currentNavLargeTitleBarHeight() -> CGFloat { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Metrics.swift:21 | public func currentNavBarHeight() -> CGFloat { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Metrics.swift:31 | public func currentNavigationContentHeight(in navigationController: UINavigationController? = nil) -> CGFloat { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager+Metrics.swift:45 | public func currentNavigationTopInset(in view: UIView, navigationController: UINavigationController? = nil) -> CGFloat { |
 | Base | (module) | PooToolsSource/Base/PTNavigationBarManager.swift:7 | public final class PTNavigationBarManager:NSObject { |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:163 | public var tabBarHandler: ((UINavigationController, UIViewController, Bool, UIViewControllerTransitionCoordinator?) -> Void)? |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1184 | public func installIfNeeded(in nav: UINavigationController) { |
@@ -1447,14 +1447,10 @@ Generated at: 2026-12-24T12:27:23Z
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1339 | public func update(item: PTNavBarItem, for vc: UIViewController) { |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1354 | public func navigationGeometry(in navigationController: UINavigationController) -> PTNavigationBarGeometry? { |
 | Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1390 | public func measuredNavigationTopInset(in targetView: UIView, navigationController: UINavigationController) -> CGFloat? { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1498 | public func currentNavLargeTitleBarHeight() -> CGFloat { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1505 | public func currentNavBarHeight() -> CGFloat { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1517 | public func currentNavigationContentHeight(in navigationController: UINavigationController? = nil) -> CGFloat { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1531 | public func currentNavigationTopInset(in view: UIView, navigationController: UINavigationController? = nil) -> CGFloat { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1545 | public func navigationController(_ navigationController: UINavigationController, willShow viewController: UIViewController, animated: Bool) { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1707 | public func navigationController(_ navigationController: UINavigationController, didShow viewController: UIViewController, animated: Bool) { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1967 | public func restoreIfNeeded(for vc: UIViewController) { |
-| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1994 | public func refreshCurrentNavBar() { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1494 | public func navigationController(_ navigationController: UINavigationController, willShow viewController: UIViewController, animated: Bool) { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1656 | public func navigationController(_ navigationController: UINavigationController, didShow viewController: UIViewController, animated: Bool) { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1916 | public func restoreIfNeeded(for vc: UIViewController) { |
+| Base | PTNavigationBarManager | PooToolsSource/Base/PTNavigationBarManager.swift:1943 | public func refreshCurrentNavBar() { |
 | Base | (module) | PooToolsSource/Base/PTNavigationBarManagerSupport.swift:13 | public enum PTScreenShotActionType { |
 | Base | (module) | PooToolsSource/Base/PTNavigationBarManagerSupport.swift:17 | @objc public enum VCStatusBarChangeStatusType : Int { |
 | Base | (module) | PooToolsSource/Base/PTNavigationBarManagerSupport.swift:21 | public struct PTNavigationBarGeometry { |
@@ -2055,8 +2051,8 @@ Generated at: 2026-12-24T12:27:23Z
 | Category | CGFloat | PooToolsSource/Category/CGFloat+PTEX.swift:252 | public var adapter: CGFloat { |
 | Category | CGRect | PooToolsSource/Category/CGRect+PTEX.swift:70 | public typealias PTNumberValueAdapterType = CGRect |
 | Category | CGRect | PooToolsSource/Category/CGRect+PTEX.swift:71 | public var adapter: CGRect { |
-| Category | CGSize | PooToolsSource/Category/CGSize+PTEX.swift:71 | public typealias PTNumberValueAdapterType = CGSize |
-| Category | CGSize | PooToolsSource/Category/CGSize+PTEX.swift:72 | public var adapter: CGSize { |
+| Category | CGSize | PooToolsSource/Category/CGSize+PTEX.swift:81 | public typealias PTNumberValueAdapterType = CGSize |
+| Category | CGSize | PooToolsSource/Category/CGSize+PTEX.swift:82 | public var adapter: CGSize { |
 | Category | (module) | PooToolsSource/Category/CLGeocoder+PTEX.swift:12 | public typealias InChinaMainlandCallback = @Sendable (_ errMsg: String?, _ inChinaMainland: Bool) -> Void |
 | Category | (module) | PooToolsSource/Category/CLGeocoder+PTEX.swift:13 | public typealias InHMTCallback = @Sendable (_ errMsg: String?, _ inHMT: Bool) -> Void |
 | Category | (module) | PooToolsSource/Category/CLGeocoder+PTEX.swift:14 | public typealias CLPlacemarkCallback = @Sendable (_ errMsg: String?, _ placemark: CLPlacemark?) -> Void |
@@ -2068,11 +2064,11 @@ Generated at: 2026-12-24T12:27:23Z
 | Category | Double | PooToolsSource/Category/Double+PTEX.swift:142 | public typealias PTNumberValueAdapterType = Double |
 | Category | Double | PooToolsSource/Category/Double+PTEX.swift:143 | public var adapter: Double { |
 | Category | (module) | PooToolsSource/Category/FileManager+PTEX.swift:41 | public enum BasePath { |
-| Category | Float | PooToolsSource/Category/Float+PTEX.swift:97 | public typealias PTNumberValueAdapterType = Float |
-| Category | Float | PooToolsSource/Category/Float+PTEX.swift:98 | public var adapter: Float { |
+| Category | Float | PooToolsSource/Category/Float+PTEX.swift:108 | public typealias PTNumberValueAdapterType = Float |
+| Category | Float | PooToolsSource/Category/Float+PTEX.swift:109 | public var adapter: Float { |
 | Category | (module) | PooToolsSource/Category/Int+PTEX.swift:11 | public enum PTMontiStatusType:Int { |
-| Category | Int | PooToolsSource/Category/Int+PTEX.swift:105 | public typealias PTNumberValueAdapterType = Int |
-| Category | Int | PooToolsSource/Category/Int+PTEX.swift:106 | public var adapter: Int { |
+| Category | Int | PooToolsSource/Category/Int+PTEX.swift:108 | public typealias PTNumberValueAdapterType = Int |
+| Category | Int | PooToolsSource/Category/Int+PTEX.swift:109 | public var adapter: Int { |
 | Category | (module) | PooToolsSource/Category/NSDecimalNumberHandler+PTEX.swift:22 | public enum RoundingMode : UInt { |
 | Category | (module) | PooToolsSource/Category/NSDecimalNumberHandler+PTEX.swift:32 | public enum DecimalNumberHandlerType: String { |
 | Category | (module) | PooToolsSource/Category/NSImageView+PTEX.swift:15 | public typealias PTGIFImageTask = (NSImageView) -> Void |
@@ -2165,7 +2161,7 @@ Generated at: 2026-12-24T12:27:23Z
 | Category | (module) | PooToolsSource/Category/String+PTEX.swift:179 | public enum PTHashType { |
 | Category | (module) | PooToolsSource/Category/String+PTEX.swift:188 | public enum PTConstellationType { |
 | Category | (module) | PooToolsSource/Category/UIButton+PTEX.swift:17 | public typealias TouchedBlock = (_ sender:UIButton) -> Void |
-| Category | (module) | PooToolsSource/Category/UIButton+PTEX.swift:327 | public class ConsoleMenuButton: UIButton { } |
+| Category | (module) | PooToolsSource/Category/UIButton+PTEX.swift:336 | public class ConsoleMenuButton: UIButton { } |
 | Category | (module) | PooToolsSource/Category/UIColor+PTEX.swift:11 | public enum PTColorTone { |
 | Category | (module) | PooToolsSource/Category/UIControl+PTMenu.swift:8 | public struct PTControlMenuSelectionItem<ID: Hashable> { |
 | Category | PTControlMenuSelectionItem | PooToolsSource/Category/UIControl+PTMenu.swift:12 | public let id: ID |
@@ -2178,13 +2174,16 @@ Generated at: 2026-12-24T12:27:23Z
 | Category | (module) | PooToolsSource/Category/UIGestureRecognizer+PTEX.swift:21 | public final class PTGestureActionToken: @MainActor Hashable { |
 | Category | PTGestureActionToken | PooToolsSource/Category/UIGestureRecognizer+PTEX.swift:34 | public func cancel() { |
 | Category | PTGestureActionToken | PooToolsSource/Category/UIGestureRecognizer+PTEX.swift:42 | public func hash(into hasher: inout Hasher) { |
-| Category | (module) | PooToolsSource/Category/UIImage+PTEX.swift:1168 | public enum CompressionMode: Sendable { |
+| Category | (module) | PooToolsSource/Category/UIImage+PTEX.swift:25 | public struct PTGIFDecodeConfiguration: Sendable, Equatable { |
+| Category | PTGIFDecodeConfiguration | PooToolsSource/Category/UIImage+PTEX.swift:26 | public var maxFrameCount: Int |
+| Category | PTGIFDecodeConfiguration | PooToolsSource/Category/UIImage+PTEX.swift:28 | public init(maxFrameCount: Int = 50) { |
+| Category | (module) | PooToolsSource/Category/UIImage+PTEX.swift:1266 | public enum CompressionMode: Sendable { |
 | Category | UIImageView | PooToolsSource/Category/UIImage+PTFaceAware.swift:34 | public var debugFaceAware: Bool { |
 | Category | UIImageView | PooToolsSource/Category/UIImage+PTFaceAware.swift:45 | public var focusOnFaces: Bool { |
 | Category | UIImageView | PooToolsSource/Category/UIImage+PTFaceAware.swift:55 | public var didFocusOnFaces: (() -> Void)? { |
 | Category | UIImageView | PooToolsSource/Category/UIImage+PTFaceAware.swift:69 | public func set(image: UIImage?, focusOnFaces: Bool) { |
-| Category | (module) | PooToolsSource/Category/UIImageView+PTEX.swift:139 | public typealias PTGIFImageTask = (UIImageView) -> Void |
-| Category | (module) | PooToolsSource/Category/UIImageView+PTEX.swift:140 | public typealias PTGIFImageFailTask = (UIImageView,URL,Error?) -> Void |
+| Category | (module) | PooToolsSource/Category/UIImageView+PTEX.swift:147 | public typealias PTGIFImageTask = (UIImageView) -> Void |
+| Category | (module) | PooToolsSource/Category/UIImageView+PTEX.swift:148 | public typealias PTGIFImageFailTask = (UIImageView,URL,Error?) -> Void |
 | Category | (module) | PooToolsSource/Category/UIPageControl+PTEX.swift:12 | public typealias PageControlTouchedBlock = (_ sender:UIPageControl) -> Void |
 | Category | (module) | PooToolsSource/Category/UIRefreshControl+PTEX.swift:10 | public typealias RefreshedBlock = (_ sender:UIRefreshControl) -> Void |
 | Category | (module) | PooToolsSource/Category/UIScreen+PTEX.swift:13 | public enum UIScreenShotType { |
@@ -2625,21 +2624,21 @@ Generated at: 2026-12-24T12:27:23Z
 | Core | (module) | PooToolsSource/Core/PTGifManager.swift:19 | public typealias PlatformImageView = NSImageView |
 | Core | (module) | PooToolsSource/Core/PTGifManager.swift:21 | public typealias PlatformImageView = UIImageView |
 | Core | (module) | PooToolsSource/Core/PTGifManager.swift:24 | public typealias PTGifLevelOfIntegrity = Float |
-| Core | (module) | PooToolsSource/Core/PTGifManager.swift:42 | public enum PTGifParseError: Error,Sendable { |
-| Core | PTGifParseError | PooToolsSource/Core/PTGifManager.swift:53 | public var errorDescription: String? { |
-| Core | (module) | PooToolsSource/Core/PTGifManager.swift:68 | open class PTGifManager { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:82 | open var haveCache: Bool |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:83 | open var remoteCache : [URL : Data] = [:] |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:84 | public var mode: RunLoop.Mode = .common |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:89 | public init(memoryLimit: Int) { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:97 | public func startTimerIfNeeded() { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:127 | public func stopTimer() { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:139 | open func addImageView(_ imageView: PlatformImageView) -> Bool { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:154 | open func deleteImageView(_ imageView: PlatformImageView) { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:163 | open func updateCacheSize(for imageView: PlatformImageView, add: Bool) { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:172 | open func clear() { |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:181 | open func containsImageView(_ imageView: PlatformImageView) -> Bool{ |
-| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:188 | open func hasCache(_ imageView: PlatformImageView) -> Bool { |
+| Core | (module) | PooToolsSource/Core/PTGifManager.swift:58 | public enum PTGifParseError: Error,Sendable { |
+| Core | PTGifParseError | PooToolsSource/Core/PTGifManager.swift:69 | public var errorDescription: String? { |
+| Core | (module) | PooToolsSource/Core/PTGifManager.swift:84 | open class PTGifManager { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:98 | open var haveCache: Bool |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:99 | open var remoteCache : [URL : Data] = [:] |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:100 | public var mode: RunLoop.Mode = .common |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:105 | public init(memoryLimit: Int) { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:113 | public func startTimerIfNeeded() { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:160 | public func stopTimer() { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:174 | open func addImageView(_ imageView: PlatformImageView) -> Bool { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:189 | open func deleteImageView(_ imageView: PlatformImageView) { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:198 | open func updateCacheSize(for imageView: PlatformImageView, add: Bool) { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:207 | open func clear() { |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:216 | open func containsImageView(_ imageView: PlatformImageView) -> Bool{ |
+| Core | PTGifManager | PooToolsSource/Core/PTGifManager.swift:223 | open func hasCache(_ imageView: PlatformImageView) -> Bool { |
 | Core | (module) | PooToolsSource/Core/PTGroupAvatarComposer.swift:17 | public enum PTGroupAvatarComposer { |
 | Core | PTGroupAvatarComposer | PooToolsSource/Core/PTGroupAvatarComposer.swift:18 | public struct Options { |
 | Core | PTGroupAvatarComposer.Options | PooToolsSource/Core/PTGroupAvatarComposer.swift:19 | public var gap: CGFloat |
@@ -3901,7 +3900,7 @@ Generated at: 2026-12-24T12:27:23Z
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:49 | public var title: String? { |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:53 | public var details: String? { |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:58 | public var autoHideWhenProgressCompletes: Bool = true |
-| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:61 | public var progress: Float = 0.0 { |
+| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:62 | public var progress: Float { |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:83 | public var minShowTime: TimeInterval = 0.0 |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:86 | public var graceTime: TimeInterval = 0.0 |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:89 | public var completionBlock: (() -> Void)? |
@@ -3918,9 +3917,9 @@ Generated at: 2026-12-24T12:27:23Z
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:138 | public var detailsFont: UIFont = .systemFont(ofSize: 14) { |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:143 | public var blurEffectStyle: UIBlurEffect.Style = .systemThickMaterial { |
 | Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:152 | public var bezelColor: UIColor? { |
-| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:404 | public func hide(animated: Bool, afterDelay delay: TimeInterval) { |
-| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:422 | public func show(animated: Bool) { |
-| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:473 | public func hide(animated: Bool) { |
+| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:407 | public func hide(animated: Bool, afterDelay delay: TimeInterval) { |
+| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:425 | public func show(animated: Bool) { |
+| Hud | PTProgressHUD | PooToolsSource/Hud/PTProgressHUD.swift:476 | public func hide(animated: Bool) { |
 | ImageEditor | (module) | PooToolsSource/ImageEditor/PTAdjustSliderView.swift:22 | public struct PTAdjustStatus { |
 | ImageEditor | PTAdjustStatus | PooToolsSource/ImageEditor/PTAdjustSliderView.swift:23 | public var brightness: Float = 1 |
 | ImageEditor | PTAdjustStatus | PooToolsSource/ImageEditor/PTAdjustSliderView.swift:24 | public var contrast: Float = 0 |
@@ -4038,34 +4037,34 @@ Generated at: 2026-12-24T12:27:23Z
 | ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:33 | public var backHandler:PTActionTask? |
 | ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:615 | public init(readyEditImage: UIImage) { |
 | ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:984 | public func editImageShow(vc:UIViewController) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1316 | public func viewForZooming(in scrollView: UIScrollView) -> UIView? { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1320 | public func scrollViewDidZoom(_ scrollView: UIScrollView) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1325 | public func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1345 | public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1352 | public func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1362 | public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1389 | public func editorManager(_ manager: PTMediaEditManager, didUpdateActions actions: [PTMediaEditorAction], redoActions: [PTMediaEditorAction]) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1394 | public func editorManager(_ manager: PTMediaEditManager, undoAction action: PTMediaEditorAction) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1413 | public func editorManager(_ manager: PTMediaEditManager, redoAction action: PTMediaEditorAction) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1528 | public var engineScrollView: UIScrollView { mainScrollView } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1529 | public var engineOriginalImageSize: CGSize { originalImage.size } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1530 | public var engineEditImageSize: CGSize { editImage.size } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1531 | public var engineEditRect: CGRect { currentClipStatus.editRect } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1532 | public var engineShouldSwapSize: Bool { shouldSwapSize } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1533 | public var engineCurrentAngle: CGFloat { currentClipStatus.angle } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1534 | public var engineEditorManager: PTMediaEditManager { editorManager } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1535 | public var engineEraserCircleView: UIImageView { eraserCircleView } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1537 | public var engineOriginalImage: UIImage { originalImage } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1538 | public var engineCurrentEditImage: UIImage { editImage } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1541 | public func engineUpdateEditImage(_ newImage: UIImage) { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1546 | public var engineMainView: UIView { view } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1547 | public var engineViewController: UIViewController { self } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1548 | public var engineAshbinView: UIView { ashbinView } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1549 | public var engineAshbinImgView: UIImageView { ashbinImgView } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1551 | public var engineImageWithoutAdjust: UIImage { editImageWithoutAdjust } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1554 | public func engineRequestAdjustReferenceImage() -> UIImage { |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1563 | public var engineThumbnailImage: UIImage? { thumbnailImage } |
-| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1566 | public func engineDidUpdateFilteredBaseImage(_ newBaseImage: UIImage) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1320 | public func viewForZooming(in scrollView: UIScrollView) -> UIView? { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1324 | public func scrollViewDidZoom(_ scrollView: UIScrollView) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1329 | public func scrollViewDidEndZooming(_ scrollView: UIScrollView, with view: UIView?, atScale scale: CGFloat) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1349 | public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1356 | public func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1366 | public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1393 | public func editorManager(_ manager: PTMediaEditManager, didUpdateActions actions: [PTMediaEditorAction], redoActions: [PTMediaEditorAction]) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1398 | public func editorManager(_ manager: PTMediaEditManager, undoAction action: PTMediaEditorAction) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1417 | public func editorManager(_ manager: PTMediaEditManager, redoAction action: PTMediaEditorAction) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1532 | public var engineScrollView: UIScrollView { mainScrollView } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1533 | public var engineOriginalImageSize: CGSize { originalImage.size } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1534 | public var engineEditImageSize: CGSize { editImage.size } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1535 | public var engineEditRect: CGRect { currentClipStatus.editRect } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1536 | public var engineShouldSwapSize: Bool { shouldSwapSize } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1537 | public var engineCurrentAngle: CGFloat { currentClipStatus.angle } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1538 | public var engineEditorManager: PTMediaEditManager { editorManager } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1539 | public var engineEraserCircleView: UIImageView { eraserCircleView } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1541 | public var engineOriginalImage: UIImage { originalImage } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1542 | public var engineCurrentEditImage: UIImage { editImage } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1545 | public func engineUpdateEditImage(_ newImage: UIImage) { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1550 | public var engineMainView: UIView { view } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1551 | public var engineViewController: UIViewController { self } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1552 | public var engineAshbinView: UIView { ashbinView } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1553 | public var engineAshbinImgView: UIImageView { ashbinImgView } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1555 | public var engineImageWithoutAdjust: UIImage { editImageWithoutAdjust } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1558 | public func engineRequestAdjustReferenceImage() -> UIImage { |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1567 | public var engineThumbnailImage: UIImage? { thumbnailImage } |
+| ImageEditor | PTEditImageViewController | PooToolsSource/ImageEditor/PTEditImageViewController.swift:1570 | public func engineDidUpdateFilteredBaseImage(_ newBaseImage: UIImage) { |
 | ImageEditor | (module) | PooToolsSource/ImageEditor/PTEditInputProtocol.swift:13 | public protocol PTTextEditorConfigurable: UIViewController { |
 | ImageEditor | (module) | PooToolsSource/ImageEditor/PTEditInputViewController.swift:22 | public class PTEditInputViewController: PTBaseViewController,PTTextEditorConfigurable { |
 | ImageEditor | PTEditInputViewController | PooToolsSource/ImageEditor/PTEditInputViewController.swift:45 | public var endInput: ((String, UIColor, UIFont, UIImage?, PTInputTextStyle) -> Void)? |
@@ -4109,47 +4108,48 @@ Generated at: 2026-12-24T12:27:23Z
 | ImageEditor | (module) | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:35 | public class PTImageEditorConfig: NSObject { |
 | ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:48 | public var outputPolicy: PTImageEditorOutputPolicy = .safe |
 | ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:51 | public var maxFrameCountForGIF = 50 |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:55 | public var textStickerDefaultTextColor = UIColor.white |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:57 | public var textStickerDefaultFont: UIFont? |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:62 | public var adjustSliderType: PTAdjustSliderType = .vertical |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:65 | public var adjustSliderNormalColor: UIColor = .white |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:69 | public var themeColor: UIColor = .purple |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:74 | public var adjustSliderTintColor: UIColor { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:84 | public var impactFeedbackWhenAdjustSliderValueIsZero = true |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:86 | public var impactFeedbackStyle: UIImpactFeedbackGenerator.FeedbackStyle = .medium |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:96 | public var clipRatios: [PTImageClipRatio] { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:110 | public var dimClippedAreaDuringAdjustments = false |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:114 | @objc public enum EditTool: Int, CaseIterable,Sendable { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:128 | public var tools: [PTImageEditorConfig.EditTool] { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:144 | public var toolNormalImages: [PTImageEditorConfig.EditTool: UIImage] = [:] |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:149 | public var toolSelectedImages: [PTImageEditorConfig.EditTool: UIImage] = [:] |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:154 | public var filters: [PTHarBethFilter] { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:168 | public var minimumZoomScale = 1.0 |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:171 | public var adjust_tools: [PTHarBethFilter.FiltersTool] { |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:188 | public var backImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:189 | public var submitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:190 | public var undoNormal:UIImage = "↩️".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:191 | public var undoDisable:UIImage = "⇠".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:192 | public var redoNormal:UIImage = "↪️".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:193 | public var redoDisable:UIImage = "⇢".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:194 | public var doingAlertTitle:String = "PT Alert Doning".localized() |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:195 | public var deleteAlertTitle:String = "PT Photo picker drop delete".localized() |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:199 | public var cutBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:200 | public var cutSubmitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:201 | public var cutUndoImage:UIImage = "↩️".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:202 | public var cutRotateImage:UIImage = "🔄".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:203 | public var cutTitleFont:UIFont = .appfont(size: 12) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:207 | public var textBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:208 | public var textSubmitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:212 | public var colorPickerBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:216 | public var adjustSliderFont:UIFont = .appfont(size: 12) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:217 | public var adjustSliderCellFont:UIFont = .appfont(size: 12) |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:218 | public var adjustBrightnessString:String = "PT Photo picker brightness".localized() |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:219 | public var adjustSaturationString:String = "PT Photo picker saturation".localized() |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:220 | public var adjustContrastString:String = "PT Photo picker contrast".localized() |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:222 | public var drawLineWidth:CGFloat = 6 |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:223 | public var mosaicLineWidth:CGFloat = 25 |
-| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:225 | public var staticEdgeInset:CGFloat = 20 |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:56 | public var gifDecodeConfiguration: PTGIFDecodeConfiguration { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:62 | public var textStickerDefaultTextColor = UIColor.white |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:64 | public var textStickerDefaultFont: UIFont? |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:69 | public var adjustSliderType: PTAdjustSliderType = .vertical |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:72 | public var adjustSliderNormalColor: UIColor = .white |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:76 | public var themeColor: UIColor = .purple |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:81 | public var adjustSliderTintColor: UIColor { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:91 | public var impactFeedbackWhenAdjustSliderValueIsZero = true |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:93 | public var impactFeedbackStyle: UIImpactFeedbackGenerator.FeedbackStyle = .medium |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:103 | public var clipRatios: [PTImageClipRatio] { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:117 | public var dimClippedAreaDuringAdjustments = false |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:121 | @objc public enum EditTool: Int, CaseIterable,Sendable { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:135 | public var tools: [PTImageEditorConfig.EditTool] { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:151 | public var toolNormalImages: [PTImageEditorConfig.EditTool: UIImage] = [:] |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:156 | public var toolSelectedImages: [PTImageEditorConfig.EditTool: UIImage] = [:] |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:161 | public var filters: [PTHarBethFilter] { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:175 | public var minimumZoomScale = 1.0 |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:178 | public var adjust_tools: [PTHarBethFilter.FiltersTool] { |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:195 | public var backImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:196 | public var submitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:197 | public var undoNormal:UIImage = "↩️".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:198 | public var undoDisable:UIImage = "⇠".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:199 | public var redoNormal:UIImage = "↪️".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:200 | public var redoDisable:UIImage = "⇢".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:201 | public var doingAlertTitle:String = "PT Alert Doning".localized() |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:202 | public var deleteAlertTitle:String = "PT Photo picker drop delete".localized() |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:206 | public var cutBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:207 | public var cutSubmitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:208 | public var cutUndoImage:UIImage = "↩️".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:209 | public var cutRotateImage:UIImage = "🔄".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:210 | public var cutTitleFont:UIFont = .appfont(size: 12) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:214 | public var textBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:215 | public var textSubmitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:219 | public var colorPickerBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:223 | public var adjustSliderFont:UIFont = .appfont(size: 12) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:224 | public var adjustSliderCellFont:UIFont = .appfont(size: 12) |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:225 | public var adjustBrightnessString:String = "PT Photo picker brightness".localized() |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:226 | public var adjustSaturationString:String = "PT Photo picker saturation".localized() |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:227 | public var adjustContrastString:String = "PT Photo picker contrast".localized() |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:229 | public var drawLineWidth:CGFloat = 6 |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:230 | public var mosaicLineWidth:CGFloat = 25 |
+| ImageEditor | PTImageEditorConfig | PooToolsSource/ImageEditor/PTImageEditorConfig.swift:232 | public var staticEdgeInset:CGFloat = 20 |
 | ImageEditor | (module) | PooToolsSource/ImageEditor/PTImageEditorSticker.swift:11 | public class PTBaseStickertState: NSObject { |
 | ImageEditor | PTBaseStickertState | PooToolsSource/ImageEditor/PTImageEditorSticker.swift:12 | public let id: String |
 | ImageEditor | PTBaseStickertState | PooToolsSource/ImageEditor/PTImageEditorSticker.swift:13 | public let image: UIImage |
@@ -4213,7 +4213,7 @@ Generated at: 2026-12-24T12:27:23Z
 | ImagePicker | PTSystemMediaPickerError | PooToolsSource/ImagePicker/PTImagePicker.swift:66 | public var errorDescription: String? { |
 | ImagePicker | (module) | PooToolsSource/ImagePicker/PTImagePicker.swift:92 | public enum PTCameraCapturePayload { |
 | ImagePicker | (module) | PooToolsSource/ImagePicker/PTImagePicker.swift:129 | public enum PTSystemMediaPicker { |
-| ImagePicker | (module) | PooToolsSource/ImagePicker/PTImagePicker.swift:477 | public enum PTMediaTemporaryFile { |
+| ImagePicker | (module) | PooToolsSource/ImagePicker/PTImagePicker.swift:504 | public enum PTMediaTemporaryFile { |
 | Input | (module) | PooToolsSource/Input/AkiraTextField.swift:15 | @IBDesignable open class AkiraTextField: TextFieldEffects { |
 | Input | (module) | PooToolsSource/Input/HoshiTextField.swift:19 | @IBDesignable open class HoshiTextField: TextFieldEffects { |
 | Input | (module) | PooToolsSource/Input/HoshiTextField.swift:210 | open class PTHoshiTextField: UITextField { |
@@ -4881,27 +4881,27 @@ Generated at: 2026-12-24T12:27:23Z
 | Loading | PTCycleLoadingView | PooToolsSource/Loading/PTCycleLoadingView.swift:84 | public func startAnimation() { |
 | Loading | PTCycleLoadingView | PooToolsSource/Loading/PTCycleLoadingView.swift:109 | public func stopAnimation(handle: PTActionTask? = nil) { |
 | Loading | (module) | PooToolsSource/Loading/PTHudView.swift:32 | @objc public enum PTHudStatus: Int { |
-| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:40 | public class PTHudConfig: NSObject { |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:50 | open var lineWidth: CGFloat = 2 |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:51 | open var length: CGFloat = maxLength |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:53 | open var hudColors: [UIColor] = [ |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:60 | open var masked: Bool = true |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:61 | open var backgroundColor: UIColor = .clear |
-| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:64 | public func conterViewSizeSet(@PTClampedPropertyWrapper(range: 100...CGFloat.kSCREEN_WIDTH) size: CGFloat) { |
-| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:70 | public class PTHudView: UIView { |
-| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:114 | public func configure(with config: PTHudConfig) { |
-| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:128 | public func hudShow() { |
-| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:169 | public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?) { |
-| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:200 | public class PTLoadingHud: UIView { |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:201 | open var hudConfig = PTHudConfig.share |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:202 | open var length: CGFloat = maxLength |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:203 | open var gradualColor: UIColor = .randomColor |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:204 | open var finalColor: UIColor = .randomColor |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:205 | open var prevColor: UIColor = .randomColor |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:206 | open var rotateAngle: NSInteger = NSInteger(arc4random() % 360) |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:207 | open var colorIndex: NSInteger = 0 |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:208 | open var waitingFrameCount: NSInteger = 0 |
-| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:209 | open var status: PTHudStatus = .Decrease |
+| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:53 | public class PTHudConfig: NSObject { |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:63 | open var lineWidth: CGFloat = 2 |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:64 | open var length: CGFloat = maxLength |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:66 | open var hudColors: [UIColor] = [ |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:73 | open var masked: Bool = true |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:74 | open var backgroundColor: UIColor = .clear |
+| Loading | PTHudConfig | PooToolsSource/Loading/PTHudView.swift:77 | public func conterViewSizeSet(@PTClampedPropertyWrapper(range: 100...CGFloat.kSCREEN_WIDTH) size: CGFloat) { |
+| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:83 | public class PTHudView: UIView { |
+| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:127 | public func configure(with config: PTHudConfig) { |
+| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:141 | public func hudShow() { |
+| Loading | PTHudView | PooToolsSource/Loading/PTHudView.swift:182 | public func hide(duration: TimeInterval = 0.35, completion: PTActionTask?) { |
+| Loading | (module) | PooToolsSource/Loading/PTHudView.swift:213 | public class PTLoadingHud: UIView { |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:214 | open var hudConfig = PTHudConfig.share |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:215 | open var length: CGFloat = maxLength |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:216 | open var gradualColor: UIColor = .randomColor |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:217 | open var finalColor: UIColor = .randomColor |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:218 | open var prevColor: UIColor = .randomColor |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:219 | open var rotateAngle: NSInteger = NSInteger(arc4random() % 360) |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:220 | open var colorIndex: NSInteger = 0 |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:221 | open var waitingFrameCount: NSInteger = 0 |
+| Loading | PTLoadingHud | PooToolsSource/Loading/PTHudView.swift:222 | open var status: PTHudStatus = .Decrease |
 | LocalConsole | (module) | PooToolsSource/LocalConsole/GestureEndpointPredictor.swift:57 | public func relativeVelocity(forVelocity velocity: CGFloat, from currentLocation: CGFloat, to targetLocation: CGFloat) -> CGFloat { |
 | LocalConsole | (module) | PooToolsSource/LocalConsole/GestureEndpointPredictor.swift:69 | public func project(initialVelocity: CGFloat, decelerationRate: CGFloat) -> CGFloat { |
 | LocalConsole | (module) | PooToolsSource/LocalConsole/GestureEndpointPredictor.swift:74 | public func nearestTargetTo(_ point: CGPoint, possibleTargets: [CGPoint]) -> CGPoint { |
@@ -5763,17 +5763,17 @@ Generated at: 2026-12-24T12:27:23Z
 | NetWork | (module) | PooToolsSource/NetWork/Network.swift:41 | public enum PTNetworkError: Error, LocalizedError, CustomNSError, Sendable { |
 | NetWork | PTNetworkError | PooToolsSource/NetWork/Network.swift:75 | public var errorDescription: String? { |
 | NetWork | PTNetworkError | PooToolsSource/NetWork/Network.swift:102 | public var errorCode: Int { |
-| NetWork | (module) | PooToolsSource/NetWork/Network.swift:153 | public final class Network: @unchecked Sendable { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:189 | public init(configuration: PTNetworkConfig = PTNetworkConfig(), plugins: [NetworkPlugin] = [PTNetworkCachePlugin()], protocolClasses: [AnyClass] = [], credentialProvider: (any PTCredentialProvider)? = nil, headerProvider: (any PTRequestHeaderProvider)? = nil, endpointResolver: (any PTEndpointResolver)? = nil, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil) { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:200 | public var plugins: [NetworkPlugin] { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:212 | public var pluginRegistry: PTNetworkPluginRegistry { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:219 | public func register(plugin: NetworkPlugin) { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:250 | public var config: PTNetworkConfig { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:270 | public var requestEnvironment: PTNetworkRequestEnvironment { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:310 | @MainActor public class func globalURL() async -> String { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:329 | @MainActor public class func socketGlobalURL() async -> String { |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:364 | public class func requestIPInfoSnapshot(ipAddress: String, |
-| NetWork | Network | PooToolsSource/NetWork/Network.swift:388 | public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil) { |
+| NetWork | (module) | PooToolsSource/NetWork/Network.swift:169 | public final class Network: @unchecked Sendable { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:205 | public init(configuration: PTNetworkConfig = PTNetworkConfig(), plugins: [NetworkPlugin] = [PTNetworkCachePlugin()], protocolClasses: [AnyClass] = [], credentialProvider: (any PTCredentialProvider)? = nil, headerProvider: (any PTRequestHeaderProvider)? = nil, endpointResolver: (any PTEndpointResolver)? = nil, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil) { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:216 | public var plugins: [NetworkPlugin] { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:228 | public var pluginRegistry: PTNetworkPluginRegistry { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:235 | public func register(plugin: NetworkPlugin) { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:266 | public var config: PTNetworkConfig { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:286 | public var requestEnvironment: PTNetworkRequestEnvironment { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:326 | @MainActor public class func globalURL() async -> String { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:345 | @MainActor public class func socketGlobalURL() async -> String { |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:380 | public class func requestIPInfoSnapshot(ipAddress: String, |
+| NetWork | Network | PooToolsSource/NetWork/Network.swift:404 | public class func cancelAllNetworkRequest(completingOnQueue queue: DispatchQueue = .main, completion: (@Sendable () -> Void)? = nil) { |
 | NetWork | (module) | PooToolsSource/NetWork/NetworkMetrics.swift:12 | public final class NetworkSessionDelegate:NSObject,URLSessionTaskDelegate { |
 | NetWork | NetworkSessionDelegate | PooToolsSource/NetWork/NetworkMetrics.swift:13 | public func urlSession(_ session:URLSession,task:URLSessionTask,didFinishCollecting metrics: URLSessionTaskMetrics) { |
 | NetWork | (module) | PooToolsSource/NetWork/NetworkSupport.swift:22 | public final class NetworkReachability: @unchecked Sendable { |
@@ -5794,124 +5794,128 @@ Generated at: 2026-12-24T12:27:23Z
 | NetWork | PTNetworkCachePlugin | PooToolsSource/NetWork/NetworkSupport.swift:522 | public init() {} |
 | NetWork | PTNetworkCachePlugin | PooToolsSource/NetWork/NetworkSupport.swift:524 | public func willSend(_ request: inout URLRequest) async { |
 | NetWork | PTNetworkCachePlugin | PooToolsSource/NetWork/NetworkSupport.swift:543 | public func didReceive(_ result: Result<Data, AFError>, request: URLRequest, response: HTTPURLResponse?) async { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:11 | @MainActor public let AppTestMode = "PT App network environment test".localized() |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:12 | @MainActor public let AppCustomMode = "PT App network environment custom".localized() |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:13 | @MainActor public let AppDisMode = "PT App network environment distribution".localized() |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:15 | public enum NetworkCellularType: String, Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:26 | public enum NetworkStatus: Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:55 | public enum NetworkEnvironment: Int, Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:69 | public typealias NetworkStatusBlock = @Sendable (NetworkStatus, NetworkEnvironment) -> Void |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:71 | public typealias UploadProgress = @MainActor @Sendable (Progress) -> Void |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:72 | public typealias FileDownloadSuccess = @MainActor @Sendable (AFDownloadResponse<URL?>) -> Void |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:73 | public typealias FileDownloadFail = @MainActor @Sendable (Error?) -> Void |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:75 | public var PTBaseURLMode: NetworkEnvironment { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:83 | public var PTSocketURLMode: NetworkEnvironment { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:91 | public enum PTNetworkDedupPolicy: Sendable, Equatable, Hashable { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:108 | public struct PTRetryPolicy: Sendable, Equatable { |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:109 | public let maxAttempts: Int |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:110 | public let baseDelay: TimeInterval |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:111 | public let maxDelay: TimeInterval |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:112 | public let jitter: TimeInterval |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:113 | public let retryableStatusCodes: Set<Int> |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:114 | public let retryableURLErrorCodes: Set<Int> |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:115 | public let requiresIdempotencyKeyForUnsafeMethods: Bool |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:127 | public init(maxAttempts: Int = 3, baseDelay: TimeInterval = 1.5, maxDelay: TimeInterval = 8, jitter: TimeInterval = 0.4, retryableStatusCodes: Set<Int> = [408, 425, 429, 500, 502, 503, 504], retryableURLErrorCodes: Set<Int> = [NSURLErrorTimedOut, NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost, NSURLErrorNetworkConnectionLost, NSURLErrorDNSLookupFailed], requiresIdempotencyKeyForUnsafeMethods: Bool = true) { |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:137 | public func allowsRetry(for request: URLRequest, statusCode: Int?, error: Error?) -> Bool { |
-| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:151 | public func delay(for attempt: Int, retryAfter: TimeInterval? = nil, isExpensive: Bool = false) -> TimeInterval { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:195 | public struct PTNetworkRequestIdentity: Sendable, Hashable { |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:196 | public let namespace: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:197 | public let url: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:198 | public let method: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:199 | public let bodyIdentity: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:200 | public let headersIdentity: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:201 | public let responseType: String |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:206 | public init(request: URLRequest, responseTypeName: String = "Never", namespace: String = "global", ignoringHeaders: Set<String> = []) { |
-| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:219 | public var canonicalRepresentation: String { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:225 | public struct RequestKey: Hashable, Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:248 | public struct PTNetworkConfig: Sendable { |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:249 | public var requestTimeout: TimeInterval = 20 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:250 | public var downloadRequestTimeout: TimeInterval = 5 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:251 | public var resourceTimeout: TimeInterval = 3600 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:253 | public var serverAddress: String = "" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:254 | public var serverAddress_dev: String = "" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:255 | public var socketAddress: String = "" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:256 | public var socketAddress_dev: String = "" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:258 | public var userToken: String = "" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:259 | public var retryTimes: Int = 3 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:260 | public var retryDelay: TimeInterval = 1.5 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:261 | public var retryAPIStatusCode: Int = 502 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:263 | public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:264 | public var networkCacheExpiration: String = "600" |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:265 | public var networkDedupOption: PTNetworkDedupPolicy = .custom("auto") |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:269 | public var requestIdentityIgnoredHeaders: Set<String> = [] |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:271 | public var maxDiskSize: Int64 = 100 * 1024 * 1024 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:272 | public var cleanThreshold: Double = 0.7 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:273 | public var cleanCachePreSec: TimeInterval = 60 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:274 | public var logMaxCount: Double = 3000 |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:276 | public var waitsForConnectivity: Bool = true |
-| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:278 | public init() {} |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:284 | public struct PTNetworkRequestEnvironment: Sendable { |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:285 | public let serverAddress: String |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:286 | public let socketAddress: String |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:287 | public let userToken: String |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:288 | public let requestTimeout: TimeInterval |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:289 | public let downloadRequestTimeout: TimeInterval |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:290 | public let resourceTimeout: TimeInterval |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:291 | public let cachePolicy: PTNetworkCachePolicy |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:292 | public let cacheExpiration: String |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:293 | public let dedupPolicy: PTNetworkDedupPolicy |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:294 | public let waitsForConnectivity: Bool |
-| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:296 | public init(configuration: PTNetworkConfig) { |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:313 | public typealias PTNetworkConfiguration = PTNetworkConfig |
-| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:318 | public actor RequestDeduplicator { |
-| NetWork | RequestDeduplicator | PooToolsSource/NetWork/NetworkTypes.swift:338 | public func execute<T: Sendable>( request: URLRequest, policy: PTNetworkDedupPolicy, task: @escaping @Sendable () async throws -> PTBaseStructModel<T> ) async throws -> PTBaseStructModel<T> { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:23 | public struct PTNetworkSessionConfiguration: Equatable, Sendable { |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:24 | public let requestTimeout: TimeInterval |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:25 | public let downloadRequestTimeout: TimeInterval |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:26 | public let resourceTimeout: TimeInterval |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:27 | public let waitsForConnectivity: Bool |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:28 | public let memoryCapacity: Int |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:29 | public let diskCapacity: Int |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:30 | public let retryTimes: Int |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:31 | public let retryDelay: TimeInterval |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:32 | public let retryAPIStatusCode: Int |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:42 | public init(requestTimeout: TimeInterval = 20, downloadRequestTimeout: TimeInterval = 5, resourceTimeout: TimeInterval = 3600, waitsForConnectivity: Bool = true, memoryCapacity: Int = 20 * 1024 * 1024, diskCapacity: Int = 100 * 1024 * 1024, retryTimes: Int = 3, retryDelay: TimeInterval = 1.5, retryAPIStatusCode: Int = 502) { |
-| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:54 | public init(configuration: PTNetworkConfig) { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:68 | public protocol PTCredentialProvider: Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:72 | public protocol PTRequestHeaderProvider: Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:76 | public protocol PTEndpointResolver: Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:84 | public protocol PTNetworkHUDPlugin: AnyObject, Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:92 | public struct PTNetworkPluginRegistry: Sendable { |
-| NetWork | PTNetworkPluginRegistry | PooToolsSource/NetWork/PTNetworkArchitecture.swift:95 | public init(plugins: [NetworkPlugin] = []) { |
-| NetWork | PTNetworkPluginRegistry | PooToolsSource/NetWork/PTNetworkArchitecture.swift:99 | public func snapshot() -> [NetworkPlugin] { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:107 | public struct PTNetworkRequest: Sendable, Hashable { |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:108 | public let url: URL |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:109 | public let method: String |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:110 | public let headers: [String: String] |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:111 | public let body: Data? |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:112 | public let cachePolicy: PTNetworkCachePolicy |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:113 | public let cacheExpiration: TimeInterval |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:114 | public let deduplication: PTNetworkDedupPolicy |
-| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:122 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, cachePolicy: PTNetworkCachePolicy = .cacheElseNetwork, cacheExpiration: TimeInterval = 300, deduplication: PTNetworkDedupPolicy = .identical) { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:136 | public struct PTNetworkResponse: Sendable { |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:137 | public let request: PTNetworkRequest |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:138 | public let statusCode: Int? |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:139 | public let headers: [String: String] |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:140 | public let data: Data? |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:145 | public init(request: PTNetworkRequest, statusCode: Int?, headers: [String: String], data: Data?) { |
-| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:152 | public var payload: PTNetworkResponsePayload? { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:163 | public protocol PTNetworkAuthRefreshProvider: Sendable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:167 | public enum PTNetworkAuthRefreshError: Error, LocalizedError, Sendable, Equatable { |
-| NetWork | PTNetworkAuthRefreshError | PooToolsSource/NetWork/PTNetworkArchitecture.swift:170 | public var errorDescription: String? { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:178 | public actor PTNetworkAuthRefreshCoordinator { |
-| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:182 | public init() {} |
-| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:184 | public func refresh(using provider: any PTNetworkAuthRefreshProvider) async throws -> String { |
-| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:203 | public func invalidate() { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:213 | public actor PTNetworkExecutor { |
-| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:227 | public init(network: Network = .share, transport: (any PTNetworkTransport)? = nil) { |
-| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:232 | public init(network: Network = .share) { |
-| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:237 | public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse { |
-| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:282 | public func execute<Output: Sendable>(_ request: PTNetworkRequest, decoder: PTNetworkResponseDecoder<Output>) async throws -> (PTNetworkResponse, Output) { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:14 | @MainActor public let AppTestMode = "PT App network environment test".localized() |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:15 | @MainActor public let AppCustomMode = "PT App network environment custom".localized() |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:16 | @MainActor public let AppDisMode = "PT App network environment distribution".localized() |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:18 | public enum NetworkCellularType: String, Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:29 | public enum NetworkStatus: Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:58 | public enum NetworkEnvironment: Int, Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:72 | public typealias NetworkStatusBlock = @Sendable (NetworkStatus, NetworkEnvironment) -> Void |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:74 | public typealias UploadProgress = @MainActor @Sendable (Progress) -> Void |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:75 | public typealias FileDownloadSuccess = @MainActor @Sendable (AFDownloadResponse<URL?>) -> Void |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:76 | public typealias FileDownloadFail = @MainActor @Sendable (Error?) -> Void |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:78 | public var PTBaseURLMode: NetworkEnvironment { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:86 | public var PTSocketURLMode: NetworkEnvironment { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:94 | public enum PTNetworkDedupPolicy: Sendable, Equatable, Hashable { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:111 | public struct PTRetryPolicy: Sendable, Equatable { |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:119 | public let maxAttempts: Int |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:120 | public let baseDelay: TimeInterval |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:121 | public let maxDelay: TimeInterval |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:122 | public let jitter: TimeInterval |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:123 | public let retryableStatusCodes: Set<Int> |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:124 | public let retryableURLErrorCodes: Set<Int> |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:125 | public let requiresIdempotencyKeyForUnsafeMethods: Bool |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:137 | public init(maxAttempts: Int = 3, baseDelay: TimeInterval = 1.5, maxDelay: TimeInterval = 8, jitter: TimeInterval = 0.4, retryableStatusCodes: Set<Int> = [408, 425, 429, 500, 502, 503, 504], retryableURLErrorCodes: Set<Int> = [NSURLErrorTimedOut, NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost, NSURLErrorNetworkConnectionLost, NSURLErrorDNSLookupFailed], requiresIdempotencyKeyForUnsafeMethods: Bool = true) { |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:148 | public func allowsRetry(for request: URLRequest, statusCode: Int?, error: Error?) -> Bool { |
+| NetWork | PTRetryPolicy | PooToolsSource/NetWork/NetworkTypes.swift:162 | public func delay(for attempt: Int, retryAfter: TimeInterval? = nil, isExpensive: Bool = false) -> TimeInterval { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:234 | public struct PTNetworkRequestIdentity: Sendable, Hashable { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:235 | public let namespace: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:236 | public let url: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:237 | public let method: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:238 | public let bodyIdentity: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:239 | public let headersIdentity: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:240 | public let responseType: String |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:245 | public init(request: URLRequest, responseTypeName: String = "Never", namespace: String = "global", ignoringHeaders: Set<String> = []) { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:258 | public var canonicalRepresentation: String { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:266 | public var digest: String { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:272 | public var bodyDigest: String { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:276 | public var headersDigest: String { |
+| NetWork | PTNetworkRequestIdentity | PooToolsSource/NetWork/NetworkTypes.swift:280 | public var redactedCanonicalRepresentation: String { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:320 | public struct RequestKey: Hashable, Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:343 | public struct PTNetworkConfig: Sendable { |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:344 | public var requestTimeout: TimeInterval = 20 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:345 | public var downloadRequestTimeout: TimeInterval = 5 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:346 | public var resourceTimeout: TimeInterval = 3600 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:348 | public var serverAddress: String = "" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:349 | public var serverAddress_dev: String = "" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:350 | public var socketAddress: String = "" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:351 | public var socketAddress_dev: String = "" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:353 | public var userToken: String = "" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:354 | public var retryTimes: Int = 3 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:355 | public var retryDelay: TimeInterval = 1.5 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:356 | public var retryAPIStatusCode: Int = 502 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:358 | public var networkCacheOption: PTNetworkCachePolicy = .cacheElseNetwork |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:359 | public var networkCacheExpiration: String = "600" |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:360 | public var networkDedupOption: PTNetworkDedupPolicy = .custom("auto") |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:364 | public var requestIdentityIgnoredHeaders: Set<String> = [] |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:366 | public var maxDiskSize: Int64 = 100 * 1024 * 1024 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:367 | public var cleanThreshold: Double = 0.7 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:368 | public var cleanCachePreSec: TimeInterval = 60 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:369 | public var logMaxCount: Double = 3000 |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:371 | public var waitsForConnectivity: Bool = true |
+| NetWork | PTNetworkConfig | PooToolsSource/NetWork/NetworkTypes.swift:373 | public init() {} |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:379 | public struct PTNetworkRequestEnvironment: Sendable { |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:380 | public let serverAddress: String |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:381 | public let socketAddress: String |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:382 | public let userToken: String |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:383 | public let requestTimeout: TimeInterval |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:384 | public let downloadRequestTimeout: TimeInterval |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:385 | public let resourceTimeout: TimeInterval |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:386 | public let cachePolicy: PTNetworkCachePolicy |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:387 | public let cacheExpiration: String |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:388 | public let dedupPolicy: PTNetworkDedupPolicy |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:389 | public let waitsForConnectivity: Bool |
+| NetWork | PTNetworkRequestEnvironment | PooToolsSource/NetWork/NetworkTypes.swift:391 | public init(configuration: PTNetworkConfig) { |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:408 | public typealias PTNetworkConfiguration = PTNetworkConfig |
+| NetWork | (module) | PooToolsSource/NetWork/NetworkTypes.swift:413 | public actor RequestDeduplicator { |
+| NetWork | RequestDeduplicator | PooToolsSource/NetWork/NetworkTypes.swift:433 | public func execute<T: Sendable>( request: URLRequest, policy: PTNetworkDedupPolicy, task: @escaping @Sendable () async throws -> PTBaseStructModel<T> ) async throws -> PTBaseStructModel<T> { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:24 | public struct PTNetworkSessionConfiguration: Equatable, Sendable { |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:25 | public let requestTimeout: TimeInterval |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:26 | public let downloadRequestTimeout: TimeInterval |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:27 | public let resourceTimeout: TimeInterval |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:28 | public let waitsForConnectivity: Bool |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:29 | public let memoryCapacity: Int |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:30 | public let diskCapacity: Int |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:31 | public let retryTimes: Int |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:32 | public let retryDelay: TimeInterval |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:33 | public let retryAPIStatusCode: Int |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:43 | public init(requestTimeout: TimeInterval = 20, downloadRequestTimeout: TimeInterval = 5, resourceTimeout: TimeInterval = 3600, waitsForConnectivity: Bool = true, memoryCapacity: Int = 20 * 1024 * 1024, diskCapacity: Int = 100 * 1024 * 1024, retryTimes: Int = 3, retryDelay: TimeInterval = 1.5, retryAPIStatusCode: Int = 502) { |
+| NetWork | PTNetworkSessionConfiguration | PooToolsSource/NetWork/PTNetworkArchitecture.swift:57 | public init(configuration: PTNetworkConfig) { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:71 | public protocol PTCredentialProvider: Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:75 | public protocol PTRequestHeaderProvider: Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:79 | public protocol PTEndpointResolver: Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:87 | public protocol PTNetworkHUDPlugin: AnyObject, Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:95 | public struct PTNetworkPluginRegistry: Sendable { |
+| NetWork | PTNetworkPluginRegistry | PooToolsSource/NetWork/PTNetworkArchitecture.swift:98 | public init(plugins: [NetworkPlugin] = []) { |
+| NetWork | PTNetworkPluginRegistry | PooToolsSource/NetWork/PTNetworkArchitecture.swift:102 | public func snapshot() -> [NetworkPlugin] { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:110 | public struct PTNetworkRequest: Sendable, Hashable { |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:111 | public let url: URL |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:112 | public let method: String |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:113 | public let headers: [String: String] |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:114 | public let body: Data? |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:115 | public let cachePolicy: PTNetworkCachePolicy |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:116 | public let cacheExpiration: TimeInterval |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:117 | public let deduplication: PTNetworkDedupPolicy |
+| NetWork | PTNetworkRequest | PooToolsSource/NetWork/PTNetworkArchitecture.swift:125 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, cachePolicy: PTNetworkCachePolicy = .cacheElseNetwork, cacheExpiration: TimeInterval = 300, deduplication: PTNetworkDedupPolicy = .identical) { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:139 | public struct PTNetworkResponse: Sendable { |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:140 | public let request: PTNetworkRequest |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:141 | public let statusCode: Int? |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:142 | public let headers: [String: String] |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:143 | public let data: Data? |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:148 | public init(request: PTNetworkRequest, statusCode: Int?, headers: [String: String], data: Data?) { |
+| NetWork | PTNetworkResponse | PooToolsSource/NetWork/PTNetworkArchitecture.swift:155 | public var payload: PTNetworkResponsePayload? { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:166 | public protocol PTNetworkAuthRefreshProvider: Sendable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:170 | public enum PTNetworkAuthRefreshError: Error, LocalizedError, Sendable, Equatable { |
+| NetWork | PTNetworkAuthRefreshError | PooToolsSource/NetWork/PTNetworkArchitecture.swift:173 | public var errorDescription: String? { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:181 | public actor PTNetworkAuthRefreshCoordinator { |
+| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:185 | public init() {} |
+| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:187 | public func refresh(using provider: any PTNetworkAuthRefreshProvider) async throws -> String { |
+| NetWork | PTNetworkAuthRefreshCoordinator | PooToolsSource/NetWork/PTNetworkArchitecture.swift:206 | public func invalidate() { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkArchitecture.swift:216 | public actor PTNetworkExecutor { |
+| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:230 | public init(network: Network = .share, transport: (any PTNetworkTransport)? = nil) { |
+| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:235 | public init(network: Network = .share) { |
+| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:240 | public func execute(_ request: PTNetworkRequest) async throws -> PTNetworkResponse { |
+| NetWork | PTNetworkExecutor | PooToolsSource/NetWork/PTNetworkArchitecture.swift:290 | public func execute<Output: Sendable>(_ request: PTNetworkRequest, decoder: PTNetworkResponseDecoder<Output>) async throws -> (PTNetworkResponse, Output) { |
 | NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:15 | public struct PTNetworkResponsePayload: Sendable { |
 | NetWork | PTNetworkResponsePayload | PooToolsSource/NetWork/PTNetworkModelBridge.swift:16 | public let url: URL? |
 | NetWork | PTNetworkResponsePayload | PooToolsSource/NetWork/PTNetworkModelBridge.swift:17 | public let data: Data |
@@ -5925,13 +5929,13 @@ Generated at: 2026-12-24T12:27:23Z
 | NetWork | PTModelNetworkResponse | PooToolsSource/NetWork/PTNetworkModelBridge.swift:45 | public let model: Model |
 | NetWork | PTModelNetworkResponse | PooToolsSource/NetWork/PTNetworkModelBridge.swift:47 | public init(payload: PTNetworkResponsePayload, model: Model) { |
 | NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:59 | public enum PTNetworkJSONValueBridge { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:83 | public enum PTNetworkDecoderKind: String, Sendable, Codable { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:88 | public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable { |
-| NetWork | PTNetworkDecodeError | PooToolsSource/NetWork/PTNetworkModelBridge.swift:97 | public var errorDescription: String? { |
-| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:112 | public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable { |
-| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:113 | public let kind: PTNetworkDecoderKind |
-| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:117 | public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output) { |
-| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:122 | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:112 | public enum PTNetworkDecoderKind: String, Sendable, Codable { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:117 | public enum PTNetworkDecodeError: Error, LocalizedError, Sendable, Equatable { |
+| NetWork | PTNetworkDecodeError | PooToolsSource/NetWork/PTNetworkModelBridge.swift:126 | public var errorDescription: String? { |
+| NetWork | (module) | PooToolsSource/NetWork/PTNetworkModelBridge.swift:141 | public struct PTNetworkResponseDecoder<Output: Sendable>: Sendable { |
+| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:142 | public let kind: PTNetworkDecoderKind |
+| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:146 | public init(kind: PTNetworkDecoderKind, decode: @escaping @Sendable (PTNetworkResponsePayload) throws -> Output) { |
+| NetWork | PTNetworkResponseDecoder | PooToolsSource/NetWork/PTNetworkModelBridge.swift:151 | public func decode(_ payload: PTNetworkResponsePayload) throws -> Output { |
 | NetWorkModelCore | (module) | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:17 | public struct PTNetworkResponseSnapshot: Sendable { |
 | NetWorkModelCore | PTNetworkResponseSnapshot | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:18 | public let url: String |
 | NetWorkModelCore | PTNetworkResponseSnapshot | PooToolsSource/NetWorkModelCore/PTNetworkResponseSnapshot.swift:19 | public let data: Data? |
@@ -7460,10 +7464,10 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsAppz | PTApplicationDescriptor | PooToolsSource/PToolsAppz/PTApplicationLink.swift:193 | public init( identifier: String, scheme: String, fallbackURL: String, appStoreID: String? = nil ) { |
 | PToolsAppz | (module) | PooToolsSource/PToolsAppz/PTApplicationLink.swift:206 | public enum PTApplicationCatalogIssue: Sendable, Equatable, Hashable { |
 | PToolsAppz | (module) | PooToolsSource/PToolsAppz/PTApplicationLink.swift:213 | public enum PTApplicationCatalogValidator { |
-| PToolsAppz | (module) | PooToolsSource/PToolsAppz/PTApplicationLink.swift:250 | public final class PTApplicationLinkRouter { |
-| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:251 | public let caller: any PTApplicationCaller |
-| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:253 | public init(caller: any PTApplicationCaller) { |
-| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:258 | public func open(_ request: PTApplicationLinkRequest, promptInstall: Bool = false) -> Bool { |
+| PToolsAppz | (module) | PooToolsSource/PToolsAppz/PTApplicationLink.swift:251 | public final class PTApplicationLinkRouter { |
+| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:252 | public let caller: any PTApplicationCaller |
+| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:254 | public init(caller: any PTApplicationCaller) { |
+| PToolsAppz | PTApplicationLinkRouter | PooToolsSource/PToolsAppz/PTApplicationLink.swift:259 | public func open(_ request: PTApplicationLinkRequest, promptInstall: Bool = false) -> Bool { |
 | PToolsAppz | Applications.AppStore | PooToolsSource/PToolsAppz/PTApplications.swift:9 | public typealias ActionType = Action |
 | PToolsAppz | Applications.AppStore | PooToolsSource/PToolsAppz/PTApplications.swift:10 | public let scheme = "itms-apps:" |
 | PToolsAppz | Applications.AppStore | PooToolsSource/PToolsAppz/PTApplications.swift:11 | public let fallbackURL = "https:" |
@@ -7607,54 +7611,54 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:37 | public actor PTAuthRefreshCoordinator { |
 | PToolsAuth | PTAuthRefreshCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:40 | public init() {} |
 | PToolsAuth | PTAuthRefreshCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:42 | public func refresh(token: PTAuthToken, using provider: any PTAuthRemoteProvider) async throws -> PTAuthToken { |
-| PToolsAuth | PTAuthRefreshCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:50 | public func cancel() { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:56 | public actor PTAuthService { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:66 | public init(credentialStore: any PTAuthCredentialStore = PTKeychainAuthCredentialStore(), remoteProvider: (any PTAuthRemoteProvider)? = nil) { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:71 | public func restore(userID: String) async throws -> PTAuthState { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:87 | public func signIn(_ session: PTAuthSession) async throws { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:96 | public func signOut() async throws { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:104 | public func state() -> PTAuthState { currentState } |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:106 | public func stateStream() -> AsyncStream<PTAuthState> { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:118 | public func authenticate(using provider: any PTAuthProvider, request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:133 | public func validToken() async throws -> PTAuthToken { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:181 | public func currentToken() async throws -> PTAuthToken? { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:185 | public func refreshToken() async throws -> PTAuthToken { |
-| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:189 | public func authorizationDidExpire() async { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:201 | public struct PTURLSessionAuthNetworkAdapter: PTAuthNetworkAdapter { |
-| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:202 | public let session: URLSession |
-| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:204 | public init(session: URLSession = .shared) { |
-| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:208 | public func send(_ request: PTAuthNetworkRequest) async throws -> PTAuthNetworkResponse { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:226 | public actor PTAuthUnauthorizedReplayCoordinator { |
-| PToolsAuth | PTAuthUnauthorizedReplayCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:230 | public init(policy: PTAuthRetryPolicy = .init()) { |
-| PToolsAuth | PTAuthUnauthorizedReplayCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:237 | public func send(_ request: PTAuthNetworkRequest, token: PTAuthToken?, adapter: any PTAuthNetworkAdapter, refresh: @escaping @Sendable () async throws -> PTAuthToken) async throws -> PTAuthNetworkResponse { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:271 | public actor PTNetworkAuthorizationAdapter { |
-| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:277 | public init(credentials: any PTNetworkCredentialProvider, policy: PTAuthRetryPolicy = .init()) { |
-| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:283 | public func send(_ request: PTAuthNetworkRequest, using transport: any PTAuthNetworkAdapter) async throws -> PTAuthNetworkResponse { |
-| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:288 | public func sendWithDecision(_ request: PTAuthNetworkRequest, using transport: any PTAuthNetworkAdapter) async throws -> (response: PTAuthNetworkResponse, decision: PTNetworkAuthorizationDecision) { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:335 | public enum PTOAuthPKCE { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:370 | public enum PTOAuthPKCEGenerator { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:376 | public enum PTOAuthCallbackValidator { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:386 | public struct PTOAuthPKCEProvider: PTAuthProvider { |
-| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:387 | public let kind: PTAuthProviderKind = .oauthPKCE |
-| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:394 | public init(configuration: PTAuthPKCEConfiguration, authorize: @escaping @Sendable (URL) async throws -> URL, exchange: @escaping @Sendable (PTOAuthPKCETokenExchangeRequest) async throws -> PTAuthSession) { |
-| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:400 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
-| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:413 | public func authorizationURL(challenge: PTAuthPKCEChallenge) throws -> URL { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:439 | public protocol PTAppleAuthorizationAdapter: Sendable { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:443 | public struct PTAppleAuthProvider: PTAuthProvider { |
-| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:444 | public let kind: PTAuthProviderKind = .apple |
-| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:447 | public init(adapter: any PTAppleAuthorizationAdapter) { |
-| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:451 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:457 | public protocol PTPasskeyAuthorizationAdapter: Sendable { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:461 | public struct PTPasskeyProvider: PTAuthProvider { |
-| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:462 | public let kind: PTAuthProviderKind = .passkey |
-| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:465 | public init(adapter: any PTPasskeyAuthorizationAdapter) { |
-| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:469 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:475 | public struct PTAppleAuthCapability: Sendable { |
-| PToolsAuth | PTAppleAuthCapability | PooToolsSource/PToolsAuth/PTAuth.swift:476 | public init() {} |
-| PToolsAuth | PTAppleAuthCapability | PooToolsSource/PToolsAuth/PTAuth.swift:477 | public var isAvailable: Bool { |
-| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:486 | public struct PTPasskeyCapability: Sendable { |
-| PToolsAuth | PTPasskeyCapability | PooToolsSource/PToolsAuth/PTAuth.swift:487 | public init() {} |
-| PToolsAuth | PTPasskeyCapability | PooToolsSource/PToolsAuth/PTAuth.swift:488 | public var isAvailable: Bool { |
+| PToolsAuth | PTAuthRefreshCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:54 | public func cancel() { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:61 | public actor PTAuthService { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:71 | public init(credentialStore: any PTAuthCredentialStore = PTKeychainAuthCredentialStore(), remoteProvider: (any PTAuthRemoteProvider)? = nil) { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:76 | public func restore(userID: String) async throws -> PTAuthState { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:94 | public func signIn(_ session: PTAuthSession) async throws { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:104 | public func signOut() async throws { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:113 | public func state() -> PTAuthState { currentState } |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:115 | public func stateStream() -> AsyncStream<PTAuthState> { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:127 | public func authenticate(using provider: any PTAuthProvider, request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:145 | public func validToken() async throws -> PTAuthToken { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:201 | public func currentToken() async throws -> PTAuthToken? { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:205 | public func refreshToken() async throws -> PTAuthToken { |
+| PToolsAuth | PTAuthService | PooToolsSource/PToolsAuth/PTAuth.swift:209 | public func authorizationDidExpire() async { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:221 | public struct PTURLSessionAuthNetworkAdapter: PTAuthNetworkAdapter { |
+| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:222 | public let session: URLSession |
+| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:224 | public init(session: URLSession = .shared) { |
+| PToolsAuth | PTURLSessionAuthNetworkAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:228 | public func send(_ request: PTAuthNetworkRequest) async throws -> PTAuthNetworkResponse { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:246 | public actor PTAuthUnauthorizedReplayCoordinator { |
+| PToolsAuth | PTAuthUnauthorizedReplayCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:250 | public init(policy: PTAuthRetryPolicy = .init()) { |
+| PToolsAuth | PTAuthUnauthorizedReplayCoordinator | PooToolsSource/PToolsAuth/PTAuth.swift:257 | public func send(_ request: PTAuthNetworkRequest, token: PTAuthToken?, adapter: any PTAuthNetworkAdapter, refresh: @escaping @Sendable () async throws -> PTAuthToken) async throws -> PTAuthNetworkResponse { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:303 | public actor PTNetworkAuthorizationAdapter { |
+| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:309 | public init(credentials: any PTNetworkCredentialProvider, policy: PTAuthRetryPolicy = .init()) { |
+| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:315 | public func send(_ request: PTAuthNetworkRequest, using transport: any PTAuthNetworkAdapter) async throws -> PTAuthNetworkResponse { |
+| PToolsAuth | PTNetworkAuthorizationAdapter | PooToolsSource/PToolsAuth/PTAuth.swift:320 | public func sendWithDecision(_ request: PTAuthNetworkRequest, using transport: any PTAuthNetworkAdapter) async throws -> (response: PTAuthNetworkResponse, decision: PTNetworkAuthorizationDecision) { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:373 | public enum PTOAuthPKCE { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:428 | public enum PTOAuthPKCEGenerator { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:434 | public enum PTOAuthCallbackValidator { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:446 | public struct PTOAuthPKCEProvider: PTAuthProvider { |
+| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:447 | public let kind: PTAuthProviderKind = .oauthPKCE |
+| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:454 | public init(configuration: PTAuthPKCEConfiguration, authorize: @escaping @Sendable (URL) async throws -> URL, exchange: @escaping @Sendable (PTOAuthPKCETokenExchangeRequest) async throws -> PTAuthSession) { |
+| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:460 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
+| PToolsAuth | PTOAuthPKCEProvider | PooToolsSource/PToolsAuth/PTAuth.swift:474 | public func authorizationURL(challenge: PTAuthPKCEChallenge) throws -> URL { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:500 | public protocol PTAppleAuthorizationAdapter: Sendable { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:504 | public struct PTAppleAuthProvider: PTAuthProvider { |
+| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:505 | public let kind: PTAuthProviderKind = .apple |
+| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:508 | public init(adapter: any PTAppleAuthorizationAdapter) { |
+| PToolsAuth | PTAppleAuthProvider | PooToolsSource/PToolsAuth/PTAuth.swift:512 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:518 | public protocol PTPasskeyAuthorizationAdapter: Sendable { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:522 | public struct PTPasskeyProvider: PTAuthProvider { |
+| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:523 | public let kind: PTAuthProviderKind = .passkey |
+| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:526 | public init(adapter: any PTPasskeyAuthorizationAdapter) { |
+| PToolsAuth | PTPasskeyProvider | PooToolsSource/PToolsAuth/PTAuth.swift:530 | public func authenticate(using request: PTAuthAuthorizationRequest) async throws -> PTAuthSession { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:536 | public struct PTAppleAuthCapability: Sendable { |
+| PToolsAuth | PTAppleAuthCapability | PooToolsSource/PToolsAuth/PTAuth.swift:537 | public init() {} |
+| PToolsAuth | PTAppleAuthCapability | PooToolsSource/PToolsAuth/PTAuth.swift:538 | public var isAvailable: Bool { |
+| PToolsAuth | (module) | PooToolsSource/PToolsAuth/PTAuth.swift:547 | public struct PTPasskeyCapability: Sendable { |
+| PToolsAuth | PTPasskeyCapability | PooToolsSource/PToolsAuth/PTAuth.swift:548 | public init() {} |
+| PToolsAuth | PTPasskeyCapability | PooToolsSource/PToolsAuth/PTAuth.swift:549 | public var isAvailable: Bool { |
 | PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:7 | public struct PTAuthToken: Codable, Hashable, Sendable { |
 | PToolsAuthCore | PTAuthToken | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:8 | public let accessToken: String |
 | PToolsAuthCore | PTAuthToken | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:9 | public let refreshToken: String? |
@@ -7698,31 +7702,33 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:141 | public let headers: [String: String] |
 | PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:142 | public let body: Data? |
 | PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:143 | public let isRefreshRequest: Bool |
-| PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:149 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, isRefreshRequest: Bool = false) { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:158 | public struct PTAuthNetworkResponse: Sendable, Equatable { |
-| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:159 | public let statusCode: Int |
-| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:160 | public let headers: [String: String] |
-| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:161 | public let body: Data |
-| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:163 | public init(statusCode: Int, headers: [String: String] = [:], body: Data = Data()) { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:170 | public protocol PTAuthNetworkAdapter: Sendable { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:177 | public protocol PTNetworkCredentialProvider: Sendable { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:183 | public enum PTNetworkAuthorizationDecision: Sendable, Equatable { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:189 | public struct PTOAuthPKCETokenExchangeRequest: Sendable, Equatable { |
-| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:190 | public let callback: PTAuthCallback |
-| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:191 | public let clientID: String |
-| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:192 | public let redirectURL: URL |
-| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:193 | public let codeVerifier: String |
-| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:198 | public init(callback: PTAuthCallback, clientID: String, redirectURL: URL, codeVerifier: String) { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:206 | public struct PTAuthRetryPolicy: Sendable, Equatable { |
-| PToolsAuthCore | PTAuthRetryPolicy | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:207 | public let maxUnauthorizedReplay: Int |
-| PToolsAuthCore | PTAuthRetryPolicy | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:208 | public init(maxUnauthorizedReplay: Int = 1) { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:213 | public struct PTAuthPKCEChallenge: Sendable, Equatable { |
-| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:214 | public let verifier: String |
-| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:215 | public let challenge: String |
-| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:216 | public let state: String |
-| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:218 | public init(verifier: String, challenge: String, state: String) { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:225 | public enum PTAuthCapability: String, Sendable, Equatable { |
-| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:230 | public protocol PTAuthProvider: Sendable { |
+| PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:146 | public let allowsUnauthorizedReplay: Bool |
+| PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:152 | public init(url: URL, method: String, headers: [String: String], body: Data?, isRefreshRequest: Bool) { |
+| PToolsAuthCore | PTAuthNetworkRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:166 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, isRefreshRequest: Bool = false, allowsUnauthorizedReplay: Bool? = nil) { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:176 | public struct PTAuthNetworkResponse: Sendable, Equatable { |
+| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:177 | public let statusCode: Int |
+| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:178 | public let headers: [String: String] |
+| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:179 | public let body: Data |
+| PToolsAuthCore | PTAuthNetworkResponse | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:181 | public init(statusCode: Int, headers: [String: String] = [:], body: Data = Data()) { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:188 | public protocol PTAuthNetworkAdapter: Sendable { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:195 | public protocol PTNetworkCredentialProvider: Sendable { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:201 | public enum PTNetworkAuthorizationDecision: Sendable, Equatable { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:207 | public struct PTOAuthPKCETokenExchangeRequest: Sendable, Equatable { |
+| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:208 | public let callback: PTAuthCallback |
+| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:209 | public let clientID: String |
+| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:210 | public let redirectURL: URL |
+| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:211 | public let codeVerifier: String |
+| PToolsAuthCore | PTOAuthPKCETokenExchangeRequest | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:216 | public init(callback: PTAuthCallback, clientID: String, redirectURL: URL, codeVerifier: String) { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:224 | public struct PTAuthRetryPolicy: Sendable, Equatable { |
+| PToolsAuthCore | PTAuthRetryPolicy | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:225 | public let maxUnauthorizedReplay: Int |
+| PToolsAuthCore | PTAuthRetryPolicy | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:226 | public init(maxUnauthorizedReplay: Int = 1) { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:231 | public struct PTAuthPKCEChallenge: Sendable, Equatable { |
+| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:232 | public let verifier: String |
+| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:233 | public let challenge: String |
+| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:234 | public let state: String |
+| PToolsAuthCore | PTAuthPKCEChallenge | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:236 | public init(verifier: String, challenge: String, state: String) { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:243 | public enum PTAuthCapability: String, Sendable, Equatable { |
+| PToolsAuthCore | (module) | PooToolsSource/PToolsAuthCore/PTAuthCore.swift:248 | public protocol PTAuthProvider: Sendable { |
 | PToolsBackgroundTasks | (module) | PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift:11 | public enum PTBackgroundTaskKind: String, Codable, Sendable, Hashable { |
 | PToolsBackgroundTasks | (module) | PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift:17 | public struct PTBackgroundTaskRegistration: Codable, Sendable, Hashable { |
 | PToolsBackgroundTasks | PTBackgroundTaskRegistration | PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift:18 | public let identifier: String |
@@ -7906,75 +7912,75 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsConfiguration | PTConfigurationStore | PooToolsSource/PToolsConfiguration/PTConfiguration.swift:425 | public func setDebugOverride<Value: Codable & Sendable>(_ value: Value, for key: PTConfigKey<Value>) throws { |
 | PToolsConfiguration | PTConfigurationStore | PooToolsSource/PToolsConfiguration/PTConfiguration.swift:429 | public func resetDebugOverrides() { |
 | PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:11 | public struct PTConfigurationRetryPolicy: Sendable, Equatable { |
-| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:12 | public let maxAttempts: Int |
-| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:13 | public let initialDelay: Duration |
-| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:14 | public let maxDelay: Duration |
-| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:18 | public init(maxAttempts: Int = 3, initialDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(5)) { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:25 | public struct PTConfigurationRemoteMetadata: Sendable, Equatable { |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:26 | public let statusCode: Int? |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:27 | public let etag: String? |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:28 | public let lastModified: String? |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:29 | public let retryAfter: String? |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:30 | public let attemptCount: Int |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:31 | public let receivedAt: Date |
-| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:38 | public init(statusCode: Int? = nil, etag: String? = nil, lastModified: String? = nil, retryAfter: String? = nil, attemptCount: Int = 0, receivedAt: Date = .now) { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:48 | public struct PTHTTPConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:49 | public let endpoint: URL |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:50 | public let session: URLSession |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:51 | public let timeout: Duration |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:52 | public let cacheTTL: Duration |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:53 | public let retryPolicy: PTConfigurationRetryPolicy |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:61 | public init(endpoint: URL, session: URLSession = .shared, timeout: Duration = .seconds(15), cacheTTL: Duration = .zero, retryPolicy: PTConfigurationRetryPolicy = .init(), state: PTConfigurationHTTPState = .init()) { |
-| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:70 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:145 | public actor PTConfigurationHTTPState { |
-| PToolsConfiguration | PTConfigurationHTTPState | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:151 | public init() {} |
-| PToolsConfiguration | PTConfigurationHTTPState | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:167 | public func remoteMetadata() -> PTConfigurationRemoteMetadata { metadata } |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:175 | public struct PTCachedConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:176 | public let remote: any PTConfigurationProvider |
-| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:177 | public let cache: any PTConfigurationProvider |
-| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:178 | public init(remote: any PTConfigurationProvider, cache: any PTConfigurationProvider) { |
-| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:181 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:187 | public struct PTCompositeConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:188 | public let providers: [any PTConfigurationProvider] |
-| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:189 | public init(providers: [any PTConfigurationProvider]) { self.providers = providers } |
-| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:190 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:197 | public protocol PTSignedConfigurationVerifier: Sendable { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:201 | public protocol PTLastKnownGoodStore: Sendable { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:206 | public struct PTStorageLastKnownGoodStore: PTLastKnownGoodStore { |
-| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:210 | public init(storage: PTStorage, keyPrefix: String = "configuration.last-known-good") { |
-| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:215 | public func load(context: PTConfigurationContext) async throws -> [String: Data]? { |
-| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:220 | public func save(_ values: [String: Data], context: PTConfigurationContext) async throws { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:229 | public struct PTSignedConfigurationEnvelope: Codable, Sendable, Equatable { |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:230 | public let values: [String: Data] |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:231 | public let signature: Data |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:232 | public let keyID: String |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:233 | public let issuedAt: Date |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:234 | public let expiresAt: Date |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:235 | public let version: Int |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:242 | public init(values: [String: Data], signature: Data, keyID: String, issuedAt: Date = .distantPast, expiresAt: Date = .distantFuture, version: Int = 0) { |
-| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:255 | public init(from decoder: Decoder) throws { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:266 | public actor PTPersistentLastKnownGoodConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTPersistentLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:275 | public init(remote: any PTConfigurationProvider, storage: PTStorage, key: PTStorageKey<[String: Data]> = .init("configuration.last-known-good"), verifier: (any PTSignedConfigurationVerifier)? = nil) { |
-| PToolsConfiguration | PTPersistentLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:282 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:296 | public typealias PTStoredConfigurationProvider = PTPersistentLastKnownGoodConfigurationProvider |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:298 | public protocol PTSignedConfigurationEnvelopeProvider: Sendable { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:305 | public struct PTSignedConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:306 | public let source: any PTSignedConfigurationEnvelopeProvider |
-| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:307 | public let verifier: any PTSignedConfigurationVerifier |
-| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:308 | public let clock: @Sendable () -> Date |
-| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:312 | public init(source: any PTSignedConfigurationEnvelopeProvider, verifier: any PTSignedConfigurationVerifier, clock: @escaping @Sendable () -> Date = { .now }) { |
-| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:318 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:334 | public struct PTLastKnownGoodConfigurationProvider: PTConfigurationProvider { |
-| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:335 | public let remote: any PTConfigurationProvider |
-| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:336 | public let fallback: any PTConfigurationProvider |
-| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:337 | public let verifier: (any PTSignedConfigurationVerifier)? |
-| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:341 | public init(remote: any PTConfigurationProvider, fallback: any PTConfigurationProvider, verifier: (any PTSignedConfigurationVerifier)? = nil) { |
-| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:347 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
-| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:360 | public struct PTRolloutAssignment: Sendable, Equatable { |
-| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:361 | public let flag: String |
-| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:362 | public let enabled: Bool |
-| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:363 | public let bucket: Int |
-| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:364 | public init(flag: String, stableKey: String, percentage: Int) { |
+| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:14 | public let maxAttempts: Int |
+| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:15 | public let initialDelay: Duration |
+| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:16 | public let maxDelay: Duration |
+| PToolsConfiguration | PTConfigurationRetryPolicy | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:20 | public init(maxAttempts: Int = 3, initialDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(5)) { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:40 | public struct PTConfigurationRemoteMetadata: Sendable, Equatable { |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:41 | public let statusCode: Int? |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:42 | public let etag: String? |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:43 | public let lastModified: String? |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:44 | public let retryAfter: String? |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:45 | public let attemptCount: Int |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:46 | public let receivedAt: Date |
+| PToolsConfiguration | PTConfigurationRemoteMetadata | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:53 | public init(statusCode: Int? = nil, etag: String? = nil, lastModified: String? = nil, retryAfter: String? = nil, attemptCount: Int = 0, receivedAt: Date = .now) { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:63 | public struct PTHTTPConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:64 | public let endpoint: URL |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:65 | public let session: URLSession |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:66 | public let timeout: Duration |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:67 | public let cacheTTL: Duration |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:68 | public let retryPolicy: PTConfigurationRetryPolicy |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:76 | public init(endpoint: URL, session: URLSession = .shared, timeout: Duration = .seconds(15), cacheTTL: Duration = .zero, retryPolicy: PTConfigurationRetryPolicy = .init(), state: PTConfigurationHTTPState = .init()) { |
+| PToolsConfiguration | PTHTTPConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:85 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:166 | public actor PTConfigurationHTTPState { |
+| PToolsConfiguration | PTConfigurationHTTPState | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:172 | public init() {} |
+| PToolsConfiguration | PTConfigurationHTTPState | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:188 | public func remoteMetadata() -> PTConfigurationRemoteMetadata { metadata } |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:196 | public struct PTCachedConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:197 | public let remote: any PTConfigurationProvider |
+| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:198 | public let cache: any PTConfigurationProvider |
+| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:199 | public init(remote: any PTConfigurationProvider, cache: any PTConfigurationProvider) { |
+| PToolsConfiguration | PTCachedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:202 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:208 | public struct PTCompositeConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:209 | public let providers: [any PTConfigurationProvider] |
+| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:210 | public init(providers: [any PTConfigurationProvider]) { self.providers = providers } |
+| PToolsConfiguration | PTCompositeConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:211 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:218 | public protocol PTSignedConfigurationVerifier: Sendable { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:222 | public protocol PTLastKnownGoodStore: Sendable { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:227 | public struct PTStorageLastKnownGoodStore: PTLastKnownGoodStore { |
+| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:231 | public init(storage: PTStorage, keyPrefix: String = "configuration.last-known-good") { |
+| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:236 | public func load(context: PTConfigurationContext) async throws -> [String: Data]? { |
+| PToolsConfiguration | PTStorageLastKnownGoodStore | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:241 | public func save(_ values: [String: Data], context: PTConfigurationContext) async throws { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:250 | public struct PTSignedConfigurationEnvelope: Codable, Sendable, Equatable { |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:251 | public let values: [String: Data] |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:252 | public let signature: Data |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:253 | public let keyID: String |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:254 | public let issuedAt: Date |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:255 | public let expiresAt: Date |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:256 | public let version: Int |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:263 | public init(values: [String: Data], signature: Data, keyID: String, issuedAt: Date = .distantPast, expiresAt: Date = .distantFuture, version: Int = 0) { |
+| PToolsConfiguration | PTSignedConfigurationEnvelope | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:276 | public init(from decoder: Decoder) throws { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:287 | public actor PTPersistentLastKnownGoodConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTPersistentLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:296 | public init(remote: any PTConfigurationProvider, storage: PTStorage, key: PTStorageKey<[String: Data]> = .init("configuration.last-known-good"), verifier: (any PTSignedConfigurationVerifier)? = nil) { |
+| PToolsConfiguration | PTPersistentLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:303 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:317 | public typealias PTStoredConfigurationProvider = PTPersistentLastKnownGoodConfigurationProvider |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:319 | public protocol PTSignedConfigurationEnvelopeProvider: Sendable { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:326 | public struct PTSignedConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:327 | public let source: any PTSignedConfigurationEnvelopeProvider |
+| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:328 | public let verifier: any PTSignedConfigurationVerifier |
+| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:329 | public let clock: @Sendable () -> Date |
+| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:333 | public init(source: any PTSignedConfigurationEnvelopeProvider, verifier: any PTSignedConfigurationVerifier, clock: @escaping @Sendable () -> Date = { .now }) { |
+| PToolsConfiguration | PTSignedConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:339 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:355 | public struct PTLastKnownGoodConfigurationProvider: PTConfigurationProvider { |
+| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:356 | public let remote: any PTConfigurationProvider |
+| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:357 | public let fallback: any PTConfigurationProvider |
+| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:358 | public let verifier: (any PTSignedConfigurationVerifier)? |
+| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:362 | public init(remote: any PTConfigurationProvider, fallback: any PTConfigurationProvider, verifier: (any PTSignedConfigurationVerifier)? = nil) { |
+| PToolsConfiguration | PTLastKnownGoodConfigurationProvider | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:368 | public func values(for context: PTConfigurationContext) async throws -> [String: Data] { |
+| PToolsConfiguration | (module) | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:381 | public struct PTRolloutAssignment: Sendable, Equatable { |
+| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:382 | public let flag: String |
+| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:383 | public let enabled: Bool |
+| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:384 | public let bucket: Int |
+| PToolsConfiguration | PTRolloutAssignment | PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift:385 | public init(flag: String, stableKey: String, percentage: Int) { |
 | PToolsConnectivity | (module) | PooToolsSource/PToolsConnectivity/PTConnectivity.swift:14 | public enum PTConnectivityStatus: String, Codable, Sendable, Equatable { |
 | PToolsConnectivity | (module) | PooToolsSource/PToolsConnectivity/PTConnectivity.swift:21 | public enum PTConnectivityInterface: String, Codable, Sendable, Hashable { |
 | PToolsConnectivity | (module) | PooToolsSource/PToolsConnectivity/PTConnectivity.swift:29 | public struct PTConnectivitySnapshot: Codable, Sendable, Equatable { |
@@ -8284,10 +8290,10 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsCore | PTBindingCoordinator | PooToolsSource/PToolsCore/PTBindingCoordinator.swift:87 | public func end(_ token: PTBindingToken) { |
 | PToolsCore | PTBindingCoordinator | PooToolsSource/PToolsCore/PTBindingCoordinator.swift:95 | public func invalidateAll() { |
 | PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreAssociatedObjectStore.swift:16 | public protocol PTAssociatedObjectStore {} |
-| PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreCodable.swift:18 | public enum PTCoreJSONValue: Sendable, Equatable, Codable { |
-| PToolsCore | PTCoreJSONValue | PooToolsSource/PToolsCore/PTCoreCodable.swift:27 | public init(from decoder: Decoder) throws { |
-| PToolsCore | PTCoreJSONValue | PooToolsSource/PToolsCore/PTCoreCodable.swift:52 | public func encode(to encoder: Encoder) throws { |
-| PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreCodable.swift:74 | public typealias PTJSONValue = PTCoreJSONValue |
+| PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreCodable.swift:21 | public enum PTCoreJSONValue: Sendable, Equatable, Codable { |
+| PToolsCore | PTCoreJSONValue | PooToolsSource/PToolsCore/PTCoreCodable.swift:30 | public init(from decoder: Decoder) throws { |
+| PToolsCore | PTCoreJSONValue | PooToolsSource/PToolsCore/PTCoreCodable.swift:55 | public func encode(to encoder: Encoder) throws { |
+| PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreCodable.swift:77 | public typealias PTJSONValue = PTCoreJSONValue |
 | PToolsCore | (module) | PooToolsSource/PToolsCore/PTCoreConcurrency.swift:16 | public struct PTLocked<Value: Sendable>: Sendable { |
 | PToolsCore | PTLocked | PooToolsSource/PToolsCore/PTCoreConcurrency.swift:19 | public init(_ value: Value) { |
 | PToolsCore | PTLocked | PooToolsSource/PToolsCore/PTCoreConcurrency.swift:24 | public func withLock<Result: Sendable>(_ body: @Sendable (inout Value) throws -> Result) rethrows -> Result { |
@@ -8457,22 +8463,24 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:13 | public let name: String |
 | PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:14 | public let samples: [Double] |
 | PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:16 | public init(name: String, samples: [Double]) { |
-| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:21 | public var median: Double? { |
-| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:25 | public var p95: Double? { |
-| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:29 | public var count: Int { samples.count } |
-| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:31 | public func percentile(_ value: Double) -> Double? { |
-| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:44 | public struct PTPerformanceRegressionPolicy: Codable, Equatable, Sendable { |
-| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:45 | public let maximumMedianIncreaseRatio: Double |
-| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:46 | public let maximumP95IncreaseRatio: Double |
-| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:47 | public let maximumAbsoluteIncrease: Double? |
-| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:51 | public init(maximumMedianIncreaseRatio: Double = 0.10, maximumP95IncreaseRatio: Double = 0.15, maximumAbsoluteIncrease: Double? = nil) { |
-| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:67 | public struct PTPerformanceComparisonResult: Equatable, Sendable { |
-| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:68 | public enum Status: String, Codable, Sendable { |
-| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:74 | public let status: Status |
-| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:75 | public let reasons: [String] |
-| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:77 | public init(status: Status, reasons: [String] = []) { |
-| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:82 | public var rollbackRecommended: Bool { status == .regression } |
-| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:85 | public enum PTPerformanceComparator { |
+| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:21 | public init(from decoder: Decoder) throws { |
+| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:27 | public var median: Double? { |
+| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:31 | public var p95: Double? { |
+| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:35 | public var count: Int { samples.count } |
+| PToolsCore | PTPerformanceSampleSet | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:37 | public func percentile(_ value: Double) -> Double? { |
+| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:51 | public struct PTPerformanceRegressionPolicy: Codable, Equatable, Sendable { |
+| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:52 | public let maximumMedianIncreaseRatio: Double |
+| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:53 | public let maximumP95IncreaseRatio: Double |
+| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:54 | public let maximumAbsoluteIncrease: Double? |
+| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:58 | public init(maximumMedianIncreaseRatio: Double = 0.10, maximumP95IncreaseRatio: Double = 0.15, maximumAbsoluteIncrease: Double? = nil) { |
+| PToolsCore | PTPerformanceRegressionPolicy | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:68 | public init(from decoder: Decoder) throws { |
+| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:84 | public struct PTPerformanceComparisonResult: Equatable, Sendable { |
+| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:85 | public enum Status: String, Codable, Sendable { |
+| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:91 | public let status: Status |
+| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:92 | public let reasons: [String] |
+| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:94 | public init(status: Status, reasons: [String] = []) { |
+| PToolsCore | PTPerformanceComparisonResult | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:99 | public var rollbackRecommended: Bool { status == .regression } |
+| PToolsCore | (module) | PooToolsSource/PToolsCore/PTPerformanceBaseline.swift:102 | public enum PTPerformanceComparator { |
 | PToolsCore | (module) | PooToolsSource/PToolsCore/PTResourceBudget.swift:12 | public enum PTResourcePressureLevel: Int, Sendable, Comparable { |
 | PToolsCore | (module) | PooToolsSource/PToolsCore/PTResourceBudget.swift:22 | public struct PTResourcePressureSnapshot: Sendable, Equatable { |
 | PToolsCore | PTResourcePressureSnapshot | PooToolsSource/PToolsCore/PTResourceBudget.swift:23 | public let level: PTResourcePressureLevel |
@@ -9459,12 +9467,12 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsHTTPFilePortal | PTHTTPFilePortal | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:102 | public func stop() async { await server.stop() } |
 | PToolsHTTPFilePortal | PTHTTPFilePortal | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:103 | public func forceStop() async { await server.forceStop() } |
 | PToolsHTTPFilePortal | PTHTTPFilePortal | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:104 | public func metrics() async -> PTHTTPServerMetrics { await server.currentMetrics() } |
-| PToolsHTTPFilePortal | (module) | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:438 | public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable { |
-| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:439 | public let name: String |
-| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:440 | public let path: String |
-| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:441 | public let isDirectory: Bool |
-| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:442 | public let byteCount: Int64 |
-| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:444 | public init(name: String, path: String, isDirectory: Bool, byteCount: Int64) { |
+| PToolsHTTPFilePortal | (module) | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:481 | public struct PTHTTPFilePortalItem: Codable, Sendable, Equatable { |
+| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:482 | public let name: String |
+| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:483 | public let path: String |
+| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:484 | public let isDirectory: Bool |
+| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:485 | public let byteCount: Int64 |
+| PToolsHTTPFilePortal | PTHTTPFilePortalItem | PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift:487 | public init(name: String, path: String, isDirectory: Bool, byteCount: Int64) { |
 | PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPMiddleware.swift:8 | public struct PTHTTPHostPolicy: PTHTTPMiddleware { |
 | PToolsHTTPServer | PTHTTPHostPolicy | PooToolsSource/PToolsHTTPServer/PTHTTPMiddleware.swift:9 | public let allowedHosts: Set<String> |
 | PToolsHTTPServer | PTHTTPHostPolicy | PooToolsSource/PToolsHTTPServer/PTHTTPMiddleware.swift:11 | public init(allowedHosts: Set<String>) { |
@@ -9525,25 +9533,25 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsHTTPServer | PTHTTPServer | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:236 | public func stop() async { |
 | PToolsHTTPServer | PTHTTPServer | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:247 | public func forceStop() async { |
 | PToolsHTTPServer | PTHTTPServer | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:260 | public func currentMetrics() -> PTHTTPServerMetrics { metrics } |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:664 | public enum PTHTTPSymlinkPolicy: Sendable, Equatable { |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:669 | public struct PTHTTPRange: Sendable, Equatable { |
-| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:670 | public let offset: UInt64 |
-| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:671 | public let length: UInt64 |
-| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:673 | public init(offset: UInt64, length: UInt64) { |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:694 | public struct PTHTTPStaticFileHandler: Sendable { |
-| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:695 | public let root: URL |
-| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:696 | public let indexFile: String? |
-| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:697 | public let symlinkPolicy: PTHTTPSymlinkPolicy |
-| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:699 | public init(root: URL, indexFile: String? = "index.html", symlinkPolicy: PTHTTPSymlinkPolicy = .deny) { |
-| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:705 | public func handle(request: PTHTTPRequest) async throws -> PTHTTPResponse { |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:766 | public struct PTHTTPURLEncodedForm: Sendable, Equatable { |
-| PToolsHTTPServer | PTHTTPURLEncodedForm | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:767 | public let values: [String: [String]] |
-| PToolsHTTPServer | PTHTTPURLEncodedForm | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:769 | public init(values: [String: [String]]) { self.values = values } |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:777 | public struct PTHTTPMultipartPart: Sendable, Equatable { |
-| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:778 | public let headers: PTHTTPHeaders |
-| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:779 | public let body: Data |
-| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:781 | public init(headers: PTHTTPHeaders, body: Data) { |
-| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:787 | public enum PTHTTPMultipartParser { |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:676 | public enum PTHTTPSymlinkPolicy: Sendable, Equatable { |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:681 | public struct PTHTTPRange: Sendable, Equatable { |
+| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:682 | public let offset: UInt64 |
+| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:683 | public let length: UInt64 |
+| PToolsHTTPServer | PTHTTPRange | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:685 | public init(offset: UInt64, length: UInt64) { |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:706 | public struct PTHTTPStaticFileHandler: Sendable { |
+| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:707 | public let root: URL |
+| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:708 | public let indexFile: String? |
+| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:709 | public let symlinkPolicy: PTHTTPSymlinkPolicy |
+| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:711 | public init(root: URL, indexFile: String? = "index.html", symlinkPolicy: PTHTTPSymlinkPolicy = .deny) { |
+| PToolsHTTPServer | PTHTTPStaticFileHandler | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:717 | public func handle(request: PTHTTPRequest) async throws -> PTHTTPResponse { |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:778 | public struct PTHTTPURLEncodedForm: Sendable, Equatable { |
+| PToolsHTTPServer | PTHTTPURLEncodedForm | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:779 | public let values: [String: [String]] |
+| PToolsHTTPServer | PTHTTPURLEncodedForm | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:781 | public init(values: [String: [String]]) { self.values = values } |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:789 | public struct PTHTTPMultipartPart: Sendable, Equatable { |
+| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:790 | public let headers: PTHTTPHeaders |
+| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:791 | public let body: Data |
+| PToolsHTTPServer | PTHTTPMultipartPart | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:793 | public init(headers: PTHTTPHeaders, body: Data) { |
+| PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift:799 | public enum PTHTTPMultipartParser { |
 | PToolsHTTPServer | (module) | PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift:8 | public struct PTHTTPMethod: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral { |
 | PToolsHTTPServer | PTHTTPMethod | PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift:9 | public let rawValue: String |
 | PToolsHTTPServer | PTHTTPMethod | PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift:11 | public init(rawValue: String) { |
@@ -9866,17 +9874,17 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:21 | public var int64Value: Int64? { Int64(rawRepresentation) } |
 | PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:22 | public var uint64Value: UInt64? { UInt64(rawRepresentation) } |
 | PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:23 | public var decimalValue: Decimal? { Decimal(string: rawRepresentation, locale: Locale(identifier: "en_US_POSIX")) } |
-| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:24 | public var doubleValue: Double? { Double(rawRepresentation) } |
-| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:26 | public init(from decoder: Decoder) throws { |
-| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:39 | public func encode(to encoder: Encoder) throws { |
-| PToolsModelCore | (module) | PooToolsSource/PToolsModelCore/PTJSONValue.swift:75 | public enum PTJSONValue: Sendable, Equatable, Hashable, Codable { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:85 | public init(data: Data, duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast, limits: PTModelLimits = .init()) throws { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:94 | public init(jsonString: String, duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast, limits: PTModelLimits = .init()) throws { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:100 | public var foundationObject: Any { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:122 | public func jsonData(prettyPrinted: Bool = false, sortedKeys: Bool = true, canonicalPolicy: PTCanonicalJSONPolicy? = nil) throws -> Data { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:130 | public func jsonString(prettyPrinted: Bool = false, sortedKeys: Bool = true, canonicalPolicy: PTCanonicalJSONPolicy? = nil) throws -> String { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:140 | public init(from decoder: Decoder) throws { |
-| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:161 | public func encode(to encoder: Encoder) throws { |
+| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:24 | public var doubleValue: Double? { |
+| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:29 | public init(from decoder: Decoder) throws { |
+| PToolsModelCore | PTJSONNumber | PooToolsSource/PToolsModelCore/PTJSONValue.swift:42 | public func encode(to encoder: Encoder) throws { |
+| PToolsModelCore | (module) | PooToolsSource/PToolsModelCore/PTJSONValue.swift:78 | public enum PTJSONValue: Sendable, Equatable, Hashable, Codable { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:88 | public init(data: Data, duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast, limits: PTModelLimits = .init()) throws { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:97 | public init(jsonString: String, duplicateKeyPolicy: PTDuplicateKeyPolicy = .keepLast, limits: PTModelLimits = .init()) throws { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:103 | public var foundationObject: Any { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:125 | public func jsonData(prettyPrinted: Bool = false, sortedKeys: Bool = true, canonicalPolicy: PTCanonicalJSONPolicy? = nil) throws -> Data { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:133 | public func jsonString(prettyPrinted: Bool = false, sortedKeys: Bool = true, canonicalPolicy: PTCanonicalJSONPolicy? = nil) throws -> String { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:143 | public init(from decoder: Decoder) throws { |
+| PToolsModelCore | PTJSONValue | PooToolsSource/PToolsModelCore/PTJSONValue.swift:164 | public func encode(to encoder: Encoder) throws { |
 | PToolsModelCore | boundaries | PooToolsSource/PToolsModelCore/PTModelAdvanced.swift:14 | public protocol PTModelLifecycle: Sendable { |
 | PToolsModelCore | (module) | PooToolsSource/PToolsModelCore/PTModelAdvanced.swift:42 | public enum PTModelExtrasCodec { |
 | PToolsModelCore | (module) | PooToolsSource/PToolsModelCore/PTModelAdvanced.swift:72 | public protocol PTUnknownCaseRepresentable: RawRepresentable, Codable, Sendable |
@@ -10288,23 +10296,23 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsNetworkCore | PTNetworkRequestLifecycle | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:71 | public func invalidate(resourceKey: String) { |
 | PToolsNetworkCore | PTNetworkRequestLifecycle | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:75 | public func invalidateAll() { |
 | PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:82 | public struct PTNetworkTransportRequest: Sendable, Hashable { |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:83 | public let url: URL |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:84 | public let method: String |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:85 | public let headers: [String: String] |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:86 | public let body: Data? |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:87 | public let timeout: TimeInterval |
-| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:93 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, timeout: TimeInterval = 60) { |
-| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:117 | public struct PTNetworkTransportResponse: Sendable { |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:118 | public let request: PTNetworkTransportRequest |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:119 | public let url: URL? |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:120 | public let statusCode: Int |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:121 | public let headers: [String: String] |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:122 | public let data: Data |
-| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:128 | public init(request: PTNetworkTransportRequest, url: URL?, statusCode: Int, headers: [String: String], data: Data) { |
-| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:137 | public protocol PTNetworkTransport: Sendable { |
-| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:143 | public actor PTURLSessionNetworkTransport: PTNetworkTransport { |
-| PToolsNetworkCore | PTURLSessionNetworkTransport | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:146 | public init(session: URLSession = .shared) { |
-| PToolsNetworkCore | PTURLSessionNetworkTransport | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:150 | public func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse { |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:85 | public let url: URL |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:86 | public let method: String |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:87 | public let headers: [String: String] |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:88 | public let body: Data? |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:89 | public let timeout: TimeInterval |
+| PToolsNetworkCore | PTNetworkTransportRequest | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:95 | public init(url: URL, method: String = "GET", headers: [String: String] = [:], body: Data? = nil, timeout: TimeInterval = 60) { |
+| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:119 | public struct PTNetworkTransportResponse: Sendable { |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:120 | public let request: PTNetworkTransportRequest |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:121 | public let url: URL? |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:122 | public let statusCode: Int |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:123 | public let headers: [String: String] |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:124 | public let data: Data |
+| PToolsNetworkCore | PTNetworkTransportResponse | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:130 | public init(request: PTNetworkTransportRequest, url: URL?, statusCode: Int, headers: [String: String], data: Data) { |
+| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:139 | public protocol PTNetworkTransport: Sendable { |
+| PToolsNetworkCore | (module) | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:145 | public actor PTURLSessionNetworkTransport: PTNetworkTransport { |
+| PToolsNetworkCore | PTURLSessionNetworkTransport | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:148 | public init(session: URLSession = .shared) { |
+| PToolsNetworkCore | PTURLSessionNetworkTransport | PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift:152 | public func send(_ request: PTNetworkTransportRequest) async throws -> PTNetworkTransportResponse { |
 | PToolsNotifications | (module) | PooToolsSource/PToolsNotifications/PTNotifications.swift:18 | public struct PTNotificationID: RawRepresentable, Codable, Hashable, Sendable, ExpressibleByStringLiteral { |
 | PToolsNotifications | PTNotificationID | PooToolsSource/PToolsNotifications/PTNotifications.swift:19 | public let rawValue: String |
 | PToolsNotifications | PTNotificationID | PooToolsSource/PToolsNotifications/PTNotifications.swift:20 | public init(rawValue: String) { self.rawValue = rawValue } |
@@ -10569,15 +10577,15 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsRealtime | PTRealtimeClient | PooToolsSource/PToolsRealtime/PTRealtime.swift:76 | public func subscribe(_ subscription: PTRealtimeSubscription) throws { |
 | PToolsRealtime | PTRealtimeClient | PooToolsSource/PToolsRealtime/PTRealtime.swift:83 | public func unsubscribe(_ id: PTRealtimeSubscriptionID) { |
 | PToolsRealtime | PTRealtimeClient | PooToolsSource/PToolsRealtime/PTRealtime.swift:87 | public func activeSubscriptions() -> [PTRealtimeSubscription] { |
-| PToolsRealtime | WebSocket | PooToolsSource/PToolsRealtime/PTRealtime.swift:158 | public actor PTWebSocketRealtimeAdapter { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:167 | public init(client: PTWebSocketClient, heartbeatInterval: Duration? = nil, heartbeatTimeout: Duration = .seconds(15)) { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:173 | public func start() async throws { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:178 | public func stop() async { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:184 | public func send(_ event: PTRealtimeEvent) async throws { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:188 | public func subscribe(_ subscription: PTRealtimeSubscription) async throws { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:197 | public func unsubscribe(_ id: PTRealtimeSubscriptionID) async throws { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:203 | public func activeSubscriptions() -> [PTRealtimeSubscription] { |
-| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:207 | public func events() -> AsyncStream<PTRealtimeEvent> { |
+| PToolsRealtime | WebSocket | PooToolsSource/PToolsRealtime/PTRealtime.swift:166 | public actor PTWebSocketRealtimeAdapter { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:175 | public init(client: PTWebSocketClient, heartbeatInterval: Duration? = nil, heartbeatTimeout: Duration = .seconds(15)) { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:181 | public func start() async throws { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:186 | public func stop() async { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:192 | public func send(_ event: PTRealtimeEvent) async throws { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:196 | public func subscribe(_ subscription: PTRealtimeSubscription) async throws { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:205 | public func unsubscribe(_ id: PTRealtimeSubscriptionID) async throws { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:211 | public func activeSubscriptions() -> [PTRealtimeSubscription] { |
+| PToolsRealtime | WebSocket.PTWebSocketRealtimeAdapter | PooToolsSource/PToolsRealtime/PTRealtime.swift:215 | public func events() -> AsyncStream<PTRealtimeEvent> { |
 | PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:7 | public enum PTRealtimeTransport: Sendable, Equatable { |
 | PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:12 | public struct PTRealtimeEvent: Sendable, Codable, Equatable { |
 | PToolsRealtimeCore | PTRealtimeEvent | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:13 | public let event: String? |
@@ -10595,19 +10603,20 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsRealtimeCore | PTRealtimeConfiguration | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:35 | public let heartbeatTimeout: Duration |
 | PToolsRealtimeCore | PTRealtimeConfiguration | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:36 | public let lastEventID: String? |
 | PToolsRealtimeCore | PTRealtimeConfiguration | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:44 | public init(url: URL, transport: PTRealtimeTransport, reconnectDelay: Duration = .seconds(1), lastEventID: String? = nil, maxReconnectDelay: Duration = .seconds(60), maxReconnectAttempts: Int = 0, heartbeatInterval: Duration? = nil, heartbeatTimeout: Duration = .seconds(15)) { |
-| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:56 | public struct PTRealtimeSubscriptionID: Codable, Hashable, Sendable, CustomStringConvertible { |
-| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:57 | public let rawValue: String |
-| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:58 | public init(_ rawValue: String) { self.rawValue = rawValue } |
-| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:59 | public var description: String { rawValue } |
-| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:62 | public struct PTRealtimeSubscription: Codable, Hashable, Sendable { |
-| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:63 | public let id: PTRealtimeSubscriptionID |
-| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:64 | public let topic: String |
-| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:66 | public init(topic: String, id: PTRealtimeSubscriptionID? = nil) { |
-| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:72 | public enum PTRealtimeError: Error, Sendable, Equatable { |
-| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:83 | public enum PTRealtimeStatus: Sendable, Equatable { |
-| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:95 | public struct PTSSEParser: Sendable { |
-| PToolsRealtimeCore | PTSSEParser | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:101 | public var reconnectDelay: Duration? { retryAfter } |
-| PToolsRealtimeCore | PTSSEParser | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:103 | public init() {} |
+| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:64 | public struct PTRealtimeSubscriptionID: Codable, Hashable, Sendable, CustomStringConvertible { |
+| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:65 | public let rawValue: String |
+| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:66 | public init(_ rawValue: String) { self.rawValue = rawValue } |
+| PToolsRealtimeCore | PTRealtimeSubscriptionID | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:67 | public var description: String { rawValue } |
+| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:70 | public struct PTRealtimeSubscription: Codable, Hashable, Sendable { |
+| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:71 | public let id: PTRealtimeSubscriptionID |
+| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:72 | public let topic: String |
+| PToolsRealtimeCore | PTRealtimeSubscription | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:74 | public init(topic: String, id: PTRealtimeSubscriptionID? = nil) { |
+| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:80 | public enum PTRealtimeError: Error, Sendable, Equatable { |
+| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:91 | public enum PTRealtimeStatus: Sendable, Equatable { |
+| PToolsRealtimeCore | (module) | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:103 | public struct PTSSEParser: Sendable { |
+| PToolsRealtimeCore | PTSSEParser | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:114 | public var reconnectDelay: Duration? { persistentReconnectDelay } |
+| PToolsRealtimeCore | PTSSEParser | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:117 | public init() { |
+| PToolsRealtimeCore | PTSSEParser | PooToolsSource/PToolsRealtimeCore/PTRealtimeCore.swift:122 | public init(maximumEventBytes: Int, maximumDataLines: Int) { |
 | PToolsRouteCore | (module) | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:7 | public struct PTRouteID: RawRepresentable, Codable, Hashable, Sendable, ExpressibleByStringLiteral { |
 | PToolsRouteCore | PTRouteID | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:8 | public let rawValue: String |
 | PToolsRouteCore | PTRouteID | PooToolsSource/PToolsRouteCore/PTRouteCore.swift:10 | public init(rawValue: String) { |
@@ -10712,38 +10721,38 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsStorage | tipado.PTMemoryStorage | PooToolsSource/PToolsStorage/PTStorage.swift:16 | public func data(for key: String) async throws -> Data? { values[key] } |
 | PToolsStorage | tipado.PTMemoryStorage | PooToolsSource/PToolsStorage/PTStorage.swift:18 | public func set(_ data: Data, for key: String) async throws { |
 | PToolsStorage | tipado.PTMemoryStorage | PooToolsSource/PToolsStorage/PTStorage.swift:23 | public func removeValue(for key: String) async throws { |
-| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:28 | public actor PTUserDefaultsStorage: PTStorageBackend { |
-| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:31 | public init(suiteName: String? = nil) { |
-| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:35 | public func data(for key: String) async throws -> Data? { |
-| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:39 | public func set(_ data: Data, for key: String) async throws { |
-| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:44 | public func removeValue(for key: String) async throws { |
-| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:56 | public actor PTFileStorage: PTStorageBackend { |
-| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:57 | public let directoryURL: URL |
-| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:60 | public init(directoryURL: URL) { |
-| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:64 | public func data(for key: String) async throws -> Data? { |
-| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:74 | public func set(_ data: Data, for key: String) async throws { |
-| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:87 | public func removeValue(for key: String) async throws { |
-| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:121 | public actor PTKeychainStorage: PTStorageBackend { |
-| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:125 | public init(service: String, accessGroup: String? = nil) { |
-| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:130 | public func data(for key: String) async throws -> Data? { |
-| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:148 | public func set(_ data: Data, for key: String) async throws { |
-| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:156 | public func removeValue(for key: String) async throws { |
-| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:174 | public actor PTCompositeStorage: PTStorageBackend { |
-| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:181 | public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil, allowsReadFallback: Bool = false) { |
-| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:187 | public func data(for key: String) async throws -> Data? { |
-| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:193 | public func set(_ data: Data, for key: String) async throws { |
-| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:197 | public func removeValue(for key: String) async throws { |
-| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:237 | public actor PTStorage { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:240 | public let namespace: PTStorageNamespace |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:244 | public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage()) { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:249 | public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:259 | public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:269 | public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:273 | public func data(for key: String) async throws -> Data? { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:277 | public func set(_ data: Data, for key: String) async throws { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:282 | public func remove(for key: String) async throws { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:287 | public func values(for key: String) async throws -> AsyncStream<Data?> { |
-| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:299 | public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int { |
+| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:29 | public actor PTUserDefaultsStorage: PTStorageBackend { |
+| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:32 | public init(suiteName: String? = nil) { |
+| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:36 | public func data(for key: String) async throws -> Data? { |
+| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:40 | public func set(_ data: Data, for key: String) async throws { |
+| PToolsStorage | PTUserDefaultsStorage | PooToolsSource/PToolsStorage/PTStorage.swift:45 | public func removeValue(for key: String) async throws { |
+| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:58 | public actor PTFileStorage: PTStorageBackend { |
+| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:59 | public let directoryURL: URL |
+| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:62 | public init(directoryURL: URL) { |
+| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:66 | public func data(for key: String) async throws -> Data? { |
+| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:76 | public func set(_ data: Data, for key: String) async throws { |
+| PToolsStorage | PTFileStorage | PooToolsSource/PToolsStorage/PTStorage.swift:89 | public func removeValue(for key: String) async throws { |
+| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:124 | public actor PTKeychainStorage: PTStorageBackend { |
+| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:128 | public init(service: String, accessGroup: String? = nil) { |
+| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:133 | public func data(for key: String) async throws -> Data? { |
+| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:151 | public func set(_ data: Data, for key: String) async throws { |
+| PToolsStorage | PTKeychainStorage | PooToolsSource/PToolsStorage/PTStorage.swift:159 | public func removeValue(for key: String) async throws { |
+| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:177 | public actor PTCompositeStorage: PTStorageBackend { |
+| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:184 | public init(primary: any PTStorageBackend, fallback: (any PTStorageBackend)? = nil, allowsReadFallback: Bool = false) { |
+| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:190 | public func data(for key: String) async throws -> Data? { |
+| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:196 | public func set(_ data: Data, for key: String) async throws { |
+| PToolsStorage | PTCompositeStorage | PooToolsSource/PToolsStorage/PTStorage.swift:200 | public func removeValue(for key: String) async throws { |
+| PToolsStorage | (module) | PooToolsSource/PToolsStorage/PTStorage.swift:240 | public actor PTStorage { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:243 | public let namespace: PTStorageNamespace |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:247 | public init(namespace: PTStorageNamespace, backend: any PTStorageBackend = PTMemoryStorage()) { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:252 | public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:262 | public func set<Value: Codable & Sendable>(_ value: Value, for key: PTStorageKey<Value>) async throws { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:272 | public func remove<Value>(for key: PTStorageKey<Value>) async throws where Value: Codable & Sendable { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:276 | public func data(for key: String) async throws -> Data? { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:280 | public func set(_ data: Data, for key: String) async throws { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:285 | public func remove(for key: String) async throws { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:290 | public func values(for key: String) async throws -> AsyncStream<Data?> { |
+| PToolsStorage | PTStorage | PooToolsSource/PToolsStorage/PTStorage.swift:302 | public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int { |
 | PToolsStorageCore | (module) | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:7 | public struct PTStorageKey<Value: Codable & Sendable>: Hashable, Sendable { |
 | PToolsStorageCore | PTStorageKey | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:8 | public let rawValue: String |
 | PToolsStorageCore | PTStorageKey | PooToolsSource/PToolsStorageCore/PTStorageCore.swift:10 | public init(_ rawValue: String) { |
@@ -10874,27 +10883,29 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsSymbols | PTSymbols | PooToolsSource/PToolsSymbols/Semantic/PTSymbols+Semantic.swift:14 | public enum Navigation { |
 | PToolsSymbols | PTSymbols | PooToolsSource/PToolsSymbols/Semantic/PTSymbols+Semantic.swift:20 | public enum Media { |
 | PToolsSymbols | PTSymbols | PooToolsSource/PToolsSymbols/Semantic/PTSymbols+Semantic.swift:27 | public enum Status { |
-| PToolsSync | isolation | PooToolsSource/PToolsSync/PTSync.swift:13 | public actor PTSyncMemoryStore: PTSyncBatchMutationStore { |
+| PToolsSync | isolation | PooToolsSource/PToolsSync/PTSync.swift:13 | public actor PTSyncMemoryStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore { |
 | PToolsSync | isolation.PTSyncMemoryStore | PooToolsSource/PToolsSync/PTSync.swift:15 | public init() {} |
 | PToolsSync | isolation.PTSyncMemoryStore | PooToolsSource/PToolsSync/PTSync.swift:16 | public func append(_ mutation: PTSyncMutation) { |
 | PToolsSync | isolation.PTSyncMemoryStore | PooToolsSource/PToolsSync/PTSync.swift:24 | public func pending() -> [PTSyncMutation] { |
 | PToolsSync | isolation.PTSyncMemoryStore | PooToolsSource/PToolsSync/PTSync.swift:31 | public func remove(_ id: UUID) { values[id] = nil } |
-| PToolsSync | (module) | PooToolsSource/PToolsSync/PTSync.swift:37 | public actor PTSyncDatabaseStore: PTSyncBatchMutationStore { |
-| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:40 | public init(database: PTDatabase) async throws { |
-| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:57 | public func append(_ mutation: PTSyncMutation) async throws { |
-| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:61 | public func append(contentsOf mutations: [PTSyncMutation]) async throws { |
-| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:91 | public func pending() async throws -> [PTSyncMutation] { |
-| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:121 | public func remove(_ id: UUID) async throws { |
-| PToolsSync | (module) | PooToolsSource/PToolsSync/PTSync.swift:172 | public actor PTSyncEngine { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:194 | public init(store: any PTSyncMutationStore = PTSyncMemoryStore(), remote: any PTSyncRemoteAdapter, policy: PTSyncConflictPolicy = .serverWins, retryLimit: Int = 3, retryPolicy: PTSyncRetryPolicy? = nil, conflictResolver: (any PTSyncConflictResolver)? = nil, connectivity: (any PTConnectivityProviding)? = nil, accountID: String? = nil) { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:205 | public func enqueue(_ mutation: PTSyncMutation) async throws { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:214 | public func sync() async -> [PTSyncResult] { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:291 | public func pull() async throws -> PTSyncPullPage { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:332 | public func syncAndPull() async throws -> [PTSyncResult] { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:337 | public func events() -> AsyncStream<PTSyncEvent> { |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:347 | public func currentCursor() -> String? { cursor } |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:349 | public func currentCheckpoint() -> PTSyncCheckpoint { checkpoint } |
-| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:351 | public func syncWhenReachable() async -> [PTSyncResult] { |
+| PToolsSync | isolation.PTSyncMemoryStore | PooToolsSource/PToolsSync/PTSync.swift:33 | public func replace(_ id: UUID, with mutation: PTSyncMutation) { |
+| PToolsSync | (module) | PooToolsSource/PToolsSync/PTSync.swift:47 | public actor PTSyncDatabaseStore: PTSyncBatchMutationStore, PTSyncAtomicMutationStore { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:50 | public init(database: PTDatabase) async throws { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:67 | public func append(_ mutation: PTSyncMutation) async throws { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:71 | public func append(contentsOf mutations: [PTSyncMutation]) async throws { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:81 | public func replace(_ id: UUID, with mutation: PTSyncMutation) async throws { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:95 | public func pending() async throws -> [PTSyncMutation] { |
+| PToolsSync | PTSyncDatabaseStore | PooToolsSource/PToolsSync/PTSync.swift:125 | public func remove(_ id: UUID) async throws { |
+| PToolsSync | (module) | PooToolsSource/PToolsSync/PTSync.swift:201 | public actor PTSyncEngine { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:223 | public init(store: any PTSyncMutationStore = PTSyncMemoryStore(), remote: any PTSyncRemoteAdapter, policy: PTSyncConflictPolicy = .serverWins, retryLimit: Int = 3, retryPolicy: PTSyncRetryPolicy? = nil, conflictResolver: (any PTSyncConflictResolver)? = nil, connectivity: (any PTConnectivityProviding)? = nil, accountID: String? = nil) { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:234 | public func enqueue(_ mutation: PTSyncMutation) async throws { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:243 | public func sync() async -> [PTSyncResult] { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:344 | public func pull() async throws -> PTSyncPullPage { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:385 | public func syncAndPull() async throws -> [PTSyncResult] { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:390 | public func events() -> AsyncStream<PTSyncEvent> { |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:400 | public func currentCursor() -> String? { cursor } |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:402 | public func currentCheckpoint() -> PTSyncCheckpoint { checkpoint } |
+| PToolsSync | PTSyncEngine | PooToolsSource/PToolsSync/PTSync.swift:404 | public func syncWhenReachable() async -> [PTSyncResult] { |
 | PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:7 | public struct PTSyncMutation: Codable, Hashable, Sendable { |
 | PToolsSyncCore | PTSyncMutation | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:8 | public let id: UUID |
 | PToolsSyncCore | PTSyncMutation | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:9 | public let accountID: String? |
@@ -10920,31 +10931,32 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:74 | public protocol PTSyncConflictResolver: Sendable { |
 | PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:78 | public enum PTSyncError: Error, Sendable, Equatable { |
 | PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:87 | public struct PTSyncRetryPolicy: Sendable, Equatable { |
-| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:88 | public let maxAttempts: Int |
-| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:89 | public let baseDelay: Duration |
-| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:90 | public let maxDelay: Duration |
-| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:91 | public let jitterRatio: Double |
-| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:95 | public init(maxAttempts: Int = 3, baseDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(8), jitterRatio: Double = 0.2) { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:103 | public struct PTSyncPullPage: Sendable, Equatable { |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:104 | public let mutations: [PTSyncMutation] |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:105 | public let nextCursor: String? |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:106 | public let hasMore: Bool |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:107 | public let pageToken: String? |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:108 | public let etag: String? |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:109 | public let deltaToken: String? |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:110 | public let receivedAt: Date |
-| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:117 | public init(mutations: [PTSyncMutation], nextCursor: String? = nil, hasMore: Bool = false, pageToken: String? = nil, etag: String? = nil, deltaToken: String? = nil, receivedAt: Date = .now) { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:128 | public struct PTSyncCheckpoint: Codable, Sendable, Equatable { |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:129 | public let cursor: String? |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:130 | public let pageToken: String? |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:131 | public let etag: String? |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:132 | public let deltaToken: String? |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:133 | public let updatedAt: Date |
-| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:139 | public init(cursor: String? = nil, pageToken: String? = nil, etag: String? = nil, deltaToken: String? = nil, updatedAt: Date = .now) { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:148 | public enum PTSyncEvent: Sendable, Equatable { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:161 | public protocol PTSyncRemoteAdapter: Sendable { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:172 | public protocol PTSyncMutationStore: Sendable { |
-| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:181 | public protocol PTSyncBatchMutationStore: PTSyncMutationStore { |
+| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:90 | public let maxAttempts: Int |
+| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:91 | public let baseDelay: Duration |
+| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:92 | public let maxDelay: Duration |
+| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:93 | public let jitterRatio: Double |
+| PToolsSyncCore | PTSyncRetryPolicy | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:97 | public init(maxAttempts: Int = 3, baseDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(8), jitterRatio: Double = 0.2) { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:119 | public struct PTSyncPullPage: Sendable, Equatable { |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:120 | public let mutations: [PTSyncMutation] |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:121 | public let nextCursor: String? |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:122 | public let hasMore: Bool |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:123 | public let pageToken: String? |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:124 | public let etag: String? |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:125 | public let deltaToken: String? |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:126 | public let receivedAt: Date |
+| PToolsSyncCore | PTSyncPullPage | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:133 | public init(mutations: [PTSyncMutation], nextCursor: String? = nil, hasMore: Bool = false, pageToken: String? = nil, etag: String? = nil, deltaToken: String? = nil, receivedAt: Date = .now) { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:144 | public struct PTSyncCheckpoint: Codable, Sendable, Equatable { |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:145 | public let cursor: String? |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:146 | public let pageToken: String? |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:147 | public let etag: String? |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:148 | public let deltaToken: String? |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:149 | public let updatedAt: Date |
+| PToolsSyncCore | PTSyncCheckpoint | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:155 | public init(cursor: String? = nil, pageToken: String? = nil, etag: String? = nil, deltaToken: String? = nil, updatedAt: Date = .now) { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:164 | public enum PTSyncEvent: Sendable, Equatable { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:177 | public protocol PTSyncRemoteAdapter: Sendable { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:188 | public protocol PTSyncMutationStore: Sendable { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:197 | public protocol PTSyncAtomicMutationStore: PTSyncMutationStore { |
+| PToolsSyncCore | (module) | PooToolsSource/PToolsSyncCore/PTSyncCore.swift:204 | public protocol PTSyncBatchMutationStore: PTSyncMutationStore { |
 | PToolsTheme | (module) | PooToolsSource/PToolsTheme/PTTheme.swift:11 | public struct PTColorValue: Codable, Hashable, Sendable { |
 | PToolsTheme | PTColorValue | PooToolsSource/PToolsTheme/PTTheme.swift:12 | public let red: Double |
 | PToolsTheme | PTColorValue | PooToolsSource/PToolsTheme/PTTheme.swift:13 | public let green: Double |
@@ -11041,20 +11053,20 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsTransfer | con.PTBackgroundTransferCapability | PooToolsSource/PToolsTransfer/PTTransfer.swift:13 | public init(identifier: String) { self.identifier = identifier } |
 | PToolsTransfer | con.PTBackgroundTransferCapability | PooToolsSource/PToolsTransfer/PTTransfer.swift:16 | public func makeConfiguration() -> URLSessionConfiguration { |
 | PToolsTransfer | (module) | PooToolsSource/PToolsTransfer/PTTransfer.swift:25 | public actor PTTransferQueue: PTTransferService { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:35 | public init(resumeStore: (any PTTransferResumeStore)? = nil) { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:39 | public func enqueue(_ request: PTTransferRequest) async throws -> PTTransferID { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:83 | public func wait(for id: PTTransferID) async throws -> URL { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:117 | public func cancel(_ id: PTTransferID) async { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:125 | public func pause(_ id: PTTransferID) async { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:142 | public func resume(_ id: PTTransferID) async throws { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:160 | public func pauseAll() async { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:164 | public func resumeAll() async { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:170 | public func cancelAll() async { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:174 | public func retry(_ id: PTTransferID) async throws { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:191 | public func state(for id: PTTransferID) -> PTTransferState? { states[id] } |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:193 | public func snapshot(for id: PTTransferID) -> PTTransferSnapshot? { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:200 | public func runtimeSnapshot(for id: PTTransferID) -> PTTransferRuntimeSnapshot? { |
-| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:260 | public func events() async -> AsyncStream<PTTransferEvent> { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:38 | public init(resumeStore: (any PTTransferResumeStore)? = nil) { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:42 | public func enqueue(_ request: PTTransferRequest) async throws -> PTTransferID { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:91 | public func wait(for id: PTTransferID) async throws -> URL { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:130 | public func cancel(_ id: PTTransferID) async { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:138 | public func pause(_ id: PTTransferID) async { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:159 | public func resume(_ id: PTTransferID) async throws { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:179 | public func pauseAll() async { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:183 | public func resumeAll() async { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:189 | public func cancelAll() async { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:193 | public func retry(_ id: PTTransferID) async throws { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:212 | public func state(for id: PTTransferID) -> PTTransferState? { states[id] } |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:214 | public func snapshot(for id: PTTransferID) -> PTTransferSnapshot? { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:221 | public func runtimeSnapshot(for id: PTTransferID) -> PTTransferRuntimeSnapshot? { |
+| PToolsTransfer | PTTransferQueue | PooToolsSource/PToolsTransfer/PTTransfer.swift:284 | public func events() async -> AsyncStream<PTTransferEvent> { |
 | PToolsTransfer | (module) | PooToolsSource/PToolsTransfer/PTTransferResumeStore.swift:10 | public actor PTFileTransferResumeStore: PTTransferResumeStore { |
 | PToolsTransfer | PTFileTransferResumeStore | PooToolsSource/PToolsTransfer/PTTransferResumeStore.swift:11 | public let directoryURL: URL |
 | PToolsTransfer | PTFileTransferResumeStore | PooToolsSource/PToolsTransfer/PTTransferResumeStore.swift:13 | public init(directoryURL: URL) { |
@@ -11075,62 +11087,62 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsTransferCore | PTTransferProgress | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:37 | public init(completed: Int64, total: Int64? = nil, fraction: Double, bytesPerSecond: Double? = nil, estimatedRemaining: Duration? = nil) { |
 | PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:46 | public enum PTTransferPriority: Int, Sendable, Codable, Comparable { |
 | PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:54 | public struct PTTransferRetryPolicy: Sendable, Codable, Equatable, Hashable { |
-| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:55 | public let maxAttempts: Int |
-| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:56 | public let baseDelay: Duration |
-| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:57 | public let maxDelay: Duration |
-| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:60 | public init(maxAttempts: Int = 3, baseDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(8)) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:67 | public struct PTTransferPolicy: Sendable, Codable, Equatable, Hashable { |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:68 | public let maxConcurrent: Int |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:69 | public let allowsCellular: Bool |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:70 | public let waitsForConnectivity: Bool |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:71 | public let allowsExpensiveNetwork: Bool |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:72 | public let allowsConstrainedNetwork: Bool |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:73 | public let pausesInLowPowerMode: Bool |
-| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:80 | public init(maxConcurrent: Int = 3, allowsCellular: Bool = true, waitsForConnectivity: Bool = true, allowsExpensiveNetwork: Bool = true, allowsConstrainedNetwork: Bool = true, pausesInLowPowerMode: Bool = false) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:93 | public struct PTTransferDownloadConfiguration: Sendable, Codable, Equatable, Hashable { |
-| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:94 | public let requestTimeout: TimeInterval |
-| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:95 | public let resourceTimeout: TimeInterval |
-| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:98 | public init(requestTimeout: TimeInterval = 60, resourceTimeout: TimeInterval = 3600) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:104 | public enum PTTransferDestination: Sendable, Equatable, Codable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:109 | public struct PTTransferMultipartPart: Sendable, Equatable { |
-| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:110 | public let name: String |
-| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:111 | public let filename: String? |
-| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:112 | public let contentType: String? |
-| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:113 | public let data: Data |
-| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:114 | public init(name: String, filename: String? = nil, contentType: String? = nil, data: Data) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:122 | public enum PTTransferExecutionMode: Sendable, Equatable, Codable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:127 | public enum PTTransferSource: Sendable, Equatable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:134 | public struct PTTransferRequest: Sendable, Equatable { |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:135 | public let id: PTTransferID |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:136 | public let source: PTTransferSource |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:137 | public let destination: URL? |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:138 | public let checksum: String? |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:139 | public let executionMode: PTTransferExecutionMode |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:140 | public let priority: PTTransferPriority |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:141 | public let retryPolicy: PTTransferRetryPolicy |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:142 | public let policy: PTTransferPolicy |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:143 | public let headers: [String: String] |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:144 | public let allowsResume: Bool |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:145 | public let downloadConfiguration: PTTransferDownloadConfiguration |
-| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:157 | public init(id: PTTransferID = .init(), source: PTTransferSource, destination: URL? = nil, checksum: String? = nil, executionMode: PTTransferExecutionMode = .foreground, priority: PTTransferPriority = .normal, retryPolicy: PTTransferRetryPolicy = .init(), policy: PTTransferPolicy = .init(), headers: [String: String] = [:], allowsResume: Bool = true, downloadConfiguration: PTTransferDownloadConfiguration = .init()) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:172 | public struct PTTransferSnapshot: Sendable, Equatable { |
-| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:173 | public let request: PTTransferRequest |
-| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:174 | public let state: PTTransferState |
-| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:175 | public let progress: PTTransferProgress |
-| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:176 | public let updatedAt: Date |
-| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:180 | public init(request: PTTransferRequest, state: PTTransferState, progress: PTTransferProgress = .init(completed: 0, fraction: 0), updatedAt: Date = .now) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:188 | public struct PTTransferRuntimeSnapshot: Sendable, Equatable { |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:189 | public let id: PTTransferID |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:190 | public let state: PTTransferState |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:191 | public let progress: PTTransferProgress |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:192 | public let retryCount: Int |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:193 | public let canResume: Bool |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:194 | public let updatedAt: Date |
-| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:201 | public init(id: PTTransferID, state: PTTransferState, progress: PTTransferProgress, retryCount: Int = 0, canResume: Bool = false, updatedAt: Date = .now) { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:211 | public enum PTTransferEvent: Sendable, Equatable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:216 | public enum PTTransferError: Error, Sendable, Equatable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:228 | public protocol PTTransferResumeStore: Sendable { |
-| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:234 | public protocol PTTransferService: Sendable { |
+| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:57 | public let maxAttempts: Int |
+| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:58 | public let baseDelay: Duration |
+| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:59 | public let maxDelay: Duration |
+| PToolsTransferCore | PTTransferRetryPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:62 | public init(maxAttempts: Int = 3, baseDelay: Duration = .milliseconds(250), maxDelay: Duration = .seconds(8)) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:77 | public struct PTTransferPolicy: Sendable, Codable, Equatable, Hashable { |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:78 | public let maxConcurrent: Int |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:79 | public let allowsCellular: Bool |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:80 | public let waitsForConnectivity: Bool |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:81 | public let allowsExpensiveNetwork: Bool |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:82 | public let allowsConstrainedNetwork: Bool |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:83 | public let pausesInLowPowerMode: Bool |
+| PToolsTransferCore | PTTransferPolicy | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:90 | public init(maxConcurrent: Int = 3, allowsCellular: Bool = true, waitsForConnectivity: Bool = true, allowsExpensiveNetwork: Bool = true, allowsConstrainedNetwork: Bool = true, pausesInLowPowerMode: Bool = false) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:103 | public struct PTTransferDownloadConfiguration: Sendable, Codable, Equatable, Hashable { |
+| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:104 | public let requestTimeout: TimeInterval |
+| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:105 | public let resourceTimeout: TimeInterval |
+| PToolsTransferCore | PTTransferDownloadConfiguration | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:108 | public init(requestTimeout: TimeInterval = 60, resourceTimeout: TimeInterval = 3600) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:116 | public enum PTTransferDestination: Sendable, Equatable, Codable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:121 | public struct PTTransferMultipartPart: Sendable, Equatable { |
+| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:122 | public let name: String |
+| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:123 | public let filename: String? |
+| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:124 | public let contentType: String? |
+| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:125 | public let data: Data |
+| PToolsTransferCore | PTTransferMultipartPart | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:126 | public init(name: String, filename: String? = nil, contentType: String? = nil, data: Data) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:134 | public enum PTTransferExecutionMode: Sendable, Equatable, Codable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:139 | public enum PTTransferSource: Sendable, Equatable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:146 | public struct PTTransferRequest: Sendable, Equatable { |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:147 | public let id: PTTransferID |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:148 | public let source: PTTransferSource |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:149 | public let destination: URL? |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:150 | public let checksum: String? |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:151 | public let executionMode: PTTransferExecutionMode |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:152 | public let priority: PTTransferPriority |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:153 | public let retryPolicy: PTTransferRetryPolicy |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:154 | public let policy: PTTransferPolicy |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:155 | public let headers: [String: String] |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:156 | public let allowsResume: Bool |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:157 | public let downloadConfiguration: PTTransferDownloadConfiguration |
+| PToolsTransferCore | PTTransferRequest | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:169 | public init(id: PTTransferID = .init(), source: PTTransferSource, destination: URL? = nil, checksum: String? = nil, executionMode: PTTransferExecutionMode = .foreground, priority: PTTransferPriority = .normal, retryPolicy: PTTransferRetryPolicy = .init(), policy: PTTransferPolicy = .init(), headers: [String: String] = [:], allowsResume: Bool = true, downloadConfiguration: PTTransferDownloadConfiguration = .init()) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:184 | public struct PTTransferSnapshot: Sendable, Equatable { |
+| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:185 | public let request: PTTransferRequest |
+| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:186 | public let state: PTTransferState |
+| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:187 | public let progress: PTTransferProgress |
+| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:188 | public let updatedAt: Date |
+| PToolsTransferCore | PTTransferSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:192 | public init(request: PTTransferRequest, state: PTTransferState, progress: PTTransferProgress = .init(completed: 0, fraction: 0), updatedAt: Date = .now) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:200 | public struct PTTransferRuntimeSnapshot: Sendable, Equatable { |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:201 | public let id: PTTransferID |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:202 | public let state: PTTransferState |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:203 | public let progress: PTTransferProgress |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:204 | public let retryCount: Int |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:205 | public let canResume: Bool |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:206 | public let updatedAt: Date |
+| PToolsTransferCore | PTTransferRuntimeSnapshot | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:213 | public init(id: PTTransferID, state: PTTransferState, progress: PTTransferProgress, retryCount: Int = 0, canResume: Bool = false, updatedAt: Date = .now) { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:223 | public enum PTTransferEvent: Sendable, Equatable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:228 | public enum PTTransferError: Error, Sendable, Equatable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:240 | public protocol PTTransferResumeStore: Sendable { |
+| PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferCore.swift:246 | public protocol PTTransferService: Sendable { |
 | PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift:13 | public typealias PTTransferProgressHandler = @Sendable (PTTransferProgress) async -> Void |
 | PToolsTransferCore | (module) | PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift:15 | public struct PTTransferDownloadResult: Sendable, Equatable { |
 | PToolsTransferCore | PTTransferDownloadResult | PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift:16 | public let fileURL: URL |
@@ -11240,7 +11252,7 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsUIFoundation | PTRichTextRenderContext | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:54 | public let displayScale: Int64 |
 | PToolsUIFoundation | PTRichTextRenderContext | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:55 | public let contentSizeCategory: String |
 | PToolsUIFoundation | PTRichTextRenderContext | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:62 | public init(fontSignature: String = "system", themeIdentifier: String = "default", localeIdentifier: String = Locale.current.identifier, constrainedWidth: CGFloat = 0, displayScale: CGFloat = 1, contentSizeCategory: String = "default") { |
-| PToolsUIFoundation | PTRichTextRenderContext | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:77 | public init(font: UIFont? = nil, themeIdentifier: String = "default", locale: Locale = .current, constrainedWidth: CGFloat = 0, displayScale: CGFloat = UIScreen.main.scale, contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) { |
+| PToolsUIFoundation | PTRichTextRenderContext | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:77 | public init(font: UIFont? = nil, themeIdentifier: String = "default", locale: Locale = .current, constrainedWidth: CGFloat = 0, displayScale: CGFloat = PTUIKitSceneResolver.displayScale(), contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) { |
 | PToolsUIFoundation | (module) | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:93 | public struct PTRichTextCacheKey: Hashable, Sendable { |
 | PToolsUIFoundation | PTRichTextCacheKey | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:94 | public let contentHash: String |
 | PToolsUIFoundation | PTRichTextCacheKey | PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift:95 | public let fontSignature: String |
@@ -11538,18 +11550,18 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsWeb | PTWebViewController | PooToolsSource/PToolsWeb/PTWeb.swift:17 | public let securityPolicy: PTWebSecurityPolicy |
 | PToolsWeb | PTWebViewController | PooToolsSource/PToolsWeb/PTWeb.swift:21 | public init(configuration: WKWebViewConfiguration = .init(), policy: PTWebSecurityPolicy = .init()) { |
 | PToolsWeb | PTWebViewController | PooToolsSource/PToolsWeb/PTWeb.swift:54 | public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy { |
-| PToolsWebBridge | (module) | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:64 | public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:74 | public init(webView: WKWebView, policy: PTWebSecurityPolicy = .init()) { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:83 | public func installBootstrap(methods: Set<String> = []) { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:93 | public func register(method: PTWebMethod, handler: @escaping PTWebHandler) { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:98 | public func unregister(method: PTWebMethod) { handlers[method.name] = nil } |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:100 | public func allowsNavigation(to url: URL) -> Bool { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:104 | public func invalidate() { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:118 | public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:157 | public func callAsyncJavaScript<Arguments: Encodable & Sendable, |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:200 | public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:259 | public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data { |
-| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:264 | public func handleLegacyPrompt(method: String, payload: Data, origin: String?, isMainFrame: Bool) async throws -> Data { |
+| PToolsWebBridge | (module) | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:95 | public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:105 | public init(webView: WKWebView, policy: PTWebSecurityPolicy = .init()) { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:114 | public func installBootstrap(methods: Set<String> = []) { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:124 | public func register(method: PTWebMethod, handler: @escaping PTWebHandler) { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:129 | public func unregister(method: PTWebMethod) { handlers[method.name] = nil } |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:131 | public func allowsNavigation(to url: URL) -> Bool { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:135 | public func invalidate() { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:149 | public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:198 | public func callAsyncJavaScript<Arguments: Encodable & Sendable, |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:251 | public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:310 | public func handleLegacyPrompt(method: String, payload: Data = Data()) async throws -> Data { |
+| PToolsWebBridge | PTWebBridge | PooToolsSource/PToolsWebBridge/PTWebBridge.swift:315 | public func handleLegacyPrompt(method: String, payload: Data, origin: String?, isMainFrame: Bool) async throws -> Data { |
 | PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:7 | public struct PTWebMethod: Hashable, Sendable, Codable { |
 | PToolsWebCore | PTWebMethod | PooToolsSource/PToolsWebCore/PTWebCore.swift:8 | public let name: String |
 | PToolsWebCore | PTWebMethod | PooToolsSource/PToolsWebCore/PTWebCore.swift:9 | public init(_ name: String) { self.name = name } |
@@ -11563,25 +11575,25 @@ Generated at: 2026-12-24T12:27:23Z
 | PToolsWebCore | PTWebResponse | PooToolsSource/PToolsWebCore/PTWebCore.swift:23 | public let payload: Data |
 | PToolsWebCore | PTWebResponse | PooToolsSource/PToolsWebCore/PTWebCore.swift:24 | public init(requestID: UUID, payload: Data = Data()) { self.requestID = requestID; self.payload = payload } |
 | PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:27 | public struct PTWebSecurityPolicy: Sendable, Equatable { |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:28 | public let allowedMethods: Set<String> |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:29 | public let allowedOrigins: Set<String> |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:30 | public let mainFrameOnly: Bool |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:31 | public let timeout: Duration |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:32 | public let maxPayloadBytes: Int |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:33 | public let allowedNavigationSchemes: Set<String> |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:34 | public let legacyPromptEnabled: Bool |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:35 | public let allowLocalAppContent: Bool |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:43 | public init(allowedMethods: Set<String> = [], allowedOrigins: Set<String> = [], mainFrameOnly: Bool = true, timeout: Duration = .seconds(15), maxPayloadBytes: Int = 1_048_576, allowedNavigationSchemes: Set<String> = ["https"], legacyPromptEnabled: Bool = false, allowLocalAppContent: Bool = false) { |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:63 | public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool) { |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:74 | public func allows(method: PTWebMethod) -> Bool { |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:78 | public func allows(origin: String) -> Bool { |
-| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:86 | public func allows(navigation url: URL) -> Bool { |
-| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:124 | public enum PTWebBridgeError: Error, Sendable, Equatable { |
-| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:136 | public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse |
-| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:141 | public struct PTWebScriptBootstrap: Sendable, Equatable { |
-| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:142 | public let methods: Set<String> |
-| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:143 | public init(methods: Set<String> = []) { self.methods = methods } |
-| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:145 | public func source() -> String { |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:30 | public let allowedMethods: Set<String> |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:31 | public let allowedOrigins: Set<String> |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:32 | public let mainFrameOnly: Bool |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:33 | public let timeout: Duration |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:34 | public let maxPayloadBytes: Int |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:35 | public let allowedNavigationSchemes: Set<String> |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:36 | public let legacyPromptEnabled: Bool |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:37 | public let allowLocalAppContent: Bool |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:45 | public init(allowedMethods: Set<String> = [], allowedOrigins: Set<String> = [], mainFrameOnly: Bool = true, timeout: Duration = .seconds(15), maxPayloadBytes: Int = 1_048_576, allowedNavigationSchemes: Set<String> = ["https"], legacyPromptEnabled: Bool = false, allowLocalAppContent: Bool = false) { |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:74 | public init(allowedMethods: Set<String>, allowedOrigins: Set<String>, mainFrameOnly: Bool, timeout: Duration, maxPayloadBytes: Int, allowedNavigationSchemes: Set<String>, legacyPromptEnabled: Bool) { |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:85 | public func allows(method: PTWebMethod) -> Bool { |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:89 | public func allows(origin: String) -> Bool { |
+| PToolsWebCore | PTWebSecurityPolicy | PooToolsSource/PToolsWebCore/PTWebCore.swift:97 | public func allows(navigation url: URL) -> Bool { |
+| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:135 | public enum PTWebBridgeError: Error, Sendable, Equatable { |
+| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:147 | public typealias PTWebHandler = @MainActor @Sendable (PTWebRequest) async throws -> PTWebResponse |
+| PToolsWebCore | (module) | PooToolsSource/PToolsWebCore/PTWebCore.swift:152 | public struct PTWebScriptBootstrap: Sendable, Equatable { |
+| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:153 | public let methods: Set<String> |
+| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:154 | public init(methods: Set<String> = []) { self.methods = methods } |
+| PToolsWebCore | PTWebScriptBootstrap | PooToolsSource/PToolsWebCore/PTWebCore.swift:156 | public func source() -> String { |
 | PToolsWidgetCore | (module) | PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift:18 | public struct PTWidgetSnapshot<Value: Codable & Sendable>: Codable, Sendable { |
 | PToolsWidgetCore | PTWidgetSnapshot | PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift:19 | public let value: Value |
 | PToolsWidgetCore | PTWidgetSnapshot | PooToolsSource/PToolsWidgetCore/PTWidgetCore.swift:20 | public let updatedAt: Date |
@@ -11724,116 +11736,118 @@ Generated at: 2026-12-24T12:27:23Z
 | PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:64 | public var allowSelectImage: Bool |
 | PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:65 | public var allowSelectVideo: Bool |
 | PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:66 | public var allowSelectGif: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:67 | public var maxSelectCount: Int |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:68 | public var allowEditImage: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:69 | public var allowMixSelect: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:70 | public var allowTakePhotoInLibrary: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:71 | public var cameraOptions: PTMediaLibCameraOptions |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:72 | public var imageFilter: PTMediaLibImageFilter |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:73 | public var minVideoSelectCount: Int |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:74 | public var maxVideoSelectCount: Int |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:75 | public var minSelectVideoDuration: Int |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:76 | public var maxSelectVideoDuration: Int |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:77 | public var minSelectVideoDataSize: CGFloat |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:78 | public var maxSelectVideoDataSize: CGFloat |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:79 | public var downloadVideoBeforeSelecting: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:80 | public var allowEditVideo: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:81 | public var saveNewImageAfterEdit: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:82 | public var allowSelectOriginal: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:83 | public var alwaysRequestOriginal: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:84 | public var showSelectBtnWhenSingleSelect: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:85 | public var sortAscending: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:86 | public var cameraCellAtTop: Bool |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:90 | public var iCloudRequestTimeout: TimeInterval |
-| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:115 | public init(allowSelectImage: Bool = true, allowSelectVideo: Bool = true, allowSelectGif: Bool = true, maxSelectCount: Int = 9, allowEditImage: Bool = true, allowMixSelect: Bool = true, allowTakePhotoInLibrary: Bool = true, cameraOptions: PTMediaLibCameraOptions = PTMediaLibCameraOptions(), imageFilter: PTMediaLibImageFilter = .all, minVideoSelectCount: Int = 0, maxVideoSelectCount: Int = 0, minSelectVideoDuration: Int = 0, maxSelectVideoDuration: Int = 120, minSelectVideoDataSize: CGFloat = 0, maxSelectVideoDataSize: CGFloat = .greatestFiniteMagnitude, downloadVideoBeforeSelecting: Bool = false, allowEditVideo: Bool = false, saveNewImageAfterEdit: Bool = true, allowSelectOriginal: Bool = true, alwaysRequestOriginal: Bool = false, showSelectBtnWhenSingleSelect: Bool = false, sortAscending: Bool = false, cameraCellAtTop: Bool = true, iCloudRequestTimeout: TimeInterval = 20) { |
-| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:205 | public class PTMediaLibConfig:NSObject { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:215 | public typealias KBUnit = CGFloat |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:217 | @PTClampedPropertyWrapper(range: 1...5) public var videoDownloadBorderWidth:CGFloat = 1.5 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:220 | public var callbackDirectlyAfterTakingPhoto = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:223 | public var sortAscending = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:227 | public var allowSelectGif = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:230 | public var saveNewImageAfterEdit = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:233 | public var allowSelectOriginal = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:236 | public var alwaysRequestOriginal = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:239 | public var cameraConfiguration = PTCameraConfig() |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:244 | public var allowTakePhotoInLibrary: Bool { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:254 | public var allowSelectImage = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:256 | public var allowSelectVideo = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:258 | public var allowOnlySelectLivePhoto = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:260 | open var allowOnlySelectRegularImage = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:263 | public var useCustomCamera = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:265 | public var maxPreviewCount = 9 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:266 | public var allowMixSelect = true |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:269 | public var maxSelectCount: Int { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:280 | public var minVideoSelectCount: Int { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:292 | public var maxVideoSelectCount: Int { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:306 | public var showSelectBtnWhenSingleSelect = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:307 | public var didDeselectAsset: ((PHAsset) -> Void)? |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:308 | public var canSelectAsset: ((PHAsset) -> Bool)? |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:310 | public var didSelectAsset: ((PHAsset) -> Void)? |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:314 | public var maxRecordDuration: Int { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:325 | public var maxSelectVideoDuration: PTCameraFilterConfig.Second = 120 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:327 | public var minSelectVideoDuration: PTCameraFilterConfig.Second = 0 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:330 | public var maxSelectVideoDuration: Int = 120 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:332 | public var minSelectVideoDuration: Int = 0 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:335 | public var maxSelectVideoDataSize: PTMediaLibConfig.KBUnit = .greatestFiniteMagnitude |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:338 | public var minSelectVideoDataSize: PTMediaLibConfig.KBUnit = 0 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:339 | public var downloadVideoBeforeSelecting = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:343 | public var iCloudRequestTimeout: TimeInterval = 20 |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:347 | public var editAfterSelectThumbnailImage = false |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:349 | public var allowEditImage: Bool { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:359 | public var allowEditVideo: Bool { |
-| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:367 | public var cropVideoAfterSelectThumbnail = true |
-| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:371 | public class PTMediaLibUIConfig:NSObject { |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:381 | public var sortAscending = false |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:382 | public var style: PTPhotoBrowserStyle = .embedAlbumList |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:383 | public var animateSelectBtnWhenSelectInThumbVC = false |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:384 | public var showInvalidMask = true |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:385 | public var shortIsTop:Bool = true |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:390 | public var alertTitle:String = "PT Alert Opps".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:391 | public var alertDoingTitle:String = "PT Alert Doning".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:392 | public var takePhotoError:String = "PT Photo picker can not take photo".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:393 | public var cameraError:String = "PT Photo picker bad".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:394 | public var saveImageError:String = "PT Photo picker save image error".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:395 | public var saveVideoError:String = "PT Photo picker save video error".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:396 | public var downloadTimeOutError:String = "PT Photo picker time out".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:397 | public var mediaCoutError:String = "PT Photo picker select cout more than".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:398 | public var videoTimeMoreError:String = "PT Photo picker video time more than".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:399 | public var videoTimeLessError:String = "PT Photo picker video time less than".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:400 | public var videoSizeMoreError:String = "PT Photo picker video size more than".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:401 | public var videoSizeLessError:String = "PT Photo picker video size less than".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:402 | public var mediaCount:String = "PT Photo picker selected count".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:403 | public var mediaCountMax:String = "PT Photo picker video select more than max".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:404 | public var mediaCountMin:String = "PT Photo picker video select less than min".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:405 | public var backImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:406 | public var submitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:407 | public var arrowDownImage:UIImage = "🔽".emojiToImage(emojiFont: .appfont(size: 10)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:408 | public var albumListNavName:String = "PT Photo picker album list title".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:409 | public var selectLibTitleFont:UIFont = .appfont(size: 15) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:410 | public var selectLibSubTitleFont:UIFont = .appfont(size: 12) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:413 | public var themeColor: UIColor = .purple |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:414 | public var selectedBorderColor:UIColor = UIColor.purple |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:418 | public var cellVideoTimeFont:UIFont = .appfont(size: 14) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:419 | public var cellVideoImage:UIImage = UIImage(.video) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:420 | public var cellLivePhotoImage:UIImage = UIImage(.livephoto) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:421 | public var cellEditImage:UIImage = UIImage(.pencil) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:422 | public var cellSelectedIndexFont:UIFont = .appfont(size: 12) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:426 | public var cameraImage:UIImage = "📸".emojiToImage(emojiFont: .appfont(size: 24)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:431 | public var ablumListBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:432 | public var albumEmptyImage:UIImage = UIImage(.exclamationmark.triangle) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:433 | public var albumEmptyTitleFont:UIFont = .appfont(size: 20,bold: true) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:434 | public var albumEmptyDescFont:UIFont = .appfont(size: 18) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:435 | public var albumEmptyTitle:String = "PT Alert Opps".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:436 | public var albumEmptySubDesc:String = "PT Photo picker empty media".localized() |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:441 | public var albumSelectedImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 15)) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:442 | public var albumCellTitleFont:UIFont = .appfont(size: 18,bold: true) |
-| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:443 | public var albumCellDescFont:UIFont = .appfont(size: 14) |
-| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:448 | public class PTCameraConfig: NSObject { |
-| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:451 | public var allowTakePhoto: Bool { |
-| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:462 | public var allowRecordVideo: Bool { |
-| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:472 | public var sessionPreset: AVCaptureSession.Preset = .hd1920x1080 |
-| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:476 | public var showFlashSwitch = true |
-| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:479 | public var allowSwitchCamera = true |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:70 | public var gifDecodeConfiguration: PTGIFDecodeConfiguration |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:71 | public var maxSelectCount: Int |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:72 | public var allowEditImage: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:73 | public var allowMixSelect: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:74 | public var allowTakePhotoInLibrary: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:75 | public var cameraOptions: PTMediaLibCameraOptions |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:76 | public var imageFilter: PTMediaLibImageFilter |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:77 | public var minVideoSelectCount: Int |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:78 | public var maxVideoSelectCount: Int |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:79 | public var minSelectVideoDuration: Int |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:80 | public var maxSelectVideoDuration: Int |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:81 | public var minSelectVideoDataSize: CGFloat |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:82 | public var maxSelectVideoDataSize: CGFloat |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:83 | public var downloadVideoBeforeSelecting: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:84 | public var allowEditVideo: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:85 | public var saveNewImageAfterEdit: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:86 | public var allowSelectOriginal: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:87 | public var alwaysRequestOriginal: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:88 | public var showSelectBtnWhenSingleSelect: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:89 | public var sortAscending: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:90 | public var cameraCellAtTop: Bool |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:94 | public var iCloudRequestTimeout: TimeInterval |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:120 | public init(allowSelectImage: Bool = true, allowSelectVideo: Bool = true, allowSelectGif: Bool = true, maxSelectCount: Int = 9, allowEditImage: Bool = true, allowMixSelect: Bool = true, allowTakePhotoInLibrary: Bool = true, cameraOptions: PTMediaLibCameraOptions = PTMediaLibCameraOptions(), imageFilter: PTMediaLibImageFilter = .all, minVideoSelectCount: Int = 0, maxVideoSelectCount: Int = 0, minSelectVideoDuration: Int = 0, maxSelectVideoDuration: Int = 120, minSelectVideoDataSize: CGFloat = 0, maxSelectVideoDataSize: CGFloat = .greatestFiniteMagnitude, downloadVideoBeforeSelecting: Bool = false, allowEditVideo: Bool = false, saveNewImageAfterEdit: Bool = true, allowSelectOriginal: Bool = true, alwaysRequestOriginal: Bool = false, showSelectBtnWhenSingleSelect: Bool = false, sortAscending: Bool = false, cameraCellAtTop: Bool = true, iCloudRequestTimeout: TimeInterval = 20, gifDecodeConfiguration: PTGIFDecodeConfiguration) { |
+| PhotoPicker | PTMediaLibSelectionOptions | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:176 | public init(allowSelectImage: Bool = true, allowSelectVideo: Bool = true, allowSelectGif: Bool = true, maxSelectCount: Int = 9, allowEditImage: Bool = true, allowMixSelect: Bool = true, allowTakePhotoInLibrary: Bool = true, cameraOptions: PTMediaLibCameraOptions = PTMediaLibCameraOptions(), imageFilter: PTMediaLibImageFilter = .all, minVideoSelectCount: Int = 0, maxVideoSelectCount: Int = 0, minSelectVideoDuration: Int = 0, maxSelectVideoDuration: Int = 120, minSelectVideoDataSize: CGFloat = 0, maxSelectVideoDataSize: CGFloat = .greatestFiniteMagnitude, downloadVideoBeforeSelecting: Bool = false, allowEditVideo: Bool = false, saveNewImageAfterEdit: Bool = true, allowSelectOriginal: Bool = true, alwaysRequestOriginal: Bool = false, showSelectBtnWhenSingleSelect: Bool = false, sortAscending: Bool = false, cameraCellAtTop: Bool = true, iCloudRequestTimeout: TimeInterval = 20) { |
+| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:267 | public class PTMediaLibConfig:NSObject { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:277 | public typealias KBUnit = CGFloat |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:279 | @PTClampedPropertyWrapper(range: 1...5) public var videoDownloadBorderWidth:CGFloat = 1.5 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:282 | public var callbackDirectlyAfterTakingPhoto = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:285 | public var sortAscending = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:289 | public var allowSelectGif = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:292 | public var saveNewImageAfterEdit = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:295 | public var allowSelectOriginal = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:298 | public var alwaysRequestOriginal = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:301 | public var cameraConfiguration = PTCameraConfig() |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:306 | public var allowTakePhotoInLibrary: Bool { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:316 | public var allowSelectImage = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:318 | public var allowSelectVideo = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:320 | public var allowOnlySelectLivePhoto = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:322 | open var allowOnlySelectRegularImage = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:325 | public var useCustomCamera = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:327 | public var maxPreviewCount = 9 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:328 | public var allowMixSelect = true |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:331 | public var maxSelectCount: Int { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:342 | public var minVideoSelectCount: Int { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:354 | public var maxVideoSelectCount: Int { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:368 | public var showSelectBtnWhenSingleSelect = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:369 | public var didDeselectAsset: ((PHAsset) -> Void)? |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:370 | public var canSelectAsset: ((PHAsset) -> Bool)? |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:372 | public var didSelectAsset: ((PHAsset) -> Void)? |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:376 | public var maxRecordDuration: Int { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:387 | public var maxSelectVideoDuration: PTCameraFilterConfig.Second = 120 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:389 | public var minSelectVideoDuration: PTCameraFilterConfig.Second = 0 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:392 | public var maxSelectVideoDuration: Int = 120 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:394 | public var minSelectVideoDuration: Int = 0 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:397 | public var maxSelectVideoDataSize: PTMediaLibConfig.KBUnit = .greatestFiniteMagnitude |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:400 | public var minSelectVideoDataSize: PTMediaLibConfig.KBUnit = 0 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:401 | public var downloadVideoBeforeSelecting = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:405 | public var iCloudRequestTimeout: TimeInterval = 20 |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:409 | public var editAfterSelectThumbnailImage = false |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:411 | public var allowEditImage: Bool { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:421 | public var allowEditVideo: Bool { |
+| PhotoPicker | PTMediaLibConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:429 | public var cropVideoAfterSelectThumbnail = true |
+| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:433 | public class PTMediaLibUIConfig:NSObject { |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:443 | public var sortAscending = false |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:444 | public var style: PTPhotoBrowserStyle = .embedAlbumList |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:445 | public var animateSelectBtnWhenSelectInThumbVC = false |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:446 | public var showInvalidMask = true |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:447 | public var shortIsTop:Bool = true |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:452 | public var alertTitle:String = "PT Alert Opps".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:453 | public var alertDoingTitle:String = "PT Alert Doning".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:454 | public var takePhotoError:String = "PT Photo picker can not take photo".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:455 | public var cameraError:String = "PT Photo picker bad".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:456 | public var saveImageError:String = "PT Photo picker save image error".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:457 | public var saveVideoError:String = "PT Photo picker save video error".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:458 | public var downloadTimeOutError:String = "PT Photo picker time out".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:459 | public var mediaCoutError:String = "PT Photo picker select cout more than".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:460 | public var videoTimeMoreError:String = "PT Photo picker video time more than".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:461 | public var videoTimeLessError:String = "PT Photo picker video time less than".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:462 | public var videoSizeMoreError:String = "PT Photo picker video size more than".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:463 | public var videoSizeLessError:String = "PT Photo picker video size less than".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:464 | public var mediaCount:String = "PT Photo picker selected count".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:465 | public var mediaCountMax:String = "PT Photo picker video select more than max".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:466 | public var mediaCountMin:String = "PT Photo picker video select less than min".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:467 | public var backImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:468 | public var submitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:469 | public var arrowDownImage:UIImage = "🔽".emojiToImage(emojiFont: .appfont(size: 10)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:470 | public var albumListNavName:String = "PT Photo picker album list title".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:471 | public var selectLibTitleFont:UIFont = .appfont(size: 15) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:472 | public var selectLibSubTitleFont:UIFont = .appfont(size: 12) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:475 | public var themeColor: UIColor = .purple |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:476 | public var selectedBorderColor:UIColor = UIColor.purple |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:480 | public var cellVideoTimeFont:UIFont = .appfont(size: 14) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:481 | public var cellVideoImage:UIImage = UIImage(.video) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:482 | public var cellLivePhotoImage:UIImage = UIImage(.livephoto) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:483 | public var cellEditImage:UIImage = UIImage(.pencil) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:484 | public var cellSelectedIndexFont:UIFont = .appfont(size: 12) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:488 | public var cameraImage:UIImage = "📸".emojiToImage(emojiFont: .appfont(size: 24)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:493 | public var ablumListBackImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:494 | public var albumEmptyImage:UIImage = UIImage(.exclamationmark.triangle) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:495 | public var albumEmptyTitleFont:UIFont = .appfont(size: 20,bold: true) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:496 | public var albumEmptyDescFont:UIFont = .appfont(size: 18) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:497 | public var albumEmptyTitle:String = "PT Alert Opps".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:498 | public var albumEmptySubDesc:String = "PT Photo picker empty media".localized() |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:503 | public var albumSelectedImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 15)) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:504 | public var albumCellTitleFont:UIFont = .appfont(size: 18,bold: true) |
+| PhotoPicker | PTMediaLibUIConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:505 | public var albumCellDescFont:UIFont = .appfont(size: 14) |
+| PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:510 | public class PTCameraConfig: NSObject { |
+| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:513 | public var allowTakePhoto: Bool { |
+| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:524 | public var allowRecordVideo: Bool { |
+| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:534 | public var sessionPreset: AVCaptureSession.Preset = .hd1920x1080 |
+| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:538 | public var showFlashSwitch = true |
+| PhotoPicker | PTCameraConfig | PooToolsSource/PhotoPicker/PTMediaLibConfig.swift:541 | public var allowSwitchCamera = true |
 | PhotoPicker | (module) | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:43 | public class PTMediaLibListModel: NSObject { |
 | PhotoPicker | PTMediaLibListModel | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:44 | public let title: String |
 | PhotoPicker | PTMediaLibListModel | PooToolsSource/PhotoPicker/PTMediaLibListModel.swift:46 | public var count: Int { |
@@ -12036,12 +12050,12 @@ Generated at: 2026-12-24T12:27:23Z
 | Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1412 | public func configure(title: String, treeData: [PTTreePickerModel], defaultIndices: [Int]? = nil) { |
 | Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1424 | public func show(title: String, treeData: [PTTreePickerModel], defaultIndices: [Int]? = nil, completion: @escaping ([PTPickerResult]) -> Void) { |
 | Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1433 | public func selectRow(_ row: Int, inComponent component: Int, animated: Bool = false, notifySelectionChanged: Bool = true) { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1666 | public func numberOfComponents(in pickerView: UIPickerView) -> Int { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1670 | public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1674 | public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1682 | public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1687 | public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView { |
-| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1698 | public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1679 | public func numberOfComponents(in pickerView: UIPickerView) -> Int { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1683 | public func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1687 | public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1696 | public func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1701 | public func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView { |
+| Picker | PTTreePickerView | PooToolsSource/Picker/PTBasePickerView.swift:1712 | public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) { |
 | Ping | (module) | PooToolsSource/Ping/ICMP.swift:11 | public enum ICMPv4TypeEcho : UInt8 { |
 | Ping | (module) | PooToolsSource/Ping/ICMP.swift:18 | public enum ICMPv6TypeEcho : UInt8 { |
 | Ping | from | PooToolsSource/Ping/ICMP.swift:33 | public struct ICMPHeader { |
@@ -12224,19 +12238,19 @@ Generated at: 2026-12-24T12:27:23Z
 | ProgressBar | PTMediaBrowserLoadingView | PooToolsSource/ProgressBar/PTMediaBrowserLoadingView.swift:94 | public init(type:PTLoadingViewMode) { |
 | ProgressBar | PTMediaBrowserLoadingView | PooToolsSource/ProgressBar/PTMediaBrowserLoadingView.swift:132 | public func hudShow(hudSize:CGSize = .init(width: 64, height: 64)) { |
 | ProgressBar | PTMediaBrowserLoadingView | PooToolsSource/ProgressBar/PTMediaBrowserLoadingView.swift:159 | public func hudHide() { |
-| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:19 | @objc public enum PTProgressBarShowType: Int { |
-| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:24 | @objc public enum PTProgressBarAnimationType: Int { |
-| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:30 | public class PTProgressBar: UIView { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:33 | open var barColor: UIColor = .systemBlue { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:40 | open var trackColor: UIColor = .systemGray5 { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:46 | public var animationed: Bool { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:51 | public var progressChanged: ((CGFloat) -> Void)? |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:56 | public let showType: PTProgressBarShowType |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:73 | public init(showType: PTProgressBarShowType) { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:140 | public func animationProgress(duration: CGFloat, @PTClampedPropertyWrapper(range: 0...1) value: CGFloat) { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:144 | public func startAnimation(type: PTProgressBarAnimationType, duration: CGFloat, @PTClampedPropertyWrapper(range: 0...1) value: CGFloat) { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:186 | public func stopAnimation() { |
-| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:206 | public func getProgress() -> CGFloat { |
+| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:32 | @objc public enum PTProgressBarShowType: Int { |
+| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:37 | @objc public enum PTProgressBarAnimationType: Int { |
+| ProgressBar | (module) | PooToolsSource/ProgressBar/PTProgressBar.swift:43 | public class PTProgressBar: UIView { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:46 | open var barColor: UIColor = .systemBlue { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:53 | open var trackColor: UIColor = .systemGray5 { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:59 | public var animationed: Bool { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:64 | public var progressChanged: ((CGFloat) -> Void)? |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:69 | public let showType: PTProgressBarShowType |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:87 | public init(showType: PTProgressBarShowType) { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:162 | public func animationProgress(duration: CGFloat, @PTClampedPropertyWrapper(range: 0...1) value: CGFloat) { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:166 | public func startAnimation(type: PTProgressBarAnimationType, duration: CGFloat, @PTClampedPropertyWrapper(range: 0...1) value: CGFloat) { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:227 | public func stopAnimation() { |
+| ProgressBar | PTProgressBar | PooToolsSource/ProgressBar/PTProgressBar.swift:253 | public func getProgress() -> CGFloat { |
 | Protocol | (module) | PooToolsSource/Protocol/PTProtocol.swift:14 | public struct PTPOP<Base> { |
 | Protocol | PTPOP | PooToolsSource/Protocol/PTProtocol.swift:15 | public let base: Base // 升级：添加 public，确保在其他模块可以访问 base 实例 |
 | Protocol | PTPOP | PooToolsSource/Protocol/PTProtocol.swift:17 | public init(_ base: Base) { |
@@ -12435,10 +12449,10 @@ Generated at: 2026-12-24T12:27:23Z
 | Router | (module) | PooToolsSource/Router/PTRouterManager.swift:24 | public let kSCocoaPodsSuffix = "org.cocoapods" |
 | Router | (module) | PooToolsSource/Router/PTRouterManager.swift:27 | public class PTRouterManager: NSObject { |
 | Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:32 | public var useCache: Bool = false |
-| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:63 | public class func registerRouterMap(_ excludeCocoapods: Bool = false, |
-| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:161 | public class func loadRouterClass(excludeCocoapods: Bool = false, |
-| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:211 | public class func fetchRouterRegisterClass(_ excludeCocoapods: Bool = false, |
-| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:311 | public class func registerServices(excludeCocoapods: Bool = false) { |
+| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:64 | public class func registerRouterMap(_ excludeCocoapods: Bool = false, |
+| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:169 | public class func loadRouterClass(excludeCocoapods: Bool = false, |
+| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:219 | public class func fetchRouterRegisterClass(_ excludeCocoapods: Bool = false, |
+| Router | PTRouterManager | PooToolsSource/Router/PTRouterManager.swift:319 | public class func registerServices(excludeCocoapods: Bool = false) { |
 | Router | (module) | PooToolsSource/Router/PTRouterPattern.swift:11 | public class PTRouterPattern { |
 | Router | PTRouterPattern | PooToolsSource/Router/PTRouterPattern.swift:12 | public var patternString: String |
 | Router | PTRouterPattern | PooToolsSource/Router/PTRouterPattern.swift:13 | public var classString: String |
@@ -12497,20 +12511,21 @@ Generated at: 2026-12-24T12:27:23Z
 | ScrollBanner | PTBannerPlayerManager | PooToolsSource/ScrollBanner/PTBannerMediaManager.swift:162 | public func pause() { |
 | ScrollBanner | PTBannerPlayerManager | PooToolsSource/ScrollBanner/PTBannerMediaManager.swift:166 | public func resume() { |
 | ScrollBanner | (module) | PooToolsSource/ScrollBanner/PTBannerModel.swift:17 | public class PTBannerModel: NSObject { |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:21 | public let identifier: String = UUID().uuidString |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:22 | open var media:Any? |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:23 | open var title:String = "" |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:24 | open var desc:String = "" |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:25 | open var att:PTRichText? |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:28 | open var titleColor: UIColor = UIColor.white |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:29 | open var descColor: UIColor = UIColor.white |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:31 | open var titleFont: UIFont = UIFont.systemFont(ofSize: 15) |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:32 | open var descFont: UIFont = UIFont.systemFont(ofSize: 15) |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:33 | open var titleLineSpacing:CGFloat = 1.5 |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:34 | open var imageViewContentMode: UIView.ContentMode = .scaleAspectFit |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:35 | open var cellCornerRadius: CGFloat = 0 |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:36 | open var corner:UIRectCorner = .allCorners |
-| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:37 | public var cachedDescHeight: CGFloat? |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:21 | public let identifier: String |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:25 | public init(identifier: String = UUID().uuidString) { |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:30 | open var media:Any? |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:31 | open var title:String = "" |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:32 | open var desc:String = "" |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:33 | open var att:PTRichText? |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:36 | open var titleColor: UIColor = UIColor.white |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:37 | open var descColor: UIColor = UIColor.white |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:39 | open var titleFont: UIFont = UIFont.systemFont(ofSize: 15) |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:40 | open var descFont: UIFont = UIFont.systemFont(ofSize: 15) |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:41 | open var titleLineSpacing:CGFloat = 1.5 |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:42 | open var imageViewContentMode: UIView.ContentMode = .scaleAspectFit |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:43 | open var cellCornerRadius: CGFloat = 0 |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:44 | open var corner:UIRectCorner = .allCorners |
+| ScrollBanner | PTBannerModel | PooToolsSource/ScrollBanner/PTBannerModel.swift:45 | public var cachedDescHeight: CGFloat? |
 | ScrollBanner | (module) | PooToolsSource/ScrollBanner/PTBannerView.swift:27 | @objc public enum PTBannerPageControlStyle: Int { |
 | ScrollBanner | (module) | PooToolsSource/ScrollBanner/PTBannerView.swift:31 | @objc public enum PTBannerPageControlPosition: Int { |
 | ScrollBanner | (module) | PooToolsSource/ScrollBanner/PTBannerView.swift:35 | public typealias PTBannerIndexClosure = (_ index: NSInteger) -> Void |
@@ -13299,95 +13314,95 @@ Generated at: 2026-12-24T12:27:23Z
 | SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:129 | public enum PTWebSocketPin: Sendable, Equatable { |
 | SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:134 | public enum PTWebSocketTrustPolicy: Sendable, Equatable { |
 | SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:140 | public enum PTWebSocketReconnectPolicy: Sendable, Equatable { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:167 | public struct PTWebSocketHeartbeatConfiguration: Sendable, Equatable { |
-| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:168 | public let interval: Duration |
-| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:169 | public let timeout: Duration |
-| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:170 | public let enabled: Bool |
-| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:172 | public init(interval: Duration = .seconds(30), timeout: Duration = .seconds(15), enabled: Bool = true) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:179 | public enum PTWebSocketQueueOverflowPolicy: Sendable, Equatable { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:184 | public struct PTWebSocketSendBufferConfiguration: Sendable, Equatable { |
-| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:185 | public let capacity: Int |
-| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:186 | public let overflowPolicy: PTWebSocketQueueOverflowPolicy |
-| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:188 | public init(capacity: Int = 1000, overflowPolicy: PTWebSocketQueueOverflowPolicy = .rejectNewest) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:194 | public struct PTWebSocketConfiguration: Sendable, Equatable { |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:195 | public let url: URL |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:196 | public var headers: [String: String] |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:197 | public var heartbeatInterval: TimeInterval |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:198 | public var heartbeatTimeout: TimeInterval |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:199 | public var maxReconnectAttempts: Int |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:200 | public var reconnectBaseDelay: TimeInterval |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:201 | public var maxQueuedMessages: Int |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:202 | public var automaticallyReconnect: Bool |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:203 | public var subprotocols: [String] |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:204 | public var reconnectPolicy: PTWebSocketReconnectPolicy |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:205 | public var heartbeat: PTWebSocketHeartbeatConfiguration |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:206 | public var sendBuffer: PTWebSocketSendBufferConfiguration |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:207 | public var trustPolicy: PTWebSocketTrustPolicy |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:208 | public var connectionTimeout: TimeInterval |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:209 | public var waitsForConnectivity: Bool |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:210 | public var maximumMessageSize: Int? |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:211 | public var stabilityThreshold: TimeInterval |
-| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:229 | public init(url: URL, headers: [String: String] = [:], heartbeatInterval: TimeInterval = 30, heartbeatTimeout: TimeInterval = 15, maxReconnectAttempts: Int = 10, reconnectBaseDelay: TimeInterval = 1, maxQueuedMessages: Int = 1000, automaticallyReconnect: Bool = true, subprotocols: [String] = [], reconnectPolicy: PTWebSocketReconnectPolicy? = nil, heartbeat: PTWebSocketHeartbeatConfiguration? = nil, sendBuffer: PTWebSocketSendBufferConfiguration? = nil, trustPolicy: PTWebSocketTrustPolicy = .systemDefault, connectionTimeout: TimeInterval = 15, waitsForConnectivity: Bool = true, maximumMessageSize: Int? = nil, stabilityThreshold: TimeInterval = 10) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:256 | public struct PTWebSocketMetrics: Sendable, Equatable { |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:257 | public let sentMessageCount: UInt64 |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:258 | public let receivedMessageCount: UInt64 |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:259 | public let sentByteCount: UInt64 |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:260 | public let receivedByteCount: UInt64 |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:261 | public let reconnectCount: UInt64 |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:262 | public let lastPingRoundTripTime: Duration? |
-| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:269 | public init(sentMessageCount: UInt64 = 0, receivedMessageCount: UInt64 = 0, sentByteCount: UInt64 = 0, receivedByteCount: UInt64 = 0, reconnectCount: UInt64 = 0, lastPingRoundTripTime: Duration? = nil) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:279 | public struct PTWebSocketStateMachine: Sendable { |
-| SocketKit | PTWebSocketStateMachine | PooToolsSource/SocketKit/PTWebSocketClient.swift:282 | public init(state: PTWebSocketState = .idle) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:291 | public struct PTWebSocketSendBuffer: Sendable { |
-| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:293 | public let configuration: PTWebSocketSendBufferConfiguration |
-| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:295 | public init(configuration: PTWebSocketSendBufferConfiguration = PTWebSocketSendBufferConfiguration()) { |
-| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:299 | public var count: Int { messages.count } |
-| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:300 | public var isEmpty: Bool { messages.isEmpty } |
-| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:301 | public func snapshot() -> [PTWebSocketMessage] { messages } |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:330 | public enum PTWebSocketTransportEvent: Sendable, Equatable { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:337 | public struct PTWebSocketTransportConfiguration: Sendable, Equatable { |
-| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:338 | public let trustPolicy: PTWebSocketTrustPolicy |
-| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:339 | public let connectionTimeout: TimeInterval |
-| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:340 | public let waitsForConnectivity: Bool |
-| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:341 | public let maximumMessageSize: Int? |
-| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:346 | public init(trustPolicy: PTWebSocketTrustPolicy, connectionTimeout: TimeInterval, waitsForConnectivity: Bool, maximumMessageSize: Int?) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:354 | public protocol PTWebSocketTransport: Actor { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:438 | public actor PTURLSessionWebSocketTransport: PTWebSocketTransport { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:447 | public init() { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:453 | public func events() -> AsyncStream<PTWebSocketTransportEvent> { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:457 | public func connect(request: URLRequest, configuration: PTWebSocketTransportConfiguration) async throws { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:486 | public func send(_ message: PTWebSocketMessage) async throws { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:501 | public func ping() async throws -> Duration { |
-| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:513 | public func close(code: PTWebSocketCloseCode = .normal, reason: String? = nil) { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:576 | public actor PTWebSocketClient { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:577 | public nonisolated let events: AsyncStream<PTWebSocketEvent> |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:578 | public nonisolated let messages: AsyncStream<PTWebSocketMessage> |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:600 | public var state: PTWebSocketState { stateMachine.state } |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:604 | public init(configuration: PTWebSocketConfiguration, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil, transport: (any PTWebSocketTransport)? = nil) { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:627 | public func makeEventStream() -> AsyncStream<PTWebSocketEvent> { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:633 | public func update(headers: [String: String]) { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:637 | public func updateConnectivity(isAvailable: Bool) { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:642 | public func setHeartbeatEnabled(_ enabled: Bool) { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:648 | public func connect() async throws { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:684 | public func disconnect() { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:688 | public func disconnect(clearQueue: Bool) async { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:706 | public func reconnect() async throws { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:713 | public func send(_ message: PTWebSocketMessage) async throws { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:727 | public func enterBackground() { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:732 | public func enterForeground() async { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:738 | public func metricsSnapshot() -> PTWebSocketMetrics { |
-| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:745 | public func ping() async throws -> Duration { |
-| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:977 | public typealias PTWebSocketCore = PTWebSocketClient |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:173 | public struct PTWebSocketHeartbeatConfiguration: Sendable, Equatable { |
+| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:174 | public let interval: Duration |
+| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:175 | public let timeout: Duration |
+| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:176 | public let enabled: Bool |
+| SocketKit | PTWebSocketHeartbeatConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:178 | public init(interval: Duration = .seconds(30), timeout: Duration = .seconds(15), enabled: Bool = true) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:191 | public enum PTWebSocketQueueOverflowPolicy: Sendable, Equatable { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:196 | public struct PTWebSocketSendBufferConfiguration: Sendable, Equatable { |
+| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:197 | public let capacity: Int |
+| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:198 | public let overflowPolicy: PTWebSocketQueueOverflowPolicy |
+| SocketKit | PTWebSocketSendBufferConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:200 | public init(capacity: Int = 1000, overflowPolicy: PTWebSocketQueueOverflowPolicy = .rejectNewest) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:206 | public struct PTWebSocketConfiguration: Sendable, Equatable { |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:207 | public let url: URL |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:208 | public var headers: [String: String] |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:209 | public var heartbeatInterval: TimeInterval |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:210 | public var heartbeatTimeout: TimeInterval |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:211 | public var maxReconnectAttempts: Int |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:212 | public var reconnectBaseDelay: TimeInterval |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:213 | public var maxQueuedMessages: Int |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:214 | public var automaticallyReconnect: Bool |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:215 | public var subprotocols: [String] |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:216 | public var reconnectPolicy: PTWebSocketReconnectPolicy |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:217 | public var heartbeat: PTWebSocketHeartbeatConfiguration |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:218 | public var sendBuffer: PTWebSocketSendBufferConfiguration |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:219 | public var trustPolicy: PTWebSocketTrustPolicy |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:220 | public var connectionTimeout: TimeInterval |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:221 | public var waitsForConnectivity: Bool |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:222 | public var maximumMessageSize: Int? |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:223 | public var stabilityThreshold: TimeInterval |
+| SocketKit | PTWebSocketConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:241 | public init(url: URL, headers: [String: String] = [:], heartbeatInterval: TimeInterval = 30, heartbeatTimeout: TimeInterval = 15, maxReconnectAttempts: Int = 10, reconnectBaseDelay: TimeInterval = 1, maxQueuedMessages: Int = 1000, automaticallyReconnect: Bool = true, subprotocols: [String] = [], reconnectPolicy: PTWebSocketReconnectPolicy? = nil, heartbeat: PTWebSocketHeartbeatConfiguration? = nil, sendBuffer: PTWebSocketSendBufferConfiguration? = nil, trustPolicy: PTWebSocketTrustPolicy = .systemDefault, connectionTimeout: TimeInterval = 15, waitsForConnectivity: Bool = true, maximumMessageSize: Int? = nil, stabilityThreshold: TimeInterval = 10) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:273 | public struct PTWebSocketMetrics: Sendable, Equatable { |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:274 | public let sentMessageCount: UInt64 |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:275 | public let receivedMessageCount: UInt64 |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:276 | public let sentByteCount: UInt64 |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:277 | public let receivedByteCount: UInt64 |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:278 | public let reconnectCount: UInt64 |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:279 | public let lastPingRoundTripTime: Duration? |
+| SocketKit | PTWebSocketMetrics | PooToolsSource/SocketKit/PTWebSocketClient.swift:286 | public init(sentMessageCount: UInt64 = 0, receivedMessageCount: UInt64 = 0, sentByteCount: UInt64 = 0, receivedByteCount: UInt64 = 0, reconnectCount: UInt64 = 0, lastPingRoundTripTime: Duration? = nil) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:296 | public struct PTWebSocketStateMachine: Sendable { |
+| SocketKit | PTWebSocketStateMachine | PooToolsSource/SocketKit/PTWebSocketClient.swift:299 | public init(state: PTWebSocketState = .idle) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:308 | public struct PTWebSocketSendBuffer: Sendable { |
+| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:310 | public let configuration: PTWebSocketSendBufferConfiguration |
+| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:312 | public init(configuration: PTWebSocketSendBufferConfiguration = PTWebSocketSendBufferConfiguration()) { |
+| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:316 | public var count: Int { messages.count } |
+| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:317 | public var isEmpty: Bool { messages.isEmpty } |
+| SocketKit | PTWebSocketSendBuffer | PooToolsSource/SocketKit/PTWebSocketClient.swift:318 | public func snapshot() -> [PTWebSocketMessage] { messages } |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:347 | public enum PTWebSocketTransportEvent: Sendable, Equatable { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:354 | public struct PTWebSocketTransportConfiguration: Sendable, Equatable { |
+| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:355 | public let trustPolicy: PTWebSocketTrustPolicy |
+| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:356 | public let connectionTimeout: TimeInterval |
+| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:357 | public let waitsForConnectivity: Bool |
+| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:358 | public let maximumMessageSize: Int? |
+| SocketKit | PTWebSocketTransportConfiguration | PooToolsSource/SocketKit/PTWebSocketClient.swift:363 | public init(trustPolicy: PTWebSocketTrustPolicy, connectionTimeout: TimeInterval, waitsForConnectivity: Bool, maximumMessageSize: Int?) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:371 | public protocol PTWebSocketTransport: Actor { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:455 | public actor PTURLSessionWebSocketTransport: PTWebSocketTransport { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:465 | public init() { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:471 | public func events() -> AsyncStream<PTWebSocketTransportEvent> { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:475 | public func connect(request: URLRequest, configuration: PTWebSocketTransportConfiguration) async throws { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:511 | public func send(_ message: PTWebSocketMessage) async throws { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:526 | public func ping() async throws -> Duration { |
+| SocketKit | PTURLSessionWebSocketTransport | PooToolsSource/SocketKit/PTWebSocketClient.swift:538 | public func close(code: PTWebSocketCloseCode = .normal, reason: String? = nil) { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:603 | public actor PTWebSocketClient { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:604 | public nonisolated let events: AsyncStream<PTWebSocketEvent> |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:605 | public nonisolated let messages: AsyncStream<PTWebSocketMessage> |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:627 | public var state: PTWebSocketState { stateMachine.state } |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:631 | public init(configuration: PTWebSocketConfiguration, authRefreshProvider: (any PTNetworkAuthRefreshProvider)? = nil, transport: (any PTWebSocketTransport)? = nil) { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:654 | public func makeEventStream() -> AsyncStream<PTWebSocketEvent> { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:660 | public func update(headers: [String: String]) { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:664 | public func updateConnectivity(isAvailable: Bool) { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:669 | public func setHeartbeatEnabled(_ enabled: Bool) { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:675 | public func connect() async throws { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:711 | public func disconnect() { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:715 | public func disconnect(clearQueue: Bool) async { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:733 | public func reconnect() async throws { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:740 | public func send(_ message: PTWebSocketMessage) async throws { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:754 | public func enterBackground() { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:759 | public func enterForeground() async { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:765 | public func metricsSnapshot() -> PTWebSocketMetrics { |
+| SocketKit | PTWebSocketClient | PooToolsSource/SocketKit/PTWebSocketClient.swift:772 | public func ping() async throws -> Duration { |
+| SocketKit | (module) | PooToolsSource/SocketKit/PTWebSocketClient.swift:1008 | public typealias PTWebSocketCore = PTWebSocketClient |
 | Speech | (module) | PooToolsSource/Speech/PTSpeech.swift:13 | public typealias ErrorBlock = (_ error:NSError) -> Void |
 | Speech | (module) | PooToolsSource/Speech/PTSpeech.swift:14 | public typealias FinishBlock = (_ text:String) -> Void |
 | Speech | (module) | PooToolsSource/Speech/PTSpeech.swift:16 | @objc public enum PTSpeechErrorType:Int { |
 | Speech | (module) | PooToolsSource/Speech/PTSpeech.swift:24 | public class PTSpeech: NSObject { |
 | Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:27 | open var errorBlock:ErrorBlock? |
 | Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:28 | open var finishBlock:FinishBlock? |
-| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:110 | public func startRecognize(handleBlock:((_ success:Bool)->Void)?) { |
-| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:121 | public func stopRecognize() { |
-| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:130 | public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishRecognition recognitionResult: SFSpeechRecognitionResult) { |
-| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:134 | public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishSuccessfully successfully: Bool) { |
+| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:124 | public func startRecognize(handleBlock:((_ success:Bool)->Void)?) { |
+| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:134 | public func stopRecognize() { |
+| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:153 | public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishRecognition recognitionResult: SFSpeechRecognitionResult) { |
+| Speech | PTSpeech | PooToolsSource/Speech/PTSpeech.swift:157 | public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishSuccessfully successfully: Bool) { |
 | SpeechPremission | (module) | PooToolsSource/SpeechPremission/PTPermissionSpeech.swift:22 | public class PTPermissionSpeech: PTPermission { |
 | SpeechPremission | PTPermissionSpeech | PooToolsSource/SpeechPremission/PTPermissionSpeech.swift:25 | open var usageDescriptionKey: String? { "NSSpeechRecognitionUsageDescription" } |
 | SpeedPanel | (module) | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:18 | public typealias PTPanelDetailTask = (_ speed:CGFloat)->Void |
@@ -13401,8 +13416,8 @@ Generated at: 2026-12-24T12:27:23Z
 | SpeedPanel | PTSpeedPanelConfig | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:34 | open var progressBackgroundColor:UIColor = .lightGray |
 | SpeedPanel | (module) | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:39 | public class PTSpeedPanel: UIView { |
 | SpeedPanel | PTSpeedPanel | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:40 | open var callBack:PTPanelDetailTask? = nil |
-| SpeedPanel | PTSpeedPanel | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:65 | public init(viewConfig:PTSpeedPanelConfig) { |
-| SpeedPanel | PTSpeedPanel | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:199 | public func updateSpeed(speed: CGFloat) { |
+| SpeedPanel | PTSpeedPanel | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:68 | public init(viewConfig:PTSpeedPanelConfig) { |
+| SpeedPanel | PTSpeedPanel | PooToolsSource/SpeedPanel/PTSpeedPanel.swift:247 | public func updateSpeed(speed: CGFloat) { |
 | SplitView | (module) | PooToolsSource/SplitView/PTSplitConfiguration.swift:12 | public struct PTSplitConfiguration: Sendable { |
 | SplitView | PTSplitConfiguration | PooToolsSource/SplitView/PTSplitConfiguration.swift:13 | public enum Style: Sendable { |
 | SplitView | PTSplitConfiguration | PooToolsSource/SplitView/PTSplitConfiguration.swift:18 | public var style: Style |
@@ -13493,9 +13508,9 @@ Generated at: 2026-12-24T12:27:23Z
 | Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:120 | open var inputTintColor:UIColor = .systemBlue { |
 | Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:127 | open var addImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44)) { |
 | Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:134 | open var reduceImage:UIImage = UIColor.randomColor.createImageWithColor().transformImage(size: CGSize(width: 44, height: 44)) { |
-| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:299 | public func textFieldDidBeginEditing(_ textField: UITextField) { |
-| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:304 | public func textFieldDidEndEditing(_ textField: UITextField) { |
-| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:319 | public func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool { |
+| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:326 | public func textFieldDidBeginEditing(_ textField: UITextField) { |
+| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:331 | public func textFieldDidEndEditing(_ textField: UITextField) { |
+| Stepper | PTStepper | PooToolsSource/Stepper/PTStepper.swift:344 | public func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool { |
 | Stepper | (module) | PooToolsSource/Stepper/PTStepperCellsCollection.swift:16 | public class PTStepperHorizontalCell: PTBaseNormalCell { |
 | Stepper | PTStepperHorizontalCell | PooToolsSource/Stepper/PTStepperCellsCollection.swift:19 | public var cellModel: PTStepperListModel! { |
 | Stepper | (module) | PooToolsSource/Stepper/PTStepperCellsCollection.swift:138 | public class PTStepperVerticalCell: PTBaseNormalCell { |
@@ -13718,15 +13733,16 @@ Generated at: 2026-12-24T12:27:23Z
 | VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:198 | public init(asset: AVAsset) async { |
 | VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:221 | open func restore(cleanupDisk: Bool = false) { |
 | VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:244 | open func convert(_ option: ConverterOption? = nil) async throws -> (AVMutableComposition, AVMutableVideoComposition) { |
-| VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:341 | open func convert(_ option: ConverterOption? = nil, handler: @escaping @Sendable (AVMutableComposition, AVMutableVideoComposition) -> Void) { |
-| VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:352 | open func convert(_ option: ConverterOption? = nil, temporaryFileName: String? = nil, progress: (@Sendable (Double?) -> Void)? = nil, completion: @escaping @Sendable (URL?, Error?) -> Void) { |
-| Vision | (module) | PooToolsSource/Vision/PTVision.swift:17 | public struct PTVisionTextResult { |
-| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:18 | public let text: String |
-| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:19 | public let observations: [VNRecognizedTextObservation] |
-| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:21 | public init(text: String, observations: [VNRecognizedTextObservation]) { |
-| Vision | (module) | PooToolsSource/Vision/PTVision.swift:34 | public final class PTVision: NSObject { |
-| Vision | PTVision | PooToolsSource/Vision/PTVision.swift:110 | public func findText(withImage image: UIImage, revision: Int = VNRecognizeTextRequestRevision2, recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"], resultBlock: (@MainActor @Sendable (_ resultText: String, _ textObservations: [VNRecognizedTextObservation]) -> Void)?) { |
-| Vision | PTVision | PooToolsSource/Vision/PTVision.swift:175 | public func findText(withImageView imageView: UIImageView, revision: Int = VNRecognizeTextRequestRevision2, resultBlock: (@Sendable (_ resultText: String) -> Void)?) { |
+| VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:360 | open func convert(_ option: ConverterOption? = nil, handler: @escaping @Sendable (AVMutableComposition, AVMutableVideoComposition) -> Void) { |
+| VideoEditor | VideoConverter | PooToolsSource/VideoEditor/VideoConverter.swift:371 | open func convert(_ option: ConverterOption? = nil, temporaryFileName: String? = nil, progress: (@Sendable (Double?) -> Void)? = nil, completion: @escaping @Sendable (URL?, Error?) -> Void) { |
+| Vision | (module) | PooToolsSource/Vision/PTVision.swift:18 | public struct PTVisionTextResult { |
+| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:19 | public let text: String |
+| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:20 | public let observations: [VNRecognizedTextObservation] |
+| Vision | PTVisionTextResult | PooToolsSource/Vision/PTVision.swift:22 | public init(text: String, observations: [VNRecognizedTextObservation]) { |
+| Vision | (module) | PooToolsSource/Vision/PTVision.swift:77 | public final class PTVision: NSObject { |
+| Vision | PTVision | PooToolsSource/Vision/PTVision.swift:153 | public func findText(withImage image: UIImage, revision: Int = VNRecognizeTextRequestRevision2, recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"], resultBlock: (@MainActor @Sendable (_ resultText: String, _ textObservations: [VNRecognizedTextObservation]) -> Void)?) { |
+| Vision | PTVision | PooToolsSource/Vision/PTVision.swift:186 | public func findText(withImageView imageView: UIImageView, revision: Int = VNRecognizeTextRequestRevision2, resultBlock: (@Sendable (_ resultText: String) -> Void)?) { |
+| Vision | PTVision | PooToolsSource/Vision/PTVision.swift:197 | public func findText(withImageView imageView: UIImageView, revision: Int = VNRecognizeTextRequestRevision2, recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"], resultBlock: (@Sendable (_ resultText: String) -> Void)?) { |
 | Vision | (module) | PooToolsSource/Vision/PTVisionRectangleDetection.swift:15 | public enum PTVisionRectangleError: Error, LocalizedError, Sendable, Equatable { |
 | Vision | PTVisionRectangleError | PooToolsSource/Vision/PTVisionRectangleDetection.swift:21 | public var errorDescription: String? { |
 | Vision | (module) | PooToolsSource/Vision/PTVisionRectangleDetection.swift:35 | public struct PTVisionRectangleObservation: Sendable, Equatable { |

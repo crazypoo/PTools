@@ -64,6 +64,10 @@ public struct PTMediaLibSelectionOptions: Sendable, Equatable {
     public var allowSelectImage: Bool
     public var allowSelectVideo: Bool
     public var allowSelectGif: Bool
+    // English: The picker owns the decode policy and passes it to the GIF decoder.
+    // Español: El selector posee la política de decodificación y la pasa al decodificador GIF.
+    // 中文：由当前 Picker 持有 GIF 解码策略并传给底层解码器。
+    public var gifDecodeConfiguration: PTGIFDecodeConfiguration
     public var maxSelectCount: Int
     public var allowEditImage: Bool
     public var allowMixSelect: Bool
@@ -112,10 +116,12 @@ public struct PTMediaLibSelectionOptions: Sendable, Equatable {
                 showSelectBtnWhenSingleSelect: Bool = false,
                 sortAscending: Bool = false,
                 cameraCellAtTop: Bool = true,
-                iCloudRequestTimeout: TimeInterval = 20) {
+                iCloudRequestTimeout: TimeInterval = 20,
+                gifDecodeConfiguration: PTGIFDecodeConfiguration) {
         self.allowSelectImage = allowSelectImage
         self.allowSelectVideo = allowSelectVideo
         self.allowSelectGif = allowSelectGif
+        self.gifDecodeConfiguration = gifDecodeConfiguration
         self.maxSelectCount = max(1, maxSelectCount)
         self.allowEditImage = allowEditImage
         self.allowMixSelect = allowMixSelect
@@ -137,6 +143,62 @@ public struct PTMediaLibSelectionOptions: Sendable, Equatable {
         self.sortAscending = sortAscending
         self.cameraCellAtTop = cameraCellAtTop
         self.iCloudRequestTimeout = max(0.1, iCloudRequestTimeout)
+    }
+
+    // English: Preserve the 6.0.0 initializer signature while allowing newer
+    // callers to use the explicit GIF configuration overload above.
+    // Español: Conserva la firma del inicializador de 6.0.0 y permite que los
+    // nuevos llamadores usen la sobrecarga de configuración GIF explícita.
+    // 中文：保留 6.0.0 的初始化器签名，同时让新调用方使用上面的 GIF 配置重载。
+    public init(allowSelectImage: Bool = true,
+                allowSelectVideo: Bool = true,
+                allowSelectGif: Bool = true,
+                maxSelectCount: Int = 9,
+                allowEditImage: Bool = true,
+                allowMixSelect: Bool = true,
+                allowTakePhotoInLibrary: Bool = true,
+                cameraOptions: PTMediaLibCameraOptions = PTMediaLibCameraOptions(),
+                imageFilter: PTMediaLibImageFilter = .all,
+                minVideoSelectCount: Int = 0,
+                maxVideoSelectCount: Int = 0,
+                minSelectVideoDuration: Int = 0,
+                maxSelectVideoDuration: Int = 120,
+                minSelectVideoDataSize: CGFloat = 0,
+                maxSelectVideoDataSize: CGFloat = .greatestFiniteMagnitude,
+                downloadVideoBeforeSelecting: Bool = false,
+                allowEditVideo: Bool = false,
+                saveNewImageAfterEdit: Bool = true,
+                allowSelectOriginal: Bool = true,
+                alwaysRequestOriginal: Bool = false,
+                showSelectBtnWhenSingleSelect: Bool = false,
+                sortAscending: Bool = false,
+                cameraCellAtTop: Bool = true,
+                iCloudRequestTimeout: TimeInterval = 20) {
+        self.init(allowSelectImage: allowSelectImage,
+                  allowSelectVideo: allowSelectVideo,
+                  allowSelectGif: allowSelectGif,
+                  maxSelectCount: maxSelectCount,
+                  allowEditImage: allowEditImage,
+                  allowMixSelect: allowMixSelect,
+                  allowTakePhotoInLibrary: allowTakePhotoInLibrary,
+                  cameraOptions: cameraOptions,
+                  imageFilter: imageFilter,
+                  minVideoSelectCount: minVideoSelectCount,
+                  maxVideoSelectCount: maxVideoSelectCount,
+                  minSelectVideoDuration: minSelectVideoDuration,
+                  maxSelectVideoDuration: maxSelectVideoDuration,
+                  minSelectVideoDataSize: minSelectVideoDataSize,
+                  maxSelectVideoDataSize: maxSelectVideoDataSize,
+                  downloadVideoBeforeSelecting: downloadVideoBeforeSelecting,
+                  allowEditVideo: allowEditVideo,
+                  saveNewImageAfterEdit: saveNewImageAfterEdit,
+                  allowSelectOriginal: allowSelectOriginal,
+                  alwaysRequestOriginal: alwaysRequestOriginal,
+                  showSelectBtnWhenSingleSelect: showSelectBtnWhenSingleSelect,
+                  sortAscending: sortAscending,
+                  cameraCellAtTop: cameraCellAtTop,
+                  iCloudRequestTimeout: iCloudRequestTimeout,
+                  gifDecodeConfiguration: .default)
     }
 
     public static let singleImage = PTMediaLibSelectionOptions(

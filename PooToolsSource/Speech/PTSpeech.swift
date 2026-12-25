@@ -32,18 +32,16 @@ public class PTSpeech: NSObject {
         return re
     }()
     
-    lazy var request:SFSpeechAudioBufferRecognitionRequest = {
-        let re = SFSpeechAudioBufferRecognitionRequest()
-        return re
-    }()
+    private var request: SFSpeechAudioBufferRecognitionRequest?
     
     lazy var audioEndine:AVAudioEngine = {
         let re = AVAudioEngine()
         return re
     }()
     
-    var currentTask:SFSpeechRecognitionTask!
+    private var currentTask:SFSpeechRecognitionTask?
     var buffer:String = ""
+    private var tapInstalled = false
     
     public override init() {
         super.init()
@@ -68,13 +66,16 @@ public class PTSpeech: NSObject {
     
     func requestAuthorization() {
         SFSpeechRecognizer.requestAuthorization { status in
-            switch status {
-            case .notDetermined:
-                self.requestAuthorization()
-            case .denied:
-                self.errorBlock?(self.createError(errorType: .RecognitionDenied))
-            default:
-                break
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                switch status {
+                case .denied, .restricted:
+                    self.errorBlock?(self.createError(errorType: .RecognitionDenied))
+                case .authorized, .notDetermined:
+                    break
+                @unknown default:
+                    self.errorBlock?(self.createError(errorType: .RecognitionDenied))
+                }
             }
         }
     }
@@ -82,28 +83,41 @@ public class PTSpeech: NSObject {
     func setup() {
         if recognizer != nil {
             recognizer?.defaultTaskHint = SFSpeechRecognitionTaskHint.dictation
-            let node = audioEndine.inputNode
-            let recordingFormat = node.outputFormat(forBus: 0)
-            node.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, when in
-                self.request.append(buffer)
-            }
         } else {
             errorBlock?(createError(errorType: .UnsupportedLocale))
         }
     }
     
     func isTaskInProgress()->Bool {
-        currentTask.state == .running
+        currentTask?.state == .running
     }
     
-    func performRecognition() {
+    @discardableResult
+    func performRecognition() -> Bool {
+        guard let recognizer, recognizer.isAvailable else {
+            errorBlock?(createError(errorType: .UnsupportedLocale))
+            return false
+        }
+        let recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
+        request = recognitionRequest
+        let node = audioEndine.inputNode
+        if !tapInstalled {
+            let recordingFormat = node.outputFormat(forBus: 0)
+            node.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
+                self?.request?.append(buffer)
+            }
+            tapInstalled = true
+        }
         audioEndine.prepare()
         
         do {
             try audioEndine.start()
-            currentTask = recognizer?.recognitionTask(with: request, delegate: self)
+            currentTask = recognizer.recognitionTask(with: recognitionRequest, delegate: self)
+            return true
         } catch {
+            cleanupRecognition()
             errorBlock?(error as NSError)
+            return false
         }
     }
     
@@ -111,18 +125,27 @@ public class PTSpeech: NSObject {
         let isRunning = isTaskInProgress()
         if isRunning {
             errorBlock?(createError(errorType: .IsBusy))
+            handleBlock?(false)
         } else {
-            performRecognition()
+            handleBlock?(performRecognition())
         }
-        
-        handleBlock?(isRunning)
     }
     
     public func stopRecognize() {
-        if isTaskInProgress() {
-            currentTask.finish()
-            audioEndine.stop()
+        guard currentTask != nil || audioEndine.isRunning else { return }
+        request?.endAudio()
+        currentTask?.finish()
+        audioEndine.stop()
+        cleanupRecognition(removeTask: false)
+    }
+
+    private func cleanupRecognition(removeTask: Bool = true) {
+        if tapInstalled {
+            audioEndine.inputNode.removeTap(onBus: 0)
+            tapInstalled = false
         }
+        request = nil
+        if removeTask { currentTask = nil }
     }
 }
 
@@ -133,9 +156,14 @@ extension PTSpeech:@preconcurrency SFSpeechRecognitionTaskDelegate {
     
     public func speechRecognitionTask(_ task: SFSpeechRecognitionTask, didFinishSuccessfully successfully: Bool) {
         if !successfully {
-            errorBlock?(task.error! as NSError)
+            if let error = task.error {
+                errorBlock?(error as NSError)
+            } else {
+                errorBlock?(errorFunction(code: -1, desc: "PT Speech recognition failed".localized()))
+            }
         } else {
             finishBlock?(buffer)
         }
+        cleanupRecognition()
     }
 }

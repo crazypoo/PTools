@@ -9,6 +9,7 @@
 import UIKit
 import Vision
 import VisionKit
+import ObjectiveC
 #if SWIFT_PACKAGE
 import ptools
 #endif
@@ -29,6 +30,48 @@ public struct PTVisionTextResult {
 // 中文：Vision observation 是系统管理的引用对象，仅在窄范围回调桥接中传递。
 private struct PTObservationBox: @unchecked Sendable {
     let items: [VNRecognizedTextObservation]
+}
+
+private struct PTVisionTextPayload: @unchecked Sendable {
+    let text: String
+    let observations: PTObservationBox
+}
+
+private final class PTVisionOnce<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var didFinish = false
+    private let handler: @Sendable (Value) -> Void
+
+    init(handler: @escaping @Sendable (Value) -> Void) {
+        self.handler = handler
+    }
+
+    func finish(_ value: Value) {
+        lock.lock()
+        guard !didFinish else {
+            lock.unlock()
+            return
+        }
+        didFinish = true
+        lock.unlock()
+        handler(value)
+    }
+}
+
+private enum PTVisionRecognitionError: Error {
+    case invalidImage
+}
+
+private final class PTVisionImageViewState: NSObject {
+    var generation: UInt = 0
+}
+
+// The associated-object key is only accessed from the UIImageView APIs, which
+// are MainActor-isolated. Keeping the key on that same actor avoids exposing a
+// mutable global address to Swift 6's strict-concurrency checker.
+@MainActor
+private enum PTVisionAssociatedKeys {
+    static var imageViewState: UInt8 = 0
 }
 
 public final class PTVision: NSObject {
@@ -55,27 +98,30 @@ public final class PTVision: NSObject {
             callback("")
             return
         }
-        
-        // English: Capture an immutable CGImage snapshot before leaving the caller's actor.
-        // Español: Captura una instantánea inmutable de CGImage antes de salir del actor del llamador.
-        // 中文：离开调用方 actor 前先捕获不可变的 CGImage 快照。
+
+        let completion = PTVisionOnce<String>(handler: callback)
         Task.detached(priority: .userInitiated) {
             let barcodeRequest = VNDetectBarcodesRequest { request, error in
+                if let error {
+                    PTNSLogConsole("Barcode detection failed: \(error)")
+                    completion.finish("")
+                    return
+                }
                 guard let results = request.results as? [VNBarcodeObservation] else {
                     PTNSLogConsole("No barcodes detected")
-                    callback("")
+                    completion.finish("")
                     return
                 }
 
                 for barcode in results {
                     if barcode.symbology == type {
-                        let payload = barcode.payloadStringValue ?? "Unknown"
+                        let payload = barcode.payloadStringValue ?? ""
                         PTNSLogConsole("Detected barcode: \(payload)")
-                        callback(payload)
-                        return // 找到后直接返回，避免多次回调
+                        completion.finish(payload)
+                        return
                     }
                 }
-                callback("") // 如果遍历完没有匹配的类型，也返回空
+                completion.finish("")
             }
 
             let requestHandler = VNImageRequestHandler(cgImage: cgImage, options: [:])
@@ -84,7 +130,7 @@ public final class PTVision: NSObject {
                 try requestHandler.perform([barcodeRequest])
             } catch {
                 PTNSLogConsole("Failed to perform barcode detection request: \(error)")
-                callback("")
+                completion.finish("")
             }
         }
     }
@@ -94,13 +140,10 @@ public final class PTVision: NSObject {
     public static func findText(withImage image: UIImage,
                                 revision: Int = VNRecognizeTextRequestRevision2,
                                 recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"]) async throws -> PTVisionTextResult {
-        
-        try await withCheckedThrowingContinuation { continuation in
-            PTVision.share.findText(withImage: image, revision: revision, recognitionLanguages: recognitionLanguages) { resultText, textObservations in
-                let safeResult = PTVisionTextResult(text: resultText, observations: textObservations)
-                continuation.resume(returning: safeResult)
-            }
-        }
+        let payload = try await performTextRecognition(image: image,
+                                                       revision: revision,
+                                                       recognitionLanguages: recognitionLanguages)
+        return PTVisionTextResult(text: payload.text, observations: payload.observations.items)
     }
     
     // MARK: - OCR查找文字方法(UIImage) (Closure)
@@ -109,48 +152,16 @@ public final class PTVision: NSObject {
                          recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"],
                          resultBlock: (@MainActor @Sendable (_ resultText: String, _ textObservations: [VNRecognizedTextObservation]) -> Void)?) {
         
-        // 提前在当前线程获取 CGImage，避免在后台访问带有 UI 状态的 UIImage 可能引发的隐患
-        guard let cgImage = image.cgImage else {
-            PTNSLogConsole("Invalid image for OCR detection", levelType: .error, loggerType: .vision)
-            return
-        }
-        
-        // 2. 修复原代码中的阻塞 Bug：使用 Task.detached 将沉重的 OCR 计算推入后台
-        Task.detached(priority: .userInitiated) {
-            let textDetectionRequest = VNRecognizeTextRequest { request, error in
-                if let error = error {
-                    PTNSLogConsole(error.localizedDescription, levelType: .error, loggerType: .vision)
-                } else {
-                    guard let observations = request.results as? [VNRecognizedTextObservation] else {
-                        PTNSLogConsole("No results found", levelType: .error, loggerType: .vision)
-                        return
-                    }
-
-                    var resultText = ""
-                    let maximumCandidates = 1
-                    for observation in observations {
-                        let candidates = observation.topCandidates(maximumCandidates)
-                        resultText += candidates.map { $0.string }.joined(separator: "\n")
-                    }
-                    let safeBox = PTObservationBox(items: observations)
-                    // 3. 计算完成后，安全地切回主线程进行回调，方便外部直接更新 UI
-                    Task { @MainActor in
-                        PTNSLogConsole(resultText, levelType: PTLogMode, loggerType: .vision)
-                        resultBlock?(resultText, safeBox.items)
-                    }
-                }
-            }
-
-            textDetectionRequest.recognitionLanguages = recognitionLanguages
-            textDetectionRequest.recognitionLevel = .accurate
-            textDetectionRequest.revision = revision
-
-            let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
+        Task { @MainActor in
             do {
-                // 原本这里是在 gcdMain 执行的，现在已修复为在后台完美运行！
-                try handler.perform([textDetectionRequest])
+                let payload = try await Self.performTextRecognition(image: image,
+                                                                     revision: revision,
+                                                                     recognitionLanguages: recognitionLanguages)
+                PTNSLogConsole(payload.text, levelType: PTLogMode, loggerType: .vision)
+                resultBlock?(payload.text, payload.observations.items)
             } catch {
                 PTNSLogConsole("Failed to perform text detection request: \(error)", levelType: .error, loggerType: .vision)
+                resultBlock?("", [])
             }
         }
     }
@@ -161,11 +172,11 @@ public final class PTVision: NSObject {
     public static func findText(withImageView image: UIImageView,
                                 revision: Int = VNRecognizeTextRequestRevision2,
                                 recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"]) async throws -> String {
-        try await withCheckedThrowingContinuation { continuation in
-            PTVision.share.findText(withImageView: image, revision: revision) { resultText in
-                continuation.resume(returning: resultText)
-            }
-        }
+        guard let source = image.image else { throw PTVisionRecognitionError.invalidImage }
+        let result = try await findText(withImage: source,
+                                        revision: revision,
+                                        recognitionLanguages: recognitionLanguages)
+        return result.text
     }
     
     // MARK: - OCR查找文字方法(UIImageView) (Closure)
@@ -173,23 +184,82 @@ public final class PTVision: NSObject {
     public func findText(withImageView imageView: UIImageView,
                          revision: Int = VNRecognizeTextRequestRevision2,
                          resultBlock: (@Sendable (_ resultText: String) -> Void)?) {
-        
-        imageView.layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        findText(withImageView: imageView,
+                 revision: revision,
+                 recognitionLanguages: ["zh-cn", "zh-Hant", "zh-Hans", "en", "es"],
+                 resultBlock: resultBlock)
+    }
+
+    @MainActor
+    public func findText(withImageView imageView: UIImageView,
+                         revision: Int = VNRecognizeTextRequestRevision2,
+                         recognitionLanguages: [String] = ["zh-cn","zh-Hant","zh-Hans","en","es"],
+                         resultBlock: (@Sendable (_ resultText: String) -> Void)?) {
+        let state: PTVisionImageViewState
+        if let existing = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState {
+            state = existing
+        } else {
+            state = PTVisionImageViewState()
+            objc_setAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState, state, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        }
+        state.generation &+= 1
+        let generation = state.generation
+        imageView.layer.sublayers?.filter { $0.name == "PTVisionTextHighlight" }.forEach { $0.removeFromSuperlayer() }
 
         guard let image = imageView.image else {
             PTNSLogConsole("ImageView does not contain an image", levelType: .error, loggerType: .vision)
+            resultBlock?("")
             return
         }
 
-        // 调用刚才写好的后台安全查找方法
-        findText(withImage: image, revision: revision) { [weak self, weak imageView] resultText, textObservations in
-            resultBlock?(resultText)
-            
-            // 确保在主线程为图片添加高亮框
-            Task { @MainActor [weak self, weak imageView] in
-                guard let self = self, let imgView = imageView else { return }
-                let textLayers = self.addShapeToText(observations: textObservations, textImageView: imgView)
-                textLayers.forEach { imgView.layer.addSublayer($0) }
+        Task { @MainActor [weak self, weak imageView] in
+            guard let self, let imageView else { return }
+            do {
+                let payload = try await Self.performTextRecognition(image: image,
+                                                                     revision: revision,
+                                                                     recognitionLanguages: recognitionLanguages)
+                guard let currentState = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState,
+                      currentState.generation == generation else { return }
+                resultBlock?(payload.text)
+                let textLayers = self.addShapeToText(observations: payload.observations.items, textImageView: imageView)
+                textLayers.forEach { imageView.layer.addSublayer($0) }
+            } catch {
+                guard let currentState = objc_getAssociatedObject(imageView, &PTVisionAssociatedKeys.imageViewState) as? PTVisionImageViewState,
+                      currentState.generation == generation else { return }
+                resultBlock?("")
+            }
+        }
+    }
+
+    private static func performTextRecognition(image: UIImage,
+                                               revision: Int,
+                                               recognitionLanguages: [String]) async throws -> PTVisionTextPayload {
+        guard let cgImage = image.cgImage else { throw PTVisionRecognitionError.invalidImage }
+        return try await withCheckedThrowingContinuation { continuation in
+            let once = PTVisionOnce<Result<PTVisionTextPayload, Error>> { result in
+                continuation.resume(with: result)
+            }
+            Task.detached(priority: .userInitiated) {
+                let request = VNRecognizeTextRequest { request, error in
+                    if let error {
+                        once.finish(.failure(error))
+                        return
+                    }
+                    let observations = (request.results as? [VNRecognizedTextObservation]) ?? []
+                    let text = observations.map { $0.topCandidates(1).first?.string ?? "" }
+                        .filter { !$0.isEmpty }
+                        .joined(separator: "\n")
+                    once.finish(.success(PTVisionTextPayload(text: text,
+                                                             observations: PTObservationBox(items: observations))))
+                }
+                request.recognitionLanguages = recognitionLanguages
+                request.recognitionLevel = .accurate
+                request.revision = revision
+                do {
+                    try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
+                } catch {
+                    once.finish(.failure(error))
+                }
             }
         }
     }
@@ -207,6 +277,7 @@ public final class PTVision: NSObject {
             )
 
             let layer = CAShapeLayer()
+            layer.name = "PTVisionTextHighlight"
             layer.frame = layerFrame
             // English: Use the public randomColor API exported by the Core color extension.
             // Español: Usa la API pública randomColor exportada por la extensión de colores de Core.

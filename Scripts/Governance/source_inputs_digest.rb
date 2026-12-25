@@ -17,7 +17,9 @@ patterns = [
 
 excluded_prefixes = [
   "Scripts/.build/",
-  "Scripts/tmp/"
+  "Scripts/tmp/",
+  "Scripts/**/__pycache__/",
+  "Scripts/__pycache__/"
 ]
 
 paths = patterns.flat_map do |pattern|
@@ -27,7 +29,10 @@ end.select do |path|
 end.map do |path|
   path.delete_prefix("#{repo_root}/")
 end.uniq.sort.reject do |relative|
-  relative.start_with?("report/") || excluded_prefixes.any? { |prefix| relative.start_with?(prefix) }
+  relative.start_with?("report/") ||
+    relative.end_with?(".pyc") ||
+    relative.end_with?(".DS_Store") ||
+    excluded_prefixes.any? { |prefix| relative.start_with?(prefix.delete_suffix("**/")) || relative.include?("/__pycache__/") }
 end
 
 digest = Digest::SHA256.new
