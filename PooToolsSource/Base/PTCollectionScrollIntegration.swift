@@ -9,6 +9,37 @@
 
 import UIKit
 
+// English: Keep collection paging arithmetic finite before it reaches Int or modulo.
+// Español: Mantiene finita la aritmética de paginación antes de convertirla a Int o aplicar módulo.
+// 中文：在转换为 Int 或执行取模前，统一保证 Collection 分页数学是有限且有界的。
+enum PTCollectionPagingMath {
+    static func roundedIndex(offset: CGFloat, extent: CGFloat) -> Int? {
+        guard offset.isFinite, extent.isFinite, extent > 0 else { return nil }
+        let quotient = Double((offset / extent).rounded())
+        guard quotient.isFinite else { return nil }
+        if quotient >= Double(Int.max) { return Int.max }
+        if quotient <= Double(Int.min) { return Int.min }
+        return Int(quotient)
+    }
+
+    static func clampedIndex(_ value: Int, count: Int) -> Int? {
+        guard count > 0 else { return nil }
+        return min(max(value, 0), count - 1)
+    }
+
+    static func normalizedIndex(_ value: Int, count: Int) -> Int? {
+        guard count > 0 else { return nil }
+        let remainder = value % count
+        return remainder >= 0 ? remainder : remainder + count
+    }
+
+    static func adding(_ value: Int, _ delta: Int) -> Int {
+        let (result, overflow) = value.addingReportingOverflow(delta)
+        guard overflow else { return result }
+        return delta >= 0 ? Int.max : Int.min
+    }
+}
+
 @MainActor
 extension PTCollectionView {
     // English: Keep indicator visibility on the canonical scroll host so layout updates cannot re-enable it accidentally.
@@ -317,12 +348,15 @@ extension PTCollectionView {
     @discardableResult
     public func nextPage(animated: Bool = true) -> Bool {
         guard totalPages > 0 else { return false }
+        let current = PTCollectionPagingMath.normalizedIndex(currentPage, count: totalPages) ?? 0
         if effectiveScrollStyle.isInfinite {
-            return scrollToPage(index: (currentPage + 1) % totalPages,
+            return scrollToPage(index: PTCollectionPagingMath.normalizedIndex(
+                PTCollectionPagingMath.adding(current, 1),
+                count: totalPages) ?? 0,
                                 animated: animated,
                                 preferredDirection: 1)
         } else {
-            return scrollToPage(index: min(currentPage + 1, totalPages - 1),
+            return scrollToPage(index: min(PTCollectionPagingMath.adding(current, 1), totalPages - 1),
                                 animated: animated,
                                 preferredDirection: 1)
         }
@@ -331,12 +365,15 @@ extension PTCollectionView {
     @discardableResult
     public func previousPage(animated: Bool = true) -> Bool {
         guard totalPages > 0 else { return false }
+        let current = PTCollectionPagingMath.normalizedIndex(currentPage, count: totalPages) ?? 0
         if effectiveScrollStyle.isInfinite {
-            return scrollToPage(index: (currentPage - 1 + totalPages) % totalPages,
+            return scrollToPage(index: PTCollectionPagingMath.normalizedIndex(
+                PTCollectionPagingMath.adding(current, -1),
+                count: totalPages) ?? 0,
                                 animated: animated,
                                 preferredDirection: -1)
         } else {
-            return scrollToPage(index: max(currentPage - 1, 0),
+            return scrollToPage(index: max(PTCollectionPagingMath.adding(current, -1), 0),
                                 animated: animated,
                                 preferredDirection: -1)
         }
@@ -390,9 +427,18 @@ extension PTCollectionView {
             guard let extent = pageExtent,
                   extent.isFinite,
                   extent > 0 else { return }
-            physicalIndex = max(0, Int(round(rawOffset / extent)))
+            let physicalCount = presentationAdapter.isActive
+                ? presentationAdapter.physicalRows.count
+                : totalPages
+            guard let roundedIndex = PTCollectionPagingMath.roundedIndex(offset: rawOffset,
+                                                                           extent: extent),
+                  let safePhysicalIndex = PTCollectionPagingMath.clampedIndex(roundedIndex,
+                                                                                count: physicalCount) else {
+                return
+            }
+            physicalIndex = safePhysicalIndex
             logicalPage = presentationAdapter.isActive
-                ? presentationAdapter.logicalPage(for: min(physicalIndex, max(0, presentationAdapter.physicalRows.count - 1)))
+                ? presentationAdapter.logicalPage(for: physicalIndex)
                 : min(physicalIndex, totalPages - 1)
             physicalIndexPath = nil
         }
@@ -522,8 +568,9 @@ extension PTCollectionView {
                                    preferredDirection: Int? = nil) -> Int? {
         guard totalPages > 0 else { return nil }
         let normalized = effectiveScrollStyle.isInfinite
-            ? ((logicalPage % totalPages) + totalPages) % totalPages
-            : max(0, min(logicalPage, totalPages - 1))
+            ? PTCollectionPagingMath.normalizedIndex(logicalPage, count: totalPages)
+            : PTCollectionPagingMath.clampedIndex(logicalPage, count: totalPages)
+        guard let normalized else { return nil }
         if presentationAdapter.isActive {
             return presentationAdapter.physicalIndex(for: normalized,
                                                      preferredDirection: preferredDirection)

@@ -8,10 +8,19 @@ report="${QUALITY_REPORT_DIR:-/tmp/ptools-tabbar}"
 mkdir -p "$report"
 report="$(cd "$report" && pwd)"
 command -v xcodebuild >/dev/null || { echo "BLOCKED: Xcode required" >&2; exit 1; }
+python3 Scripts/CI/validate_pt601_v7_phase_k.py
 git rev-parse HEAD > "$report/tabbar-sha.txt"
 xcodebuild -version > "$report/tabbar-xcode.txt"
 xcodebuild -showsdks > "$report/tabbar-sdks.txt"
 swift --version > "$report/tabbar-swift.txt"
+cat > "$report/tabbar-evidence-state.txt" <<'EOF'
+static=PASS
+consumerMatrix=PENDING_JAX
+archive=PENDING_JAX
+runtime=PENDING_JAX
+device=PENDING_DEVICE
+visualComparison=PENDING_DEVICE
+EOF
 pt6_swift_package dump-package > "$report/tabbar-package.json"
 python3 - "$report/tabbar-package.json" <<'PY'
 import json, sys
@@ -103,6 +112,8 @@ xcodebuild -scheme "$scheme" -destination "platform=iOS Simulator,id=$udid" \
   -only-testing:PToolsUIFoundationTests/PTTabBarDynamicLifecycleTests \
   -only-testing:PToolsUIFoundationTests/PTTabBarPublicCompatibilityTests \
   -only-testing:PToolsUIFoundationTests/PTTabBarG4StressTests \
+  -only-testing:PToolsUIFoundationTests/PTTabBarV7PresentationTests \
+  -only-testing:PToolsUIFoundationTests/PTTabBarV7IntegrationTests \
   -resultBundlePath "$bundle" test 2>&1 | tee "$report/tabbar-xcodebuild.log"
 printf '%s\n' "$bundle" > "$report/tabbar-result-bundle.txt"
 xcrun xcresulttool get test-results summary --path "$bundle" > "$report/tabbar-test-summary.json"

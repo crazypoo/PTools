@@ -176,24 +176,28 @@ fileprivate extension PTVideoEditorToolsSlider {
                and max: Double) -> Double {
         let scaledPosition = xPosition - Constants.trackerHorizontalMargin
         let width = bounds.width - Constants.trackerOutterCircleHeight - 2 * Constants.trackerHorizontalMargin
-        return Double(scaledPosition / width) * (max - min) + min
+        guard width.isFinite, width > 0,
+              min.isFinite, max.isFinite, max >= min else { return min.isFinite ? min : 0 }
+        let progress = Swift.min(Swift.max(scaledPosition / width, 0), 1)
+        return Double(progress) * (max - min) + min
     }
 
     func value(forXPosition xPosition: CGFloat,
                in values: [Double]) -> Double {
+        let values = values.filter(\.isFinite)
+        guard values.count >= 2 else { return values.first ?? 0 }
         let width = bounds.width - Constants.trackerOutterCircleHeight - 2 * Constants.trackerHorizontalMargin
-        let progress = xPosition / width
-        let step = (CGFloat(1) / CGFloat((values.count - 1)))
-        let index = Int(floor(progress / step))
-
-        if index == values.count - 1 {
-            return values[index]
-        } else {
-            let min = values[index]
-            let max = values[index + 1]
-            let value = min + (max - min) * ((Double(progress) - Double(index) * Double(step)) / Double(step))
-            return value
-        }
+        guard width.isFinite, width > 0 else { return values[0] }
+        let progress = min(max(xPosition / width, 0), 1)
+        guard progress < 1 else { return values[values.count - 1] }
+        let step = CGFloat(1) / CGFloat(values.count - 1)
+        let rawIndex = floor(progress / step)
+        guard rawIndex.isFinite else { return values[0] }
+        let index = min(max(Int(rawIndex), 0), values.count - 2)
+        let lower = values[index]
+        let upper = values[index + 1]
+        let localProgress = min(max((progress - CGFloat(index) * step) / step, 0), 1)
+        return lower + (upper - lower) * Double(localProgress)
     }
 
     func xPosition(forValue value: Double) -> CGFloat {
@@ -209,30 +213,38 @@ fileprivate extension PTVideoEditorToolsSlider {
                    between min: Double,
                    and max: Double) -> CGFloat {
         let width = bounds.width - Constants.trackerOutterCircleHeight - 2 * Constants.trackerHorizontalMargin
-
-        let xPosition = CGFloat((value - min) / (max - min)) * width + Constants.trackerHorizontalMargin
-        return xPosition
+        guard width.isFinite, width > 0,
+              min.isFinite, max.isFinite, max > min else {
+            return Constants.trackerHorizontalMargin
+        }
+        let safeValue = value.isFinite ? value : min
+        let progress = Swift.min(Swift.max((safeValue - min) / (max - min), 0), 1)
+        return CGFloat(progress) * width + Constants.trackerHorizontalMargin
     }
 
     func xPosition(forValue value: Double,
                    in values: [Double]) -> CGFloat {
+        let values = values.filter(\.isFinite)
+        guard values.count >= 2 else { return Constants.trackerHorizontalMargin }
         let width = bounds.width - Constants.trackerOutterCircleHeight - 2 * Constants.trackerHorizontalMargin
+        guard width.isFinite, width > 0 else { return Constants.trackerHorizontalMargin }
         let segment = width / CGFloat(values.count - 1)
+        guard segment.isFinite, segment > 0 else { return Constants.trackerHorizontalMargin }
+        let safeValue = value.isFinite ? value : values[0]
 
-        if let index = values.firstIndex(of: value) {
-            let xPosition = CGFloat(index) * segment
-            return xPosition
+        if let index = values.firstIndex(of: safeValue) {
+            return Constants.trackerHorizontalMargin + CGFloat(index) * segment
         }
 
-        var index = values.firstIndex(where: { $0 > value })! - 1
-        PTNSLogConsole(index, levelType: PTLogMode,loggerType: .media)
-        let min = CGFloat(values[index])
-        let max = CGFloat(values[index + 1])
-        if index < 0 {
-            index = 0
-        }
-        let xPosition = CGFloat(index) * segment + (max - min) * (max - CGFloat(value))
-        return xPosition
+        let insertion = values.firstIndex(where: { $0 > safeValue }) ?? values.count - 1
+        let index = min(max(insertion - 1, 0), values.count - 2)
+        let lower = values[index]
+        let upper = values[index + 1]
+        let localProgress = upper > lower
+            ? min(max((safeValue - lower) / (upper - lower), 0), 1)
+            : 0
+        return Constants.trackerHorizontalMargin
+            + (CGFloat(index) + CGFloat(localProgress)) * segment
     }
 
     func formattedString(forValue value: Double) -> String {

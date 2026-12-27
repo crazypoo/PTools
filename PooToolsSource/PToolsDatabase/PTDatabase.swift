@@ -439,7 +439,12 @@ public actor PTDatabase {
             throw PTDatabaseError.migrationFailed(0, "Destructive migration requires explicit opt-in")
         }
         let validation = try PTDatabaseMigrationValidator.validate(descriptors, currentVersion: current)
-        let backup = try backupURL.map { try backup(to: $0) }
+        let backupDescriptor: PTDatabaseBackupDescriptor?
+        if let backupURL {
+            backupDescriptor = try self.backup(to: backupURL)
+        } else {
+            backupDescriptor = nil
+        }
         let byVersion = steps.reduce(into: [Int: any PTDatabaseMigrationStep]()) { result, step in
             result[step.toVersion] = step
         }
@@ -465,7 +470,7 @@ public actor PTDatabase {
         }
         return PTDatabaseMigrationResult(appliedVersions: applied,
                                          finalSchemaVersion: try schemaVersion(),
-                                         backup: backup)
+                                         backup: backupDescriptor)
     }
 
     public func validateMigrations(_ migrations: [PTDatabaseMigration]) throws {

@@ -106,6 +106,9 @@ public actor PTTransferQueue: PTTransferService {
     private var continuations: [UUID: AsyncStream<PTTransferEvent>.Continuation] = [:]
     private let resumeStore: PTTransferResumeStoreCoordinator?
     private var progressStartedAt: [PTTransferID: Date] = [:]
+    private let terminalResultCapacity = 256
+    private var terminalResultOrder: [PTTransferID] = []
+    private var waiterCounts: [PTTransferID: Int] = [:]
     private enum Completion: Sendable {
         case succeeded(URL)
         case failed(PTTransferError)
@@ -137,6 +140,7 @@ public actor PTTransferQueue: PTTransferService {
         transactionGenerations[request.id] = generation
         await resumeStore?.begin(generation, for: request.id)
         terminalResults[request.id] = nil
+        terminalResultOrder.removeAll { $0 == request.id }
         requests[request.id] = request
         states[request.id] = .queued
         publish(.stateChanged(request.id, .queued))
@@ -190,6 +194,11 @@ public actor PTTransferQueue: PTTransferService {
         guard let task = tasks[id], let generation = transactionGenerations[id] else {
             throw PTTransferError.destinationUnavailable
         }
+        waiterCounts[id, default: 0] += 1
+        defer {
+            waiterCounts[id] = max(0, (waiterCounts[id] ?? 1) - 1)
+            trimTerminalResults()
+        }
         do {
             let url = try await task.value
             await finish(id: id, generation: generation, completion: .succeeded(url))
@@ -199,9 +208,7 @@ public actor PTTransferQueue: PTTransferService {
             let transferError = error as? PTTransferError ?? .failed(String(describing: error))
             await finish(id: id, generation: generation, completion: .failed(transferError))
         }
-        guard transactionGenerations[id] == generation else {
-            throw PTTransferError.cancelled
-        }
+        guard transactionGenerations[id] == generation else { throw PTTransferError.cancelled }
         guard let terminal = terminalResults[id] else {
             throw PTTransferError.failed("Transfer completed without a terminal result")
         }
@@ -209,13 +216,17 @@ public actor PTTransferQueue: PTTransferService {
     }
 
     public func cancel(_ id: PTTransferID) async {
+        let previousTask = tasks[id]
+        let previousController = downloadControllers[id]
         let generation = UUID()
         transactionGenerations[id] = generation
         await resumeStore?.begin(generation, for: id)
-        downloadControllers[id]?.cancel()
-        tasks[id]?.cancel()
+        guard transactionGenerations[id] == generation else { return }
+        previousController?.cancel()
+        previousTask?.cancel()
+        guard transactionGenerations[id] == generation else { return }
         states[id] = .cancelled
-        terminalResults[id] = .failed(.cancelled)
+        recordTerminal(.failed(.cancelled), for: id)
         if let resumeStore {
             _ = try? await resumeStore.terminal(for: id, owner: generation)
             guard transactionGenerations[id] == generation else { return }
@@ -224,6 +235,7 @@ public actor PTTransferQueue: PTTransferService {
         downloadControllers[id] = nil
         progressStartedAt[id] = nil
         publish(.stateChanged(id, .cancelled))
+        trimTerminalResults()
     }
 
     public func pause(_ id: PTTransferID) async {
@@ -294,6 +306,7 @@ public actor PTTransferQueue: PTTransferService {
         }
         tasks[id] = task
         terminalResults[id] = nil
+        terminalResultOrder.removeAll { $0 == id }
         observe(task: task, id: id, generation: generation)
         states[id] = .running
         publish(.stateChanged(id, .running))
@@ -330,6 +343,7 @@ public actor PTTransferQueue: PTTransferService {
         }
         tasks[id] = task
         terminalResults[id] = nil
+        terminalResultOrder.removeAll { $0 == id }
         observe(task: task, id: id, generation: generation)
         states[id] = .running
         publish(.stateChanged(id, .running))
@@ -350,6 +364,17 @@ public actor PTTransferQueue: PTTransferService {
                                          state: state,
                                          progress: progress[id] ?? .init(completed: 0, fraction: 0),
                                          canResume: state == .paused)
+    }
+
+    /// Releases retained terminal history once callers no longer need a result.
+    /// Active tasks and waiters are never removed by this API.
+    public func forgetFinished(_ id: PTTransferID) {
+        guard tasks[id] == nil, waiterCounts[id, default: 0] == 0,
+              terminalResults[id] != nil else { return }
+        terminalResults[id] = nil
+        terminalResultOrder.removeAll { $0 == id }
+        progress[id] = nil
+        progressStartedAt[id] = nil
     }
 
     private func observe(task: Task<URL, Error>,
@@ -380,7 +405,7 @@ public actor PTTransferQueue: PTTransferService {
            states[id] == .pausing || states[id] == .paused {
             return
         }
-        terminalResults[id] = completion
+        recordTerminal(completion, for: id)
         switch completion {
         case .succeeded(let url):
             states[id] = .completed(url)
@@ -402,6 +427,30 @@ public actor PTTransferQueue: PTTransferService {
         downloadControllers[id] = nil
         progressStartedAt[id] = nil
         _ = try? await resumeStore?.terminal(for: id, owner: generation)
+        trimTerminalResults()
+    }
+
+    private func recordTerminal(_ completion: Completion, for id: PTTransferID) {
+        terminalResults[id] = completion
+        terminalResultOrder.removeAll { $0 == id }
+        terminalResultOrder.append(id)
+    }
+
+    private func trimTerminalResults() {
+        guard terminalResultOrder.count > terminalResultCapacity else { return }
+        var retained: [PTTransferID] = []
+        for id in terminalResultOrder {
+            // A live waiter owns its terminal result. It may temporarily take
+            // the count above the normal cap, but completed results without a
+            // waiter are evicted oldest-first and cannot grow unbounded.
+            if waiterCounts[id, default: 0] == 0,
+               retained.count >= terminalResultCapacity {
+                terminalResults[id] = nil
+                continue
+            }
+            retained.append(id)
+        }
+        terminalResultOrder = retained
     }
 
     private func updateProgress(id: PTTransferID,

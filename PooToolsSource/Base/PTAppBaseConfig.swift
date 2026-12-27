@@ -154,6 +154,10 @@ public class PTAppBaseConfig: NSObject {
     @nonobjc public var tabBarVisualStyle: PTVisualStyle = .automatic
     @nonobjc public var tabBarAdaptiveConfiguration = PTTabBarAdaptiveConfiguration()
     @nonobjc public var tabBarSelectionAnimationConfiguration = PTTabBarSelectionAnimationConfiguration()
+    // English: Global V7 presentation default; each PTTabBarAppearance captures it by value.
+    // Español: Valor predeterminado global de presentación V7; cada PTTabBarAppearance lo captura por valor.
+    // 中文：V7 全局展示默认值；每个 PTTabBarAppearance 都按值捕获。
+    @nonobjc public var tabBarPresentationConfiguration = PTTabBarPresentationConfiguration.standard
     public var tabSelectedMetailColor:UIColor = .lightGray
     // English: Overrides the selected surface style; nil keeps the legacy TabBar visual style inheritance.
     // Español: Sobrescribe el estilo de la superficie seleccionada; nil conserva la herencia visual heredada del TabBar.

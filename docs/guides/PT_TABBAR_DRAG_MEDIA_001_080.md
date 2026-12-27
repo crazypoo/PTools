@@ -78,3 +78,42 @@ let item = PTTabBarItemConfig(
 5. 验证普通图片、远程图片、Lottie、异步加载切换和 Reduce Motion；确认业务回调只在最终提交时执行。
 6. 在 60/120Hz 设备观察拖动流畅度、CPU/内存和长期重复拖动后的 Layer/View 数量。
 
+## PT601-V7 presentation/physics boundary
+
+The V7 presentation mode is independent from the drag physics preset. Existing
+hosts can keep Water or Viscous while opting into one of the ten presentation
+styles, and `standard` remains the no-migration default:
+
+```swift
+var motion = PTTabBarSelectionAnimationConfiguration.water
+motion.allowsInteractiveDragging = true
+
+let presentation = PTTabBarPresentationConfiguration(
+    mode: .inkDrop,
+    isEnabled: true,
+    allowsInteractivePreview: true
+)
+let layout = PTTabBarLayoutAppearance(
+    tabSelectedMetail: true,
+    selectionAnimationConfiguration: motion
+)
+let appearance = PTTabBarAppearance(
+    selectedColor: .systemBlue,
+    presentationConfiguration: presentation,
+    layout: layout
+)
+bar.applyAppearance(appearance)
+```
+
+`Water` emphasizes a quick deforming droplet and fusion; `Viscous` keeps a
+slower, thicker trailing response with stronger resistance. Neither preset is
+silently replaced by `InkDrop`; the presentation renderer consumes the shared
+selection snapshot while the existing motion owner continues to own drag
+physics, callbacks and committed selection.
+
+When space is insufficient or the host is a vertical rail, inspect
+`bar.effectivePresentationStyle.reason`. The requested mode remains stored and
+can be restored when the host returns to a supported horizontal layout. The
+Gallery demo in `ui.tabbar-presentation-gallery` exposes these controls with
+offline symbols and real child view controllers.
+

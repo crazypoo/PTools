@@ -251,15 +251,18 @@ public struct PTHTTPFileBody: Sendable, Equatable {
     public let contentType: String
     public let etag: String?
     public let modificationDate: Date?
+    public let fileIdentifier: UInt64?
 
     public init(url: URL, offset: UInt64 = 0, length: UInt64, contentType: String = "application/octet-stream",
-                etag: String? = nil, modificationDate: Date? = nil) {
+                etag: String? = nil, modificationDate: Date? = nil,
+                fileIdentifier: UInt64? = nil) {
         self.url = url
         self.offset = offset
         self.length = length
         self.contentType = contentType
         self.etag = etag
         self.modificationDate = modificationDate
+        self.fileIdentifier = fileIdentifier
     }
 }
 

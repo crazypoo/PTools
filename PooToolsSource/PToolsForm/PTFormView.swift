@@ -35,6 +35,12 @@ public final class PTFormView: UIView {
     private var refreshTask: Task<Void, Never>?
     private var refreshTicket: UInt64 = 0
     private var pendingFieldIDs: Set<PTFormFieldID> = []
+    // The UI renders one immutable form snapshot at a time.  Validation issues
+    // from a different engine revision are kept out of that snapshot even if a
+    // previous async validation finishes after a field mutation.
+    private var validationPresentationRevision: UInt64?
+    private var renderedSnapshotRevision: UInt64 = 0
+    private var renderedValidationIssues: [PTFormFieldID: String] = [:]
 
     public init(form: PTFormEngine,
                 configuration: PTFormConfiguration = .grouped,
@@ -130,7 +136,7 @@ public final class PTFormView: UIView {
                            sectionID: section.identifier,
                            renderer: self.rendererRegistry.renderer(for: field.rendererIdentifier,
                                                                      kind: field.kind),
-                           issue: self.validationIssues[box.field.id],
+                           issue: self.renderedValidationIssues[box.field.id],
                            themeAdapter: self.formTheme,
                            environment: self.formEnvironment(),
                            keyboardCoordinator: self.keyboardCoordinator,
@@ -158,12 +164,17 @@ public final class PTFormView: UIView {
         let ticket = refreshTicket
         let snapshot = await form.makeSnapshot()
         guard ticket == refreshTicket else { return }
+        let snapshotIssues = validationPresentationRevision == snapshot.revision
+            ? validationIssues
+            : [:]
+        renderedSnapshotRevision = snapshot.revision
+        renderedValidationIssues = snapshotIssues
         latestLocations = collectionAdapter.locations(for: snapshot)
         cachedFields = Dictionary(uniqueKeysWithValues: snapshot.fields.map { ($0.id, $0) })
         let sections = collectionAdapter.makeSections(from: snapshot,
                                                        configuration: configuration,
                                                        themeAdapter: formTheme,
-                                                       validationIssues: validationIssues)
+                                                       validationIssues: snapshotIssues)
         listView.showCollectionDetail(collectionData: sections, animated: false)
     }
 
@@ -235,11 +246,20 @@ public final class PTFormView: UIView {
                 }
                 let committed = try await onValueChangeRequest?(id, value) ?? value
                 try await form.setValue(committed, for: id)
+                validationIssues.removeAll(keepingCapacity: true)
+                validationPresentationRevision = nil
                 onEvent?(.valueChanged(id, committed))
                 if configuration.validationPolicy.trigger == .onChange {
+                    let validationStartRevision = await form.revision
                     let result = await form.validateField(id)
-                    applyValidation(result, for: id)
-                    onEvent?(.validationChanged(id))
+                    let validationRevision = await form.revision
+                    if result.isStale || validationStartRevision != validationRevision {
+                        validationIssues[id] = nil
+                        validationPresentationRevision = nil
+                    } else {
+                        applyValidation(result, for: id, revision: validationRevision)
+                        onEvent?(.validationChanged(id))
+                    }
                 } else {
                     validationIssues[id] = nil
                 }
@@ -256,7 +276,17 @@ public final class PTFormView: UIView {
     }
 
     public func validate() async -> PTFormValidationResult {
+        let validationStartRevision = await form.revision
         let result = await form.validateAll()
+        let validationRevision = await form.revision
+        guard !result.isStale,
+              validationStartRevision == validationRevision else {
+            validationIssues.removeAll(keepingCapacity: true)
+            validationPresentationRevision = nil
+            await refresh()
+            return .invalidated
+        }
+        validationPresentationRevision = validationRevision
         validationIssues = Dictionary(result.issues.map { ($0.fieldID, $0.message) }, uniquingKeysWith: { _, last in last })
         if let issue = result.issues.first {
             PTFormAccessibilityAdapter.announceValidationFailure(issue)
@@ -356,7 +386,15 @@ public final class PTFormView: UIView {
                           layoutDirection: effectiveUserInterfaceLayoutDirection == .rightToLeft ? .rightToLeft : .leftToRight)
     }
 
-    private func applyValidation(_ result: PTFormValidationResult, for id: PTFormFieldID) {
+    private func applyValidation(_ result: PTFormValidationResult,
+                                 for id: PTFormFieldID,
+                                 revision: UInt64) {
+        guard !result.isStale else {
+            validationIssues[id] = nil
+            validationPresentationRevision = nil
+            return
+        }
+        validationPresentationRevision = revision
         validationIssues[id] = result.issues.first?.message
         if let issue = result.issues.first, announcedIssueIDs.insert(id).inserted {
             PTFormAccessibilityAdapter.announceValidationFailure(issue)

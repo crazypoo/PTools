@@ -435,6 +435,7 @@ private extension PTHTTPResponse {
 
 private enum PTHTTPResponseWriteError: Error {
     case fileShortRead
+    case fileChanged
     case invalidHeader
 }
 
@@ -710,6 +711,18 @@ private actor PTHTTPConnection {
         let attributes = try FileManager.default.attributesOfItem(atPath: file.url.path)
         guard let number = attributes[.size] as? NSNumber else { throw PTHTTPResponseWriteError.fileShortRead }
         let actualLength = number.uint64Value
+        if let expectedIdentifier = file.fileIdentifier {
+            guard let actualIdentifier = (attributes[.systemFileNumber] as? NSNumber)?.uint64Value,
+                  actualIdentifier == expectedIdentifier else {
+                throw PTHTTPResponseWriteError.fileChanged
+            }
+        }
+        if let expectedDate = file.modificationDate {
+            guard let actualDate = attributes[.modificationDate] as? Date,
+                  actualDate == expectedDate else {
+                throw PTHTTPResponseWriteError.fileChanged
+            }
+        }
         guard file.offset <= actualLength,
               file.length <= actualLength - file.offset else {
             throw PTHTTPResponseWriteError.fileShortRead
@@ -910,6 +923,7 @@ public struct PTHTTPStaticFileHandler: Sendable {
               let size = (attributes[.size] as? NSNumber)?.uint64Value else { return .error(.notFound) }
         if symlinkPolicy == .deny, resolved.path != target.standardizedFileURL.path { return .error(.forbidden) }
         let date = attributes[.modificationDate] as? Date
+        let fileIdentifier = (attributes[.systemFileNumber] as? NSNumber)?.uint64Value
         let etag = "W/\"\(size)-\(Int(date?.timeIntervalSince1970 ?? 0))\""
         if request.headers.firstValue(for: "If-None-Match")?.split(separator: ",").map(String.init).contains(etag) == true {
             return PTHTTPResponse(status: .notModified, headers: PTHTTPHeaders(["ETag": etag]))
@@ -931,10 +945,13 @@ public struct PTHTTPStaticFileHandler: Sendable {
             headers = headers.setting("bytes \(range.offset)-\(range.offset + range.length - 1)/\(size)", for: "Content-Range")
             return PTHTTPResponse(status: .partialContent, headers: headers,
                                   body: .file(PTHTTPFileBody(url: resolved, offset: range.offset, length: range.length,
-                                                             contentType: contentType, etag: etag, modificationDate: date)))
+                                                             contentType: contentType, etag: etag, modificationDate: date,
+                                                             fileIdentifier: fileIdentifier)))
         }
         return PTHTTPResponse(headers: headers, body: .file(PTHTTPFileBody(url: resolved, length: size,
-                                                                            contentType: contentType, etag: etag, modificationDate: date)))
+                                                                            contentType: contentType, etag: etag,
+                                                                            modificationDate: date,
+                                                                            fileIdentifier: fileIdentifier)))
     }
 
     private func isInsideRoot(_ url: URL) -> Bool {

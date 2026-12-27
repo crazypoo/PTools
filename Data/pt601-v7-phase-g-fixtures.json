@@ -1,0 +1,100 @@
+{
+  "schema": "PT601-V7-Phase-G-Fixture/1",
+  "plan": "PT601-V7-057..066",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-057",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "standardTraceKeepsSinglePresentationGeneration",
+      "negative": "The default configuration remains standard and the new presentation owner does not add a selection callback path.",
+      "owner": "PTTabBarView presentation baseline owner"
+    },
+    {
+      "id": "PT601-V7-058",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/DarkMode/PTThemeProvider.swift"],
+      "behaviorTest": "presentationConfigurationRoundTripAndFallback",
+      "negative": "Unknown mode values fall back to standard; finite/clamp sanitization prevents NaN, infinity and sub-minimum hit targets.",
+      "owner": "Typed V7 presentation value boundary"
+    },
+    {
+      "id": "PT601-V7-059",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTAppBaseConfig.swift", "PooToolsSource/DarkMode/PTThemeProvider.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "appearanceSnapshotAndLocalOverridePreserveItemIdentity",
+      "negative": "Applying a new appearance changes the captured renderer input without rebuilding item/media/badge instances; local override wins over global defaults.",
+      "owner": "MainActor appearance snapshot and host injection"
+    },
+    {
+      "id": "PT601-V7-060",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "stableIDLayoutSeparatesPresentationAndHitFrames",
+      "negative": "Geometry uses finite rectangles, stable IDs, a deterministic centered order and a minimum 44pt hit height; logical order is not rewritten.",
+      "owner": "Pure TabBar slot layout snapshot"
+    },
+    {
+      "id": "PT601-V7-061",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarDynamicLifecycle.swift"],
+      "behaviorTest": "presentationLifecycleRejectsStaleGeneration",
+      "negative": "Install/update/cancel/uninstall advance one generation owner; stale tokens cannot update a detached or replaced renderer.",
+      "owner": "PTTabBarPresentationLifecycle"
+    },
+    {
+      "id": "PT601-V7-062",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarSelectionCoordinator.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "selectionTransactionRefreshesVisualSnapshotAfterCommit",
+      "negative": "The presentation layer reads committed/preview state and routes protruding hits to the original UIControl; it does not call select or create a second selection owner.",
+      "owner": "Selection coordinator and visual snapshot hand-off"
+    },
+    {
+      "id": "PT601-V7-063",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTAdaptiveBarPresentationPolicy.swift"],
+      "behaviorTest": "requestedStyleReportsEffectiveFallbackReason",
+      "negative": "Rail, native, minimized, overflow and insufficient-width hosts fall back to standard while retaining requested style for restoration and diagnostics.",
+      "owner": "Effective presentation style resolver"
+    },
+    {
+      "id": "PT601-V7-064",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "iconTitlePolicyMutatesExistingViews",
+      "negative": "Icon/title visibility policy changes existing labels and stack policy without reconstructing media, Lottie or network-backed content.",
+      "owner": "PTTabBarItemView shared icon/title policy"
+    },
+    {
+      "id": "PT601-V7-065",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "decorativePresentationHitRoutesToOriginalControl",
+      "negative": "Decorative presentation surfaces are not interactive; only the approved hit extension is routed to the real tab item and never to a transparent blocker.",
+      "owner": "Presentation hit map and z-order boundary"
+    },
+    {
+      "id": "PT601-V7-066",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "injectedInteractionClockClampsDeltaAndProgress",
+      "negative": "Clock input is injected and clamped; the value core never sleeps, starts a timer or ticks while idle.",
+      "owner": "PTTabBarInteractionClock and pure geometry boundary"
+    }
+  ]
+}

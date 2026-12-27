@@ -12,4 +12,11 @@ func tabBarPublicAPISmoke() {
     bar.select(0)
     let config = PTTabBarDynamicConfiguration()
     _ = config.overflowPolicy
+    for mode in PTTabBarPresentationMode.allCases {
+        let presentation = PTTabBarPresentationConfiguration(mode: mode,
+                                                              isEnabled: mode != .standard)
+        bar.presentationConfiguration = presentation
+        let encoded = try? JSONEncoder().encode(presentation)
+        _ = encoded.flatMap { try? JSONDecoder().decode(PTTabBarPresentationConfiguration.self, from: $0) }
+    }
 }

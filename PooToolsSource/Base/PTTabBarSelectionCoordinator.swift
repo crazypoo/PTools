@@ -1681,6 +1681,7 @@ extension PTTabBarView {
         // A genuinely different UIKit selection can supersede a callback
         // synchronously. Only passive layout is blocked by the pending gate.
         updateSelectionMaskFrame(to: index, animated: false, allowsPendingTransition: true)
+        refreshPresentationSnapshot()
     }
     
 
@@ -1712,6 +1713,7 @@ extension PTTabBarView {
             didSelectIndex?(index)
             guard isCurrentRequest() else { return }
             didSelectInsideIndex?(index)
+            refreshPresentationSnapshot()
             if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
             return
         }
@@ -1752,6 +1754,7 @@ extension PTTabBarView {
         didSelectIndex?(index)
         guard isCurrentRequest() else { return }
         didSelectInsideIndex?(index)
+        refreshPresentationSnapshot()
         if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
     }
     

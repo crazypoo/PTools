@@ -47,7 +47,15 @@ open class PTScrollingPageControl: PTBasePageControl {
         }
     }
     
-    fileprivate var ringDiameter: CGFloat { ringRadius * 2 }
+    fileprivate var ringDiameter: CGFloat {
+        let diameter = ringRadius * 2
+        return diameter.isFinite ? min(max(0, diameter), 1_000_000) : 0
+    }
+
+    private var safeIndicatorDiameter: CGFloat {
+        let diameter = indicatorDiameter
+        return diameter.isFinite ? min(max(0, diameter), 1_000_000) : 0
+    }
     
     fileprivate var inactiveLayersContainer: CALayer = {
         let layer = CALayer()
@@ -106,7 +114,8 @@ open class PTScrollingPageControl: PTBasePageControl {
     }
     
     override open func updateNumberOfPages(_ count: Int) {
-        guard count != inactiveLayersContainer.sublayers?.count else { return }
+        let safeCount = min(max(0, count), Self.maximumRenderablePageCount)
+        guard safeCount != inactiveLayersContainer.sublayers?.count else { return }
         
         inactiveLayersContainer.sublayers?.forEach { $0.removeFromSuperlayer() }
         activeLayersContainer.sublayers?.forEach { $0.removeFromSuperlayer() }
@@ -114,7 +123,7 @@ open class PTScrollingPageControl: PTBasePageControl {
         var inactivePageIndicatorLayers = [CALayer]()
         var activePageIndicatorLayers = [CALayer]()
         
-        for _ in 0..<count {
+        for _ in 0..<safeCount {
             let inactiveLayer = CALayer()
             inactiveLayer.backgroundColor = inactiveTint.cgColor
             inactiveLayersContainer.addSublayer(inactiveLayer)
@@ -152,12 +161,22 @@ open class PTScrollingPageControl: PTBasePageControl {
     // MARK: - Layout (核心滚动逻辑)
     
     fileprivate func maskPath(_ size: CGSize, progress: CGFloat, inverted: Bool) -> CGPath {
-        let offsetFromCenter = progress * (indicatorDiameter + indicatorPadding) - (ringRadius - indicatorRadius)
-        let circleRect = CGRect(x: offsetFromCenter, y: 0, width: size.height, height: size.height)
-        let circlePath = UIBezierPath(roundedRect: circleRect, cornerRadius: size.height/2)
+        let safeHeight = size.height.isFinite ? max(0, size.height) : 0
+        let safeWidth = size.width.isFinite ? max(0, size.width) : 0
+        guard safeHeight > 0, safeWidth.isFinite else { return UIBezierPath().cgPath }
+        let safeProgress = progress.isFinite
+            ? max(0, min(progress, CGFloat(max(0, pageCount - 1))))
+            : 0
+        let step = safeIndicatorDiameter + indicatorPadding
+        guard step.isFinite else { return UIBezierPath().cgPath }
+        let offset = safeProgress * step
+        guard offset.isFinite else { return UIBezierPath().cgPath }
+        let offsetFromCenter = offset - (ringRadius - indicatorRadius)
+        let circleRect = CGRect(x: offsetFromCenter, y: 0, width: safeHeight, height: safeHeight)
+        let circlePath = UIBezierPath(roundedRect: circleRect, cornerRadius: safeHeight / 2)
         
         if inverted {
-            let path = UIBezierPath(rect: CGRect(origin: CGPoint.zero, size: size))
+            let path = UIBezierPath(rect: CGRect(x: 0, y: 0, width: safeWidth, height: safeHeight))
             path.append(circlePath)
             return path.cgPath
         } else {
@@ -166,13 +185,22 @@ open class PTScrollingPageControl: PTBasePageControl {
     }
     
     fileprivate func layoutFor(_ progress: CGFloat) {
-        guard pageCount > 0 else { return }
+        guard pageCount > 0,
+              bounds.width.isFinite,
+              bounds.height.isFinite else { return }
         
-        let offsetFromCenter = progress * (indicatorDiameter + indicatorPadding)
+        let safeProgress = progress.isFinite
+            ? max(0, min(progress, CGFloat(pageCount - 1)))
+            : 0
+        let step = safeIndicatorDiameter + indicatorPadding
+        guard step.isFinite else { return }
+        let offsetFromCenter = safeProgress * step
+        guard offsetFromCenter.isFinite else { return }
         
         // 动态计算传送带需要偏移的 X 距离
-        let xOffset = bounds.size.width/2 - indicatorRadius - offsetFromCenter
+        let xOffset = bounds.size.width / 2 - indicatorRadius - offsetFromCenter
         let yOffset = max(0, (bounds.size.height - ringDiameter) / 2)
+        guard xOffset.isFinite, yOffset.isFinite else { return }
         
         inactiveLayersContainer.frame.origin = CGPoint(x: xOffset, y: yOffset)
         activeLayersContainer.frame.origin = CGPoint(x: xOffset, y: yOffset)
@@ -183,22 +211,28 @@ open class PTScrollingPageControl: PTBasePageControl {
     
     fileprivate func centerRingLayer() {
         ringLayer.cornerRadius = ringRadius
-        let frame = CGRect(x: (bounds.width - ringDiameter)/2,
-                           y: (bounds.height - ringDiameter)/2,
+        guard bounds.width.isFinite, bounds.height.isFinite else { return }
+        let frame = CGRect(x: (bounds.width - ringDiameter) / 2,
+                           y: (bounds.height - ringDiameter) / 2,
                            width: ringDiameter,
                            height: ringDiameter)
+        guard frame.origin.x.isFinite, frame.origin.y.isFinite else { return }
         ringLayer.frame = frame
     }
     
     fileprivate func layoutPageIndicators(_ layers: [CALayer], container: CALayer) {
-        var layerFrame = CGRect(x: 0, y: (ringDiameter - indicatorDiameter)/2, width: indicatorDiameter, height: indicatorDiameter)
+        let diameter = safeIndicatorDiameter
+        let padding = indicatorPadding.isFinite ? max(0, indicatorPadding) : 0
+        guard diameter.isFinite, padding.isFinite else { return }
+        var layerFrame = CGRect(x: 0, y: (ringDiameter - diameter) / 2, width: diameter, height: diameter)
         
         layers.forEach { layer in
             layer.cornerRadius = indicatorRadius
             layer.frame = layerFrame
-            layerFrame.origin.x += indicatorDiameter + indicatorPadding
+            layerFrame.origin.x += diameter + padding
         }
-        layerFrame.origin.x -= indicatorPadding
+        layerFrame.origin.x -= padding
+        guard layerFrame.origin.x.isFinite else { return }
         
         container.bounds = CGRect(x: 0, y: 0, width: layerFrame.origin.x, height: ringDiameter)
     }
@@ -209,7 +243,10 @@ open class PTScrollingPageControl: PTBasePageControl {
     
     override open func sizeThatFits(_ size: CGSize) -> CGSize {
         let count = max(0, pageCount)
-        let width = CGFloat(count) * indicatorDiameter + CGFloat(max(0, count - 1)) * indicatorPadding
+        let diameter = safeIndicatorDiameter
+        let padding = indicatorPadding.isFinite ? max(0, indicatorPadding) : 0
+        let width = CGFloat(count) * diameter + CGFloat(max(0, count - 1)) * padding
+        guard width.isFinite else { return CGSize(width: 0, height: ringDiameter) }
         return CGSize(width: width,
                       height: ringDiameter)
     }
@@ -224,8 +261,12 @@ open class PTScrollingPageControl: PTBasePageControl {
         // 针对带滚动的特殊组件，使用原生函数将触控坐标转换到滚动容器内部
         let pointInContainer = self.layer.convert(location, to: inactiveLayersContainer)
         
-        let unitWidth = indicatorDiameter + indicatorPadding
-        var targetPage = Int(round(pointInContainer.x / unitWidth))
+        let unitWidth = safeIndicatorDiameter + indicatorPadding
+        guard pointInContainer.x.isFinite,
+              unitWidth.isFinite,
+              unitWidth > 0,
+              let target = Self.safeRoundedPage(pointInContainer.x / unitWidth) else { return }
+        var targetPage = target
         targetPage = max(0, min(targetPage, pageCount - 1))
         
         if targetPage != currentPage {

@@ -1,0 +1,24 @@
+{
+  "schema": "PT601-V7-Phase-F-Manifest-Policy/1",
+  "generator": "Scripts/CI/capture_pt601_v7_manifest.py",
+  "requiredCommand": "swift package dump-package",
+  "captureStatus": "MUST_RECAPTURE_ON_CANDIDATE_SHA",
+  "historicalSnapshot": "report/spm/onepass/manifest.json",
+  "historicalProvenance": "report/spm/onepass/manifest.provenance.json",
+  "historicalSnapshotIsReleaseEvidence": false,
+  "freshCaptureOutputs": [
+    "report/pt601-v7/manifest.json",
+    "report/pt601-v7/manifest.provenance.json"
+  ],
+  "checks": [
+    "products",
+    "targets",
+    "target dependencies",
+    "resource bundles",
+    "platform declarations",
+    "test targets",
+    "direct import ownership",
+    "SnapKit/PhoneNumberKit/IQKeyboardManager policy"
+  ],
+  "externalEvidence": "PENDING_JAX"
+}

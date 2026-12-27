@@ -449,6 +449,13 @@ public class PTSearchBar: UISearchBar {
         }
         previousSearchText = text
         textChangeHandler?(text)
+        // During IME composition UIKit emits editingChanged while marked text
+        // is still provisional.  Cancel the old request but wait for the
+        // committed text event before starting a new search.
+        if textField.markedTextRange != nil {
+            cancelScheduledSearch()
+            return
+        }
         scheduleSearch(for: text)
     }
 
@@ -473,6 +480,7 @@ public class PTSearchBar: UISearchBar {
     // 中文：按需通过同一套事件路径更新程序设置的文本。
     public func setSearchText(_ text: String?, notify: Bool = true) {
         guard let textField = safeSearchTextField else { return }
+        cancelScheduledSearch()
         textField.text = text
         previousSearchText = text ?? ""
         if notify {
@@ -492,10 +500,7 @@ public class PTSearchBar: UISearchBar {
     // Español: Cancela el debounce pendiente o el controlador activo sin modificar el delegate del cliente.
     // 中文：取消待执行的防抖或正在运行的处理器，不干扰调用方 delegate。
     public func cancelSearch() {
-        searchGeneration &+= 1
-        searchTask?.cancel()
-        searchTask = nil
-        isSearching = false
+        cancelScheduledSearch()
     }
 
     // English: Clear the native field and emit the same editing event as a user action.
@@ -530,12 +535,16 @@ public class PTSearchBar: UISearchBar {
 
         isSearching = false
         guard let handler = searchHandler, !query.isEmpty else { return }
-        let delay = min(max(0, searchDebounceInterval), TimeInterval(UInt64.max) / 1_000_000_000)
+        guard let delay = PTTimeSchedulerDuration.clamped(searchDebounceInterval,
+                                                          minimum: 0,
+                                                          maximum: 24 * 60 * 60),
+              let nanoseconds = PTTimeSchedulerDuration.nanoseconds(for: delay) else {
+            return
+        }
 
         searchTask = Task { @MainActor [weak self] in
 
             do {
-                let nanoseconds = UInt64((delay * 1_000_000_000).rounded(.down))
                 try await Task.sleep(nanoseconds: nanoseconds)
             } catch {
                 return
@@ -547,6 +556,16 @@ public class PTSearchBar: UISearchBar {
             guard !Task.isCancelled, self.searchGeneration == generation else { return }
             self.isSearching = false
         }
+    }
+
+    // English: One cancellation path keeps clear, IME composition and programmatic text changes
+    // from allowing an old generation to publish a result.
+    // 中文：统一取消入口，避免清空、IME 组字和程序设置文本时旧世代继续发布结果。
+    private func cancelScheduledSearch() {
+        searchGeneration &+= 1
+        searchTask?.cancel()
+        searchTask = nil
+        isSearching = false
     }
     
     private func updateLoadingAccessibility() {

@@ -1,0 +1,98 @@
+{
+  "schema": "PT601-V7-Phase-B-Fixture/1",
+  "plan": "PT601-V7-013..023",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-013",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAuth/PTAuth.swift", "PooToolsSource/PToolsAuthCore/PTAuthCore.swift"],
+      "negative": "Credential persistence is serialized by FIFO tickets and epoch-fenced so a late sign-in, refresh, or sign-out cannot publish stale state.",
+      "owner": "PTAuthCredentialStoreCoordinator"
+    },
+    {
+      "id": "PT601-V7-014",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAuth/PTAuth.swift", "PooToolsSource/PToolsAuthCore/PTAuthCore.swift"],
+      "negative": "Persisted credentials carry optional user identity and revision metadata; restore rejects a record scoped to a different account.",
+      "owner": "PTAuthService session generation and restore"
+    },
+    {
+      "id": "PT601-V7-015",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStorage/PTStorage.swift"],
+      "negative": "A storage mutation reserves and waits for its same-key turn before backend mutation and publishes only after the durable write succeeds.",
+      "owner": "PTStorage mutation ticket ordering"
+    },
+    {
+      "id": "PT601-V7-016",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsStorage/PTStorage.swift", "PooToolsSource/PToolsStorageCore/PTStorageCore.swift"],
+      "negative": "Cancelled waiters are removed and their tickets are skipped; a second live instance of the same namespace is rejected instead of sharing unsafely.",
+      "owner": "PTStorage namespace gate and cancellable waiters"
+    },
+    {
+      "id": "PT601-V7-017",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransfer/PTTransfer.swift"],
+      "negative": "Cancel fences the generation before awaiting resume-store work and never cancels or clears a newer enqueue for the same transfer ID.",
+      "owner": "PTTransferQueue cancellation generation"
+    },
+    {
+      "id": "PT601-V7-018",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransferCore/PTTransferCore.swift", "PooToolsSource/PToolsTransfer/PTTransferResumeStore.swift"],
+      "negative": "PTTransferResumeStore requires an implementation-provided atomic compare-and-swap; the native file store performs the comparison and replacement inside one actor boundary.",
+      "owner": "PTTransferResumeStore CAS contract"
+    },
+    {
+      "id": "PT601-V7-019",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsTransfer/PTTransfer.swift"],
+      "negative": "Terminal results are retained in a bounded oldest-first history, live waiters are protected, and callers can explicitly forget finished results.",
+      "owner": "PTTransferQueue terminal retention"
+    },
+    {
+      "id": "PT601-V7-020",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/iCloud/PTiCloudFileManager.swift"],
+      "negative": "Database backup stages and size-checks a snapshot before atomic replacement; the async snapshot callback lets the database owner provide consistent bytes.",
+      "owner": "PTiCloudFileManager backup"
+    },
+    {
+      "id": "PT601-V7-021",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/iCloud/PTiCloudFileManager.swift"],
+      "negative": "Restore downloads/checks the cloud item, validates staged bytes, and atomically replaces local data without deleting the previous local database first.",
+      "owner": "PTiCloudFileManager restore"
+    },
+    {
+      "id": "PT601-V7-022",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/iCloud/PTiCloudFileManager.swift", "PooToolsSource/iCloud/PTiCloudKeychainService.swift", "PooToolsSource/PToolsSecurityCore/PTKeychainService.swift", "PooToolsSource/PToolsSecurityCore/PTKeychainError.swift", "Package.swift"],
+      "negative": "iCloud Keychain delegates to the SecurityCore-owned PTKeychainService and filters synchronizable deletion; no second Security query implementation remains in the iCloud adapter.",
+      "owner": "SecurityCore canonical Keychain boundary"
+    },
+    {
+      "id": "PT601-V7-023",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsConfiguration/PTConfiguration.swift"],
+      "negative": "Configuration versions require a complete anchored SemVer-compatible match, reject leading-zero/overflow components, and compare prerelease identifiers with numeric precedence.",
+      "owner": "PTConfigurationVersion parser"
+    }
+  ]
+}

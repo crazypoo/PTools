@@ -1,0 +1,100 @@
+{
+  "schema": "PT601-V7-Phase-K-Fixture/1",
+  "plan": "PT601-V7-097..106",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-097",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooTools/PTDemoCatalog.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "tabBarPresentationGalleryUsesRealControllersAndAllModes",
+      "negative": "The gallery is a real PTTabBarView host with offline symbols and child controllers; it does not replay a video or alter the existing Insets demo.",
+      "owner": "Demo Gallery host"
+    },
+    {
+      "id": "PT601-V7-098",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "allModesKeepCommittedSelectionAndControllerCount",
+      "negative": "The parameterized selection contract keeps committed index and visual selection aligned, preserves veto behavior and does not weaken the existing repeat callback path.",
+      "owner": "All-mode selection regression"
+    },
+    {
+      "id": "PT601-V7-099",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift", "PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "twoPresentationLifecyclesRejectCrossInstanceAndStaleTokens",
+      "negative": "Two lifecycle owners are exercised independently for 100 interaction cycles; stale tokens are rejected and no shared singleton or cross-instance state is introduced.",
+      "owner": "Renderer multi-instance lifecycle"
+    },
+    {
+      "id": "PT601-V7-100",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "fixedProgressTraceIsDeterministicForAllModes",
+      "negative": "Fixed progress samples are value/geometry contracts only; no raw-pixel or video comparison is claimed, and the visual comparison remains PENDING_JAX.",
+      "owner": "Fixed-frame replay trace"
+    },
+    {
+      "id": "PT601-V7-101",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift", "PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "accessibilityAndRTLValueContractsRemainLogical",
+      "negative": "Logical stable IDs and 44pt hit targets are checked without claiming VoiceOver, RTL, Dynamic Type or device visual execution.",
+      "owner": "Accessibility and RTL matrix"
+    },
+    {
+      "id": "PT601-V7-102",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/test_tabbar_dynamic.sh", "Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift"],
+      "behaviorTest": "fixedProgressTraceIsDeterministicForAllModes",
+      "negative": "The measurement specification separates frame interval, active link, layer count and 100-switch device measurements; no local static test is reported as a performance result.",
+      "owner": "Performance and motion measurement hand-off"
+    },
+    {
+      "id": "PT601-V7-103",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Package.swift", "Tests/SPMConsumerFixtures/TabBarPublicAPISmoke.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "tabBarPublicAPISmokeCoversAllPresentationModes",
+      "negative": "The smoke fixture imports the canonical ptools product, uses all 11 modes and Codable/init/apply paths, and does not add a new SwiftPM product or dependency edge.",
+      "owner": "SwiftPM owner and consumer smoke"
+    },
+    {
+      "id": "PT601-V7-104",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["docs/guides/PT_TABBAR_ADAPTIVE_001_100.md", "docs/guides/PT_TABBAR_DRAG_MEDIA_001_080.md"],
+      "behaviorTest": "v7GuidesContainCompilableModeMatrixAndPhysicsBoundary",
+      "negative": "Guides document all ten opt-in modes, precedence, effective fallback, standard no-migration behavior and the Water/Viscous distinction without reviving retired APIs.",
+      "owner": "External usage and migration guide"
+    },
+    {
+      "id": "PT601-V7-105",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/test_tabbar_dynamic.sh", "Scripts/CI/validate_pt601_v7_contract.py", "Data/pt601-v7-phase-k-fixtures.json"],
+      "behaviorTest": "kPhaseFixtureAndDynamicRunnerHaveExplicitEvidenceStates",
+      "negative": "The ledger distinguishes CODE_DONE/static checks from TEST_PASS, BLOCKED_ENV and PENDING_JAX; it never treats source markers or minimum counts as runtime evidence.",
+      "owner": "Task ledger and reproducible report"
+    },
+    {
+      "id": "PT601-V7-106",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_release_gate.py", "Data/pt601-v7-release-governance.json", "Scripts/CI/validate_pt601_v7_contract.py"],
+      "behaviorTest": "singleReleaseGateKeepsExternalEvidencePending",
+      "negative": "The single gate runs the historical/static contracts and V7 all-phase contract, retains JAX_DECIDES and 6.0.0 immutability, and never creates a tag or fabricates consumer/device evidence.",
+      "owner": "Final 6.0.1 release gate"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "PT601-V7-Phase-J-Fixture/1",
+  "plan": "PT601-V7-094..096",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-094",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "inkDropGeometryHasBoundedNeckAndCanonicalMerge",
+      "negative": "Ink-drop geometry clamps progress/radii/neck, uses one compound contour and canonicalizes the merged endpoint instead of generating negative or unbounded paths.",
+      "owner": "Ink-drop geometry owner"
+    },
+    {
+      "id": "PT601-V7-095",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "inkDropRendererUsesExistingGenerationAndClearsSource",
+      "negative": "Ink renderer is opt-in, consumes the shared visual snapshot and is removed by the same lifecycle owner; existing Water/Viscous drag code is not replaced.",
+      "owner": "Ink-drop renderer/selection integration"
+    },
+    {
+      "id": "PT601-V7-096",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift", "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "inkDropAndWaterViscousRegressionContracts",
+      "negative": "Pure fixed-progress contracts are registered without deleting existing Water/Viscous tests or claiming a real-device visual comparison.",
+      "owner": "Ink-drop and legacy fluid regression hand-off"
+    }
+  ]
+}

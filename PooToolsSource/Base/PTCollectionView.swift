@@ -39,6 +39,13 @@ public class PTCollectionView: UIView {
     // Español: Expone diagnósticos ligeros de actualización para el laboratorio integrado.
     // 中文：为内置 Refresh Lab 提供轻量级刷新诊断数据。
     public private(set) var snapshotApplyCount = 0
+    // English: Orthogonal layout callbacks capture this revision so an old layout
+    // cannot publish a section index after a Diffable replacement.
+    // 中文：正交布局回调捕获该修订号，旧 Layout 在 Diffable 替换后不能继续发布过期 Section 下标。
+    private var orthogonalSnapshotRevision: UInt64 = 0
+    private var orthogonalPageStates: [PTSectionIdentifier: (snapshot: UInt64,
+                                                              layout: UInt64,
+                                                              page: Int)] = [:]
 
     public var pendingUpdateCount: Int {
         updateCoordinator.pendingOperationCount
@@ -578,6 +585,8 @@ extension PTCollectionView {
             ? presentationSnapshotFromModelStore()
             : snapshot
         snapshotApplyCount += 1
+        orthogonalSnapshotRevision &+= 1
+        orthogonalPageStates.removeAll(keepingCapacity: true)
         diffableDataSource.apply(
             snapshotToApply,
             animatingDifferences: animatingDifferences
@@ -1382,7 +1391,12 @@ extension PTCollectionView {
         return layout
     }
     
-    private func buildSection(sectionModel: PTSection,sectionIndex: NSInteger, environment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {
+    private func buildSection(sectionModel: PTSection,
+                              sectionIndex: NSInteger,
+                              environment: NSCollectionLayoutEnvironment,
+                              callbackSectionIdentifier: PTSectionIdentifier,
+                              callbackSnapshotRevision: UInt64,
+                              callbackLayoutRevision: UInt64) -> NSCollectionLayoutSection {
         let screenWidth = environment.container.contentSize.width
         let usesItemSnap = viewConfig.scrollConfiguration.paging.snapMode == .item
             && !viewConfig.scrollConfiguration.style.isInfinite
@@ -1629,21 +1643,52 @@ extension PTCollectionView {
         if behavior != .none {
             laySection.visibleItemsInvalidationHandler = { [weak self] visibleItems, offset, env in
                 guard let self = self else { return }
+                let currentSnapshot = self.diffableDataSource.snapshot()
+                guard self.orthogonalSnapshotRevision == callbackSnapshotRevision,
+                      self.runtimeLayoutRevision == callbackLayoutRevision,
+                      let currentSectionIndex = currentSnapshot.indexOfSection(callbackSectionIdentifier),
+                      currentSectionIndex == sectionIndex else {
+                    return
+                }
                 // English: Derive the page from the visible cell instead of the whole group width.
                 // Español: Calcula la página desde la celda visible y no desde el ancho del grupo completo.
                 // 中文：根据实际可见 Cell 计算页码，不能使用包含全部数据的 Group 宽度。
-                let viewportWidth = max(1, env.container.contentSize.width)
+                let viewportWidth = env.container.contentSize.width.isFinite
+                    ? max(1, env.container.contentSize.width)
+                    : 1
                 let viewportCenterX = offset.x + viewportWidth / 2
                 let pageIndex = visibleItems
                     .filter { $0.representedElementCategory == .cell }
                     .min { lhs, rhs in
                         abs(lhs.frame.midX - viewportCenterX) < abs(rhs.frame.midX - viewportCenterX)
                     }?.indexPath.item
-                let resolvedPageIndex = pageIndex ?? max(0, Int(round(offset.x / viewportWidth)))
+                let fallbackPage = PTCollectionPagingMath.roundedIndex(offset: offset.x,
+                                                                         extent: viewportWidth)
+                let resolvedPageIndex = pageIndex ?? max(0, fallbackPage ?? 0)
                 // English: Deliver the settled page synchronously on UIKit's main-thread layout callback.
                 // Español: Entrega la página estable de forma síncrona dentro del callback de layout de UIKit en el hilo principal.
                 // 中文：在 UIKit 主线程布局回调中同步派发稳定页码，避免异步任务覆盖最新标题。
                 self.orthogonalDidScroll?(sectionIndex, offset)
+                // The scroll callback may synchronously reload/reorder the data source.
+                // Re-check the captured identity before publishing the page callback.
+                let afterScrollSnapshot = self.diffableDataSource.snapshot()
+                guard self.orthogonalSnapshotRevision == callbackSnapshotRevision,
+                      self.runtimeLayoutRevision == callbackLayoutRevision,
+                      let afterScrollIndex = afterScrollSnapshot.indexOfSection(callbackSectionIdentifier),
+                      afterScrollIndex == sectionIndex else {
+                    return
+                }
+                let previous = self.orthogonalPageStates[callbackSectionIdentifier]
+                guard previous?.snapshot != callbackSnapshotRevision
+                    || previous?.layout != callbackLayoutRevision
+                    || previous?.page != resolvedPageIndex else {
+                    return
+                }
+                self.orthogonalPageStates[callbackSectionIdentifier] = (
+                    snapshot: callbackSnapshotRevision,
+                    layout: callbackLayoutRevision,
+                    page: resolvedPageIndex
+                )
                 self.orthogonalPageDidChange?(sectionIndex, resolvedPageIndex)
             }
         }
@@ -1659,7 +1704,10 @@ extension PTCollectionView {
             return NSCollectionLayoutSection(group: oneSquareGroup())
         }
 
-        let sectionModel = resolvedSection(snapshot.sectionIdentifiers[section])
+        let sectionIdentifier = snapshot.sectionIdentifiers[section]
+        let capturedSnapshotRevision = orthogonalSnapshotRevision
+        let capturedLayoutRevision = runtimeLayoutRevision
+        let sectionModel = resolvedSection(sectionIdentifier)
         let key = LayoutCacheKey(section: section,
                                  width: environment.container.contentSize.width,
                                  version: sectionModel.layoutVersion,
@@ -1668,7 +1716,12 @@ extension PTCollectionView {
             return cache
         }
 
-        let sectionLayout = buildSection(sectionModel: sectionModel,sectionIndex: section, environment: environment)
+        let sectionLayout = buildSection(sectionModel: sectionModel,
+                                         sectionIndex: section,
+                                         environment: environment,
+                                         callbackSectionIdentifier: PTSectionIdentifier(sectionIdentifier.rawValue),
+                                         callbackSnapshotRevision: capturedSnapshotRevision,
+                                         callbackLayoutRevision: capturedLayoutRevision)
         layoutCache.set(sectionLayout, forKey: key)
         fallbackLayouts[section] = sectionLayout
         return sectionLayout

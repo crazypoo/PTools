@@ -1255,7 +1255,7 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
                             var photoURL: URL?
                             if let sourceKeyPhoto = self.pickedPhoto {
                                 guard let data = sourceKeyPhoto.jpegData(compressionQuality: 1.0) else { return }
-                                photoURL = URL(fileURLWithPath: FileManager.pt.DocumnetsDirectory())
+                                photoURL = URL(fileURLWithPath: FileManager.pt.DocumentsDirectory())
                                     .appendingPathComponent("photo.jpg")
                                 if let photoURL = photoURL {
                                     try? data.write(to: photoURL)

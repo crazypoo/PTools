@@ -196,10 +196,14 @@ public enum PTWebSocketQueueOverflowPolicy: Sendable, Equatable {
 public struct PTWebSocketSendBufferConfiguration: Sendable, Equatable {
     public let capacity: Int
     public let overflowPolicy: PTWebSocketQueueOverflowPolicy
+    public let maxRetries: Int
 
-    public init(capacity: Int = 1000, overflowPolicy: PTWebSocketQueueOverflowPolicy = .rejectNewest) {
+    public init(capacity: Int = 1000,
+                overflowPolicy: PTWebSocketQueueOverflowPolicy = .rejectNewest,
+                maxRetries: Int = 3) {
         self.capacity = max(1, capacity)
         self.overflowPolicy = overflowPolicy
+        self.maxRetries = max(0, maxRetries)
     }
 }
 
@@ -305,8 +309,22 @@ public struct PTWebSocketStateMachine: Sendable {
     }
 }
 
+public struct PTWebSocketQueuedMessage: Sendable, Equatable {
+    public let message: PTWebSocketMessage
+    public let queueEpoch: UInt64
+    public let retryCount: Int
+
+    public init(message: PTWebSocketMessage,
+                queueEpoch: UInt64 = 0,
+                retryCount: Int = 0) {
+        self.message = message
+        self.queueEpoch = queueEpoch
+        self.retryCount = max(0, retryCount)
+    }
+}
+
 public struct PTWebSocketSendBuffer: Sendable {
-    private var messages: [PTWebSocketMessage] = []
+    private var messages: [PTWebSocketQueuedMessage] = []
     public let configuration: PTWebSocketSendBufferConfiguration
 
     public init(configuration: PTWebSocketSendBufferConfiguration = PTWebSocketSendBufferConfiguration()) {
@@ -315,11 +333,24 @@ public struct PTWebSocketSendBuffer: Sendable {
 
     public var count: Int { messages.count }
     public var isEmpty: Bool { messages.isEmpty }
-    public func snapshot() -> [PTWebSocketMessage] { messages }
+    public func snapshot() -> [PTWebSocketMessage] { messages.map(\.message) }
+    public func itemSnapshot() -> [PTWebSocketQueuedMessage] { messages }
 
     public mutating func enqueue(_ message: PTWebSocketMessage) throws {
+        try enqueue(message, queueEpoch: 0, retryCount: 0)
+    }
+
+    public mutating func enqueue(_ message: PTWebSocketMessage,
+                                 queueEpoch: UInt64,
+                                 retryCount: Int = 0) throws {
+        try enqueue(PTWebSocketQueuedMessage(message: message,
+                                             queueEpoch: queueEpoch,
+                                             retryCount: retryCount))
+    }
+
+    public mutating func enqueue(_ item: PTWebSocketQueuedMessage) throws {
         guard messages.count >= configuration.capacity else {
-            messages.append(message)
+            messages.append(item)
             return
         }
         switch configuration.overflowPolicy {
@@ -327,16 +358,24 @@ public struct PTWebSocketSendBuffer: Sendable {
             throw PTWebSocketError.queueFull
         case .dropOldest:
             messages.removeFirst()
-            messages.append(message)
+            messages.append(item)
         }
     }
 
     public mutating func removeFirst() -> PTWebSocketMessage? {
+        removeFirstItem()?.message
+    }
+
+    public mutating func removeFirstItem() -> PTWebSocketQueuedMessage? {
         messages.isEmpty ? nil : messages.removeFirst()
     }
 
     public mutating func prepend(_ message: PTWebSocketMessage) {
-        messages.insert(message, at: 0)
+        prepend(PTWebSocketQueuedMessage(message: message))
+    }
+
+    public mutating func prepend(_ item: PTWebSocketQueuedMessage) {
+        messages.insert(item, at: 0)
     }
 
     public mutating func removeAll() {
@@ -600,6 +639,52 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
     }
 }
 
+private enum PTWebSocketPingOutcome: Sendable {
+    case success(Duration)
+    case failure(PTWebSocketError)
+}
+
+/// A one-shot gate lets the timeout/cancel path resume the caller immediately
+/// even when a custom transport's ping implementation ignores cancellation.
+private actor PTWebSocketPingGate {
+    private var outcome: PTWebSocketPingOutcome?
+    private var continuation: CheckedContinuation<Duration, Error>?
+    private var timeoutTask: Task<Void, Never>?
+
+    func install(_ continuation: CheckedContinuation<Duration, Error>) {
+        guard self.continuation == nil else { return }
+        if let outcome {
+            resume(continuation, with: outcome)
+        } else {
+            self.continuation = continuation
+        }
+    }
+
+    func installTimeout(_ task: Task<Void, Never>) {
+        timeoutTask = task
+        if outcome != nil { task.cancel() }
+    }
+
+    func resolve(_ outcome: PTWebSocketPingOutcome) {
+        guard self.outcome == nil else { return }
+        self.outcome = outcome
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        if let continuation {
+            self.continuation = nil
+            resume(continuation, with: outcome)
+        }
+    }
+
+    private func resume(_ continuation: CheckedContinuation<Duration, Error>,
+                        with outcome: PTWebSocketPingOutcome) {
+        switch outcome {
+        case .success(let value): continuation.resume(returning: value)
+        case .failure(let error): continuation.resume(throwing: error)
+        }
+    }
+}
+
 public actor PTWebSocketClient {
     public nonisolated let events: AsyncStream<PTWebSocketEvent>
     public nonisolated let messages: AsyncStream<PTWebSocketMessage>
@@ -617,10 +702,17 @@ public actor PTWebSocketClient {
     private var buffer: PTWebSocketSendBuffer
     private var stateMachine = PTWebSocketStateMachine()
     private var currentGeneration: UInt64 = 0
+    // Queue scope survives an ordinary reconnect but changes when the host
+    // explicitly clears the queue (logout/manual reset). A late A-generation
+    // callback can therefore never reinsert data into a cleared B scope.
+    private var queueEpoch: UInt64 = 0
     private var terminalGenerations: Set<UInt64> = []
     private var reconnectAttempt = 0
     private var manualDisconnect = false
     private var inBackground = false
+    private var lifecycleGeneration: UInt64 = 0
+    private var lifecycleTask: Task<Void, Never>?
+    private var flushTask: Task<Void, Never>?
     private var heartbeatEnabled: Bool
     private var metrics = PTWebSocketMetrics()
 
@@ -647,6 +739,8 @@ public actor PTWebSocketClient {
         heartbeatTask?.cancel()
         reconnectTask?.cancel()
         stableTask?.cancel()
+        lifecycleTask?.cancel()
+        flushTask?.cancel()
         eventContinuation.finish()
         messageContinuation.finish()
     }
@@ -682,6 +776,8 @@ public actor PTWebSocketClient {
         manualDisconnect = false
         reconnectTask?.cancel()
         reconnectTask = nil
+        flushTask?.cancel()
+        flushTask = nil
         currentGeneration &+= 1
         let generation = currentGeneration
         terminalGenerations.remove(generation)
@@ -709,20 +805,27 @@ public actor PTWebSocketClient {
     // Español: Conserva la API original sin argumentos y dirige la limpieza por la ruta async del actor.
     // 中文：保留原有无参数 API，清理统一转到 actor 管理的异步路径。
     public func disconnect() {
-        Task { await disconnect(clearQueue: true) }
+        Task { await disconnect(clearQueue: true, manual: true) }
     }
 
     public func disconnect(clearQueue: Bool) async {
-        manualDisconnect = true
+        await disconnect(clearQueue: clearQueue, manual: true)
+    }
+
+    private func disconnect(clearQueue: Bool, manual: Bool) async {
+        if manual { manualDisconnect = true }
         reconnectTask?.cancel()
         reconnectTask = nil
         heartbeatTask?.cancel()
         heartbeatTask = nil
         stableTask?.cancel()
         stableTask = nil
+        flushTask?.cancel()
+        flushTask = nil
         transportEventsTask?.cancel()
         transportEventsTask = nil
         currentGeneration &+= 1
+        if clearQueue { queueEpoch &+= 1 }
         stateMachine.transition(to: .disconnecting)
         await transport.close(code: .normal, reason: nil)
         if clearQueue { buffer.removeAll() }
@@ -732,34 +835,69 @@ public actor PTWebSocketClient {
 
     public func reconnect() async throws {
         manualDisconnect = false
-        await disconnect(clearQueue: false)
+        await disconnect(clearQueue: false, manual: false)
         manualDisconnect = false
         try await connect()
     }
 
     public func send(_ message: PTWebSocketMessage) async throws {
+        let generation = currentGeneration
+        let scope = queueEpoch
         guard stateMachine.state == .connected else {
-            try buffer.enqueue(message)
+            try buffer.enqueue(message, queueEpoch: scope)
             return
         }
         do {
             try await transport.send(message)
+            guard scope == queueEpoch else { return }
+            guard generation == currentGeneration, stateMachine.state == .connected else {
+                // The connection changed while the transport was suspended.
+                // Preserve the same queue scope for a reconnect, but never
+                // reinsert into a queue that was explicitly cleared.
+                if configuration.sendBuffer.maxRetries > 0 {
+                    try? buffer.enqueue(message, queueEpoch: scope, retryCount: 1)
+                }
+                return
+            }
             recordSent(message)
         } catch {
-            try? buffer.enqueue(message)
+            guard scope == queueEpoch else {
+                throw normalize(error, fallback: PTWebSocketError.send)
+            }
+            if configuration.sendBuffer.maxRetries > 0 {
+                try? buffer.enqueue(message, queueEpoch: scope, retryCount: 1)
+            }
             throw normalize(error, fallback: PTWebSocketError.send)
         }
     }
 
     public func enterBackground() {
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
         inBackground = true
-        Task { await disconnect(clearQueue: false) }
+        lifecycleTask?.cancel()
+        lifecycleTask = Task { [weak self] in
+            guard let self else { return }
+            await self.disconnectForBackground(generation: generation)
+        }
     }
 
     public func enterForeground() async {
+        lifecycleGeneration &+= 1
+        lifecycleTask?.cancel()
+        let pendingLifecycleTask = lifecycleTask
+        lifecycleTask = nil
         inBackground = false
-        guard configuration.automaticallyReconnect else { return }
-        try? await reconnect()
+        await pendingLifecycleTask?.value
+        guard configuration.automaticallyReconnect, !manualDisconnect else { return }
+        await disconnect(clearQueue: false, manual: false)
+        try? await connect()
+    }
+
+    private func disconnectForBackground(generation: UInt64) async {
+        guard generation == lifecycleGeneration, inBackground else { return }
+        await disconnect(clearQueue: false, manual: false)
+        guard generation == lifecycleGeneration, inBackground else { return }
     }
 
     public func metricsSnapshot() -> PTWebSocketMetrics {
@@ -770,7 +908,11 @@ public actor PTWebSocketClient {
     // Español: Expone una comprobación de heartbeat segura para los adaptadores realtime.
     // 中文：为 realtime 适配器提供 actor 安全的心跳探测入口。
     public func ping() async throws -> Duration {
-        try await pingWithTimeout()
+        try await pingWithTimeout(timeout: configuration.heartbeat.timeout)
+    }
+
+    public func ping(timeout: Duration) async throws -> Duration {
+        try await pingWithTimeout(timeout: timeout)
     }
 
     private func makeRequest() throws -> URLRequest {
@@ -802,7 +944,11 @@ public actor PTWebSocketClient {
             emit(.connected(protocolName: protocolName))
             startHeartbeat(generation: generation)
             scheduleStableReset(generation: generation)
-            Task { await flushBuffer(generation: generation) }
+            flushTask?.cancel()
+            flushTask = Task { [weak self] in
+                guard let self else { return }
+                await self.flushBuffer(generation: generation)
+            }
         case .message(let message):
             recordReceived(message)
             emit(.message(message))
@@ -815,6 +961,12 @@ public actor PTWebSocketClient {
 
     private func handleTerminal(generation: UInt64, error: PTWebSocketError?, context: PTWebSocketCloseContext) {
         guard generation == currentGeneration, terminalGenerations.insert(generation).inserted else { return }
+        // Fence every in-flight send/flush before publishing the terminal
+        // state.  A transport callback from this connection must not be able
+        // to acknowledge data after a reconnect has started.
+        currentGeneration &+= 1
+        flushTask?.cancel()
+        flushTask = nil
         heartbeatTask?.cancel()
         heartbeatTask = nil
         stateMachine.transition(to: error == nil ? .disconnected : .failed)
@@ -868,16 +1020,34 @@ public actor PTWebSocketClient {
     }
 
     private func flushBuffer(generation: UInt64) async {
-        while let message = buffer.removeFirst() {
+        while let item = buffer.removeFirstItem() {
+            guard item.queueEpoch == queueEpoch else { continue }
             guard generation == currentGeneration, stateMachine.state == .connected else {
-                buffer.prepend(message)
+                buffer.prepend(item)
                 return
             }
             do {
-                try await transport.send(message)
-                recordSent(message)
+                try await transport.send(item.message)
+                guard item.queueEpoch == queueEpoch,
+                      generation == currentGeneration,
+                      stateMachine.state == .connected else {
+                    if item.queueEpoch == queueEpoch { buffer.prepend(item) }
+                    return
+                }
+                recordSent(item.message)
             } catch {
-                buffer.prepend(message)
+                guard item.queueEpoch == queueEpoch else { continue }
+                guard generation == currentGeneration,
+                      stateMachine.state == .connected else {
+                    buffer.prepend(item)
+                    return
+                }
+                let retryCount = item.retryCount + 1
+                if retryCount <= configuration.sendBuffer.maxRetries {
+                    buffer.prepend(PTWebSocketQueuedMessage(message: item.message,
+                                                             queueEpoch: item.queueEpoch,
+                                                             retryCount: retryCount))
+                }
                 return
             }
         }
@@ -892,8 +1062,8 @@ public actor PTWebSocketClient {
                 do { try await Task.sleep(for: interval) } catch { return }
                 guard let self, !Task.isCancelled else { return }
                 do {
-                    let rtt = try await self.pingWithTimeout()
-                    await self.recordPong(rtt)
+                    let rtt = try await self.pingWithTimeout(timeout: self.configuration.heartbeat.timeout)
+                    await self.recordPong(rtt, generation: generation)
                 } catch {
                     await self.handleTerminal(generation: generation,
                                               error: .pingTimeout,
@@ -904,22 +1074,47 @@ public actor PTWebSocketClient {
         }
     }
 
-    private func pingWithTimeout() async throws -> Duration {
+    private func pingWithTimeout(timeout: Duration) async throws -> Duration {
         let transport = self.transport
-        let timeout = configuration.heartbeat.timeout
-        return try await withThrowingTaskGroup(of: Duration.self) { group in
-            group.addTask { try await transport.ping() }
-            group.addTask {
-                try await Task.sleep(for: timeout)
-                throw PTWebSocketError.pingTimeout
+        let gate = PTWebSocketPingGate()
+        let pingTask = Task { try await transport.ping() }
+        let watcher = Task {
+            do {
+                await gate.resolve(.success(try await pingTask.value))
+            } catch is CancellationError {
+                await gate.resolve(.failure(.cancelled))
+            } catch {
+                let nsError = error as NSError
+                await gate.resolve(.failure(.transport("\(nsError.domain) (\(nsError.code)): \(nsError.localizedDescription)")))
             }
-            defer { group.cancelAll() }
-            guard let result = try await group.next() else { throw PTWebSocketError.pingTimeout }
-            return result
         }
+        let timeoutTask = Task {
+            do {
+                try await Task.sleep(for: timeout)
+                await gate.resolve(.failure(.pingTimeout))
+            } catch {
+                return
+            }
+        }
+        await gate.installTimeout(timeoutTask)
+        defer {
+            pingTask.cancel()
+            watcher.cancel()
+            timeoutTask.cancel()
+        }
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Duration, Error>) in
+                Task { await gate.install(continuation) }
+            }
+        }, onCancel: {
+            pingTask.cancel()
+            watcher.cancel()
+            Task { await gate.resolve(.failure(.cancelled)) }
+        })
     }
 
-    private func recordPong(_ rtt: Duration) {
+    private func recordPong(_ rtt: Duration, generation: UInt64) {
+        guard generation == currentGeneration else { return }
         metrics = PTWebSocketMetrics(sentMessageCount: metrics.sentMessageCount,
                                      receivedMessageCount: metrics.receivedMessageCount,
                                      sentByteCount: metrics.sentByteCount,

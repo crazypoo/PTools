@@ -21,6 +21,17 @@ import PooToolsHud
 import PooToolsLoading
 #endif
 
+private func ptVideoEditorNanoseconds(for interval: TimeInterval) -> UInt64? {
+#if canImport(PToolsCore)
+    return PTTimeSchedulerDuration.nanoseconds(for: interval)
+#else
+    guard interval.isFinite, interval >= 0 else { return nil }
+    let raw = interval * 1_000_000_000
+    guard raw.isFinite, raw >= 0 else { return nil }
+    return raw >= Double(UInt64.max) ? UInt64.max : UInt64(raw.rounded(.down))
+#endif
+}
+
 public let OutputFilePath = FileManager.pt.DocumentsDirectory() + "/AudioEditor"
 
 /// 基于 Swift Actor 的现代化防抖器，保证高并发下的线程安全
@@ -39,12 +50,17 @@ public actor PTDebouncer {
     public func debounce(action: @escaping @Sendable () async -> Void) {
         // 取消之前还没来得及执行的旧任务
         currentTask?.cancel()
+
+        guard let nanoseconds = ptVideoEditorNanoseconds(for: delay) else {
+            currentTask = nil
+            return
+        }
         
         // 创建新的等待任务
         currentTask = Task {
             do {
                 // 等待指定的延迟时间 (将秒转换为纳秒)
-                try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                try await Task.sleep(nanoseconds: nanoseconds)
                 
                 // 如果在等待期间任务没有被取消，则执行真正的操作
                 guard !Task.isCancelled else { return }

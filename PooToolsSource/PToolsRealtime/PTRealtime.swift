@@ -208,85 +208,6 @@ public actor PTRealtimeClient {
     }
 }
 
-private final class PTRealtimeHeartbeatGate: @unchecked Sendable {
-    private let lock = NSLock()
-    private var continuation: CheckedContinuation<Duration, Error>?
-    private var pingTask: Task<Void, Never>?
-    private var timeoutTask: Task<Void, Never>?
-    private var didFinish = false
-
-    init(_ continuation: CheckedContinuation<Duration, Error>) {
-        self.continuation = continuation
-    }
-
-    func install(pingTask: Task<Void, Never>, timeoutTask: Task<Void, Never>) {
-        let shouldCancel = withLock { () -> Bool in
-            guard !didFinish else { return true }
-            self.pingTask = pingTask
-            self.timeoutTask = timeoutTask
-            return false
-        }
-        if shouldCancel {
-            pingTask.cancel()
-            timeoutTask.cancel()
-        }
-    }
-
-    func resolve(_ result: Result<Duration, Error>) {
-        let values = withLock { () -> (CheckedContinuation<Duration, Error>?, Task<Void, Never>?, Task<Void, Never>?) in
-            guard !didFinish else { return (nil, nil, nil) }
-            didFinish = true
-            let values = (continuation, pingTask, timeoutTask)
-            continuation = nil
-            pingTask = nil
-            timeoutTask = nil
-            return values
-        }
-        values.1?.cancel()
-        values.2?.cancel()
-        values.0?.resume(with: result)
-    }
-
-    func cancel() { resolve(.failure(CancellationError())) }
-
-    private func withLock<T>(_ operation: () -> T) -> T {
-        lock.lock()
-        defer { lock.unlock() }
-        return operation()
-    }
-}
-
-private final class PTRealtimeHeartbeatCancellationBox: @unchecked Sendable {
-    private let lock = NSLock()
-    private var gate: PTRealtimeHeartbeatGate?
-    private var cancellationRequested = false
-
-    func install(_ gate: PTRealtimeHeartbeatGate) {
-        let shouldCancel = withLock { () -> Bool in
-            if cancellationRequested { return true }
-            self.gate = gate
-            return false
-        }
-        if shouldCancel { gate.cancel() }
-    }
-
-    func cancel() {
-        let gate = withLock { () -> PTRealtimeHeartbeatGate? in
-            cancellationRequested = true
-            let gate = self.gate
-            self.gate = nil
-            return gate
-        }
-        gate?.cancel()
-    }
-
-    private func withLock<T>(_ operation: () -> T) -> T {
-        lock.lock()
-        defer { lock.unlock() }
-        return operation()
-    }
-}
-
 // English: Reuse the existing PTools WebSocket actor instead of introducing a second socket implementation.
 // Español: Reutiliza el actor WebSocket existente de PTools en lugar de introducir otra implementación de sockets.
 // 中文：复用 PTools 现有 WebSocket actor，不再创建第二套 Socket 实现。
@@ -295,10 +216,12 @@ public actor PTWebSocketRealtimeAdapter {
     private let heartbeatInterval: Duration?
     private let heartbeatTimeout: Duration
     private var heartbeatTask: Task<Void, Never>?
+    private var clientEventsTask: Task<Void, Never>?
     private var subscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
     private var wireSubscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
     private var subscriptionRevisions: [PTRealtimeSubscriptionID: UInt64] = [:]
     private var connectionGeneration: UInt64 = 0
+    private var wireConnectionEpoch: UInt64 = 0
 
     public init(client: PTWebSocketClient,
                 heartbeatInterval: Duration? = nil,
@@ -308,19 +231,36 @@ public actor PTWebSocketRealtimeAdapter {
         self.heartbeatTimeout = heartbeatTimeout
     }
 
+    deinit {
+        heartbeatTask?.cancel()
+        clientEventsTask?.cancel()
+    }
+
     public func start() async throws {
         connectionGeneration &+= 1
         let generation = connectionGeneration
-        try await client.connect()
+        startClientEventMonitor()
+        let alreadyConnected = await client.state == .connected
+        if !alreadyConnected { try await client.connect() }
         guard generation == connectionGeneration else { return }
         startHeartbeatIfNeeded(generation: generation)
+        // A fresh connection is reconciled by the single client-event
+        // monitor.  Only an already-connected client needs an explicit pass;
+        // this avoids sending every subscription twice on initial connect.
+        if alreadyConnected {
+            await reconcileAllSubscriptions(epoch: wireConnectionEpoch)
+        }
     }
 
     public func stop() async {
         connectionGeneration &+= 1
         heartbeatTask?.cancel()
         heartbeatTask = nil
-        await client.disconnect(clearQueue: false)
+        clientEventsTask?.cancel()
+        clientEventsTask = nil
+        wireConnectionEpoch &+= 1
+        wireSubscriptions.removeAll()
+        await client.disconnect(clearQueue: true)
     }
 
     public func send(_ event: PTRealtimeEvent) async throws {
@@ -333,14 +273,18 @@ public actor PTWebSocketRealtimeAdapter {
         }
         subscriptions[subscription.id] = subscription
         let revision = nextSubscriptionRevision(for: subscription.id)
-        try await reconcileSubscription(subscription.id, expectedRevision: revision)
+        try await reconcileSubscription(subscription.id,
+                                        expectedRevision: revision,
+                                        epoch: wireConnectionEpoch)
     }
 
     public func unsubscribe(_ id: PTRealtimeSubscriptionID) async throws {
         guard subscriptions[id] != nil || wireSubscriptions[id] != nil else { return }
         subscriptions.removeValue(forKey: id)
         let revision = nextSubscriptionRevision(for: id)
-        try await reconcileSubscription(id, expectedRevision: revision)
+        try await reconcileSubscription(id,
+                                        expectedRevision: revision,
+                                        epoch: wireConnectionEpoch)
     }
 
     public func activeSubscriptions() -> [PTRealtimeSubscription] {
@@ -372,7 +316,7 @@ public actor PTWebSocketRealtimeAdapter {
             while !Task.isCancelled {
                 do {
                     try await Task.sleep(for: heartbeatInterval)
-                    _ = try await self?.pingWithTimeout(client: client, timeout: timeout)
+                    _ = try await client.ping(timeout: timeout)
                 } catch is CancellationError {
                     return
                 } catch {
@@ -383,34 +327,46 @@ public actor PTWebSocketRealtimeAdapter {
         }
     }
 
+    private func startClientEventMonitor() {
+        guard clientEventsTask == nil else { return }
+        let stream = client.events
+        clientEventsTask = Task { [weak self] in
+            for await event in stream {
+                guard !Task.isCancelled else { return }
+                await self?.handleClientEvent(event)
+            }
+        }
+    }
+
+    private func handleClientEvent(_ event: PTWebSocketEvent) async {
+        switch event {
+        case .connected:
+            wireConnectionEpoch &+= 1
+            wireSubscriptions.removeAll()
+            await reconcileAllSubscriptions(epoch: wireConnectionEpoch)
+        case .disconnected, .failed:
+            wireConnectionEpoch &+= 1
+            wireSubscriptions.removeAll()
+        default:
+            break
+        }
+    }
+
+    private func reconcileAllSubscriptions(epoch: UInt64) async {
+        guard await client.state == .connected else { return }
+        let ids = subscriptions.keys.sorted { $0.rawValue < $1.rawValue }
+        for id in ids {
+            guard epoch == wireConnectionEpoch else { return }
+            let revision = nextSubscriptionRevision(for: id)
+            try? await reconcileSubscription(id,
+                                             expectedRevision: revision,
+                                             epoch: epoch)
+        }
+    }
+
     private func heartbeatFailed(generation: UInt64) async {
         guard generation == connectionGeneration else { return }
         await stop()
-    }
-
-    private func pingWithTimeout(client: PTWebSocketClient, timeout: Duration) async throws -> Duration {
-        let cancellationBox = PTRealtimeHeartbeatCancellationBox()
-        return try await withTaskCancellationHandler(operation: {
-            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Duration, Error>) in
-                let gate = PTRealtimeHeartbeatGate(continuation)
-                cancellationBox.install(gate)
-                let pingTask = Task {
-                    do { gate.resolve(.success(try await client.ping())) }
-                    catch { gate.resolve(.failure(error)) }
-                }
-                let timeoutTask = Task {
-                    do {
-                        try await Task.sleep(for: timeout)
-                        gate.resolve(.failure(PTRealtimeError.heartbeatTimeout))
-                    } catch {
-                        // The gate cancels this task when the ping resolves.
-                    }
-                }
-                gate.install(pingTask: pingTask, timeoutTask: timeoutTask)
-            }
-        }, onCancel: {
-            cancellationBox.cancel()
-        })
     }
 
     private func jsonLiteral(_ value: String) -> String {
@@ -425,7 +381,10 @@ public actor PTWebSocketRealtimeAdapter {
     }
 
     private func reconcileSubscription(_ id: PTRealtimeSubscriptionID,
-                                       expectedRevision: UInt64) async throws {
+                                       expectedRevision: UInt64,
+                                       epoch: UInt64) async throws {
+        guard epoch == wireConnectionEpoch,
+              await client.state == .connected else { return }
         let desired = subscriptions[id]
         let sent = wireSubscriptions[id]
         if let sent, sent != desired {
@@ -437,24 +396,29 @@ public actor PTWebSocketRealtimeAdapter {
             do {
                 try await client.send(.text(payload))
             } catch {
-                if subscriptionRevisions[id] == expectedRevision { wireSubscriptions[id] = sent }
+                if subscriptionRevisions[id] == expectedRevision,
+                   epoch == wireConnectionEpoch { wireSubscriptions[id] = sent }
                 throw error
             }
         }
 
+        guard epoch == wireConnectionEpoch else { return }
         if let desired, wireSubscriptions[id] != desired {
             wireSubscriptions[id] = desired
             let payload = "{\"type\":\"subscribe\",\"topic\":\(jsonLiteral(desired.topic))}"
             do {
                 try await client.send(.text(payload))
             } catch {
-                if subscriptionRevisions[id] == expectedRevision { wireSubscriptions[id] = sent }
+                if subscriptionRevisions[id] == expectedRevision,
+                   epoch == wireConnectionEpoch { wireSubscriptions[id] = sent }
                 throw error
             }
         }
 
         guard let currentRevision = subscriptionRevisions[id],
               currentRevision != expectedRevision else { return }
-        try await reconcileSubscription(id, expectedRevision: currentRevision)
+        try await reconcileSubscription(id,
+                                        expectedRevision: currentRevision,
+                                        epoch: epoch)
     }
 }

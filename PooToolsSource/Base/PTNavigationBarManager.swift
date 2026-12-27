@@ -806,7 +806,7 @@ public final class PTNavigationBarManager:NSObject {
               let window = nav.viewIfLoaded?.window else { return }
 
         let navigationItem = nav.visibleViewController?.navigationItem
-        let item = nav.visibleViewController.map { item(for: $0) }
+        let item = nav.visibleViewController.map { self.item(for: $0) }
         let ownership = nativeOwnershipMap.object(forKey: nav)
         let exclusions = navigationExclusionRects(in: nav, navigationBar: nav.navigationBar)
         let barRect = nav.navigationBar.convert(nav.navigationBar.bounds, to: window)

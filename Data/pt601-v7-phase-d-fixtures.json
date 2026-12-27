@@ -1,0 +1,82 @@
+{
+  "schema": "PT601-V7-Phase-D-Fixture/1",
+  "plan": "PT601-V7-033..041",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-033",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/FileManager+PTEX.swift", "PooTools/PTFuncDetailViewController.swift"],
+      "negative": "All eight newly introduced deprecated FileManager/ BasePath aliases are removed after in-repo call sites use canonical Documents and throwing async size APIs; no active deprecated declaration remains.",
+      "owner": "FileManager canonical public surface"
+    },
+    {
+      "id": "PT601-V7-034",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/FileManager+PTEX.swift"],
+      "negative": "Async file scans own their detached workers and cancel them when the caller is cancelled; enumeration checks cancellation and retains entry/overflow limits.",
+      "owner": "PTFileScanService cancellable workers"
+    },
+    {
+      "id": "PT601-V7-035",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/FileManager+PTEX.swift"],
+      "negative": "Move failures distinguish invalid topology, rollback-required staging artifacts, and partial destination/source commits instead of returning a generic success/failure state.",
+      "owner": "PTFileTransactionService move recovery"
+    },
+    {
+      "id": "PT601-V7-036",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift", "PooToolsSource/VideoEditor/PTVideoEditorToolsSlider.swift"],
+      "negative": "Video editor debounce and stepped slider conversions reject non-finite/zero geometry, clamp before integer conversion, and never trap on empty or malformed stepped values.",
+      "owner": "PTVideoEditor time and slider finite boundaries"
+    },
+    {
+      "id": "PT601-V7-037",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/HealthKit/PTHealthKit.swift"],
+      "negative": "Workout effort replacement saves and relates the new sample before deleting the old one; save/relation/delete failures preserve valid history and completion is one-shot.",
+      "owner": "PTHealthKit workout effort replacement"
+    },
+    {
+      "id": "PT601-V7-038",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/HealthKit/PTHealthKit.swift"],
+      "negative": "HealthKit authorization is explicitly started by the host, query generations fence late callbacks, daily step results overwrite snapshots, and stop removes the active query.",
+      "owner": "PTHealthKit query lifecycle"
+    },
+    {
+      "id": "PT601-V7-039",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsMap/PTMap.swift"],
+      "negative": "Geocoder requests replace and cancel the previous owner, snapshot size is bounded by scale/pixel/byte budgets, and snapshot cancellation resolves exactly once without retaining a stale operation.",
+      "owner": "PTMapService geocoder and snapshot ownership"
+    },
+    {
+      "id": "PT601-V7-040",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAudio/PTAudio.swift"],
+      "negative": "Recorder and player hold independent session leases; one owner cannot deactivate another, incompatible active configurations are rejected, and metering/waveform/playback values are finite and bounded.",
+      "owner": "PTAudioSessionCoordinator ownership"
+    },
+    {
+      "id": "PT601-V7-041",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/DebugCrash/PTCrashHandler.swift"],
+      "negative": "NSException handling no longer blocks on a semaphore or waits for MainActor; the previous handler is preserved, registration is idempotent, and fatal signal handling remains async-signal-safe.",
+      "owner": "PTCrashHandler exception/signal boundary"
+    }
+  ]
+}

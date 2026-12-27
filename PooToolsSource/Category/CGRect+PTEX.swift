@@ -68,15 +68,41 @@ public extension CGRect {
 
 extension CGRect: PTNumberValueAdapterable {
     public typealias PTNumberValueAdapterType = CGRect
+
+    private enum PTScreenBoundsClassification {
+        case activeScene
+        case coldStartFallback
+        case ordinary
+    }
+
+    // CGRect carries no scene identity.  Classify only on MainActor, where a
+    // real active scene can be resolved; on a detached/cold-start host the
+    // legacy UIScreen fallback is kept explicit and documented instead of
+    // silently treating every same-sized rect as a visible UI window.
+    private var ptScreenBoundsClassification: PTScreenBoundsClassification {
+        guard Thread.isMainThread else { return .ordinary }
+        return MainActor.assumeIsolated {
+            if let activeWindow = PTSceneContext.activeWindow() {
+                return self == activeWindow.bounds ? .activeScene : .ordinary
+            }
+            return self == UIScreen.main.bounds ? .coldStartFallback : .ordinary
+        }
+    }
+
     public var adapter: CGRect {
         // A value adapter may be called from a worker queue. Never synchronously
         // hop to MainActor here: layout conversion is a value operation and a
         // main-queue sync can deadlock a caller that already owns a UI lock.
         // The active-window check is only a compatibility exemption for the old
         // "screen bounds are already in points" behavior.
-        let isScreenBounds: Bool = Thread.isMainThread && MainActor.assumeIsolated {
-            self == (PTSceneContext.activeWindow()?.bounds ?? UIScreen.main.bounds)
-        }
+        let isScreenBounds: Bool = {
+            switch ptScreenBoundsClassification {
+            case .activeScene, .coldStartFallback:
+                return true
+            case .ordinary:
+                return false
+            }
+        }()
 
         /// 不参与屏幕rect
         if isScreenBounds {

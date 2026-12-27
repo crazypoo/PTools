@@ -1,0 +1,118 @@
+{
+  "schema": "PT601-V7-Phase-H-Fixture/1",
+  "plan": "PT601-V7-067..078",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-067",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "expandingLabelLayoutAllocatesWidthToSelectedStableID",
+      "negative": "Selected title width is budgeted from stable ID geometry and falls back before it can leave the host or overlap a neighboring hit slot.",
+      "owner": "Expanding-label slot layout"
+    },
+    {
+      "id": "PT601-V7-068",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarItemView.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "selectionProgressUsesOneExistingTitleAndMediaInstance",
+      "negative": "Preview/commit uses the existing item label and media; no duplicate icon or second network-backed content view is created during reflow.",
+      "owner": "Selection progress and title/media synchronization"
+    },
+    {
+      "id": "PT601-V7-069",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift", "PooTools/PTDemoCatalog.swift"],
+      "behaviorTest": "expandingLabelFixtureContract",
+      "negative": "The fixture records small/long title, stable-ID and hit-geometry cases without claiming a real-device recording was executed.",
+      "owner": "01 expanding-label test hand-off"
+    },
+    {
+      "id": "PT601-V7-070",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "notchGeometryClampsDepthAndIslandAnchor",
+      "negative": "Notch depth, island lift and anchor are finite and clamped to the host; the renderer is not the fixed center action implementation.",
+      "owner": "Dynamic notch base renderer"
+    },
+    {
+      "id": "PT601-V7-071",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "floatingIslandUsesSelectedStableSlot",
+      "negative": "The island is derived from the selected stable slot and is decorative; it does not duplicate the live icon or replace the selection transaction owner.",
+      "owner": "02 floating-island renderer"
+    },
+    {
+      "id": "PT601-V7-072",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "floatingIslandSafeGeometryFixture",
+      "negative": "The renderer has a deterministic host fallback and the protruding hit extension routes to the original UIControl rather than a transparent overlay.",
+      "owner": "02 safe notch/body fixture"
+    },
+    {
+      "id": "PT601-V7-073",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "elasticLineKeepsFixedEndpoints",
+      "negative": "The line geometry has fixed endpoints and a bounded moving dot; it is a separate line renderer, not a shared capsule alias.",
+      "owner": "03 elastic-line geometry"
+    },
+    {
+      "id": "PT601-V7-074",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "elasticLineConsumesBoundedProgressAndVelocity",
+      "negative": "Velocity and progress are clamped at the pure geometry boundary; preview remains non-committing and the existing selection display-link owner is not duplicated.",
+      "owner": "03 interaction/settle hand-off"
+    },
+    {
+      "id": "PT601-V7-075",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift", "PooTools/PTDemoCatalog.swift"],
+      "behaviorTest": "elasticLineFixtureContract",
+      "negative": "Endpoint and curve fixtures are source-level contracts; recorded host/video evidence remains outside this repository pass.",
+      "owner": "03 line fixture/test hand-off"
+    },
+    {
+      "id": "PT601-V7-076",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "frostedLensUsesDedicatedMaterialAndBorder",
+      "negative": "The lens has a dedicated reusable effect view and border layer; it does not rely on a color-only capsule or private API.",
+      "owner": "04 frosted-lens renderer"
+    },
+    {
+      "id": "PT601-V7-077",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "lensGeometryStaysWithinSelectedSlot",
+      "negative": "Lens geometry is finite, bounded and cleared on renderer replacement; effects are reused instead of rebuilt per frame.",
+      "owner": "04 lens motion/material hand-off"
+    },
+    {
+      "id": "PT601-V7-078",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "materialFallbackContract",
+      "negative": "The code uses UIKit availability-safe material APIs and a reduce-transparency material fallback; iOS/device image quality remains PENDING_JAX.",
+      "owner": "04 platform/material fixture"
+    }
+  ]
+}

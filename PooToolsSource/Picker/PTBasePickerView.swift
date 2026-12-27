@@ -1553,7 +1553,14 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         let sampledTexts = currentColumns.enumerated().map { component, column in
             sampledTexts(in: column, component: component)
         }
-        let textKey = sampledTexts.flatMap { $0 }.joined(separator: "\u{1F}|")
+        // Length-frame every sample so text containing separators cannot collide
+        // in the metrics cache (for example CJK/emoji paths with the same joiner).
+        let textKey = sampledTexts.map { column in
+            let values = column.map { text in
+                "\(text.utf8.count):\(text)"
+            }.joined(separator: "|")
+            return "\(column.count):\(values)"
+        }.joined(separator: ";")
         let key = PTTreePickerMetricsKey(
             width: PTTreePickerMetricsKey.quantized(width),
             visibleHeight: PTTreePickerMetricsKey.quantized(visibleHeight),
@@ -1620,10 +1627,16 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
 
     private func sampledTexts(in column: [PTTreePickerModel], component: Int) -> [String] {
         guard !column.isEmpty else { return [] }
-        let limit = max(1, pickerStyle.treePickerMetricSampleLimit)
+        // The cap must be applied before any range is materialized.  A large
+        // picker height or a malformed finite value must never create a huge
+        // intermediate sample or an overflowing Int conversion.
+        let limit = min(max(1, pickerStyle.treePickerMetricSampleLimit), 256)
         var prioritized: [Int] = []
+        var seen = Set<Int>(minimumCapacity: limit)
         func appendUnique(_ index: Int) {
-            guard !prioritized.contains(index) else { return }
+            guard prioritized.count < limit,
+                  column.indices.contains(index),
+                  seen.insert(index).inserted else { return }
             prioritized.append(index)
         }
         if selectedRows.indices.contains(component),
@@ -1631,15 +1644,28 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
             let selected = selectedRows[component]
             appendUnique(selected)
             let rowHeight = max(1, pickerStyle.pickerRowHeight.isFinite ? pickerStyle.pickerRowHeight : 1)
-            let visibleRows = max(2, Int(ceil(max(0, pickerView.bounds.height) / rowHeight)) + 2)
-            for index in max(0, selected - visibleRows)...min(column.count - 1, selected + visibleRows) {
-                appendUnique(index)
+            let visibleHeight = pickerView.bounds.height.isFinite ? max(0, pickerView.bounds.height) : 0
+            let visibleRatio = visibleHeight / rowHeight
+            let boundedVisibleRatio = visibleRatio.isFinite
+                ? min(max(0, visibleRatio), CGFloat(limit))
+                : CGFloat(limit)
+            let visibleRows = min(limit,
+                                  max(2, Int(boundedVisibleRatio.rounded(.up)) + 2))
+            let lower = max(0, selected - visibleRows)
+            let upperCandidate = selected > Int.max - visibleRows
+                ? Int.max
+                : selected + visibleRows
+            let upper = min(column.count - 1, upperCandidate)
+            if lower <= upper {
+                for index in lower...upper {
+                    appendUnique(index)
+                    if prioritized.count == limit { break }
+                }
             }
         }
         appendUnique(0)
         appendUnique(column.count - 1)
-        let targetCount = min(max(limit, prioritized.count), 256)
-        for index in column.indices where prioritized.count < targetCount {
+        for index in column.indices where prioritized.count < limit {
             appendUnique(index)
         }
         return prioritized.map { column[$0].pickerDisplayText }

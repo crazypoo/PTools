@@ -38,6 +38,7 @@ public struct PTStorageNamespace: Codable, Hashable, Sendable {
 
 public enum PTStorageError: Error, Sendable, Equatable {
     case invalidKey
+    case namespaceAlreadyOwned
     case encodingFailed
     case decodingFailed
     case unavailable

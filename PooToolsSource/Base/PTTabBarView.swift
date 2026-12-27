@@ -179,6 +179,35 @@ final public class PTTabBarView: UIView {
     // Español: Mantiene una única instantánea inmutable de apariencia para todos los elementos de esta barra.
     // 中文：为当前 TabBar 的所有项目保存一份不可变外观快照。
     public private(set) var appearanceSnapshot: PTTabBarAppearance
+    private var localPresentationOverride: PTTabBarPresentationConfiguration?
+    private var lastEffectivePresentationStyle = PTTabBarEffectivePresentationStyle()
+    private var lastPresentationItemIDs: [String] = []
+    private var presentationLayoutRevision: UInt64 = 0
+    private var presentationWidthConstraints: [NSLayoutConstraint] = []
+    public private(set) var effectivePresentationStyle = PTTabBarEffectivePresentationStyle()
+    public private(set) var presentationLayoutSnapshot = PTTabBarLayoutSnapshot()
+    private let presentationLifecycle = PTTabBarPresentationLifecycle()
+    private let presentationRenderer = PTTabBarPresentationRenderer()
+
+    /// Typed V7 presentation configuration.  Setting it is a local override;
+    /// it never mutates PTAppBaseConfig or another TabBar's appearance.
+    public var presentationConfiguration: PTTabBarPresentationConfiguration {
+        get { (localPresentationOverride ?? appearanceSnapshot.presentationConfiguration).resolved }
+        set {
+            let resolved = newValue.resolved
+            guard localPresentationOverride != resolved else { return }
+            localPresentationOverride = resolved
+            applyPresentationConfiguration(resolved)
+        }
+    }
+
+    /// Restores the bar to the presentation value captured by its appearance.
+    public func clearPresentationOverride() {
+        guard localPresentationOverride != nil else { return }
+        localPresentationOverride = nil
+        applyPresentationConfiguration(presentationConfiguration)
+    }
+
     var tabBarState = PTTabBarState()
 
     /// Opt-in overflow rendering. Existing callers retain the legacy layout.
@@ -560,9 +589,14 @@ final public class PTTabBarView: UIView {
         if window == nil {
             cancelSelectionPreview()
             interruptSelectionAnimation()
+            presentationLifecycle.uninstall()
+            presentationRenderer.uninstall()
             selectionPanGesture.delegate = nil
             selectionAnimator?.stopAnimation(true)
             selectionFadeAnimator?.stopAnimation(true)
+        } else if presentationConfiguration.isCustomMode {
+            if !presentationLifecycle.isInstalled { _ = presentationLifecycle.install() }
+            setNeedsLayout()
         }
     }
 
@@ -687,8 +721,134 @@ final public class PTTabBarView: UIView {
             applyAdaptiveAxisLayout()
             settleSelectionSurface(animated: false)
         }
+        refreshPresentationSnapshot()
         setNeedsLayout()
         superview?.setNeedsLayout()
+    }
+
+    // English: Switch the shared renderer contract without rebuilding item or media instances.
+    // Español: Cambia el contrato compartido del renderer sin reconstruir los elementos ni sus medios.
+    // 中文：切换共用 renderer 契约，但不重建 item、媒体、角标或控制器。
+    private func applyPresentationConfiguration(_ configuration: PTTabBarPresentationConfiguration) {
+        cancelSelectionPreview()
+        interruptSelectionAnimation()
+        if configuration.isCustomMode {
+            if !presentationLifecycle.isInstalled { _ = presentationLifecycle.install() }
+            else { _ = presentationLifecycle.update() }
+        } else {
+            presentationLifecycle.uninstall()
+        }
+        for item in items {
+            item.applyPresentationPolicy(configuration.iconTitlePolicy,
+                                        progress: 1,
+                                        isActive: configuration.isCustomMode)
+        }
+        refreshPresentationSnapshot()
+        setNeedsLayout()
+    }
+
+    private var presentationItemIDs: [String] {
+        guard dynamicConfigs.count == items.count else {
+            return items.indices.map { "index:\($0)" }
+        }
+        return dynamicConfigs.map(\.dynamicIdentity)
+    }
+
+    func refreshPresentationSnapshot() {
+        let configuration = presentationConfiguration.resolved
+        let ids = presentationItemIDs
+        let selectedID = ids.indices.contains(currentIndex) ? ids[currentIndex] : nil
+        let intrinsicWidths = items.enumerated().map { index, item in
+            let titleWidth = item.titleLabelForLayout?.intrinsicContentSize.width ?? 0
+            let contentWidth = item.preferredContentSize.width
+            let base = max(effectiveTouchTarget, contentWidth + 16)
+            let selectedExpansion: CGFloat = configuration.iconTitlePolicy == .selectedHorizontal && index == currentIndex
+                ? titleWidth + max(4, appearanceSnapshot.layout.tabContentSpacing) + 8
+                : 0
+            return base + selectedExpansion
+        }
+        let environment = PTTabBarPresentationEnvironment(
+            itemCount: items.count,
+            availableWidth: bounds.width,
+            requiredWidth: intrinsicWidths.reduce(0, +),
+            isVerticalRail: adaptiveAxis == .verticalEdge,
+            isMinimized: minimizedCenterView.superview != nil,
+            isNativeRenderer: false,
+            hasOverflowProjection: dynamicSurface != nil,
+            hasCenterAction: hasCenterAction,
+            allowsCustomRenderer: true
+        )
+        let effective = PTTabBarEffectivePresentationStyle.resolve(configuration: configuration,
+                                                                      environment: environment)
+        let centered = effective.effective == .orbitCentered
+        let nextSnapshot = PTTabBarLayoutSnapshot.make(
+            ids: ids,
+            viewport: bounds,
+            selectedID: selectedID,
+            intrinsicWidths: intrinsicWidths,
+            minimumHitTarget: configuration.minimumHitTarget,
+            centeredSelection: centered,
+            revision: presentationLayoutRevision &+ 1
+        )
+        let layoutChanged = presentationLayoutSnapshot.slots != nextSnapshot.slots
+            || presentationLayoutSnapshot.selectedID != nextSnapshot.selectedID
+            || presentationLayoutSnapshot.contentWidth != nextSnapshot.contentWidth
+        presentationLayoutRevision &+= 1
+        presentationLayoutSnapshot = nextSnapshot
+        effectivePresentationStyle = effective
+
+        if effective.effective != .standard {
+            if !presentationLifecycle.isInstalled { _ = presentationLifecycle.install() }
+            else if effective != lastEffectivePresentationStyle || layoutChanged || ids != lastPresentationItemIDs {
+                _ = presentationLifecycle.update()
+            }
+            presentationRenderer.update(style: effective.effective,
+                                        snapshot: nextSnapshot,
+                                        configuration: configuration,
+                                        palette: PTTabBarPresentationPalette(normalColor: appearanceSnapshot.normalColor,
+                                                                             selectedColor: appearanceSnapshot.selectedColor,
+                                                                             selectedSurfaceColor: appearanceSnapshot.layout.tabSelectedMetailColor),
+                                        reduceMotion: UIAccessibility.isReduceMotionEnabled,
+                                        items: items)
+        } else {
+            if presentationLifecycle.isInstalled { presentationLifecycle.uninstall() }
+            presentationRenderer.uninstall()
+        }
+        lastEffectivePresentationStyle = effective
+        lastPresentationItemIDs = ids
+
+        let policy = effective.effective == .standard ? .normalVertical : configuration.iconTitlePolicy
+        for (index, item) in items.enumerated() {
+            item.applyPresentationPolicy(policy,
+                                        progress: index == currentIndex ? 1 : 0,
+                                        isActive: effective.effective != .standard)
+        }
+        applyPresentationSlotWidths()
+    }
+
+    private func applyPresentationSlotWidths() {
+        NSLayoutConstraint.deactivate(presentationWidthConstraints)
+        presentationWidthConstraints.removeAll(keepingCapacity: true)
+        let custom = effectivePresentationStyle.effective != .standard
+            && adaptiveAxis == .horizontalClassic
+            && layoutStyle == .normal
+            && !usesScrollableFallback
+            && presentationLayoutSnapshot.slots.count == items.count
+        guard custom else {
+            leftStackView.distribution = .fillEqually
+            rightStackView.distribution = .fillEqually
+            return
+        }
+        leftStackView.distribution = .fill
+        let ids = presentationItemIDs
+        for (index, item) in items.enumerated() {
+            guard ids.indices.contains(index),
+                  let slot = presentationLayoutSnapshot.slot(for: ids[index]) else { continue }
+            let constraint = item.widthAnchor.constraint(equalToConstant: max(0, slot.presentationFrame.width))
+            constraint.priority = .init(999)
+            constraint.isActive = true
+            presentationWidthConstraints.append(constraint)
+        }
     }
 
     private func setupGlassEffect() {
@@ -882,11 +1042,13 @@ final public class PTTabBarView: UIView {
             glassBackgroundView.layer.cornerRadius = radius
             highlightLayer.cornerRadius = radius
             highlightLayer.frame = glassBackgroundView.bounds
+            refreshPresentationSnapshot()
             return
         }
         refreshDynamicProjection()
         if dynamicSurface != nil {
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
+            refreshPresentationSnapshot()
             return
         }
         refreshClassicScrollFallback()
@@ -918,6 +1080,7 @@ final public class PTTabBarView: UIView {
             // 如果开启了底色遮罩游标，顺便对其进行无动画校正
             updateSelectionMaskFrame(to: currentIndex, animated: false, ensuringLayout: false)
         }
+        refreshPresentationSnapshot()
     }
 
     // English: Re-layout the existing stacks for a vertical rail without rebuilding badges, Lottie or callbacks.
@@ -974,6 +1137,11 @@ final public class PTTabBarView: UIView {
                                 savedBadges: [String: (configuration: PTBadgeConfiguration, media: UIView)] = [:]) {
 
         // 清空
+        // A previous flip/renderer pass may retain item references for transform
+        // cleanup. Clear that owner before the old item instances leave the bar.
+        presentationRenderer.cancel()
+        NSLayoutConstraint.deactivate(presentationWidthConstraints)
+        presentationWidthConstraints.removeAll(keepingCapacity: true)
         items.forEach {
             $0.releaseContentForReuse()
             $0.removeFromSuperview()
@@ -1920,6 +2088,17 @@ final public class PTTabBarView: UIView {
             let centerPoint = convert(point, to: centerButton)
             if centerButton.bounds.contains(centerPoint) {
                 return centerButton
+            }
+        }
+
+        // V7 decorations may protrude beyond the model slot.  Route only the
+        // approved hit extension back to the real UIControl; the decoration
+        // itself never becomes an interactive overlay.
+        if effectivePresentationStyle.effective != .standard {
+            for slot in presentationLayoutSnapshot.slots
+                where slot.hitFrame.contains(point) && !slot.modelFrame.contains(point) {
+                guard let index = presentationItemIDs.firstIndex(of: slot.id), items.indices.contains(index) else { continue }
+                return items[index]
             }
         }
 

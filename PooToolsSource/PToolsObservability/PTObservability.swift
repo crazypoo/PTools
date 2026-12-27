@@ -119,39 +119,61 @@ public actor PTObservabilityRecorder {
     private func redact(_ record: PTObservabilityRecord) -> PTObservabilityRecord {
         func redact(_ attributes: [String: String]) -> [String: String] {
             attributes.reduce(into: [String: String]()) { result, item in
-                let key = item.key.lowercased()
-                result[item.key] = configuration.redactedKeys.contains(key) ? "[REDACTED]" : item.value
+                result[item.key] = isSensitiveKey(item.key)
+                    ? "[REDACTED]"
+                    : redactText(item.value)
             }
         }
         switch record {
         case .event(let event):
-            return .event(PTObservabilityEvent(name: event.name,
+            return .event(PTObservabilityEvent(name: redactText(event.name),
                                                attributes: redact(event.attributes),
-                                               context: event.context,
+                                               context: PTObservabilityContext(values: redact(event.context.values)),
                                                spanContext: event.spanContext,
                                                timestamp: event.timestamp))
-        case .metric:
-            return record
+        case .metric(let metric):
+            return .metric(PTObservabilityMetric(name: redactText(metric.name),
+                                                 value: metric.value,
+                                                 unit: redactText(metric.unit)))
         case .breadcrumb(let breadcrumb):
             return .breadcrumb(PTObservabilityBreadcrumb(message: redactText(breadcrumb.message),
-                                                         category: breadcrumb.category))
+                                                         category: redactText(breadcrumb.category)))
         case .span(let span):
-            return .span(PTObservabilitySpan(name: span.name,
+            return .span(PTObservabilitySpan(name: redactText(span.name),
                                              duration: span.duration,
                                              attributes: redact(span.attributes),
                                              context: span.context))
         case .error(let error):
-            return .error(PTObservabilityErrorSnapshot(domain: error.domain,
+            return .error(PTObservabilityErrorSnapshot(domain: redactText(error.domain),
                                                        code: error.code,
                                                        message: redactText(error.message),
                                                        context: PTObservabilityContext(values: redact(error.context.values))))
         }
     }
 
+    private func isSensitiveKey(_ value: String) -> Bool {
+        let normalized = value.lowercased().filter { $0.isLetter || $0.isNumber }
+        let configured = configuration.redactedKeys.map {
+            $0.lowercased().filter { $0.isLetter || $0.isNumber }
+        }
+        let builtIn = ["authorization", "cookie", "token", "password", "secret",
+                       "apikey", "accesskey", "privatekey", "sessionid", "userid",
+                       "email", "phone", "mobile", "credential"]
+        return configured.contains(normalized)
+            || builtIn.contains { normalized == $0 || normalized.contains($0) }
+    }
+
     private func redactText(_ value: String) -> String {
         var result = value
-        for key in configuration.redactedKeys {
-            let pattern = "(?i)(\(NSRegularExpression.escapedPattern(for: key))\\s*[=:]\\s*)[^&\\s,;]+"
+        let keys = Set(configuration.redactedKeys)
+            .union(["authorization", "cookie", "token", "password", "secret",
+                    "api[_-]?key", "access[_-]?key", "private[_-]?key",
+                    "session[_-]?id", "user[_-]?id", "email", "phone", "mobile", "credential"])
+        for key in keys {
+            let escaped = key.contains("\\") || key.contains("[")
+                ? key
+                : NSRegularExpression.escapedPattern(for: key)
+            let pattern = "(?i)(\\b(?:\(escaped))\\b\\s*[=:]\\s*)[^&\\s,;]+"
             if let expression = try? NSRegularExpression(pattern: pattern) {
                 let range = NSRange(result.startIndex..<result.endIndex, in: result)
                 result = expression.stringByReplacingMatches(in: result,
@@ -166,11 +188,39 @@ public actor PTObservabilityRecorder {
     private func removeContinuation(_ id: UUID) { continuations[id] = nil }
 }
 
+public enum PTObservabilityPersistenceError: Error, Equatable, Sendable {
+    case recordTooLarge
+    case unreadableFile
+    case invalidRecord
+    case diskFailure(String)
+}
+
+/// Optional result-aware delivery contract.  The original sink protocol stays
+/// source-compatible; persistent flushing uses this contract when available
+/// so a failed sink never acknowledges the corresponding durable record.
+public protocol PTObservabilityDeliverySink: PTObservabilitySink {
+    func receiveResult(_ record: PTObservabilityRecord) async -> Bool
+}
+
+public extension PTObservabilityDeliverySink {
+    func receive(_ record: PTObservabilityRecord) async {
+        _ = await receiveResult(record)
+    }
+}
+
+private struct PTStoredObservabilityRecord: Codable, Hashable, Sendable {
+    let id: UUID
+    let createdAt: Date
+    let record: PTObservabilityRecord
+}
+
 public actor PTPersistentObservabilityBuffer {
     public let fileURL: URL
     public let maximumBytes: Int
     public let maximumRecords: Int
     public let maximumAge: Duration?
+
+    private var inFlightFlush: Task<Int, Never>?
 
     public init(fileURL: URL,
                 maximumBytes: Int = 2 * 1024 * 1024,
@@ -182,62 +232,176 @@ public actor PTPersistentObservabilityBuffer {
         self.maximumAge = maximumAge
     }
 
+    /// Compatibility entry point. Use appendChecked when the caller needs the
+    /// typed disk/size error instead of the historical best-effort behavior.
     public func append(_ record: PTObservabilityRecord) {
-        guard let encoded = try? JSONEncoder().encode(record) else { return }
-        var lines = readLines()
-        lines.append(encoded)
-        writeLines(Array(lines.suffix(maximumRecords)))
+        try? appendChecked(record)
+    }
+
+    public func appendChecked(_ record: PTObservabilityRecord) throws {
+        let stored = PTStoredObservabilityRecord(id: UUID(), createdAt: .now, record: record)
+        let encoded = try JSONEncoder().encode(stored)
+        guard encoded.count + 1 <= maximumBytes else {
+            throw PTObservabilityPersistenceError.recordTooLarge
+        }
+        var records = try currentRecords()
+        records.append(stored)
+        try writeRecords(Array(records.suffix(maximumRecords)))
     }
 
     public func pending() -> [PTObservabilityRecord] {
-        let cutoff = maximumAge.map { Date.now.addingTimeInterval(-Self.seconds($0)) }
-        return readLines().compactMap { line in
-            guard let record = try? JSONDecoder().decode(PTObservabilityRecord.self, from: line) else { return nil }
-            guard let cutoff else { return record }
-            return Self.date(of: record) >= cutoff ? record : nil
-        }
+        (try? pendingChecked()) ?? []
+    }
+
+    public func pendingChecked() throws -> [PTObservabilityRecord] {
+        try currentRecords().map(\.record)
     }
 
     public func removeAll() {
         try? FileManager.default.removeItem(at: fileURL)
     }
 
+    /// Flushes one immutable ID batch at a time. New appends can interleave
+    /// while sinks await, but acknowledge removes only the snapshotted IDs.
     public func flush(to sinks: [any PTObservabilitySink]) async -> Int {
-        let records = pending()
-        guard !records.isEmpty, !sinks.isEmpty else { return 0 }
-        for record in records {
-            for sink in sinks { await sink.receive(record) }
+        if let inFlightFlush { return await inFlightFlush.value }
+        let task = Task { [weak self] in
+            guard let self else { return 0 }
+            return await self.performFlush(to: sinks)
         }
-        removeAll()
-        return records.count
+        inFlightFlush = task
+        let result = await task.value
+        inFlightFlush = nil
+        return result
     }
 
-    private func readLines() -> [Data] {
-        guard let data = try? Data(contentsOf: fileURL) else { return [] }
-        return data.split(separator: 0x0A, omittingEmptySubsequences: true).map(Data.init)
+    private func performFlush(to sinks: [any PTObservabilitySink]) async -> Int {
+        guard !sinks.isEmpty, let snapshot = try? currentRecords(), !snapshot.isEmpty else { return 0 }
+        let batch = Array(snapshot.prefix(maximumRecords))
+        for stored in batch {
+            for sink in sinks {
+                guard !Task.isCancelled else { return 0 }
+                let delivered: Bool
+                if let resultSink = sink as? any PTObservabilityDeliverySink {
+                    delivered = await resultSink.receiveResult(stored.record)
+                } else {
+                    await sink.receive(stored.record)
+                    delivered = true
+                }
+                guard delivered else { return 0 }
+                guard !Task.isCancelled else { return 0 }
+            }
+        }
+        return acknowledge(Set(batch.map(\.id))) ? batch.count : 0
     }
 
-    private func writeLines(_ lines: [Data]) {
+    private func acknowledge(_ ids: Set<UUID>) -> Bool {
+        do {
+            let remaining = try readStoredRecords().filter { !ids.contains($0.id) }
+            try writeRecords(remaining)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    private func currentRecords() throws -> [PTStoredObservabilityRecord] {
+        let records = try readStoredRecords()
+        guard let maximumAge else { return records }
+        let cutoff = Date.now.addingTimeInterval(-Self.seconds(maximumAge))
+        return records.filter { $0.createdAt >= cutoff }
+    }
+
+    private func readStoredRecords() throws -> [PTStoredObservabilityRecord] {
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return [] }
+        let attributes: [FileAttributeKey: Any]
+        do {
+            attributes = try FileManager.default.attributesOfItem(atPath: fileURL.path)
+        } catch {
+            throw PTObservabilityPersistenceError.diskFailure(String(describing: error))
+        }
+        let modificationDate = attributes[.modificationDate] as? Date ?? .distantPast
+        let data: Data
+        do {
+            data = try readDataWithinBudget()
+        } catch let error as PTObservabilityPersistenceError {
+            throw error
+        } catch {
+            throw PTObservabilityPersistenceError.unreadableFile
+        }
+
+        let newline: UInt8 = 0x0A
+        var records: [PTStoredObservabilityRecord] = []
+        for rawLine in data.split(separator: newline, omittingEmptySubsequences: true) {
+            var line = Data(rawLine)
+            if line.last == 0x0D { line.removeLast() }
+            if let stored = try? JSONDecoder().decode(PTStoredObservabilityRecord.self, from: line) {
+                records.append(stored)
+                continue
+            }
+            if let legacy = try? JSONDecoder().decode(PTObservabilityRecord.self, from: line) {
+                let createdAt: Date
+                if case .event(let event) = legacy {
+                    createdAt = event.timestamp
+                } else {
+                    createdAt = modificationDate
+                }
+                records.append(PTStoredObservabilityRecord(id: UUID(),
+                                                           createdAt: createdAt,
+                                                           record: legacy))
+                continue
+            }
+            throw PTObservabilityPersistenceError.invalidRecord
+        }
+        return records
+    }
+
+    private func readDataWithinBudget() throws -> Data {
+        let attributes = try FileManager.default.attributesOfItem(atPath: fileURL.path)
+        let fileSize = (attributes[.size] as? NSNumber)?.uint64Value ?? 0
+        let budget = UInt64(maximumBytes)
+        let handle = try FileHandle(forReadingFrom: fileURL)
+        defer { try? handle.close() }
+        if fileSize <= budget {
+            return try handle.readToEnd() ?? Data()
+        }
+
+        try handle.seek(toOffset: fileSize - budget)
+        let tail = try handle.readToEnd() ?? Data()
+        guard let newline = tail.firstIndex(of: 0x0A) else { return Data() }
+        return Data(tail[tail.index(after: newline)...])
+    }
+
+    private func writeRecords(_ records: [PTStoredObservabilityRecord]) throws {
+        var encodedLines: [Data] = []
+        for record in records.suffix(maximumRecords) {
+            let encoded = try JSONEncoder().encode(record)
+            guard encoded.count + 1 <= maximumBytes else {
+                throw PTObservabilityPersistenceError.recordTooLarge
+            }
+            encodedLines.append(encoded)
+        }
+
+        var selected: [Data] = []
+        var byteCount = 0
+        for line in encodedLines.reversed() {
+            let cost = line.count + 1
+            guard byteCount + cost <= maximumBytes else { break }
+            selected.append(line)
+            byteCount += cost
+        }
+        selected.reverse()
         var output = Data()
-        for line in lines {
+        for line in selected {
             output.append(line)
             output.append(0x0A)
         }
-        if output.count > maximumBytes { output = output.suffix(maximumBytes) }
         do {
             try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(),
                                                      withIntermediateDirectories: true)
             try output.write(to: fileURL, options: [.atomic])
         } catch {
-            return
-        }
-    }
-
-    private static func date(of record: PTObservabilityRecord) -> Date {
-        switch record {
-        case .event(let value): return value.timestamp
-        case .breadcrumb: return .now
-        case .metric, .span, .error: return .now
+            throw PTObservabilityPersistenceError.diskFailure(String(describing: error))
         }
     }
 
@@ -293,14 +457,15 @@ public actor PTSpanHandle {
 // English: Forward typed observability records to the existing PTools logging pipeline.
 // Español: Reenvía registros tipados de observabilidad al pipeline de logging existente de PTools.
 // 中文：将类型化可观测性记录转发到现有 PTools 日志管线。
-public struct PTLoggingObservabilitySink: PTObservabilitySink {
+public struct PTLoggingObservabilitySink: PTObservabilityDeliverySink {
     public let identifier: String
     public init(identifier: String = "ptools.observability.logging") {
         self.identifier = identifier
     }
 
-    public func receive(_ record: PTObservabilityRecord) async {
+    public func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
         PTLogger.log(String(describing: record), level: .info, category: .general)
+        return true
     }
 }
 
@@ -308,7 +473,7 @@ public struct PTLoggingObservabilitySink: PTObservabilitySink {
 // English: Use Apple's native Logger without recreating a second logging configuration.
 // Español: Usa el Logger nativo de Apple sin recrear una segunda configuración de logging.
 // 中文：使用 Apple 原生 Logger，不重复创建第二套日志配置。
-public struct PTOSLogObservabilitySink: PTObservabilitySink {
+public struct PTOSLogObservabilitySink: PTObservabilityDeliverySink {
     public let identifier: String
     private let logger: Logger
 
@@ -319,8 +484,9 @@ public struct PTOSLogObservabilitySink: PTObservabilitySink {
         self.logger = Logger(subsystem: subsystem, category: category)
     }
 
-    public func receive(_ record: PTObservabilityRecord) async {
+    public func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
         logger.info("\(String(describing: record), privacy: .public)")
+        return true
     }
 }
 #endif
@@ -328,7 +494,7 @@ public struct PTOSLogObservabilitySink: PTObservabilitySink {
 // English: Bounded JSON-lines persistence keeps observability useful after a relaunch without unbounded disk growth.
 // Español: La persistencia JSONL acotada conserva la observabilidad tras un relanzamiento sin crecimiento ilimitado del disco.
 // 中文：有界 JSON Lines 持久化让重启后仍可查看观测记录，同时避免磁盘无限增长。
-public actor PTFileObservabilitySink: PTObservabilitySink {
+public actor PTFileObservabilitySink: PTObservabilityDeliverySink {
     public let identifier: String
     private let fileURL: URL
     private let maximumBytes: Int
@@ -341,8 +507,9 @@ public actor PTFileObservabilitySink: PTObservabilitySink {
         self.identifier = identifier
     }
 
-    public func receive(_ record: PTObservabilityRecord) async {
-        guard let data = try? JSONEncoder().encode(record) else { return }
+    public func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
+        guard let data = try? JSONEncoder().encode(record),
+              data.count + 1 <= maximumBytes else { return false }
         do {
             try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(),
                                                      withIntermediateDirectories: true)
@@ -350,11 +517,17 @@ public actor PTFileObservabilitySink: PTObservabilitySink {
             existing.append(data)
             existing.append(0x0A)
             if existing.count > maximumBytes {
-                existing = existing.suffix(maximumBytes)
+                let tail = Data(existing.suffix(maximumBytes))
+                if let newline = tail.firstIndex(of: 0x0A) {
+                    existing = Data(tail[tail.index(after: newline)...])
+                } else {
+                    existing = Data()
+                }
             }
             try existing.write(to: fileURL, options: [.atomic])
+            return true
         } catch {
-            return
+            return false
         }
     }
 }
@@ -362,7 +535,7 @@ public actor PTFileObservabilitySink: PTObservabilitySink {
 // English: Sends redacted observability batches through URLSession and never blocks the recorder actor.
 // Español: Envía lotes de observabilidad redactados mediante URLSession sin bloquear el actor registrador.
 // 中文：通过 URLSession 发送已脱敏的观测批次，不阻塞 recorder actor。
-public struct PTHTTPObservabilitySink: PTObservabilitySink {
+public struct PTHTTPObservabilitySink: PTObservabilityDeliverySink {
     public let identifier: String
     public let endpoint: URL
     public let session: URLSession
@@ -375,12 +548,14 @@ public struct PTHTTPObservabilitySink: PTObservabilitySink {
         self.identifier = identifier
     }
 
-    public func receive(_ record: PTObservabilityRecord) async {
-        guard let body = try? JSONEncoder().encode(record) else { return }
+    public func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
+        guard let body = try? JSONEncoder().encode(record) else { return false }
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
         request.httpBody = body
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        _ = try? await session.data(for: request)
+        guard let (_, response) = try? await session.data(for: request),
+              let httpResponse = response as? HTTPURLResponse else { return false }
+        return (200..<300).contains(httpResponse.statusCode)
     }
 }

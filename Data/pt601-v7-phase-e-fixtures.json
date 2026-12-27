@@ -1,0 +1,74 @@
+{
+  "schema": "PT601-V7-Phase-E-Fixture/1",
+  "plan": "PT601-V7-042..049",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-042",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTCollectionInteractionCoordinator.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift"],
+      "negative": "Paging quotient is validated before rounding, Int conversion is clamped, modulo is bounded for negative and huge pages, and zero/non-finite geometry leaves the UIKit target unchanged.",
+      "owner": "PTCollectionPagingMath finite paging boundary"
+    },
+    {
+      "id": "PT601-V7-043",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift"],
+      "negative": "Orthogonal callbacks capture stable section identity, snapshot/layout revisions, and re-check state after the scroll callback; stale sections and duplicate page events are suppressed.",
+      "owner": "PTCollectionView orthogonal callback revision"
+    },
+    {
+      "id": "PT601-V7-044",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Picker/PTBasePickerView.swift", "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"],
+      "negative": "TreePicker samples are capped before range construction, deduplicated with Set, and keyed with length-framed text; non-finite/huge geometry cannot create an unbounded intermediate sample and CJK/emoji text remains distinguishable.",
+      "owner": "PTTreePicker visible metrics sampling"
+    },
+    {
+      "id": "PT601-V7-045",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PageControl/PTPageControllable.swift", "PooToolsSource/PageControl/PTScrollingPageControl.swift"],
+      "negative": "Page counts have a render budget, geometry and hit testing reject non-finite/zero units, and progress-to-page conversion clamps before Int without changing normal animation/accessibility paths.",
+      "owner": "PTScrollingPageControl finite public geometry"
+    },
+    {
+      "id": "PT601-V7-046",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift", "PooToolsSource/PToolsConstraintLayout/PTLayoutCore.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "negative": "Constraint activation rejects mixed-owner handles inside one group before mutation while allowing multiple complete owner groups; existing rollback and TabBar selection generation remain intact and SnapKit is not removed.",
+      "owner": "PTLayout multi-owner registry and TabBar generation boundary"
+    },
+    {
+      "id": "PT601-V7-047",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsForm/PTForm.swift", "PooToolsSource/PToolsForm/PTFormView.swift"],
+      "negative": "Form cells reject late callbacks after reuse, the rendered UI keeps a revision-owned issue snapshot, and stale validation cannot re-enable or display an old revision after a field mutation.",
+      "owner": "PTForm render snapshot and cell validation lifecycle"
+    },
+    {
+      "id": "PT601-V7-048",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/SearchBar/PTSearchBar.swift", "PooToolsSource/PToolsCore/PTTimeScheduler.swift"],
+      "negative": "Search debounce uses the shared finite clock converter, cancels one generation for clear/programmatic/IME changes, and never schedules a request from provisional marked text or invalid delay input.",
+      "owner": "PTSearchBar debounce generation and IME boundary"
+    },
+    {
+      "id": "PT601-V7-049",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Category/CGRect+PTEX.swift", "PooToolsSource/PToolsUIFoundation/PTUIKitSceneResolver.swift", "PooToolsSource/Category/AutoScale+PTEX.swift"],
+      "negative": "CGRect screen-bounds exemption explicitly distinguishes active-scene geometry from cold-start fallback; scene-aware view/window APIs remain preferred and UIScreen.main uses are classified as metadata or documented detached-host fallback.",
+      "owner": "Scene geometry classification and legacy screen fallback"
+    }
+  ]
+}

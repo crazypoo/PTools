@@ -124,8 +124,9 @@
       "id": "PT601-V4-081",
       "status": "NO_CHANGE_VERIFIED",
       "source": ["PooToolsSource/PermissionCore/PTPermission.swift", "PooToolsSource/PermissionCore/PTPermissionText.swift", "PooToolsSource/Core/PTLayerExports.swift", "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift", "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift", "Package.swift", "Data/pt601-v4-phase-f-governance.json"],
-      "needles": ["POOTOOLS_SPLIT_PERMISSION_CORE", "canImport(PToolsPermissionCore)", "PToolsPermissionCore", "fallbackPolicy"],
-      "negative": "The SwiftPM owner is unique; the direct-source fallback remains only for hosts without the standalone module and is not deleted without a real CocoaPods/source-host migration.",
+      "needles": ["canonicalPermissionOwner", "PToolsPermissionCore", "fallbackPolicy"],
+      "forbidden": ["POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)", "class PTPermission"],
+      "negative": "The SwiftPM owner is unique; the facade imports and aliases PToolsPermissionCore without recreating a second PTPermission owner.",
       "owner": "Permission graph"
     },
     {

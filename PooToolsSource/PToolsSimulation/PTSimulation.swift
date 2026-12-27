@@ -98,7 +98,7 @@ public actor PTSimulationRuntime {
 public actor PTMockConnectivityProvider: PTSimulationConnectivityProviding, PTConnectivityProviding {
     private var online: Bool
     private var snapshot: PTConnectivitySnapshot
-    private var transitionCount = 0
+    private var transitionCount: UInt64 = 0
     private var lastOfflineDate: Date?
     private var lastRecoveryDate: Date?
     private var streamContinuations: [UUID: AsyncStream<PTConnectivitySnapshot>.Continuation] = [:]
@@ -112,7 +112,9 @@ public actor PTMockConnectivityProvider: PTSimulationConnectivityProviding, PTCo
         let wasOnline = online
         online = value
         snapshot = PTConnectivitySnapshot(status: value ? .satisfied : .unsatisfied)
-        transitionCount += 1
+        if transitionCount < UInt64.max {
+            transitionCount += 1
+        }
         if value, !wasOnline { lastRecoveryDate = .now }
         if !value, wasOnline { lastOfflineDate = .now }
         streamContinuations.values.forEach { $0.yield(snapshot) }

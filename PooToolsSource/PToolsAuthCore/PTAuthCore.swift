@@ -26,6 +26,25 @@ public struct PTAuthToken: Codable, Hashable, Sendable {
     }
 }
 
+// English: Persisted credentials carry an optional account identity and
+// revision so a late token write cannot be mistaken for the current session.
+// Español: Las credenciales persistidas llevan identidad de cuenta y revisión
+// opcionales para que una escritura tardía no parezca la sesión actual.
+// 中文：持久化凭据携带可选账号身份和版本，避免延迟写入被误认为当前会话。
+public struct PTAuthCredentialEnvelope: Codable, Hashable, Sendable {
+    public let userID: String?
+    public let revision: UInt64
+    public let token: PTAuthToken
+
+    public init(userID: String? = nil,
+                revision: UInt64 = 0,
+                token: PTAuthToken) {
+        self.userID = userID
+        self.revision = revision
+        self.token = token
+    }
+}
+
 public struct PTAuthSession: Codable, Hashable, Sendable {
     public let userID: String
     public let token: PTAuthToken
@@ -66,6 +85,21 @@ public protocol PTAuthCredentialStore: Sendable {
     func loadToken() async throws -> PTAuthToken?
     func saveToken(_ token: PTAuthToken) async throws
     func removeToken() async throws
+    func loadCredentialEnvelope() async throws -> PTAuthCredentialEnvelope?
+    func saveCredentialEnvelope(_ envelope: PTAuthCredentialEnvelope) async throws
+}
+
+public extension PTAuthCredentialStore {
+    // Legacy stores remain source-compatible.  Their records are explicitly
+    // unscoped and are bound to the caller-provided account during restore.
+    func loadCredentialEnvelope() async throws -> PTAuthCredentialEnvelope? {
+        guard let token = try await loadToken() else { return nil }
+        return PTAuthCredentialEnvelope(token: token)
+    }
+
+    func saveCredentialEnvelope(_ envelope: PTAuthCredentialEnvelope) async throws {
+        try await saveToken(envelope.token)
+    }
 }
 
 public protocol PTAuthRemoteProvider: Sendable {

@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -37,6 +38,20 @@ def main() -> int:
     missing = [str(path.relative_to(ROOT)) for path in (BASELINE, CURRENT, ALLOWLIST) if not path.is_file()]
     if missing:
         raise SystemExit("FAIL [PT601_V5_API_DIFF] missing input: " + ", ".join(missing))
+
+    if shutil.which("ruby") is None:
+        payload = {
+            "schema": "PT601-V5-API-Diff/1",
+            "baseline": str(BASELINE.relative_to(ROOT)),
+            "current": str(CURRENT.relative_to(ROOT)),
+            "removalManifest": str(ALLOWLIST.relative_to(ROOT)),
+            "status": "BLOCKED_ENV",
+            "reason": "Ruby is required for Scripts/compare_public_api.rb",
+        }
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("BLOCKED_ENV [PT601_V5_API_DIFF] ruby is unavailable")
+        return 78
 
     command = [
         "ruby",

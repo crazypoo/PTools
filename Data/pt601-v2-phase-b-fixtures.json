@@ -22,9 +22,9 @@
   ],
   "condition_inventory": {
     "baseline_swift_package_if_lines": 704,
-    "current_swift_package_if_lines": 704,
-    "current_exact_simple_swift_package_if": 700,
-    "current_swift_package_condition_lines": 709,
+    "current_swift_package_if_lines": 710,
+    "current_exact_simple_swift_package_if": 706,
+    "current_swift_package_condition_lines": 715,
     "policy": [
       "import-bridge",
       "shared-source",

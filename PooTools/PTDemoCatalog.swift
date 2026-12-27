@@ -262,6 +262,7 @@ enum PTDemoRegistry {
         make("ui.progress-bar", "PooToolsProgressBar", "进度条", .uiComponents, .interactive, .sheet, .runnable, legacy: "进度条", tags: ["progress"]),
         make("ui.alert", "PooToolsBanner", "Alert", .uiComponents, .interactive, .sheet, .runnable, legacy: "Alert", tags: ["alert", "action-sheet"]),
         make("ui.tabbar-insets", "PToolsUIFoundation", "TabBar Item Insets", .uiComponents, .interactive, .push, .runnable, legacy: "TabBar Item Insets", tags: ["tabbar", "selection", "insets", "offset"]),
+        make("ui.tabbar-presentation-gallery", "PToolsUIFoundation", "TabBar Presentation Gallery", .uiComponents, .interactive, .push, .runnable, tags: ["tabbar", "v7", "gallery", "effects", "accessibility"]),
         make("ui.gradient-rendering", "PToolsUIFoundation", "Gradient Rendering", .uiComponents, .interactive, .push, .runnable, legacy: "Gradient Rendering", tags: ["gradient", "label", "image-view"]),
         make("ui.control-menu", "PooToolsCore", "UIControl Menu", .uiComponents, .interactive, .push, .runnable, legacy: "UIControl Menu", tags: ["menu", "uicontrol", "selection", "swift6"]),
         make("ui.menu", "PToolsUIFoundation", "Menu", .uiComponents, .interactive, .sheet, .runnable, legacy: "Menu", tags: ["menu"]),
@@ -454,6 +455,8 @@ final class PTDemoCoordinator {
             return PTHeartRateViewController()
         case "ui.tabbar-insets":
             return PTTabBarInsetsDemoViewController()
+        case "ui.tabbar-presentation-gallery":
+            return PTTabBarPresentationGalleryViewController()
         case "ui.gradient-rendering":
             return PTGradientRenderingDemoViewController()
         case "ui.collection-refresh-lab":
@@ -3908,6 +3911,339 @@ final class PTMissingModuleDemoViewController: UIViewController {
                 self?.present(web, animated: true)
             }
             self?.show("WebView fixture loaded")
+        }
+    }
+}
+
+// English: Interactive host for all V7 presentation modes. It deliberately uses
+// the real PTTabBarView and real child controllers instead of a screenshot or
+// a video replay, so selection and fallback can be inspected in the Demo app.
+// Español: Host interactivo para todos los modos de presentación V7. Usa el
+// PTTabBarView real y controladores hijos reales, no una captura ni un vídeo.
+// 中文：V7 全模式交互宿主，使用真实 PTTabBarView 和真实子控制器，不使用截图或视频回放。
+@MainActor
+private final class PTTabBarPresentationGalleryViewController: UIViewController {
+    private let bar = PTTabBarView()
+    private let contentHost = UIView()
+    private let modeControl = UISegmentedControl(items: PTTabBarPresentationMode.allCases.map { $0.rawValue })
+    private let countControl = UISegmentedControl(items: ["2", "3", "5", "6", "12"])
+    private let paletteControl = UISegmentedControl(items: ["Blue", "Green", "Orange", "Purple"])
+    private let materialControl = UISegmentedControl(items: ["Classic", "Material", "Glass"])
+    private let fluidControl = UISegmentedControl(items: ["Default", "Water", "Viscous", "Ink"])
+    private let reduceMotionSwitch = UISwitch()
+    private let centerSwitch = UISwitch()
+    private let overflowSwitch = UISwitch()
+    private let railSwitch = UISwitch()
+    private let miniSwitch = UISwitch()
+    private let intensitySlider = UISlider()
+    private let durationSlider = UISlider()
+    private let statusLabel = UILabel()
+    private let controlsScrollView = UIScrollView()
+    private var hosts: [UIViewController] = []
+    private var currentHost: UIViewController?
+    private var currentIndex = 0
+    private var isApplying = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "TabBar Presentation Gallery"
+        view.backgroundColor = .systemBackground
+        configureControls()
+        configureBar()
+        configureInitialValues()
+        rebuildGallery()
+    }
+
+    private func configureControls() {
+        modeControl.selectedSegmentIndex = 0
+        countControl.selectedSegmentIndex = 2
+        paletteControl.selectedSegmentIndex = 0
+        materialControl.selectedSegmentIndex = 0
+        fluidControl.selectedSegmentIndex = 0
+        intensitySlider.minimumValue = 0.5
+        intensitySlider.maximumValue = 1.5
+        intensitySlider.value = 1
+        durationSlider.minimumValue = 0
+        durationSlider.maximumValue = 0.8
+        durationSlider.value = 0.32
+        statusLabel.numberOfLines = 0
+        statusLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
+        statusLabel.textColor = .secondaryLabel
+
+        let rows: [(String, UIView)] = [
+            ("Mode", modeControl),
+            ("Tabs", countControl),
+            ("Palette", paletteControl),
+            ("Material", materialControl),
+            ("Drag / physics", fluidControl),
+            ("Reduce Motion", reduceMotionSwitch),
+            ("Center action", centerSwitch),
+            ("Overflow", overflowSwitch),
+            ("Vertical rail", railSwitch),
+            ("Mini", miniSwitch),
+            ("Intensity", intensitySlider),
+            ("Duration", durationSlider)
+        ]
+        let stack = UIStackView()
+        stack.axis = .vertical
+        stack.spacing = 8
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        controlsScrollView.showsVerticalScrollIndicator = true
+        controlsScrollView.addSubview(stack)
+        view.addSubview(controlsScrollView)
+        view.addSubview(contentHost)
+        view.addSubview(bar)
+        view.addSubview(statusLabel)
+
+        for (title, control) in rows {
+            let label = UILabel()
+            label.text = title
+            label.font = .preferredFont(forTextStyle: .footnote)
+            label.textColor = .secondaryLabel
+            label.widthAnchor.constraint(equalToConstant: 96).isActive = true
+            let row = UIStackView(arrangedSubviews: [label, control])
+            row.axis = .horizontal
+            row.alignment = .center
+            row.spacing = 10
+            stack.addArrangedSubview(row)
+        }
+        stack.addArrangedSubview(statusLabel)
+
+        [modeControl, countControl, paletteControl, materialControl, fluidControl].forEach {
+            $0.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
+        }
+        [reduceMotionSwitch, centerSwitch, overflowSwitch, railSwitch, miniSwitch].forEach {
+            $0.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
+        }
+        intensitySlider.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
+        durationSlider.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
+
+        NSLayoutConstraint.activate([
+            controlsScrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+            controlsScrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 12),
+            controlsScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -12),
+            controlsScrollView.heightAnchor.constraint(equalToConstant: 252),
+            stack.topAnchor.constraint(equalTo: controlsScrollView.contentLayoutGuide.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: controlsScrollView.contentLayoutGuide.bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: controlsScrollView.frameLayoutGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: controlsScrollView.frameLayoutGuide.trailingAnchor),
+            contentHost.topAnchor.constraint(equalTo: controlsScrollView.bottomAnchor, constant: 8),
+            contentHost.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            contentHost.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            contentHost.bottomAnchor.constraint(equalTo: bar.topAnchor),
+            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            bar.heightAnchor.constraint(greaterThanOrEqualToConstant: 70)
+        ])
+    }
+
+    private func configureBar() {
+        bar.backgroundColor = .secondarySystemBackground
+        bar.didSelectIndex = { [weak self] index in
+            guard let self else { return }
+            self.currentIndex = index
+            self.showHost(at: index)
+            self.updateStatus()
+        }
+        bar.didTapCenter = { [weak self] in
+            self?.statusLabel.text = "center action · independent from selected visual ID"
+        }
+    }
+
+    private func configureInitialValues() {
+        reduceMotionSwitch.isOn = UIAccessibility.isReduceMotionEnabled
+    }
+
+    @objc private func galleryControlChanged() {
+        guard !isApplying else { return }
+        rebuildGallery()
+    }
+
+    private var selectedMode: PTTabBarPresentationMode {
+        let modes = PTTabBarPresentationMode.allCases
+        guard modes.indices.contains(modeControl.selectedSegmentIndex) else { return .standard }
+        return modes[modeControl.selectedSegmentIndex]
+    }
+
+    private var selectedCount: Int {
+        let counts = [2, 3, 5, 6, 12]
+        guard counts.indices.contains(countControl.selectedSegmentIndex) else { return 5 }
+        return counts[countControl.selectedSegmentIndex]
+    }
+
+    private func selectedPalette() -> (normal: UIColor, selected: UIColor, surface: UIColor) {
+        switch paletteControl.selectedSegmentIndex {
+        case 1: return (.secondaryLabel, .systemGreen, .systemGreen.withAlphaComponent(0.22))
+        case 2: return (.secondaryLabel, .systemOrange, .systemOrange.withAlphaComponent(0.22))
+        case 3: return (.secondaryLabel, .systemPurple, .systemPurple.withAlphaComponent(0.22))
+        default: return (.secondaryLabel, .systemBlue, .systemBlue.withAlphaComponent(0.22))
+        }
+    }
+
+    private func presentationConfiguration() -> PTTabBarPresentationConfiguration {
+        let mode = selectedMode
+        return PTTabBarPresentationConfiguration(
+            mode: mode,
+            isEnabled: mode != .standard,
+            iconTitlePolicy: mode == .expandingLabel ? .selectedHorizontal : .normalVertical,
+            animationDuration: CGFloat(durationSlider.value),
+            springStiffness: 260,
+            springDamping: 0.82,
+            minimumHitTarget: 44,
+            maximumLift: 12 * CGFloat(intensitySlider.value),
+            notchDepth: 12 * CGFloat(intensitySlider.value),
+            selectedScale: 1 + (CGFloat(intensitySlider.value) - 1) * 0.12,
+            allowsInteractivePreview: !reduceMotionSwitch.isOn,
+            allowsReducedMotionFallback: true,
+            preservesLegacySelectionSurface: mode == .standard
+        )
+    }
+
+    private func motionConfiguration() -> PTTabBarSelectionAnimationConfiguration {
+        var motion = PTTabBarSelectionAnimationConfiguration()
+        motion.duration = TimeInterval(durationSlider.value)
+        motion.allowsInteractiveDragging = !reduceMotionSwitch.isOn
+        motion.allowsHapticFeedback = !reduceMotionSwitch.isOn
+        motion.style = reduceMotionSwitch.isOn ? .none : .spring
+        switch fluidControl.selectedSegmentIndex {
+        case 1: motion.dragPhysicsStyle = .waterDroplet
+        case 2: motion.dragPhysicsStyle = .viscous
+        case 3: motion.dragPhysicsStyle = .waterDroplet
+        default: motion.dragPhysicsStyle = .automatic
+        }
+        return motion
+    }
+
+    private func rebuildGallery() {
+        isApplying = true
+        defer { isApplying = false }
+        let count = selectedCount
+        let previousIndex = min(currentIndex, max(0, count - 1))
+        hosts = (0..<count).map { index in
+            PTTabBarPresentationGalleryContentViewController(index: index,
+                                                              title: galleryTitle(for: index),
+                                                              color: galleryColor(for: index))
+        }
+        let symbols = ["house.fill", "sparkles", "heart.fill", "message.fill", "person.crop.circle.fill",
+                       "bookmark.fill", "bell.fill", "gearshape.fill", "paperplane.fill", "cart.fill",
+                       "folder.fill", "ellipsis.circle.fill"]
+        let configs = hosts.enumerated().map { index, host in
+            PTTabBarItemConfig(identifier: "gallery-\(index)",
+                               title: galleryTitle(for: index),
+                               content: PTTabBarImageContent(normal: UIImage(systemName: symbols[index % symbols.count]) ?? UIImage()),
+                               viewController: host)
+        }
+        currentIndex = previousIndex
+        var dynamic = PTTabBarDynamicConfiguration()
+        dynamic.overflowPolicy = overflowSwitch.isOn ? .automatic : .disabled
+        dynamic.overflowPresentation = .morphingGlass
+        dynamic.actionPlacement = centerSwitch.isOn ? .centerRaised : .trailing
+        bar.dynamicConfiguration = dynamic
+        bar.setAdaptiveAxis(railSwitch.isOn ? .verticalEdge : .horizontalClassic)
+        let centerContent = centerSwitch.isOn
+            ? PTTabBarImageContent(normal: UIImage(systemName: "plus.circle.fill") ?? UIImage())
+            : nil
+        bar.setup(configs: configs,
+                  layoutStyle: centerSwitch.isOn ? .centerRaised : .normal,
+                  centerContent: centerContent)
+        let palette = selectedPalette()
+        let layout = PTTabBarLayoutAppearance(tabSelectedMetail: true,
+                                              tabSelectedMetailColor: palette.surface,
+                                              tabSelectedMetailStyle: materialStyle())
+        let appearance = PTTabBarAppearance(normalColor: palette.normal,
+                                            selectedColor: palette.selected,
+                                            visualStyle: tabBarVisualStyle(),
+                                            presentationConfiguration: presentationConfiguration(),
+                                            layout: layout)
+        bar.applyAppearance(appearance, adoptMediaAppearance: true)
+        bar.selectionAnimationConfiguration = motionConfiguration()
+        bar.presentationConfiguration = presentationConfiguration()
+        bar.badge(index: 0, badgeValue: "3")
+        if count > 3 { bar.badge(index: 3, badgeValue: "9", badgeStyle: .redDot) }
+        bar.toggleMinimize(isMinimized: miniSwitch.isOn, selectedIndex: previousIndex)
+        bar.select(previousIndex)
+        showHost(at: previousIndex)
+        updateStatus()
+    }
+
+    private func tabBarVisualStyle() -> PTTabBarVisualStyle {
+        switch materialControl.selectedSegmentIndex {
+        case 1: return .material
+        case 2: return .glass
+        default: return .classic
+        }
+    }
+
+    private func materialStyle() -> PTVisualStyle {
+        switch materialControl.selectedSegmentIndex {
+        case 1: return .material
+        case 2: return .glass
+        default: return .classic
+        }
+    }
+
+    private func showHost(at index: Int) {
+        guard hosts.indices.contains(index), currentHost !== hosts[index] else { return }
+        currentHost?.willMove(toParent: nil)
+        currentHost?.view.removeFromSuperview()
+        currentHost?.removeFromParent()
+        let host = hosts[index]
+        addChild(host)
+        contentHost.addSubview(host.view)
+        host.view.snp.remakeConstraints { $0.edges.equalToSuperview() }
+        host.didMove(toParent: self)
+        currentHost = host
+    }
+
+    private func updateStatus() {
+        let effective = bar.effectivePresentationStyle
+        statusLabel.text = "requested=\(effective.requested.rawValue)\neffective=\(effective.effective.rawValue) reason=\(effective.reason.rawValue)\nitems=\(bar.items.count) selected=\(currentIndex)"
+    }
+
+    private func galleryTitle(for index: Int) -> String {
+        let titles = ["Home", "Discover", "Favorite", "Message", "Profile", "Bookmark", "Alerts", "Settings", "Send", "Cart", "Files", "More"]
+        return titles.indices.contains(index) ? titles[index] : "Tab \(index + 1)"
+    }
+
+    private func galleryColor(for index: Int) -> UIColor {
+        let colors: [UIColor] = [.systemBlue, .systemTeal, .systemPink, .systemOrange, .systemPurple,
+                                 .systemGreen, .systemIndigo, .systemRed, .systemCyan, .systemYellow,
+                                 .systemBrown, .systemGray]
+        return colors.indices.contains(index) ? colors[index] : .systemBlue
+    }
+}
+
+@MainActor
+private final class PTTabBarPresentationGalleryContentViewController: UIViewController {
+    private let index: Int
+    private let tabTitle: String
+    private let color: UIColor
+
+    init(index: Int, title: String, color: UIColor) {
+        self.index = index
+        self.tabTitle = title
+        self.color = color
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = color.withAlphaComponent(0.08)
+        let label = UILabel()
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.adjustsFontForContentSizeCategory = true
+        label.font = .preferredFont(forTextStyle: .title2)
+        label.textColor = color
+        label.text = "Real gallery controller\n\(tabTitle) · index \(index)"
+        view.addSubview(label)
+        label.snp.makeConstraints {
+            $0.center.equalToSuperview()
+            $0.leading.greaterThanOrEqualToSuperview().offset(20)
+            $0.trailing.lessThanOrEqualToSuperview().offset(-20)
         }
     }
 }

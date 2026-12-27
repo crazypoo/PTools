@@ -11,7 +11,7 @@
       "status": "CODE_DONE",
       "staticStatus": "STATIC_PASS",
       "source": ["PooToolsSource/PToolsAuth/PTAuth.swift"],
-      "needles": ["PTAuthCredentialStoreCoordinator", "credentialStore.saveToken", "beginSessionOperation"],
+      "needles": ["PTAuthCredentialStoreCoordinator", "credentialStore.saveCredentialEnvelope", "beginSessionOperation"],
       "behaviorTest": "PTApplicationInfrastructureTests.testAuthUnauthorizedReplayUsesSingleFlightRefresh",
       "negative": "concurrent refresh waiters cannot each commit an independently stale credential",
       "owner": "PTAuthService durable credential coordinator"

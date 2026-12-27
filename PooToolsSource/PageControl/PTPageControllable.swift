@@ -31,11 +31,15 @@ private final class PTPageControlDisplayLinkProxy: NSObject {
 @MainActor
 @objcMembers
 open class PTBasePageControl: UIControl {
+    // A page control is a visual collection, not an unbounded data store.  A
+    // pathological count must not allocate an unbounded layer array or create
+    // a CGFloat-to-Int conversion outside the representable range.
+    internal static let maximumRenderablePageCount = 4096
     
     // MARK: - 核心数据属性
     open var pageCount: Int = 0 {
         didSet {
-            let safeCount = max(0, pageCount)
+            let safeCount = min(max(0, pageCount), Self.maximumRenderablePageCount)
             if pageCount != safeCount {
                 pageCount = safeCount
                 return
@@ -68,7 +72,8 @@ open class PTBasePageControl: UIControl {
     
     open var currentPage: Int {
         guard pageCount > 0, progress.isFinite else { return 0 }
-        return max(0, min(Int(round(progress)), pageCount - 1))
+        let rounded = Self.safeRoundedIndex(progress)
+        return max(0, min(rounded, pageCount - 1))
     }
     
     // MARK: - 核心外观属性
@@ -216,6 +221,15 @@ open class PTBasePageControl: UIControl {
         return max(0, min(value, CGFloat(pageCount - 1)))
     }
 
+    internal static func safeRoundedIndex(_ value: CGFloat) -> Int {
+        guard value.isFinite else { return 0 }
+        let rounded = Double(value.rounded())
+        guard rounded.isFinite else { return 0 }
+        if rounded >= Double(Int.max) { return Int.max }
+        if rounded <= Double(Int.min) { return Int.min }
+        return Int(rounded)
+    }
+
     private func setProgressStorage(_ value: CGFloat, preservingAnimation: Bool = false) {
         isUpdatingProgressStorage = true
         progress = normalizedProgress(value)
@@ -294,13 +308,26 @@ open class PTBasePageControl: UIControl {
     /// 统一的点击页码推算逻辑
     public func getTargetPage(for touchLocation: CGPoint, totalWidth: CGFloat, unitWidth: CGFloat) -> Int {
         guard pageCount > 1,
+              touchLocation.x.isFinite,
               totalWidth.isFinite,
               unitWidth.isFinite,
               unitWidth > 0 else { return currentPage }
         let startX = getStartX(totalWidth: totalWidth)
         let relativeX = touchLocation.x - startX
-        let target = Int(round(relativeX / unitWidth))
+        guard relativeX.isFinite,
+              let target = Self.safeRoundedPage(relativeX / unitWidth) else {
+            return currentPage
+        }
         return max(0, min(target, pageCount - 1))
+    }
+
+    internal static func safeRoundedPage(_ value: CGFloat) -> Int? {
+        guard value.isFinite else { return nil }
+        let rounded = Double(value.rounded())
+        guard rounded.isFinite else { return nil }
+        if rounded >= Double(Int.max) { return Int.max }
+        if rounded <= Double(Int.min) { return Int.min }
+        return Int(rounded)
     }
 }
 

@@ -1,0 +1,25 @@
+{
+  "schema": "PT601-V7-Phase-F-Measurements/1",
+  "plan": "PT601-V7-055",
+  "comparisonInputs": [
+    "6.0.0",
+    "6.0.1 V5",
+    "PT601-V7 candidate"
+  ],
+  "requiredDimensions": [
+    "p50 latency",
+    "p95 latency",
+    "peak memory",
+    "frame drops",
+    "startup",
+    "Dynamic Type",
+    "VoiceOver",
+    "RTL",
+    "long picker/banner/media fixtures"
+  ],
+  "hardwareAndSDKMustMatch": true,
+  "results": [],
+  "status": "PENDING_JAX",
+  "externalEvidence": "PENDING_JAX",
+  "policy": "No performance or accessibility improvement is claimed from source counts or static checks."
+}

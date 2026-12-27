@@ -144,6 +144,10 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
     
     public func scrollViewWillEndDragging(_ scrollView: UIScrollView, withVelocity velocity: CGPoint, targetContentOffset: UnsafeMutablePointer<CGPoint>) {
         guard let cv = scrollView as? UICollectionView else { return }
+        guard totalPages > 0 else {
+            collectionWillEndDraging?(cv,velocity,targetContentOffset)
+            return
+        }
         if effectiveScrollStyle.isPaging || effectiveScrollStyle.isInfinite,
            isItemSnap {
             let proposedOffset = effectiveScrollStyle.isHorizontal
@@ -160,24 +164,46 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
         } else if effectiveScrollStyle.isPaging || effectiveScrollStyle.isInfinite,
                   let extent = pageExtent,
                   extent > 0 {
-            let current = currentPage
             let velocityValue = effectiveScrollStyle.isHorizontal ? velocity.x : velocity.y
             let proposedOffset = effectiveScrollStyle.isHorizontal
                 ? targetContentOffset.pointee.x + cv.adjustedContentInset.left
                 : targetContentOffset.pointee.y + cv.adjustedContentInset.top
-            var targetPage = Int(round(proposedOffset / extent))
+            guard let proposedPage = PTCollectionPagingMath.roundedIndex(offset: proposedOffset,
+                                                                           extent: extent) else {
+                collectionWillEndDraging?(cv,velocity,targetContentOffset)
+                return
+            }
+            let current = PTCollectionPagingMath.clampedIndex(currentPage, count: totalPages) ?? 0
+            var targetPage = proposedPage
             if !viewConfig.scrollConfiguration.paging.allowsSkippingPages {
-                targetPage = current + (velocityValue > 0.1 ? 1 : velocityValue < -0.1 ? -1 : 0)
+                let direction = velocityValue.isFinite
+                    ? (velocityValue > 0.1 ? 1 : velocityValue < -0.1 ? -1 : 0)
+                    : 0
+                targetPage = PTCollectionPagingMath.adding(current, direction)
             }
             if effectiveScrollStyle.isInfinite {
-                targetPage = ((targetPage % max(totalPages, 1)) + max(totalPages, 1)) % max(totalPages, 1)
+                guard let normalized = PTCollectionPagingMath.normalizedIndex(targetPage,
+                                                                                count: totalPages) else {
+                    collectionWillEndDraging?(cv,velocity,targetContentOffset)
+                    return
+                }
+                targetPage = normalized
             } else {
-                targetPage = max(0, min(targetPage, max(totalPages - 1, 0)))
+                guard let bounded = PTCollectionPagingMath.clampedIndex(targetPage,
+                                                                          count: totalPages) else {
+                    collectionWillEndDraging?(cv,velocity,targetContentOffset)
+                    return
+                }
+                targetPage = bounded
             }
             if let physicalIndex = presentationAdapter.isActive
                 ? presentationAdapter.physicalIndex(for: targetPage)
                 : Optional(targetPage) {
                 let offset = CGFloat(physicalIndex) * extent
+                guard offset.isFinite else {
+                    collectionWillEndDraging?(cv,velocity,targetContentOffset)
+                    return
+                }
                 if effectiveScrollStyle.isHorizontal {
                     targetContentOffset.pointee.x = offset - cv.adjustedContentInset.left
                 } else {

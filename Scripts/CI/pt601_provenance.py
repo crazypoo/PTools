@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Shared, deterministic provenance helpers for PT601 release ledgers.
 
-The source digest intentionally follows the Git index rather than walking the
-working directory.  This keeps ignored build products, DerivedData and local
-cache files out of release evidence while still including staged additions.
+The candidate digest is calculated from the release-input snapshot visible in
+the checkout: indexed paths plus non-ignored staged/untracked paths.  Reading
+the candidate bytes from the working tree is intentional for the pre-commit
+mode, where the implementation is commonly being reviewed before a commit is
+created.  A post-commit attestation must be produced from a clean checkout and
+bind the same digest to the exact candidate revision.
+
+Ignored build products, DerivedData and local caches stay out of the snapshot.
 Generated ledgers are excluded so a ledger cannot prove its own contents.
 """
 
@@ -28,6 +33,18 @@ GENERATED_PATHS = {
     "Data/pt601-v5-status.json",
     "Data/pt601-v5-provenance.json",
     "Data/pt601-v5-phase-f-attestation.json",
+    "Data/pt601-v2-live-manifest-evidence.json",
+    "Data/pt601-v7-status.json",
+    "Data/pt601-v7-provenance.json",
+    "Data/pt601-v7-phase-f-attestation.json",
+    "docs/PT601/PT601_V7_PHASE_A_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_B_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_C_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_D_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_E_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_F_STATUS.md",
+    "docs/PT601/PT601_V7_PHASE_K_STATUS.md",
+    "report/pt601-v7/release-gate-static.json",
     "docs/PT601/PT601_V2_TRACKING.md",
     "docs/PT601/PT601_V2_PHASE_F_STATUS.md",
     "docs/PT601/PT601_V5_TRACKING.md",
@@ -55,16 +72,22 @@ EXPLICIT_FILES = {
     "ROADMAP.md",
     "CHANGELOG.md",
     "RELEASE.md",
+    "Podfile",
+    "Podfile.lock",
 }
 CANONICAL_ROOTS = (
     "PooToolsSource",
     "PooTools",
+    "PooTools.xcodeproj",
     "Tests",
     "Scripts/CI",
     ".github/workflows",
     "docs/PT601",
     "docs/guides",
     "report/spm/inventory",
+    "Data/pt601-v4-",
+    "Data/pt601-v5-",
+    "report/pt601-v7",
 )
 
 
@@ -88,9 +111,9 @@ def _git(*args: str) -> str:
     return result.stdout
 
 
-def _tracked_paths() -> list[str]:
+def _candidate_paths() -> list[str]:
     output = subprocess.run(
-        ["git", "ls-files", "--cached", "-z"],
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         cwd=ROOT,
         capture_output=True,
         check=False,
@@ -105,22 +128,38 @@ def _is_canonical_path(path: str) -> bool:
         return True
     if path.startswith("Data/pt601-v2-phase-") and path.endswith("-fixtures.json"):
         return True
+    if path.startswith("Data/pt601-v4-") or path.startswith("Data/pt601-v5-"):
+        return True
+    if path.startswith("Data/pt601-v7-"):
+        return True
     return any(path == root or path.startswith(root + "/") for root in CANONICAL_ROOTS)
 
 
 def canonical_input_paths() -> list[Path]:
-    """Return only indexed canonical inputs, including staged additions."""
+    """Return canonical paths in the candidate snapshot.
 
-    paths = [ROOT / path for path in _tracked_paths() if _is_canonical_path(path)]
-    return sorted(paths, key=lambda path: relative(path))
+    The case-fold collision check is deliberately fail-closed.  A source
+    rename that is distinct on a case-sensitive checkout can otherwise resolve
+    to the same path in the macOS/Xcode environment and make the digest
+    dependent on filesystem order.
+    """
+
+    selected = sorted({path for path in _candidate_paths() if _is_canonical_path(path)})
+    folded: dict[str, str] = {}
+    for path in selected:
+        key = path.casefold()
+        previous = folded.setdefault(key, path)
+        if previous != path:
+            raise RuntimeError(f"case-colliding canonical paths: {previous} and {path}")
+    return [ROOT / path for path in selected]
 
 
 def _canonical_record(path: Path) -> bytes:
     rel = relative(path)
     try:
         info = path.lstat()
-    except FileNotFoundError:
-        return b"MISSING\0" + rel.encode("utf-8", "surrogateescape") + b"\0"
+    except FileNotFoundError as error:
+        raise RuntimeError(f"canonical input is missing: {rel}") from error
 
     if path.is_symlink():
         target = os.readlink(path)

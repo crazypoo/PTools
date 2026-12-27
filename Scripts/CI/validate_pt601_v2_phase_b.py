@@ -69,15 +69,25 @@ def main() -> None:
         fail("fixture IDs are not the complete 017-033 sequence")
 
     permission = ROOT / "PooToolsSource/PermissionCore/PTPermission.swift"
+    permission_core = ROOT / "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift"
     permission_ui = [
         ROOT / "PooToolsSource/PermissionCore/PTPermissionText.swift",
         ROOT / "PooToolsSource/PermissionCore/PTPermissionCell.swift",
         ROOT / "PooToolsSource/PermissionCore/PTPermissionViewController.swift",
     ]
-    require(permission, "#if POOTOOLS_SPLIT_PERMISSION_CORE || canImport(PToolsPermissionCore)")
+    # SwiftPM has one canonical permission owner.  The old conditional facade
+    # assertion was a historical implementation detail and incorrectly failed
+    # after the duplicate direct-source fallback was removed.
+    require(permission, "import PToolsPermissionCore")
     require(permission, "public typealias PTPermission = PToolsPermissionCore.PTPermission")
+    if not re.search(r"^\s*(?:open|public)\s+class\s+PTPermission\b", permission_core.read_text(encoding="utf-8"), re.MULTILINE):
+        fail("PToolsPermissionCore does not declare the canonical PTPermission owner")
+    if re.search(r"^\s*(?:public\s+)?(?:final\s+)?(?:class|struct|enum)\s+PTPermission\b", permission.read_text(encoding="utf-8"), re.MULTILINE):
+        fail("permission facade contains a duplicate PTPermission declaration")
     for path in permission_ui:
-        require(path, "canImport(PToolsPermissionCore)")
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"^\s*(?:public\s+)?(?:final\s+)?(?:class|struct|enum|typealias)\s+PTPermission\b", text, re.MULTILINE):
+            fail(f"permission UI declares a duplicate owner: {path.relative_to(ROOT)}")
 
     require(ROOT / "PooToolsSource/Core/PTAssociatedObjectStore.swift", "!POOTOOLS_SPLIT_CORE && !canImport(PToolsCore)")
     require(ROOT / "PooToolsSource/Core/PTUrlChange.swift", "!POOTOOLS_SPLIT_CORE && !canImport(PToolsCore)")

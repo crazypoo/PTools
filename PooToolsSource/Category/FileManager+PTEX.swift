@@ -16,10 +16,13 @@ extension FileManager: PTProtocolCompatible {}
 // the source copy has succeeded.  Keeping this service Foundation-only makes
 // it safe to run off the main actor and avoids the old remove-then-copy gap.
 private enum PTFileTransactionService {
-    enum Code: String {
+    enum Code {
         case sourceMissing
         case destinationExists
         case samePath
+        case invalidTopology
+        case recoveryRequired(String)
+        case partialCommit(source: String, destination: String)
         case failed
     }
 
@@ -29,6 +32,9 @@ private enum PTFileTransactionService {
         let destination = URL(fileURLWithPath: destinationPath).standardizedFileURL
         guard manager.fileExists(atPath: source.path) else { return .sourceMissing }
         guard source != destination else { return .samePath }
+        guard !isInvalidTopology(source: source, destination: destination, manager: manager) else {
+            return .invalidTopology
+        }
         if manager.fileExists(atPath: destination.path), !overwrite {
             return .destinationExists
         }
@@ -83,8 +89,13 @@ private enum PTFileTransactionService {
                 try commit(staging: staging, destination: destination, manager: manager, overwrite: overwrite)
                 return nil
             } catch {
-                try? manager.moveItem(at: staging, to: source)
-                return .failed
+                do {
+                    try manager.moveItem(at: staging, to: source)
+                    return .failed
+                } catch {
+                    // Keep the staged artifact so the caller can recover it.
+                    return .recoveryRequired(staging.path)
+                }
             }
         } catch {
             return .failed
@@ -107,12 +118,33 @@ private enum PTFileTransactionService {
             do {
                 try manager.removeItem(at: source)
             } catch {
-                return .failed
+                // The destination commit succeeded but source cleanup did
+                // not. Report the partial state explicitly.
+                return .partialCommit(source: source.path, destination: destination.path)
             }
             return nil
         } catch {
             return .failed
         }
+    }
+
+    private static func isInvalidTopology(source: URL,
+                                          destination: URL,
+                                          manager: FileManager) -> Bool {
+        let resolvedSource = source.resolvingSymlinksInPath()
+        let resolvedDestination = destination.resolvingSymlinksInPath()
+        if resolvedDestination.path.hasPrefix(resolvedSource.path + "/") {
+            return true
+        }
+        guard manager.fileExists(atPath: destination.path) else { return false }
+        let sourceAttributes = try? manager.attributesOfItem(atPath: source.path)
+        let destinationAttributes = try? manager.attributesOfItem(atPath: destination.path)
+        let sourceDevice = (sourceAttributes?[.systemNumber] as? NSNumber)?.uint64Value
+        let destinationDevice = (destinationAttributes?[.systemNumber] as? NSNumber)?.uint64Value
+        let sourceInode = (sourceAttributes?[.systemFileNumber] as? NSNumber)?.uint64Value
+        let destinationInode = (destinationAttributes?[.systemFileNumber] as? NSNumber)?.uint64Value
+        return sourceDevice != nil && sourceDevice == destinationDevice
+            && sourceInode != nil && sourceInode == destinationInode
     }
 
     private static func commit(staging: URL,
@@ -241,8 +273,6 @@ private enum PTFileScanService {
 public enum BasePath {
     case Directory
     case Documents
-    @available(*, deprecated, renamed: "Documents")
-    case Documnets
     case Library
     case Caches
     case Preferences
@@ -265,7 +295,7 @@ public extension PTPOP where Base: FileManager {
         switch type {
         case .Directory:
             return URL(fileURLWithPath: homeDirectory())
-        case .Documents, .Documnets:
+        case .Documents:
             return URL(fileURLWithPath: DocumentsDirectory())
         case .Library:
             return URL(fileURLWithPath: LibraryDirectory())
@@ -288,12 +318,6 @@ public extension PTPOP where Base: FileManager {
         return url.path
     }
 
-    /// Compatibility spelling. New callers must use `DocumentsDirectory()`.
-    @available(*, deprecated, renamed: "DocumentsDirectory()")
-    static func DocumnetsDirectory() -> String {
-        DocumentsDirectory()
-    }
-    
     //MARK: 获取Library的完整路径名
     /**
      这个目录下有两个子目录：Caches 和 Preferences
@@ -647,6 +671,12 @@ public extension PTPOP where Base: FileManager {
             return (false, "PT FileManager \(operation) destination exists".localized())
         case .samePath:
             return (false, "PT FileManager \(operation) same path".localized())
+        case .invalidTopology:
+            return (false, "PT FileManager \(operation) invalid path topology".localized())
+        case .recoveryRequired(let stagingPath):
+            return (false, "PT FileManager \(operation) needs recovery: \(stagingPath)".localized())
+        case .partialCommit(let source, let destination):
+            return (false, "PT FileManager \(operation) partially committed: \(source) -> \(destination)".localized())
         case .failed:
             return (false, "PT FileManager \(operation) fail".localized())
         }
@@ -692,18 +722,6 @@ public extension PTPOP where Base: FileManager {
         fileManager.isDeletableFile(atPath: path)
     }
 
-    @available(*, deprecated, renamed: "isReadableFile(path:)")
-    static func judegeIsReadableFile(path: String) -> Bool { isReadableFile(path: path) }
-
-    @available(*, deprecated, renamed: "isWritableFile(path:)")
-    static func judegeIsWritableFile(path: String) -> Bool { isWritableFile(path: path) }
-
-    @available(*, deprecated, renamed: "isExecutableFile(path:)")
-    static func judegeIsExecutableFile(path: String) -> Bool { isExecutableFile(path: path) }
-
-    @available(*, deprecated, renamed: "isDeletableFile(path:)")
-    static func judegeIsDeletableFile(path: String) -> Bool { isDeletableFile(path: path) }
-    
     //MARK: 根据文件路径获取文件扩展类型
     ///根据文件路径获取文件扩展类型
     /// - Parameters:
@@ -764,9 +782,14 @@ public extension PTPOP where Base: FileManager {
     static func deepSearchAllFilesAsync(folderPath: String,
                                         maximumEntries: Int = 100_000) async throws -> [String] {
         let limit = max(1, min(maximumEntries, 1_000_000))
-        return try await Task.detached(priority: .utility) {
+        let worker = Task.detached(priority: .utility) {
             try PTFileScanService.paths(at: folderPath, maximumEntries: limit)
-        }.value
+        }
+        return try await withTaskCancellationHandler(operation: {
+            try await worker.value
+        }, onCancel: {
+            worker.cancel()
+        })
     }
     
     //MARK: 计算单个 (文件夹/文件) 的大小，单位为字节(bytes) （没有进行转换的）
@@ -777,18 +800,16 @@ public extension PTPOP where Base: FileManager {
     static func fileOrDirectorySingleSizeAsync(filePath: String,
                                                maximumEntries: Int = 100_000) async throws -> UInt64 {
         let limit = max(1, min(maximumEntries, 1_000_000))
-        return try await Task.detached(priority: .utility) {
+        let worker = Task.detached(priority: .utility) {
             try PTFileScanService.size(at: filePath, maximumEntries: limit)
-        }.value
+        }
+        return try await withTaskCancellationHandler(operation: {
+            try await worker.value
+        }, onCancel: {
+            worker.cancel()
+        })
     }
 
-    /// Compatibility wrapper. New code must use the throwing async API so a
-    /// missing path and an unreadable/overflowed tree are not confused with 0.
-    @available(*, deprecated, message: "Use fileOrDirectorySingleSizeAsync(filePath:) and handle errors")
-    static func fileOrDirectorySingleSize(filePath: String) -> UInt64 {
-        (try? PTFileScanService.size(at: filePath, maximumEntries: 100_000)) ?? 0
-    }
-    
     //MARK: 计算 (文件夹/文件) 的大小（转换过的）
     ///计算 (文件夹/文件) 的大小
     /// - Parameters:
@@ -799,14 +820,6 @@ public extension PTPOP where Base: FileManager {
         let fileSize = try await fileOrDirectorySingleSizeAsync(filePath: path,
                                                                  maximumEntries: maximumEntries)
         return covertUInt64ToString(with: fileSize)
-    }
-
-    @available(*, deprecated, message: "Use fileOrDirectorySizeAsync(path:) and handle errors")
-    static func fileOrDirectorySize(path: String) -> String {
-        guard let size = try? PTFileScanService.size(at: path, maximumEntries: 100_000) else {
-            return "0MB"
-        }
-        return covertUInt64ToString(with: size)
     }
 
     //MARK: 获取(文件夹/文件)属性集合

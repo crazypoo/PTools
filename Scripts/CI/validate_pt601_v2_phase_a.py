@@ -54,7 +54,10 @@ def main() -> int:
         failures.append("TreePicker metrics key is not typed")
     if "String(Int(width * 100))" in picker or "String(Int(visibleHeight * 100))" in picker:
         failures.append("TreePicker still converts unsanitized CGFloat values to Int")
-    for marker in ("targetCount", "currentResults.enumerated()", "maximumRowHeight", "columnWidths = allocated.map { $0.isFinite ? max(0, $0) : 0 }"):
+    # The current picker allocator samples a bounded text neighbourhood rather
+    # than materialising a target-count array.  Keep the contract tied to the
+    # live ownership markers instead of reviving the retired targetCount name.
+    for marker in ("safeSampleLimit", "sampledTexts", "maximumRowHeight", "columnWidths = allocated.map { $0.isFinite ? max(0, $0) : 0 }"):
         if marker not in picker:
             failures.append(f"TreePicker missing {marker}")
     for marker in ("struct PTTreePickerMetricsKey", "static func quantized", "safeAvailable", "spacingProduct.isFinite"):

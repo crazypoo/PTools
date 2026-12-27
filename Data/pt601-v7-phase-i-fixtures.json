@@ -1,0 +1,145 @@
+{
+  "schema": "PT601-V7-Phase-I-Fixture/1",
+  "plan": "PT601-V7-079..093",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-079",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarItemView.swift"],
+      "behaviorTest": "flipGeometryUsesBoundedPerspective",
+      "negative": "The flip contract has one selected face, bounded perspective and no mirrored title fallback; content identity remains owned by the item.",
+      "owner": "05 flip-card geometry"
+    },
+    {
+      "id": "PT601-V7-080",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "flipRendererResetsStaleItemTransforms",
+      "negative": "Renderer update begins by restoring prior item transforms and the shared generation owner rejects stale completion paths.",
+      "owner": "05 two-card lifecycle hand-off"
+    },
+    {
+      "id": "PT601-V7-081",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "flipDrawerSpotlightAndSplitGeometryAreBounded",
+      "negative": "The static fixture covers edge-on geometry and reduced-motion-safe value boundaries; actual visual/device capture remains pending.",
+      "owner": "05 3D interaction fixture"
+    },
+    {
+      "id": "PT601-V7-082",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "orbitProjectionBijectionAndCenterBias",
+      "negative": "Stable IDs rotate modulo without changing logical controller order; duplicate IDs are removed from the projection and large sets expose fallback state.",
+      "owner": "06 orbit stable-ID projection"
+    },
+    {
+      "id": "PT601-V7-083",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "orbitPresentationUsesCenteredLayoutSnapshot",
+      "negative": "The selected visual slot uses the shared snapshot and never creates a duplicate interactive item or view controller.",
+      "owner": "06 orbit renderer hand-off"
+    },
+    {
+      "id": "PT601-V7-084",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift", "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift"],
+      "behaviorTest": "orbitProjectionStableIDFixture",
+      "negative": "The fixture distinguishes logical ID projection from overflow/menu projection and keeps NOT_RUN runtime evidence explicit.",
+      "owner": "06 orbit/page-point fixture"
+    },
+    {
+      "id": "PT601-V7-085",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "drawerCardLayoutBindsColorAndLiftToStableID",
+      "negative": "Drawer card frames are generated per stable ID; only selected content is lifted and the lip remains decorative.",
+      "owner": "07 drawer bookmark layout"
+    },
+    {
+      "id": "PT601-V7-086",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "drawerCardSelectionUsesOneGeneration",
+      "negative": "Old/new card positions share one presentation owner and are cleared together; no separate drawer manager or duplicate media instance is introduced.",
+      "owner": "07 drawer transition hand-off"
+    },
+    {
+      "id": "PT601-V7-087",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarView.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "drawerLiftClampsToHostBounds",
+      "negative": "Selected lift is finite and bounded; accessibility and safe-area/device visual evidence are not self-attested.",
+      "owner": "07 drawer height/safety fixture"
+    },
+    {
+      "id": "PT601-V7-088",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "spotlightBuildsNonInteractiveBeamMask",
+      "negative": "Spotlight has a dedicated mask/gradient beam and never uses shadow-only decoration or an interactive overlay.",
+      "owner": "08 spotlight beam renderer"
+    },
+    {
+      "id": "PT601-V7-089",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift"],
+      "behaviorTest": "spotlightTargetFollowsSelectedSlot",
+      "negative": "Beam source/target are derived from the selected stable slot and are cleared with the same renderer generation.",
+      "owner": "08 spotlight selection hand-off"
+    },
+    {
+      "id": "PT601-V7-090",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift"],
+      "behaviorTest": "spotlightFixtureHasBoundedIntensityAndIdleCleanup",
+      "negative": "Spotlight intensity and beam width are clamped; leaving the mode hides the gradient and removes layer paths without an idle display link.",
+      "owner": "08 glow resource fixture"
+    },
+    {
+      "id": "PT601-V7-091",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarPresentation.swift"],
+      "behaviorTest": "splitProjectionSeparatesLeftRightIDs",
+      "negative": "The selected ID is removed from both groups, edge groups become empty rather than phantom islands, and the selected island is bounded.",
+      "owner": "09 split-island projection"
+    },
+    {
+      "id": "PT601-V7-092",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTTabBarPresentationRenderer.swift", "PooToolsSource/Base/PTTabBarView.swift"],
+      "behaviorTest": "splitRendererUsesOneSelectedIslandAndTwoCapsules",
+      "negative": "Renderer creates at most one selected island and two non-selected group paths; no duplicate interactive item is created.",
+      "owner": "09 split-island renderer"
+    },
+    {
+      "id": "PT601-V7-093",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift", "PooToolsSource/Base/PTTabBarPresentationRenderer.swift"],
+      "behaviorTest": "splitProjectionFixtureContract",
+      "negative": "First/middle/last and small-count projection contracts are registered; rail/overflow/mini runtime fallback remains a Jax device check.",
+      "owner": "09 dynamic group fixture"
+    }
+  ]
+}

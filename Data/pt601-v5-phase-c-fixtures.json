@@ -71,7 +71,7 @@
       "status": "CODE_DONE",
       "staticStatus": "STATIC_PASS",
       "source": ["PooToolsSource/PToolsRealtime/PTRealtime.swift"],
-      "needles": ["PTRealtimeHeartbeatGate", "connectionGeneration", "heartbeatFailed(generation:", "pingWithTimeout"],
+      "needles": ["startHeartbeatIfNeeded(generation:", "connectionGeneration", "heartbeatFailed(generation:", "client.ping(timeout:"],
       "behaviorTest": "STATIC_WEBSOCKET_HEARTBEAT_GENERATION_CONTRACT",
       "negative": "a timed-out heartbeat from connection A cannot stop connection B and a non-cooperative ping cannot hold the timeout continuation",
       "owner": "PTRealtime WebSocket heartbeat owner"

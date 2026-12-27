@@ -4,17 +4,17 @@
   "currentVersion": "6.0.1",
   "targetVersion": "6.0.1",
   "baseRevision": "2ca31ea4a7ce857fe0883d1bbd25c1e26337c3a4",
-  "precommitParentRevision": "f517e11375f1d269b3ff82c2e730bd193f00b9eb",
-  "precommitInputDigest": "27331582025e97d735d2205060dff92062cdff7679112f0416329a2775925a2c",
+  "precommitParentRevision": "f3792f1974eb7ebc22caf855d2c0c43f01ba533d",
+  "precommitInputDigest": "23ababb0742b8d203777b2cbd89b5ee130545dcbad2476a1bd8973bbb94eee16",
   "postCommitRevision": null,
-  "candidateRevision": "f517e11375f1d269b3ff82c2e730bd193f00b9eb",
+  "candidateRevision": "f3792f1974eb7ebc22caf855d2c0c43f01ba533d",
   "candidateRevisionKind": "PRECOMMIT_PARENT",
-  "sourceInputsDigest": "27331582025e97d735d2205060dff92062cdff7679112f0416329a2775925a2c",
+  "sourceInputsDigest": "23ababb0742b8d203777b2cbd89b5ee130545dcbad2476a1bd8973bbb94eee16",
   "workingTree": "DIRTY",
   "generationContext": {
     "role": "PRECOMMIT_GENERATION",
-    "parentRevision": "f517e11375f1d269b3ff82c2e730bd193f00b9eb",
-    "sourceInputsDigest": "27331582025e97d735d2205060dff92062cdff7679112f0416329a2775925a2c",
+    "parentRevision": "f3792f1974eb7ebc22caf855d2c0c43f01ba533d",
+    "sourceInputsDigest": "23ababb0742b8d203777b2cbd89b5ee130545dcbad2476a1bd8973bbb94eee16",
     "workingTree": "DIRTY"
   },
   "postCommitVerification": {
@@ -23,7 +23,7 @@
     "sourceInputsDigest": null,
     "attestation": "external clean-checkout attestation required"
   },
-  "generatedAt": "2026-12-25T16:47:07+08:00",
+  "generatedAt": "2026-12-27T23:45:31+08:00",
   "protectedTag": "6.0.0",
   "protectedTagRevision": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
   "counts": {
@@ -106,7 +106,7 @@
         "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "cf4d2b47cb4cc2c81b67794b87976aa0710567e75a5acbd0637ac46a6f43bf78"
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "f9e762fc8a5d60f9defe174b964c2d680397d801d347684d9f2ebd2e4259aefb"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -130,7 +130,7 @@
         "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "cf4d2b47cb4cc2c81b67794b87976aa0710567e75a5acbd0637ac46a6f43bf78"
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "f9e762fc8a5d60f9defe174b964c2d680397d801d347684d9f2ebd2e4259aefb"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -154,7 +154,7 @@
         "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "cf4d2b47cb4cc2c81b67794b87976aa0710567e75a5acbd0637ac46a6f43bf78"
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "f9e762fc8a5d60f9defe174b964c2d680397d801d347684d9f2ebd2e4259aefb"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -178,7 +178,7 @@
         "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "cf4d2b47cb4cc2c81b67794b87976aa0710567e75a5acbd0637ac46a6f43bf78"
+        "PooToolsSource/PToolsHTTPFilePortal/PTHTTPFilePortal.swift": "f9e762fc8a5d60f9defe174b964c2d680397d801d347684d9f2ebd2e4259aefb"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -202,7 +202,7 @@
         "PooToolsSource/NetWork/NetworkTypes.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/NetWork/NetworkTypes.swift": "2d5bde1fb65d035214bce28bf9a8a4621f92bd943407f28cf700725d17628964"
+        "PooToolsSource/NetWork/NetworkTypes.swift": "cd20e62afc783b19e066910e5a7bf4ba9693901bb1e6b5568c373e76a34e8301"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -226,7 +226,7 @@
         "PooToolsSource/NetWork/NetworkTypes.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/NetWork/NetworkTypes.swift": "2d5bde1fb65d035214bce28bf9a8a4621f92bd943407f28cf700725d17628964"
+        "PooToolsSource/NetWork/NetworkTypes.swift": "cd20e62afc783b19e066910e5a7bf4ba9693901bb1e6b5568c373e76a34e8301"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -274,7 +274,7 @@
         "PooToolsSource/Category/UIImage+PTEX.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Category/UIImage+PTEX.swift": "83aa80c0e5326a0fc6b2158b27d9638a77fe7a769769e14263259b0416b2ac23"
+        "PooToolsSource/Category/UIImage+PTEX.swift": "a3f2a3402fc3edb7089e9661322cb49a89803c2ca1f3127fd01937ada5397114"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -468,7 +468,7 @@
       ],
       "sourceFileDigests": {
         "Data/pt601-v2-phase-a-fixtures.json": "c99c68ea9d59f1622aa07693f5632b647d63fec50d4f81a858ea9a54a2adb21c",
-        "Scripts/CI/validate_pt601_v2_phase_a.py": "e3411041ada191d6bf2cfd43bb819b19c99bd61a6a47bf29774379db39952b97"
+        "Scripts/CI/validate_pt601_v2_phase_a.py": "fed054f5f5464c5f2bd76b761c322dcb08bd09193a257881ed4e47822d20a32c"
       },
       "evidence": [
         "Data/pt601-v2-phase-a-fixtures.json",
@@ -492,7 +492,7 @@
         "PooToolsSource/PermissionCore/PTPermission.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PermissionCore/PTPermission.swift": "45aa07c6a104eb258f38097f81368347e5ecc6b7eab1849d0b5df0468a6ee139"
+        "PooToolsSource/PermissionCore/PTPermission.swift": "6f6c16ba02e2f26ea9071b44235cdd628b03e5cb31a0d5682614d949375cb636"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -516,7 +516,7 @@
         "PooToolsSource/PermissionCore"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PermissionCore": "0a5daf6456942634dbb776ce7edec519fdce2b6d8afa83a9557ccbc22a91afd1"
+        "PooToolsSource/PermissionCore": "db1bcb736dec806d8efba38ca65d44fc1f7f654acc062d2943a92f704c6c7413"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -540,7 +540,7 @@
         "PooToolsSource/Core"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Core": "346a94e41c8f22f1dd9ae4ae02687101aaf3c76f1acb1b10ac0d0973c2064886"
+        "PooToolsSource/Core": "553633aab6ad655f03e76478ca0215872b78355fa1dc5694617a32353df99acf"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -612,7 +612,7 @@
         "PooToolsSource/Base"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Base": "3e8dd3dfc1101f4ba84ae9673ed7dec6ff97d7f040e43dff83a5ada0c33d0ea0"
+        "PooToolsSource/Base": "a204c976090f6d3a6d66a1e02b5ed85ef884574513e4e7fc69d10325a137c104"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -636,7 +636,7 @@
         "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift": "2dc3e56329f4da14d53cc190cfdc43c322aa3426ededfd5bb33d903a915845f9"
+        "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift": "d305a651021b10d155e24490350acc9e5a7cf7566815285bd747a0d43c7826db"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -660,7 +660,7 @@
         "PooToolsSource"
       ],
       "sourceFileDigests": {
-        "PooToolsSource": "6c7dfc653d59a770c10a9f70c65850b7b146eb20a38bb27e4ed479fe8406a6fc"
+        "PooToolsSource": "e8567d5108caa81cc659f854179b09ff6b12094e1846bce60561908dd13616fe"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -684,7 +684,7 @@
         "PooToolsSource"
       ],
       "sourceFileDigests": {
-        "PooToolsSource": "6c7dfc653d59a770c10a9f70c65850b7b146eb20a38bb27e4ed479fe8406a6fc"
+        "PooToolsSource": "e8567d5108caa81cc659f854179b09ff6b12094e1846bce60561908dd13616fe"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -759,10 +759,10 @@
         "PooToolsSource/Router"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/DarkMode": "21b9ff9eb70b465bf789f01825ba37dde0b80761885986db75059768b4e7b5db",
-        "PooToolsSource/PToolsCore": "fe1fb1e903150f15db30df19c13d494b9bd04b02335f8abff9aec4b1eeec5c41",
-        "PooToolsSource/PToolsModelCore": "bfb8309f24841073519f570ec1526110aa2e4dee3e0e956c7d8804f9ecf9c8e6",
-        "PooToolsSource/Router": "82181066e6e2e8b0166a9e36e7dd2e5c654a848b9eb1fd562b01fdf2820d9e78"
+        "PooToolsSource/DarkMode": "3b79c9f28cf3486a21b45b0b094042ad3247517e62bc59f4d93437685501c0b6",
+        "PooToolsSource/PToolsCore": "b0f690c2a4b7586108fe776fcb55fae3f8381e734f90cd8813e7e8feb6cfc1d7",
+        "PooToolsSource/PToolsModelCore": "efc5672b7a8dffe49a02eda1a7ff594a90216d61e11a9859a91e794bb28c4cf2",
+        "PooToolsSource/Router": "a66094c2b212af444c3f4a46a91463166b7b2f2cf039848a7dad6f664eb62c78"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -786,7 +786,7 @@
         "Package.swift"
       ],
       "sourceFileDigests": {
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d"
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -834,7 +834,7 @@
         "Package.swift"
       ],
       "sourceFileDigests": {
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d"
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -861,8 +861,8 @@
       ],
       "sourceFileDigests": {
         "Podfile": "8a1115b21b7eeb65d7a2dc6f390089bb0917ea1ef999f170d18e57d1947e191e",
-        "PooToolsSource": "6c7dfc653d59a770c10a9f70c65850b7b146eb20a38bb27e4ed479fe8406a6fc",
-        "docs": "2edca0d72002a9b31ec5c58e06a95ec919eacb671b2a201c45d5ea3beb8cb2a9"
+        "PooToolsSource": "e8567d5108caa81cc659f854179b09ff6b12094e1846bce60561908dd13616fe",
+        "docs": "7eeb004ca726bb09797fc08e4b60fbe2423092ef5cbd606de5fb26a4e6899708"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -887,8 +887,8 @@
         "PooToolsSource/Router"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Category": "f767d066a96f1b09478fb906e278b57168603ffa91094a6ac3cb74c6818331a3",
-        "PooToolsSource/Router": "82181066e6e2e8b0166a9e36e7dd2e5c654a848b9eb1fd562b01fdf2820d9e78"
+        "PooToolsSource/Category": "10716019451a5e86b5552c80b3708ad43dafeacca9ecc4d56d6c46c189ad0ee1",
+        "PooToolsSource/Router": "a66094c2b212af444c3f4a46a91463166b7b2f2cf039848a7dad6f664eb62c78"
       },
       "evidence": [
         "Data/pt601-v2-phase-b-fixtures.json",
@@ -938,7 +938,7 @@
         "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "446fe21566397081c4cd4c6e891acd400e1f104f201d9286335717f7c10114a6"
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "0795a255dcc1970b2ce3983e4d6b687d253165f026717425319e109bd97cab43"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -964,7 +964,7 @@
         "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "446fe21566397081c4cd4c6e891acd400e1f104f201d9286335717f7c10114a6"
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift": "0795a255dcc1970b2ce3983e4d6b687d253165f026717425319e109bd97cab43"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1016,7 +1016,7 @@
         "PooToolsSource/Picker/PTBasePickerView.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Picker/PTBasePickerView.swift": "4410fa78583ff58afbb4ad897f8f2192e7f179992b5cc7d717101e6a80561063"
+        "PooToolsSource/Picker/PTBasePickerView.swift": "f1d12d546d69da6e75cf4136c6d5509969e31a7290f28aa64101e26f17723c32"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1042,7 +1042,7 @@
         "PooToolsSource/Picker/PTBasePickerView.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Picker/PTBasePickerView.swift": "4410fa78583ff58afbb4ad897f8f2192e7f179992b5cc7d717101e6a80561063"
+        "PooToolsSource/Picker/PTBasePickerView.swift": "f1d12d546d69da6e75cf4136c6d5509969e31a7290f28aa64101e26f17723c32"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1120,7 +1120,7 @@
         "PooToolsSource/Picker/PTBasePickerView.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Picker/PTBasePickerView.swift": "4410fa78583ff58afbb4ad897f8f2192e7f179992b5cc7d717101e6a80561063"
+        "PooToolsSource/Picker/PTBasePickerView.swift": "f1d12d546d69da6e75cf4136c6d5509969e31a7290f28aa64101e26f17723c32"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1146,7 +1146,7 @@
         "PooToolsSource/Picker/PTBasePickerView.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Picker/PTBasePickerView.swift": "4410fa78583ff58afbb4ad897f8f2192e7f179992b5cc7d717101e6a80561063"
+        "PooToolsSource/Picker/PTBasePickerView.swift": "f1d12d546d69da6e75cf4136c6d5509969e31a7290f28aa64101e26f17723c32"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1250,7 +1250,7 @@
         "PooToolsSource/PToolsCore"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsCore": "fe1fb1e903150f15db30df19c13d494b9bd04b02335f8abff9aec4b1eeec5c41"
+        "PooToolsSource/PToolsCore": "b0f690c2a4b7586108fe776fcb55fae3f8381e734f90cd8813e7e8feb6cfc1d7"
       },
       "evidence": [
         "Data/pt601-v2-phase-c-fixtures.json",
@@ -1301,7 +1301,7 @@
         "PooToolsSource/NetWork/NetworkTypes.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/NetWork/NetworkTypes.swift": "2d5bde1fb65d035214bce28bf9a8a4621f92bd943407f28cf700725d17628964"
+        "PooToolsSource/NetWork/NetworkTypes.swift": "cd20e62afc783b19e066910e5a7bf4ba9693901bb1e6b5568c373e76a34e8301"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1326,7 +1326,7 @@
         "PooToolsSource/NetWork/NetworkTypes.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/NetWork/NetworkTypes.swift": "2d5bde1fb65d035214bce28bf9a8a4621f92bd943407f28cf700725d17628964"
+        "PooToolsSource/NetWork/NetworkTypes.swift": "cd20e62afc783b19e066910e5a7bf4ba9693901bb1e6b5568c373e76a34e8301"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1351,7 +1351,7 @@
         "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift": "be146b86da9e95710c1eb6a89c3d47a5c5706cafec3fef3593c0675aba358981"
+        "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift": "904770e34742f858f77c4ce550f75a21aadf45d2b9dfbb363e341bb547338e65"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1376,7 +1376,7 @@
         "PooToolsSource/PToolsWebBridge/PTWebBridge.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift": "5ddf221072f4222e15498043a5d24e9f57e65e7b3e2d2ba3918dd84b3fc566e2"
+        "PooToolsSource/PToolsWebBridge/PTWebBridge.swift": "461cec8491156b5a7ca1acea787e14f6d7a896609e1feea3c280d03dc5be7ef6"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1401,7 +1401,7 @@
         "PooToolsSource/SocketKit/PTWebSocketClient.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/SocketKit/PTWebSocketClient.swift": "013097d59a620f266bc58b245fa6fe8deda198c7fafe16a8993411904114e4b8"
+        "PooToolsSource/SocketKit/PTWebSocketClient.swift": "ccee7a84a3254ab104be43dd5406f25316e3029bc600a22c328516c257b1929a"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1426,7 +1426,7 @@
         "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift": "8f00818331873006cf44cc37f897039bc672f57ca6f8269a57b9270a49cd5c75"
+        "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift": "6b52c38cd58f1155af3ac14506cfcf10c0a5992ef9b3580f80e8e90df421feef"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1501,7 +1501,7 @@
         "PooToolsSource/PToolsStorage/PTStorage.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsStorage/PTStorage.swift": "d7789314638e7bdda006b4fddf50b2d2a259d6f25c31b385aed4a1a91e53adc9"
+        "PooToolsSource/PToolsStorage/PTStorage.swift": "54ae12eda3b3b63ebd7ac1c47a2b3799983032fef8611c3692ea135c15c8b2b1"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1526,7 +1526,7 @@
         "PooToolsSource/PToolsAuth/PTAuth.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsAuth/PTAuth.swift": "254d46c19e0d562e4611e0ea06a81db4972740eb2aa497de8a00ddd6d9186aa0"
+        "PooToolsSource/PToolsAuth/PTAuth.swift": "5292433018d837df839f532004daf8cef9dc38074671eeab19caa7c82b0915e6"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1626,7 +1626,7 @@
         "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift": "b20ba36f178a64c0d0afa58d1f5ab6abdb15a422e14a514228279c20eb04ba1b"
+        "PooToolsSource/PToolsConfiguration/PTRemoteConfigurationProviders.swift": "1f1a5466d8ef4208c6538be1f19b39490f7734c28b376e31e201822d469a5892"
       },
       "evidence": [
         "Data/pt601-v2-phase-d-fixtures.json",
@@ -1761,7 +1761,7 @@
       "sourceFileDigests": {
         "PooToolsSource/Base/PTCollectionSkeletonLayoutResolver.swift": "6003d2333b03b45baa7c3badc7d923174e5722cd7161dd510dd93d42898eea42",
         "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift": "0ad8ef8c9f50ad225d3c5a9ede0efb6615573be6fe48b1d590518ac92b5a7dba",
-        "PooToolsSource/Base/PTCollectionView.swift": "72f052a44e6b39a9de726ef13983c0e965859c412b359c947de14867ffa82f82"
+        "PooToolsSource/Base/PTCollectionView.swift": "fb02c2861c691937b2005ad75e69e3e6843856e87ebd48cb55eab5ba78dcc854"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -1789,9 +1789,9 @@
       ],
       "sourceFileDigests": {
         "PooToolsSource/Base/PTNavigationBarManager+Components.swift": "f3b7f47081f55451b851b26319d52d96e96b807eb8ac9135708cbc63e050eda8",
-        "PooToolsSource/Base/PTNavigationBarManager.swift": "4bfd20c440049da45380ae2c0d3a26a77106875f5015c3b17204d24fea4fd16c",
-        "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift": "74242e90d0529261a653ee4197bd1bc354c9f3b08c0a5d5a4e3176ec308796dd",
-        "PooToolsSource/Base/PTTabBarView.swift": "f61470f675d9a9764ecc218f99142f713c9b323ae3b2f7fdec7cb48b70ce0cad"
+        "PooToolsSource/Base/PTNavigationBarManager.swift": "83de90dd843b8a750bad4baeeaa1362b7ce0edf8d39b4a6eaa3f06873c76e416",
+        "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift": "e4df7b062fb54009aa4972be5317a032c96c366b8f1feca30fa5f343567eaf21",
+        "PooToolsSource/Base/PTTabBarView.swift": "fa4e280787a13bbe8a53180ba6c04316b7aa39ed124f4e0e1611816176817a41"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -1846,8 +1846,8 @@
       ],
       "sourceFileDigests": {
         "PooToolsSource/Input/PTInputBoxView.swift": "a26a1ea8df66c7a83e0a02bae3f39f1e5f9364fb8154baa40d4ade5ec540b345",
-        "PooToolsSource/PToolsForm/PTForm.swift": "a022e439846544a903e57b467d3b57905141f9526c1b4d5add5546febd64e472",
-        "PooToolsSource/SearchBar/PTSearchBar.swift": "43b16e9e286aaf2b6f7b0fedf0326ffa80f1c986bababa8c91b4a94be5361cf3"
+        "PooToolsSource/PToolsForm/PTForm.swift": "3f47693291cacd3a61a5753ee342f20888f728f8d73d3cfd2ff947d3120a318a",
+        "PooToolsSource/SearchBar/PTSearchBar.swift": "34afd4b4fff83b35eae9f7d9a753ddccb841b30f8e8cdd94f625c27568938e12"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -1931,9 +1931,9 @@
         "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/C7Collector/C7CollectorCamera.swift": "4bed53fef12ff322d4739a465c9494fcc3eb84abc2531f04539c11a8c3aa8f94",
+        "PooToolsSource/C7Collector/C7CollectorCamera.swift": "280d5e6928fe3278bbea210902f7574ac4b9639f3e0d3c90419154c1e9798957",
         "PooToolsSource/C7Collector/PTFilterCameraViewController.swift": "df33a73636fd74ac69fa537941a0e6b8ad3618e5b0004aba414695aebd939c97",
-        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "902493323e688450102e295c12c3ff06bc4849c2478afa81579e55cf65d4dc5c"
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "a633d7147c84585b3f7681e58cd4cf8ba85d6234c3cc517bc3e816a836dbefe0"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -1989,7 +1989,7 @@
         "PooToolsSource/MediaViewer/PTMediaBrowserController.swift": "d6bf7cd3e6ba15b5b5e25622a08ffea803cde1cd989fc62f4c428f15b6491a80",
         "PooToolsSource/MessageKit/PTChatStateTransaction.swift": "70e26e4c90a32dfd16654713ce2f42f61cbddec2e9b22dc1d6058f5b6a66bade",
         "PooToolsSource/MessageKit/PTChatVoiceCell.swift": "b7d3a646b13af23fa0bd0b37e67c397363259fc804f28d4deae72b5661842370",
-        "PooToolsSource/PToolsAudio/PTAudio.swift": "0370936d773594b62ca15a7e04f31d5d5ccd75a053660977d676532c022ae239"
+        "PooToolsSource/PToolsAudio/PTAudio.swift": "a9c6d3b81b5e2f90319fec5cbda2a6293d49532aacfc0ee38ee15298d67041e1"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -2047,7 +2047,7 @@
         "PooToolsSource/PToolsBluetooth/PTBluetooth.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/HealthKit/PTHealthKit.swift": "15c40fcdc33f93e5102170c66006fd70fbf13f264ecb7dab5d5118b6b449e762",
+        "PooToolsSource/HealthKit/PTHealthKit.swift": "237b162b35f999d6d8317e974ec32600aa104c5e2a72666e10213ddd91cebbd6",
         "PooToolsSource/Location/PTGetGPSData.swift": "e4236124bc9347d7b0a4a28ebf082867d4333aee620c5c959ed82df9635b95ef",
         "PooToolsSource/Motion/PTDeviceMotionSession.swift": "71be1231492eee4c492fff468de987667d7b27909cd994251bc2670f3a4e5c2e",
         "PooToolsSource/NFC/PTNFCToolKit.swift": "a24961486df67c1334a117fb5616c53a40748c882dc4eecae85392de26e4fb74",
@@ -2111,7 +2111,7 @@
       "sourceFileDigests": {
         "PooToolsSource/Button/PTCollectionAnimationButton.swift": "83fba145c0bb9cad55d521a45bba3d7324f94989c259ce5ab42e47e75a7ab931",
         "PooToolsSource/ProgressBar/PTProgressBar.swift": "dea291b9c170c489f345aa7a06acb6908f11f1c69d0f70b3829530ded1120e19",
-        "PooToolsSource/SignView/PTEasySignatureView.swift": "d27fb74bfac2cb002aa17c546357ef0bbb4e5cf4e0813eb6e9eac1314a881db6",
+        "PooToolsSource/SignView/PTEasySignatureView.swift": "ff113b7afcbc19af728cc6c861a2c91f0f651f4c21b72b17c5ed4636bb3347ca",
         "PooToolsSource/Slider/PTSlider.swift": "56de3a8ec3410674232bdc9c109f77e006447dd777225c72426a8b203cc9342c",
         "PooToolsSource/Stepper/PTStepper.swift": "d1c97154ab13cc50758504b2632437abb6b687e84b3329d243e41c9aab1e2970"
       },
@@ -2143,13 +2143,13 @@
         "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift"
       ],
       "sourceFileDigests": {
-        "PooToolsSource/Base/PTCollectionView.swift": "72f052a44e6b39a9de726ef13983c0e965859c412b359c947de14867ffa82f82",
-        "PooToolsSource/Base/PTNavigationBarManager.swift": "4bfd20c440049da45380ae2c0d3a26a77106875f5015c3b17204d24fea4fd16c",
-        "PooToolsSource/Base/PTTabBarView.swift": "f61470f675d9a9764ecc218f99142f713c9b323ae3b2f7fdec7cb48b70ce0cad",
-        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "902493323e688450102e295c12c3ff06bc4849c2478afa81579e55cf65d4dc5c",
+        "PooToolsSource/Base/PTCollectionView.swift": "fb02c2861c691937b2005ad75e69e3e6843856e87ebd48cb55eab5ba78dcc854",
+        "PooToolsSource/Base/PTNavigationBarManager.swift": "83de90dd843b8a750bad4baeeaa1362b7ce0edf8d39b4a6eaa3f06873c76e416",
+        "PooToolsSource/Base/PTTabBarView.swift": "fa4e280787a13bbe8a53180ba6c04316b7aa39ed124f4e0e1611816176817a41",
+        "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift": "a633d7147c84585b3f7681e58cd4cf8ba85d6234c3cc517bc3e816a836dbefe0",
         "PooToolsSource/LocalConsole/LocalConsole.swift": "5dd3ba73caa9171c047d60fa57f7bcccd575a7d4ca887e89c3e73550d4a22120",
         "PooToolsSource/MessageKit/PTChatView.swift": "5c37d6f82f42340fbb09ad9e225d8df9b262b19e30c7f7d66d5966e827126769",
-        "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift": "fa5590a6b37d03615c6956b387fd4992f7f66f9f0de8a53351f3aa71c82d7f50"
+        "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift": "a5abc1b47b899bbc66427895f56dba6fcd43958383bc5321bd4e894808c558bd"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -2173,7 +2173,7 @@
         "PooToolsSource"
       ],
       "sourceFileDigests": {
-        "PooToolsSource": "6c7dfc653d59a770c10a9f70c65850b7b146eb20a38bb27e4ed479fe8406a6fc"
+        "PooToolsSource": "e8567d5108caa81cc659f854179b09ff6b12094e1846bce60561908dd13616fe"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -2197,7 +2197,7 @@
         "PooToolsSource"
       ],
       "sourceFileDigests": {
-        "PooToolsSource": "6c7dfc653d59a770c10a9f70c65850b7b146eb20a38bb27e4ed479fe8406a6fc"
+        "PooToolsSource": "e8567d5108caa81cc659f854179b09ff6b12094e1846bce60561908dd13616fe"
       },
       "evidence": [
         "Data/pt601-v2-phase-e-fixtures.json",
@@ -2277,7 +2277,7 @@
       ],
       "sourceFileDigests": {
         "Data/pt601-v2-status.json": "GENERATED_ARTIFACT",
-        "Scripts/CI/validate_pt601_v2_phase_f.py": "de61f52a6ea3d1b72006a713f30813dce467cfb922c5011c9a2fd6a13ec72354"
+        "Scripts/CI/validate_pt601_v2_phase_f.py": "b05163287d2593896c4b80b97c903654aa8dc8d51a666e6887efe513f8de1c3b"
       },
       "evidence": [
         "Data/pt601-v2-phase-f-fixtures.json",
@@ -2333,7 +2333,7 @@
       "sourceFileDigests": {
         "Data/pt601-v2-live-manifest-evidence.json": "GENERATED_ARTIFACT",
         "Package.resolved": "028a9fb999000727b06fd07782d1271891407f1d6dbffdc0e8db138879570206",
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70",
         "Scripts/CI/capture_pt601_v2_live_manifest.py": "23bf489846c805f910022ddcf04be462d6b80273fb1dbb0f3f1e911c11d1e416",
         "report/spm/onepass/manifest.json": "198597dc22b5376ce0ef6457fb8207b3920efd01e5f177da382c9df559992a47"
       },
@@ -2447,7 +2447,7 @@
       ],
       "sourceFileDigests": {
         "Data/demo-registry.yml": "e4a072275bd816d5b9cda1dd2f2b7d82e5f5a12e4a9952552df27eaeedf45cfd",
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70",
         "Podfile": "8a1115b21b7eeb65d7a2dc6f390089bb0917ea1ef999f170d18e57d1947e191e",
         "PooTools.xcodeproj/project.pbxproj": "ef00486cc21627c49cd84e585984a54c0105ac6e007c27ddf88029fab9c218a8"
       },
@@ -2504,7 +2504,7 @@
       ],
       "sourceFileDigests": {
         "Data/pt601-v1-product-coverage.json": "e8a0d349104f517f688bb6285cfd9fca16520df9e3dbc51ab62ac8b6ba349ed1",
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70",
         "report/spm/onepass/manifest.json": "198597dc22b5376ce0ef6457fb8207b3920efd01e5f177da382c9df559992a47"
       },
       "evidence": [
@@ -2532,7 +2532,7 @@
       ],
       "sourceFileDigests": {
         ".github/workflows/spm-full-module-matrix.yml": "3516bfc8e47b12e8be2025e06780591ac97621e201e0d2436e11ccccac6d9e06",
-        "Package.swift": "e391c324eddf27887e3cf2c40fd8abcc5fcbdf783886455501639a53d3b96b9d",
+        "Package.swift": "b0d8d5fc566c69f3ba5ec7341f77bdaa62c62b7a7b9ccd851a96dbc32d7ada70",
         "PooTools.xcodeproj/project.pbxproj": "ef00486cc21627c49cd84e585984a54c0105ac6e007c27ddf88029fab9c218a8"
       },
       "evidence": [

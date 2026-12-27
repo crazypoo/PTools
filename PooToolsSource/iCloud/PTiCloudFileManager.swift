@@ -8,87 +8,75 @@
 
 import Foundation
 
-/// iCloud 文件同步管理器
+public enum PTiCloudFileError: Error, Equatable, Sendable {
+    case unavailable
+    case invalidFileName
+    case sourceNotFound
+    case invalidSnapshot
+    case ioFailure(String)
+}
+
+/// A host-owned database snapshot. The host can checkpoint/close its database
+/// before returning bytes, so iCloud never has to guess whether a raw SQLite
+/// copy is consistent.
+public typealias PTiCloudDatabaseSnapshot = @Sendable () async throws -> Data
+public typealias PTiCloudDatabaseValidator = @Sendable (Data) throws -> Void
+
+/// iCloud file synchronization manager.
 @MainActor
-public class PTiCloudFileManager {
-    
-    // 单例模式，方便在全局调用
+public final class PTiCloudFileManager {
+
     public static let shared = PTiCloudFileManager()
     public let fileManager = FileManager.default
-    
-    // 私有初始化方法
+
     private init() {}
-    
-    /// 检查当前设备 iCloud 是否可用
-    /// - Returns: 布尔值，true 表示可用，false 表示未登录或不可用
+
+    /// Checks whether the current device has an iCloud identity token.
     public func isICloudAvailable() -> Bool {
-        return fileManager.ubiquityIdentityToken != nil
+        fileManager.ubiquityIdentityToken != nil
     }
-    
-    /// 获取应用在 iCloud 中的云端 Documents 目录 URL
-    /// - Returns: iCloud 目录的 URL，如果不可用则返回 nil
+
+    /// The app's iCloud Documents directory, creating it if necessary.
     public var iCloudDocumentsURL: URL? {
-        // 传入 nil 默认使用配置的第一个 iCloud Container
         guard let containerURL = fileManager.url(forUbiquityContainerIdentifier: nil) else {
             PTNSLogConsole("错误：无法获取 iCloud 容器路径。请检查 Xcode Capabilities 配置。")
             return nil
         }
-        
-        // 通常我们将文件存放在容器内的 Documents 文件夹下
-        let documentsURL = containerURL.appendingPathComponent("Documents")
-        
-        // 如果云端 Documents 目录不存在，则创建它
-        if !fileManager.fileExists(atPath: documentsURL.path) {
-            do {
-                try fileManager.createDirectory(at: documentsURL, withIntermediateDirectories: true, attributes: nil)
-            } catch {
-                PTNSLogConsole("创建 iCloud Documents 目录失败: \(error.localizedDescription)")
-                return nil
-            }
-        }
-        return documentsURL
-    }
-    
-    /// 将本地文件上传/保存到 iCloud
-    /// - Parameters:
-    ///   - data: 要保存的文件数据
-    ///   - fileName: 文件名（包含后缀，例如 "myDatabase.sqlite" 或 "data.json"）
-    public func saveFileToICloud(data: Data, fileName: String) {
-        guard let cloudURL = iCloudDocumentsURL else {
-            PTNSLogConsole("无法保存：iCloud 未准备好。")
-            return
-        }
-        
-        let fileURL = cloudURL.appendingPathComponent(fileName)
-        
+        let documentsURL = containerURL.appendingPathComponent("Documents", isDirectory: true)
         do {
-            // 将数据写入 iCloud 路径
-            try data.write(to: fileURL, options: .atomic)
+            try fileManager.createDirectory(at: documentsURL,
+                                            withIntermediateDirectories: true,
+                                            attributes: nil)
+            return documentsURL
+        } catch {
+            PTNSLogConsole("创建 iCloud Documents 目录失败: \(error.localizedDescription)")
+            return nil
+        }
+    }
+
+    /// Saves a regular file using a same-directory staging file and an atomic
+    /// replacement. An existing cloud file is never deleted before the new
+    /// bytes have been fully written and checked.
+    public func saveFileToICloud(data: Data, fileName: String) {
+        do {
+            guard let cloudURL = iCloudDocumentsURL else { throw PTiCloudFileError.unavailable }
+            let destination = try validatedChildURL(fileName, in: cloudURL)
+            try commit(data: data, to: destination)
             PTNSLogConsole("成功：文件 \(fileName) 已保存到 iCloud！")
         } catch {
             PTNSLogConsole("保存到 iCloud 失败: \(error.localizedDescription)")
         }
     }
-    
-    /// 从 iCloud 读取文件数据
-    /// - Parameter fileName: 要读取的文件名
-    /// - Returns: 文件的 Data 数据，如果不存在则返回 nil
+
+    /// Reads a regular file from iCloud. A not-yet-downloaded ubiquitous item
+    /// is requested but is not treated as valid local data.
     public func readFileFromICloud(fileName: String) -> Data? {
-        guard let cloudURL = iCloudDocumentsURL else {
-            PTNSLogConsole("无法读取：iCloud 未准备好。")
-            return nil
-        }
-        
-        let fileURL = cloudURL.appendingPathComponent(fileName)
-        
-        // 检查云端文件是否存在
-        guard fileManager.fileExists(atPath: fileURL.path) else {
-            PTNSLogConsole("文件不存在：\(fileName)")
-            return nil
-        }
-        
         do {
+            guard let cloudURL = iCloudDocumentsURL else { throw PTiCloudFileError.unavailable }
+            let fileURL = try validatedChildURL(fileName, in: cloudURL)
+            guard try prepareForRead(fileURL) else { throw PTiCloudFileError.sourceNotFound }
             let data = try Data(contentsOf: fileURL)
+            guard !data.isEmpty else { throw PTiCloudFileError.invalidSnapshot }
             PTNSLogConsole("成功：已从 iCloud 读取文件 \(fileName)")
             return data
         } catch {
@@ -96,79 +84,127 @@ public class PTiCloudFileManager {
             return nil
         }
     }
+
+    private func validatedChildURL(_ fileName: String, in directory: URL) throws -> URL {
+        let name = fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty,
+              name != ".",
+              name != "..",
+              !name.contains("/"),
+              !name.contains("\\") else {
+            throw PTiCloudFileError.invalidFileName
+        }
+        return directory.appendingPathComponent(name, isDirectory: false)
+    }
+
+    private func prepareForRead(_ url: URL) throws -> Bool {
+        guard fileManager.fileExists(atPath: url.path) else { return false }
+        let values = try? url.resourceValues(forKeys: [.isUbiquitousItemKey,
+                                                        .ubiquitousItemDownloadingStatusKey])
+        let status = values?.ubiquitousItemDownloadingStatus
+        let isDownloaded = status == .current || status == .downloaded
+        if values?.isUbiquitousItem == true,
+           isDownloaded != true {
+            try fileManager.startDownloadingUbiquitousItem(at: url)
+            return false
+        }
+        return true
+    }
+
+    private func commit(data: Data, to destination: URL) throws {
+        guard !data.isEmpty else { throw PTiCloudFileError.invalidSnapshot }
+        let staging = destination
+            .deletingLastPathComponent()
+            .appendingPathComponent(".\(destination.lastPathComponent).pt601-\(UUID().uuidString).tmp")
+        defer { try? fileManager.removeItem(at: staging) }
+
+        try data.write(to: staging, options: .atomic)
+        let attributes = try fileManager.attributesOfItem(atPath: staging.path)
+        guard (attributes[.size] as? NSNumber)?.intValue == data.count else {
+            throw PTiCloudFileError.invalidSnapshot
+        }
+
+        if fileManager.fileExists(atPath: destination.path) {
+            _ = try fileManager.replaceItemAt(destination,
+                                              withItemAt: staging,
+                                              backupItemName: nil,
+                                              options: .usingNewMetadataOnly)
+        } else {
+            try fileManager.moveItem(at: staging, to: destination)
+        }
+    }
 }
 
 extension PTiCloudFileManager {
-    
-    /// 获取本地沙盒的 Documents 目录路径
+
     public var localDocumentsURL: URL {
         fileManager.urls(for: .documentDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
     }
-    
-    /// 将本地的 FMDB 数据库备份到 iCloud
-    /// - Parameter dbName: 数据库文件名，例如 "myDatabase.sqlite"
+
+    /// Legacy raw-copy entry point. New callers should use the snapshot
+    /// overload below so the database owner controls checkpoint consistency.
     public func backupDatabaseToICloud(dbName: String) {
-        guard let cloudURL = iCloudDocumentsURL else {
-            PTNSLogConsole("无法备份：iCloud 未准备好。")
-            return
-        }
-        
-        let localDBURL = localDocumentsURL.appendingPathComponent(dbName)
-        let cloudDBURL = cloudURL.appendingPathComponent(dbName)
-        
-        // 确保本地存在该数据库
-        guard fileManager.fileExists(atPath: localDBURL.path) else {
-            PTNSLogConsole("备份失败：本地找不到数据库文件 \(dbName)")
-            return
-        }
-        
         do {
-            // 如果 iCloud 中已经有旧的备份，先删除它，否则 copyItem 会报错
-            if fileManager.fileExists(atPath: cloudDBURL.path) {
-                try fileManager.removeItem(at: cloudDBURL)
+            let localDBURL = try validatedChildURL(dbName, in: localDocumentsURL)
+            guard fileManager.fileExists(atPath: localDBURL.path) else {
+                throw PTiCloudFileError.sourceNotFound
             }
-            
-            // 将本地文件复制到 iCloud 目录
-            try fileManager.copyItem(at: localDBURL, to: cloudDBURL)
+            let data = try Data(contentsOf: localDBURL)
+            try backupDatabaseDataToICloud(data, dbName: dbName)
             PTNSLogConsole("✅ 成功：数据库已安全备份到 iCloud！")
-            
         } catch {
             PTNSLogConsole("❌ 备份到 iCloud 失败: \(error.localizedDescription)")
         }
     }
-    
-    /// 将 iCloud 中的数据库恢复到本地
-    /// - Parameter dbName: 数据库文件名，例如 "myDatabase.sqlite"
+
+    /// Backs up a host-provided consistent snapshot. The callback is the
+    /// canonical contract for SQLite/FMDB callers: checkpoint/serialize in the
+    /// database owner, then hand immutable bytes to this file manager.
+    public func backupDatabaseToICloud(dbName: String,
+                                      snapshot: @escaping PTiCloudDatabaseSnapshot) async throws {
+        guard iCloudDocumentsURL != nil else { throw PTiCloudFileError.unavailable }
+        let data = try await snapshot()
+        try backupDatabaseDataToICloud(data, dbName: dbName)
+    }
+
+    private func backupDatabaseDataToICloud(_ data: Data, dbName: String) throws {
+        guard let cloudURL = iCloudDocumentsURL else { throw PTiCloudFileError.unavailable }
+        let cloudDBURL = try validatedChildURL(dbName, in: cloudURL)
+        try commit(data: data, to: cloudDBURL)
+    }
+
+    /// Legacy restore entry point. It stages and validates the complete cloud
+    /// file before replacing local data, preserving the old local database on
+    /// every read, validation, or replacement failure.
     public func restoreDatabaseFromICloud(dbName: String) -> Bool {
-        guard let cloudURL = iCloudDocumentsURL else {
-            PTNSLogConsole("无法恢复：iCloud 未准备好。")
-            return false
-        }
-        
-        let localDBURL = localDocumentsURL.appendingPathComponent(dbName)
-        let cloudDBURL = cloudURL.appendingPathComponent(dbName)
-        
-        // 确保云端存在备份文件
-        guard fileManager.fileExists(atPath: cloudDBURL.path) else {
-            PTNSLogConsole("恢复失败：iCloud 中找不到备份文件 \(dbName)")
-            return false
-        }
-        
         do {
-            // 如果本地已经有数据库，先删除（注意：这会覆盖本地现有数据！）
-            if fileManager.fileExists(atPath: localDBURL.path) {
-                try fileManager.removeItem(at: localDBURL)
-            }
-            
-            // 将 iCloud 文件复制到本地
-            try fileManager.copyItem(at: cloudDBURL, to: localDBURL)
+            try restoreDatabaseDataFromICloud(dbName: dbName, validate: nil)
             PTNSLogConsole("✅ 成功：数据库已从 iCloud 恢复到本地！")
             return true
-            
         } catch {
             PTNSLogConsole("❌ 恢复失败: \(error.localizedDescription)")
             return false
         }
+    }
+
+    /// Restores a database and lets its owner validate the staged snapshot
+    /// before the local file is replaced.
+    public func restoreDatabaseFromICloud(dbName: String,
+                                          validate: PTiCloudDatabaseValidator?) async throws {
+        try restoreDatabaseDataFromICloud(dbName: dbName, validate: validate)
+    }
+
+    private func restoreDatabaseDataFromICloud(dbName: String,
+                                               validate: PTiCloudDatabaseValidator?) throws {
+        guard let cloudURL = iCloudDocumentsURL else { throw PTiCloudFileError.unavailable }
+        let localDBURL = try validatedChildURL(dbName, in: localDocumentsURL)
+        let cloudDBURL = try validatedChildURL(dbName, in: cloudURL)
+        guard try prepareForRead(cloudDBURL) else { throw PTiCloudFileError.sourceNotFound }
+
+        let data = try Data(contentsOf: cloudDBURL)
+        guard !data.isEmpty else { throw PTiCloudFileError.invalidSnapshot }
+        try validate?(data)
+        try commit(data: data, to: localDBURL)
     }
 }

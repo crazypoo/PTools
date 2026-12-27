@@ -1,0 +1,82 @@
+{
+  "schema": "PT601-V7-Phase-C-Fixture/1",
+  "plan": "PT601-V7-024..032",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-024",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsObservability/PTObservability.swift"],
+      "negative": "Persistent flush snapshots durable record IDs, runs single-flight, and acknowledges only the completed batch so an append during an in-flight sink cannot be deleted.",
+      "owner": "PTPersistentObservabilityBuffer snapshot and acknowledgement"
+    },
+    {
+      "id": "PT601-V7-025",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsObservability/PTObservability.swift"],
+      "negative": "JSONL persistence reads within a byte budget, writes complete lines only, rejects oversized records, migrates legacy records with timestamps, and exposes typed persistence errors.",
+      "owner": "PTPersistentObservabilityBuffer bounded JSONL"
+    },
+    {
+      "id": "PT601-V7-026",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsObservability/PTObservability.swift"],
+      "negative": "Sensitive keys and values are redacted across event context/attributes, metric fields, breadcrumbs, spans, errors, persistent records, and result-aware sinks.",
+      "owner": "PTObservabilityRecorder redaction policy"
+    },
+    {
+      "id": "PT601-V7-027",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/SocketKit/PTWebSocketClient.swift"],
+      "negative": "Queued messages carry queue scope, connection generation, and retry count; a late old-generation callback cannot reinsert data after an explicit queue clear.",
+      "owner": "PTWebSocketClient generation-fenced send buffer"
+    },
+    {
+      "id": "PT601-V7-028",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/SocketKit/PTWebSocketClient.swift"],
+      "negative": "Heartbeat ping uses a one-shot gate and deadline so timeout or cancellation returns immediately even when the transport ignores cancellation; late pong cannot update a newer generation.",
+      "owner": "PTWebSocketClient ping gate"
+    },
+    {
+      "id": "PT601-V7-029",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/SocketKit/PTWebSocketClient.swift"],
+      "negative": "Background/foreground transitions use a lifecycle epoch and owned task; a cancelled old background disconnect cannot tear down a newer connection, and manual disconnect disables auto reconnect.",
+      "owner": "PTWebSocketClient lifecycle transition"
+    },
+    {
+      "id": "PT601-V7-030",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift", "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift"],
+      "negative": "Static file responses carry identity and modification metadata and fail closed when the selected file changes before delivery, while preserving the existing V5 response writer and path checks.",
+      "owner": "PTHTTPStaticFileHandler and PTHTTPConnection file writer"
+    },
+    {
+      "id": "PT601-V7-031",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsRealtime/PTRealtime.swift", "PooToolsSource/SocketKit/PTWebSocketClient.swift"],
+      "negative": "Realtime subscriptions are reconciled by connection epoch through the existing WebSocket owner; replacement, reconnect, EOF, and old-session events cannot update a newer wire session, and duplicate heartbeat gates are removed.",
+      "owner": "PTWebSocketRealtimeAdapter subscription epoch"
+    },
+    {
+      "id": "PT601-V7-032",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsWebBridge/PTWebBridge.swift"],
+      "negative": "Bridge attach/detach removes only its own handler, document epochs cancel outstanding native and JavaScript tasks, and origin/main-frame policy remains enforced without removing host-owned scripts.",
+      "owner": "PTWebBridge lifecycle and document teardown"
+    }
+  ]
+}

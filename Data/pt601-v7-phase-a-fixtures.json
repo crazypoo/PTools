@@ -1,0 +1,106 @@
+{
+  "schema": "PT601-V7-Phase-A-Fixture/1",
+  "plan": "PT601-V7-001..012",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-001",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsAudio/PTAudio.swift"],
+      "negative": "Recorder and player errors with and without an Error value must use a typed local description and never interpolate escaped quotes inside the expression.",
+      "owner": "PTAudio recorder/player diagnostics"
+    },
+    {
+      "id": "PT601-V7-002",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsDatabase/PTDatabase.swift"],
+      "negative": "A missing backup URL produces nil, a backup failure throws, and no local backup binding shadows the backup(to:) method.",
+      "owner": "PTDatabase migration backup"
+    },
+    {
+      "id": "PT601-V7-003",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsObservability/PTObservability.swift"],
+      "negative": "JSONL splitting uses an explicit UInt8 separator and retains empty/CRLF/UTF-8-safe Data conversion semantics.",
+      "owner": "PTObservability JSONL reader"
+    },
+    {
+      "id": "PT601-V7-004",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/PToolsSimulation/PTSimulation.swift", "PooToolsSource/PToolsConnectivity/PTConnectivity.swift"],
+      "negative": "Mock diagnostics use the public UInt64 schema and saturate at UInt64.max instead of wrapping.",
+      "owner": "PTMockConnectivityProvider"
+    },
+    {
+      "id": "PT601-V7-005",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v2_phase_f.py", "Scripts/CI/generate_pt601_v2_status.py", "Scripts/CI/attest_pt601_v2_phase_f.py"],
+      "negative": "Pre-commit and post-commit candidate modes reject mismatched revision, ancestry, tree, digest, dirty attestation and protected-tag evidence.",
+      "owner": "PT601 provenance mode validator"
+    },
+    {
+      "id": "PT601-V7-006",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/pt601_provenance.py"],
+      "negative": "Canonical snapshot inputs include release configuration and governance paths, exclude generated evidence, reject missing files and reject case-colliding paths.",
+      "owner": "PT601 canonical input digest"
+    },
+    {
+      "id": "PT601-V7-007",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v2_phase_b.py", "PooToolsSource/PermissionCore/PTPermission.swift", "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift"],
+      "negative": "The validator fails on a second PTPermission owner or missing canonical PToolsPermissionCore import, without requiring the retired fallback marker.",
+      "owner": "Permission owner validator"
+    },
+    {
+      "id": "PT601-V7-008",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v2_phase_c.py", "PooToolsSource/Picker/PTBasePickerView.swift"],
+      "negative": "TreePicker uses the bounded measured sample cap of 256 and rejects a missing or changed cap instead of hard-coding the historical 64 assertion.",
+      "owner": "TreePicker measurement contract"
+    },
+    {
+      "id": "PT601-V7-009",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_v4_contract.py", "Data/pt601-v4-phase-e-fixtures.json", "PooToolsSource/PToolsWebBridge/PTWebBridge.swift"],
+      "negative": "The retired legacy prompt overload and legacyPromptEnabled API remain absent while origin/method/payload reply checks remain required.",
+      "owner": "WebBridge semantic compatibility validator"
+    },
+    {
+      "id": "PT601-V7-010",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_release_gate.py", ".github/workflows/release-validation.yml"],
+      "negative": "A tag validation cannot bypass the historical gates, accept status-only external evidence, create a tag, or turn pending evidence into green.",
+      "owner": "single version-aware release gate"
+    },
+    {
+      "id": "PT601-V7-011",
+      "status": "CODE_DONE",
+      "staticStatus": "BLOCKED_ENV",
+      "source": ["Scripts/CI/generate_pt601_v5_api_diff.py", "Scripts/CI/validate_pt6_api_diff_contract.py", "Scripts/CI/validate_pt601_v4_environment.py"],
+      "negative": "Missing Ruby is reported as BLOCKED_ENV and never rewritten as an API source failure or PASS.",
+      "owner": "API baseline and runtime preflight"
+    },
+    {
+      "id": "PT601-V7-012",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Base/PTNavigationBarManager.swift", ".github/workflows/spm-full-module-matrix.yml", "Scripts/CI/validate_pt6_xcode_toolchain.sh"],
+      "negative": "Navigation geometry uses self.item(for:) without shadowing; Xcode/SDK selection is independently validated for inventory and consumer jobs; unavailable SDK remains BLOCKED_ENV.",
+      "owner": "narrow product and SDK triage"
+    }
+  ]
+}

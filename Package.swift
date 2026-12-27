@@ -973,6 +973,7 @@ let package = Package(
                 "PToolsUIFoundation",
                 "PToolsTheme",
                 "PToolsPermissionCore",
+                "PToolsSecurityCore",
                 "PToolsDevice",
                 "PToolsFontCatalogCore",
                 "SnapKit",

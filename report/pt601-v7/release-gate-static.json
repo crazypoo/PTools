@@ -1,0 +1,118 @@
+{
+  "schema": "PT601-Release-Gate/1",
+  "version": "6.0.1",
+  "plan": "PT601-V7-001..106",
+  "mode": "static",
+  "sourceStatic": "PASS",
+  "result": "PENDING_JAX",
+  "blockedEnvironmentChecks": [],
+  "pendingExternalEvidence": [
+    "consumerMatrix",
+    "archive",
+    "runtime",
+    "device"
+  ],
+  "tagPolicy": "JAX_DECIDES",
+  "checks": [
+    {
+      "name": "v2-phase-a",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_A] portal=closed identity=digested picker=bounded image=bounded scroll=bounded timer=owned fixtures=16\nNOTE: Xcode consumer builds, Archive, device and visual/performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v2-phase-b",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_B] items=17 permission=canonical-first core-fallback=guarded stubs=removed trait-api=modernized swift-package-if=710 swift-package-total=715 files=650\nINFO: condition categories={\"import-bridge\": 657, \"legacy-merge-fallback\": 0, \"platform-or-extension\": 34, \"shared-source\": 19}\nNOTE: Xcode consumer builds, Archive, device, visual and runtime evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v2-phase-c",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_C] items=14 layout=atomic-and-indexed picker=selected-first-and-budgeted cap=256 scene=explicit-scale foundation-core=UIKit-free\nNOTE: Xcode consumer builds, SnapKit differential, device and visual/runtime evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v2-phase-d",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_D] items=15 network=typed-status-and-bounded-retry realtime=budgeted-and-generation-scoped model=finite-and-exact storage=chained-rollback router=canonical-and-allowlisted\nNOTE: Xcode consumer builds, Archive, device, visual and runtime evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v2-phase-e",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_E] items=20 animation=weak-proxy-and-generation media=finite-time-and-cancellable picker=exactly-once banner=stable-identity inspector=debug-opt-in\nINFO inventory={\"checkedContinuations\":71,\"displayLinks\":58,\"notificationObservers\":79,\"swiftFiles\":1449,\"taskDetached\":46,\"timers\":262,\"uncheckedSendable\":78}\nNOTE: Xcode consumer builds, Archive, device, visual, memory, FPS and runtime evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v2-phase-f",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V2_PHASE_F] items=15 ledger=97 provenance=bound blocked_env=0 pending_jax=2 history=immutable live-manifest=non-green\nNOTE: Xcode consumer builds, Archive, device, visual, performance, CI and formal tag evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v4-contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V4_CONTRACT] phase=A tasks=7 crosswalk=75 history=fetch-depth-0 foundation-graph=isolated\nPASS [PT601_V4_CONTRACT] phase=B tasks=17 auth-db-storage-transfer-sync-integrity-configuration\nPASS [PT601_V4_CONTRACT] phase=C tasks=15 foundation-string-crypto-media-snapshot-numeric\nPASS [PT601_V4_CONTRACT] phase=D location-documents-network-activities-realtime-speech-simulation-vision\nPASS [PT601_V4_CONTRACT] phase=E form-skeleton-guide-scene-webbridge-picker-segment-boundary-audit\nPASS [PT601_V4_CONTRACT] phase=F http-fileportal-resource-router-permission-lifecycle-foundation-concurrency-release"
+    },
+    {
+      "name": "v5-phase-a",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_A] tasks=7 provenance=digest-privacy-evidence-foundation-api\nNOTE: Xcode consumer build, Archive, runtime, device and performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v5-phase-b",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_B] tasks=13 auth-db-storage-transfer-integrity-configuration-router\nNOTE: SwiftPM/Xcode execution, Archive, runtime, device and performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v5-phase-c",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_C] tasks=12 http-fileportal-realtime-web-deeplink-network\nNOTE: SwiftPM/Xcode execution, Archive, runtime, device and performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v5-phase-d",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_D] tasks=11 foundation-image-media-file-resource\nNOTE: SwiftPM/Xcode execution, Archive, runtime, device and performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v5-phase-e",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_E] tasks=16 form-time-layout-picker-tabbar-theme-notification-storekit-background-logging\nNOTE: SwiftPM/Xcode execution, Archive, runtime, device and performance evidence remain PENDING_JAX"
+    },
+    {
+      "name": "v5-phase-f",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V5_PHASE_F] tasks=10 source_directories=214 continuation_inventory={'checkedContinuation': 72, 'taskDetached': 46, 'uncheckedSendable': 78}\nNOTE: consumer build, Archive, runtime, device and release-tag evidence remain PENDING_JAX"
+    },
+    {
+      "name": "consumer-contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS: PT6 consumer release contract (167 library products, 44 YD1688 mappings)\nNOTE: this is a static contract; consumer builds, archives, host flows and device evidence remain pending"
+    },
+    {
+      "name": "v7-contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "PASS [PT601_V7_CONTRACT] phase=A tasks=12 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=B tasks=11 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=C tasks=9 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=D tasks=9 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=E tasks=8 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=F tasks=7 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=G tasks=10 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=H tasks=12 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=I tasks=15 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=J tasks=3 external=PENDING_JAX\nPASS [PT601_V7_CONTRACT] phase=K tasks=10 external=PENDING_JAX"
+    },
+    {
+      "name": "git-diff-check",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "notes": [
+    "This gate never creates, moves or approves a Git tag.",
+    "Consumer build, Archive, runtime and real-device evidence remain PENDING_JAX until independently supplied by Jax."
+  ]
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "Data/pt601-v2-phase-c-fixtures.json"
+TREE_PICKER_SAMPLE_CAP = 256
 
 
 def fail(message: str) -> None:
@@ -55,8 +56,15 @@ def main() -> None:
     picker = read("PooToolsSource/Picker/PTBasePickerView.swift")
     metrics = read("PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift")
     picker_tests = read("Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift")
+    sample_limit_match = re.search(
+        r"let safeSampleLimit = min\(max\(1, pickerStyle\.treePickerMetricSampleLimit\), (\d+)\)",
+        picker,
+    )
+    if not sample_limit_match:
+        fail("TreePicker has no bounded safeSampleLimit policy")
+    if int(sample_limit_match.group(1)) != TREE_PICKER_SAMPLE_CAP:
+        fail(f"TreePicker sample cap must be {TREE_PICKER_SAMPLE_CAP}")
     for needle in (
-        "let safeSampleLimit = min(max(1, pickerStyle.treePickerMetricSampleLimit), 64)",
         "availableHeight: calculatedRowHeight",
         "return prioritized.map { column[$0].pickerDisplayText }",
         "let usableWidth = max(0, width - horizontalInset * 2)",
@@ -95,7 +103,7 @@ def main() -> None:
 
     print(
         "PASS [PT601_V2_PHASE_C] items=14 layout=atomic-and-indexed "
-        "picker=selected-first-and-budgeted scene=explicit-scale "
+        f"picker=selected-first-and-budgeted cap={TREE_PICKER_SAMPLE_CAP} scene=explicit-scale "
         "foundation-core=UIKit-free"
     )
     print("NOTE: Xcode consumer builds, SnapKit differential, device and visual/runtime evidence remain PENDING_JAX")

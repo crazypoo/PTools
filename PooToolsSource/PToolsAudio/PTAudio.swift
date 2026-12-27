@@ -35,6 +35,18 @@ public struct PTAudioSessionConfiguration: Codable, Hashable, Sendable {
     }
 }
 
+public enum PTAudioSessionError: Error, LocalizedError, Sendable, Equatable {
+    case ownerConflict
+    case invalidConfiguration
+
+    public var errorDescription: String? {
+        switch self {
+        case .ownerConflict: return "Another audio owner has an incompatible active session."
+        case .invalidConfiguration: return "The audio configuration contains an invalid value."
+        }
+    }
+}
+
 public enum PTAudioEvent: Codable, Hashable, Sendable {
     case interruptionBegan
     case interruptionEnded(shouldResume: Bool)
@@ -48,9 +60,9 @@ public struct PTAudioMeteringSnapshot: Codable, Hashable, Sendable {
     public let normalizedLevel: Float
 
     public init(averagePower: Float, peakPower: Float, normalizedLevel: Float) {
-        self.averagePower = averagePower
-        self.peakPower = peakPower
-        self.normalizedLevel = min(max(normalizedLevel, 0), 1)
+        self.averagePower = averagePower.isFinite ? averagePower : -160
+        self.peakPower = peakPower.isFinite ? peakPower : -160
+        self.normalizedLevel = normalizedLevel.isFinite ? min(max(normalizedLevel, 0), 1) : 0
     }
 }
 
@@ -58,19 +70,23 @@ public struct PTAudioWaveform: Codable, Hashable, Sendable {
     public let samples: [Float]
 
     public init(samples: [Float]) {
-        self.samples = samples.map { min(max($0, 0), 1) }
+        self.samples = Array(samples.prefix(4_096)).map { $0.isFinite ? min(max($0, 0), 1) : 0 }
     }
 
     public static func from(amplitudes: [Float], sampleCount: Int = 64) -> PTAudioWaveform {
-        guard sampleCount > 0, !amplitudes.isEmpty else { return .init(samples: []) }
-        let bucketSize = max(1, Int(ceil(Double(amplitudes.count) / Double(sampleCount))))
+        let boundedSampleCount = min(max(sampleCount, 1), 4_096)
+        guard !amplitudes.isEmpty else { return .init(samples: []) }
+        let bucketSize = max(1, Int(ceil(Double(amplitudes.count) / Double(boundedSampleCount))))
         var values: [Float] = []
-        values.reserveCapacity(min(sampleCount, amplitudes.count))
+        values.reserveCapacity(min(boundedSampleCount, amplitudes.count))
         var index = 0
         while index < amplitudes.count {
             let end = min(index + bucketSize, amplitudes.count)
-            let peak = amplitudes[index..<end].map { abs($0) }.max() ?? 0
-            values.append(min(max(peak, 0), 1))
+            let peak = amplitudes[index..<end]
+                .filter(\.isFinite)
+                .map { abs($0) }
+                .max() ?? 0
+            values.append(peak.isFinite ? min(max(peak, 0), 1) : 0)
             index = end
         }
         return .init(samples: values)
@@ -86,6 +102,8 @@ public final class PTAudioSessionCoordinator: NSObject {
     public private(set) var configuration = PTAudioSessionConfiguration()
     private let session = AVAudioSession.sharedInstance()
     private var continuations: [UUID: AsyncStream<PTAudioEvent>.Continuation] = [:]
+    private var activeOwners: Set<UUID> = []
+    private var activeConfiguration: PTAudioSessionConfiguration?
 
     public override init() {
         super.init()
@@ -97,6 +115,12 @@ public final class PTAudioSessionCoordinator: NSObject {
     }
 
     public func configure(_ configuration: PTAudioSessionConfiguration) throws {
+        guard !configuration.mode.isEmpty else { throw PTAudioSessionError.invalidConfiguration }
+        if let activeConfiguration,
+           !activeOwners.isEmpty,
+           activeConfiguration != configuration {
+            throw PTAudioSessionError.ownerConflict
+        }
         let category = Self.category(for: configuration.category)
         let mode = Self.mode(for: configuration)
         try session.setCategory(category, mode: mode, options: AVAudioSession.CategoryOptions(rawValue: configuration.options))
@@ -108,7 +132,24 @@ public final class PTAudioSessionCoordinator: NSObject {
     }
 
     public func deactivate() throws {
+        guard activeOwners.isEmpty else { return }
         try session.setActive(false, options: [.notifyOthersOnDeactivation])
+    }
+
+    public func beginUse(_ configuration: PTAudioSessionConfiguration) throws -> UUID {
+        try configure(configuration)
+        if activeOwners.isEmpty { try session.setActive(true, options: []) }
+        let owner = UUID()
+        activeOwners.insert(owner)
+        activeConfiguration = configuration
+        return owner
+    }
+
+    public func endUse(_ owner: UUID) {
+        guard activeOwners.remove(owner) != nil else { return }
+        guard activeOwners.isEmpty else { return }
+        activeConfiguration = nil
+        try? session.setActive(false, options: [.notifyOthersOnDeactivation])
     }
 
     public func events() -> AsyncStream<PTAudioEvent> {
@@ -208,6 +249,8 @@ public final class PTAudioSessionCoordinator {
 
     public func activate() throws {}
     public func deactivate() throws {}
+    public func beginUse(_ configuration: PTAudioSessionConfiguration) throws -> UUID { _ = configuration; return UUID() }
+    public func endUse(_ owner: UUID) { _ = owner }
     public func events() -> AsyncStream<PTAudioEvent> { AsyncStream { $0.finish() } }
     public func currentOutputName() -> String? { nil }
 }
@@ -226,9 +269,9 @@ public struct PTAudioRecordingConfiguration: Codable, Hashable, Sendable {
                 quality: Int = 0x60,
                 format: PTAudioRecordingFormat = .m4a,
                 meteringEnabled: Bool = true) {
-        self.sampleRate = sampleRate
-        self.channels = max(channels, 1)
-        self.quality = quality
+        self.sampleRate = sampleRate.isFinite ? min(max(sampleRate, 8_000), 192_000) : 44_100
+        self.channels = min(max(channels, 1), 8)
+        self.quality = min(max(quality, 0), 127)
         self.format = format
         self.meteringEnabled = meteringEnabled
     }
@@ -247,6 +290,7 @@ public final class PTAudioRecorder {
     private var amplitudes: [Float] = []
     private var sessionEventsTask: Task<Void, Never>?
     private var wasRecordingBeforeInterruption = false
+    private var sessionOwner: UUID?
 
     public init() {
         sessionEventsTask = Task { @MainActor [weak self] in
@@ -268,11 +312,27 @@ public final class PTAudioRecorder {
                        configuration: PTAudioRecordingConfiguration = .init()) throws -> Bool {
         stop()
 #if !os(macOS)
-        try PTAudioSessionCoordinator.shared.configure(.init(category: .record,
-                                                               mode: AVAudioSession.Mode.measurement.rawValue,
-                                                               options: AVAudioSession.CategoryOptions.defaultToSpeaker.rawValue))
-        try PTAudioSessionCoordinator.shared.activate()
-#endif
+        let owner = try PTAudioSessionCoordinator.shared.beginUse(.init(category: .record,
+                                                                          mode: AVAudioSession.Mode.measurement.rawValue,
+                                                                          options: AVAudioSession.CategoryOptions.defaultToSpeaker.rawValue))
+        do {
+            let recorder = try AVAudioRecorder(url: url, settings: configuration.settings)
+            recorder.isMeteringEnabled = configuration.meteringEnabled
+            recorder.delegate = self
+            guard recorder.prepareToRecord(), recorder.record() else {
+                PTAudioSessionCoordinator.shared.endUse(owner)
+                return false
+            }
+            self.recorder = recorder
+            self.sessionOwner = owner
+            amplitudes.removeAll(keepingCapacity: true)
+            isRecording = true
+            return true
+        } catch {
+            PTAudioSessionCoordinator.shared.endUse(owner)
+            throw error
+        }
+#else
         let recorder = try AVAudioRecorder(url: url, settings: configuration.settings)
         recorder.isMeteringEnabled = configuration.meteringEnabled
         recorder.delegate = self
@@ -281,6 +341,7 @@ public final class PTAudioRecorder {
         amplitudes.removeAll(keepingCapacity: true)
         isRecording = true
         return true
+#endif
     }
 
     public func pause() {
@@ -296,7 +357,10 @@ public final class PTAudioRecorder {
         recorder = nil
         isRecording = false
 #if !os(macOS)
-        try? PTAudioSessionCoordinator.shared.deactivate()
+        if let sessionOwner {
+            PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            self.sessionOwner = nil
+        }
 #endif
         return url
     }
@@ -353,13 +417,17 @@ extension PTAudioRecorder: AVAudioRecorderDelegate {
         self.recorder = nil
         isRecording = false
 #if !os(macOS)
-        try? PTAudioSessionCoordinator.shared.deactivate()
+        if let sessionOwner {
+            PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            self.sessionOwner = nil
+        }
 #endif
     }
 
     public func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
         guard self.recorder === recorder else { return }
-        PTLogger.error("Audio recording failed: \(error?.localizedDescription ?? \"unknown\")",
+        let errorDescription = error?.localizedDescription ?? "unknown"
+        PTLogger.error("Audio recording failed: \(errorDescription)",
                        category: .media,
                        privacy: .privateData)
         _ = stop()
@@ -410,6 +478,7 @@ public final class PTAudioPlayer {
     private var player: AVAudioPlayer?
     private var sessionEventsTask: Task<Void, Never>?
     private var wasPlayingBeforeInterruption = false
+    private var sessionOwner: UUID?
 
     public init() {
         sessionEventsTask = Task { @MainActor [weak self] in
@@ -429,23 +498,41 @@ public final class PTAudioPlayer {
     public func load(fileURL: URL) throws {
         stop()
 #if !os(macOS)
-        try PTAudioSessionCoordinator.shared.configure(.init(category: .playback))
-        try PTAudioSessionCoordinator.shared.activate()
-#endif
+        let owner = try PTAudioSessionCoordinator.shared.beginUse(.init(category: .playback))
+        do {
+            player = try AVAudioPlayer(contentsOf: fileURL)
+            player?.delegate = self
+            sessionOwner = owner
+            state = .paused
+        } catch {
+            PTAudioSessionCoordinator.shared.endUse(owner)
+            throw error
+        }
+#else
         player = try AVAudioPlayer(contentsOf: fileURL)
         player?.delegate = self
         state = .paused
+#endif
     }
 
     public func load(data: Data) throws {
         stop()
 #if !os(macOS)
-        try PTAudioSessionCoordinator.shared.configure(.init(category: .playback))
-        try PTAudioSessionCoordinator.shared.activate()
-#endif
+        let owner = try PTAudioSessionCoordinator.shared.beginUse(.init(category: .playback))
+        do {
+            player = try AVAudioPlayer(data: data)
+            player?.delegate = self
+            sessionOwner = owner
+            state = .paused
+        } catch {
+            PTAudioSessionCoordinator.shared.endUse(owner)
+            throw error
+        }
+#else
         player = try AVAudioPlayer(data: data)
         player?.delegate = self
         state = .paused
+#endif
     }
 
     public func load(resource name: String,
@@ -459,8 +546,25 @@ public final class PTAudioPlayer {
 
     @discardableResult
     public func play() -> Bool {
+#if !os(macOS)
+        if sessionOwner == nil {
+            guard let owner = try? PTAudioSessionCoordinator.shared.beginUse(.init(category: .playback)) else {
+                return false
+            }
+            sessionOwner = owner
+        }
+#endif
         let didPlay = player?.play() ?? false
-        if didPlay { state = .playing }
+        if didPlay {
+            state = .playing
+        } else {
+#if !os(macOS)
+            if let sessionOwner {
+                PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+                self.sessionOwner = nil
+            }
+#endif
+        }
         return didPlay
     }
 
@@ -475,17 +579,24 @@ public final class PTAudioPlayer {
         player?.currentTime = 0
         state = .idle
 #if !os(macOS)
-        try? PTAudioSessionCoordinator.shared.deactivate()
+        if let sessionOwner {
+            PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            self.sessionOwner = nil
+        }
 #endif
     }
 
     public func seek(to time: TimeInterval) {
-        player?.currentTime = min(max(time, 0), player?.duration ?? 0)
+        guard let player else { return }
+        let safeTime = time.isFinite ? time : 0
+        player.currentTime = min(max(safeTime, 0), max(player.duration, 0))
     }
 
     public func snapshot() -> PTAudioPlaybackSnapshot {
-        let current = player?.currentTime ?? 0
-        let duration = player?.duration ?? 0
+        let currentValue = player?.currentTime ?? 0
+        let durationValue = player?.duration ?? 0
+        let current = currentValue.isFinite ? max(currentValue, 0) : 0
+        let duration = durationValue.isFinite ? max(durationValue, 0) : 0
         if state == .playing, let player, !player.isPlaying, current >= duration, duration > 0 {
             state = .finished
         }
@@ -507,6 +618,10 @@ public final class PTAudioPlayer {
         case .mediaServicesReset:
             player = nil
             state = .idle
+            if let sessionOwner {
+                PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+                self.sessionOwner = nil
+            }
         case .routeChanged:
             break
         }
@@ -518,13 +633,17 @@ extension PTAudioPlayer: AVAudioPlayerDelegate {
         guard self.player === player else { return }
         state = flag ? .finished : .idle
 #if !os(macOS)
-        try? PTAudioSessionCoordinator.shared.deactivate()
+        if let sessionOwner {
+            PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            self.sessionOwner = nil
+        }
 #endif
     }
 
     public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
         guard self.player === player else { return }
-        PTLogger.error("Audio playback failed: \(error?.localizedDescription ?? \"unknown\")",
+        let errorDescription = error?.localizedDescription ?? "unknown"
+        PTLogger.error("Audio playback failed: \(errorDescription)",
                        category: .media,
                        privacy: .privateData)
         stop()

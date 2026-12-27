@@ -473,6 +473,40 @@ internal enum PTLayoutEngine {
         guard !activeGroups.isEmpty else {
             return ActivationPlan(groups: [], entries: [], owner: nil, issue: nil)
         }
+        // A group is owned by one transaction owner.  Multiple groups may be
+        // activated atomically across different owners, but a single group must
+        // never mix handles from different stores; otherwise rollback can leave
+        // one owner registered while another owner was only partially active.
+        for group in activeGroups {
+            guard let groupOwner = group.constraints.first?.owner,
+                  let groupOwnerID = groupOwner.identity else {
+                return ActivationPlan(groups: activeGroups,
+                                      entries: [],
+                                      owner: nil,
+                                      issue: PTLayoutIssue(code: .invalidHandle,
+                                                           owner: "released-object",
+                                                           anchor: "owner",
+                                                           reason: "布局组缺少稳定的 owner identity。",
+                                                           suggestion: "使用同一布局事务重新 prepare 约束组。"))
+            }
+            let hasSingleOwner = group.constraints.allSatisfy { handle in
+                guard !handle.isInvalidated,
+                      handle.owner?.identity == groupOwnerID else { return false }
+                return handle.entries.allSatisfy { entry in
+                    entry.handle.map { $0 === handle } == true && entry.first.identity == groupOwnerID
+                }
+            }
+            guard hasSingleOwner else {
+                return ActivationPlan(groups: activeGroups,
+                                      entries: [],
+                                      owner: groupOwner,
+                                      issue: PTLayoutIssue(code: .invalidHandle,
+                                                           owner: groupOwner.displayName,
+                                                           anchor: "owner",
+                                                           reason: "同一布局组包含跨 owner 或跨 registry 的句柄。",
+                                                           suggestion: "每个 owner 独立建立约束组；跨 owner 激活请传入多个完整 group。"))
+            }
+        }
         let constraints = activeGroups.flatMap(\.constraints)
         guard let firstOwner = constraints.first?.owner else {
             return ActivationPlan(groups: activeGroups,

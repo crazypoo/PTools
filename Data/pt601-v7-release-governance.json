@@ -1,0 +1,27 @@
+{
+  "schema": "PT601-V7-Release-Governance/1",
+  "plan": "PT601-V7-001..106",
+  "version": "6.0.1",
+  "tagPolicy": "JAX_DECIDES",
+  "sourceStatic": "A_CODE_DONE",
+  "releaseGate": {
+    "version": "6.0.1",
+    "tag": "JAX_DECIDES",
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "externalEvidence": {
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "policy": {
+    "swiftpmOnly": true,
+    "protectedTag": "6.0.0",
+    "noAutomaticCommitPushTag": true,
+    "deviceArchiveAndRealDeviceOwner": "JAX"
+  }
+}

@@ -254,6 +254,29 @@ private final class PTStorageChangedKeyLog: @unchecked Sendable {
     }
 }
 
+// English: One process-wide owner serializes a namespace across PTStorage
+// instances.  A second instance is rejected instead of pretending that its
+// per-actor tickets provide a cross-instance transaction.
+// Español: Un único propietario por namespace serializa las instancias de
+// PTStorage; una segunda instancia se rechaza en vez de fingir atomicidad.
+// 中文：每个 namespace 只有一个进程内 owner；第二个实例会被类型化拒绝。
+private actor PTStorageNamespaceGate {
+    static let shared = PTStorageNamespaceGate()
+    private var owners: [PTStorageNamespace: UUID] = [:]
+
+    func acquire(_ namespace: PTStorageNamespace, owner: UUID) throws {
+        if let existing = owners[namespace], existing != owner {
+            throw PTStorageError.namespaceAlreadyOwned
+        }
+        owners[namespace] = owner
+    }
+
+    func release(_ namespace: PTStorageNamespace, owner: UUID) {
+        guard owners[namespace] == owner else { return }
+        owners[namespace] = nil
+    }
+}
+
 public actor PTStorage {
     private static let schemaVersionKey = "__ptools_storage_schema_version"
     private let backend: any PTStorageBackend
@@ -265,18 +288,26 @@ public actor PTStorage {
     private var keyRevisions: [String: UInt64] = [:]
     private var nextMutationTicket: [String: UInt64] = [:]
     private var nextTicketToPublish: [String: UInt64] = [:]
-    private var mutationTurnWaiters: [String: [UInt64: [CheckedContinuation<Void, Never>]]] = [:]
+    private var mutationTurnWaiters: [String: [UInt64: [UUID: CheckedContinuation<Void, Error>]]] = [:]
+    // A cancelled waiter still owns a ticket in the per-key FIFO. Keep the
+    // ticket as a tombstone so later mutations cannot remain blocked forever.
+    private var skippedMutationTickets: [String: Set<UInt64>] = [:]
     private var activeOperations = 0
     private var migrationInFlight = false
     private var migrationRequested = false
-    private var migrationWaiters: [CheckedContinuation<Void, Never>] = []
-    private var migrationDrainWaiters: [CheckedContinuation<Void, Never>] = []
-    private var migrationSlotWaiters: [CheckedContinuation<Void, Never>] = []
+    private let ownerID = UUID()
+    private var ownsNamespace = false
 
     public init(namespace: PTStorageNamespace,
                 backend: any PTStorageBackend = PTMemoryStorage()) {
         self.namespace = namespace
         self.backend = backend
+    }
+
+    deinit {
+        let namespace = self.namespace
+        let ownerID = self.ownerID
+        Task { await PTStorageNamespaceGate.shared.release(namespace, owner: ownerID) }
     }
 
     public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? {
@@ -304,17 +335,23 @@ public actor PTStorage {
     }
 
     public func data(for key: String) async throws -> Data? {
-        await beginOperation()
+        try await ensureNamespaceOwnership()
+        try await beginOperation()
         defer { endOperation() }
+        try await waitForLatestMutation(key: key)
+        try Task.checkCancellation()
         return try await backend.data(for: namespace.scopedKey(key))
     }
 
     public func set(_ data: Data, for key: String) async throws {
-        await beginOperation()
+        try await ensureNamespaceOwnership()
+        try await beginOperation()
         let ticket = reserveMutation(for: key)
         do {
+            try await waitForMutationTurn(key: key, ticket: ticket)
+            try Task.checkCancellation()
             try await backend.set(data, for: namespace.scopedKey(key))
-            await waitForMutationTurn(key: key, ticket: ticket)
+            try Task.checkCancellation()
             keyRevisions[key, default: 0] &+= 1
             notify(key: key, value: data)
             finishMutationTurn(key: key, ticket: ticket)
@@ -322,7 +359,7 @@ public actor PTStorage {
         } catch {
             // A failed backend call must still release its ticket so a later
             // same-key mutation cannot remain suspended forever.
-            await waitForMutationTurn(key: key, ticket: ticket)
+            try? await waitForMutationTurn(key: key, ticket: ticket)
             finishMutationTurn(key: key, ticket: ticket)
             endOperation()
             throw error
@@ -330,17 +367,20 @@ public actor PTStorage {
     }
 
     public func remove(for key: String) async throws {
-        await beginOperation()
+        try await ensureNamespaceOwnership()
+        try await beginOperation()
         let ticket = reserveMutation(for: key)
         do {
+            try await waitForMutationTurn(key: key, ticket: ticket)
+            try Task.checkCancellation()
             try await backend.removeValue(for: namespace.scopedKey(key))
-            await waitForMutationTurn(key: key, ticket: ticket)
+            try Task.checkCancellation()
             keyRevisions[key, default: 0] &+= 1
             notify(key: key, value: nil)
             finishMutationTurn(key: key, ticket: ticket)
             endOperation()
         } catch {
-            await waitForMutationTurn(key: key, ticket: ticket)
+            try? await waitForMutationTurn(key: key, ticket: ticket)
             finishMutationTurn(key: key, ticket: ticket)
             endOperation()
             throw error
@@ -348,7 +388,8 @@ public actor PTStorage {
     }
 
     public func values(for key: String) async throws -> AsyncStream<Data?> {
-        await beginOperation()
+        try await ensureNamespaceOwnership()
+        try await beginOperation()
         let id = UUID()
         var streamContinuation: AsyncStream<Data?>.Continuation?
         let stream = AsyncStream<Data?> { continuation in
@@ -364,6 +405,8 @@ public actor PTStorage {
         }
         let revisionBeforeRead = keyRevisions[key, default: 0]
         do {
+            try await waitForLatestMutation(key: key)
+            try Task.checkCancellation()
             let current = try await backend.data(for: namespace.scopedKey(key))
             if revisionBeforeRead == keyRevisions[key, default: 0] {
                 streamContinuation.yield(current)
@@ -378,8 +421,14 @@ public actor PTStorage {
     }
 
     public func apply(_ migrations: [any PTStorageMigration], fromVersion: Int) async throws -> Int {
-        await acquireMigrationSlot()
-        await waitForOperationsToDrain()
+        try await ensureNamespaceOwnership()
+        try await acquireMigrationSlot()
+        do {
+            try await waitForOperationsToDrain()
+        } catch {
+            migrationRequested = false
+            throw error
+        }
         migrationInFlight = true
         migrationRequested = false
         defer { finishMigration() }
@@ -469,28 +518,29 @@ public actor PTStorage {
         return version
     }
 
-    private func beginOperation() async {
+    private func ensureNamespaceOwnership() async throws {
+        guard !ownsNamespace else { return }
+        try await PTStorageNamespaceGate.shared.acquire(namespace, owner: ownerID)
+        ownsNamespace = true
+    }
+
+    private func beginOperation() async throws {
         while migrationInFlight || migrationRequested {
-            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-                migrationWaiters.append(continuation)
-            }
+            try await Task.sleep(for: .milliseconds(10))
         }
+        try Task.checkCancellation()
         activeOperations += 1
     }
 
     private func endOperation() {
         activeOperations = max(0, activeOperations - 1)
-        guard activeOperations == 0 else { return }
-        let waiters = migrationDrainWaiters
-        migrationDrainWaiters.removeAll(keepingCapacity: true)
-        waiters.forEach { $0.resume() }
     }
 
-    private func waitForOperationsToDrain() async {
-        guard activeOperations > 0 else { return }
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            migrationDrainWaiters.append(continuation)
+    private func waitForOperationsToDrain() async throws {
+        while activeOperations > 0 {
+            try await Task.sleep(for: .milliseconds(10))
         }
+        try Task.checkCancellation()
     }
 
     private func reserveMutation(for key: String) -> UInt64 {
@@ -502,45 +552,71 @@ public actor PTStorage {
         return ticket
     }
 
-    private func waitForMutationTurn(key: String, ticket: UInt64) async {
+    private func waitForMutationTurn(key: String, ticket: UInt64) async throws {
         guard nextTicketToPublish[key, default: 1] != ticket else { return }
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            var waiters = mutationTurnWaiters[key, default: [:]]
-            waiters[ticket, default: []].append(continuation)
-            mutationTurnWaiters[key] = waiters
-        }
+        let waiterID = UUID()
+        try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                mutationTurnWaiters[key, default: [:]][ticket, default: [:]][waiterID] = continuation
+            }
+        }, onCancel: {
+            Task { await self.cancelMutationWaiter(key: key, ticket: ticket, id: waiterID) }
+        })
+    }
+
+    private func waitForLatestMutation(key: String) async throws {
+        let latest = nextMutationTicket[key, default: 0]
+        guard latest > 0, nextTicketToPublish[key, default: 1] <= latest else { return }
+        try await waitForMutationTurn(key: key, ticket: latest)
+    }
+
+    private func cancelMutationWaiter(key: String, ticket: UInt64, id: UUID) {
+        guard let continuation = mutationTurnWaiters[key]?[ticket]?.removeValue(forKey: id) else { return }
+        if mutationTurnWaiters[key]?[ticket]?.isEmpty == true { mutationTurnWaiters[key]?[ticket] = nil }
+        if mutationTurnWaiters[key]?.isEmpty == true { mutationTurnWaiters[key] = nil }
+        continuation.resume(throwing: CancellationError())
     }
 
     private func finishMutationTurn(key: String, ticket: UInt64) {
-        guard nextTicketToPublish[key, default: 1] == ticket else { return }
-        let next = ticket &+ 1
+        if nextTicketToPublish[key, default: 1] != ticket {
+            skippedMutationTickets[key, default: []].insert(ticket)
+            return
+        }
+        advanceMutationTurn(key: key)
+    }
+
+    private func advanceMutationTurn(key: String) {
+        var next = nextTicketToPublish[key, default: 1] &+ 1
+        while skippedMutationTickets[key]?.remove(next) != nil {
+            next &+= 1
+        }
         nextTicketToPublish[key] = next
-        let waiters = mutationTurnWaiters[key]?[next] ?? []
+        let waiters = mutationTurnWaiters[key]?[next].map { Array($0.values) } ?? []
         mutationTurnWaiters[key]?[next] = nil
         if mutationTurnWaiters[key]?.isEmpty == true {
             mutationTurnWaiters[key] = nil
         }
+        if skippedMutationTickets[key]?.isEmpty == true {
+            skippedMutationTickets[key] = nil
+        }
         waiters.forEach { $0.resume() }
     }
 
-    private func acquireMigrationSlot() async {
+    private func acquireMigrationSlot() async throws {
         while migrationInFlight || migrationRequested {
-            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-                migrationSlotWaiters.append(continuation)
-            }
+            try await Task.sleep(for: .milliseconds(10))
         }
+        try Task.checkCancellation()
         migrationRequested = true
     }
 
     private func finishMigration() {
         migrationInFlight = false
         migrationRequested = false
-        let waiters = migrationWaiters
-        migrationWaiters.removeAll(keepingCapacity: true)
-        waiters.forEach { $0.resume() }
-        let slotWaiters = migrationSlotWaiters
-        migrationSlotWaiters.removeAll(keepingCapacity: true)
-        slotWaiters.forEach { $0.resume() }
     }
 
     private func notify(key: String, value: Data?) {

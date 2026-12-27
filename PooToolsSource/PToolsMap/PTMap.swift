@@ -12,13 +12,76 @@ import UIKit
 import PToolsMapCore
 #endif
 
+#if canImport(UIKit)
+private final class PTMapSnapshotGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<UIImage, Error>?
+    private var didFinish = false
+
+    func install(_ continuation: CheckedContinuation<UIImage, Error>) {
+        let shouldCancel = lock.withLock {
+            if didFinish { return true }
+            self.continuation = continuation
+            return false
+        }
+        if shouldCancel { continuation.resume(throwing: CancellationError()) }
+    }
+
+    func finish(_ result: Result<UIImage, Error>) {
+        let continuation = lock.withLock { () -> CheckedContinuation<UIImage, Error>? in
+            guard !didFinish else { return nil }
+            didFinish = true
+            let value = self.continuation
+            self.continuation = nil
+            return value
+        }
+        continuation?.resume(with: result)
+    }
+}
+
+@MainActor
+private final class PTMapSnapshotController {
+    private let snapshotter: MKMapSnapshotter
+    private let gate: PTMapSnapshotGate
+
+    init(options: MKMapSnapshotter.Options, gate: PTMapSnapshotGate) {
+        self.snapshotter = MKMapSnapshotter(options: options)
+        self.gate = gate
+    }
+
+    func start() {
+        let gate = gate
+        snapshotter.start { snapshot, error in
+            if let error { gate.finish(.failure(error)) }
+            else if let snapshot { gate.finish(.success(snapshot.image)) }
+            else { gate.finish(.failure(PTMapError.unavailable)) }
+        }
+    }
+
+    func cancel() {
+        snapshotter.cancel()
+        gate.finish(.failure(CancellationError()))
+    }
+}
+#endif
+
 @MainActor
 public final class PTMapService {
     private let geocoder = CLGeocoder()
+    private var geocodeGeneration: UInt64 = 0
     public init() {}
 
     public func geocode(address: String) async throws -> [PTMapPlace] {
-        let placemarks = try await geocoder.geocodeAddressString(address)
+        guard !address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw PTMapError.failed("Empty address")
+        }
+        let generation = beginGeocode()
+        let placemarks = try await withTaskCancellationHandler(operation: {
+            try await geocoder.geocodeAddressString(address)
+        }, onCancel: {
+            Task { @MainActor [weak self] in self?.geocoder.cancelGeocode() }
+        })
+        guard generation == geocodeGeneration else { throw CancellationError() }
         return placemarks.compactMap { (placemark: CLPlacemark) -> PTMapPlace? in
             guard let location = placemark.location else { return nil }
             return PTMapPlace(name: placemark.name ?? address,
@@ -30,8 +93,14 @@ public final class PTMapService {
 
     public func reverseGeocode(coordinate: PTMapCoordinate) async throws -> [PTMapPlace] {
         guard coordinate.isValid else { throw PTMapError.failed("Invalid coordinate") }
+        let generation = beginGeocode()
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        let placemarks = try await geocoder.reverseGeocodeLocation(location)
+        let placemarks = try await withTaskCancellationHandler(operation: {
+            try await geocoder.reverseGeocodeLocation(location)
+        }, onCancel: {
+            Task { @MainActor [weak self] in self?.geocoder.cancelGeocode() }
+        })
+        guard generation == geocodeGeneration else { throw CancellationError() }
         return placemarks.map { placemark in
             PTMapPlace(name: placemark.name ?? placemark.locality ?? "",
                        address: placemark.postalAddress?.street,
@@ -102,14 +171,17 @@ public final class PTMapService {
         let coordinates = route.polyline.points()
         let routeCoordinates = (0..<route.polyline.pointCount).map { coordinates[$0].coordinate }
             .map { PTMapCoordinate(latitude: $0.latitude, longitude: $0.longitude) }
+        let routeDistance = route.distance.isFinite ? max(0, route.distance) : 0
+        let routeTravelTime = route.expectedTravelTime.isFinite ? max(0, route.expectedTravelTime) : 0
         let steps = route.steps.map { step in
             let points = step.polyline.points()
             let stepCoordinates = (0..<step.polyline.pointCount).map { points[$0].coordinate }
                 .map { PTMapCoordinate(latitude: $0.latitude, longitude: $0.longitude) }
+            let stepDistance = step.distance.isFinite ? max(0, step.distance) : 0
             return PTMapRouteStep(instruction: step.instructions,
-                                  distance: step.distance,
-                                  expectedTravelTime: route.distance > 0
-                                    ? route.expectedTravelTime * step.distance / route.distance
+                                  distance: stepDistance,
+                                  expectedTravelTime: routeDistance > 0
+                                    ? routeTravelTime * stepDistance / routeDistance
                                     : 0,
                                   coordinates: stepCoordinates)
         }
@@ -141,9 +213,19 @@ public final class PTMapService {
 
     #if canImport(UIKit)
     public func snapshot(region: PTMapRegion, size: CGSize) async throws -> UIImage {
+        let displayScale = UIScreen.main.scale
+        let scale = displayScale.isFinite ? min(max(displayScale, 1), 3) : 1
+        let pixelWidth = size.width * scale
+        let pixelHeight = size.height * scale
+        let pixelCount = pixelWidth * pixelHeight
+        let estimatedBytes = pixelCount * 4
         guard region.isValid, size.width.isFinite, size.height.isFinite,
               size.width > 0, size.height > 0,
-              size.width <= 8192, size.height <= 8192 else {
+              pixelWidth.isFinite, pixelHeight.isFinite, pixelCount.isFinite,
+              estimatedBytes.isFinite,
+              pixelWidth <= 8192, pixelHeight <= 8192,
+              pixelCount <= 16_777_216,
+              estimatedBytes <= 64 * 1024 * 1024 else {
             throw PTMapError.failed("Invalid map snapshot request")
         }
         let options = MKMapSnapshotter.Options()
@@ -152,15 +234,27 @@ public final class PTMapService {
                                              span: MKCoordinateSpan(latitudeDelta: region.latitudeDelta,
                                                                     longitudeDelta: region.longitudeDelta))
         options.size = size
-        return try await withCheckedThrowingContinuation { continuation in
-            MKMapSnapshotter(options: options).start { snapshot, error in
-                if let error { continuation.resume(throwing: error) }
-                else if let snapshot { continuation.resume(returning: snapshot.image) }
-                else { continuation.resume(throwing: PTMapError.unavailable) }
+        options.scale = scale
+        let gate = PTMapSnapshotGate()
+        let snapshotController = PTMapSnapshotController(options: options, gate: gate)
+        return try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<UIImage, Error>) in
+                gate.install(continuation)
+                snapshotController.start()
             }
-        }
+        }, onCancel: {
+            Task { @MainActor in
+                snapshotController.cancel()
+            }
+        })
     }
     #endif
+
+    private func beginGeocode() -> UInt64 {
+        geocodeGeneration &+= 1
+        geocoder.cancelGeocode()
+        return geocodeGeneration
+    }
 
     public func openInAppleMaps(_ place: PTMapPlace) {
         guard place.coordinate.isValid else { return }

@@ -116,15 +116,33 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     private var generation: UInt64 = 0
     private let maximumOutstandingRequests = 32
     private var outstandingRequests: [UUID: PTWebBridgeCancellationBox<PTWebResponse>] = [:]
+    private var outstandingScriptRequests: [UUID: PTWebBridgeCancellationBox<Data>] = [:]
 
     public init(webView: WKWebView,
                 policy: PTWebSecurityPolicy = .init()) {
-        self.webView = webView
         self.policy = policy
         super.init()
+        attach(to: webView)
+    }
+
+    /// Attaches the bridge to exactly one WebView configuration. A bridge can
+    /// be moved before invalidation; the old handler is detached first.
+    public func attach(to webView: WKWebView) {
+        guard !isInvalidated else { return }
+        if self.webView === webView { return }
+        if let oldWebView = self.webView, oldWebView !== webView {
+            oldWebView.configuration.userContentController
+                .removeScriptMessageHandler(forName: Self.messageName, contentWorld: .page)
+        }
+        self.webView = webView
         webView.configuration.userContentController.addScriptMessageHandler(self,
                                                                              contentWorld: .page,
                                                                              name: Self.messageName)
+    }
+
+    /// Explicit lifecycle spelling for hosts that own WebView reuse.
+    public func detach() {
+        invalidate()
     }
 
     public func installBootstrap(methods: Set<String> = []) {
@@ -160,6 +178,9 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
         let controller = webView.configuration.userContentController
         controller.removeScriptMessageHandler(forName: Self.messageName, contentWorld: .page)
+        // Do not call removeAllUserScripts(): the configuration may be shared
+        // with host-owned scripts. Our bootstrap is intentionally harmless
+        // after detachment because all native calls are generation-gated.
         self.webView = nil
     }
 
@@ -173,9 +194,12 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
     }
 
     private func cancelOutstandingRequests() {
-        let outstandingRequests = self.outstandingRequests.values
+        let outstandingRequests = Array(self.outstandingRequests.values)
         self.outstandingRequests.removeAll()
         outstandingRequests.forEach { $0.cancel() }
+        let outstandingScriptRequests = Array(self.outstandingScriptRequests.values)
+        self.outstandingScriptRequests.removeAll()
+        outstandingScriptRequests.forEach { $0.cancel() }
     }
 
     public func callJavaScript(method: PTWebMethod, payload: Data = Data()) async throws -> Data {
@@ -183,10 +207,16 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         guard policy.allows(method: method) else { throw PTWebBridgeError.methodNotAllowed }
         guard let webView else { throw PTWebBridgeError.unavailable }
         guard payload.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
+        guard outstandingRequests.count + outstandingScriptRequests.count < maximumOutstandingRequests else {
+            throw PTWebBridgeError.unavailable
+        }
         let requestGeneration = generation
         let timeout = policy.timeout
         let script = "window.PToolsBridge && window.PToolsBridge[\(jsonLiteral(method.name))](\(jsonLiteral(payload.base64EncodedString())))"
+        let requestID = UUID()
         let cancellationBox = PTWebBridgeCancellationBox<Data>()
+        outstandingScriptRequests[requestID] = cancellationBox
+        defer { outstandingScriptRequests.removeValue(forKey: requestID) }
         let data = try await withTaskCancellationHandler(operation: {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
                 let gate = PTWebBridgeContinuationGate(continuation)
@@ -195,7 +225,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                     cancellationBox.cancel()
                     return
                 }
-                Task { @MainActor [weak self, weak webView] in
+                let evaluationTask = Task { @MainActor [weak self, weak webView] in
                     guard let self, let webView else {
                         gate.finishFailure(.unavailable)
                         return
@@ -207,6 +237,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                         gate.finishFailure(.executionFailed)
                     }
                 }
+                gate.setOwnedTask(evaluationTask)
                 let timeoutTask = Task { @MainActor in
                     do {
                         try await Task.sleep(for: timeout)
@@ -235,10 +266,16 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
         guard let webView else { throw PTWebBridgeError.unavailable }
         let encodedArguments = try JSONEncoder().encode(arguments)
         guard encodedArguments.count <= policy.maxPayloadBytes else { throw PTWebBridgeError.payloadTooLarge }
+        guard outstandingRequests.count + outstandingScriptRequests.count < maximumOutstandingRequests else {
+            throw PTWebBridgeError.unavailable
+        }
         let object = try JSONSerialization.jsonObject(with: encodedArguments)
         let requestGeneration = generation
         let timeout = policy.timeout
+        let requestID = UUID()
         let cancellationBox = PTWebBridgeCancellationBox<Data>()
+        outstandingScriptRequests[requestID] = cancellationBox
+        defer { outstandingScriptRequests.removeValue(forKey: requestID) }
         let data = try await withTaskCancellationHandler(operation: {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
                 let gate = PTWebBridgeContinuationGate(continuation)
@@ -247,7 +284,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                     cancellationBox.cancel()
                     return
                 }
-                Task { @MainActor [weak self, weak webView] in
+                let evaluationTask = Task { @MainActor [weak self, weak webView] in
                     guard let self, let webView else {
                         gate.finishFailure(.unavailable)
                         return
@@ -262,6 +299,7 @@ public final class PTWebBridge: NSObject, WKScriptMessageHandlerWithReply {
                         gate.finishFailure(.executionFailed)
                     }
                 }
+                gate.setOwnedTask(evaluationTask)
                 let timeoutTask = Task { @MainActor in
                     do {
                         try await Task.sleep(for: timeout)

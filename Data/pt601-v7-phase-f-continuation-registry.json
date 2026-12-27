@@ -1,0 +1,1698 @@
+{
+  "schema": "PT601-V7-Phase-F-Continuation-Registry/1",
+  "inventoryPolicy": "One owner row per active source file and marker family; counts are observations, not minimums. Removing a safe marker is allowed and adding an unregistered marker fails static review.",
+  "ownerStates": [
+    "REVIEWED_STATIC",
+    "NO_CHANGE",
+    "OPEN",
+    "PENDING_DEVICE"
+  ],
+  "minimumCounts": {
+    "checkedContinuation": 0,
+    "taskDetached": 0,
+    "uncheckedSendable": 0
+  },
+  "owners": [
+    {
+      "path": "PooToolsSource/ActionsheetAndAlert/PTAlertManager.swift",
+      "owner": "PooToolsSource/ActionsheetAndAlert",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Animation/PTListAnimation.swift",
+      "owner": "PooToolsSource/Animation",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/ApplicationFunction/PCleanCache.swift",
+      "owner": "PooToolsSource/ApplicationFunction",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 4,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Banner/PTBannerHandle.swift",
+      "owner": "PooToolsSource/Banner",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Base/PTVideoCoverCache.swift",
+      "owner": "PooToolsSource/Base",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/C7Collector/C7Collector.swift",
+      "owner": "PooToolsSource/C7Collector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/C7Collector/C7CollectorCamera.swift",
+      "owner": "PooToolsSource/C7Collector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/C7Collector/PTC7VideoExportService.swift",
+      "owner": "PooToolsSource/C7Collector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 3
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+      "owner": "PooToolsSource/Calendar",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 3
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/AVExport+PTEX.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/FileManager+PTEX.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 4,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/PHAsset+PTEX.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 6,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/PTVideoThumbnailService.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 2,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/UIImage+PTEX.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Category/UIScreen+PTEX.swift",
+      "owner": "PooToolsSource/Category",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Colors/UIImage+PTColorEX.swift",
+      "owner": "PooToolsSource/Colors",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Contact/PTContact.swift",
+      "owner": "PooToolsSource/Contact",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Core/OSSVoice.swift",
+      "owner": "PooToolsSource/Core",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Core/PTGCDManager.swift",
+      "owner": "PooToolsSource/Core",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 2,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "owner": "PooToolsSource/Core",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 4,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Core/PTMediaImagePreprocessor.swift",
+      "owner": "PooToolsSource/Core",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Core/PTMediaSaveService.swift",
+      "owner": "PooToolsSource/Core",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/DebugCrash/PTCrashHandler.swift",
+      "owner": "PooToolsSource/DebugCrash",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "owner": "PooToolsSource/DebugLibs",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 2,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+      "owner": "PooToolsSource/DebugNetwork",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "owner": "PooToolsSource/DebugStudioBridge",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 2,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "owner": "PooToolsSource/DebugStudioBridge",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/HealthKit/PTHealthKit.swift",
+      "owner": "PooToolsSource/HealthKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/HeartRate/PTHeartRateViewController.swift",
+      "owner": "PooToolsSource/HeartRate",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/ImageEditor/PTEditImageToolEngine.swift",
+      "owner": "PooToolsSource/ImageEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/ImagePicker/PTImagePicker.swift",
+      "owner": "PooToolsSource/ImagePicker",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 3,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Input/UIView+PTEXShake.swift",
+      "owner": "PooToolsSource/Input",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Inspector/Animation.swift",
+      "owner": "PooToolsSource/Inspector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "owner": "PooToolsSource/Inspector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "owner": "PooToolsSource/Inspector",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Instructions/PTInstructionCoordinator.swift",
+      "owner": "PooToolsSource/Instructions",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/LivePhoto/PTLivePhoto.swift",
+      "owner": "PooToolsSource/LivePhoto",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 4,
+        "taskDetached": 0,
+        "uncheckedSendable": 3
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/MXMetricKitManager/MetricsManager.swift",
+      "owner": "PooToolsSource/MXMetricKitManager",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+      "owner": "PooToolsSource/MediaViewer",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatFileCell.swift",
+      "owner": "PooToolsSource/MessageKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/MessageKit/PTChatMediaCell.swift",
+      "owner": "PooToolsSource/MessageKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Motion/PTMotion.swift",
+      "owner": "PooToolsSource/Motion",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/NFC/PTNFCToolKit.swift",
+      "owner": "PooToolsSource/NFC",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 3
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/NetWork/Network.swift",
+      "owner": "PooToolsSource/NetWork",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/NetWork/NetworkSupport.swift",
+      "owner": "PooToolsSource/NetWork",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 5,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/NotificationPermission/PTPermissionNotification.swift",
+      "owner": "PooToolsSource/NotificationPermission",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/OSSKit/OSSSpeech.swift",
+      "owner": "PooToolsSource/OSSKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 4
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/OSSKit/OSSUtterance.swift",
+      "owner": "PooToolsSource/OSSKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsActivities/PTActivities.swift",
+      "owner": "PooToolsSource/PToolsActivities",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsAppIntegrity/PTAppIntegrity.swift",
+      "owner": "PooToolsSource/PToolsAppIntegrity",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 4,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsAudio/PTAudio.swift",
+      "owner": "PooToolsSource/PToolsAudio",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsAuth/PTAuth.swift",
+      "owner": "PooToolsSource/PToolsAuth",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsBackgroundTasks/PTBackgroundTasks.swift",
+      "owner": "PooToolsSource/PToolsBackgroundTasks",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsBluetooth/PTBluetooth.swift",
+      "owner": "PooToolsSource/PToolsBluetooth",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsCore/PTTimeScheduler.swift",
+      "owner": "PooToolsSource/PToolsCore",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 3,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsDatabase/PTDatabase.swift",
+      "owner": "PooToolsSource/PToolsDatabase",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPServer.swift",
+      "owner": "PooToolsSource/PToolsHTTPServer",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 3,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift",
+      "owner": "PooToolsSource/PToolsHTTPServer",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift",
+      "owner": "PooToolsSource/PToolsLogging/Destinations",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 3,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsLogging/Destinations/PTMemoryLogDestination.swift",
+      "owner": "PooToolsSource/PToolsLogging/Destinations",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 1,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsLogging/File/PTLogFileWriter.swift",
+      "owner": "PooToolsSource/PToolsLogging/File",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsMap/PTMap.swift",
+      "owner": "PooToolsSource/PToolsMap",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsNotifications/PTNotifications.swift",
+      "owner": "PooToolsSource/PToolsNotifications",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsPermissionCore/PTPermissionCore.swift",
+      "owner": "PooToolsSource/PToolsPermissionCore",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsSecurityCore/PTKeychainService.swift",
+      "owner": "PooToolsSource/PToolsSecurityCore",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift",
+      "owner": "PooToolsSource/PToolsSecurityCore",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsSimulationCore/PTSimulationCore.swift",
+      "owner": "PooToolsSource/PToolsSimulationCore",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsStorage/PTStorage.swift",
+      "owner": "PooToolsSource/PToolsStorage",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsTransfer/PTTransferDownloadController.swift",
+      "owner": "PooToolsSource/PToolsTransfer",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift",
+      "owner": "PooToolsSource/PToolsUIFoundation",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PToolsWebBridge/PTWebBridge.swift",
+      "owner": "PooToolsSource/PToolsWebBridge",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 3,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibManager.swift",
+      "owner": "PooToolsSource/PhotoPicker",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaSubmissionCoordinator.swift",
+      "owner": "PooToolsSource/PhotoPicker",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 2,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/QRCodeScan/PTScanQRController.swift",
+      "owner": "PooToolsSource/QRCodeScan",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/ScreenShot/PTSnapShotKitProtocol.swift",
+      "owner": "PooToolsSource/ScreenShot",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Security/PTSecurity.swift",
+      "owner": "PooToolsSource/Security",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/SideMenuControl/PTSideMenuControl.swift",
+      "owner": "PooToolsSource/SideMenuControl",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 3,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    },
+    {
+      "path": "PooToolsSource/SocketKit/PTWebSocketClient.swift",
+      "owner": "PooToolsSource/SocketKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 4,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/CompositionInstruction.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/Compositor.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/Exporter.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsTrimControl.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 3,
+        "taskDetached": 0,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/VideoEditor/VideoConverter.swift",
+      "owner": "PooToolsSource/VideoEditor",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 2
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVision.swift",
+      "owner": "PooToolsSource/Vision",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 2,
+        "uncheckedSendable": 4
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation",
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/Vision/PTVisionRectangleDetection.swift",
+      "owner": "PooToolsSource/Vision",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 0,
+        "taskDetached": 1,
+        "uncheckedSendable": 1
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "taskDetached",
+        "uncheckedSendable"
+      ]
+    },
+    {
+      "path": "PooToolsSource/WebKit/PTHTMLHeightCalculator.swift",
+      "owner": "PooToolsSource/WebKit",
+      "status": "REVIEWED_STATIC",
+      "markers": {
+        "checkedContinuation": 1,
+        "taskDetached": 0,
+        "uncheckedSendable": 0
+      },
+      "reason": "Static inventory records the async boundary; runtime interleavings remain Jax-owned evidence.",
+      "safeBoundary": "The owning source keeps completion, cancellation, timeout/error and stale-callback handling local; no global manager is introduced.",
+      "terminalTests": [
+        "static-marker-inventory",
+        "cancellation-and-late-callback-review"
+      ],
+      "activeMarkers": [
+        "checkedContinuation"
+      ]
+    }
+  ]
+}

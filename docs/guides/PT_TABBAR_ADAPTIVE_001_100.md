@@ -201,6 +201,72 @@ Legacy global bridge: `PTAppBaseConfig.share.tabBarAdaptiveConfiguration` and `t
 - Runtime `selectionAnimationConfiguration` may be changed independently without rebuilding items. Round 3 adds explicit in-place appearance replacement (see below).
 - The existing Demo Catalog / TabBar Item Insets demo now includes width and height sliders, motion and RTL selectors, and Liquid Glass mode. Resize changes the same preview bar rather than rebuilding it.
 
+## PT601-V7 presentation modes (standard plus ten opt-in effects)
+
+V7 adds a typed presentation layer on top of the existing `PTTabBarView`. The
+default remains `standard`; an existing host does not need migration. The
+configuration is local to the bar, so one scene can use an effect without
+changing another scene or `PTAppBaseConfig`.
+
+```swift
+let presentation = PTTabBarPresentationConfiguration(
+    mode: .expandingLabel,
+    isEnabled: true,
+    iconTitlePolicy: .selectedHorizontal,
+    animationDuration: 0.32,
+    maximumLift: 12
+)
+
+let appearance = PTTabBarAppearance(
+    selectedColor: .systemBlue,
+    presentationConfiguration: presentation,
+    layout: PTTabBarLayoutAppearance(tabSelectedMetail: true,
+                                     tabSelectedMetailColor: .systemBlue.withAlphaComponent(0.18))
+)
+bar.applyAppearance(appearance)
+```
+
+Every effect uses the same public value boundary. This is a compilable mode
+matrix; the caller can pass any returned configuration to the example above:
+
+```swift
+func v7Presentation(_ mode: PTTabBarPresentationMode) -> PTTabBarPresentationConfiguration {
+    switch mode {
+    case .standard: return .init()
+    case .expandingLabel: return .init(mode: .expandingLabel, isEnabled: true, iconTitlePolicy: .selectedHorizontal)
+    case .floatingIsland: return .init(mode: .floatingIsland, isEnabled: true)
+    case .elasticLine: return .init(mode: .elasticLine, isEnabled: true)
+    case .frostedLens: return .init(mode: .frostedLens, isEnabled: true)
+    case .flippingCard: return .init(mode: .flippingCard, isEnabled: true)
+    case .orbitCentered: return .init(mode: .orbitCentered, isEnabled: true)
+    case .drawerBookmark: return .init(mode: .drawerBookmark, isEnabled: true)
+    case .spotlight: return .init(mode: .spotlight, isEnabled: true)
+    case .splitIslands: return .init(mode: .splitIslands, isEnabled: true)
+    case .inkDrop: return .init(mode: .inkDrop, isEnabled: true)
+    }
+}
+```
+
+Precedence is: local `bar.presentationConfiguration` override, then the
+appearance snapshot, then the global default. The requested mode is retained
+when the host cannot support it; inspect `bar.effectivePresentationStyle` for
+the effective mode and a reason such as `verticalRail`, `overflowProjection`,
+`insufficientWidth`, or `minimized`. The fallback does not reorder controllers,
+drop badges, or change the committed selection.
+
+The ten effects are presentation/layout modes, not replacements for the
+existing selection-motion presets. `Water` is a lower-tension droplet preview
+with visible deformation and fusion; `Viscous` has a slower, thicker trailing
+response and stronger resistance. `InkDrop` is the opt-in two-lobe/neck
+presentation. Set `selectionAnimationConfiguration` independently when a host
+wants a particular drag physics preset.
+
+The Demo Catalog entry `ui.tabbar-presentation-gallery` is the reference host.
+It uses offline SF Symbols, real child view controllers, selectable 2/3/5/6/12
+tab counts, center/overflow/rail/mini controls, material and accessibility
+controls, and reports requested/effective mode and fallback reason. The older
+`ui.tabbar-insets` demo remains unchanged.
+
 ## Round 3: live theme and advanced-mode migration
 
 ```swift

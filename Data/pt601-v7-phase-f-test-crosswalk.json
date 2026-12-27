@@ -1,0 +1,56 @@
+{
+  "schema": "PT601-V7-Phase-F-Test-Crosswalk/1",
+  "plan": "PT601-V7-050..056",
+  "executionPolicy": "Static registration is not a runtime PASS. Each row names the intended owner/test and keeps host, Archive and device execution separate.",
+  "rows": [
+    {
+      "id": "PT601-V7-050",
+      "testTarget": "PT601V7PhaseFStaticContract",
+      "testIdentifier": "swiftpmLegacyBridgeClassifier",
+      "executionStatus": "NOT_RUN",
+      "negative": "History/documentation markers are allowed only when classified; active PTools CocoaPods compatibility branches fail."
+    },
+    {
+      "id": "PT601-V7-051",
+      "testTarget": "PT601V7PhaseFStaticContract",
+      "testIdentifier": "continuationOwnerRegistryMatchesSource",
+      "executionStatus": "NOT_RUN",
+      "negative": "A new continuation, detached task or unchecked Sendable marker without an owner row fails; reducing a safe marker does not fail."
+    },
+    {
+      "id": "PT601-V7-052",
+      "testTarget": "PT601V7PhaseFStaticContract",
+      "testIdentifier": "manifestCaptureIsCandidateBound",
+      "executionStatus": "NOT_RUN",
+      "negative": "An old dump-package snapshot cannot be presented as the current candidate graph."
+    },
+    {
+      "id": "PT601-V7-053",
+      "testTarget": "PT601V7PhaseFStaticContract",
+      "testIdentifier": "sourceDirectoryOwnersAreEnumerated",
+      "executionStatus": "NOT_RUN",
+      "negative": "A no-diff directory remains PENDING_DEVICE instead of being silently treated as runtime-clean."
+    },
+    {
+      "id": "PT601-V7-054",
+      "testTarget": "PT601V7PhaseFStaticContract",
+      "testIdentifier": "phaseRowsHaveTestOwners",
+      "executionStatus": "NOT_RUN",
+      "negative": "Static fixture registration never changes an unexecuted XCTest or consumer build to PASS."
+    },
+    {
+      "id": "PT601-V7-055",
+      "testTarget": "PT601V7PhaseFExternalHandoff",
+      "testIdentifier": "performanceAccessibilityEvidence",
+      "executionStatus": "PENDING_JAX",
+      "negative": "No p50/p95/FPS/memory/VoiceOver/RTL claim is accepted without same-device and same-SDK evidence."
+    },
+    {
+      "id": "PT601-V7-056",
+      "testTarget": "PT601ReleaseGate",
+      "testIdentifier": "singleReleaseCandidateGate",
+      "executionStatus": "NOT_RUN",
+      "negative": "The gate cannot create, move or approve a tag and remains pending while external evidence is absent."
+    }
+  ]
+}

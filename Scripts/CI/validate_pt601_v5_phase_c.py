@@ -87,7 +87,7 @@ def main() -> int:
         "maximumListItems",
         "wireSubscriptions",
         "consume(byte:",
-        "PTRealtimeHeartbeatGate",
+        "startHeartbeatIfNeeded(generation:",
         "monitorGeneration",
         "allowedExternalSchemes",
         "beginDocumentNavigation",

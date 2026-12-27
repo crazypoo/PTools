@@ -289,6 +289,10 @@ public struct PTTabBarAppearance {
     public var normalFont: UIFont
     public var selectedFont: UIFont
     public var visualStyle: PTTabBarVisualStyle
+    // English: Typed V7 presentation input stays in the MainActor appearance snapshot.
+    // Español: La configuración tipada de presentación V7 permanece en la instantánea MainActor.
+    // 中文：V7 类型化展示配置保存在 MainActor 外观快照内。
+    public var presentationConfiguration: PTTabBarPresentationConfiguration
     public let layout: PTTabBarLayoutAppearance
 
     public init(normalColor: UIColor = .secondaryLabel,
@@ -296,12 +300,14 @@ public struct PTTabBarAppearance {
                 normalFont: UIFont = .systemFont(ofSize: 11),
                 selectedFont: UIFont = .systemFont(ofSize: 11, weight: .semibold),
                 visualStyle: PTTabBarVisualStyle = .automatic,
+                presentationConfiguration: PTTabBarPresentationConfiguration = .standard,
                 layout: PTTabBarLayoutAppearance = .legacyDefault) {
         self.normalColor = normalColor
         self.selectedColor = selectedColor
         self.normalFont = normalFont
         self.selectedFont = selectedFont
         self.visualStyle = visualStyle
+        self.presentationConfiguration = presentationConfiguration.resolved
         self.layout = layout
     }
 
@@ -315,6 +321,7 @@ public struct PTTabBarAppearance {
                                   normalFont: config.tabNormalFont,
                                   selectedFont: config.tabSelectedFont,
                                   visualStyle: PTTabBarVisualStyle(config.tabBarVisualStyle),
+                                  presentationConfiguration: config.tabBarPresentationConfiguration,
                                   layout: .legacyDefault)
     }
 }
@@ -405,7 +412,8 @@ public struct PTTheme {
             tabBar: PTTabBarAppearance(normalColor: config.tabNormalColor,
                                        selectedColor: config.tabSelectedColor,
                                        normalFont: config.tabNormalFont,
-                                       selectedFont: config.tabSelectedFont),
+                                       selectedFont: config.tabSelectedFont,
+                                       presentationConfiguration: config.tabBarPresentationConfiguration),
             permission: PTPermissionAppearance(titleColor: config.permissionTitleColor,
                                                subtitleColor: config.permissionSubtitleColor,
                                                deniedColor: config.permissionDeniedColor),

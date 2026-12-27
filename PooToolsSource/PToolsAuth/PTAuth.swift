@@ -24,14 +24,30 @@ public actor PTKeychainAuthCredentialStore: PTAuthCredentialStore {
 
     public func loadToken() async throws -> PTAuthToken? {
         guard let data = try await storage.data(for: key) else { return nil }
+        if let envelope = try? JSONDecoder().decode(PTAuthCredentialEnvelope.self, from: data) {
+            return envelope.token
+        }
         return try JSONDecoder().decode(PTAuthToken.self, from: data)
     }
 
     public func saveToken(_ token: PTAuthToken) async throws {
-        try await storage.set(JSONEncoder().encode(token), for: key)
+        try await saveCredentialEnvelope(PTAuthCredentialEnvelope(token: token))
     }
 
     public func removeToken() async throws { try await storage.removeValue(for: key) }
+
+    public func loadCredentialEnvelope() async throws -> PTAuthCredentialEnvelope? {
+        guard let data = try await storage.data(for: key) else { return nil }
+        if let envelope = try? JSONDecoder().decode(PTAuthCredentialEnvelope.self, from: data) {
+            return envelope
+        }
+        let token = try JSONDecoder().decode(PTAuthToken.self, from: data)
+        return PTAuthCredentialEnvelope(token: token)
+    }
+
+    public func saveCredentialEnvelope(_ envelope: PTAuthCredentialEnvelope) async throws {
+        try await storage.set(JSONEncoder().encode(envelope), for: key)
+    }
 }
 
 public actor PTAuthRefreshCoordinator {
@@ -66,21 +82,99 @@ public actor PTAuthRefreshCoordinator {
 // 中文：在会话 actor 之外串行化凭据持久化读写，避免慢速 Keychain 让旧登录、刷新或登出写入乱序。
 private actor PTAuthCredentialStoreCoordinator {
     private let store: any PTAuthCredentialStore
+    private var nextTicket: UInt64 = 0
+    private var nextTicketToRun: UInt64 = 1
+    private var waiters: [UInt64: [UUID: CheckedContinuation<Void, Error>]] = [:]
+    private var skippedTickets: Set<UInt64> = []
+    private var epoch: UInt64 = 0
 
     init(store: any PTAuthCredentialStore) {
         self.store = store
     }
 
-    func loadToken() async throws -> PTAuthToken? {
-        try await store.loadToken()
+    func advanceEpoch(_ value: UInt64) {
+        if value > epoch { epoch = value }
     }
 
-    func saveToken(_ token: PTAuthToken) async throws {
-        try await store.saveToken(token)
+    func loadCredentialEnvelope() async throws -> PTAuthCredentialEnvelope? {
+        let ticket = reserve()
+        try await waitForTurn(ticket)
+        defer { finish(ticket) }
+        try Task.checkCancellation()
+        return try await store.loadCredentialEnvelope()
     }
 
-    func removeToken() async throws {
+    func saveCredentialEnvelope(_ envelope: PTAuthCredentialEnvelope,
+                                epoch expectedEpoch: UInt64) async throws {
+        let ticket = reserve()
+        try await waitForTurn(ticket)
+        defer { finish(ticket) }
+        try Task.checkCancellation()
+        guard epoch == expectedEpoch else { throw PTAuthError.sessionChanged }
+        try await store.saveCredentialEnvelope(envelope)
+        // A newer auth operation may have fenced this write while the backend
+        // was suspended.  The following queued operation owns the final state;
+        // never publish this stale envelope back into the session actor.
+        guard epoch == expectedEpoch else { throw PTAuthError.sessionChanged }
+    }
+
+    func removeToken(epoch expectedEpoch: UInt64) async throws {
+        let ticket = reserve()
+        try await waitForTurn(ticket)
+        defer { finish(ticket) }
+        try Task.checkCancellation()
+        guard epoch == expectedEpoch else { throw PTAuthError.sessionChanged }
         try await store.removeToken()
+        guard epoch == expectedEpoch else { throw PTAuthError.sessionChanged }
+    }
+
+    private func reserve() -> UInt64 {
+        nextTicket &+= 1
+        return nextTicket
+    }
+
+    private func waitForTurn(_ ticket: UInt64) async throws {
+        guard ticket == nextTicketToRun else {
+            let waiterID = UUID()
+            try await withTaskCancellationHandler(operation: {
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                    if Task.isCancelled {
+                        continuation.resume(throwing: CancellationError())
+                        return
+                    }
+                    waiters[ticket, default: [:]][waiterID] = continuation
+                }
+            }, onCancel: {
+                Task { await self.cancelWaiter(ticket: ticket, id: waiterID) }
+            })
+            return try Task.checkCancellation()
+        }
+    }
+
+    private func cancelWaiter(ticket: UInt64, id: UUID) {
+        guard let continuation = waiters[ticket]?.removeValue(forKey: id) else { return }
+        if waiters[ticket]?.isEmpty == true { waiters[ticket] = nil }
+        continuation.resume(throwing: CancellationError())
+        skippedTickets.insert(ticket)
+        if ticket == nextTicketToRun { advanceIfPossible() }
+    }
+
+    private func finish(_ ticket: UInt64) {
+        guard ticket == nextTicketToRun else {
+            skippedTickets.insert(ticket)
+            return
+        }
+        advanceIfPossible()
+    }
+
+    private func advanceIfPossible() {
+        guard nextTicketToRun <= nextTicket else { return }
+        repeat {
+            nextTicketToRun &+= 1
+        } while skippedTickets.remove(nextTicketToRun) != nil
+
+        let continuations = waiters.removeValue(forKey: nextTicketToRun).map { Array($0.values) } ?? []
+        continuations.forEach { $0.resume() }
     }
 }
 
@@ -91,7 +185,7 @@ public actor PTAuthService {
     private var session: PTAuthSession?
     private var currentState: PTAuthState = .unknown
     private var stateContinuations: [UUID: AsyncStream<PTAuthState>.Continuation] = [:]
-    private var sessionGeneration = 0
+    private var sessionGeneration: UInt64 = 0
     private var refreshOperation: (session: PTAuthSession, id: UUID, task: Task<PTAuthSession, Error>)?
 
     public init(credentialStore: any PTAuthCredentialStore = PTKeychainAuthCredentialStore(),
@@ -102,27 +196,36 @@ public actor PTAuthService {
 
     public func restore(userID: String) async throws -> PTAuthState {
         let generation = beginSessionOperation()
+        await credentialStore.advanceEpoch(generation)
         await refreshCoordinator.cancel()
         transition(.anonymous)
-        guard let token = try await credentialStore.loadToken() else {
+        guard let envelope = try await credentialStore.loadCredentialEnvelope() else {
             guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
             session = nil
             transition(.signedOut)
             return .signedOut
         }
+        guard envelope.userID == nil || envelope.userID == userID else {
+            throw PTAuthError.sessionChanged
+        }
         guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
-        let restored = PTAuthSession(userID: userID, token: token)
+        let restored = PTAuthSession(userID: userID, token: envelope.token)
         session = restored
-        let restoredState: PTAuthState = token.isExpired ? .expired(restored) : .authenticated(restored)
+        let restoredState: PTAuthState = envelope.token.isExpired ? .expired(restored) : .authenticated(restored)
         transition(restoredState)
         return restoredState
     }
 
     public func signIn(_ session: PTAuthSession) async throws {
         let generation = beginSessionOperation()
+        await credentialStore.advanceEpoch(generation)
         await refreshCoordinator.cancel()
         transition(.authenticating)
-        try await credentialStore.saveToken(session.token)
+        try await credentialStore.saveCredentialEnvelope(
+            PTAuthCredentialEnvelope(userID: session.userID,
+                                     revision: generation,
+                                     token: session.token),
+            epoch: generation)
         guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         self.session = session
         transition(.authenticated(session))
@@ -130,8 +233,9 @@ public actor PTAuthService {
 
     public func signOut() async throws {
         let generation = beginSessionOperation()
+        await credentialStore.advanceEpoch(generation)
         await refreshCoordinator.cancel()
-        try await credentialStore.removeToken()
+        try await credentialStore.removeToken(epoch: generation)
         guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         session = nil
         transition(.signedOut)
@@ -213,7 +317,7 @@ public actor PTAuthService {
     }
 
     private func performRefresh(session: PTAuthSession,
-                                generation: Int,
+                                generation: UInt64,
                                 operationID: UUID,
                                 provider: any PTAuthRemoteProvider) async throws -> PTAuthSession {
         defer {
@@ -229,7 +333,11 @@ public actor PTAuthService {
         let updated = PTAuthSession(userID: session.userID, token: token)
         // The credential write is part of the single-flight operation. Waiters
         // receive the committed session instead of each racing to persist it.
-        try await credentialStore.saveToken(token)
+        try await credentialStore.saveCredentialEnvelope(
+            PTAuthCredentialEnvelope(userID: session.userID,
+                                     revision: UInt64(generation),
+                                     token: token),
+            epoch: generation)
         guard generation == sessionGeneration, self.session == session else {
             throw PTAuthError.sessionChanged
         }
@@ -248,8 +356,8 @@ public actor PTAuthService {
         stateContinuations[id] = nil
     }
 
-    private func beginSessionOperation() -> Int {
-        sessionGeneration &+= 1
+    private func beginSessionOperation() -> UInt64 {
+        if sessionGeneration < UInt64.max { sessionGeneration += 1 }
         refreshOperation?.task.cancel()
         refreshOperation = nil
         return sessionGeneration
@@ -275,7 +383,7 @@ extension PTAuthService: PTNetworkCredentialProvider {
 
     public func sessionIdentity() async throws -> String? {
         guard let session else { return nil }
-        return session.userID
+        return "\(session.userID)#\(sessionGeneration)"
     }
 }
 

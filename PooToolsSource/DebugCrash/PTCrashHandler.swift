@@ -38,22 +38,83 @@ private let fatalSignals: [Int32] = [
 
 // MARK: - NSException 异常捕获
 
-// 保存系统原有的未捕获异常处理器
-@MainActor private var preUncaughtExceptionHandler: NSUncaughtExceptionHandler?
+// 保存系统原有的未捕获异常处理器。这个状态会被异常线程读取，因此不放在
+// MainActor 隔离变量中，也不在崩溃路径上等待主线程。用一个锁保护的引用
+// 类型承载可变状态，避免把裸的全局可变变量暴露给 Swift 并发检查。
+private final class PTUncaughtExceptionHandlerStore: @unchecked Sendable {
+    private let lock = NSLock()
+    private var handler: NSUncaughtExceptionHandler?
+    private var forwardingHandlerInstalled = false
+
+    func replace(with handler: NSUncaughtExceptionHandler?) {
+        lock.lock()
+        self.handler = handler
+        forwardingHandlerInstalled = false
+        lock.unlock()
+    }
+
+    func current() -> NSUncaughtExceptionHandler? {
+        lock.lock()
+        let handler = self.handler
+        lock.unlock()
+        return handler
+    }
+
+    func markForwardingHandlerInstalled() {
+        lock.lock()
+        forwardingHandlerInstalled = true
+        lock.unlock()
+    }
+
+    func consumeForwardingHandlerMarker() -> Bool {
+        lock.lock()
+        let installed = forwardingHandlerInstalled
+        forwardingHandlerInstalled = false
+        lock.unlock()
+        return installed
+    }
+}
+
+private let preUncaughtExceptionHandlerStore = PTUncaughtExceptionHandlerStore()
 
 public class CrashUncaughtExceptionHandler {
     /// 接收异常的闭包回调
     @MainActor public static var exceptionReceiveClosure: ((Int32?, NSException?, String, [String]) -> Void)?
+    @MainActor private var isPrepared = false
 
     /// 准备并注册异常捕获
     @MainActor public func prepare() {
-        preUncaughtExceptionHandler = NSGetUncaughtExceptionHandler()
-        NSSetUncaughtExceptionHandler(UncaughtExceptionHandler)
+        guard !isPrepared else { return }
+        isPrepared = true
+        if !preUncaughtExceptionHandlerStore.consumeForwardingHandlerMarker() {
+            let previous = NSGetUncaughtExceptionHandler()
+            preUncaughtExceptionHandlerStore.replace(with: previous)
+        }
+        NSSetUncaughtExceptionHandler { exception in
+            ptoolsUncaughtExceptionHandler(exception: exception)
+        }
+    }
+
+    @MainActor public func restore() {
+        guard isPrepared else { return }
+        isPrepared = false
+        if preUncaughtExceptionHandlerStore.current() == nil {
+            NSSetUncaughtExceptionHandler(nil)
+        } else {
+            // Swift cannot pass an optional function value variable back into
+            // a C function-pointer parameter. Use a non-capturing literal
+            // closure that forwards through the lock-protected store instead.
+            NSSetUncaughtExceptionHandler { exception in
+                preUncaughtExceptionHandlerStore.current()?(exception)
+            }
+            preUncaughtExceptionHandlerStore.markForwardingHandlerInstalled()
+        }
     }
 }
 
-// 实际处理 NSException 的 C 语言风格函数
-private func UncaughtExceptionHandler(exception: NSException) {
+// 实际处理 NSException 的 C 回调。必须保留为真正的 nonisolated func，
+// 不能先存进 Swift 闭包变量，否则 Swift 不能把变量重新形成 C 函数指针。
+private nonisolated func ptoolsUncaughtExceptionHandler(exception: NSException) {
     let arr = exception.callStackSymbols
     let reason = exception.reason ?? "未知原因"
     let name = exception.name.rawValue
@@ -62,29 +123,18 @@ private func UncaughtExceptionHandler(exception: NSException) {
     // 2. 🌟 将非线程安全的 exception 装入盒子
     let safeBox = PTSafeExceptionBox(exception: exception)
     
-    // 3. 🌟 引入信号量，阻塞当前崩溃线程，确保主线程处理完日志后再杀死进程
-    let semaphore = DispatchSemaphore(value: 0)
-    
-    Task { @MainActor in
-        // 4. 🌟 在主线程安全地拆箱
+    // NSException handlers are already on the exception thread. Schedule the
+    // UI-owned callback without synchronously waiting for MainActor; waiting
+    // here can deadlock when the main thread is the one that crashed.
+    DispatchQueue.main.async { @MainActor in
         let safeException = safeBox.exception
-        
-        // 触发自定义的回调
         CrashUncaughtExceptionHandler.exceptionReceiveClosure?(nil, safeException, crash, arr)
-        
-        // 如果系统之前有其他处理器，继续传递给它们
-        preUncaughtExceptionHandler?(safeException)
-        
-        // 处理完毕，通知当前线程可以继续执行并结束进程
-        semaphore.signal()
     }
-    
-    // 等待主线程处理，设置一个 2 秒的超时时间。
-    // 如果主线程本身死锁导致崩溃，超时机制能保证 App 最终能够正常退出，避免卡死。
-    _ = semaphore.wait(timeout: .now() + 2.0)
-    
-    // 强制杀掉进程，防止程序在异常状态下继续运行导致不可知的错误
-    kill(getpid(), SIGKILL)
+
+    // Preserve the previous handler synchronously, but never wait for a
+    // second callback or create a Swift task from a fatal signal path.
+    let previous = preUncaughtExceptionHandlerStore.current()
+    previous?(exception)
 }
 
 
@@ -100,10 +150,17 @@ public class CrashSignalExceptionHandler {
     }
 
     /// 注册我们自己的信号处理器
-    private func signalNewRegister() {
+    private nonisolated func signalNewRegister() {
         for signalType in fatalSignals {
             var action = sigaction()
-            action.__sigaction_u.__sa_sigaction = CrashSignalHandler
+            action.__sigaction_u.__sa_sigaction = { signal, info, context in
+                // POSIX signal handlers may only perform async-signal-safe
+                // operations. Do not touch Swift/Objective-C state here.
+                _ = info
+                _ = context
+                Darwin.signal(signal, SIG_DFL)
+                Darwin.raise(signal)
+            }
             action.sa_flags = SA_NODEFER | SA_SIGINFO
             sigemptyset(&action.sa_mask)
             
@@ -112,20 +169,6 @@ public class CrashSignalExceptionHandler {
         }
     }
 }
-
-// 实际处理 Unix 信号的 C 语言风格函数
-private func CrashSignalHandler(signal: Int32, info: UnsafeMutablePointer<__siginfo>?, context: UnsafeMutableRawPointer?) {
-    // POSIX signal handlers may only perform async-signal-safe operations. Do not
-    // allocate, touch Swift/Objective-C state, schedule concurrency work, wait on
-    // locks, call user closures, or write diagnostics from this context. Re-raise
-    // with the default disposition so the system crash reporter receives the
-    // original signal and stack context.
-    _ = info
-    _ = context
-    Darwin.signal(signal, SIG_DFL)
-    Darwin.raise(signal)
-}
-
 
 // MARK: - 对外暴露的 Crash Handler 门面类
 

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -31,6 +32,9 @@ def load(relative_path: str) -> dict:
 
 
 def main() -> int:
+    if shutil.which("ruby") is None:
+        print("BLOCKED_ENV [PT6_API_DIFF] ruby is unavailable; API comparison was not attempted")
+        return 78
     failures: list[str] = []
     try:
         freeze = load("Scripts/public_api_freeze.json")

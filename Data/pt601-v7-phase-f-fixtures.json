@@ -1,0 +1,73 @@
+{
+  "schema": "PT601-V7-Phase-F-Fixture/1",
+  "plan": "PT601-V7-050..056",
+  "runtimeEvidence": "PENDING_JAX",
+  "consumerBuildEvidence": "PENDING_JAX",
+  "archiveEvidence": "PENDING_JAX",
+  "deviceEvidence": "PENDING_JAX",
+  "fixtures": [
+    {
+      "id": "PT601-V7-050",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift", "Podfile", "Package.swift", "Scripts/CI/validate_pt601_v7_phase_f.py"],
+      "behaviorTest": "swiftpmLegacyBridgeClassifier",
+      "negative": "The PTools bridge is SwiftPM-owned; Demo-only third-party Pod usage is not treated as a PTools CocoaPods compatibility contract.",
+      "owner": "SwiftPM legacy bridge classifier"
+    },
+    {
+      "id": "PT601-V7-051",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v7-phase-f-continuation-registry.json", "Scripts/CI/validate_pt601_v7_phase_f.py"],
+      "behaviorTest": "continuationOwnerRegistryMatchesSource",
+      "negative": "Every active continuation, detached task and unchecked Sendable source file has an owner row; counts are observations and never minimums.",
+      "owner": "Per-source async boundary registry"
+    },
+    {
+      "id": "PT601-V7-052",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Package.swift", "Scripts/CI/capture_pt601_v7_manifest.py", "Data/pt601-v7-phase-f-manifest-policy.json", "report/spm/inventory/manifest_targets.json"],
+      "behaviorTest": "manifestCaptureIsCandidateBound",
+      "negative": "The historical manifest snapshot is explicitly non-release evidence; a fresh dump-package capture binds products and targets to the candidate SHA.",
+      "owner": "Live SwiftPM manifest and target graph capture"
+    },
+    {
+      "id": "PT601-V7-053",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v7-phase-f-inventory.json", "Data/pt601-v7-phase-f-continuation-registry.json", "Scripts/CI/validate_pt601_v7_phase_f.py"],
+      "behaviorTest": "sourceDirectoryOwnersAreEnumerated",
+      "negative": "All Swift-containing directories are represented and unreviewed runtime/device state remains PENDING_DEVICE.",
+      "owner": "Full source owner inventory"
+    },
+    {
+      "id": "PT601-V7-054",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v7-phase-f-test-crosswalk.json", "Tests/PToolsApplicationInfrastructureTests/PTApplicationInfrastructureTests.swift", "Scripts/CI/validate_pt601_v7_phase_f.py"],
+      "behaviorTest": "phaseRowsHaveTestOwners",
+      "negative": "Crosswalk rows identify a deterministic test owner but never turn NOT_RUN into XCTest, consumer or device PASS.",
+      "owner": "PT601 V7 test execution crosswalk"
+    },
+    {
+      "id": "PT601-V7-055",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Data/pt601-v7-phase-f-measurements.json", "Scripts/CI/validate_pt601_v7_phase_f.py"],
+      "behaviorTest": "performanceAccessibilityEvidence",
+      "negative": "The repository records the required measurement dimensions without inventing results or substituting line counts for device data.",
+      "owner": "Performance and accessibility hand-off"
+    },
+    {
+      "id": "PT601-V7-056",
+      "status": "CODE_DONE",
+      "staticStatus": "STATIC_PASS",
+      "source": ["Scripts/CI/validate_pt601_release_gate.py", "Scripts/CI/validate_pt601_v7_phase_f.py", "Data/pt601-v7-release-governance.json"],
+      "behaviorTest": "singleReleaseCandidateGate",
+      "negative": "The release gate is fail-closed for source/static failures and pending external evidence; it never creates or moves a Git tag.",
+      "owner": "Single PT601 release candidate gate"
+    }
+  ]
+}

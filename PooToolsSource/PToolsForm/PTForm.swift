@@ -969,6 +969,10 @@ final class PTFormFieldCell: UICollectionViewCell {
     private let leadingStack = UIStackView()
     private var renderedView: UIView?
     private var activeFieldID: PTFormFieldID?
+    // A renderer callback can outlive the cell's visible configuration.  The
+    // token prevents a late input/validation callback from mutating a reused
+    // cell's new field.
+    private var renderToken = UUID()
     private var currentTitlePlacement: PTFormTitlePlacement?
     private var onReturn: (@MainActor @Sendable () -> Void)?
 
@@ -1012,6 +1016,7 @@ final class PTFormFieldCell: UICollectionViewCell {
         renderedView?.removeFromSuperview()
         renderedView = nil
         activeFieldID = nil
+        renderToken = UUID()
         currentTitlePlacement = nil
         onReturn = nil
         subtitleLabel.text = nil
@@ -1034,6 +1039,10 @@ final class PTFormFieldCell: UICollectionViewCell {
         // Keep the active text editor attached during diffable reconfiguration.
         // Recreating a focused UITextField/UITextView would dismiss the keyboard.
         let isEditing = activeFieldID == field.id && (renderedView?.isFirstResponder ?? false)
+        if !isEditing {
+            renderToken = UUID()
+        }
+        let configurationToken = renderToken
         renderer.apply(theme: themeAdapter)
         let view: UIView
         if isEditing, let current = renderedView {
@@ -1045,7 +1054,10 @@ final class PTFormFieldCell: UICollectionViewCell {
                                                    theme: themeAdapter,
                                                    validationIssue: issue.map { PTFormValidationIssue(fieldID: field.id, message: $0) },
                                                    environment: environment)
-            view = renderer.makeView(context: context, onChange: onChange)
+            view = renderer.makeView(context: context, onChange: { [weak self] value in
+                guard let self, self.renderToken == configurationToken else { return }
+                onChange(value)
+            })
             renderedView = view
             activeFieldID = field.id
             fieldContainer.addSubview(view)

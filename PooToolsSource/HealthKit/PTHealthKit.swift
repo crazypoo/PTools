@@ -18,6 +18,25 @@ import ptools
 
 public typealias StepBlock = (_ isLoad:Bool,_ stepCount:Double) -> Void
 
+private final class PTHealthKitCompletionOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var didFinish = false
+    private let completion: @Sendable (Bool) -> Void
+
+    init(_ completion: @escaping @Sendable (Bool) -> Void) {
+        self.completion = completion
+    }
+
+    func finish(_ value: Bool) {
+        let shouldFinish = lock.withLock {
+            guard !didFinish else { return false }
+            didFinish = true
+            return true
+        }
+        if shouldFinish { completion(value) }
+    }
+}
+
 @MainActor
 public class PTHealthKit: NSObject {
     public static let share = PTHealthKit()
@@ -31,12 +50,12 @@ public class PTHealthKit: NSObject {
     private var statisticsQuery: HKStatisticsCollectionQuery?
     private var isStarted = false
     private var isInvalidated = false
+    private var queryGeneration: UInt64 = 0
 
     public var loadBlock:StepBlock?
     
     public override init() {
         super.init()
-        start()
     }
 
     // Lifecycle methods own the long-lived HealthKit query.
@@ -49,6 +68,7 @@ public class PTHealthKit: NSObject {
     }
 
     public func stop() {
+        queryGeneration &+= 1
         if let statisticsQuery {
             healthStore.stop(statisticsQuery)
             self.statisticsQuery = nil
@@ -71,23 +91,30 @@ public class PTHealthKit: NSObject {
     }
 
     func kitSetting() {
-        if HKHealthStore.isHealthDataAvailable() {
-            let types = dataTypesToRead()
-            
-            healthStore.requestAuthorization(toShare: nil, read: types) { success, error in
-                if !success {
-                    PTNSLogConsole("You didn't allow HealthKit to access these read data types. In your app, try to handle this error gracefully when a user decides not to provide access. The error was: \(String(describing: error)). If you're using a simulator, try it on a device.",levelType: .error,loggerType: .health)
+        guard HKHealthStore.isHealthDataAvailable() else {
+            isStarted = false
+            PTNSLogConsole("HKHealthStore is not available",levelType: .error,loggerType: .health)
+            return
+        }
+        let types = dataTypesToRead()
+        let generation = queryGeneration
+        healthStore.requestAuthorization(toShare: nil, read: types) { [weak self] success, error in
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.isStarted,
+                      !self.isInvalidated,
+                      self.queryGeneration == generation else { return }
+                guard success else {
+                    self.isStarted = false
+                    PTNSLogConsole("You didn't allow HealthKit to access these read data types. The error was: \(String(describing: error)).",levelType: .error,loggerType: .health)
                     return
                 }
+                self.stepAll(generation: generation)
             }
-        } else {
-            PTNSLogConsole("HKHealthStore is not available",levelType: .error,loggerType: .health)
         }
-        
-        stepAll()
     }
     
-    func stepAll() {
+    private func stepAll(generation: UInt64) {
         // English: quantityType already returns the concrete quantity type; avoid a redundant cast warning.
         // Español: quantityType ya devuelve el tipo concreto; evita una conversión redundante y su advertencia.
         // 中文：quantityType 已经返回具体的 HKQuantityType，移除多余转换以消除警告。
@@ -103,64 +130,77 @@ public class PTHealthKit: NSObject {
         if let statisticsQuery {
             healthStore.stop(statisticsQuery)
         }
-        let query = HKStatisticsCollectionQuery(quantityType: quantityType, quantitySamplePredicate: nil,options: .cumulativeSum, anchorDate: anchorDate, intervalComponents: interval)
+        let query = HKStatisticsCollectionQuery(quantityType: quantityType,
+                                                quantitySamplePredicate: nil,
+                                                options: .cumulativeSum,
+                                                anchorDate: anchorDate,
+                                                intervalComponents: interval)
         statisticsQuery = query
-        query.initialResultsHandler = { querys, results, error in
-            if error != nil {
-                PTNSLogConsole("*** An error occurred while calculating the statistics: \(error!.localizedDescription) ***",levelType: .error,loggerType: .health)
-            }
-                        
-            // English: Use Calendar boundaries instead of parsing a formatted string.
-            // Español: Usa los límites del calendario en lugar de analizar una cadena formateada.
-            // 中文：直接使用日历边界，避免先格式化字符串再解析。
+        let publish: @Sendable (HKStatisticsCollectionQuery, HKStatisticsCollection?, Error?) -> Void = { [weak self] _, results, error in
+            guard let self else { return }
             let calendar = Calendar.autoupdatingCurrent
             let todayDate = calendar.startOfDay(for: Date())
             let endDate = calendar.date(byAdding: .day, value: 1, to: todayDate) ?? todayDate
-
-            results?.enumerateStatistics(from: todayDate, to: endDate, with: { result, stop in
-                Task { @MainActor in
-                    let quantity = result.sumQuantity()
-                    if let quantity {
-                        let value = quantity.doubleValue(for: .count())
-                        self.stepCounts += value
-                    }
-                    self.isLoad = true
-                    self.loadBlock?(self.isLoad,self.stepCounts)
+            var total: Double = 0
+            results?.enumerateStatistics(from: todayDate, to: endDate, with: { result, _ in
+                if let quantity = result.sumQuantity() {
+                    let value = quantity.doubleValue(for: .count())
+                    if value.isFinite, value >= 0 { total += value }
                 }
             })
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.isStarted,
+                      !self.isInvalidated,
+                      self.queryGeneration == generation else { return }
+                if let error {
+                    PTNSLogConsole("*** An error occurred while calculating the statistics: \(error.localizedDescription) ***",levelType: .error,loggerType: .health)
+                    return
+                }
+                // Each callback is a snapshot for the current day, not a
+                // delta. Overwrite to prevent restart/update double counting.
+                self.stepCounts = total
+                self.isLoad = true
+                self.loadBlock?(self.isLoad, self.stepCounts)
+            }
         }
+        query.initialResultsHandler = publish
+        query.statisticsUpdateHandler = publish
         healthStore.execute(query)
     }
     
     @available(iOS 18.0,watchOS 11.0,*)
     public func updateWorkoutEffortScore(_ sample:HKQuantitySample,workout:HKWorkout,newScore:Double,completion:@escaping @Sendable (Bool) -> Swift.Void) {
-        PTNSLogConsole("updateWorkoutEfforcore samle from: %@", sample.sourceRevision.source.bundleIdentifier)
-        let healthStore = HKHealthStore()
-        let sampleType = HKQuantityType.quantityType(forIdentifier: .workoutEffortScore)!
-        healthStore.delete(sample) { (success,error2) in
-            if let error2 = error2 {
-                PTNSLogConsole("cannot delete this sample: %@",error2.localizedDescription)
-                completion(false)
+        let once = PTHealthKitCompletionOnce(completion)
+        guard newScore.isFinite, newScore >= 0,
+              let sampleType = HKQuantityType.quantityType(forIdentifier: .workoutEffortScore) else {
+            once.finish(false)
+            return
+        }
+        let newSample = HKQuantitySample(type: sampleType,
+                                         quantity: HKQuantity(unit: HKUnit.appleEffortScore(), doubleValue: newScore),
+                                         start: sample.startDate,
+                                         end: sample.endDate)
+        let store = healthStore
+
+        // Save and relate the replacement before deleting the old sample.
+        // A failed save/relationship therefore cannot erase valid history.
+        store.save(newSample) { success, error in
+            guard success else {
+                if let error { PTNSLogConsole(">> health store save failed %@", error.localizedDescription) }
+                once.finish(false)
                 return
             }
-            
-            let newSample = HKQuantitySample(type: sampleType, quantity: HKQuantity(unit: HKUnit.appleEffortScore(), doubleValue: newScore), start: sample.startDate, end: sample.endDate)
-            
-            healthStore.save(newSample) { success, error in
-                if let error = error {
-                    PTNSLogConsole(">> health store save failed %@",error.localizedDescription)
+            store.relateWorkoutEffortSample(newSample, with: workout, activity: nil) { related, relationError in
+                guard related else {
+                    if let relationError { PTNSLogConsole("relateWorkoutEffortSample failed: %@", relationError.localizedDescription) }
+                    store.delete(newSample) { _, _ in once.finish(false) }
+                    return
                 }
-                
-                if success {
-                    HKHealthStore().relateWorkoutEffortSample(newSample, with: workout, activity: nil) { reSuccess, reError in
-                        if let reError = reError {
-                            PTNSLogConsole("relateWorkoutEffortSample failed: %@",reError.localizedDescription)
-                        } else {
-                            PTNSLogConsole("relateWorkoutEffortSample success")
-                        }
-                    }
+                store.delete(sample) { deleted, deleteError in
+                    if let deleteError { PTNSLogConsole("cannot delete the old effort sample: %@", deleteError.localizedDescription) }
+                    once.finish(deleted && deleteError == nil)
                 }
-                completion(success)
             }
         }
     }

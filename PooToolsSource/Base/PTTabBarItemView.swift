@@ -45,6 +45,9 @@ final public class PTTabBarItemView: UIControl {
     private var groupTop: NSLayoutConstraint?
     private var groupBottom: NSLayoutConstraint?
     private var currentAdaptiveAxis: PTAdaptiveBarAxis = .horizontalClassic
+    private var presentationIconTitlePolicy: PTTabBarIconTitlePolicy = .normalVertical
+    private var presentationPolicyActive = false
+    private var presentationProgress: CGFloat = 1
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
@@ -99,11 +102,43 @@ final public class PTTabBarItemView: UIControl {
         setNeedsLayout()
     }
 
+    // English: Apply visibility/orientation policy to existing views only.
+    // Español: Aplica la política a las vistas existentes sin reconstruirlas.
+    // 中文：只对现有视图应用可见性/方向策略，不重建媒体和标题。
+    func applyPresentationPolicy(_ policy: PTTabBarIconTitlePolicy,
+                                 progress: CGFloat,
+                                 isActive: Bool) {
+        presentationIconTitlePolicy = policy
+        presentationProgress = progress.isFinite ? min(1, max(0, progress)) : 0
+        presentationPolicyActive = isActive
+        updateAdaptiveTitleAndSpacing()
+        setNeedsLayout()
+    }
+
     private func updateAdaptiveTitleAndSpacing() {
         let policy = appearance.layout.adaptiveConfiguration
         let narrow = bounds.width > 0 && bounds.width < max(54, policy.touchTarget)
         let short = bounds.height > 0 && bounds.height < 42
-        let hidden = currentAdaptiveAxis == .verticalEdge || (policy.canHideTitle && (narrow || short))
+        let visualSelected = selectionPreview ?? isSelectedItem
+        let presentationHidden: Bool
+        if presentationPolicyActive {
+            switch presentationIconTitlePolicy {
+            case .iconOnly:
+                presentationHidden = true
+            case .selectedHorizontal, .selectedVertical:
+                presentationHidden = !visualSelected || presentationProgress <= 0
+            case .normalVertical:
+                presentationHidden = false
+            }
+        } else {
+            presentationHidden = false
+        }
+        let hidden = presentationHidden || currentAdaptiveAxis == .verticalEdge || (policy.canHideTitle && (narrow || short))
+        let wantsHorizontalTitle = presentationPolicyActive &&
+            presentationIconTitlePolicy == .selectedHorizontal &&
+            visualSelected && !hidden && currentAdaptiveAxis == .horizontalClassic
+        let desiredAxis: NSLayoutConstraint.Axis = wantsHorizontalTitle ? .horizontal : .vertical
+        if contentStackView.axis != desiredAxis { contentStackView.axis = desiredAxis }
         if titleLabel.isHidden != hidden { titleLabel.isHidden = hidden }
         let configured = PTTabBarLayoutEngine.validSpacing(appearance.layout.tabContentSpacing)
         var gap = hidden ? 0 : (policy.compact && policy.allowsSpacingCompression ? min(2, configured) : configured)

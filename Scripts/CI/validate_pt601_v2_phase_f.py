@@ -78,12 +78,20 @@ def check_external_attestation(ledger: dict[str, object]) -> None:
         return
     if status != "CAPTURED_CLEAN_CHECKOUT":
         fail(f"unsupported external attestation status: {status}")
-    head = git("rev-parse", "HEAD")
-    if attestation.get("checkoutRevision") != head:
-        fail("external attestation checkoutRevision does not match this checkout")
-    if attestation.get("workingTree") != "CLEAN" or source_worktree_status() != "CLEAN":
-        fail("external attestation requires a clean working tree")
-    expected_tree = git("write-tree")
+    candidate_kind = ledger.get("candidateRevisionKind")
+    candidate_revision = str(ledger.get("candidateRevision") or "")
+    if candidate_kind == "POSTCOMMIT_EXTERNALLY_VERIFIED":
+        expected_revision = candidate_revision
+        expected_tree = git("rev-parse", f"{candidate_revision}^{{tree}}")
+    else:
+        expected_revision = git("rev-parse", "HEAD")
+        expected_tree = git("write-tree")
+    if attestation.get("checkoutRevision") != expected_revision:
+        fail("external attestation checkoutRevision does not match the candidate revision")
+    if attestation.get("workingTree") != "CLEAN":
+        fail("external attestation must be captured from a clean working tree")
+    if candidate_kind != "POSTCOMMIT_EXTERNALLY_VERIFIED" and source_worktree_status() != "CLEAN":
+        fail("precommit external attestation requires a clean working tree")
     if attestation.get("treeObject") != expected_tree:
         fail("external attestation tree object is stale")
     if attestation.get("sourceInputsDigest") != ledger.get("sourceInputsDigest"):

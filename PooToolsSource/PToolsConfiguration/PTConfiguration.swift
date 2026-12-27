@@ -267,12 +267,7 @@ public enum PTConfigurationVersion {
                 let l = leftParts[index]
                 let r = rightParts[index]
                 if l == r { continue }
-                switch (Int(l), Int(r)) {
-                case let (.some(l), .some(r)): return l > r
-                case (.some, .none): return true
-                case (.none, .some): return false
-                case (.none, .none): return l > r
-                }
+                return comparePrereleaseIdentifiers(l, r) > 0
             }
             return true
         }
@@ -281,30 +276,78 @@ public enum PTConfigurationVersion {
     private struct ParsedVersion {
         let core: [Int]
         let prerelease: [String]?
+        let buildMetadata: [String]?
     }
 
     private static func parse(_ value: String) -> ParsedVersion? {
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        let pattern = #"(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?"#
+        // Match the complete input. firstMatch on an unanchored expression
+        // previously accepted values such as "1.2.3-invalid suffix".
+        let pattern = #"^([0-9]+(?:\.[0-9]+)*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$"#
         guard let expression = try? NSRegularExpression(pattern: pattern),
               let match = expression.firstMatch(in: trimmed,
                                                 range: NSRange(trimmed.startIndex..., in: trimmed)),
+              match.range.location == 0,
+              match.range.length == trimmed.utf16.count,
               let coreRange = Range(match.range(at: 1), in: trimmed) else {
             return nil
         }
-        let core = trimmed[coreRange].split(separator: ".").compactMap { Int($0) }
+        let coreParts = trimmed[coreRange].split(separator: ".", omittingEmptySubsequences: false)
+        var core: [Int] = []
+        for part in coreParts {
+            let value = String(part)
+            guard value == "0" || !value.hasPrefix("0"),
+                  let component = Int(value) else { return nil }
+            core.append(component)
+        }
         guard !core.isEmpty else { return nil }
+
         let prerelease: [String]?
         if match.range(at: 2).location != NSNotFound,
            let range = Range(match.range(at: 2), in: trimmed) {
             let parts = trimmed[range].split(separator: ".").map(String.init)
-            guard !parts.isEmpty, parts.allSatisfy({ !$0.isEmpty }) else { return nil }
+            guard !parts.isEmpty,
+                  parts.allSatisfy({
+                      !$0.isEmpty && (!isNumericIdentifier($0) || $0 == "0" || !$0.hasPrefix("0"))
+                  }) else { return nil }
             prerelease = parts
         } else {
             prerelease = nil
         }
-        return ParsedVersion(core: core, prerelease: prerelease)
+
+        let buildMetadata: [String]?
+        if match.range(at: 3).location != NSNotFound,
+           let range = Range(match.range(at: 3), in: trimmed) {
+            let parts = trimmed[range].split(separator: ".").map(String.init)
+            guard !parts.isEmpty, parts.allSatisfy({ !$0.isEmpty }) else { return nil }
+            buildMetadata = parts
+        } else {
+            buildMetadata = nil
+        }
+        return ParsedVersion(core: core, prerelease: prerelease, buildMetadata: buildMetadata)
+    }
+
+    private static func isNumericIdentifier(_ value: String) -> Bool {
+        !value.isEmpty && value.unicodeScalars.allSatisfy { scalar in
+            scalar.value >= 48 && scalar.value <= 57
+        }
+    }
+
+    /// SemVer compares numeric prerelease identifiers by numeric value without
+    /// converting them to Int, so valid arbitrarily large identifiers remain
+    /// comparable instead of being rejected for integer overflow.
+    private static func comparePrereleaseIdentifiers(_ lhs: String, _ rhs: String) -> Int {
+        let leftIsNumeric = isNumericIdentifier(lhs)
+        let rightIsNumeric = isNumericIdentifier(rhs)
+        switch (leftIsNumeric, rightIsNumeric) {
+        case (true, true):
+            if lhs.count != rhs.count { return lhs.count > rhs.count ? 1 : -1 }
+            return lhs == rhs ? 0 : (lhs > rhs ? 1 : -1)
+        case (true, false): return -1
+        case (false, true): return 1
+        case (false, false): return lhs == rhs ? 0 : (lhs > rhs ? 1 : -1)
+        }
     }
 }
 
