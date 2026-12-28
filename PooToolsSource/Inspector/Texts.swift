@@ -10,6 +10,18 @@ import ptools
 #endif
 
 enum Texts {
+    static let expandCollapseHint = NSLocalizedString(
+        "inspector.section.expandCollapseHint",
+        comment: "VoiceOver hint for an Inspector section header")
+    static let collapsed = NSLocalizedString(
+        "inspector.section.collapsed",
+        comment: "Accessibility value for a collapsed Inspector section")
+    static let expanded = NSLocalizedString(
+        "inspector.section.expanded",
+        comment: "Accessibility value for an expanded Inspector section")
+    static let sensitivePreviewUnavailable = NSLocalizedString(
+        "inspector.preview.sensitiveUnavailable",
+        comment: "Preview status shown for sensitive content")
     static let `default` = "Default"
     static let actions = "Actions"
     static let allHighlights = "All Highlights"

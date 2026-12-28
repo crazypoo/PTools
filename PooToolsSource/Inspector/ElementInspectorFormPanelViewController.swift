@@ -35,6 +35,7 @@ class ElementInspectorFormPanelViewController: ElementInspectorPanelViewControll
     }
 
     func cancelAllOperations() {
+        formPanels.forEach { $0.cancelPendingMutations() }
         formDelegate?.cancelAllOperations()
     }
 
@@ -186,7 +187,7 @@ extension ElementInspectorFormPanelViewController: DataReloadingProtocol {
 }
 
 extension ElementInspectorFormPanelViewController {
-    func togglePanels(to newState: ElementInspectorPanelListState?, animated: Bool, completion: PTBoolTask? = nil) {
+    func togglePanels(to newState: ElementInspectorPanelListState?, animated: Bool, completion: PTInspectorBoolTask? = nil) {
         let newState = newState ?? .allCollapsed
 
         guard animated else {

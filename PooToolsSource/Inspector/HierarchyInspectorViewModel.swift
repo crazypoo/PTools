@@ -18,7 +18,7 @@ enum HierarchyInspectorCellViewModel {
 protocol HierarchyInspectorViewModelProtocol: HierarchyInspectorSectionViewModelProtocol {
     var isSearching: Bool { get }
     var searchQuery: String? { get }
-    func search(_ searchQuery: String?, completion: PTActionTask)
+    func search(_ searchQuery: String?, completion: PTInspectorActionTask)
 }
 
 @MainActor
@@ -75,7 +75,7 @@ final class HierarchyInspectorViewModel {
 // MARK: - HierarchyInspectorViewModelProtocol
 
 extension HierarchyInspectorViewModel: HierarchyInspectorViewModelProtocol {
-    @MainActor func search(_ searchQuery: String?, completion: PTActionTask) {
+    @MainActor func search(_ searchQuery: String?, completion: PTInspectorActionTask) {
         self.searchQuery = searchQuery
         completion()
     }

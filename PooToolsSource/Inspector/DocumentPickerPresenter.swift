@@ -5,22 +5,44 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class DocumentPickerPresenter: NSObject, UIDocumentPickerDelegate {
     private let onPickDocumentHandler: ([URL]) -> Void
+    private var activeSecurityScopedURLs: Set<URL> = []
 
     init(onPickDocument: @escaping ([URL]) -> Void) {
         onPickDocumentHandler = onPickDocument
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        onPickDocumentHandler(urls)
+        let scopedURLs = urls.filter { url in
+            guard url.startAccessingSecurityScopedResource() else { return false }
+            activeSecurityScopedURLs.insert(url)
+            return true
+        }
+        defer {
+            scopedURLs.forEach { releaseSecurityScopedURL($0) }
+        }
+        onPickDocumentHandler(scopedURLs.isEmpty ? urls : scopedURLs)
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        releaseAllSecurityScopedURLs()
         controller.dismiss(animated: true)
+    }
+
+    private func releaseSecurityScopedURL(_ url: URL) {
+        guard activeSecurityScopedURLs.remove(url) != nil else { return }
+        url.stopAccessingSecurityScopedResource()
+    }
+
+    private func releaseAllSecurityScopedURLs() {
+        let urls = activeSecurityScopedURLs
+        activeSecurityScopedURLs.removeAll(keepingCapacity: false)
+        urls.forEach { $0.stopAccessingSecurityScopedResource() }
+    }
+
+    deinit {
+        releaseAllSecurityScopedURLs()
     }
 }

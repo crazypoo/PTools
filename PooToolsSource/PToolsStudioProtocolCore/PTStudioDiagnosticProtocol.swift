@@ -17,6 +17,49 @@ public struct PTStudioRect: Codable, Sendable, Equatable {
     }
 }
 
+/// Value-only constraint metadata shared over the Studio diagnostics wire.
+/// It contains no UIKit object identity and is intentionally read-only.
+public struct PTStudioConstraint: Codable, Sendable, Equatable, Hashable {
+    public var identifier: String?
+    public var firstItem: String
+    public var secondItem: String?
+    public var axis: String
+    public var relation: String
+    public var constant: Double
+    public var multiplier: Double
+    public var priority: Double
+    public var isActive: Bool
+    public var canEditConstant: Bool
+    public var canEditPriority: Bool
+    public var canEditIdentifier: Bool
+
+    public init(identifier: String? = nil,
+                firstItem: String,
+                secondItem: String? = nil,
+                axis: String,
+                relation: String,
+                constant: Double,
+                multiplier: Double,
+                priority: Double,
+                isActive: Bool,
+                canEditConstant: Bool = false,
+                canEditPriority: Bool = false,
+                canEditIdentifier: Bool = false) {
+        self.identifier = identifier
+        self.firstItem = firstItem
+        self.secondItem = secondItem
+        self.axis = axis
+        self.relation = relation
+        self.constant = constant
+        self.multiplier = multiplier
+        self.priority = priority
+        self.isActive = isActive
+        self.canEditConstant = canEditConstant
+        self.canEditPriority = canEditPriority
+        self.canEditIdentifier = canEditIdentifier
+    }
+}
+
 public struct PTStudioDiagnosticEntry: Codable, Sendable, Equatable, Identifiable {
     public var id: String
     public var parentID: String?
@@ -25,15 +68,36 @@ public struct PTStudioDiagnosticEntry: Codable, Sendable, Equatable, Identifiabl
     public var detail: String?
     public var frame: PTStudioRect?
     public var attributes: [String: String]
+    public var constraints: [PTStudioConstraint]
     public var previewBase64: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, parentID, kind, name, detail, frame, attributes, constraints, previewBase64
+    }
 
     public init(id: String, parentID: String? = nil, kind: String,
                 name: String, detail: String? = nil, frame: PTStudioRect? = nil,
-                attributes: [String: String] = [:], previewBase64: String? = nil) {
+                attributes: [String: String] = [:],
+                constraints: [PTStudioConstraint] = [],
+                previewBase64: String? = nil) {
         self.id = id; self.parentID = parentID
         self.kind = kind; self.name = name; self.detail = detail
         self.frame = frame; self.attributes = attributes
+        self.constraints = constraints
         self.previewBase64 = previewBase64
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        parentID = try container.decodeIfPresent(String.self, forKey: .parentID)
+        kind = try container.decode(String.self, forKey: .kind)
+        name = try container.decode(String.self, forKey: .name)
+        detail = try container.decodeIfPresent(String.self, forKey: .detail)
+        frame = try container.decodeIfPresent(PTStudioRect.self, forKey: .frame)
+        attributes = try container.decodeIfPresent([String: String].self, forKey: .attributes) ?? [:]
+        constraints = try container.decodeIfPresent([PTStudioConstraint].self, forKey: .constraints) ?? []
+        previewBase64 = try container.decodeIfPresent(String.self, forKey: .previewBase64)
     }
 }
 
@@ -65,13 +129,19 @@ public struct PTStudioDiagnosticReply: Codable, Sendable, Equatable {
     public var sessionID: UUID
     public var success: Bool
     public var message: String?
+    /// Present on tree snapshots so a later typed mutation can prove which
+    /// exact hierarchy revision the Studio row was rendered from.
+    public var snapshotRevision: UInt64?
     public var entries: [PTStudioDiagnosticEntry]
 
     public init(id: UUID, sessionID: UUID, success: Bool,
-                message: String? = nil, entries: [PTStudioDiagnosticEntry] = []) {
+                message: String? = nil, snapshotRevision: UInt64? = nil,
+                entries: [PTStudioDiagnosticEntry] = []) {
         self.schemaVersion = PTStudioDiagnosticCommand.schemaVersion
         self.id = id; self.sessionID = sessionID
-        self.success = success; self.message = message; self.entries = entries
+        self.success = success; self.message = message
+        self.snapshotRevision = snapshotRevision
+        self.entries = entries
     }
 }
 

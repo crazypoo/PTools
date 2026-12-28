@@ -41,9 +41,9 @@ final class PointControl: StepperPairControl<CGFloat> {
     convenience init(title: String?, point: CGPoint) {
         self.init(
             firstValue: point.x,
-            firstRange: -Double.infinity...Double.infinity,
+            firstRange: -1_000_000...1_000_000,
             secondValue: point.y,
-            secondRange: -Double.infinity...Double.infinity
+            secondRange: -1_000_000...1_000_000
         )
         self.title = title
     }

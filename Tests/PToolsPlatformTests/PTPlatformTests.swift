@@ -72,6 +72,16 @@ final class PTPlatformTests: XCTestCase {
         XCTAssertNil(otherValue)
     }
 
+    func testStorageNamespaceEncodingSeparatesDottedAndEmptyScopes() {
+        let dotted = PTStorageNamespace(module: "a.b", feature: "c")
+        let split = PTStorageNamespace(module: "a", feature: "b.c")
+        let emptyAccount = PTStorageNamespace(module: "a", feature: "b", account: "")
+        let nilAccount = PTStorageNamespace(module: "a", feature: "b")
+
+        XCTAssertNotEqual(dotted.scopedKey("value"), split.scopedKey("value"))
+        XCTAssertNotEqual(emptyAccount.scopedKey("value"), nilAccount.scopedKey("value"))
+    }
+
     func testStorageObservationInitialValueSurvivesAnUnrelatedKeyWrite() async throws {
         let gate = PTStorageReadGate()
         let backend = PTDelayedStorageBackend(gate: gate)
@@ -113,6 +123,26 @@ final class PTPlatformTests: XCTestCase {
         XCTAssertEqual(finalVersion, 1)
         XCTAssertTrue(mutationCompleted)
         XCTAssertEqual(stored, Data("after-migration".utf8))
+    }
+
+    func testStorageMigrationRollbackRestoresBackendAndPublishedSnapshot() async throws {
+        let storage = PTStorage(namespace: PTStorageNamespace(module: "tests", feature: "rollback"),
+                                 backend: PTMemoryStorage())
+        try await storage.set(Data("original".utf8), for: "value")
+
+        do {
+            _ = try await storage.apply([PTFailingStorageMigration()], fromVersion: 0)
+            XCTFail("The migration fixture must fail")
+        } catch {
+            // Expected: the source value must be restored before the error is returned.
+        }
+        let restored = try await storage.data(for: "value")
+        XCTAssertEqual(restored, Data("original".utf8))
+
+        let stream = try await storage.values(for: "value")
+        var iterator = stream.makeAsyncIterator()
+        let initial = await iterator.next()
+        XCTAssertEqual(initial ?? nil, Data("original".utf8))
     }
 
     func testConnectivitySnapshotKeepsNewAddressFamilyFlags() throws {
@@ -258,5 +288,16 @@ private struct PTBlockingStorageMigration: PTStorageMigration {
     func migrate(using context: PTStorageMigrationContext) async throws {
         await gate.wait()
         try await context.write("migrated", Data("yes".utf8))
+    }
+}
+
+private struct PTFailingStorageMigration: PTStorageMigration {
+    let identifier = "phase-v9-failing-migration"
+    let fromVersion = 0
+    let toVersion = 1
+
+    func migrate(using context: PTStorageMigrationContext) async throws {
+        try await context.write("value", Data("temporary".utf8))
+        throw PTStorageError.migrationFailed("fixture failure")
     }
 }

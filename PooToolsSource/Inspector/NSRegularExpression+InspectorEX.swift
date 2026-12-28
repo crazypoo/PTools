@@ -7,17 +7,16 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension NSRegularExpression {
     func matches(in string: String, options: NSRegularExpression.MatchingOptions = []) -> [NSTextCheckingResult] {
-        matches(in: string, options: options, range: NSMakeRange(.zero, string.count))
+        matches(in: string, options: options,
+                range: NSRange(location: .zero, length: (string as NSString).length))
     }
 
     func firstMatch(in string: String, options: NSRegularExpression.MatchingOptions = []) -> NSTextCheckingResult? {
-        firstMatch(in: string, options: options, range: NSMakeRange(.zero, string.count))
+        firstMatch(in: string, options: options,
+                   range: NSRange(location: .zero, length: (string as NSString).length))
     }
 }
 

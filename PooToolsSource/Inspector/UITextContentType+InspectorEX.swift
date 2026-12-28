@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UITextContentType: @retroactive CaseIterable {
     public typealias AllCases = [UITextContentType]

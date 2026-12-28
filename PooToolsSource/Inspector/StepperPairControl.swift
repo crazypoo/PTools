@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 class StepperPairControl<FloatingPoint: BinaryFloatingPoint>: BaseFormControl {
     override var isEnabled: Bool {
@@ -50,7 +47,7 @@ class StepperPairControl<FloatingPoint: BinaryFloatingPoint>: BaseFormControl {
     private lazy var firstStepper = StepperControl(
         title: .none,
         value: .zero,
-        range: 0...Double.infinity,
+        range: 0...1_000_000,
         stepValue: 1,
         isDecimalValue: true
     ).then {
@@ -62,7 +59,7 @@ class StepperPairControl<FloatingPoint: BinaryFloatingPoint>: BaseFormControl {
     private lazy var secondStepper = StepperControl(
         title: .none,
         value: .zero,
-        range: 0...Double.infinity,
+        range: 0...1_000_000,
         stepValue: 1,
         isDecimalValue: true
     ).then {

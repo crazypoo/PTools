@@ -7,6 +7,7 @@
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
+import PToolsDebugInspectorCore
 #endif
 
 public enum InspectorElementProperty {
@@ -122,6 +123,16 @@ public enum InspectorElementProperty {
 
 }
 
+/// A short-lived local Inspector edit token. It prevents a queued control
+/// callback from mutating a replacement element after the panel, scene, or
+/// value generation has changed. This is intentionally not Codable or
+/// persistent: Inspector edits are debug-session state only.
+struct InspectorElementMutationToken: Equatable {
+    let ownerID: ObjectIdentifier
+    let sceneID: String?
+    let generation: UInt64
+}
+
 extension InspectorElementProperty {
     var isControl: Bool {
         switch self {
@@ -227,3 +238,52 @@ public extension InspectorElementProperty {
     typealias UIEdgeInsetsProvider = Provider<UIEdgeInsets>
     typealias UIOffsetProvider = Provider<UIOffset>
 }
+
+#if SWIFT_PACKAGE
+/// Converts a Core snapshot descriptor into a local Inspector control without
+/// exposing UIKit values to the Core target. The caller supplies the typed
+/// Runtime mutation closure; read-only descriptors never receive a handler.
+public extension InspectorElementProperty {
+    @MainActor
+    static func inspectorProperty(
+        from descriptor: PTDebugInspectorPropertyDescriptor,
+        valueProvider: (() -> String)? = nil,
+        handler: ((String) -> Void)? = nil
+    ) -> InspectorElementProperty {
+        let currentValue: () -> String = {
+            valueProvider?() ?? descriptor.value
+        }
+        let title = NSLocalizedString(
+            descriptor.localizationKey,
+            tableName: nil,
+            bundle: .main,
+            value: descriptor.key.replacingOccurrences(of: "_", with: " ").localizedCapitalized,
+            comment: "Inspector property title")
+
+        switch descriptor.kind {
+        case .boolean where descriptor.isEditable:
+            return .switch(
+                title: title,
+                isOn: { currentValue().lowercased() == "true" },
+                handler: { handler?($0 ? "true" : "false") })
+
+        case .number where descriptor.isEditable:
+            guard let initialValue = Double(currentValue()), initialValue.isFinite else {
+                return .textView(title: title, placeholder: nil, value: currentValue)
+            }
+            let span = max(100, abs(initialValue) * 4 + 100)
+            let step = initialValue.rounded() == initialValue ? 1.0 : 0.1
+            return .stepper(
+                title: title,
+                value: { Double(currentValue()) ?? initialValue },
+                range: { (initialValue - span)...(initialValue + span) },
+                stepValue: { step },
+                isDecimalValue: step != 1,
+                handler: { handler?(String($0)) })
+
+        case .boolean, .number, .text:
+            return .textView(title: title, placeholder: nil, value: currentValue)
+        }
+    }
+}
+#endif

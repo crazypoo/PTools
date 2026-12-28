@@ -45,19 +45,19 @@ final class RectControl: BaseFormControl {
         }
     }
 
-    private lazy var xStepper = Self.makeStepper(range: -Double.infinity...Double.infinity).then {
+    private lazy var xStepper = Self.makeStepper(range: -1_000_000...1_000_000).then {
         $0.addTarget(self, action: #selector(valueChanged), for: .valueChanged)
     }
 
-    private lazy var yStepper = Self.makeStepper(range: -Double.infinity...Double.infinity).then {
+    private lazy var yStepper = Self.makeStepper(range: -1_000_000...1_000_000).then {
         $0.addTarget(self, action: #selector(valueChanged), for: .valueChanged)
     }
 
-    private lazy var widthStepper = Self.makeStepper(range: 0...Double.infinity).then {
+    private lazy var widthStepper = Self.makeStepper(range: 0...1_000_000).then {
         $0.addTarget(self, action: #selector(valueChanged), for: .valueChanged)
     }
 
-    private lazy var heightStepper = Self.makeStepper(range: 0...Double.infinity).then {
+    private lazy var heightStepper = Self.makeStepper(range: 0...1_000_000).then {
         $0.addTarget(self, action: #selector(valueChanged), for: .valueChanged)
     }
 

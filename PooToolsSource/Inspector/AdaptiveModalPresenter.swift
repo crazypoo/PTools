@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class AdaptiveModalPresenter: NSObject {
     enum Detent {

@@ -7,6 +7,7 @@
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
+import PToolsDebugInspectorCore
 #endif
 
 extension DefaultElementIdentityLibrary {
@@ -29,16 +30,63 @@ extension DefaultElementIdentityLibrary {
         }
 
         @MainActor var properties: [InspectorElementProperty] {
-            guard
-                let object = object,
-                !propertyNames.isEmpty
-            else {
+            guard let object = object else {
                 return [
                     .infoNote(icon: .info, title: "No Inspectable Properties", text: .none)
                 ]
             }
 
-            return propertyNames.compactMap { property in
+            #if SWIFT_PACKAGE
+            var typedProperties: [InspectorElementProperty] = []
+            if let view = object as? UIView {
+                let descriptors = [
+                    PTDebugInspectorPropertyDescriptor(
+                        key: "isHidden", value: String(view.isHidden), kind: .boolean, isEditable: true),
+                    PTDebugInspectorPropertyDescriptor(
+                        key: "alpha", value: String(format: "%.2f", Double(view.alpha)), kind: .number, isEditable: true)
+                ]
+                typedProperties = descriptors.map { descriptor -> InspectorElementProperty in
+                    InspectorElementProperty.inspectorProperty(
+                        from: descriptor,
+                        valueProvider: { [weak view] in
+                            guard let view else { return descriptor.value }
+                            switch descriptor.key {
+                            case "isHidden": return String(view.isHidden)
+                            case "alpha": return String(format: "%.2f", Double(view.alpha))
+                            default: return descriptor.value
+                            }
+                        },
+                        handler: { [weak view] value in
+                            guard let view else { return }
+                            switch descriptor.key {
+                            case "isHidden":
+                                switch value.lowercased() {
+                                case "true", "1": view.isHidden = true
+                                case "false", "0": view.isHidden = false
+                                default: break
+                                }
+                            case "alpha":
+                                guard let alpha = Double(value), alpha.isFinite,
+                                      (0.1...1).contains(alpha) else { return }
+                                view.alpha = CGFloat(alpha)
+                            default:
+                                break
+                            }
+                        })
+                }
+            }
+
+            let propertyNames = propertyNames.filter { $0 != "isHidden" && $0 != "alpha" }
+            guard !propertyNames.isEmpty else {
+                return typedProperties.isEmpty
+                    ? [.infoNote(icon: .info, title: "No Inspectable Properties", text: .none)]
+                    : typedProperties
+            }
+            #else
+            let propertyNames = propertyNames
+            #endif
+
+            let legacyProperties: [InspectorElementProperty] = propertyNames.compactMap { property -> InspectorElementProperty? in
                 let title = property
                     .replacingOccurrences(of: "_", with: "")
                     .camelCaseToWords()
@@ -151,6 +199,11 @@ extension DefaultElementIdentityLibrary {
                     return nil
                 }
             }
+            #if SWIFT_PACKAGE
+            return typedProperties + legacyProperties
+            #else
+            return legacyProperties
+            #endif
         }
     }
 }

@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UIDataDetectorTypes: CustomStringConvertible {
     public var description: String {

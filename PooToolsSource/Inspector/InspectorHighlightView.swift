@@ -267,7 +267,7 @@ final class InspectorHighlightView: LayerView {
         }
     }
 
-    func perform(_ transition: Transition?, completion: PTBoolTask? = .none) {
+    func perform(_ transition: Transition?, completion: PTInspectorBoolTask? = .none) {
         let start: Transition.Settings
         let finish: Transition.Settings
         let delay: TimeInterval

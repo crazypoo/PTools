@@ -7,13 +7,11 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import Foundation
 
 extension Array {
     func inserting(_ newElement: Element, at index: Int) -> [Element] {
+        guard index >= 0, index <= count else { return self }
         var copy = self
         copy.insert(newElement, at: index)
         return copy
@@ -37,14 +35,16 @@ extension Array where Element == UIKeyCommand {
     @MainActor func sortedByInputKey() -> Self {
         var copy = self
         copy.sort { lhs, rhs -> Bool in
-            guard
-                let lhsInput = lhs.input,
-                let rhsInput = rhs.input
-            else {
+            switch (lhs.input, rhs.input) {
+            case let (lhs?, rhs?):
+                return lhs < rhs
+            case (nil, nil):
+                return false
+            case (nil, _?):
+                return false
+            case (_?, nil):
                 return true
             }
-
-            return lhsInput < rhsInput
         }
 
         return copy

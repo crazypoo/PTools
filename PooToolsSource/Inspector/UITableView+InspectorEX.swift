@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension UITableView {
     convenience init(_ options: Option...) {
@@ -387,8 +384,8 @@ extension UITableView {
             // English: Preserve the legacy non-optional API with a safe standalone cell when registration is incomplete.
             // Español: Conserva la API heredada no opcional con una celda independiente si falta el registro.
             // 中文：注册不完整时使用安全的独立 Cell，保持旧的非可选 API 不崩溃。
-            PTNSLogConsole("⚠️ [UITableView] 无法复用类型为 \(identifier) 的 Cell，已返回临时实例。")
-            return T(style: .default, reuseIdentifier: identifier)
+            PTInspectorLogger.error("UITableView reuse contract failed for \(identifier)")
+            preconditionFailure("UITableView cell \(identifier) is not registered with the expected type")
         }
 
         return cell
@@ -407,8 +404,8 @@ extension UITableView {
             // English: Preserve the legacy non-optional API with an isolated fallback header/footer.
             // Español: Conserva la API heredada no opcional con un encabezado/pie aislado de reserva.
             // 中文：使用独立的安全 Header/Footer 作为兜底，保持旧 API 不崩溃。
-            PTNSLogConsole("⚠️ [UITableView] 无法复用类型为 \(identifier) 的 Header/Footer，已返回临时实例。")
-            return T(reuseIdentifier: identifier)
+            PTInspectorLogger.error("UITableView header/footer reuse contract failed for \(identifier)")
+            preconditionFailure("UITableView header/footer \(identifier) is not registered with the expected type")
         }
 
         return headerFooter

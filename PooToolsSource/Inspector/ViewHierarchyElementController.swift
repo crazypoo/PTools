@@ -10,32 +10,17 @@ import ptools
 #endif
 import UniformTypeIdentifiers
 
-extension UIEdgeInsets: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(String(describing: self))
-    }
-}
-
-extension UIRectEdge: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(String(describing: self))
-    }
-}
-
-extension CGSize: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(String(describing: self))
-    }
-}
-
-extension NSDirectionalEdgeInsets: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(String(describing: self))
-    }
-}
-
 extension ViewHierarchyElementController {
     struct Snapshot: ViewHierarchyControllerProtocol, ExpirableProtocol, Hashable {
+        static func == (lhs: ViewHierarchyElementController.Snapshot,
+                        rhs: ViewHierarchyElementController.Snapshot) -> Bool {
+            lhs.identifier == rhs.identifier
+        }
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(identifier)
+        }
+
         let identifier = UUID()
         let depth: Int
         let title: String?

@@ -45,7 +45,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.rowHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { rowHeight in
                         tableView.rowHeight = rowHeight
@@ -54,7 +54,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.estimatedRowHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { estimatedRowHeight in
                         tableView.estimatedRowHeight = estimatedRowHeight
@@ -71,7 +71,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.sectionHeaderHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { sectionHeaderHeight in
                         tableView.sectionHeaderHeight = sectionHeaderHeight
@@ -80,7 +80,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.estimatedSectionHeaderHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { estimatedSectionHeaderHeight in
                         tableView.estimatedSectionHeaderHeight = estimatedSectionHeaderHeight
@@ -89,7 +89,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.sectionFooterHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { sectionFooterHeight in
                         tableView.sectionFooterHeight = sectionFooterHeight
@@ -98,7 +98,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { tableView.estimatedSectionFooterHeight },
-                        range: { UITableView.automaticDimension...Double.infinity },
+                        range: { UITableView.automaticDimension...1_000_000 },
                         stepValue: { 1 }
                     ) { estimatedSectionFooterHeight in
                         tableView.estimatedSectionFooterHeight = estimatedSectionFooterHeight

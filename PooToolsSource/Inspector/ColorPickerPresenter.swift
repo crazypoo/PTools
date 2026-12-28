@@ -5,16 +5,13 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class ColorPickerPresenter: NSObject, UIColorPickerViewControllerDelegate {
     let onColorSelectedHandler: (UIColor) -> Void
-    let onDimissHandler: PTActionTask
+    let onDimissHandler: PTInspectorActionTask
 
     init(onColorSelected: @escaping (UIColor) -> Void,
-         onDimiss: @escaping PTActionTask) {
+         onDimiss: @escaping PTInspectorActionTask) {
         onColorSelectedHandler = onColorSelected
         onDimissHandler = onDimiss
     }

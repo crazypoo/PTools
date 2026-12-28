@@ -206,4 +206,79 @@ final class PTTabBarV7PresentationTests: XCTestCase {
                        CGRect(x: 110, y: 3, width: 58, height: 43))
         XCTAssertEqual(transition.frame(at: -.infinity), transition.targetFrame)
     }
+
+    func testAllPresentationModesKeepStableLogicalSelectionAndResolveFallbacks() {
+        let ids = ["home", "discover", "message", "profile"]
+
+        for mode in PTTabBarPresentationMode.allCases {
+            let configuration = PTTabBarPresentationConfiguration(
+                mode: mode, isEnabled: mode != .standard)
+            let snapshot = PTTabBarLayoutSnapshot.make(
+                ids: ids,
+                viewport: CGRect(x: 0, y: 0, width: 320, height: 49),
+                selectedID: "message",
+                intrinsicWidths: Array(repeating: 44, count: ids.count),
+                minimumHitTarget: 44,
+                centeredSelection: true)
+            let effective = PTTabBarEffectivePresentationStyle.resolve(
+                configuration: configuration,
+                environment: PTTabBarPresentationEnvironment(
+                    itemCount: ids.count,
+                    availableWidth: 320,
+                    requiredWidth: snapshot.contentWidth))
+
+            XCTAssertEqual(snapshot.selectedID, "message", "mode=\(mode)")
+            XCTAssertEqual(Set(snapshot.slots.map(\.id)).count, ids.count, "mode=\(mode)")
+            XCTAssertEqual(effective.effective, mode, "mode=\(mode)")
+
+            let narrow = PTTabBarEffectivePresentationStyle.resolve(
+                configuration: configuration,
+                environment: PTTabBarPresentationEnvironment(
+                    itemCount: ids.count,
+                    availableWidth: 100,
+                    requiredWidth: snapshot.contentWidth))
+            XCTAssertEqual(narrow.isFallback, mode != .standard, "mode=\(mode)")
+        }
+    }
+
+    func testTransitionFramesStayFiniteAndContinuousAtDisplayCadence() {
+        let transition = PTTabBarPresentationTransitionFrame(
+            sourceID: "home",
+            targetID: "profile",
+            sourceFrame: CGRect(x: 0, y: 4, width: 44, height: 41),
+            targetFrame: CGRect(x: 220, y: 2, width: 72, height: 45),
+            progress: 0,
+            velocity: 0,
+            isInteractive: true)
+        var previous = transition.frame(at: 0)
+
+        for frameIndex in 1...120 {
+            let progress = CGFloat(frameIndex) / 120
+            let current = transition.frame(at: progress)
+            XCTAssertTrue(current.origin.x.isFinite && current.origin.y.isFinite &&
+                          current.width.isFinite && current.height.isFinite)
+            XCTAssertLessThanOrEqual(abs(current.midX - previous.midX), 4)
+            previous = current
+        }
+
+        XCTAssertEqual(previous, transition.targetFrame)
+    }
+
+    func testWaterAndViscousPoliciesSwitchWithoutChangingLogicalSelection() {
+        let ids = ["home", "discover", "message", "profile"]
+        let snapshot = PTTabBarLayoutSnapshot.make(
+            ids: ids,
+            viewport: CGRect(x: 0, y: 0, width: 320, height: 49),
+            selectedID: "discover",
+            intrinsicWidths: Array(repeating: 44, count: ids.count),
+            minimumHitTarget: 44,
+            centeredSelection: true)
+        let water = PTTabBarSelectionAnimationConfiguration.water
+        let viscous = PTTabBarSelectionAnimationConfiguration.viscous
+
+        XCTAssertEqual(water.resolvedDragPhysicsStyle, .waterDroplet)
+        XCTAssertEqual(viscous.resolvedDragPhysicsStyle, .viscous)
+        XCTAssertNotEqual(water.fluidConfiguration, viscous.fluidConfiguration)
+        XCTAssertEqual(snapshot.selectedID, "discover")
+    }
 }

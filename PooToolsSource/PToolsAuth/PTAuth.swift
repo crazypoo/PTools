@@ -195,6 +195,9 @@ public actor PTAuthService {
     }
 
     public func restore(userID: String) async throws -> PTAuthState {
+        guard !userID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw PTAuthError.sessionChanged
+        }
         let generation = beginSessionOperation()
         await credentialStore.advanceEpoch(generation)
         await refreshCoordinator.cancel()
@@ -205,7 +208,10 @@ public actor PTAuthService {
             transition(.signedOut)
             return .signedOut
         }
-        guard envelope.userID == nil || envelope.userID == userID else {
+        // Legacy unscoped envelopes cannot be safely assigned to an arbitrary
+        // account. They must be re-authenticated and replaced by signIn(),
+        // rather than becoming a token for whichever user restores first.
+        guard envelope.userID == userID else {
             throw PTAuthError.sessionChanged
         }
         guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
@@ -417,33 +423,61 @@ public struct PTURLSessionAuthNetworkAdapter: PTAuthNetworkAdapter {
 // 中文：401 single-flight 重放避免并发请求重复刷新同一个令牌。
 public actor PTAuthUnauthorizedReplayCoordinator {
     private let policy: PTAuthRetryPolicy
-    private var refreshTask: (token: PTAuthToken?, id: UUID, task: Task<PTAuthToken, Error>)?
+    private var refreshTask: (token: PTAuthToken?, sessionIdentity: String?, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init(policy: PTAuthRetryPolicy = .init()) {
         self.policy = policy
     }
 
+    /// Source-compatible overload for callers that only have a token. New
+    /// callers should use the identity-aware overload below so an account
+    /// switch during refresh cannot replay the old request into the new one.
     public func send(_ request: PTAuthNetworkRequest,
                      token: PTAuthToken?,
                      adapter: any PTAuthNetworkAdapter,
                      refresh: @escaping @Sendable () async throws -> PTAuthToken) async throws -> PTAuthNetworkResponse {
+        try await send(request,
+                       token: token,
+                       currentSessionIdentity: { token?.accessToken },
+                       adapter: adapter,
+                       refresh: refresh)
+    }
+
+    /// Identity-aware 401 replay. The identity closure is sampled before the
+    /// first request, before refresh, and before replay. A token match alone is
+    /// insufficient because two accounts can legitimately issue equal-shaped
+    /// token values or a provider can rotate credentials during the await.
+    public func send(_ request: PTAuthNetworkRequest,
+                     token: PTAuthToken?,
+                     currentSessionIdentity: @escaping @Sendable () async throws -> String?,
+                     adapter: any PTAuthNetworkAdapter,
+                     refresh: @escaping @Sendable () async throws -> PTAuthToken) async throws -> PTAuthNetworkResponse {
+        let initialIdentity = try await currentSessionIdentity()
         var response = try await adapter.send(Self.authorized(request, token: token))
         guard response.statusCode == 401,
               !request.isRefreshRequest,
               request.allowsUnauthorizedReplay,
               policy.maxUnauthorizedReplay > 0 else { return response }
+        guard try await currentSessionIdentity() == initialIdentity else {
+            throw PTAuthError.sessionChanged
+        }
         let refreshed: PTAuthToken
-        if let refreshTask, refreshTask.token == token {
+        if let refreshTask,
+           refreshTask.token == token,
+           refreshTask.sessionIdentity == initialIdentity {
             refreshed = try await refreshTask.task.value
         } else {
             refreshTask?.task.cancel()
             let id = UUID()
             let task = Task { try await refresh() }
-            refreshTask = (token: token, id: id, task: task)
+            refreshTask = (token: token, sessionIdentity: initialIdentity, id: id, task: task)
             defer {
                 if self.refreshTask?.id == id { self.refreshTask = nil }
             }
             refreshed = try await task.value
+        }
+        guard try await currentSessionIdentity() == initialIdentity else {
+            throw PTAuthError.sessionChanged
         }
         response = try await adapter.send(Self.authorized(request, token: refreshed))
         return response

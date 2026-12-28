@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 protocol UIViewControllerTransitionPresenterDelegate: AnyObject {
     func animationController(forPresented presented: UIViewController,

@@ -1,0 +1,617 @@
+{
+  "schema": "PT601-V9-V8-Crosswalk/1",
+  "plan": "PT601-V9-009",
+  "sourceRevision": "98e2bcbb45b9f8a7ac4f291ba6eb8be9916f0d5c",
+  "sourceTree": "working-tree",
+  "rowCount": 54,
+  "rows": [
+    {
+      "id": "PT601-V8-001",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-002",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-003",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-004",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-005",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-006",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-007",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-008",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-009",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-010",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-011",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-012",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-013",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-014",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-015",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-016",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-017",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-018",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-019",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-020",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-021",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-022",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-023",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-024",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-025",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-026",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-027",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-028",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-029",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-030",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-031",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-032",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-033",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-034",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-035",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-036",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-037",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-038",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-039",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-040",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-041",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-042",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-043",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-044",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-045",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-046",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-047",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-048",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-049",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-050",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-051",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-052",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-053",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    },
+    {
+      "id": "PT601-V8-054",
+      "source": "historical V8 task/fixture; current source requires exact diff review",
+      "sourceStatus": "REVIEW_REQUIRED",
+      "staticStatus": "NOT_RUN",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "No historical CODE_DONE is promoted to current candidate PASS without exact SHA/tree evidence."
+    }
+  ],
+  "behaviorMappings": [
+    {
+      "id": "sensitive-preview",
+      "scenario": "secure text or sensitive wire preview is omitted",
+      "sourcePaths": [
+        "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+        "PooToolsSource/Inspector/ViewHierarchyElementThumbnailView.swift",
+        "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticPrivacy.swift"
+      ],
+      "implementationPaths": [
+        "PTDebugInspectorViewCollector.makePreview",
+        "ViewHierarchyElementThumbnailView.updateViews",
+        "PTStudioDiagnosticPrivacy.sanitize"
+      ],
+      "testPaths": [
+        "Tests/PToolsDebugStudioBridgeTests/PTStudioBridgeTests.swift",
+        "Tests/PToolsStudioProtocolCoreTests/PTStudioDiagnosticPrivacyTests.swift"
+      ],
+      "testMethods": [
+        "testSensitivePreviewIsOmittedBeforeWire",
+        "testReplyHasStableIdentityButRemovesSensitiveAttributes"
+      ],
+      "staticStatus": "MAPPED",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX"
+    },
+    {
+      "id": "stale-revision",
+      "scenario": "a mutation or reply cannot silently use a stale snapshot revision",
+      "sourcePaths": [
+        "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticProtocol.swift"
+      ],
+      "implementationPaths": [
+        "PTDebugInspectorRuntime.resolveMutationTarget",
+        "PTStudioDiagnosticAgent.requiredSnapshotRevision",
+        "PTStudioDiagnosticReply.snapshotRevision"
+      ],
+      "testPaths": [
+        "Tests/PToolsDebugStudioBridgeTests/PTStudioBridgeTests.swift",
+        "Tests/PToolsDebugInspectorCoreTests/PTDebugInspectorCoreTests.swift"
+      ],
+      "testMethods": [
+        "testDiagnosticReplyCarriesSnapshotRevisionForMutationFence",
+        "testCoreSnapshotDiffIgnoresPreviewButTracksMoveAndValueChanges"
+      ],
+      "staticStatus": "MAPPED",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX"
+    },
+    {
+      "id": "foreground-scene",
+      "scenario": "collection is limited to connected foreground scenes and stable parent IDs",
+      "sourcePaths": [
+        "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+        "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift"
+      ],
+      "implementationPaths": [
+        "PTDebugInspectorViewCollector.connectedForegroundScenes",
+        "PTDebugInspectorNode.parentID"
+      ],
+      "testPaths": [
+        "Tests/PToolsDebugTests/PTInspectorStandaloneCompatibilityTests.swift"
+      ],
+      "testMethods": [
+        "testLegacyDebugImportResolvesInspectorPublicAPI"
+      ],
+      "notes": "UIKit scene attachment remains an iOS/Xcode fixture; the host-independent compatibility test only proves the public entry compiles.",
+      "staticStatus": "MAPPED",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX"
+    },
+    {
+      "id": "budget",
+      "scenario": "node, depth, preview and wire entry budgets remain bounded",
+      "sourcePaths": [
+        "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift",
+        "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+        "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticPrivacy.swift"
+      ],
+      "implementationPaths": [
+        "PTDebugInspectorSnapshotOptions.init",
+        "PTDebugInspectorViewCollector.collect",
+        "PTStudioDiagnosticPrivacy.sanitize"
+      ],
+      "testPaths": [
+        "Tests/PToolsDebugInspectorCoreTests/PTDebugInspectorCoreTests.swift",
+        "Tests/PToolsStudioProtocolCoreTests/PTStudioDiagnosticPrivacyTests.swift"
+      ],
+      "testMethods": [
+        "testSnapshotOptionsStayWithinCollectorBudget",
+        "testEntryLimitAndNoGeneratedCredentials"
+      ],
+      "staticStatus": "MAPPED",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX"
+    },
+    {
+      "id": "cancellation",
+      "scenario": "stop/disconnect cancels work and leaves no persistent observer",
+      "sourcePaths": [
+        "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift"
+      ],
+      "implementationPaths": [
+        "PTDebugInspectorRuntime.stop",
+        "PTStudioDiagnosticAgent.stop",
+        "PTStudioBridge.stop"
+      ],
+      "testPaths": [
+        "Tests/PToolsDebugStudioBridgeTests/PTStudioBridgeTests.swift"
+      ],
+      "testMethods": [
+        "testStopLeavesNoPersistentObserver"
+      ],
+      "staticStatus": "MAPPED",
+      "executedStatus": "NOT_RUN",
+      "externalStatus": "PENDING_JAX"
+    }
+  ]
+}

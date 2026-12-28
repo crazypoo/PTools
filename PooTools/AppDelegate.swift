@@ -17,6 +17,7 @@ import PToolsPermissionCore
 import PTMediaPermission
 import PooToolsCheckDirtyWord
 import PooToolsiOS17Tips
+import PToolsInspectorFontRuntime
 import IQKeyboardToolbarManager
 import OSLog
 #if DEBUG && canImport(YCSymbolTracker)

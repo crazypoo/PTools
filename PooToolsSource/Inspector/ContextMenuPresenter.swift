@@ -5,13 +5,22 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
+@MainActor
 final class ContextMenuPresenter: NSObject, UIContextMenuInteractionDelegate {
     private let configurationProvider: (UIContextMenuInteraction) -> UIContextMenuConfiguration?
-    private var store: [ObjectIdentifier: UIContextMenuInteraction] = [:]
+
+    private final class Entry {
+        weak var view: UIView?
+        let interaction: UIContextMenuInteraction
+
+        init(view: UIView, interaction: UIContextMenuInteraction) {
+            self.view = view
+            self.interaction = interaction
+        }
+    }
+
+    private var store: [ObjectIdentifier: Entry] = [:]
 
     init(configurationProvider: @escaping (UIContextMenuInteraction) -> UIContextMenuConfiguration?) {
         self.configurationProvider = configurationProvider
@@ -30,14 +39,21 @@ final class ContextMenuPresenter: NSObject, UIContextMenuInteractionDelegate {
 
         let interaction = UIContextMenuInteraction(delegate: self)
         view.addInteraction(interaction)
-        store[key] = interaction
+        store[key] = Entry(view: view, interaction: interaction)
     }
 
     func removeInteraction(from view: UIView) {
         let key = view.objectIdentifier
-        guard let interaction = store[key] else { return }
-        view.removeInteraction(interaction)
-        store[key] = nil
+        guard let entry = store.removeValue(forKey: key) else { return }
+        entry.view?.removeInteraction(entry.interaction)
+    }
+
+    func removeAllInteractions() {
+        let entries = Array(store.values)
+        store.removeAll()
+        entries.forEach { entry in
+            entry.view?.removeInteraction(entry.interaction)
+        }
     }
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction,

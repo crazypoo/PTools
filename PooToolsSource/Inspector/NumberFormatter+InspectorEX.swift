@@ -7,9 +7,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension NumberFormatter {
     convenience init(_ options: Option...) {
@@ -22,11 +19,13 @@ public extension NumberFormatter {
     }
     
     func string(from cgFloat: CGFloat) -> String? {
-        string(from: NSNumber(floatLiteral: Double(cgFloat)))
+        guard cgFloat.isFinite else { return nil }
+        return string(from: NSNumber(floatLiteral: Double(cgFloat)))
     }
 
     func string(from double: Double) -> String? {
-        string(from: NSNumber(floatLiteral: double))
+        guard double.isFinite else { return nil }
+        return string(from: NSNumber(floatLiteral: double))
     }
 
     func string(from integer: Int) -> String? {

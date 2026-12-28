@@ -171,6 +171,22 @@ final class PTApplicationInfrastructureTests: XCTestCase {
         XCTAssertEqual(sendCount, 1)
     }
 
+    func testAuthRestoreRejectsUnscopedLegacyEnvelope() async throws {
+        let store = PTTestAuthCredentialStore()
+        try await store.saveToken(PTAuthToken(accessToken: "legacy-token",
+                                              refreshToken: "legacy-refresh",
+                                              expiresAt: .distantFuture))
+        let service = PTAuthService(credentialStore: store,
+                                    remoteProvider: PTTestAuthRemoteProvider())
+
+        do {
+            _ = try await service.restore(userID: "account-a")
+            XCTFail("An unscoped legacy credential must not be assigned to an account")
+        } catch let error as PTAuthError {
+            XCTAssertEqual(error, .sessionChanged)
+        }
+    }
+
     func testTransferSnapshotPreservesPriorityAndState() {
         let request = PTTransferRequest(source: .download(URL(string: "https://example.invalid")!), priority: .high)
         let snapshot = PTTransferSnapshot(request: request, state: .paused)
@@ -281,6 +297,34 @@ final class PTApplicationInfrastructureTests: XCTestCase {
         XCTAssertEqual(flushed, 2)
         XCTAssertEqual(received, 2)
         try? FileManager.default.removeItem(at: url)
+    }
+
+    func testObservabilityPersistsPartialPerSinkAcknowledgements() async {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ptools-observability-partial-(UUID().uuidString).jsonl")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        let buffer = PTPersistentObservabilityBuffer(fileURL: url, maximumRecords: 10)
+        await buffer.append(.event(PTObservabilityEvent(name: "partial")))
+        let firstSink = PTTestObservabilityDeliverySink(identifier: "sink-a", shouldSucceed: true)
+        let secondSink = PTTestObservabilityDeliverySink(identifier: "sink-b", shouldSucceed: false)
+
+        let firstFlush = await buffer.flush(to: [firstSink, secondSink])
+        let firstCallCount = await firstSink.callCount()
+        let secondCallCount = await secondSink.callCount()
+        XCTAssertEqual(firstFlush, 0)
+        XCTAssertEqual(firstCallCount, 1)
+        XCTAssertEqual(secondCallCount, 1)
+
+        await secondSink.setShouldSucceed(true)
+        let secondFlush = await buffer.flush(to: [firstSink, secondSink])
+        let finalFirstCallCount = await firstSink.callCount()
+        let finalSecondCallCount = await secondSink.callCount()
+        let pending = await buffer.pending()
+        XCTAssertEqual(secondFlush, 1)
+        XCTAssertEqual(finalFirstCallCount, 1)
+        XCTAssertEqual(finalSecondCallCount, 2)
+        XCTAssertTrue(pending.isEmpty)
     }
 
     func testMapValueTypesRemainSendableContracts() {
@@ -431,6 +475,35 @@ private struct PTTestMigrationStep: PTDatabaseMigrationStep {
 private actor PTTestObservabilitySink: PTObservabilitySink {
     private(set) var records: [PTObservabilityRecord] = []
     func receive(_ record: PTObservabilityRecord) async { records.append(record) }
+}
+
+private actor PTTestObservabilityDeliverySink: PTObservabilityIdempotentSink,
+    PTObservabilityIdentifiedSink {
+    let identifier: String
+    private var shouldSucceed: Bool
+    private var calls = 0
+
+    init(identifier: String, shouldSucceed: Bool) {
+        self.identifier = identifier
+        self.shouldSucceed = shouldSucceed
+    }
+
+    func receive(_ record: PTObservabilityRecord) async {
+        calls += 1
+    }
+
+    func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
+        calls += 1
+        return shouldSucceed
+    }
+
+    func receiveResult(_ record: PTObservabilityRecord, idempotencyKey: String) async -> Bool {
+        calls += 1
+        return shouldSucceed
+    }
+
+    func setShouldSucceed(_ value: Bool) { shouldSucceed = value }
+    func callCount() -> Int { calls }
 }
 
 private actor PTTestAuthCredentialStore: PTAuthCredentialStore {

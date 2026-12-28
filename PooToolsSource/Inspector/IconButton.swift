@@ -10,7 +10,7 @@ import ptools
 #endif
 
 final class IconButton: BaseControl {
-    typealias Action = PTActionTask
+    typealias Action = PTInspectorActionTask
 
     enum Style {
         case rounded

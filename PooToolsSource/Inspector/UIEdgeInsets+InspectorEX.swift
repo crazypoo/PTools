@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension UIEdgeInsets {
     
@@ -24,15 +21,6 @@ public extension UIEdgeInsets {
     
     init(_ insets: CGFloat) {
         self.init(top: insets, left: insets, bottom: insets, right: insets)
-    }
-    
-    init(horizontal: CGFloat? = nil, vertical: CGFloat? = nil) {
-        self.init(
-            top: vertical ?? .zero,
-            left: horizontal ?? .zero,
-            bottom: vertical ?? .zero,
-            right: horizontal ?? .zero
-        )
     }
     
     init<T: RawRepresentable>(top: T? = nil, left: T? = nil, bottom: T? = nil, right: T? = nil) where T.RawValue == CGFloat {

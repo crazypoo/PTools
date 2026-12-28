@@ -98,6 +98,10 @@ modules:
   coverage: "runnable"
   canonical_module_id: null
   demos:
+    - "debug.inspector-uikit"
+    - "debug.inspector-swiftui"
+    - "debug.console-session"
+    - "debug.inspector-negative"
     - "duo.debug-overlay-guide"
 -
   module_id: "poo-tools-debugtracking-eyes"
@@ -897,6 +901,7 @@ modules:
     - "ui.sort-button"
     - "ui.swipe"
     - "ui.tabbar-insets"
+    - "ui.tabbar-presentation-gallery"
     - "ui.gradient-rendering"
     - "ui.collection-refresh-lab"
     - "ui.collection-layout-switch-lab"

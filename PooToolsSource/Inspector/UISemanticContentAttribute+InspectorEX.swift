@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UISemanticContentAttribute: @retroactive CaseIterable {
     public typealias AllCases = [UISemanticContentAttribute]

@@ -4,10 +4,6 @@
 //  Copyright © 2024 crazypoo. All rights reserved.
 //
 
-import MobileCoreServices
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import UIKit
 
 extension ElementInspectorCoordinator: @MainActor ElementInspectorFormPanelDelegate {
@@ -26,22 +22,19 @@ extension ElementInspectorCoordinator: @MainActor ElementInspectorFormPanelDeleg
     }
 
     func elementInspectorFormPanel(_ formPanelViewController: ElementInspectorFormPanelViewController, didTap colorPreviewControl: ColorPreviewControl) {
-        let colorPickerViewController = UIColorPickerViewController().then {
-            $0.delegate = colorPicker
+        let colorPickerViewController = UIColorPickerViewController()
+        colorPickerViewController.delegate = colorPicker
 
-            if let selectedColor = colorPreviewControl.selectedColor {
-                $0.selectedColor = selectedColor
-            }
+        if let selectedColor = colorPreviewControl.selectedColor {
+            colorPickerViewController.selectedColor = selectedColor
+        }
 
-            if let sheet = $0.sheetPresentationController {
-                Task { @MainActor in
-                    sheet.detents = [.medium(), .large()]
-                    sheet.selectedDetentIdentifier = .medium
-                    sheet.prefersGrabberVisible = true
-                    sheet.sourceView = colorPreviewControl
-                    sheet.preferredCornerRadius = Inspector.sharedInstance.appearance.elementInspector.horizontalMargins
-                }
-            }
+        if let sheet = colorPickerViewController.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.selectedDetentIdentifier = .medium
+            sheet.prefersGrabberVisible = true
+            sheet.sourceView = colorPreviewControl
+            sheet.preferredCornerRadius = Inspector.sharedInstance.appearance.elementInspector.horizontalMargins
         }
 
         formPanelViewController.present(colorPickerViewController, animated: true)
@@ -54,10 +47,9 @@ extension ElementInspectorCoordinator: @MainActor ElementInspectorFormPanelDeleg
             title: nil,
             message: nil,
             preferredStyle: .actionSheet
-        ).then {
-            $0.view.tintColor = $0.colorStyle.textColor
-            setPopoverModalPresentationStyle(for: $0, from: imagePreviewControl.accessoryControl)
-        }
+        )
+        alertController.view.tintColor = alertController.colorStyle.textColor
+        setPopoverModalPresentationStyle(for: alertController, from: imagePreviewControl.accessoryControl)
 
         alertController.addAction(
             UIAlertAction(
@@ -95,9 +87,8 @@ extension ElementInspectorCoordinator: @MainActor ElementInspectorFormPanelDeleg
                         .viewOptions(
                             .tintColor(Inspector.sharedInstance.configuration.colorStyle.textColor)
                         )
-                    ).then {
-                        self.setPopoverModalPresentationStyle(for: $0, from: imagePreviewControl.accessoryControl)
-                    }
+                    )
+                    self.setPopoverModalPresentationStyle(for: documentPicker, from: imagePreviewControl.accessoryControl)
 
                     formPanelViewController.present(documentPicker, animated: true)
                 }

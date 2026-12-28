@@ -90,8 +90,9 @@ public protocol PTAuthCredentialStore: Sendable {
 }
 
 public extension PTAuthCredentialStore {
-    // Legacy stores remain source-compatible.  Their records are explicitly
-    // unscoped and are bound to the caller-provided account during restore.
+    // Legacy stores remain source-compatible, but their records are explicitly
+    // unscoped. PTAuthService.restore rejects this envelope; callers must sign
+    // in again before a user-scoped envelope is written.
     func loadCredentialEnvelope() async throws -> PTAuthCredentialEnvelope? {
         guard let token = try await loadToken() else { return nil }
         return PTAuthCredentialEnvelope(token: token)

@@ -7,10 +7,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
-import MobileCoreServices
 import UniformTypeIdentifiers
 
 public typealias UTTTypeOptions = [UTTTypeOption]

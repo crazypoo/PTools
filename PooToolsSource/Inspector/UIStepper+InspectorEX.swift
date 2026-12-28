@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension UIStepper {
     
@@ -23,10 +20,19 @@ public extension UIStepper {
 public extension UIStepper {
     
     func applyOptions(_ options: Options) {
-        value        = options.value
-        minimumValue = options.minimumValue
-        maximumValue = options.maximumValue
-        stepValue    = options.stepValue
+        // UIStepper raises an Objective-C exception for an invalid range or
+        // non-positive step. Normalize the value object before touching UIKit.
+        let lower = options.minimumValue.isFinite ? options.minimumValue : 0
+        let candidateUpper = options.maximumValue.isFinite ? options.maximumValue : lower + 1
+        let upper = candidateUpper > lower ? candidateUpper : lower + 1
+        minimumValue = lower
+        maximumValue = upper
+        stepValue = options.stepValue.isFinite && options.stepValue > 0
+            ? options.stepValue
+            : 1
+        value = options.value.isFinite
+            ? min(upper, max(lower, options.value))
+            : lower
         isContinuous = options.isContinuous
         autorepeat   = options.autorepeat
         wraps        = options.wraps
@@ -110,10 +116,13 @@ public extension UIStepper {
             autorepeat: Bool = true,
             wraps: Bool = false
         ) {
-            self.value        = value
-            self.minimumValue = minimumValue
-            self.maximumValue = maximumValue
-            self.stepValue    = stepValue
+            let lower = minimumValue.isFinite ? minimumValue : 0
+            let candidateUpper = maximumValue.isFinite ? maximumValue : lower + 1
+            let upper = candidateUpper > lower ? candidateUpper : lower + 1
+            self.minimumValue = lower
+            self.maximumValue = upper
+            self.stepValue = stepValue.isFinite && stepValue > 0 ? stepValue : 1
+            self.value = value.isFinite ? min(upper, max(lower, value)) : lower
             self.isContinuous = isContinuous
             self.autorepeat   = autorepeat
             self.wraps        = wraps
@@ -137,10 +146,13 @@ public extension UIStepper {
             autorepeat: Bool = true,
             wraps: Bool = false
         ) {
-            self.value        = Double(value)
-            self.minimumValue = Double(minimumValue)
-            self.maximumValue = Double(maximumValue)
-            self.stepValue    = Double(stepValue)
+            let lower = Double(minimumValue)
+            let candidateUpper = Double(maximumValue)
+            let upper = candidateUpper > lower ? candidateUpper : lower + 1
+            self.minimumValue = lower
+            self.maximumValue = upper
+            self.stepValue = stepValue > 0 ? Double(stepValue) : 1
+            self.value = min(upper, max(lower, Double(value)))
             self.isContinuous = isContinuous
             self.autorepeat   = autorepeat
             self.wraps        = wraps

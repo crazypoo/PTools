@@ -3,9 +3,6 @@
 #if canImport(SwiftUI)
 import SwiftUI
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UIDevice {
     /// The notification we'll send when a shake gesture happens.
@@ -23,7 +20,7 @@ extension UIWindow {
 
 /// A view modifier that detects shaking and calls a function of our choosing.
 struct DeviceShakeViewModifier: ViewModifier {
-    let action: PTActionTask
+    let action: PTInspectorActionTask
 
     func body(content: Content) -> some View {
         content.onAppear()
@@ -35,7 +32,7 @@ struct DeviceShakeViewModifier: ViewModifier {
 
 public extension View {
     /// A View extension to make the modifier easier to use.
-    func onShake(perform action: @escaping PTActionTask) -> some View {
+    func onShake(perform action: @escaping PTInspectorActionTask) -> some View {
         modifier(DeviceShakeViewModifier(action: action))
     }
 }

@@ -2,7 +2,6 @@
 import Foundation
 #if SWIFT_PACKAGE
 import PToolsDebugNetworkCore
-import PooToolsDEBUG
 #endif
 
 public struct PTStudioPrivacyGate: Sendable {

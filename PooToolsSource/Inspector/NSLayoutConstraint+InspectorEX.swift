@@ -9,6 +9,7 @@
 import UIKit
 #if SWIFT_PACKAGE
 import ptools
+import PToolsDebugInspectorCore
 #endif
 
 extension NSLayoutConstraint.Attribute {
@@ -147,11 +148,41 @@ extension NSLayoutConstraint.Relation: CustomStringConvertible {
 
 extension NSLayoutConstraint {
     var safeIdentifier: String? {
-        if identifier != nil {
-            return identifier!
+        guard let identifier, !identifier.isEmpty else { return nil }
+        return identifier
+    }
+
+    @MainActor
+    var ptInspectorSnapshot: PTDebugInspectorConstraintSnapshot? {
+        let itemName: (AnyObject?) -> String? = { item in
+            guard let item else { return nil }
+            return String(describing: type(of: item))
         }
-        else {
-            return nil
+        let relation: PTDebugInspectorConstraintSnapshot.Relation = switch self.relation {
+        case .lessThanOrEqual: .lessThanOrEqual
+        case .equal: .equal
+        case .greaterThanOrEqual: .greaterThanOrEqual
+        @unknown default: .unknown
         }
+        let axis: PTDebugInspectorConstraintSnapshot.Axis = switch self.firstAttribute.axis {
+        case .horizontal: .horizontal
+        case .vertical: .vertical
+        case nil: .unknown
+        @unknown default: .unknown
+        }
+        return PTDebugInspectorConstraintSnapshot(
+            identifier: safeIdentifier,
+            firstItem: itemName(firstItem) ?? "Unknown",
+            secondItem: itemName(secondItem),
+            axis: axis,
+            relation: relation,
+            constant: Double(constant),
+            multiplier: Double(multiplier),
+            priority: Double(priority.rawValue),
+            isActive: isActive,
+            canEditConstant: true,
+            canEditPriority: true,
+            canEditIdentifier: true
+        )
     }
 }

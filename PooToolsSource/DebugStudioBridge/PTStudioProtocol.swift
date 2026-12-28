@@ -1,8 +1,5 @@
 // PTNetwork Studio wire contract. This target is opt-in and never installs a network hook.
 import Foundation
-#if SWIFT_PACKAGE
-import PooToolsDEBUG
-#endif
 
 public enum PTStudioSupport: String, Codable, Sendable {
     case supported, limited, notSupported

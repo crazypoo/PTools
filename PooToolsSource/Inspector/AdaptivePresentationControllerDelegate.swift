@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public final class AdaptivePresentationControllerDelegate: NSObject, UIAdaptivePresentationControllerDelegate, @MainActor Dismissable {
     public typealias ModalPresentationStyleProvider = (UIPresentationController, UITraitCollection) -> UIModalPresentationStyle
@@ -22,12 +19,12 @@ public final class AdaptivePresentationControllerDelegate: NSObject, UIAdaptiveP
 
     public let shouldDismissProvider: DismissDecisionProvider?
 
-    public let dismissAttemptHandler: PTActionTask?
+    public let dismissAttemptHandler: PTInspectorActionTask?
 
     public init(onDismiss dismissHandler: ((AdaptivePresentationControllerDelegate) -> Void)? = .none,
                 adaptivePresentationStyle adaptivePresentationStyleProvider: ModalPresentationStyleProvider? = .none,
                 shouldDismiss shouldDismissProvider: DismissDecisionProvider? = .none,
-                onDismissAttempt dismissAttemptHandler: PTActionTask? = .none) {
+                onDismissAttempt dismissAttemptHandler: PTInspectorActionTask? = .none) {
         self.dismissHandler = dismissHandler
         self.adaptivePresentationStyleProvider = adaptivePresentationStyleProvider
         self.shouldDismissProvider = shouldDismissProvider

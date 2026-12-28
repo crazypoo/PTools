@@ -7,10 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-import MobileCoreServices
 import UniformTypeIdentifiers
 
 public extension UIDocumentPickerViewController {
@@ -22,7 +18,7 @@ public extension UIDocumentPickerViewController {
             // English: Keep the legacy convenience API safe by falling back to any document type.
             // Español: Mantiene segura la API de conveniencia heredada usando cualquier tipo de documento como reserva.
             // 中文：旧便捷 API 缺少类型时回退到任意文档类型，避免运行时崩溃。
-            PTNSLogConsole("⚠️ [UIDocumentPicker] forOpening 未提供 documentTypes，已回退到 UTType.item。")
+            ptDocumentPickerFallback("⚠️ [UIDocumentPicker] forOpening 未提供 documentTypes，已回退到 UTType.item。")
         }
         
         let viewController: UIDocumentPickerViewController = {
@@ -38,7 +34,7 @@ public extension UIDocumentPickerViewController {
     static func forImporting(_ options: Option...) -> UIDocumentPickerViewController {
         let documentTypeOptions = options.documentTypeOptions ?? UTTTypeOptions([.item])
         if options.documentTypeOptions == nil {
-            PTNSLogConsole("⚠️ [UIDocumentPicker] forImporting 未提供 documentTypes，已回退到 UTType.item。")
+            ptDocumentPickerFallback("⚠️ [UIDocumentPicker] forImporting 未提供 documentTypes，已回退到 UTType.item。")
         }
         
         let viewController: UIDocumentPickerViewController = {
@@ -54,7 +50,7 @@ public extension UIDocumentPickerViewController {
     static func forExporting(_ options: Option...) -> UIDocumentPickerViewController {
         let urls = options.urls ?? []
         if options.urls == nil {
-            PTNSLogConsole("⚠️ [UIDocumentPicker] forExporting 未提供 urls，已创建空导出列表。")
+            ptDocumentPickerFallback("⚠️ [UIDocumentPicker] forExporting 未提供 urls，已创建空导出列表。")
         }
         
         let viewController: UIDocumentPickerViewController = {
@@ -70,7 +66,7 @@ public extension UIDocumentPickerViewController {
     static func forMoving(_ options: Option...) -> UIDocumentPickerViewController {
         let urls = options.urls ?? []
         if options.urls == nil {
-            PTNSLogConsole("⚠️ [UIDocumentPicker] forMoving 未提供 urls，已创建空移动列表。")
+            ptDocumentPickerFallback("⚠️ [UIDocumentPicker] forMoving 未提供 urls，已创建空移动列表。")
         }
         
         let viewController: UIDocumentPickerViewController = {
@@ -82,6 +78,10 @@ public extension UIDocumentPickerViewController {
         return viewController
     }
     
+}
+
+private func ptDocumentPickerFallback(_ message: String) {
+    PTInspectorLogger.warning(message)
 }
 
 private extension Collection where Element == UIDocumentPickerViewController.Option {

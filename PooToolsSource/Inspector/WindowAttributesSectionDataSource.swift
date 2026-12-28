@@ -68,7 +68,7 @@ extension DefaultElementAttributesLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { window.windowLevel.rawValue },
-                        range: { -Double.infinity...Double.infinity },
+                        range: { -1_000_000...1_000_000 },
                         stepValue: { 1 },
                         handler: nil
                     )

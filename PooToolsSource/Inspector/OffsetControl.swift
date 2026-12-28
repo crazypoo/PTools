@@ -43,9 +43,9 @@ final class OffsetControl: StepperPairControl<CGFloat> {
     convenience init(title: String?, offset: UIOffset) {
         self.init(
             firstValue: offset.horizontal,
-            firstRange: -Double.infinity...Double.infinity,
+            firstRange: -1_000_000...1_000_000,
             secondValue: offset.vertical,
-            secondRange: -Double.infinity...Double.infinity
+            secondRange: -1_000_000...1_000_000
         )
 
         self.title = title

@@ -314,7 +314,19 @@ public actor PTPersistentObservabilityBuffer {
     private func performFlush(to sinks: [any PTObservabilitySink]) async -> Int {
         guard !sinks.isEmpty, let snapshot = try? currentRecords(), !snapshot.isEmpty else { return 0 }
         let batch = Array(snapshot.prefix(maximumRecords))
-        let sinkIDs = sinks.map(sinkIdentifier)
+        // Identified sinks own their durable identity. Legacy sinks do not,
+        // so include their position in this flush to keep two instances of
+        // the same concrete type independent instead of sharing one ack bit.
+        var usedSinkIDs = Set<String>()
+        let sinkIDs = sinks.enumerated().map { index, sink -> String in
+            let base = sinkIdentifier(sink, index: index)
+            guard usedSinkIDs.insert(base).inserted else {
+                let disambiguated = "\(base)#\(index)"
+                usedSinkIDs.insert(disambiguated)
+                return disambiguated
+            }
+            return base
+        }
         var acknowledgements = Dictionary(uniqueKeysWithValues: batch.map {
             ($0.id, $0.acknowledgedSinkIDs)
         })
@@ -346,11 +358,11 @@ public actor PTPersistentObservabilityBuffer {
         return acknowledge(completedIDs) ? completedIDs.count : 0
     }
 
-    private func sinkIdentifier(_ sink: any PTObservabilitySink) -> String {
+    private func sinkIdentifier(_ sink: any PTObservabilitySink, index: Int) -> String {
         if let identified = sink as? any PTObservabilityIdentifiedSink {
             return identified.identifier
         }
-        return String(reflecting: type(of: sink))
+        return "legacy:\(String(reflecting: type(of: sink))):\(index)"
     }
 
     private func acknowledge(recordID: UUID, sinkID: String) -> Bool {

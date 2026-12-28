@@ -151,7 +151,13 @@ def canonical_input_paths() -> list[Path]:
     dependent on filesystem order.
     """
 
-    selected = sorted({path for path in _candidate_paths() if _is_canonical_path(path)})
+    # A pre-commit rename appears as a cached old path plus an untracked new
+    # path.  The source digest describes the live checkout, so deleted cached
+    # paths are intentionally omitted instead of making a valid rename
+    # impossible to attest.  The porcelain status remains in the report and
+    # the clean post-commit gate still binds the exact tree.
+    selected = sorted({path for path in _candidate_paths()
+                       if _is_canonical_path(path) and (ROOT / path).exists()})
     folded: dict[str, str] = {}
     for path in selected:
         key = path.casefold()

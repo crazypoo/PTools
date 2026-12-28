@@ -586,8 +586,11 @@ public actor PTStorage {
                                       for: namespace.scopedKey(Self.schemaVersionKey))
                 changedKeys.insert(Self.schemaVersionKey)
             } catch {
+                let originals = undo.snapshot()
+                let rollbackKeys = Set(changedKeys.snapshot())
+                    .union(originals.map { $0.0 })
                 var rollbackErrors: [String] = []
-                for (key, original) in undo.snapshot() {
+                for (key, original) in originals {
                     do {
                         if let original {
                             try await backend.set(original, for: namespace.scopedKey(key))
@@ -596,6 +599,15 @@ public actor PTStorage {
                         }
                     } catch {
                         rollbackErrors.append("\(key): \(error)")
+                    }
+                }
+                // Rollback is itself a visible state transition. Refresh the
+                // actor's retained snapshots and notify observers so a failed
+                // migration cannot leave an in-memory value ahead of storage.
+                for key in rollbackKeys {
+                    keyRevisions[key, default: 0] &+= 1
+                    if let value = try? await backend.data(for: namespace.scopedKey(key)) {
+                        notify(key: key, value: value)
                     }
                 }
                 let suffix = rollbackErrors.isEmpty ? "" : "; rollback=\(rollbackErrors.joined(separator: ", "))"

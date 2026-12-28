@@ -78,16 +78,12 @@
 		B5240000000000000000000A /* SFSymbolCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = B5240000000000000000001A /* SFSymbolCatalog.json */; };
 		B56700010000000000000001 /* PTLayoutLabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56700020000000000000001 /* PTLayoutLabViewController.swift */; };
 		CCDD3CC9217EC3540021BC19 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CCDD3CC8217EC3530021BC19 /* libz.tbd */; };
-		CCDD3CCB217EC3640021BC19 /* SSZipArchive.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCDD3CCA217EC3640021BC19 /* SSZipArchive.framework */; };
 		CCE7811B20BD88D2004E6ADB /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CCE7811A20BD88D2004E6ADB /* CoreImage.framework */; };
-		FB85C4FF3EAE3AA10627870D /* Pods_PooTools_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D498D596736B3F20C830C0 /* Pods_PooTools_Example.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		03D498D596736B3F20C830C0 /* Pods_PooTools_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PooTools_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		08EABFC776EE2CC04724EF1A /* PTOverlayAnimation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PTOverlayAnimation.swift; sourceTree = "<group>"; };
 		0A0810F8057DC62FF41AC4F0 /* PTBannerHandle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PTBannerHandle.swift; sourceTree = "<group>"; };
-		0B64C3EE917B535D6E42750F /* Pods-PooTools_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PooTools_Example.debug.xcconfig"; path = "Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		0F54A944E8054CB5F813D545 /* PTBannerPresenter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PTBannerPresenter.swift; sourceTree = "<group>"; };
 		10F3C2B183334E31ABE12A02 /* Network+Download.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Network+Download.swift"; sourceTree = "<group>"; };
 		130CD11039241C180C35F1B5 /* PTOverlayCore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PTOverlayCore.swift; sourceTree = "<group>"; };
@@ -263,7 +259,6 @@
 		553BFE6F2EC705B000D6DCB6 /* PTWebViewPrintPageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTWebViewPrintPageRenderer.swift; sourceTree = "<group>"; };
 		553BFE712EC7060E00D6DCB6 /* WKWebView+PTSnapShot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WKWebView+PTSnapShot.swift"; sourceTree = "<group>"; };
 		553C4DB82DAB819400D3AA8C /* Decimal+PTEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Decimal+PTEX.swift"; sourceTree = "<group>"; };
-		553E36482AC3385E00F7C418 /* WoodPeckeriOS.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = WoodPeckeriOS.xcframework; path = Pods/WoodPeckeriOS/WoodPeckeriOS.xcframework; sourceTree = "<group>"; };
 		553ED6722FC8358C002DD70A /* PTLaunchProfiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTLaunchProfiler.swift; sourceTree = "<group>"; };
 		553ED6742FC92D5B002DD70A /* UIImage+PTFaceAware.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+PTFaceAware.swift"; sourceTree = "<group>"; };
 		5540F6C92F972F8C001A7196 /* PTAlertTipsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTAlertTipsViewController.swift; sourceTree = "<group>"; };
@@ -565,7 +560,7 @@
 		55B6D7C52C1D64BF00033309 /* PTAlertManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTAlertManager.swift; sourceTree = "<group>"; };
 		55B6D7C72C1D88D600033309 /* PTCustomerAlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTCustomerAlertController.swift; sourceTree = "<group>"; };
 		55B6D7CB2C1DB47300033309 /* PTActionSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTActionSheetController.swift; sourceTree = "<group>"; };
-		55B721483056E7C0001E9020 /* PTInstruments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTInstruments.swift; sourceTree = "<group>"; };
+		55B721483056E7C0001E9020 /* PTInstruments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../PToolsDebugRuntime/PTInstruments.swift"; sourceTree = "<group>"; };
 		55B721493056E7C0001E9020 /* PTInstrumentsUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTInstrumentsUI.swift; sourceTree = "<group>"; };
 		55B8FD922CBC9163006D82AD /* ElementLibrary.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ElementLibrary.xcassets; sourceTree = "<group>"; };
 		55B8FD932CBC9163006D82AD /* Symbols.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Symbols.xcassets; sourceTree = "<group>"; };
@@ -581,7 +576,6 @@
 		55BA8E422D29A7D70065FBD0 /* AdaptiveModalPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveModalPresenter.swift; sourceTree = "<group>"; };
 		55BA8E432D29A7D70065FBD0 /* AdaptivePresentationControllerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePresentationControllerDelegate.swift; sourceTree = "<group>"; };
 		55BA8E442D29A7D70065FBD0 /* Animation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Animation.swift; sourceTree = "<group>"; };
-		55BA8E452D29A7D70065FBD0 /* AnyHashable+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AnyHashable+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E462D29A7D70065FBD0 /* ApplicationAttributesSectionDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationAttributesSectionDataSource.swift; sourceTree = "<group>"; };
 		55BA8E472D29A7D70065FBD0 /* ApplicationShortcutItemSectionDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationShortcutItemSectionDataSource.swift; sourceTree = "<group>"; };
 		55BA8E482D29A7D70065FBD0 /* Array+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+InspectorEX.swift"; sourceTree = "<group>"; };
@@ -597,7 +591,6 @@
 		55BA8E522D29A7D70065FBD0 /* CACornerMask+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CACornerMask+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E532D29A7D70065FBD0 /* CALayer+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CALayer+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E542D29A7D70065FBD0 /* CellViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellViewModel.swift; sourceTree = "<group>"; };
-		55BA8E552D29A7D70065FBD0 /* CGRect+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CGRect+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E562D29A7D70065FBD0 /* CGSize+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CGSize+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E572D29A7D70065FBD0 /* CharacterSet+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CharacterSet+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8E582D29A7D70065FBD0 /* ColorPickerPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerPresenter.swift; sourceTree = "<group>"; };
@@ -756,7 +749,6 @@
 		55BA8EF12D29A7D70065FBD0 /* NumberFormatter+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NumberFormatter+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8EF22D29A7D70065FBD0 /* OffsetControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OffsetControl.swift; sourceTree = "<group>"; };
 		55BA8EF32D29A7D70065FBD0 /* OperationQueueManagerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationQueueManagerProtocol.swift; sourceTree = "<group>"; };
-		55BA8EF42D29A7D70065FBD0 /* Optional+InspectorEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optional+InspectorEX.swift"; sourceTree = "<group>"; };
 		55BA8EF52D29A7D70065FBD0 /* OptionListControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionListControl.swift; sourceTree = "<group>"; };
 		55BA8EF62D29A7D70065FBD0 /* PointControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointControl.swift; sourceTree = "<group>"; };
 		55BA8EF72D29A7D70065FBD0 /* PreviewIdentitySectionDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewIdentitySectionDataSource.swift; sourceTree = "<group>"; };
@@ -1101,7 +1093,6 @@
 		9AE446A82859B053007DC2B5 /* PTDrakModeOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTDrakModeOption.swift; sourceTree = "<group>"; };
 		9AE446AA2859B1FE007DC2B5 /* PTThemeProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTThemeProvider.swift; sourceTree = "<group>"; };
 		9AE446AC2859B5DD007DC2B5 /* DateFormatter+PTEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateFormatter+PTEX.swift"; sourceTree = "<group>"; };
-		9F153667E2C256A39438DB9D /* Pods-PooTools_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PooTools_Example.release.xcconfig"; path = "Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example.release.xcconfig"; sourceTree = "<group>"; };
 		A36F20261030000000000001 /* PTNavigationBarManagerSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTNavigationBarManagerSupport.swift; sourceTree = "<group>"; };
 		A36F20261030000000000002 /* PTNavigationBarManager+Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PTNavigationBarManager+Components.swift"; sourceTree = "<group>"; };
 		A38F20261030000000000001 /* PTConsoleWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../PToolsDebugConsoleUI/PTConsoleWindow.swift; sourceTree = "<group>"; };
@@ -1161,7 +1152,6 @@
 		CC658D0820AC3F7C00949DF6 /* UIViewController_Swizzled.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = UIViewController_Swizzled.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC658D0A20AC3F7C00949DF6 /* YCXMenu.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = YCXMenu.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCDD3CC8217EC3530021BC19 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
-		CCDD3CCA217EC3640021BC19 /* SSZipArchive.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = SSZipArchive.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCDD3CCC217EC3640021BC19 /* TextFieldEffects.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TextFieldEffects.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCE7811A20BD88D2004E6ADB /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
 		CDF14F2C118515F911819F8F /* PTHTTPServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PTHTTPServer.swift; sourceTree = "<group>"; };
@@ -1181,14 +1171,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CCDD3CCB217EC3640021BC19 /* SSZipArchive.framework in Frameworks */,
 				CCDD3CC9217EC3540021BC19 /* libz.tbd in Frameworks */,
 				CCE7811B20BD88D2004E6ADB /* CoreImage.framework in Frameworks */,
 				6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */,
 				6003F592195388D20070C39A /* UIKit.framework in Frameworks */,
 				55F3A9D02E3B140F001A0571 /* HealthKit.framework in Frameworks */,
 				6003F58E195388D20070C39A /* Foundation.framework in Frameworks */,
-				FB85C4FF3EAE3AA10627870D /* Pods_PooTools_Example.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2369,7 +2357,6 @@
 				55BA8E422D29A7D70065FBD0 /* AdaptiveModalPresenter.swift */,
 				55BA8E432D29A7D70065FBD0 /* AdaptivePresentationControllerDelegate.swift */,
 				55BA8E442D29A7D70065FBD0 /* Animation.swift */,
-				55BA8E452D29A7D70065FBD0 /* AnyHashable+InspectorEX.swift */,
 				55BA8E462D29A7D70065FBD0 /* ApplicationAttributesSectionDataSource.swift */,
 				55BA8E472D29A7D70065FBD0 /* ApplicationShortcutItemSectionDataSource.swift */,
 				55BA8E482D29A7D70065FBD0 /* Array+InspectorEX.swift */,
@@ -2385,7 +2372,6 @@
 				55BA8E522D29A7D70065FBD0 /* CACornerMask+InspectorEX.swift */,
 				55BA8E532D29A7D70065FBD0 /* CALayer+InspectorEX.swift */,
 				55BA8E542D29A7D70065FBD0 /* CellViewModel.swift */,
-				55BA8E552D29A7D70065FBD0 /* CGRect+InspectorEX.swift */,
 				55BA8E562D29A7D70065FBD0 /* CGSize+InspectorEX.swift */,
 				55BA8E572D29A7D70065FBD0 /* CharacterSet+InspectorEX.swift */,
 				55BA8E582D29A7D70065FBD0 /* ColorPickerPresenter.swift */,
@@ -2544,7 +2530,6 @@
 				55BA8EF12D29A7D70065FBD0 /* NumberFormatter+InspectorEX.swift */,
 				55BA8EF22D29A7D70065FBD0 /* OffsetControl.swift */,
 				55BA8EF32D29A7D70065FBD0 /* OperationQueueManagerProtocol.swift */,
-				55BA8EF42D29A7D70065FBD0 /* Optional+InspectorEX.swift */,
 				55BA8EF52D29A7D70065FBD0 /* OptionListControl.swift */,
 				55BA8EF62D29A7D70065FBD0 /* PointControl.swift */,
 				55BA8EF72D29A7D70065FBD0 /* PreviewIdentitySectionDataSource.swift */,
@@ -3222,7 +3207,6 @@
 				6003F593195388D20070C39A /* Example for PooTools */,
 				6003F58C195388D20070C39A /* Frameworks */,
 				6003F58B195388D20070C39A /* Products */,
-				9834262E3CE455B5AF38BBCB /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -3238,10 +3222,8 @@
 			isa = PBXGroup;
 			children = (
 				55F3A9CF2E3B140F001A0571 /* HealthKit.framework */,
-				553E36482AC3385E00F7C418 /* WoodPeckeriOS.xcframework */,
 				23898D872543FAEB004DDE1A /* Photos.framework */,
 				23898D852543FAD7004DDE1A /* AssetsLibrary.framework */,
-				CCDD3CCA217EC3640021BC19 /* SSZipArchive.framework */,
 				CCDD3CCC217EC3640021BC19 /* TextFieldEffects.framework */,
 				CCDD3CC8217EC3530021BC19 /* libz.tbd */,
 				C8AFD6EF2155E96400F2FA10 /* MJExtension.framework */,
@@ -3272,7 +3254,6 @@
 				6003F58F195388D20070C39A /* CoreGraphics.framework */,
 				6003F591195388D20070C39A /* UIKit.framework */,
 				6003F5AF195388D20070C39A /* XCTest.framework */,
-				03D498D596736B3F20C830C0 /* Pods_PooTools_Example.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -3358,15 +3339,6 @@
 				0F54A944E8054CB5F813D545 /* PTBannerPresenter.swift */,
 			);
 			path = Banner;
-			sourceTree = "<group>";
-		};
-		9834262E3CE455B5AF38BBCB /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				0B64C3EE917B535D6E42750F /* Pods-PooTools_Example.debug.xcconfig */,
-				9F153667E2C256A39438DB9D /* Pods-PooTools_Example.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		9AE4468D2858680A007DC2B5 /* Log */ = {
@@ -3467,12 +3439,10 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6003F5BF195388D20070C39A /* Build configuration list for PBXNativeTarget "PooTools_Example" */;
 			buildPhases = (
-				187C322CA38E22DF7B01A4F1 /* [CP] Check Pods Manifest.lock */,
 				6003F586195388D20070C39A /* Sources */,
 				6003F587195388D20070C39A /* Frameworks */,
 				6003F588195388D20070C39A /* Resources */,
 				559C1C91293AE247002874BA /* Run Script */,
-				77DEF0E5330AE8F10D521FD7 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -3513,6 +3483,7 @@
 				3B6784C46335AA331D1A7ADC /* PToolsDebugNetworkCore */,
 				5988E2DD6A46C8F0A5667133 /* PToolsDebugStudioBridge */,
 				59F67D60F163D3BDB865E0B3 /* PToolsFontCatalogCore */,
+				59F67D61F163D3BDB865E0B3 /* PToolsInspectorFontRuntime */,
 				7C76400D763A1AF23017459F /* PToolsHTTPFilePortal */,
 				E482D68DE4F859BEE5B6D46D /* PToolsHTTPServer */,
 				4811EE83CC901C6884692242 /* PToolsMap */,
@@ -3676,28 +3647,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		187C322CA38E22DF7B01A4F1 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-PooTools_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 		559C1C91293AE247002874BA /* Run Script */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 8;
@@ -3716,23 +3665,6 @@
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
 			shellScript = "\n";
-		};
-		77DEF0E5330AE8F10D521FD7 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PooTools_Example/Pods-PooTools_Example-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -3918,7 +3850,6 @@
 		};
 		6003F5C0195388D20070C39A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0B64C3EE917B535D6E42750F /* Pods-PooTools_Example.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -3953,7 +3884,6 @@
 					"-all_load",
 					"-ObjC",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hxm.free.--PRODUCT-NAME-rfc1034identifier-";
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = "com.hxm.free.PooTools-Example";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -3974,7 +3904,6 @@
 		};
 		6003F5C1195388D20070C39A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F153667E2C256A39438DB9D /* Pods-PooTools_Example.release.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -4006,7 +3935,7 @@
 					"-all_load",
 					"-ObjC",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hxm.free.PooTools-Example";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = YES;
@@ -4090,7 +4019,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		D10000000000000000000001 /* PooToolsSecurity */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsSecurity;
 		};
 		D20000000000000000000001 /* Alamofire */ = {
@@ -4115,477 +4044,482 @@
 		};
 		D30000000000000000000001 /* PTMediaPermission */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PTMediaPermission;
 		};
 		D30000000000000000000002 /* PTSpeechPermission */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PTSpeechPermission;
 		};
 		D30000000000000000000003 /* PooToolsOSSKitSpeech */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsOSSKitSpeech;
 		};
 		D40000000000000000000001 /* PooToolsHeartRate */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsHeartRate;
 		};
 		D40000000000000000000002 /* PooToolsCircle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCircle;
 		};
 		D40000000000000000000003 /* PooToolsChinesePinyin */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsChinesePinyin;
 		};
 		00CFAFCDF7D3E0E7E7742CDD /* PToolsDatabaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDatabaseCore;
 		};
 		08492EC0386F5D759B10C362 /* PToolsRealtimeCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsRealtimeCore;
 		};
 		0981CD6695191960F5861CFA /* PooToolsDEBUG */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsDEBUG;
 		};
 		0BE6BC7048A7EFEB4F628072 /* PToolsNetworkModelCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsNetworkModelCore;
 		};
 		1C0C7B4AFFDC68A3780D8D3C /* PooToolsTelephony */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsTelephony;
 		};
 		1C67C9C99F98EC9DB874C30B /* PooToolsVision */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsVision;
 		};
 		1CEBF0BC6B4FADE5F696B628 /* PooToolsPagingControl */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsPagingControl;
 		};
 		1E5062E6B04E514581DBCB2F /* PToolsContentState */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsContentState;
 		};
 		2A2516C5EBF3E6D2DA22BD79 /* PooToolsLoading */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsLoading;
 		};
 		2CC3CFF3F7B3E181E2C0276A /* PooToolsWhatsNewsKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsWhatsNewsKit;
 		};
 		300624B3FF3B225D456FF30C /* PooToolsCheckDirtyWord */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCheckDirtyWord;
 		};
 		35A739BCDD489DD8CB2A48E4 /* PooToolsBioID */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsBioID;
 		};
 		36BDF89C229FEDD3202A2959 /* PooToolsHandSign */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsHandSign;
 		};
 		38C9523DE5B7F6305391300D /* PooToolsSplitView */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsSplitView;
 		};
 		3B6784C46335AA331D1A7ADC /* PToolsDebugNetworkCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDebugNetworkCore;
 		};
 		3C3A31831D44678DA09D146F /* PooToolsNetworkSpeedTest */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsNetworkSpeedTest;
 		};
 		3DCA15621EB2011B2F929CD6 /* PooToolsMediaViewer */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsMediaViewer;
 		};
 		4083E3565A7BB7D7D5B3D682 /* PooToolsProgressBar */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsProgressBar;
 		};
 		40F71E418F6479F4FFAD2AC9 /* PooToolsInput */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsInput;
 		};
 		469B72F7EA81EB39971802F0 /* PToolsDate */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDate;
 		};
 		479FC7BA550BF12DE3B0F129 /* PooToolsCheckUpdate */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCheckUpdate;
 		};
 		47E592AF981A961576D75CA8 /* PooToolsStepper */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsStepper;
 		};
 		4811EE83CC901C6884692242 /* PToolsMap */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsMap;
 		};
 		48839FFA45B0FA1797281759 /* PooToolsPhotoPicker */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsPhotoPicker;
 		};
 		4970D0C08043CFBCC02BFDEA /* PToolsSync */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsSync;
 		};
 		4DF9AF29126BDC52874CFFD0 /* PooToolsVideoEditor */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsVideoEditor;
 		};
 		50301865333A168DF8C1AE34 /* PooToolsPing */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsPing;
 		};
 		51E8A8746A28433290BDF4F0 /* PToolsSymbols */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsSymbols;
 		};
 		55281821D49A39D0A6B21E6F /* PooToolsSearchBar */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsSearchBar;
 		};
 		5988E2DD6A46C8F0A5667133 /* PToolsDebugStudioBridge */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDebugStudioBridge;
 		};
 		59F67D60F163D3BDB865E0B3 /* PToolsFontCatalogCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsFontCatalogCore;
+		};
+		59F67D61F163D3BDB865E0B3 /* PToolsInspectorFontRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
+			productName = PToolsInspectorFontRuntime;
 		};
 		62FA9ECE1C1E19AB63CE1D87 /* PooToolsBanner */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsBanner;
 		};
 		6337E79511BA7DCF8D5482E6 /* PooToolsScrollBanner */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsScrollBanner;
 		};
 		6384EDEEB56E95AA403AE05A /* PToolsAuth */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAuth;
 		};
 		69391018B7F685F7CF99C5EA /* PToolsAccessibility */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAccessibility;
 		};
 		6A241DDB3345A9C20F3037CA /* PToolsTransferCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsTransferCore;
 		};
 		6EC266F62DD5E9B89B7E9EAC /* PToolsUIFoundation */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsUIFoundation;
 		};
 		730A69DE0CB95679091545C5 /* PToolsWeb */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsWeb;
 		};
 		747C5B3AB966F77B88E61768 /* ptools */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = ptools;
 		};
 		76FD0C99D14CAB5EF112945D /* PooToolsSlider */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsSlider;
 		};
 		7A3D1AB427E4001FE3436040 /* PToolsObservability */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsObservability;
 		};
 		7A5CB703E3ED9ECC43AE58BF /* PToolsConstraintLayout */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsConstraintLayout;
 		};
 		7C76400D763A1AF23017459F /* PToolsHTTPFilePortal */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsHTTPFilePortal;
 		};
 		7DD0675F5731D3A0F8D5C1CA /* PooToolsCheckBox */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCheckBox;
 		};
 		829D19CA32EDB0274A850A59 /* PToolsAcknowledgements */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAcknowledgements;
 		};
 		84795A3E4B7A259260898E67 /* PToolsWebCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsWebCore;
 		};
 		87DB6258D7617B79948D234D /* PToolsRouteCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsRouteCore;
 		};
 		8C12A02C2885D6D394FBBF56 /* PooToolsCodeView */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCodeView;
 		};
 		8C5EA6046DD00CE68FFAD0FC /* PToolsDebugInspectorLegacyUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDebugInspectorLegacyUI;
 		};
 		8CB553D3EB903ACE83EE86A4 /* PToolsMapCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsMapCore;
 		};
 		8FCB9233E10F4742D801CD9F /* PToolsSyncCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsSyncCore;
 		};
 		91DFAD673BF0071F9EDF0B0D /* PooToolsScanQRCode */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsScanQRCode;
 		};
 		9495B5EEFB3E9DF60BD7DEDE /* PToolsConfiguration */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsConfiguration;
 		};
 		9659F6A2A3F978594D992849 /* PooToolsPageControl */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsPageControl;
 		};
 		966C4EDBB7E24D43ACCFFDAF /* PToolsObservabilityCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsObservabilityCore;
 		};
 		9701EF15282E53790767A7EB /* PToolsDatabase */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDatabase;
 		};
 		9B2B7D783E06BF23C29C9A33 /* PToolsFeedback */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsFeedback;
 		};
 		9BFE8F8999A8A5C7EB2C662E /* PooToolsKeyChain */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsKeyChain;
 		};
 		9D582DA360B216A6F0210AAC /* PooToolsFilterCamera */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsFilterCamera;
 		};
 		9E14BFFCDC8925A14DCE3FFE /* PToolsPermissionCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsPermissionCore;
 		};
 		A060E0D42BCDD68F926E8B0F /* PooToolsSegmented */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsSegmented;
 		};
 		A240BBE86B0AA572477E7580 /* PToolsDeepLink */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDeepLink;
 		};
 		A303F365513E187B8E61D8BC /* PooToolsMessageKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsMessageKit;
 		};
 		A5B4EE2A41C4B48BC80EF361 /* PToolsForm */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsForm;
 		};
 		A72E33D7FE3E7407779C4922 /* PToolsModelCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsModelCore;
 		};
 		AFE248EFE4161019E43EA818 /* PToolsDevice */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsDevice;
 		};
 		B5B406BAD3F28A98B398D8A1 /* PToolsStoreKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsStoreKit;
 		};
 		B625D1A55FF450AA823F4A6C /* PToolsSimulationCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsSimulationCore;
 		};
 		B90000000000000000000001 /* PooToolsRouter */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsRouter;
 		};
 		B90000000000000000000002 /* PooToolsiOS17Tips */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsiOS17Tips;
 		};
 		B90000000000000000000003 /* PooToolsGuide */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsGuide;
 		};
 		B90000000000000000000004 /* PooToolsNetwork */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsNetwork;
 		};
 		B923D42815BEF3127B5DA914 /* PooToolsHud */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsHud;
 		};
 		BF38A50BF5999F11C63ED020 /* PooToolsCountry */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCountry;
 		};
 		C070C3A1873A566F950A3EA6 /* PToolsStorageCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsStorageCore;
 		};
 		C749628E62B3AF6E394D4FF6 /* PooToolsHarbethKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsHarbethKit;
 		};
 		C90F9530ABB22619808F2B21 /* PToolsConnectivity */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsConnectivity;
 		};
 		CDA21ACACC1DEFDDE8E9FCB3 /* PToolsAcknowledgementsCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAcknowledgementsCore;
 		};
 		CFC86269ACDC4A288AC2740F /* PooToolsCustomerLabel */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCustomerLabel;
 		};
 		D0DB2D74250A43B064464A72 /* PooToolsLaunchTimeProfiler */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsLaunchTimeProfiler;
 		};
 		D2CBC8D021B6B616901017A4 /* PooToolsRateView */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsRateView;
 		};
 		DCE5B1C2D2238B6C6332E9D8 /* PToolsAppIntegrity */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAppIntegrity;
 		};
 		DD7937A58B01174001AC1F49 /* PooToolsLivePhoto */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsLivePhoto;
 		};
 		DEF9A28232456C6F743BEF44 /* PooToolsShare */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsShare;
 		};
 		E28CC3D739DF185C0D475ED6 /* PooToolsPicker */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsPicker;
 		};
 		E482D68DE4F859BEE5B6D46D /* PToolsHTTPServer */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsHTTPServer;
 		};
 		EE7CB468A5CF2E28CE1836A6 /* PToolsAuthCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsAuthCore;
 		};
 		F7E782007B9B149C2CED014B /* PToolsLogging */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsLogging;
 		};
 		FFC128A9451F0C9F2A335887 /* PooToolsImageEditor */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "." */;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsImageEditor;
 		};
 /* End XCSwiftPackageProductDependency section */

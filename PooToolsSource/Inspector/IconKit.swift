@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 @MainActor
@@ -17,7 +17,7 @@ class IconKit: NSObject {
 
     class func drawBorderStyleRoundedRect(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 20, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -54,7 +54,7 @@ class IconKit: NSObject {
 
     class func drawBorderStyleBezel(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 20, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -112,7 +112,7 @@ class IconKit: NSObject {
 
     class func drawBorderStyleLine(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 20, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -145,7 +145,7 @@ class IconKit: NSObject {
 
     class func drawBorderStyleNone(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 20, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -287,7 +287,7 @@ class IconKit: NSObject {
 
     class func drawTextAlignmentNatural(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -327,7 +327,7 @@ class IconKit: NSObject {
 
     class func drawTextAlignmentJustified(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -373,7 +373,7 @@ class IconKit: NSObject {
 
     class func drawTextAlignmentRight(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -419,7 +419,7 @@ class IconKit: NSObject {
 
     class func drawTextAlignmentCenter(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -465,7 +465,7 @@ class IconKit: NSObject {
 
     class func drawAppearanceDark(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -553,7 +553,7 @@ class IconKit: NSObject {
 
     class func drawAppearanceMedium(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -633,7 +633,7 @@ class IconKit: NSObject {
 
     class func drawSliderHorizontal(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -714,7 +714,7 @@ class IconKit: NSObject {
 
     class func drawSetSquareFill(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -758,7 +758,7 @@ class IconKit: NSObject {
 
     class func drawAppearanceLight(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -832,7 +832,7 @@ class IconKit: NSObject {
 
     class func drawTextAlignmentLeft(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -878,7 +878,7 @@ class IconKit: NSObject {
 
     class func drawColorGrid(color: UIColor = .init(white: 0, alpha: 0.5), frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 32, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -963,7 +963,7 @@ class IconKit: NSObject {
 
     class func drawVerticalAlignmentTop(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 15, height: 11), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -999,7 +999,7 @@ class IconKit: NSObject {
 
     class func drawVerticalAlignmentCenter(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 15, height: 11), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1045,7 +1045,7 @@ class IconKit: NSObject {
 
     class func drawVerticalAlignmentBottom(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 15, height: 11), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1081,7 +1081,7 @@ class IconKit: NSObject {
 
     class func drawVerticalAlignmentFill(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 11), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1128,7 +1128,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentFill(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 11), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1176,7 +1176,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentRight(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 15), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1212,7 +1212,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentTrailing(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 15), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1258,7 +1258,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentCenter(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 15), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1304,7 +1304,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentLeft(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 15), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1340,7 +1340,7 @@ class IconKit: NSObject {
 
     class func drawHorizontalAlignmentLeading(frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 11, height: 15), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1384,7 +1384,7 @@ class IconKit: NSObject {
 
     class func drawWifiExlusionMark(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1451,7 +1451,7 @@ class IconKit: NSObject {
 
     class func drawEyeSlashFill(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1512,7 +1512,7 @@ class IconKit: NSObject {
 
     class func drawListBulletIndent(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1677,7 +1677,7 @@ class IconKit: NSObject {
 
     class func drawInfoCircleFill(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 24, height: 24), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1749,7 +1749,7 @@ class IconKit: NSObject {
 
     class func drawSizeArrowHorizontal(color: UIColor = .black, gapWidth: CGFloat = 0, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 9, height: 7)) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Line 1
         let line1 = UIBezierPath()
@@ -1806,7 +1806,7 @@ class IconKit: NSObject {
 
     class func drawSizeArrowVertical(color: UIColor = .black, gapHeight: CGFloat = 0, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 7, height: 9)) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Line 1
         let line1 = UIBezierPath()
@@ -1863,7 +1863,7 @@ class IconKit: NSObject {
 
     class func drawChevronUpDown(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1922,7 +1922,7 @@ class IconKit: NSObject {
 
     class func drawChevronDown(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         /// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         /// Resize to Target Frame
         context.saveGState()
@@ -1957,7 +1957,7 @@ class IconKit: NSObject {
 
     class func drawSearch(color: UIColor = .black, frame targetFrame: CGRect = CGRect(x: 0, y: 0, width: 16, height: 16), resizing: ResizingBehavior = .aspectFit) {
         //// General Declarations
-        let context = UIGraphicsGetCurrentContext()!
+        guard let context = UIGraphicsGetCurrentContext() else { return }
 
         //// Resize to Target Frame
         context.saveGState()
@@ -2003,7 +2003,11 @@ class IconKit: NSObject {
         }
         let format = UIGraphicsImageRendererFormat()
         format.opaque = false
-        format.scale = max(PTSceneContext.activeWindow()?.screen.scale ?? UIScreen.main.scale, 1)
+#if SWIFT_PACKAGE
+        format.scale = max(PTUIKitSceneResolver.activeWindow()?.screen.scale ?? UIScreen.main.scale, 1)
+#else
+        format.scale = max(UIScreen.main.scale, 1)
+#endif
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in
             draw()
         }

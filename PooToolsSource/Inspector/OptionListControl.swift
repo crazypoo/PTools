@@ -6,7 +6,7 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
+#if canImport(ptools)
 import ptools
 #endif
 
@@ -123,7 +123,8 @@ final class OptionListControl: BaseFormControl {
     }
 
     private func updateViews() {
-        guard let selectedIndex = selectedIndex else {
+        guard let selectedIndex,
+              options.indices.contains(selectedIndex) else {
             valueLabel.text = emptyTitle
             return
         }

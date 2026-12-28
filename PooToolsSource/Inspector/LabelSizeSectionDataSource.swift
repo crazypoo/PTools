@@ -35,7 +35,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { label.preferredMaxLayoutWidth },
-                        range: { 0...Double.infinity },
+                        range: { 0...1_000_000 },
                         stepValue: { 1 },
                         handler: { label.preferredMaxLayoutWidth = $0 }
                     )

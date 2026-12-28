@@ -47,4 +47,96 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         XCTAssertEqual(decoded.attributes["ownActiveConstraints"], "2")
     }
 
+    func testConstraintMetadataChangesFingerprintAndLegacyPayloadsStillDecode() throws {
+        let constraint = PTStudioConstraint(
+            identifier: "title-width",
+            firstItem: "UILabel",
+            secondItem: nil,
+            axis: "horizontal",
+            relation: "equal",
+            constant: 120,
+            multiplier: 1,
+            priority: 750,
+            isActive: true)
+        let before = PTStudioDiagnosticEntry(id: "node", kind: "UIView", name: "UILabel")
+        let after = PTStudioDiagnosticEntry(id: "node", kind: "UIView", name: "UILabel",
+                                            constraints: [constraint])
+        XCTAssertNotEqual(
+            PTDebugInspectorSnapshotSignature.fingerprint(entries: [before]),
+            PTDebugInspectorSnapshotSignature.fingerprint(entries: [after]))
+
+        let legacyEntryData = Data(#"{"id":"legacy","kind":"UIView","name":"UIView","attributes":{}}"#.utf8)
+        let legacyEntry = try JSONDecoder().decode(PTStudioDiagnosticEntry.self, from: legacyEntryData)
+        XCTAssertTrue(legacyEntry.constraints.isEmpty)
+
+        let legacyNodeData = Data(#"{"id":"legacy","kind":"UIView","name":"UIView","attributes":{},"depth":0}"#.utf8)
+        let legacyNode = try JSONDecoder().decode(PTDebugInspectorNode.self, from: legacyNodeData)
+        XCTAssertTrue(legacyNode.constraints.isEmpty)
+    }
+
+    func testPropertyDescriptorsKeepLocalizationAndEditabilityOutOfTheWireShape() {
+        let node = PTDebugInspectorNode(
+            id: "node",
+            kind: "UIView",
+            name: "UIView",
+            attributes: ["alpha": "0.50", "isHidden": "false", "subviewCount": "3"])
+        let descriptors = node.propertyDescriptors
+        XCTAssertEqual(descriptors.map(\.key), ["alpha", "isHidden", "subviewCount"])
+        XCTAssertEqual(descriptors.first?.localizationKey, "inspector.property.alpha")
+        XCTAssertTrue(descriptors.first?.isEditable == true)
+        XCTAssertFalse(descriptors.last?.isEditable == true)
+    }
+
+    func testCoreSnapshotDiffIgnoresPreviewButTracksMoveAndValueChanges() {
+        let first = PTDebugInspectorSnapshot(
+            sessionID: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!,
+            nodes: [
+                PTDebugInspectorNode(id: "root", kind: "UIView", name: "UIView"),
+                PTDebugInspectorNode(id: "label", parentID: "root", kind: "UIView",
+                                     name: "UILabel", attributes: ["alpha": "1"],
+                                     previewBase64: "old")
+            ])
+        let second = PTDebugInspectorSnapshot(
+            sessionID: first.sessionID,
+            nodes: [
+                PTDebugInspectorNode(id: "root", kind: "UIView", name: "UIView"),
+                PTDebugInspectorNode(id: "label", parentID: nil, kind: "UIView",
+                                     name: "UILabel", attributes: ["alpha": "0.5"],
+                                     previewBase64: "new")
+            ])
+
+        let diff = PTDebugInspectorSnapshotDiff.between(first, second)
+        XCTAssertEqual(diff.insertedIDs, [])
+        XCTAssertEqual(diff.removedIDs, [])
+        XCTAssertEqual(diff.updatedIDs, ["label"])
+        XCTAssertEqual(diff.movedIDs, ["label"])
+        XCTAssertEqual(PTDebugInspectorSnapshotSignature.fingerprint(snapshot: first),
+                       PTDebugInspectorSnapshotSignature.fingerprint(snapshot: first))
+        XCTAssertNotEqual(PTDebugInspectorSnapshotSignature.fingerprint(snapshot: first),
+                          PTDebugInspectorSnapshotSignature.fingerprint(snapshot: second))
+    }
+
+    func testCoreFilterKeepsAncestorsAndDotMeansAllTree() {
+        let snapshot = PTDebugInspectorSnapshot(sessionID: UUID(), nodes: [
+            PTDebugInspectorNode(id: "window", kind: "UIView", name: "UIWindow"),
+            PTDebugInspectorNode(id: "container", parentID: "window", kind: "UIView", name: "Container"),
+            PTDebugInspectorNode(id: "target", parentID: "container", kind: "UIView", name: "CJK 标签")
+        ])
+
+        XCTAssertEqual(snapshot.filtered(query: "标签").map(\.id), ["window", "container", "target"])
+        XCTAssertEqual(snapshot.filtered(query: ".").map(\.id), ["window", "container", "target"])
+        XCTAssertTrue(snapshot.filtered(query: "does-not-exist").isEmpty)
+    }
+
+    func testSnapshotOptionsStayWithinCollectorBudget() {
+        let options = PTDebugInspectorSnapshotOptions(maxNodes: 99_999,
+                                                       maxDepth: 0,
+                                                       maxPreviewCount: 99,
+                                                       maxPreviewBytes: 9_999_999)
+        XCTAssertEqual(options.maxNodes, 10_000)
+        XCTAssertEqual(options.maxDepth, 1)
+        XCTAssertEqual(options.maxPreviewCount, 4)
+        XCTAssertEqual(options.maxPreviewBytes, 512_000)
+    }
+
 }

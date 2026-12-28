@@ -106,9 +106,11 @@ public final class PTiCloudFileManager {
         let values = try? url.resourceValues(forKeys: [.isUbiquitousItemKey,
                                                         .ubiquitousItemDownloadingStatusKey])
         let status = values?.ubiquitousItemDownloadingStatus
-        let isDownloaded = status == .current || status == .downloaded
+        // Only `.current` proves that the local bytes are the newest cloud
+        // version. `.downloaded` can be an older local copy and a missing
+        // status is not evidence at all for a ubiquitous item.
         if values?.isUbiquitousItem == true,
-           isDownloaded != true {
+           status != .current {
             try fileManager.startDownloadingUbiquitousItem(at: url)
             return false
         }
@@ -146,11 +148,6 @@ extension PTiCloudFileManager {
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
     }
 
-    /// Raw local-file copying is intentionally unavailable. SQLite/FMDB
-    /// owners must checkpoint and provide an immutable snapshot explicitly.
-    @available(*, unavailable, message: "Provide a checkpointed snapshot to backupDatabaseToICloud(dbName:snapshot:)")
-    public func backupDatabaseToICloud(dbName: String) { }
-
     /// Backs up a host-provided consistent snapshot. The callback is the
     /// canonical contract for SQLite/FMDB callers: checkpoint/serialize in the
     /// database owner, then hand immutable bytes to this file manager.
@@ -166,11 +163,6 @@ extension PTiCloudFileManager {
         let cloudDBURL = try validatedChildURL(dbName, in: cloudURL)
         try commit(data: data, to: cloudDBURL)
     }
-
-    /// Optional validation would allow an unverified database to replace the
-    /// local file, so the old Bool/optional-validator API is removed.
-    @available(*, unavailable, message: "Use restoreDatabaseFromICloud(dbName:validate:) with a mandatory validator")
-    public func restoreDatabaseFromICloud(dbName: String) -> Bool { false }
 
     /// Restores a database and lets its owner validate the staged snapshot
     /// before the local file is replaced.

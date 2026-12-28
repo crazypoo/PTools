@@ -8,7 +8,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsOverlay
 #endif
 
 /// A coordinator is an abstract object that has the sole responsibility to coordinate a fragment of an App's overall navigation.
@@ -38,6 +38,11 @@ open class Coordinator<Dependencies, Presenter, Content> {
     open private(set) var children: [CoordinatorProtocol]
 
     open var dismissHandler: ((_Self) -> Void)?
+
+    // English: Modal presentation is owned by the shared Overlay route instead of each Inspector coordinator.
+    // Español: La presentación modal pertenece a la ruta Overlay compartida, no a cada coordinador Inspector.
+    // 中文：Modal 展示统一由共享 Overlay 路由持有，Inspector Coordinator 不再各自直接管理。
+    private var modalRoute: PTModalRoute?
 
     /// The object that will be returned at the start of the navigation flow. Must be injected by overriding the `loadStart()` method on your concrete implementation.
     open var content: Content!
@@ -111,11 +116,14 @@ open class Coordinator<Dependencies, Presenter, Content> {
         coordinator.parent = self
 
         for child in children where child === coordinator {
-            return PTNSLogConsole("⚠️", className, "couldn't add child coordinator. \(coordinator.className) is already added")
+            PTInspectorLogger.warning("⚠️", className,
+                                      "couldn't add child coordinator. \(coordinator.className) is already added")
+            return
         }
 
         children.append(coordinator)
-        PTNSLogConsole("✅", className, "added", coordinator.className, "(\(children.count) children total)")
+        PTInspectorLogger.debug("✅", className, "added", coordinator.className,
+                                "(\(children.count) children total)")
     }
 
     // MARK: - Remove Child
@@ -125,22 +133,65 @@ open class Coordinator<Dependencies, Presenter, Content> {
     /// If you override this method, you must call super in your implementation.
     open func removeChild(_ coordinator: CoordinatorProtocol) {
         guard coordinator.parent === self else {
-            return PTNSLogConsole("⚠️", className, "can't remove ", coordinator.className, ", it's owned by \(String(describing: coordinator.parent?.className))")
+            PTInspectorLogger.warning("⚠️", className, "can't remove", coordinator.className,
+                                      ", it's owned by \(String(describing: coordinator.parent?.className))")
+            return
         }
 
         coordinator.parent = nil
 
         if let index = children.firstIndex(where: { $0 === coordinator }) {
             children.remove(at: index)
-            PTNSLogConsole("🗑", className, "removed", coordinator.className, "\(children.count) children total.")
+            PTInspectorLogger.debug("🗑", className, "removed", coordinator.className,
+                                    "\(children.count) children total.")
         }
         else {
-            PTNSLogConsole("⚠️", className, "can't remove, coordinator isn't a child", coordinator.className)
+            PTInspectorLogger.warning("⚠️", className,
+                                      "can't remove, coordinator isn't a child", coordinator.className)
         }
     }
 
     open func removeAllChildren() {
-        children.forEach { removeChild($0) }
+        // Remove from the tail so the owned array is never mutated while its
+        // iterator is active. This also makes teardown deterministic when a
+        // child clears its parent from a dismissal callback.
+        while let child = children.last {
+            removeChild(child)
+        }
+    }
+
+    /// English: Presents a view controller through the shared scene-safe modal route.
+    /// Español: Presenta un controlador mediante la ruta modal compartida y consciente de la escena.
+    /// 中文：通过共享的场景安全 Modal 路由展示控制器。
+    @discardableResult
+    public func presentContent(_ viewController: UIViewController,
+                               from presenter: UIViewController,
+                               configuration: PTModalRouteConfiguration = PTModalRouteConfiguration(),
+                               animated: Bool = true,
+                               completion: (@MainActor () -> Void)? = nil) -> Bool {
+        let route = PTModalRoute()
+        modalRoute = route
+        return route.present(viewController,
+                             from: presenter,
+                             configuration: configuration,
+                             animated: animated,
+                             completion: completion)
+    }
+
+    /// English: Dismisses content previously presented through the shared modal route.
+    /// Español: Cierra el contenido presentado mediante la ruta modal compartida.
+    /// 中文：关闭之前通过共享 Modal 路由展示的内容。
+    public func dismissPresentedContent(animated: Bool = true,
+                                        completion: (@MainActor () -> Void)? = nil) {
+        guard let modalRoute else {
+            completion?()
+            return
+        }
+
+        modalRoute.dismiss(animated: animated) { [weak self] in
+            self?.modalRoute = nil
+            completion?()
+        }
     }
 }
 

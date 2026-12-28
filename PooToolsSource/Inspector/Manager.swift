@@ -19,13 +19,15 @@ struct ManagerDependencies {
 
 @MainActor
 final class Manager: Coordinator<ManagerDependencies, OperationQueue, Void> {
+    private var isTornDown = false
+
     var snapshot: ViewHierarchySnapshot { viewHierarchyCoordinator.latestSnapshot() }
     var keyWindow: UIWindow? { dependencies.viewHierarchy.keyWindow }
     var catalog: ViewHierarchyElementCatalog { viewHierarchyCoordinator.dependencies.catalog }
 
     lazy var keyCommandsStore = ExpirableStore<[UIKeyCommand]>(lifespan: dependencies.configuration.snapshotExpirationTimeInterval)
 
-    func dismissInspectorViewIfNeeded(_ closure: @escaping PTActionTask) {
+    func dismissInspectorViewIfNeeded(_ closure: @escaping PTInspectorActionTask) {
         let coordinators = children.compactMap { $0 as? InspectorViewCoordinator }
 
         if coordinators.isEmpty { return closure() }
@@ -71,17 +73,25 @@ final class Manager: Coordinator<ManagerDependencies, OperationQueue, Void> {
         }
     }
 
-    deinit {
-//        operationQueue.cancelAllOperations()
+    func teardown() {
+        guard !isTornDown else { return }
+        isTornDown = true
 
-//        Task { @MainActor [ weak self] in
-//            self?.viewHierarchyCoordinator.removeAllLayers()
-//        }
+        // This is the Manager-owned queue, never OperationQueue.main.  A
+        // session can therefore cancel its own work without touching host
+        // application operations.
+        operationQueue.cancelAllOperations()
+        operationQueue.isSuspended = true
 
-//        children.forEach { child in
-//            (child as? DismissablePresentationProtocol)?.dismissPresentation(animated: true)
-//            child.removeFromParent()
-//        }
+        viewHierarchyCoordinator.dismissPresentation(animated: false)
+        viewHierarchyCoordinator.clearData()
+
+        let currentChildren = children
+        currentChildren.forEach { child in
+            (child as? DismissablePresentationProtocol)?.dismissPresentation(animated: false)
+            child.removeFromParent()
+        }
+        removeAllChildren()
     }
 
     override func loadContent() -> Void? {

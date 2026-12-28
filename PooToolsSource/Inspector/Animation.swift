@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension TimeInterval {
     static let veryShort: TimeInterval = average / 4
@@ -47,7 +44,7 @@ extension UIView {
         to toAnimation: Animation,
         duration: TimeInterval = .average,
         delay: TimeInterval = .zero,
-        completion: PTBoolTask? = nil) {
+        completion: PTInspectorBoolTask? = nil) {
         transform = fromAnimation.transform
 
         animate(toAnimation, duration: duration, delay: delay, completion: completion)
@@ -57,7 +54,7 @@ extension UIView {
         _ animation: Animation,
         duration: TimeInterval = .average,
         delay: TimeInterval = .zero,
-        completion: PTBoolTask? = nil) {
+        completion: PTInspectorBoolTask? = nil) {
         UIView.animate(
             withDuration: duration,
             delay: delay,
@@ -86,7 +83,7 @@ extension NSObject {
                  damping: CGFloat = /* Animation.defaultDamping 替换回你的默认值 */ 0.7,
                  options: UIView.AnimationOptions = /* Animation.defaultOptions 替换回你的默认值 */ [],
                  animations: @escaping @MainActor () -> Void,
-                 completion: PTBoolTask? = nil) {
+                 completion: PTInspectorBoolTask? = nil) {
         
         UIView.animate(
             withDuration: duration,

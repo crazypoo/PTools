@@ -45,8 +45,18 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
 
     private var isObservingSize = false
 
-    private lazy var backgroundGestureView = BackgroundGestureView().then {
-        $0.addObserver(self, forKeyPath: .bounds, options: .new, context: nil)
+    private lazy var backgroundGestureView = BackgroundGestureView()
+
+    private func startObservingSize() {
+        guard !isObservingSize else { return }
+        backgroundGestureView.addObserver(self, forKeyPath: .bounds, options: .new, context: nil)
+        isObservingSize = true
+    }
+
+    private func stopObservingSize() {
+        guard isObservingSize else { return }
+        isObservingSize = false
+        backgroundGestureView.removeObserver(self, forKeyPath: .bounds, context: nil)
     }
 
     override func observeValue(
@@ -55,6 +65,7 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
         change: [NSKeyValueChangeKey: Any]?,
         context: UnsafeMutableRawPointer?
     ) {
+        guard keyPath == .bounds else { return }
         PTGCDManager.shared.runOnMain {
             guard let containerView = self.shadowView.superview else { return }
 
@@ -63,7 +74,7 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
     }
 
     deinit {
-//        backgroundGestureView.removeObserver(self, forKeyPath: .bounds, context: nil)
+        stopObservingSize()
     }
 
     private lazy var shadowView = DropShadowView()
@@ -104,6 +115,8 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
 
     private func pushTransition(using transitionContext: UIViewControllerContextTransitioning) {
         let containerView = transitionContext.containerView
+
+        startObservingSize()
 
         guard let toView = transitionContext.view(forKey: .to) else { return }
 
@@ -149,6 +162,7 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
             Task { @MainActor in
                 if finish {
                     self.backgroundGestureView.removeFromSuperview()
+                    self.stopObservingSize()
                 }
                 else {
                     self.backgroundGestureView.alpha = 1

@@ -597,6 +597,9 @@ public actor PTDatabase {
         }
         let parent = fileURL.deletingLastPathComponent()
         let staged = parent.appendingPathComponent(".\(fileURL.lastPathComponent).\(UUID().uuidString).restore")
+        let replacement = fileURL.appendingPathExtension("previous")
+        var movedOriginal = false
+        var publishedStaged = false
         do {
             lifecycleFence.invalidate()
             try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
@@ -604,33 +607,50 @@ public actor PTDatabase {
             let report = try Self.integrityReport(for: staged)
             guard report.passed else { throw PTDatabaseError.integrityCheckFailed(report.result) }
             close()
-            let replacement = fileURL.appendingPathExtension("previous")
             if FileManager.default.fileExists(atPath: replacement.path) { try? FileManager.default.removeItem(at: replacement) }
-            if FileManager.default.fileExists(atPath: fileURL.path) { try FileManager.default.moveItem(at: fileURL, to: replacement) }
-            do {
-                try FileManager.default.moveItem(at: staged, to: fileURL)
-            } catch {
-                if FileManager.default.fileExists(atPath: replacement.path) {
-                    try? FileManager.default.moveItem(at: replacement, to: fileURL)
-                }
-                throw error
+            if FileManager.default.fileExists(atPath: fileURL.path) {
+                try FileManager.default.moveItem(at: fileURL, to: replacement)
+                movedOriginal = true
             }
-            do {
-                handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
-            } catch {
-                close()
-                try? FileManager.default.removeItem(at: fileURL)
-                if FileManager.default.fileExists(atPath: replacement.path) {
-                    try? FileManager.default.moveItem(at: replacement, to: fileURL)
-                }
-                handle = try? Self.openHandle(path: sqlitePath, configuration: configuration)
-                throw error
-            }
+            try FileManager.default.moveItem(at: staged, to: fileURL)
+            publishedStaged = true
+            // Do not delete the previous database until the replacement has
+            // opened successfully. A valid file is more valuable than a
+            // clean directory when an open or filesystem operation fails.
+            handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
             try? FileManager.default.removeItem(at: replacement)
             publish(.restored, table: nil)
         } catch {
+            handle = nil
+            var recoveryError: Error?
+            if (publishedStaged || movedOriginal),
+               FileManager.default.fileExists(atPath: fileURL.path) {
+                do {
+                    try FileManager.default.removeItem(at: fileURL)
+                } catch {
+                    recoveryError = error
+                }
+            }
+            if movedOriginal,
+               recoveryError == nil,
+               FileManager.default.fileExists(atPath: replacement.path) {
+                do {
+                    try FileManager.default.moveItem(at: replacement, to: fileURL)
+                } catch {
+                    recoveryError = error
+                }
+            }
+            // Re-open whichever database is still present. The caller gets a
+            // failure, but the actor remains usable and the previous database
+            // is left on disk when recovery was possible.
+            do {
+                handle = try Self.openHandle(path: sqlitePath, configuration: configuration)
+            } catch {
+                recoveryError = recoveryError ?? error
+            }
             try? FileManager.default.removeItem(at: staged)
-            throw PTDatabaseError.restoreFailed(String(describing: error))
+            let detail = recoveryError.map { "\(error); recovery=\($0)" } ?? String(describing: error)
+            throw PTDatabaseError.restoreFailed(detail)
         }
     }
 

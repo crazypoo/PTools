@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension HierarchyInspectorViewModel {
     @MainActor
@@ -43,14 +40,25 @@ extension HierarchyInspectorViewModel {
         var searchQuery: String? {
             didSet {
                 if oldValue != searchQuery {
-                    Task {
-                        loadData()
+                    searchTask?.cancel()
+                    searchGeneration &+= 1
+                    let generation = searchGeneration
+                    searchTask = Task { @MainActor [weak self] in
+                        await Task.yield()
+                        guard let self, !Task.isCancelled,
+                              self.searchGeneration == generation else { return }
+                        self.loadData()
+                        self.searchTask = nil
                     }
                 }
             }
         }
 
         private var queryStore: [String: SearchQueryItem] = [:]
+        private var queryOrder: [String] = []
+        private let maximumCachedQueries = 32
+        private var searchTask: Task<Void, Never>?
+        private var searchGeneration: UInt64 = 0
 
         let snapshot: ViewHierarchySnapshot
 
@@ -95,7 +103,15 @@ extension HierarchyInspectorViewModel {
                     return []
                 }
 
+                // Expired search results must not accumulate while a user is
+                // typing. Keep this cache bounded even when the query changes
+                // faster than the five-second TTL.
+                let now = Date()
+                queryStore = queryStore.filter { $0.value.isValid(at: now) }
+                queryOrder.removeAll { queryStore[$0] == nil }
+
                 if let searchQueryItem = queryStore[key], searchQueryItem.isValid {
+                    self.rememberQuery(key)
                     return searchQueryItem.results
                 }
 
@@ -110,6 +126,7 @@ extension HierarchyInspectorViewModel {
                     )
 
                     queryStore[key] = queryItem
+                    self.rememberQuery(key)
 
                     return queryItem.results
                 }
@@ -125,9 +142,20 @@ extension HierarchyInspectorViewModel {
                 )
 
                 queryStore[key] = queryItem
+                self.rememberQuery(key)
 
                 return queryItem.results
             }()
+        }
+
+        private func rememberQuery(_ key: String) {
+            queryOrder.removeAll { $0 == key }
+            queryOrder.append(key)
+            guard queryOrder.count > maximumCachedQueries else { return }
+            let countToRemove = queryOrder.count - maximumCachedQueries
+            let evicted = queryOrder.prefix(countToRemove)
+            for key in evicted { queryStore[key] = nil }
+            queryOrder.removeFirst(countToRemove)
         }
     }
 }

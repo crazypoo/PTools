@@ -1,0 +1,26 @@
+{
+  "schema": "PT601-V9-Release-Governance/1",
+  "plan": "PT601-V9-001..086",
+  "version": "6.0.1",
+  "tagPolicy": "JAX_DECIDES",
+  "policy": {
+    "swiftpmOnly": true,
+    "noAutomaticCommitPushTag": true,
+    "exactCandidateEvidence": true
+  },
+  "phases": {
+    "A": "IN_PROGRESS",
+    "B": "IN_PROGRESS",
+    "C": "IN_PROGRESS",
+    "D": "IN_PROGRESS",
+    "E": "IN_PROGRESS",
+    "F": "IN_PROGRESS",
+    "G": "IN_PROGRESS"
+  },
+  "externalEvidence": {
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  }
+}

@@ -67,7 +67,7 @@ extension Manager {
                 guard let self = self else { return }
                 let coordinator = self.makeInspectorViewCoordinator(presentedBy: presenter)
 
-                presenter.present(coordinator.start(), animated: animated) { [weak self] in
+                coordinator.presentContent(coordinator.start(), from: presenter, animated: animated) { [weak self] in
                     self?.addChild(coordinator)
                 }
             }

@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UIModalPresentationStyle: @retroactive CaseIterable {
     public typealias AllCases = [UIModalPresentationStyle]

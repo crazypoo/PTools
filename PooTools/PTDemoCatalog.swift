@@ -3,6 +3,9 @@
 // 中文：Example Demo Catalog 2.0 的稳定元数据与路由基础类型。
 
 import UIKit
+#if canImport(SwiftUI)
+import SwiftUI
+#endif
 import ptools
 import PooToolsBanner
 import PooToolsCheckBox
@@ -228,6 +231,10 @@ enum PTDemoRegistry {
         make("security.keychain-lab", "PooToolsKeyChain", "KeyChain · Save / Read / Delete", .securityPrivacy, .interactive, .push, .runnable, tags: ["missing-module", "coverage", "interactive"]),
         make("ui.symbols-lab", "PToolsSymbols", "SF Symbols · Resolver", .uiComponents, .interactive, .push, .runnable, tags: ["missing-module", "coverage", "interactive"]),
         make("debug.logging-lab", "PToolsLogging", "Logging · Write Events", .debugDiagnostics, .interactive, .push, .runnable, tags: ["missing-module", "coverage", "interactive"]),
+        make("debug.inspector-uikit", "PooToolsDEBUG", "Inspector · UIKit Scene", .debugDiagnostics, .interactive, .push, .runnable, tags: ["inspector", "uikit", "scene", "edit", "exit"]),
+        make("debug.inspector-swiftui", "PooToolsDEBUG", "Inspector · SwiftUI Scene", .debugDiagnostics, .interactive, .push, .runnable, tags: ["inspector", "swiftui", "scene", "edit", "exit"]),
+        make("debug.console-session", "PooToolsDEBUG", "Debug Console · Session", .debugDiagnostics, .interactive, .push, .runnable, tags: ["debug", "console", "scene", "exit"]),
+        make("debug.inspector-negative", "PooToolsDEBUG", "Inspector · Ordinary App Negative", .debugDiagnostics, .documentation, .push, .runnable, tags: ["inspector", "negative", "ordinary-app", "no-implicit-hook"]),
         make("modern.web-lab", "PToolsWeb", "Web · Offline WebView", .modernSystem, .interactive, .push, .runnable, tags: ["missing-module", "coverage", "interactive"]),
         make("network.local-network", "PToolsHTTPFilePortal", "局域网传送", .networkConnectivity, .scenario, .sheet, .runnable, legacy: "局域网传送", tags: ["network", "http", "local"]),
         make("network.ptmodel-lab", "PooToolsNetwork", "PTModel + Typed Network", .networkConnectivity, .interactive, .push, .runnable, legacy: "PTModel + Typed Network", tags: ["network", "ptmodel", "nested-json", "model-path"]),
@@ -469,6 +476,18 @@ final class PTDemoCoordinator {
             return PTLayoutLabViewController(demoID: descriptor.id)
         case "ui.control-menu":
             return PTControlMenuDemoViewController()
+        case "debug.inspector-uikit":
+            return PTInspectorUIKitDemoViewController()
+        case "debug.inspector-swiftui":
+#if canImport(SwiftUI)
+            return PTInspectorSwiftUIDemoViewController()
+#else
+            return PTInspectorNegativeDemoViewController()
+#endif
+        case "debug.console-session":
+            return PTDebugConsoleDemoViewController()
+        case "debug.inspector-negative":
+            return PTInspectorNegativeDemoViewController()
         case "input.all-styles":
             return PTInputStylesDemoViewController()
         case "media.image-clarity":
@@ -858,6 +877,295 @@ private final class PTDuoRegressionDemoViewController: PTBaseViewController {
         default:
             break
         }
+    }
+}
+
+// MARK: - Inspector product samples
+
+// English: These samples keep scene ownership and teardown visible. Starting
+// an Inspector is always an explicit action; leaving the sample stops only the
+// Inspector/Console session created by this screen.
+// Español: Estos ejemplos hacen explícitos el Scene y el teardown.
+// 中文：这些样例明确展示当前 Scene、编辑入口和退出清理；不会在进入页面时隐式启动 Inspector。
+@MainActor
+private final class PTInspectorUIKitDemoViewController: PTBaseViewController {
+    private let sceneLabel = UILabel()
+    private let editableTextField = UITextField()
+    private let statusLabel = UILabel()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "Inspector · UIKit Scene"
+        view.backgroundColor = .systemBackground
+
+        sceneLabel.font = .preferredFont(forTextStyle: .footnote)
+        sceneLabel.textColor = .secondaryLabel
+        sceneLabel.numberOfLines = 0
+
+        editableTextField.borderStyle = .roundedRect
+        editableTextField.placeholder = "可在 Inspector 中编辑的文本"
+        editableTextField.text = "Inspector UIKit fixture"
+        editableTextField.accessibilityIdentifier = "pt601.v9.inspector.editable-text"
+
+        statusLabel.font = .preferredFont(forTextStyle: .footnote)
+        statusLabel.textColor = .secondaryLabel
+        statusLabel.numberOfLines = 0
+        statusLabel.text = "Inspector 尚未启动"
+
+        let stack = UIStackView(arrangedSubviews: [
+            sceneLabel,
+            editableTextField,
+            makeButton("1. 启动当前 Scene Inspector", action: #selector(startInspector)),
+            makeButton("2. 展示 Inspector", action: #selector(presentInspector)),
+            makeButton("3. 检查并编辑文本框", action: #selector(inspectEditableView)),
+            makeButton("4. 退出并清理 Inspector", action: #selector(exitInspector)),
+            statusLabel
+        ])
+        stack.axis = .vertical
+        stack.spacing = 14
+        stack.alignment = .fill
+        view.addSubview(stack)
+        stack.snp.makeConstraints { make in
+            make.edges.equalTo(view.safeAreaLayoutGuide).inset(20)
+        }
+        updateSceneLabel()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        updateSceneLabel()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else {
+            return
+        }
+        Inspector.stop()
+    }
+
+    @objc private func startInspector() {
+        Inspector.start()
+        statusLabel.text = "Inspector 已绑定当前 Scene；尚未展示面板。"
+    }
+
+    @objc private func presentInspector() {
+        Inspector.start()
+        Inspector.present(animated: true)
+        statusLabel.text = "Inspector 面板已展示；返回本页后仍可执行退出清理。"
+    }
+
+    @objc private func inspectEditableView() {
+        Inspector.start()
+        Inspector.inspect(editableTextField, animated: true)
+        statusLabel.text = "已请求检查文本框，可在属性面板修改文本/可见属性。"
+    }
+
+    @objc private func exitInspector() {
+        Inspector.stop()
+        statusLabel.text = "Inspector 已停止，当前 Scene 和业务页面未被关闭。"
+        if navigationController?.viewControllers.last === self {
+            navigationController?.popViewController(animated: true)
+        } else {
+            dismiss(animated: true)
+        }
+    }
+
+    private func updateSceneLabel() {
+        let identifier = view.window?.windowScene?.session.persistentIdentifier ?? "未附着窗口"
+        sceneLabel.text = "当前 Scene：\(identifier)\nInspector 只允许通过本页按钮启动、编辑和退出。"
+    }
+
+    private func makeButton(_ title: String, action: Selector) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        button.contentHorizontalAlignment = .leading
+        button.addTarget(self, action: action, for: .primaryActionTriggered)
+        button.snp.makeConstraints { make in
+            make.height.greaterThanOrEqualTo(44)
+        }
+        return button
+    }
+}
+
+#if canImport(SwiftUI)
+@MainActor
+private final class PTInspectorSwiftUIDemoViewController: PTBaseViewController {
+    private var host: UIHostingController<PTInspectorSwiftUIDemo>?
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "Inspector · SwiftUI Scene"
+        let host = UIHostingController(rootView: PTInspectorSwiftUIDemo())
+        self.host = host
+        addChild(host)
+        view.addSubview(host.view)
+        host.view.snp.makeConstraints { make in
+            make.edges.equalTo(view.safeAreaLayoutGuide)
+        }
+        host.didMove(toParent: self)
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else {
+            return
+        }
+        Inspector.stop()
+        host = nil
+    }
+}
+
+private struct PTInspectorSwiftUIDemo: View {
+    @State private var isInspectorPresented = false
+    @State private var value = "Inspector SwiftUI fixture"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("当前 Scene 的 SwiftUI Inspector")
+                .font(.title2)
+            Text("点击按钮后才启动；退出 Inspector 后会拆除 host 并清理 session。")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            TextField("可编辑文本", text: $value)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("pt601.v9.inspector.swiftui-editable-text")
+            Button("启动并展示 SwiftUI Inspector") {
+                isInspectorPresented = true
+            }
+            .buttonStyle(.borderedProminent)
+            Button("退出 Inspector") {
+                isInspectorPresented = false
+            }
+            .buttonStyle(.bordered)
+            Spacer()
+        }
+        .padding(20)
+        .inspect(isPresented: $isInspectorPresented)
+    }
+}
+#endif
+
+@MainActor
+private final class PTDebugConsoleDemoViewController: PTBaseViewController {
+    private let statusLabel = UILabel()
+    private var previousVisibility = false
+    private var didChangeVisibility = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "Debug Console · Session"
+        view.backgroundColor = .systemBackground
+
+        statusLabel.font = .preferredFont(forTextStyle: .body)
+        statusLabel.textColor = .secondaryLabel
+        statusLabel.numberOfLines = 0
+        statusLabel.text = "Console 由当前 Demo 显式控制，不会自动启动。"
+
+        let open = UIButton(type: .system)
+        open.setTitle("打开当前 Scene Console", for: .normal)
+        open.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        open.addTarget(self, action: #selector(openConsole), for: .primaryActionTriggered)
+
+        let close = UIButton(type: .system)
+        close.setTitle("关闭 Console", for: .normal)
+        close.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        close.addTarget(self, action: #selector(closeConsole), for: .primaryActionTriggered)
+
+        let exit = UIButton(type: .system)
+        exit.setTitle("退出 Demo 并恢复原状态", for: .normal)
+        exit.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        exit.addTarget(self, action: #selector(exitDemo), for: .primaryActionTriggered)
+
+        let stack = UIStackView(arrangedSubviews: [statusLabel, open, close, exit])
+        stack.axis = .vertical
+        stack.spacing = 14
+        view.addSubview(stack)
+        stack.snp.makeConstraints { make in
+            make.edges.equalTo(view.safeAreaLayoutGuide).inset(20)
+        }
+        for button in [open, close, exit] {
+            button.snp.makeConstraints { make in
+                make.height.greaterThanOrEqualTo(44)
+            }
+        }
+    }
+
+    @objc private func openConsole() {
+        if !didChangeVisibility {
+            previousVisibility = LocalConsole.shared.isVisiable
+            didChangeVisibility = true
+        }
+        PTDebugPreferences.shared.isConsoleEnabled = true
+        LocalConsole.shared.isVisiable = true
+        statusLabel.text = "Console 已打开，事件仍属于当前 Scene；离开 Demo 会恢复进入前状态。"
+    }
+
+    @objc private func closeConsole() {
+        PTDebugPreferences.shared.isConsoleEnabled = false
+        LocalConsole.shared.isVisiable = false
+        statusLabel.text = "Console 已关闭。"
+    }
+
+    @objc private func exitDemo() {
+        restoreConsoleState()
+        navigationController?.popViewController(animated: true)
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else {
+            return
+        }
+        restoreConsoleState()
+    }
+
+    private func restoreConsoleState() {
+        guard didChangeVisibility else { return }
+        PTDebugPreferences.shared.isConsoleEnabled = previousVisibility
+        LocalConsole.shared.isVisiable = previousVisibility
+        didChangeVisibility = false
+    }
+}
+
+@MainActor
+private final class PTInspectorNegativeDemoViewController: PTBaseViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "Inspector · Ordinary App Negative"
+        view.backgroundColor = .systemBackground
+
+        let title = UILabel()
+        title.font = .preferredFont(forTextStyle: .title2)
+        title.text = "普通业务 App 负例"
+        title.numberOfLines = 0
+
+        let detail = UILabel()
+        detail.font = .preferredFont(forTextStyle: .body)
+        detail.textColor = .secondaryLabel
+        detail.numberOfLines = 0
+        detail.text = "普通 App 只能链接生产 PTools 或 Core/UIFoundation；不应隐式启动 Inspector、反射/KVC、远程 Studio、Bonjour 或 Console。\n\n本页面只展示合同，不调用 Inspector.start/present，也不创建全局 hook。"
+
+        let exit = UIButton(type: .system)
+        exit.setTitle("返回 Demo 目录", for: .normal)
+        exit.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        exit.addTarget(self, action: #selector(exitDemo), for: .primaryActionTriggered)
+        exit.snp.makeConstraints { make in
+            make.height.greaterThanOrEqualTo(44)
+        }
+
+        let stack = UIStackView(arrangedSubviews: [title, detail, exit])
+        stack.axis = .vertical
+        stack.spacing = 16
+        view.addSubview(stack)
+        stack.snp.makeConstraints { make in
+            make.edges.equalTo(view.safeAreaLayoutGuide).inset(20)
+        }
+    }
+
+    @objc private func exitDemo() {
+        navigationController?.popViewController(animated: true)
     }
 }
 
@@ -3943,6 +4251,7 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
     private let bar = PTTabBarView()
     private let contentHost = UIView()
     private let modeControl = UISegmentedControl(items: PTTabBarPresentationMode.allCases.map { $0.rawValue })
+    private let modeMenuButton = UIButton(type: .system)
     private let countControl = UISegmentedControl(items: ["2", "3", "5", "6", "12"])
     private let paletteControl = UISegmentedControl(items: ["Blue", "Green", "Orange", "Purple"])
     private let materialControl = UISegmentedControl(items: ["Classic", "Material", "Glass"])
@@ -3973,6 +4282,7 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
 
     private func configureControls() {
         modeControl.selectedSegmentIndex = 0
+        configureModeMenu()
         countControl.selectedSegmentIndex = 2
         paletteControl.selectedSegmentIndex = 0
         materialControl.selectedSegmentIndex = 0
@@ -3988,7 +4298,7 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
         statusLabel.textColor = .secondaryLabel
 
         let rows: [(String, UIView)] = [
-            ("Mode", makeScrollableSegmentControl(modeControl)),
+            ("Mode", makeModeControlContainer()),
             ("Tabs", makeScrollableSegmentControl(countControl)),
             ("Palette", makeScrollableSegmentControl(paletteControl)),
             ("Material", makeScrollableSegmentControl(materialControl)),
@@ -4055,6 +4365,47 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
         }
     }
 
+    private func makeModeControlContainer() -> UIView {
+        let container = UIView()
+        let scrollView = makeScrollableSegmentControl(modeControl)
+        container.addSubview(scrollView)
+        container.addSubview(modeMenuButton)
+        scrollView.snp.makeConstraints { make in
+            make.leading.top.bottom.equalToSuperview()
+            make.trailing.equalTo(modeMenuButton.snp.leading).offset(-6)
+        }
+        modeMenuButton.snp.makeConstraints { make in
+            make.top.bottom.trailing.equalToSuperview()
+            make.width.equalTo(44)
+        }
+        modeMenuButton.accessibilityLabel = "Tab bar presentation modes"
+        modeMenuButton.accessibilityHint = "Choose a presentation mode from the full list"
+        return container
+    }
+
+    private func configureModeMenu() {
+        modeMenuButton.setTitle("•••", for: .normal)
+        modeMenuButton.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        modeMenuButton.showsMenuAsPrimaryAction = true
+        updateModeMenu()
+    }
+
+    private func updateModeMenu() {
+        let modes = PTTabBarPresentationMode.allCases
+        modeMenuButton.menu = UIMenu(title: "Presentation Mode", children: modes.enumerated().map {
+            index, mode in
+            let action = UIAction(title: mode.rawValue,
+                                  state: index == modeControl.selectedSegmentIndex ? .on : .off) {
+                [weak self] _ in
+                guard let self else { return }
+                self.modeControl.selectedSegmentIndex = index
+                self.updateModeMenu()
+                self.rebuildGallery()
+            }
+            return action
+        })
+    }
+
     private func makeScrollableSegmentControl(_ control: UISegmentedControl) -> UIScrollView {
         let scrollView = UIScrollView()
         scrollView.showsHorizontalScrollIndicator = true
@@ -4097,6 +4448,7 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
 
     @objc private func galleryControlChanged() {
         guard !isApplying else { return }
+        updateModeMenu()
         rebuildGallery()
     }
 

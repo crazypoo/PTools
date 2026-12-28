@@ -61,8 +61,10 @@ public final class Inspector {
     }
 
     func stop() {
-        manager = .none
+        manager?.teardown()
+        contextMenuPresenter?.removeAllInteractions()
         contextMenuPresenter = .none
+        manager = .none
     }
 
     private func restartIfNeeded() {
@@ -75,6 +77,11 @@ public final class Inspector {
     }
 
     private func setup() {
+        let operationQueue = OperationQueue()
+        operationQueue.name = "PTools.DebugInspector.session"
+        operationQueue.maxConcurrentOperationCount = 1
+        operationQueue.underlyingQueue = .main
+
         manager = Manager(
             .init(
                 configuration: configuration,
@@ -83,7 +90,7 @@ public final class Inspector {
                 viewHierarchy: ViewHierarchy.shared, // 假设 ViewHierarchy.shared 也是主线程安全或 Sendable 的
                 swiftUIhost: swiftUIHost
             ),
-            presentedBy: OperationQueue.main
+            presentedBy: operationQueue
         )
 
         // 闭包继承 @MainActor 上下文，安全捕获 weak self 和 UIKit 元素

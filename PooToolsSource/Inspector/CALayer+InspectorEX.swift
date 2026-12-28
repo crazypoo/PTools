@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension CALayer {
     /// Applies the appearance options to the layer instance.
@@ -24,10 +21,10 @@ public extension CALayer {
         layerOptions.forEach { option in
             switch option {
             case let .anchorPoint(anchorPoint):
-                self.anchorPoint = anchorPoint
+                self.anchorPoint = ptInspectorFinitePoint(anchorPoint, fallback: self.anchorPoint)
                 
             case let .borderWidth(borderWidth):
-                self.borderWidth = borderWidth
+                self.borderWidth = ptInspectorNonNegative(borderWidth, fallback: 0)
                 
             case let .borderColor(borderColor):
                 self.borderColor = borderColor
@@ -36,7 +33,7 @@ public extension CALayer {
                 self.backgroundColor = backgroundColor
                 
             case let .cornerRadius(cornerRadius):
-                self.cornerRadius = cornerRadius
+                self.cornerRadius = ptInspectorNonNegative(cornerRadius, fallback: 0)
                 
             case let .masksToBounds(masksToBounds):
                 self.masksToBounds = masksToBounds
@@ -45,16 +42,16 @@ public extension CALayer {
                 self.maskedCorners = maskedCorners
                 
             case let .shadowOffset(shadowOffset):
-                self.shadowOffset = shadowOffset
+                self.shadowOffset = ptInspectorFiniteSize(shadowOffset, fallback: self.shadowOffset)
                 
             case let .shadowColor(shadowColor):
                 self.shadowColor = shadowColor
                 
             case let .shadowRadius(shadowRadius):
-                self.shadowRadius = shadowRadius
+                self.shadowRadius = ptInspectorNonNegative(shadowRadius, fallback: 0)
                 
             case let .shadowOpacity(shadowOpacity):
-                self.shadowOpacity = shadowOpacity
+                self.shadowOpacity = ptInspectorUnit(shadowOpacity, fallback: 0)
                 
             case let .shadowPath(shadowPath):
                 self.shadowPath = shadowPath
@@ -63,13 +60,15 @@ public extension CALayer {
                 self.isOpaque = isOpaque
                 
             case let .opacity(opacity):
-                self.opacity = opacity
+                self.opacity = ptInspectorUnit(opacity, fallback: 0)
                 
             case let .shouldRasterize(shouldRasterize):
                 self.shouldRasterize = shouldRasterize
                 
             case let .rasterizationScale(rasterizationScale):
-                self.rasterizationScale = rasterizationScale
+                self.rasterizationScale = rasterizationScale.isFinite && rasterizationScale > 0
+                    ? min(1_000, rasterizationScale)
+                    : 1
             }
         }
     }
@@ -139,4 +138,28 @@ public extension CALayer {
             .shadowColor(color.cgColor)
         }
     }
+}
+
+private func ptInspectorNonNegative(_ value: CGFloat, fallback: CGFloat) -> CGFloat {
+    value.isFinite ? min(1_000_000, max(0, value)) : fallback
+}
+
+private func ptInspectorNonNegative(_ value: Float, fallback: CGFloat) -> CGFloat {
+    value.isFinite ? min(1_000_000, CGFloat(max(0, value))) : fallback
+}
+
+private func ptInspectorUnit(_ value: Float, fallback: Float) -> Float {
+    value.isFinite ? min(1, max(0, value)) : fallback
+}
+
+private func ptInspectorFinitePoint(_ value: CGPoint, fallback: CGPoint) -> CGPoint {
+    guard value.x.isFinite, value.y.isFinite else { return fallback }
+    return CGPoint(x: min(1_000, max(-1_000, value.x)),
+                   y: min(1_000, max(-1_000, value.y)))
+}
+
+private func ptInspectorFiniteSize(_ value: CGSize, fallback: CGSize) -> CGSize {
+    guard value.width.isFinite, value.height.isFinite else { return fallback }
+    return CGSize(width: min(1_000_000, max(-1_000_000, value.width)),
+                  height: min(1_000_000, max(-1_000_000, value.height)))
 }

@@ -13,6 +13,7 @@ import PToolsDebugConsoleUI
 import PToolsDebugCore
 import ptools
 import PooToolsShare
+import PToolsDebugRuntime
 #endif
 #if SWIFT_PACKAGE
 import PToolsDevice

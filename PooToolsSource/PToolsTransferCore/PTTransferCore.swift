@@ -154,6 +154,10 @@ public struct PTTransferRequest: Sendable, Equatable {
     public let policy: PTTransferPolicy
     public let headers: [String: String]
     public let allowsResume: Bool
+    /// Optional caller-owned account/session scope for durable resume data.
+    /// Do not put a token or other secret here; the queue stores only a
+    /// one-way digest. When omitted, the queue derives a request/source scope.
+    public let resumeScope: String?
     public let downloadConfiguration: PTTransferDownloadConfiguration
 
     public init(id: PTTransferID = .init(),
@@ -166,6 +170,7 @@ public struct PTTransferRequest: Sendable, Equatable {
                 policy: PTTransferPolicy = .init(),
                 headers: [String: String] = [:],
                 allowsResume: Bool = true,
+                resumeScope: String? = nil,
                 downloadConfiguration: PTTransferDownloadConfiguration = .init()) {
         self.id = id
         self.source = source
@@ -177,6 +182,8 @@ public struct PTTransferRequest: Sendable, Equatable {
         self.policy = policy
         self.headers = headers
         self.allowsResume = allowsResume
+        let normalizedScope = resumeScope?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.resumeScope = normalizedScope?.isEmpty == false ? normalizedScope : nil
         self.downloadConfiguration = downloadConfiguration
     }
 }

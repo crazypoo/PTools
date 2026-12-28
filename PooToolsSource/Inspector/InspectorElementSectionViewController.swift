@@ -51,6 +51,7 @@ final class InspectorElementSectionViewController: UIViewController, DataReloadi
     }
 
     private var hasAddedFormViews = false
+    private var mutationGeneration: UInt64 = 0
 
     init(view: InspectorElementSectionView) {
         viewCode = view
@@ -92,6 +93,29 @@ final class InspectorElementSectionViewController: UIViewController, DataReloadi
         }
 
         addFormViewsIfNeeded()
+    }
+
+    /// Invalidates queued writes without retaining the inspected element or
+    /// allowing a stale operation to cross a scene/panel replacement.
+    func cancelPendingMutations() {
+        mutationGeneration &+= 1
+    }
+
+    private func beginMutation() -> InspectorElementMutationToken {
+        mutationGeneration &+= 1
+        return InspectorElementMutationToken(
+            ownerID: ObjectIdentifier(self),
+            sceneID: viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
+            generation: mutationGeneration
+        )
+    }
+
+    private func isCurrentMutation(_ token: InspectorElementMutationToken) -> Bool {
+        guard token.ownerID == ObjectIdentifier(self),
+              token.generation == mutationGeneration else {
+            return false
+        }
+        return token.sceneID == viewIfLoaded?.window?.windowScene?.session.persistentIdentifier
     }
 
     private func addFormViewsIfNeeded() {
@@ -147,7 +171,7 @@ final class InspectorElementSectionViewController: UIViewController, DataReloadi
             self.addFormViewsIfNeeded()
         }
 
-        guard animated else {
+        guard animated, UIAccessibility.isReduceMotionEnabled == false else {
             viewCode.state = state
             return
         }
@@ -301,8 +325,10 @@ extension InspectorElementSectionViewController {
     @objc private func valueChanged(_ sender: AnyObject) {
         for (property, formView) in formViews where formView === sender {
             delegate?.inspectorElementSectionViewController(self, willUpdate: property)
+            let mutation = beginMutation()
 
-            let updateValueOperation = MainThreadOperation(name: "update property value") {
+            let updateValueOperation = MainThreadOperation(name: "update property value") { [weak self] in
+                guard let self, self.isCurrentMutation(mutation) else { return }
                 switch (property, formView) {
                 case let (.stepper(_, _, _, _, _, handler), stepperControl as StepperControl):
                     handler?(stepperControl.value)
@@ -373,7 +399,7 @@ extension InspectorElementSectionViewController {
             }
 
             let didUpdateOperation = MainThreadOperation(name: "did update property value") { [weak self] in
-                guard let self = self else { return }
+                guard let self, self.isCurrentMutation(mutation) else { return }
 
                 self.delegate?.inspectorElementSectionViewController(self, didUpdate: property)
             }
@@ -386,6 +412,7 @@ extension InspectorElementSectionViewController {
     }
 
     func reloadData() {
+        cancelPendingMutations()
         for (property, formView) in formViews {
             switch (property, formView) {
             case (.separator, _),

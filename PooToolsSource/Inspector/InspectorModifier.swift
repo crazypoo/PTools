@@ -34,6 +34,7 @@ public extension View {
 
 struct InspectorModifier: ViewModifier {
     @Binding var isPresented: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var viewHierarchyLayers: [Inspector.ViewHierarchyLayer]?
 
@@ -57,14 +58,16 @@ struct InspectorModifier: ViewModifier {
                     elementLibraries: elementLibraries,
                     elementIconProvider: inspectorIconProvider,
                     didFinish: {
-                        let _ = withAnimation(.spring) {
+                        let _ = withAnimation(reduceMotion ? nil : .spring) {
                             PTGCDManager.shared.runOnMain {
                                 self.isPresented = false
                             }
                         }
                     }
                 )
-                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .center)))
+                .transition(reduceMotion
+                    ? .opacity
+                    : .opacity.combined(with: .scale(scale: 0.9, anchor: .center)))
             }
         }
     }

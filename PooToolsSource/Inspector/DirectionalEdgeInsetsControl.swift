@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class DirectionalEdgeInsetsControl: BaseFormControl {
     var insets: NSDirectionalEdgeInsets {
@@ -93,7 +90,7 @@ final class DirectionalEdgeInsetsControl: BaseFormControl {
         StepperControl(
             title: .none,
             value: .zero,
-            range: -Double.infinity...Double.infinity,
+            range: -1_000_000...1_000_000,
             stepValue: 1,
             isDecimalValue: true
         ).then {

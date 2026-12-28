@@ -7,38 +7,10 @@ import PToolsUIFoundation
 import PToolsStudioProtocolCore
 import PToolsDebugInspectorCore
 import PToolsDebugInspectorUI
+import PToolsDebugInspectorRuntime
 import PToolsDebugStorageCore
-import PooToolsDEBUG
+import PToolsDebugRuntime
 #endif
-
-@MainActor
-private final class PTStudioWeakView {
-    weak var view: UIView?
-    init(_ view: UIView) { self.view = view }
-}
-
-/// PR52/54: read-only Debug Inspector metadata. Keep all constraint details
-/// aggregated; no owner pointers, raw constraint descriptions or custom class
-/// member values cross the authorized diagnostics transport.
-@MainActor
-private enum PTStudioInspectorLayoutMetadata {
-    static func attributes(for view: UIView) -> [String: String] {
-        let installedConstraints = view.constraints
-        let activeCount = installedConstraints.reduce(into: 0) { count, constraint in
-            if constraint.isActive { count += 1 }
-        }
-        return [
-            "isHidden": String(view.isHidden),
-            "alpha": String(format: "%.2f", Double(view.alpha)),
-            "subviewCount": String(view.subviews.count),
-            "clipsToBounds": String(view.clipsToBounds),
-            "translatesAutoresizingMaskIntoConstraints":
-                String(view.translatesAutoresizingMaskIntoConstraints),
-            "ownActiveConstraints": String(activeCount),
-            "ownTotalConstraints": String(installedConstraints.count)
-        ]
-    }
-}
 
 /// Opt-in Debug-only diagnostics. This is independent of the established
 /// read-only Network schema-v1 Bridge. No method evaluates arbitrary code.
@@ -47,18 +19,27 @@ public final class PTStudioDiagnosticAgent {
     public static let shared = PTStudioDiagnosticAgent()
 
     private struct Edit {
-        let reference: PTStudioWeakView
-        let hidden: Bool
-        let alpha: CGFloat
+        let receipt: PTDebugInspectorMutationReceipt
     }
     private var worker: Task<Void, Never>?
     private var client: PTStudioDiagnosticHTTPSClient?
     private var activePeerID: String?
-    private var identifiers: [ObjectIdentifier: UUID] = [:]
-    private var referencedViews: [String: PTStudioWeakView] = [:]
+    private let inspectorRuntime = PTDebugInspectorRuntime()
+    private var highlightOwnerID = UUID()
     private var edits: [Edit] = []
     private var logs: [String] = []
+    private var lastRemoteSnapshot: PTDebugInspectorSnapshot?
+    private var lastRemoteSnapshotTime: TimeInterval = 0
+    private var lastRemoteSnapshotIncludedPreview = false
+    private var lastRemoteSnapshotRevision: UInt64 = 0
     private init() {}
+
+    private enum RemoteCapability {
+        case diagnostics
+        case preview
+        case highlight
+        case editing
+    }
 
     /// Enables only after the developer has opted in and paired this exact Mac.
     /// Call after onBridgeStarted and when the Debug consent switch changes.
@@ -73,6 +54,12 @@ public final class PTStudioDiagnosticAgent {
         }
         if activePeerID == peer.id, worker != nil { return }
         await stop()
+        inspectorRuntime.start()
+        highlightOwnerID = UUID()
+        inspectorRuntime.highlightHandler = { [weak self] view in
+            guard let self else { return }
+            PTDebugInspectorHighlight.show(view, ownerID: self.highlightOwnerID)
+        }
         do {
             let client = try PTStudioDiagnosticHTTPSClient(endpoint: endpoint, credentials: credentials)
             self.client = client
@@ -114,9 +101,14 @@ public final class PTStudioDiagnosticAgent {
         let previous = client
         client = nil
         activePeerID = nil
-        referencedViews.removeAll()
-        identifiers.removeAll()
+        inspectorRuntime.highlightHandler = nil
+        inspectorRuntime.stop()
+        PTDebugInspectorHighlight.stop(ownerID: highlightOwnerID)
         edits.removeAll()
+        lastRemoteSnapshot = nil
+        lastRemoteSnapshotTime = 0
+        lastRemoteSnapshotIncludedPreview = false
+        lastRemoteSnapshotRevision = 0
         await PTInstrumentRecorder.shared.releaseStudioSamplerIfOwned()
         await previous?.close()
     }
@@ -133,62 +125,115 @@ public final class PTStudioDiagnosticAgent {
     private func execute(_ command: PTStudioDiagnosticCommand,
                          sessionID: UUID) async -> PTStudioDiagnosticReply {
         guard command.schemaVersion == 2, command.sessionID == sessionID,
-              UserDefaults.standard.bool(forKey: "PTStudio.diagnosticsEnabled") else {
+              isAllowed(.diagnostics) else {
             return reply(command, sessionID: sessionID, success: false, message: "Not authorized")
         }
-        let editing = UserDefaults.standard.bool(forKey: "PTStudio.editingEnabled")
         switch (command.domain, command.operation) {
         case (.inspector, "snapshot"):
-            let previewEnabled = UserDefaults.standard.bool(forKey: "PTStudio.previewEnabled")
-            let tree = snapshot(includePreview: previewEnabled)
+            let previewEnabled = isAllowed(.preview)
+            let now = ProcessInfo.processInfo.systemUptime
+            let canReuse = lastRemoteSnapshot != nil &&
+                previewEnabled == lastRemoteSnapshotIncludedPreview &&
+                now - lastRemoteSnapshotTime < 0.08
+            let snapshot: PTDebugInspectorSnapshot?
+            if canReuse {
+                snapshot = lastRemoteSnapshot
+            } else {
+                snapshot = await inspectorRuntime.snapshotLatest(options: .init(
+                    maxNodes: 900,
+                    maxDepth: 20,
+                    maxPreviewCount: previewEnabled ? 1 : 0,
+                    maxPreviewBytes: 120_000))
+                if let snapshot {
+                    lastRemoteSnapshot = snapshot
+                    lastRemoteSnapshotTime = now
+                    lastRemoteSnapshotIncludedPreview = previewEnabled
+                    lastRemoteSnapshotRevision = inspectorRuntime.snapshotRevision
+                }
+            }
+            guard let snapshot else {
+                return reply(command, sessionID: sessionID, success: false, message: "Snapshot superseded")
+            }
+            let tree = snapshot.nodes.map(wireEntry)
+            let snapshotRevision = lastRemoteSnapshotRevision
             // A snapshot still traverses the current UI on MainActor, but unchanged
             // trees avoid JSON image/attribute transfer and Mac list invalidation.
             guard !previewEnabled,
-                  let digest = PTDebugInspectorSnapshotSignature.fingerprint(entries: tree) else {
-                return reply(command, sessionID: sessionID, entries: tree)
+                  let digest = PTDebugInspectorSnapshotSignature.fingerprint(snapshot: snapshot) else {
+                return reply(command, sessionID: sessionID,
+                             snapshotRevision: snapshotRevision,
+                             entries: tree)
             }
             if command.arguments["knownFingerprint"] == digest {
-                return reply(command, sessionID: sessionID, message: "unchanged:" + digest)
+                return reply(command, sessionID: sessionID,
+                             message: "unchanged:" + digest,
+                             snapshotRevision: snapshotRevision)
             }
             return reply(command, sessionID: sessionID,
-                         message: "fingerprint:" + digest, entries: tree)
+                         message: "fingerprint:" + digest,
+                         snapshotRevision: snapshotRevision,
+                         entries: tree)
         case (.inspector, "highlight"):
-            guard let view = referencedViews[command.targetID ?? ""]?.view else {
+            guard isAllowed(.highlight), UIApplication.shared.applicationState == .active else {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: "Highlight not authorized")
+            }
+            guard let revision = requiredSnapshotRevision(from: command),
+                  revision == inspectorRuntime.snapshotRevision else {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: "Snapshot revision required or expired")
+            }
+            guard let view = inspectorRuntime.registry.view(for: command.targetID ?? "") else {
                 return reply(command, sessionID: sessionID, success: false, message: "View expired")
             }
             highlight(view)
             return reply(command, sessionID: sessionID, message: "Highlighted")
         case (.inspector, "setHidden"), (.inspector, "setAlpha"):
-            guard editing, let view = referencedViews[command.targetID ?? ""]?.view,
-                  view.window != nil, !(view is UIWindow) else {
+            guard isAllowed(.editing),
+                  let targetID = command.targetID,
+                  let revision = requiredSnapshotRevision(from: command),
+                  let expectedValue = command.arguments["expectedValue"] else {
                 return reply(command, sessionID: sessionID, success: false,
-                             message: "Editing disabled or view expired")
+                             message: "Editing disabled or snapshot version missing")
             }
-            edits.append(Edit(reference: PTStudioWeakView(view),
-                              hidden: view.isHidden, alpha: view.alpha))
-            if edits.count > 20 { edits.removeFirst() }
-            if command.operation == "setHidden" {
-                guard let raw = command.arguments["value"], ["true", "false"].contains(raw) else {
-                    edits.removeLast()
-                    return reply(command, sessionID: sessionID, success: false, message: "Invalid value")
-                }
-                view.isHidden = raw == "true"
-            } else {
-                guard let raw = command.arguments["value"], let alpha = Double(raw),
-                      alpha.isFinite, (0.1...1).contains(alpha) else {
-                    edits.removeLast()
-                    return reply(command, sessionID: sessionID, success: false, message: "Invalid alpha")
-                }
-                view.alpha = CGFloat(alpha)
+            guard let rawValue = command.arguments["value"] else {
+                return reply(command, sessionID: sessionID, success: false, message: "Invalid value")
             }
-            return reply(command, sessionID: sessionID, message: "Applied (Debug only)")
+            let property: PTDebugInspectorMutationProperty =
+                command.operation == "setHidden" ? .isHidden : .alpha
+            do {
+                let receipt = try inspectorRuntime.applyMutation(
+                    sessionID: sessionID, nodeID: targetID,
+                    snapshotRevision: revision, property: property,
+                    value: rawValue, expectedCurrentValue: expectedValue)
+                edits.append(Edit(receipt: receipt))
+                if edits.count > 20 { edits.removeFirst(edits.count - 20) }
+                return reply(command, sessionID: sessionID, message: "Applied (Debug only)")
+            } catch let error as PTDebugInspectorMutationError {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: error.rawValue)
+            } catch {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: "Mutation rejected")
+            }
         case (.inspector, "undo"):
-            guard editing, let edit = edits.popLast(), let view = edit.reference.view else {
+            guard isAllowed(.editing),
+                  let edit = edits.last,
+                  command.targetID == nil || command.targetID == edit.receipt.nodeID else {
                 return reply(command, sessionID: sessionID, success: false, message: "Nothing to undo")
             }
-            view.isHidden = edit.hidden
-            view.alpha = edit.alpha
-            return reply(command, sessionID: sessionID, message: "Restored")
+            do {
+                try inspectorRuntime.restoreMutation(edit.receipt,
+                                                     expectedCurrentValue: edit.receipt.appliedValue)
+                edits.removeLast()
+                return reply(command, sessionID: sessionID, message: "Restored")
+            } catch let error as PTDebugInspectorMutationError {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: error.rawValue)
+            } catch {
+                return reply(command, sessionID: sessionID, success: false,
+                             message: "Undo rejected")
+            }
         case (.storage, "list"), (.database, "list"):
             let databasesOnly = command.domain == .database
             let records = await Task.detached(priority: .utility) {
@@ -227,73 +272,48 @@ public final class PTStudioDiagnosticAgent {
 
     private func reply(_ command: PTStudioDiagnosticCommand, sessionID: UUID,
                        success: Bool = true, message: String? = nil,
+                       snapshotRevision: UInt64? = nil,
                        entries: [PTStudioDiagnosticEntry] = []) -> PTStudioDiagnosticReply {
         PTStudioDiagnosticPrivacy.sanitize(
             PTStudioDiagnosticReply(id: command.id, sessionID: sessionID,
                                     success: success, message: message,
+                                    snapshotRevision: snapshotRevision,
                                     entries: Array(entries.prefix(1200))))
     }
 
-    private func snapshot(includePreview: Bool) -> [PTStudioDiagnosticEntry] {
-        var result: [PTStudioDiagnosticEntry] = []
-        result.reserveCapacity(900)
-        var live: [String: PTStudioWeakView] = [:]
-        live.reserveCapacity(900)
-        var hasPreview = false
-        func append(_ view: UIView, parentID: String?, depth: Int, isWindow: Bool) {
-            guard result.count < 900, depth < 20 else { return }
-            let oid = ObjectIdentifier(view)
-            let id = identifiers[oid] ?? UUID()
-            identifiers[oid] = id
-            let value = id.uuidString.lowercased()
-            live[value] = PTStudioWeakView(view)
-            let frame = view.convert(view.bounds, to: nil)
-            // Offscreen/transition geometry must not poison the entire reply.
-            guard [frame.minX, frame.minY, frame.width, frame.height]
-                .allSatisfy({ $0.isFinite && abs($0) <= 100_000 }) else { return }
-            var preview: String?
-            // One bounded preview per snapshot. Multiple full-window previews
-            // could exceed the collector's 512 KiB reply limit.
-            if isWindow && includePreview && !hasPreview
-                && view.bounds.width > 0 && view.bounds.height > 0 {
-                let size = CGSize(width: min(460, view.bounds.width),
-                                  height: min(600, view.bounds.height))
-                let renderer = UIGraphicsImageRenderer(size: size)
-                let image = renderer.image { _ in
-                    view.drawHierarchy(in: CGRect(origin: .zero, size: size),
-                                       afterScreenUpdates: false)
-                }
-                preview = image.jpegData(compressionQuality: 0.45)?.base64EncodedString()
-                if (preview?.count ?? 0) > 120_000 { preview = nil }
-                hasPreview = preview != nil
-            }
-            result.append(PTStudioDiagnosticEntry(
-                id: value, parentID: parentID,
-                kind: "UIView", name: String(describing: type(of: view)),
-                detail: "depth \(depth) • \(view.subviews.count) subviews",
-                frame: PTStudioRect(x: Double(frame.minX), y: Double(frame.minY),
-                                    width: Double(frame.width), height: Double(frame.height)),
-                attributes: PTStudioInspectorLayoutMetadata.attributes(for: view),
-                previewBase64: preview
-            ))
-            for child in view.subviews { append(child, parentID: value, depth: depth + 1, isWindow: false) }
+    private func requiredSnapshotRevision(from command: PTStudioDiagnosticCommand) -> UInt64? {
+        guard let raw = command.arguments["snapshotRevision"],
+              let revision = UInt64(raw), revision > 0 else { return nil }
+        return revision
+    }
+
+    private func isAllowed(_ capability: RemoteCapability) -> Bool {
+        let defaults = UserDefaults.standard
+        // The local opt-in switch is necessary but not sufficient: a command
+        // is only valid while the exact paired peer and its HTTPS client are
+        // still alive. This keeps a stale queued command from becoming a
+        // local-only Inspector permission.
+        guard defaults.bool(forKey: "PTStudio.diagnosticsEnabled"),
+              activePeerID != nil,
+              client != nil else { return false }
+        switch capability {
+        case .diagnostics:
+            return true
+        case .preview:
+            return defaults.bool(forKey: "PTStudio.previewEnabled")
+        case .highlight:
+            return true
+        case .editing:
+            return defaults.bool(forKey: "PTStudio.editingEnabled")
         }
-        for scene in PTUIKitSceneResolver.connectedWindowScenes() {
-            guard scene.activationState == .foregroundActive else { continue }
-            for window in scene.windows where !window.isHidden {
-                append(window, parentID: nil, depth: 0, isWindow: true)
-            }
-        }
-        referencedViews = live
-        if identifiers.count > 2000 {
-            let activeIDs = Set(live.keys)
-            identifiers = identifiers.filter { activeIDs.contains($0.value.uuidString.lowercased()) }
-        }
-        return result
+    }
+
+    private func wireEntry(_ node: PTDebugInspectorNode) -> PTStudioDiagnosticEntry {
+        PTDebugInspectorWireMapper.entry(from: node)
     }
 
     private func highlight(_ view: UIView) {
-        PTDebugInspectorHighlight.show(view)
+        inspectorRuntime.highlight(view)
     }
 
     private func performanceInventory() async -> [PTStudioDiagnosticEntry] {

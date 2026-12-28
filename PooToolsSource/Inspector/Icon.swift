@@ -6,9 +6,6 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class Icon: BaseView {
     let glpyh: Glyph
@@ -41,7 +38,7 @@ final class Icon: BaseView {
     }
 
     override var description: String {
-        "\(className) '\(glpyh)'"
+        "\(String(describing: type(of: self))) '\(glpyh)'"
     }
 
     override func setup() {

@@ -265,8 +265,9 @@ extension ElementInspectorCoordinator: @MainActor ViewHierarchyActionableProtoco
 
 extension ElementInspectorCoordinator: @MainActor DismissablePresentationProtocol {
     @MainActor func dismissPresentation(animated: Bool) {
-        if let presentingViewController = navigationController.presentingViewController {
-            presentingViewController.dismiss(animated: animated, completion: nil)
+        dismissPresentedContent(animated: animated) { [weak self] in
+            guard let self, navigationController.presentingViewController != nil else { return }
+            navigationController.presentingViewController?.dismiss(animated: false)
         }
     }
 }

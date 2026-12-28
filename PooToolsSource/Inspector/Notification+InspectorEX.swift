@@ -8,27 +8,19 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 public extension Notification {
     
     /// This property contains information about the keyboard animation, if applicable.
     var keyboardAnimationInfo: KeyboardAnimationInfo? {
-        guard
-            userInfo?[.keyboardIsLocalKey] as? Bool == true,
-            let duration = userInfo?[.durationKey] as? Double,
-            let keyboardFrame = userInfo?[.frameKey] as? CGRect,
-            let curveValue = userInfo?[.curveKey] as? Int,
-            let curve = UIView.AnimationCurve(rawValue: curveValue)
-        else {
-            return nil
-        }
+        guard let snapshot = PTKeyboardAnimationSnapshot(notification: self) else { return nil }
         
         return KeyboardAnimationInfo(
-            duration: duration,
-            keyboardFrame: keyboardFrame,
-            curve: curve
+            duration: snapshot.duration,
+            keyboardFrame: snapshot.keyboardFrame,
+            curve: snapshot.curve
         )
     }
     

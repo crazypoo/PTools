@@ -18,12 +18,35 @@ final class ViewHierarchy {
     init(application: UIApplication) {
         self.application = application
     }
+
+    // English: Inspect only windows belonging to connected foreground scenes.
+    // The old UIApplication.currentWindows projection could mix scenes and
+    // silently select a window from another display.
+    // 中文：只采集已连接前台 scene 的窗口，避免 currentWindows 把不同 scene
+    // 或外接屏窗口混在一起后误选。
+    static func windows(for application: UIApplication) -> [UIWindow] {
+        application.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter {
+                $0.activationState == .foregroundActive ||
+                $0.activationState == .foregroundInactive
+            }
+            .sorted { $0.session.persistentIdentifier < $1.session.persistentIdentifier }
+            .flatMap { scene in
+                scene.windows.sorted {
+                    if $0.windowLevel != $1.windowLevel {
+                        return $0.windowLevel.rawValue < $1.windowLevel.rawValue
+                    }
+                    return ($0.isKeyWindow ? 0 : 1) < ($1.isKeyWindow ? 0 : 1)
+                }
+            }
+    }
 }
 
 // MARK: - ViewHierarchyRepresentable
 
 extension ViewHierarchy: @MainActor ViewHierarchyRepresentable {
-    var windows: [UIWindow] { application.currentWindows ?? [] }
+    var windows: [UIWindow] { Self.windows(for: application) }
 
     var keyWindow: UIWindow? { windows.first(where: \.isKeyWindow) }
 

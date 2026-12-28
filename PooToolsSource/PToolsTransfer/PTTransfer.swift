@@ -25,18 +25,43 @@ public struct PTBackgroundTransferCapability: Sendable, Equatable {
 private actor PTTransferResumeStoreCoordinator {
     private struct Envelope: Codable, Sendable {
         let owner: UUID
+        let scope: String
         let data: Data
     }
 
+    private struct Lease: Equatable {
+        let owner: UUID
+        let scope: String
+    }
+
     private let store: any PTTransferResumeStore
-    private var owners: [PTTransferID: UUID] = [:]
+    private var leases: [PTTransferID: Lease] = [:]
 
     init(store: any PTTransferResumeStore) {
         self.store = store
     }
 
-    func begin(_ owner: UUID, for id: PTTransferID) {
-        owners[id] = owner
+    func begin(_ requestedOwner: UUID,
+               for id: PTTransferID,
+               scope: String,
+               adoptExisting: Bool = true) async -> UUID {
+        if adoptExisting,
+           let stored = try? await store.load(for: id),
+           let envelope = try? JSONDecoder().decode(Envelope.self, from: stored),
+           envelope.scope == scope {
+            leases[id] = Lease(owner: envelope.owner, scope: scope)
+            return envelope.owner
+        }
+
+        // Raw legacy bytes have no account/source scope. Reject them instead
+        // of allowing an unrelated request to claim the blob.
+        if let stored = try? await store.load(for: id) {
+            _ = try? await store.compareAndSwap(expected: stored,
+                                                 replacement: nil,
+                                                 for: id)
+        }
+        leases[id] = Lease(owner: requestedOwner, scope: scope)
+        return requestedOwner
     }
 
     func load(for id: PTTransferID) async throws -> Data? {
@@ -47,50 +72,51 @@ private actor PTTransferResumeStoreCoordinator {
             // data because their account/source scope is unknowable.
             return nil
         }
-        guard let owner = owners[id], envelope.owner == owner else { return nil }
+        guard let lease = leases[id],
+              envelope.owner == lease.owner,
+              envelope.scope == lease.scope else { return nil }
         return envelope.data
     }
 
     func save(_ data: Data, expected: Data?, for id: PTTransferID, owner: UUID) async throws {
-        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        guard let lease = leases[id], lease.owner == owner else { throw PTTransferError.cancelled }
         let current = try await store.load(for: id)
-        let currentValue = logicalValue(current, owner: owner)
+        let currentValue = logicalValue(current, lease: lease)
         guard currentValue == expected else { throw PTTransferError.invalidResumeData }
-        guard owners[id] == owner else { throw PTTransferError.cancelled }
-        let replacement = try JSONEncoder().encode(Envelope(owner: owner, data: data))
+        guard leases[id] == lease else { throw PTTransferError.cancelled }
+        let replacement = try JSONEncoder().encode(Envelope(owner: owner, scope: lease.scope, data: data))
         guard try await store.compareAndSwap(expected: current, replacement: replacement, for: id) else {
             throw PTTransferError.invalidResumeData
         }
     }
 
     func remove(for id: PTTransferID, owner: UUID) async throws {
-        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        guard let lease = leases[id], lease.owner == owner else { throw PTTransferError.cancelled }
         let current = try await store.load(for: id)
-        guard owners[id] == owner else { throw PTTransferError.cancelled }
+        guard leases[id] == lease else { throw PTTransferError.cancelled }
         guard try await store.compareAndSwap(expected: current, replacement: nil, for: id) else {
             throw PTTransferError.invalidResumeData
         }
     }
 
     func terminal(for id: PTTransferID, owner: UUID) async throws {
-        guard owners[id] == owner else { return }
+        guard let lease = leases[id], lease.owner == owner else { return }
         let current = try await store.load(for: id)
-        guard owners[id] == owner else { return }
+        guard leases[id] == lease else { return }
         _ = try? await store.compareAndSwap(expected: current, replacement: nil, for: id)
-        // Keep a tombstone owner in memory. An older save that was already in
-        // the backend actor cannot resurrect usable resume data after a
-        // terminal transition; the next begin() replaces this tombstone.
-        if owners[id] == owner { owners[id] = UUID() }
+        // Remove the lease after the compare-and-swap. A late save using the
+        // old lease now fails its owner check and cannot resurrect data.
+        if leases[id] == lease { leases[id] = nil }
     }
 
-    private func logicalValue(_ stored: Data?, owner: UUID) -> Data? {
+    private func logicalValue(_ stored: Data?, lease: Lease) -> Data? {
         guard let stored else { return nil }
         guard let envelope = try? JSONDecoder().decode(Envelope.self, from: stored) else {
             // Legacy raw bytes have no owner scope and must be replaced rather
             // than compared as if they belonged to the current generation.
             return nil
         }
-        return envelope.owner == owner ? envelope.data : nil
+        return envelope.owner == lease.owner && envelope.scope == lease.scope ? envelope.data : nil
     }
 }
 
@@ -99,6 +125,11 @@ public actor PTTransferQueue: PTTransferService {
     // Every owner of an ID gets a generation. A waiter from an older
     // transaction must never clear or publish state for a newer one.
     private var transactionGenerations: [PTTransferID: UUID] = [:]
+    // Durable resume ownership is separate from the in-memory transaction
+    // generation. A resumed envelope may keep its owner across relaunches,
+    // while every new operation still gets a fresh cancellation generation.
+    private var resumeOwners: [PTTransferID: UUID] = [:]
+    private var resumeScopes: [PTTransferID: String] = [:]
     private var downloadControllers: [PTTransferID: PTTransferDownloadController] = [:]
     private var states: [PTTransferID: PTTransferState] = [:]
     private var requests: [PTTransferID: PTTransferRequest] = [:]
@@ -138,7 +169,11 @@ public actor PTTransferQueue: PTTransferService {
         downloadControllers[request.id]?.cancel()
         let generation = UUID()
         transactionGenerations[request.id] = generation
-        await resumeStore?.begin(generation, for: request.id)
+        resumeScopes[request.id] = Self.resumeScope(for: request)
+        resumeOwners[request.id] = await resumeStore?.begin(generation,
+                                                            for: request.id,
+                                                            scope: resumeScopes[request.id] ?? "request:\(request.id)",
+                                                            adoptExisting: true) ?? generation
         guard transactionGenerations[request.id] == generation else {
             throw PTTransferError.cancelled
         }
@@ -223,7 +258,12 @@ public actor PTTransferQueue: PTTransferService {
         let previousController = downloadControllers[id]
         let generation = UUID()
         transactionGenerations[id] = generation
-        await resumeStore?.begin(generation, for: id)
+        let scope = resumeScopes[id] ?? requests[id].map { Self.resumeScope(for: $0) } ?? "request:\(id)"
+        resumeScopes[id] = scope
+        resumeOwners[id] = await resumeStore?.begin(generation,
+                                                    for: id,
+                                                    scope: scope,
+                                                    adoptExisting: false) ?? generation
         guard transactionGenerations[id] == generation else { return }
         previousController?.cancel()
         previousTask?.cancel()
@@ -231,9 +271,10 @@ public actor PTTransferQueue: PTTransferService {
         states[id] = .cancelled
         recordTerminal(.failed(.cancelled), for: id)
         if let resumeStore {
-            _ = try? await resumeStore.terminal(for: id, owner: generation)
+            _ = try? await resumeStore.terminal(for: id, owner: resumeOwners[id] ?? generation)
             guard transactionGenerations[id] == generation else { return }
         }
+        resumeOwners[id] = nil
         tasks[id] = nil
         downloadControllers[id] = nil
         progressStartedAt[id] = nil
@@ -255,7 +296,7 @@ public actor PTTransferQueue: PTTransferService {
                         try await resumeStore.save(data,
                                                    expected: expected,
                                                    for: id,
-                                                   owner: generation)
+                                                   owner: resumeOwners[id] ?? generation)
                     }
                 } catch {
                     guard transactionGenerations[id] == generation else { return }
@@ -267,7 +308,7 @@ public actor PTTransferQueue: PTTransferService {
             } else {
                 guard transactionGenerations[id] == generation else { return }
                 do {
-                    try await resumeStore?.remove(for: id, owner: generation)
+                    try await resumeStore?.remove(for: id, owner: resumeOwners[id] ?? generation)
                 } catch {
                     guard transactionGenerations[id] == generation else { return }
                     states[id] = .failed("Resume data cleanup failed: \(error)")
@@ -288,7 +329,12 @@ public actor PTTransferQueue: PTTransferService {
         guard let request = requests[id], states[id] == .paused else { throw PTTransferError.invalidRequest }
         let generation = UUID()
         transactionGenerations[id] = generation
-        await resumeStore?.begin(generation, for: id)
+        let scope = resumeScopes[id] ?? Self.resumeScope(for: request)
+        resumeScopes[id] = scope
+        resumeOwners[id] = await resumeStore?.begin(generation,
+                                                    for: id,
+                                                    scope: scope,
+                                                    adoptExisting: true) ?? generation
         guard transactionGenerations[id] == generation else {
             throw PTTransferError.cancelled
         }
@@ -338,7 +384,12 @@ public actor PTTransferQueue: PTTransferService {
         }
         let generation = UUID()
         transactionGenerations[id] = generation
-        await resumeStore?.begin(generation, for: id)
+        let scope = resumeScopes[id] ?? Self.resumeScope(for: request)
+        resumeScopes[id] = scope
+        resumeOwners[id] = await resumeStore?.begin(generation,
+                                                    for: id,
+                                                    scope: scope,
+                                                    adoptExisting: true) ?? generation
         guard transactionGenerations[id] == generation else {
             throw PTTransferError.cancelled
         }
@@ -382,8 +433,13 @@ public actor PTTransferQueue: PTTransferService {
               terminalResults[id] != nil else { return }
         terminalResults[id] = nil
         terminalResultOrder.removeAll { $0 == id }
+        requests[id] = nil
+        states[id] = nil
         progress[id] = nil
         progressStartedAt[id] = nil
+        transactionGenerations[id] = nil
+        resumeOwners[id] = nil
+        resumeScopes[id] = nil
     }
 
     private func observe(task: Task<URL, Error>,
@@ -435,7 +491,8 @@ public actor PTTransferQueue: PTTransferService {
         tasks[id] = nil
         downloadControllers[id] = nil
         progressStartedAt[id] = nil
-        _ = try? await resumeStore?.terminal(for: id, owner: generation)
+        _ = try? await resumeStore?.terminal(for: id, owner: resumeOwners[id] ?? generation)
+        resumeOwners[id] = nil
         trimTerminalResults()
     }
 
@@ -447,20 +504,58 @@ public actor PTTransferQueue: PTTransferService {
 
     private func trimTerminalResults() {
         guard terminalResultOrder.count > terminalResultCapacity else { return }
-        var retained: [PTTransferID] = []
-        for id in terminalResultOrder {
-            // A live waiter owns its terminal result. It may temporarily take
-            // the count above the normal cap, but completed results without a
-            // waiter are evicted oldest-first and cannot grow unbounded.
-            if waiterCounts[id, default: 0] == 0,
-               retained.count >= terminalResultCapacity {
-                terminalResults[id] = nil
-                continue
-            }
-            retained.append(id)
+        // Keep the newest terminal results. A live waiter is always retained,
+        // even when it temporarily takes the cache over the normal cap.
+        let newest = Set(terminalResultOrder.suffix(terminalResultCapacity))
+        let live = Set(terminalResultOrder.filter { waiterCounts[$0, default: 0] > 0 })
+        let keep = newest.union(live)
+        for id in terminalResultOrder where !keep.contains(id) {
+            terminalResults[id] = nil
+            requests[id] = nil
+            states[id] = nil
+            progress[id] = nil
+            progressStartedAt[id] = nil
+            transactionGenerations[id] = nil
+            resumeOwners[id] = nil
+            resumeScopes[id] = nil
         }
-        terminalResultOrder = retained
+        terminalResultOrder.removeAll { !keep.contains($0) }
     }
+
+    private static func resumeScope(for request: PTTransferRequest) -> String {
+        if let explicit = request.resumeScope {
+            return "explicit:" + digest(explicit)
+        }
+        var material: [String] = []
+        switch request.source {
+        case .download(let url): material.append("download:" + sanitizedURL(url))
+        case .upload(let fileURL, let endpoint):
+            material.append("upload:\(fileURL.standardizedFileURL.path):" + sanitizedURL(endpoint))
+        case .uploadData(_, let endpoint): material.append("uploadData:" + sanitizedURL(endpoint))
+        case .uploadMultipart(let parts, let endpoint):
+            material.append("multipart:\(parts.map(\.name).joined(separator: ",")):" + sanitizedURL(endpoint))
+        }
+        material.append("destination:\(request.destination?.standardizedFileURL.path ?? "temporary")")
+        material.append("checksum:\(request.checksum ?? "")")
+        material.append("headers:\(request.headers.keys.sorted().joined(separator: ","))")
+        return "derived:" + digest(material.joined(separator: "|"))
+    }
+
+    private static func sanitizedURL(_ url: URL) -> String {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            return url.scheme ?? "unknown"
+        }
+        components.user = nil
+        components.password = nil
+        components.query = nil
+        components.fragment = nil
+        return components.string ?? url.scheme ?? "unknown"
+    }
+
+    private static func digest(_ value: String) -> String {
+        SHA256.hash(data: Data(value.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
 
     private func updateProgress(id: PTTransferID,
                                 generation: UUID,

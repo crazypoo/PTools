@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 @MainActor
 final class ViewHierarchyRoot {
@@ -57,7 +54,7 @@ final class ViewHierarchyRoot {
             return try JSONDecoder().decode(BundleInfo.self, from: data)
         }
         catch {
-            PTNSLogConsole(error)
+            PTInspectorLogger.error(error)
             return nil
         }
     }()
@@ -69,7 +66,7 @@ final class ViewHierarchyRoot {
         catalog: ViewHierarchyElementCatalog
     ) {
         self.application = application
-        windows = application.currentWindows ?? []
+        windows = ViewHierarchy.windows(for: application)
         self.catalog = catalog
     }
 

@@ -42,16 +42,14 @@ class MainThreadOperation: Operation, @unchecked Sendable {
     }
 
     override func start() {
+        guard beginExecuting() else {
+            return
+        }
+
         if isCancelled {
             finish()
             return
         }
-
-        willChangeValue(forKey: #keyPath(isExecuting))
-        stateLock.lock()
-        executingState = true
-        stateLock.unlock()
-        didChangeValue(forKey: #keyPath(isExecuting))
 
         Task { @MainActor [weak self] in
             guard let self, !self.isCancelled else {
@@ -63,14 +61,32 @@ class MainThreadOperation: Operation, @unchecked Sendable {
         }
     }
 
-    private func finish() {
-        guard !isFinished else { return }
-        willChangeValue(forKey: #keyPath(isExecuting))
-        willChangeValue(forKey: #keyPath(isFinished))
+    private func beginExecuting() -> Bool {
         stateLock.lock()
+        guard !executingState, !finishedState else {
+            stateLock.unlock()
+            return false
+        }
+        executingState = true
+        stateLock.unlock()
+
+        willChangeValue(forKey: #keyPath(isExecuting))
+        didChangeValue(forKey: #keyPath(isExecuting))
+        return true
+    }
+
+    private func finish() {
+        stateLock.lock()
+        guard !finishedState else {
+            stateLock.unlock()
+            return
+        }
         executingState = false
         finishedState = true
         stateLock.unlock()
+
+        willChangeValue(forKey: #keyPath(isExecuting))
+        willChangeValue(forKey: #keyPath(isFinished))
         didChangeValue(forKey: #keyPath(isFinished))
         didChangeValue(forKey: #keyPath(isExecuting))
     }

@@ -1,5 +1,5 @@
 //
-//  UIKeyCommand+PTEX.swift
+//  PTKeyboardCommand.swift
 //  PooTools_Example
 //
 //  Created by 邓杰豪 on 10/13/24.
@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension UIKeyCommand {
     
@@ -71,10 +68,10 @@ public extension UIKeyCommand {
     }
 }
 
-public extension UIKeyCommand {
+extension UIKeyCommand {
     
     /// Options that specify how to create a `UIKeyCommand` object.
-    indirect enum Options: Hashable {
+    public indirect enum Options: Hashable {
         
         // MARK: Alphanumeric Keys
         
@@ -357,3 +354,4 @@ extension UIKeyCommand.Options {
         self = options
     }
 }
+

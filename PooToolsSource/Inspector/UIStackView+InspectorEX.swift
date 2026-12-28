@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 // MARK: - Horizontal Alignment
 
@@ -157,7 +154,7 @@ public extension UIStackView {
                 self.axis = axis
                 
             case let .spacing(spacing):
-                self.spacing = spacing
+                self.spacing = ptInspectorStackSpacing(spacing)
                 
             case let .verticalAlignment(verticalAlignment):
                 self.alignment = verticalAlignment.rawValue
@@ -264,6 +261,10 @@ public extension UIStackView {
             .directionalLayoutMargins(top: vertical?.rawValue ?? .zero, leading: horizontal?.rawValue ?? .zero, bottom: vertical?.rawValue ?? .zero, trailing: horizontal?.rawValue ?? .zero)
         }
     }
+}
+
+private func ptInspectorStackSpacing(_ value: CGFloat) -> CGFloat {
+    value.isFinite ? min(1_000_000, max(-1_000_000, value)) : 0
 }
 
 extension UIStackView.Alignment: @retroactive CaseIterable {

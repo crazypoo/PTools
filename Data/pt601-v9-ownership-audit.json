@@ -1,0 +1,5375 @@
+{
+  "schema": "PT601-V9-Ownership-Audit/1",
+  "plan": "PT601-V9-001..086",
+  "sourceRevision": "working-tree",
+  "targetBoundary": {
+    "studioBridgeImportsLegacyFacade": false,
+    "studioBridgeImportsRuntime": true,
+    "inspectorRuntimeDependsOnInspectorUI": false,
+    "inspectorRuntimePath": "PooToolsSource/PToolsDebugInspectorRuntime",
+    "debugRuntimePath": "PooToolsSource/PToolsDebugRuntime",
+    "legacyUIPath": "PooToolsSource/Inspector"
+  },
+  "counts": {
+    "swiftFileCount": 315,
+    "inspectorSwiftFileCount": 303,
+    "publicExtensionCount": 84,
+    "retroactiveCount": 41,
+    "importPtoolsCount": 223,
+    "forceContextCount": 0,
+    "swizzleCount": 19
+  },
+  "rows": [
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTDebugInspectorWireMapper.swift",
+      "imports": [
+        "Foundation",
+        "PToolsDebugInspectorCore",
+        "PToolsStudioProtocolCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift",
+      "imports": [],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift",
+      "imports": [
+        "Foundation",
+        "PToolsDebugNetworkCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
+      "imports": [
+        "Darwin",
+        "Foundation",
+        "PToolsDebugInspectorCore",
+        "PToolsDebugInspectorRuntime",
+        "PToolsDebugInspectorUI",
+        "PToolsDebugRuntime",
+        "PToolsDebugStorageCore",
+        "PToolsStudioProtocolCore",
+        "PToolsUIFoundation",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticHTTPSClient.swift",
+      "imports": [
+        "Foundation",
+        "PToolsStudioProtocolCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 5,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioPairingView.swift",
+      "imports": [
+        "SwiftUI"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioPrivacyGate.swift",
+      "imports": [
+        "Foundation",
+        "PToolsDebugNetworkCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioProtocol.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/DebugStudioBridge/PTStudioTransport.swift",
+      "imports": [
+        "CryptoKit",
+        "Foundation",
+        "Security"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 5,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "StudioBridge",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/AccessoryControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Actionable.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ActivityIndicatorViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/AdaptiveModalPresenter.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/AdaptivePresentationControllerDelegate.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Animation.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ApplicationAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ApplicationShortcutItemSectionDataSource.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Array+InspectorEX.swift",
+      "imports": [
+        "Foundation",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/AsyncOperationProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseCardView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseFormControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BinaryFloatingPoint+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/BundleInfo.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ButtonAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ButtonSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CACornerMask+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CALayer+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CGSize+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CellViewModel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CharacterSet+InspectorEX.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ColorPickerPresenter.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ColorPreviewControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Command.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CommandGroupsViewModel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CommandsGroup.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ContentLayoutPrioritySizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ContextMenuPresenter.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ControlAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Coordinator.swift",
+      "imports": [
+        "PToolsOverlay",
+        "UIKit"
+      ],
+      "publicExtensionCount": 12,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CoordinatorProtocol.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 5,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Create.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CustomImageConvertible.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/CustomStringConvertible.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DataReloadingProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DatePickerAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementAttributesLibrary.swift",
+      "imports": [
+        "MapKit",
+        "UIKit",
+        "WebKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementIdentityLibrary.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementSizeLibrary.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultFormPanelDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DeviceShakeModifier.swift",
+      "imports": [
+        "SwiftUI",
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DirectionalEdgeInsetsControl.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Dismissable.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissableNavigationController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissablePresentationProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissableViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DocumentPickerPresenter.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/DraggableViewProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/EdgeInsetsControl.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementCatalogIconProviderDefault.swift",
+      "imports": [
+        "MapKit",
+        "PToolsSymbols",
+        "UIKit",
+        "WebKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelAction.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelTableViewCodeCell.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewCode.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewModel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorAppearance.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorAppearanceProviding.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorConfiguration.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorFormPanelDelegate.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorNavigationControllerDismissDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorViewControllerDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+OperationQueueManagerProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelDataSource.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelViewController+InspectorElementSectionViewControllerDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorNavigationController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelListState.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelSelectionMode.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelViewControllerProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorSlidingPanelAnimator.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 1,
+      "observerRemovalCount": 1,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewCode+Content.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewCode.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewController.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewModel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementNameView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementPanelType.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ExpirableProtocol.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ExpirableStore.swift",
+      "imports": [
+        "Foundation",
+        "PToolsCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/FontReference.swift",
+      "imports": [
+        "PToolsInspectorFontRuntime",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HashableValue.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyIdentitySectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorActionTableViewCell.swift",
+      "imports": [
+        "PToolsSymbols",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorReferenceSummaryTableViewCell.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorSearchView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewCell.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewHeaderView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorViewCode.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorViewModel.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/HighlightViewSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Icon.Glyph.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Icon.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/IconButton.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/IconKit.swift",
+      "imports": [
+        "PToolsUIFoundation",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ImagePreviewControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ImageViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/IndexPath+InspectorEX.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Inspector.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorAppearance.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorAppearanceProviding.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorColorStyle.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorCommand.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorConfiguration+KeyCommandSettings.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorConfiguration.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 4,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorCustomizationProviding.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementItemSeparatorStyle.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementKeyCommandSectionView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementLayoutConstraintSectionView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementLibraryProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementProperty+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 5,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementProperty.swift",
+      "imports": [
+        "PToolsDebugInspectorCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 3,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSection.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionFormView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionState.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorHighlightView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorModifier.swift",
+      "imports": [
+        "SwiftUI",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorProvider.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorUI.swift",
+      "imports": [
+        "SwiftUI",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewKeyCommandsDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController.swift",
+      "imports": [
+        "GameController",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 1,
+      "observerRemovalCount": 1,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewCoordinator.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/InternalViewProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyCommandPresentable.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyCommandsSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardAnimatable.swift",
+      "imports": [
+        "PToolsUIFoundation",
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 1,
+      "observerRemovalCount": 4,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardAnimation.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardNotificationName.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LabelAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LabelSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerAttributesSectionDataSource.swift",
+      "imports": [
+        "QuartzCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerCommandProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerViewComponent.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerViewProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayoutConstraintElement.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayoutConstraintSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LengthMeasurementView+ArrowView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LengthMeasurementView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/LoaderView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/MKMapView+InspectorEX.swift",
+      "imports": [
+        "MapKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ElementInspectorCoordinatorDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+InspectorViewCoordinatorDelegate.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+KeyCommandPresentable.swift",
+      "imports": [
+        "PToolsSymbols",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ViewHierarchyActionableProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ViewHierarchyLayerManagerProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 2,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/MapViewAttributesSectionDataSource.swift",
+      "imports": [],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/MenuContentProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSAttributeString+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 3,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSDirectionalEdgeInsets+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSLayoutConstraint+InspectorEX.swift",
+      "imports": [
+        "PToolsDebugInspectorCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 2,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSObject+InspectorEX.swift",
+      "imports": [
+        "Foundation",
+        "ObjectiveC",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 1,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSRegularExpression+InspectorEX.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSTextAlignment+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationBarAppearanceAttributesSectionDataSource.swift",
+      "imports": [
+        "SwiftUI",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationBarAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationControllerAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationItemAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NonInspectableView.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NoteControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Notification+InspectorEX.swift",
+      "imports": [
+        "PToolsUIFoundation",
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Notification.Name+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/NumberFormatter+InspectorEX.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/OffsetControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/OperationQueueManagerProtocol.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/OptionListControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/PTInspectorLogger.swift",
+      "imports": [
+        "Foundation"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/PTInspectorTaskTypes.swift",
+      "imports": [],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/PointControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/PreviewIdentitySectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/RectControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/RootViewControllerProtocol.swift",
+      "imports": [
+        "SwiftUI",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/RuntimeAttributesIdentitySectionDataSource.swift",
+      "imports": [
+        "PToolsDebugInspectorCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollViewSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollingStackView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SectionHeader.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControlAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControlSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SeparatorView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SizeControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SizeInspectorView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SliderAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SnapshotStore.swift",
+      "imports": [
+        "Foundation",
+        "PToolsCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SnapshotViewModel.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/StackViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Startable.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/StepperControl.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/StepperPairControl.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/String+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/SwitchAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TabBarAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TabBarItemAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TableViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 2,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TableViewSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextElement.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextFieldAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextFieldControl.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextViewControl.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Texts.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ThumbnailBackgroundStyle.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ToggleControl.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ToogleCollapseButton.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIAction+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIActivityIndicatorView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIBarStyle+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIBlurEffect+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIButton+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIColor+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIColorPickerViewController+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIContextMenuConfiguration+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIControl+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 2,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDataDetectorTypes+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDatePicker+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDatePickerStyle+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDocumentPickerViewController+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "UniformTypeIdentifiers"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIEdgeInsets+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIFont+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIImage+InspectorEX.swift",
+      "imports": [
+        "AVFoundation",
+        "PToolsSymbols",
+        "QuartzCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIImageView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyCommandTableView.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyboardAppearance+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyboardType+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UILabel+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UILayoutPriority+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIMenu+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIMenuElement+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIModalPresentationStyle+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIModalTransitionStyle+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UINavigationController+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIPopoverPresentationController+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 1,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIReturnKeyType+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIScrollView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 3,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UISemanticContentAttribute+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIStackView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 4,
+      "retroactiveCount": 2,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIStepper+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UISwitch+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITableView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 3,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextAutocapitalizationType+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextAutocorrectionType+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextContentType+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextField+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 2,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSmartDashesType+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSmartQuotesType+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSpellCheckingType+InspectorEX.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 1,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextView+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIView+InspectorEX.swift",
+      "imports": [
+        "PToolsUIFoundation",
+        "SnapKit",
+        "UIKit"
+      ],
+      "publicExtensionCount": 4,
+      "retroactiveCount": 2,
+      "swizzleCount": 8,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIViewController+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 3,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIViewControllerTransitionPresenter.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIWindow+InspectorEX.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/UTTTypeOption.swift",
+      "imports": [
+        "Foundation",
+        "UniformTypeIdentifiers"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewControllerAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewFrameSizeSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchy.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyActionableProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyColorSchemeDefault.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyControllerProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+AsyncOperationProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerCommandProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerConstructorProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerViewDelegate.swift",
+      "imports": [
+        "Foundation",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinatorFactory.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElement.swift",
+      "imports": [
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementAction.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementCatalog.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementController.swift",
+      "imports": [
+        "UIKit",
+        "UniformTypeIdentifiers",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementDescriptionView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementReference.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementRepresentable.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementThumbnailView.swift",
+      "imports": [
+        "AVFoundation",
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyInformation.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyInterfaceStyle.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyIssue.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayer+InspectorEX.swift",
+      "imports": [
+        "Foundation",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayer.swift",
+      "imports": [
+        "MapKit",
+        "UIKit",
+        "WebKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 2,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerAction.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerConstructorProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerManagerProtocol.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyRepresentable.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyRoot.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchySnapshot.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyThumbnailViewController.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/WeekObject.swift",
+      "imports": [
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/WindowAttributesSectionDataSource.swift",
+      "imports": [
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/Inspector/WireframeView.swift",
+      "imports": [
+        "SnapKit",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorLegacyUI",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift",
+      "imports": [
+        "Foundation",
+        "PToolsDebugInspectorCore",
+        "UIKit"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 1,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "InspectorRuntime",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/PToolsDebugRuntime/PTDebugInventory.swift",
+      "imports": [
+        "Foundation",
+        "PToolsDebugInventoryCore"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 0,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 0,
+      "observerRemovalCount": 0,
+      "forceContextCount": 0,
+      "initialOwner": "DebugRuntime",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift",
+      "imports": [
+        "Darwin",
+        "Foundation",
+        "PToolsDebugCore",
+        "PToolsDebugMetricsCore",
+        "PToolsLogging",
+        "QuartzCore",
+        "UIKit",
+        "ptools"
+      ],
+      "publicExtensionCount": 0,
+      "retroactiveCount": 0,
+      "swizzleCount": 4,
+      "kvcReadCount": 0,
+      "kvcWriteCount": 0,
+      "observerRegistrationCount": 6,
+      "observerRemovalCount": 2,
+      "forceContextCount": 0,
+      "initialOwner": "DebugRuntime",
+      "semanticOwnerStatus": "REVIEW_REQUIRED"
+    }
+  ],
+  "semanticStatus": "REVIEW_REQUIRED",
+  "externalStatus": "PENDING_JAX",
+  "auditDigest": "a795302a48c93cc1f6f7c7ffd2e59d9c7bc50c21d74670bcbf2377eb15de28b7"
+}

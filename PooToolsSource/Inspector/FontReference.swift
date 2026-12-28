@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsInspectorFontRuntime
 #endif
 
 // English: Inspector font choices reuse the canonical PTFontRuntime discovery source.
@@ -29,9 +29,11 @@ struct FontReference: Hashable, CustomStringConvertible {
             return
         }
 
-        icon = "ABC"
-            .image(withAttributes: [.font: font])?
-            .withRenderingMode(.alwaysTemplate)
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 42, height: 24))
+        icon = renderer.image { _ in
+            "ABC".draw(in: CGRect(x: 0, y: 0, width: 42, height: 24),
+                       withAttributes: [.font: font])
+        }.withRenderingMode(.alwaysTemplate)
     }
 
     private func font(size: CGFloat) -> UIFont? {
@@ -64,7 +66,7 @@ struct FontReference: Hashable, CustomStringConvertible {
 
     static var allCases: [FontReference] {
         var references: [FontReference] = [.systemFontReference]
-        references += PTFontRuntime.installedFonts
+        references += PToolsInspectorFontRuntime.PTFontRuntime.installedFonts
             .filter { $0.familyName != .systemFontFamilyName }
             .map { descriptor in
                 let variation = variation(with: descriptor.postScriptName)
@@ -86,7 +88,9 @@ struct FontReference: Hashable, CustomStringConvertible {
             return nil
         }
 
-        return String(last)
-            .camelCaseToWords()
+        let spaced = String(last)
+            .replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)
+            .replacingOccurrences(of: "_", with: " ")
+        return spaced.capitalized
     }
 }

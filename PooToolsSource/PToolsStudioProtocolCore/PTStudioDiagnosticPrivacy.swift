@@ -31,15 +31,48 @@ public enum PTStudioDiagnosticPrivacy {
                     pair.key.replacingOccurrences(of: "_", with: "").lowercased().contains($0)
                 })
             }.mapValues { scrub($0) }
+            // Runtime collectors already omit secure previews. Keep the wire
+            // boundary fail-closed for custom producers as well.
+            let normalizedSensitivePreviewKeys = Set([
+                "securetextentry", "issecuretextentry", "sensitivepreview"
+            ])
+            let hasSensitivePreview = item.attributes.contains { pair in
+                let key = pair.key
+                    .filter { $0 != "_" && $0 != "-" }
+                    .lowercased()
+                let value = pair.value.trimmingCharacters(in: .whitespacesAndNewlines)
+                    .lowercased()
+                return normalizedSensitivePreviewKeys.contains(key) &&
+                    ["true", "1", "yes"].contains(value)
+            }
+            let constraints = item.constraints.prefix(80).map { constraint in
+                PTStudioConstraint(
+                    identifier: constraint.identifier.map(scrub),
+                    firstItem: scrub(constraint.firstItem),
+                    secondItem: constraint.secondItem.map(scrub),
+                    axis: constraint.axis,
+                    relation: constraint.relation,
+                    constant: constraint.constant,
+                    multiplier: constraint.multiplier,
+                    priority: constraint.priority,
+                    isActive: constraint.isActive,
+                    canEditConstant: constraint.canEditConstant,
+                    canEditPriority: constraint.canEditPriority,
+                    canEditIdentifier: constraint.canEditIdentifier)
+            }
             return PTStudioDiagnosticEntry(
                 id: item.id, parentID: item.parentID, kind: item.kind,
                 name: scrub(item.name), detail: item.detail.map(scrub),
                 frame: item.frame, attributes: attributes,
-                previewBase64: item.previewBase64)
+                constraints: Array(constraints),
+                previewBase64: hasSensitivePreview ? nil : item.previewBase64.flatMap { preview in
+                    preview.utf8.count <= 120_000 ? preview : nil
+                })
         }
         return PTStudioDiagnosticReply(
             id: reply.id, sessionID: reply.sessionID,
             success: reply.success, message: reply.message.map(scrub),
+            snapshotRevision: reply.snapshotRevision,
             entries: entries)
     }
 }

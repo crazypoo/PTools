@@ -7,18 +7,16 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-private let binaryFloatingPointFormatter = NumberFormatter().then {
-    $0.maximumFractionDigits = 2
-    $0.numberStyle = .decimal
-}
 
 extension BinaryFloatingPoint {
     func toString(prepending: String? = nil, appending: String? = nil, separator: String = "") -> String {
-        guard let formattedNumber = binaryFloatingPointFormatter.string(from: CGFloat(self)) else {
+        let value = Double(self)
+        guard value.isFinite else { return .init() }
+
+        let formatter = NumberFormatter()
+        formatter.maximumFractionDigits = 2
+        formatter.numberStyle = .decimal
+        guard let formattedNumber = formatter.string(from: NSNumber(value: value)) else {
             return String()
         }
 

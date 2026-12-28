@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT.
 Generator: Scripts/Example/validate_demo_coverage.py
-Source revision: 9194bed5b854db037aab1812ce176667c1f73cc5
-Generated at: 2026-12-24T17:15:13+08:00 -->
+Source revision: 98e2bcbb45b9f8a7ac4f291ba6eb8be9916f0d5c
+Generated at: 2026-12-28T11:57:38+08:00 -->
 # PTools Demo Coverage
 
 - Version: `6.0.1`

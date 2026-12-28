@@ -16,6 +16,7 @@ class ViewHierarchyElementThumbnailView: BaseView {
         case snapshot(UIView)
         case frameIsEmpty(CGRect)
         case isHidden
+        case redacted
         case lostConnection
         case noWindow
     }
@@ -154,6 +155,9 @@ class ViewHierarchyElementThumbnailView: BaseView {
             case .isHidden:
                 showEmptyStatus(icon: .eyeSlashFill, message: "View is hidden.")
 
+            case .redacted:
+                showEmptyStatus(icon: .eyeSlashFill, message: Texts.sensitivePreviewUnavailable)
+
             case .lostConnection:
                 showEmptyStatus(icon: .wifiExlusionMark, message: Texts.lostConnectionToView)
 
@@ -239,11 +243,29 @@ class ViewHierarchyElementThumbnailView: BaseView {
             return
         }
 
+        guard containsSensitiveContent(in: referenceView) == false else {
+            state = .redacted
+            return
+        }
+
         guard let snapshotView = referenceView.snapshotView(afterScreenUpdates: afterScreenUpdates) else {
             state = .lostConnection
             return
         }
 
         state = .snapshot(snapshotView)
+    }
+
+    private func containsSensitiveContent(in root: UIView) -> Bool {
+        var stack = [root]
+        var visited = Set<ObjectIdentifier>()
+        while let view = stack.popLast() {
+            guard visited.insert(ObjectIdentifier(view)).inserted else { continue }
+            if let textField = view as? UITextField, textField.isSecureTextEntry {
+                return true
+            }
+            stack.append(contentsOf: view.subviews)
+        }
+        return false
     }
 }

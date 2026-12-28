@@ -41,9 +41,9 @@ final class SizeControl: StepperPairControl<CGFloat> {
     convenience init(title: String?, size: CGSize) {
         self.init(
             firstValue: size.width,
-            firstRange: 0...Double.infinity,
+            firstRange: 0...1_000_000,
             secondValue: size.height,
-            secondRange: 0...Double.infinity
+            secondRange: 0...1_000_000
         )
 
         self.title = title

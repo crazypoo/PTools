@@ -22,7 +22,7 @@ final class InspectorUI: UIViewControllerRepresentable, @MainActor InspectorSwif
 
     let elementIconProvider: Inspector.ElementIconProvider?
 
-    var didFinish: PTActionTask?
+    var didFinish: PTInspectorActionTask?
 
     // MARK: - Initializer
 
@@ -31,7 +31,7 @@ final class InspectorUI: UIViewControllerRepresentable, @MainActor InspectorSwif
                  commandGroups: [Inspector.CommandsGroup]?,
                  elementLibraries: [Inspector.ElementPanelType: [InspectorElementLibraryProtocol]]?,
                  elementIconProvider: Inspector.ElementIconProvider?,
-                 didFinish: PTActionTask?) {
+                 didFinish: PTInspectorActionTask?) {
         viewHierarchyLayers = layers
         elementColorProvider = colorScheme
         self.commandGroups = commandGroups
@@ -47,7 +47,7 @@ final class InspectorUI: UIViewControllerRepresentable, @MainActor InspectorSwif
                        commandGroups: [Inspector.CommandsGroup]?,
                        elementLibraries: [Inspector.ElementPanelType: [InspectorElementLibraryProtocol]]?,
                        elementIconProvider: Inspector.ElementIconProvider?,
-                       didFinish: PTActionTask?) -> InspectorUI {
+                       didFinish: PTInspectorActionTask?) -> InspectorUI {
         if let sharedInstance = sharedInstance {
             return sharedInstance
         }
@@ -109,4 +109,9 @@ final class InspectorUI: UIViewControllerRepresentable, @MainActor InspectorSwif
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+
+    static func dismantleUIViewController(_ uiViewController: UIViewController, coordinator: ()) {
+        Inspector.sharedInstance.stop()
+        Self.sharedInstance = nil
+    }
 }

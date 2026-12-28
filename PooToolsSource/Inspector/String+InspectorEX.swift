@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension String {
     static let newLine = "\n"
@@ -64,7 +61,7 @@ extension String {
     ) -> String {
         do {
             let regex = try NSRegularExpression(pattern: pattern, options: [])
-            let range = NSRange(location: .zero, length: count)
+            let range = NSRange(location: .zero, length: (self as NSString).length)
             return regex
                 .stringByReplacingMatches(
                     in: self,
@@ -88,6 +85,9 @@ extension String {
     /// attributes and size, or `nil` if the operation fails.
     func image(withAttributes attributes: [NSAttributedString.Key: Any]? = nil, size: CGSize? = nil) -> UIImage? {
         let size = size ?? (self as NSString).size(withAttributes: attributes)
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0,
+              size.width <= 4096, size.height <= 4096 else { return nil }
         return UIGraphicsImageRenderer(size: size).image { _ in
             (self as NSString)
                 .draw(

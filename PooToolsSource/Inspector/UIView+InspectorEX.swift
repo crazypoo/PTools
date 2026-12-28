@@ -9,6 +9,7 @@
 import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
+import PToolsUIFoundation
 import ptools
 #endif
 
@@ -102,7 +103,7 @@ public extension UIView {
                 self.tintColor = tintColor
                 
             case let .alpha(alpha):
-                self.alpha = alpha
+                self.alpha = alpha.isFinite ? min(1, max(0, alpha)) : 0
                 
             case let .isUserInteractionEnabled(isUserInteractionEnabled):
                 self.isUserInteractionEnabled = isUserInteractionEnabled
@@ -114,19 +115,20 @@ public extension UIView {
                 layer.apply(layerOptions: layerOptions)
             
             case let .frame(frame):
-                self.frame = frame
+                self.frame = ptInspectorFiniteRect(frame, fallback: self.frame)
                 
             case let .bounds(bounds):
-                self.bounds = bounds
+                self.bounds = ptInspectorFiniteRect(bounds, fallback: self.bounds)
                 
             case let .center(center):
-                self.center = center
+                self.center = ptInspectorFinitePoint(center, fallback: self.center)
                 
             case let .transform(transform):
                 self.transform = transform
                 
             case let .directionalLayoutMargins(directionalLayoutMargins):
-                self.directionalLayoutMargins = directionalLayoutMargins
+                self.directionalLayoutMargins = ptInspectorFiniteInsets(directionalLayoutMargins,
+                                                                         fallback: self.directionalLayoutMargins)
                 
             case let .preservesSuperviewLayoutMargins(preservesSuperviewLayoutMargins):
                 self.preservesSuperviewLayoutMargins = preservesSuperviewLayoutMargins
@@ -289,26 +291,22 @@ public extension UIView {
     ///   - notification: A notification containing keyboard animation information, others will be ignored.
     ///   - animations: The specified animation block to the animator. The duration, final frame, and animation curve are provided inside.
     ///   - completion: An optional block to execute when the animations finish. This block takes the parameter `finalPosition`, which describes the position where the animations stopped. Use this value to specify whether the animations stopped at their starting point, their end point, or their current position.
+    @MainActor
     static func animate(withKeyboardNotification notification: Notification,
                         animations: @escaping (KeyboardAnimationInfo) -> Void,
                         completion: KeyboardCompletion? = nil) {
-        
-        guard let keyboardAnimationInfo = notification.keyboardAnimationInfo else { return }
-        
-        let animator = UIViewPropertyAnimator(
-            duration: keyboardAnimationInfo.duration,
-            curve: keyboardAnimationInfo.curve
+        guard let snapshot = PTKeyboardAnimationSnapshot(notification: notification) else { return }
+        let keyboardAnimationInfo = KeyboardAnimationInfo(
+            duration: snapshot.duration,
+            keyboardFrame: snapshot.keyboardFrame,
+            curve: snapshot.curve
         )
-        
-        animator.addAnimations {
-            animations(keyboardAnimationInfo)
-        }
-        
-        if let completion = completion {
-            animator.addCompletion(completion)
-        }
-        
-        animator.startAnimation()
+        PTKeyboardAnimationDriver.animate(
+            duration: keyboardAnimationInfo.duration,
+            curve: keyboardAnimationInfo.curve,
+            animations: { animations(keyboardAnimationInfo) },
+            completion: completion
+        )
     }
 }
 
@@ -592,28 +590,53 @@ extension UIView {
     }
 
     func snapshot(afterScreenUpdates: Bool, with size: CGSize? = nil) -> UIImage {
-        let renderer = UIGraphicsImageRenderer(size: bounds.size)
-
-        let image = renderer.image { _ in
-            drawHierarchy(in: bounds, afterScreenUpdates: afterScreenUpdates)
+        let requestedSize = size ?? bounds.size
+        guard
+            requestedSize.width.isFinite,
+            requestedSize.height.isFinite,
+            requestedSize.width > 0,
+            requestedSize.height > 0,
+            requestedSize.width <= 4096,
+            requestedSize.height <= 4096,
+            requestedSize.width * requestedSize.height <= 16_777_216
+        else {
+            return UIImage()
         }
 
-        return image.resized(size ?? bounds.size)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = window?.windowScene?.screen.scale ?? 1
+        let renderer = UIGraphicsImageRenderer(size: requestedSize, format: format)
+
+        let image = renderer.image { context in
+            let drawn = drawHierarchy(in: CGRect(origin: .zero, size: requestedSize), afterScreenUpdates: afterScreenUpdates)
+            if !drawn {
+                layer.render(in: context.cgContext)
+            }
+        }
+
+        return image
     }
 }
 
 extension UIView {
     // MARK: - Did Move To didMoveToWindow
 
+    @MainActor
     private static let performSwizzling: Void = {
         Swizzle(UIView.self, owner: "debug.inspector") {
             #selector(didMoveToWindow) <-> #selector(swizzled_didMoveToWindow)
         }
     }()
     
+    @MainActor
     @objc func swizzled_didMoveToWindow() {
         swizzled_didMoveToWindow()
 
+        // The process-wide hook is intentionally never undone: reversing a
+        // UIKit swizzle can race another feature that registered after us.
+        // It is nevertheless session-gated so a stopped Inspector cannot
+        // attach interactions to application views.
+        guard Inspector.sharedInstance.state == .started else { return }
         if window == nil {
             Inspector.sharedInstance.contextMenuPresenter?.removeInteraction(from: self)
         }
@@ -622,6 +645,7 @@ extension UIView {
         }
     }
 
+    @MainActor
     static func startSwizzling() {
         _ = performSwizzling
     }
@@ -905,4 +929,45 @@ extension NSObject {
 
         return String(nameWithoutQualifiers)
     }
+}
+
+private func ptInspectorFinitePoint(_ value: CGPoint, fallback: CGPoint) -> CGPoint {
+    guard value.x.isFinite, value.y.isFinite else { return fallback }
+    return CGPoint(x: min(1_000_000, max(-1_000_000, value.x)),
+                   y: min(1_000_000, max(-1_000_000, value.y)))
+}
+
+private func ptInspectorFiniteRect(_ value: CGRect, fallback: CGRect) -> CGRect {
+    guard value.origin.x.isFinite,
+          value.origin.y.isFinite,
+          value.size.width.isFinite,
+          value.size.height.isFinite
+    else {
+        return fallback
+    }
+
+    return CGRect(
+        x: min(1_000_000, max(-1_000_000, value.origin.x)),
+        y: min(1_000_000, max(-1_000_000, value.origin.y)),
+        width: min(1_000_000, max(0, value.size.width)),
+        height: min(1_000_000, max(0, value.size.height))
+    )
+}
+
+private func ptInspectorFiniteInsets(_ value: NSDirectionalEdgeInsets,
+                                     fallback: NSDirectionalEdgeInsets) -> NSDirectionalEdgeInsets {
+    guard value.top.isFinite,
+          value.leading.isFinite,
+          value.bottom.isFinite,
+          value.trailing.isFinite
+    else {
+        return fallback
+    }
+
+    return NSDirectionalEdgeInsets(
+        top: min(1_000_000, max(0, value.top)),
+        leading: min(1_000_000, max(0, value.leading)),
+        bottom: min(1_000_000, max(0, value.bottom)),
+        trailing: min(1_000_000, max(0, value.trailing))
+    )
 }

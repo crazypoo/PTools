@@ -34,10 +34,6 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
         }
     }
 
-    deinit {
-        stopLiveUpdatingSnapshot()
-    }
-
     private var displayLink: CADisplayLink? {
         didSet {
             if let oldLink = oldValue {
@@ -59,6 +55,16 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
         else {
             startLiveUpdatingSnapshot()
         }
+    }
+
+    override func willMove(toWindow newWindow: UIWindow?) {
+        if let oldWindow = window, oldWindow !== newWindow {
+            oldWindow.removeGestureRecognizer(hoverGestureRecognizer)
+        }
+        if newWindow == nil {
+            stopLiveUpdatingSnapshot()
+        }
+        super.willMove(toWindow: newWindow)
     }
 
     override func didMoveToWindow() {
@@ -84,6 +90,10 @@ final class LiveViewHierarchyElementThumbnailView: ViewHierarchyElementThumbnail
         stopLiveUpdatingSnapshot()
         return
         #else
+        guard UIAccessibility.isReduceMotionEnabled == false else {
+            stopLiveUpdatingSnapshot()
+            return
+        }
         debounce(#selector(makeDisplayLinkIfNeeded), after: .average)
         #endif
     }

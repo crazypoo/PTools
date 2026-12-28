@@ -7,13 +7,10 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public final class Weak<Object: AnyObject>: Hashable {
     private let objectIdentifier: ObjectIdentifier
-    public weak var weakReference: Object?
+    public private(set) weak var weakReference: Object?
 
     public init(_ object: Object) {
         objectIdentifier = ObjectIdentifier(object)
@@ -25,8 +22,17 @@ public final class Weak<Object: AnyObject>: Hashable {
         self.init(object)
     }
 
+    /// The wrapper must not become equal to a new object that happens to reuse
+    /// the same address after the original object has been released.
+    public var isAlive: Bool { weakReference != nil }
+
     public static func == (lhs: Weak<Object>, rhs: Weak<Object>) -> Bool {
-        lhs.objectIdentifier == rhs.objectIdentifier
+        guard lhs !== rhs,
+              let left = lhs.weakReference,
+              let right = rhs.weakReference else {
+            return lhs === rhs
+        }
+        return ObjectIdentifier(left) == ObjectIdentifier(right)
     }
 
     public func hash(into hasher: inout Hasher) {

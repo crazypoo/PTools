@@ -69,6 +69,10 @@ let package = Package(
         // Español: Publica el catálogo de fuentes basado solo en Foundation para usar metadatos PTFont sin el umbrella de UIKit.
         // 中文：公开仅依赖 Foundation 的字体目录，让调用方无需引入 UIKit umbrella 即可使用 PTFont 元数据。
         .library(name: "PToolsFontCatalogCore", targets: ["PToolsFontCatalogCore"]),
+        // English: Publish the UIKit runtime font discovery adapter separately from the Foundation-only catalog.
+        // Español: Publica por separado el adaptador UIKit de fuentes del runtime y el catálogo Foundation-only.
+        // 中文：将 UIKit Runtime 字体发现适配器与 Foundation-only 字体目录独立发布。
+        .library(name: "PToolsInspectorFontRuntime", targets: ["PToolsInspectorFontRuntime"]),
         // English: Keep UIKit and Combine model adapters optional and out of the Foundation-only core.
         // Español: Mantiene opcionales los adaptadores de UIKit y Combine, fuera del núcleo Foundation-only.
         // 中文：将 UIKit 和 Combine 模型适配器保持为可选产品，不进入 Foundation-only Core。
@@ -961,6 +965,15 @@ let package = Package(
                 "Font/Generated/PTFontCatalog.generated.swift"
             ]
         ),
+        // UIKit font discovery is kept separate from the umbrella so Inspector
+        // can consume the smallest runtime owner it needs.
+        .target(
+            name: "PToolsInspectorFontRuntime",
+            dependencies: ["PToolsFontCatalogCore"],
+            path: "PooToolsSource",
+            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            sources: ["Font/PTFontDescriptor.swift", "Font/PTFontRuntime.swift"]
+        ),
         .target(
             name: "ptools",
             dependencies: [
@@ -990,7 +1003,7 @@ let package = Package(
                 "Log", "StatusBar", "Protocol", "Animation", "PermissionCore",
                 "PhotoLibraryPermission", "AppDelegate", "Foundation",
                 "Language", "DarkMode", "Line", "Badge", "Rotation", "Switch",
-                "Colors", "Font/PTFont.swift", "Font/PTFontDescriptor.swift", "Font/PTFontRuntime.swift",
+                "Colors", "Font/PTFont.swift",
                 "FloatPanel", "SideMenuControl", "iCloud"
             ],
             resources: [
@@ -1167,9 +1180,9 @@ let package = Package(
         // ==========================================
         .target(
             name: "PooToolsDEBUG",
-            dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugStorageCore", "ptools", "PooToolsNetwork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
+            dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugRuntime", "PToolsDebugStorageCore", "ptools", "PooToolsNetwork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
             path: "PooToolsSource",
-            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Debug/PTDebugInventory.swift", "Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "Debug", "LocalConsole", "DevMask", "TouchInspector", "DEBUGLocation",
                 "DebugLibs", "DebugCrash", "DebugFile", "DebugColor",
@@ -1225,13 +1238,29 @@ let package = Package(
             path: "PooToolsSource/PToolsDebugInspectorUI",
             swiftSettings: [.define("POOTOOLS_DEBUG")]
         ),
+        .target(
+            name: "PToolsDebugInspectorRuntime",
+            dependencies: ["PToolsDebugInspectorCore"],
+            path: "PooToolsSource/PToolsDebugInspectorRuntime",
+            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
+        ),
         // The local, on-device Inspector owns all 300+ UIKit presentation
         // sources. PooToolsDEBUG remains an import-compatibility facade.
         .target(
             name: "PToolsDebugInspectorLegacyUI",
-            dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "SnapKit"],
+            dependencies: ["ptools", "PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "PToolsInspectorFontRuntime", "PToolsDebugInspectorCore", "SnapKit"],
             path: "PooToolsSource/Inspector",
             swiftSettings: [.define("POOTOOLS_DEBUG")]
+        ),
+        // Runtime-only diagnostics consumed by Studio. Keeping the recorder
+        // and inventory adapters here prevents StudioBridge from depending on
+        // the all-in-one PooToolsDEBUG facade and importing unrelated UI.
+        .target(
+            name: "PToolsDebugRuntime",
+            dependencies: ["PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsLogging", "ptools"],
+            path: "PooToolsSource/PToolsDebugRuntime",
+            sources: ["PTInstruments.swift"],
+            swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
         // File/defaults Debug inventory is pure Foundation and has no UIKit dependency.
         // PR23: immutable capture contract + actor storage + redaction without UIKit.
@@ -1250,7 +1279,7 @@ let package = Package(
         .target(
             name: "PToolsDebugStorageCore",
             dependencies: ["PToolsDebugInventoryCore"],
-            path: "PooToolsSource/Debug",
+            path: "PooToolsSource/PToolsDebugRuntime",
             sources: ["PTDebugInventory.swift"],
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),
@@ -1268,7 +1297,7 @@ let package = Package(
         ),
         .target(
             name: "PToolsDebugStudioBridge",
-            dependencies: ["PooToolsDEBUG", "PToolsDebugStorageCore", "PToolsStudioProtocolCore", "PToolsDebugInspectorCore", "PToolsDebugInspectorUI", "PToolsDebugNetworkCore", "PToolsUIFoundation"],
+            dependencies: ["PToolsDebugRuntime", "PToolsDebugStorageCore", "PToolsStudioProtocolCore", "PToolsDebugInspectorCore", "PToolsDebugInspectorUI", "PToolsDebugInspectorRuntime", "PToolsDebugNetworkCore", "PToolsUIFoundation"],
             path: "PooToolsSource/DebugStudioBridge",
             swiftSettings: [.define("POOTOOLS_DEBUG_STUDIO_BRIDGE")]
         ),
@@ -1525,7 +1554,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PToolsDebugStudioBridgeTests",
-            dependencies: ["PToolsDebugStudioBridge", "PooToolsDEBUG"],
+            dependencies: ["PToolsDebugStudioBridge", "PToolsDebugInspectorCore", "PToolsStudioProtocolCore", "PooToolsDEBUG"],
             path: "Tests/PToolsDebugStudioBridgeTests",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),

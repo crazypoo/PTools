@@ -48,7 +48,9 @@ extension Manager {
         )
         coordinator.delegate = self
 
-        keyWindow.topPresentedViewController?.present(coordinator.start(), animated: animated) { [weak self] in
+        guard let presenter = keyWindow.rootViewController?.topPresentedViewController else { return }
+
+        coordinator.presentContent(coordinator.start(), from: presenter, animated: animated) { [weak self] in
             self?.addChild(coordinator)
         }
     }

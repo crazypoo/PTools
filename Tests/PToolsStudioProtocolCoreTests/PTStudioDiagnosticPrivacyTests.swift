@@ -37,4 +37,25 @@ final class PTStudioDiagnosticPrivacyTests: XCTestCase {
                                             success: true, entries: values)
         XCTAssertEqual(PTStudioDiagnosticPrivacy.sanitize(reply).entries.count, 1_200)
     }
+
+    func testConstraintMetadataIsBoundedAndScrubbed() {
+        let constraints = (0..<100).map {
+            PTStudioConstraint(
+                identifier: "token=secret-($0)",
+                firstItem: "UIView",
+                axis: "horizontal",
+                relation: "equal",
+                constant: 8,
+                multiplier: 1,
+                priority: 750,
+                isActive: true)
+        }
+        let entry = PTStudioDiagnosticEntry(id: "node", kind: "UIView", name: "UIView",
+                                            constraints: constraints)
+        let reply = PTStudioDiagnosticReply(id: UUID(), sessionID: UUID(), success: true,
+                                            entries: [entry])
+        let sanitized = PTStudioDiagnosticPrivacy.sanitize(reply).entries[0].constraints
+        XCTAssertEqual(sanitized.count, 80)
+        XCTAssertFalse(sanitized[0].identifier?.contains("secret") ?? true)
+    }
 }

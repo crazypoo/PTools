@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 enum ElementInspectorDismissReason: Swift.CaseIterable {
     case dismiss
@@ -47,7 +44,7 @@ final class ElementInspectorViewController: ElementInspectorPanelViewController,
 
     override var preferredContentSize: CGSize {
         didSet {
-            PTNSLogConsole(classForCoder, #function, preferredContentSize)
+            PTInspectorLogger.debug(classForCoder, #function, preferredContentSize)
         }
     }
 
@@ -143,7 +140,7 @@ final class ElementInspectorViewController: ElementInspectorPanelViewController,
                 self.addChild(panelViewController)
 
                 self.viewCode.setContentAnimated(content) { [weak self] in
-                    PTGCDManager.shared.runOnMain { [weak self] in
+                    Task { @MainActor [weak self] in
                         self?.configureNavigationItem()
 
                         if let formPanel = self?.currentFormPanelViewController {

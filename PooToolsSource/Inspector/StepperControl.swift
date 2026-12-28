@@ -5,11 +5,20 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class StepperControl: BaseFormControl {
+    private static let valueLimit = 1_000_000.0
+
+    private static func normalizedRange(_ range: ClosedRange<Double>) -> ClosedRange<Double> {
+        let lower = range.lowerBound.isFinite
+            ? min(valueLimit, max(-valueLimit, range.lowerBound))
+            : -valueLimit
+        let upper = range.upperBound.isFinite
+            ? min(valueLimit, max(-valueLimit, range.upperBound))
+            : valueLimit
+        return min(lower, upper)...max(lower, upper)
+    }
+
     // MARK: - Properties
 
     override var isEnabled: Bool {
@@ -25,7 +34,10 @@ final class StepperControl: BaseFormControl {
             stepperControl.value
         }
         set {
-            stepperControl.value = newValue
+            let boundedValue = newValue.isFinite
+                ? min(stepperControl.maximumValue, max(stepperControl.minimumValue, newValue))
+                : stepperControl.minimumValue
+            stepperControl.value = boundedValue
             updateCounterLabel()
         }
     }
@@ -35,8 +47,10 @@ final class StepperControl: BaseFormControl {
             stepperControl.minimumValue...stepperControl.maximumValue
         }
         set {
-            stepperControl.minimumValue = newValue.lowerBound
-            stepperControl.maximumValue = newValue.upperBound
+            let safeRange = Self.normalizedRange(newValue)
+            stepperControl.minimumValue = safeRange.lowerBound
+            stepperControl.maximumValue = safeRange.upperBound
+            value = stepperControl.value
         }
     }
 
@@ -45,7 +59,9 @@ final class StepperControl: BaseFormControl {
             stepperControl.stepValue
         }
         set {
-            stepperControl.stepValue = newValue
+            stepperControl.stepValue = newValue.isFinite && newValue > 0
+                ? min(Self.valueLimit, newValue)
+                : 1
         }
     }
 
@@ -69,9 +85,10 @@ final class StepperControl: BaseFormControl {
 
         super.init(title: title)
 
-        stepperControl.maximumValue = range.upperBound
-        stepperControl.minimumValue = range.lowerBound
-        stepperControl.stepValue = stepValue
+        let safeRange = Self.normalizedRange(range)
+        stepperControl.maximumValue = safeRange.upperBound
+        stepperControl.minimumValue = safeRange.lowerBound
+        self.stepValue = stepValue
         self.value = value
     }
 

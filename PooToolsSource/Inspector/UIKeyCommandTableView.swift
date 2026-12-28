@@ -7,9 +7,7 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
+import PToolsUIFoundation
 
 public protocol UITableViewKeyCommandsDelegate: AnyObject {
     func tableViewDidBecomeFirstResponder(_ tableView: UIKeyCommandTableView)

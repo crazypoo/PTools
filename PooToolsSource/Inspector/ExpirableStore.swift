@@ -6,11 +6,12 @@
 
 import Foundation
 #if SWIFT_PACKAGE
-import ptools
+import PToolsCore
 #endif
 
 struct ExpirableStore<Value>: ExpirableProtocol {
     private let lifespan: TimeInterval
+    private let clock: any PTWallClock
 
     private(set) var expirationDate: Date
 
@@ -18,21 +19,24 @@ struct ExpirableStore<Value>: ExpirableProtocol {
 
     var wrappedValue: Value? {
         get {
-            isValid ? _wrappedValue : .none
+            isValid(at: clock.nowDate()) ? _wrappedValue : .none
         }
         set {
             _wrappedValue = newValue
-            expirationDate = Self.makeExpirationDate(lifespan)
+            expirationDate = Self.makeExpirationDate(lifespan, clock: clock)
         }
     }
 
-    init(_ value: Value? = .none, lifespan: TimeInterval) {
-        expirationDate = Self.makeExpirationDate(lifespan)
+    init(_ value: Value? = .none, lifespan: TimeInterval,
+         clock: any PTWallClock = PTSystemWallClock()) {
+        self.lifespan = lifespan.isFinite ? max(0, lifespan) : 0
+        self.clock = clock
+        expirationDate = Self.makeExpirationDate(self.lifespan, clock: clock)
         _wrappedValue = value
-        self.lifespan = lifespan
     }
 
-    private static func makeExpirationDate(_ lifespan: TimeInterval) -> Date {
-        Date().addingTimeInterval(lifespan)
+    private static func makeExpirationDate(_ lifespan: TimeInterval,
+                                           clock: any PTWallClock) -> Date {
+        clock.nowDate().addingTimeInterval(lifespan)
     }
 }

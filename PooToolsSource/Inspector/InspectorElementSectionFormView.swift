@@ -117,6 +117,9 @@ class InspectorElementSectionFormView: BaseView {
         headerControl.contentView.directionalLayoutMargins = elementInspectorAppearance.directionalInsets
         formStackView.directionalLayoutMargins = elementInspectorAppearance.directionalInsets.with(top: .zero)
 
+        headerControl.accessibilityTraits = [.button]
+        headerControl.accessibilityHint = Texts.expandCollapseHint
+
         contentView.addArrangedSubviews(headerStackView, formStackView)
     }
 
@@ -145,6 +148,8 @@ class InspectorElementSectionFormView: BaseView {
     private func hideContent(_ hide: Bool) {
         formStackView.alpha = hide ? 0 : 1
         formStackView.isSafelyHidden = hide
+        formStackView.accessibilityElementsHidden = hide
+        headerControl.accessibilityValue = hide ? Texts.collapsed : Texts.expanded
         collapseIcon.transform = hide ? CGAffineTransform(rotationAngle: -(.pi / 2)) : .identity
     }
 }

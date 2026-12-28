@@ -1,6 +1,8 @@
 import Foundation
 import XCTest
 @testable import PToolsDebugStudioBridge
+import PToolsDebugInspectorCore
+import PToolsStudioProtocolCore
 import PooToolsDEBUG
 
 private actor StudioRecordingTransport: PTStudioTransport {
@@ -37,6 +39,68 @@ private actor StudioTLSRejectedTransport: PTStudioTransport {
 }
 
 final class PTStudioBridgeTests: XCTestCase {
+    func testInspectorWireMapperPreservesValueSnapshotSemantics() {
+        let constraint = PTDebugInspectorConstraintSnapshot(
+            identifier: "width",
+            firstItem: "UILabel",
+            secondItem: nil,
+            axis: .horizontal,
+            relation: .equal,
+            constant: 120,
+            multiplier: 1,
+            priority: 750,
+            isActive: true,
+            canEditConstant: false,
+            canEditPriority: false,
+            canEditIdentifier: false)
+        let node = PTDebugInspectorNode(
+            id: "node",
+            parentID: "root",
+            kind: "UIView",
+            name: "UILabel",
+            detail: "depth 1",
+            frame: .init(x: 1, y: 2, width: 3, height: 4),
+            attributes: ["alpha": "1.00"],
+            constraints: [constraint],
+            previewBase64: "preview")
+
+        let entry = PTDebugInspectorWireMapper.entry(from: node)
+        XCTAssertEqual(entry.id, node.id)
+        XCTAssertEqual(entry.parentID, node.parentID)
+        XCTAssertEqual(entry.frame, .init(x: 1, y: 2, width: 3, height: 4))
+        XCTAssertEqual(entry.attributes, node.attributes)
+        XCTAssertEqual(entry.constraints.count, 1)
+        XCTAssertEqual(entry.constraints[0].constant, 120)
+        XCTAssertEqual(entry.previewBase64, "preview")
+    }
+
+    func testSensitivePreviewIsOmittedBeforeWire() {
+        let entry = PTStudioDiagnosticEntry(
+            id: "secure-field", kind: "UITextField", name: "UITextField",
+            attributes: ["isSecureTextEntry": "true"],
+            previewBase64: "sensitive-preview")
+        let reply = PTStudioDiagnosticReply(id: UUID(), sessionID: UUID(), success: true,
+                                            entries: [entry])
+
+        let sanitized = PTStudioDiagnosticPrivacy.sanitize(reply)
+
+        XCTAssertNil(sanitized.entries.first?.previewBase64)
+    }
+
+    func testDiagnosticReplyCarriesSnapshotRevisionForMutationFence() throws {
+        let reply = PTStudioDiagnosticReply(id: UUID(), sessionID: UUID(), success: true,
+                                            snapshotRevision: 42,
+                                            entries: [PTStudioDiagnosticEntry(
+                                                id: "node", kind: "UIView", name: "UIView")])
+
+        let decoded = try JSONDecoder().decode(
+            PTStudioDiagnosticReply.self,
+            from: JSONEncoder().encode(reply))
+
+        XCTAssertEqual(decoded.snapshotRevision, 42)
+        XCTAssertEqual(decoded.entries.first?.id, "node")
+    }
+
     #if os(iOS)
     @MainActor
     func testBonjourRejectsInternetAndMalformedTXTEndpoints() {

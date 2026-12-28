@@ -61,9 +61,12 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { underlyingConstraint.constant },
-                        range: { -CGFloat.infinity...CGFloat.infinity },
+                        range: { -1_000_000...1_000_000 },
                         stepValue: { 1 },
-                        handler: { underlyingConstraint.constant = $0 }
+                        handler: { value in
+                            guard value.isFinite, (-1_000_000...1_000_000).contains(value) else { return }
+                            underlyingConstraint.constant = value
+                        }
                     )
                 case .spacer0,
                      .spacer1:
@@ -73,7 +76,7 @@ extension DefaultElementSizeLibrary {
                     return .cgFloatStepper(
                         title: property.rawValue,
                         value: { underlyingConstraint.multiplier },
-                        range: { -CGFloat.infinity...CGFloat.infinity },
+                        range: { 0.001...1_000 },
                         stepValue: { 0.1 },
                         handler: nil
                     )

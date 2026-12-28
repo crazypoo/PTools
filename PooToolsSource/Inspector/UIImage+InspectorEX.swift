@@ -56,6 +56,22 @@ extension UIImage {
 public extension UIImage {
     
     func resized(_ newSize: CGSize) -> UIImage {
+        guard
+            newSize.width.isFinite,
+            newSize.height.isFinite,
+            newSize.width > 0,
+            newSize.height > 0,
+            newSize.width <= 4096,
+            newSize.height <= 4096,
+            newSize.width * newSize.height <= 16_777_216,
+            size.width.isFinite,
+            size.height.isFinite,
+            size.width > 0,
+            size.height > 0
+        else {
+            return UIImage()
+        }
+
         guard newSize != size else {
             return self
         }
@@ -68,7 +84,19 @@ public extension UIImage {
             )
         )
         
-        let renderer = UIGraphicsImageRenderer(size: aspectRect.size)
+        guard
+            aspectRect.width.isFinite,
+            aspectRect.height.isFinite,
+            aspectRect.width > 0,
+            aspectRect.height > 0,
+            aspectRect.width * aspectRect.height <= 16_777_216
+        else {
+            return UIImage()
+        }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale.isFinite && scale > 0 ? scale : 1
+        let renderer = UIGraphicsImageRenderer(size: aspectRect.size, format: format)
         
         return renderer.image { _ in
             draw(in: CGRect(origin: .zero, size: aspectRect.size))
@@ -107,9 +135,11 @@ extension UIImage {
 }
 
 private extension UIImage {
-    @MainActor static var sharedFormatter = NumberFormatter().then {
-        $0.maximumFractionDigits = 1
-    }
+    @MainActor static var sharedFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.maximumFractionDigits = 1
+        return formatter
+    }()
 
     @MainActor var formatter: NumberFormatter {
         Self.sharedFormatter
