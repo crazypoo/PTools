@@ -1774,6 +1774,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         "Offset", "Combined", "Per-item", "Badge", "Mini", "Lottie", "Liquid Glass", "Transient Glass"
     ])
     private let modeScrollView = UIScrollView()
+    private let motionScrollView = UIScrollView()
     private let descriptionLabel = UILabel()
     private let actualSizeLabel = UILabel()
     private let previewContainer = UIView()
@@ -1790,14 +1791,8 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.title = "TabBar Item Insets"
-        modeScrollView.showsHorizontalScrollIndicator = false
-        modeScrollView.alwaysBounceHorizontal = true
-        modeScrollView.addSubview(modeControl)
-        modeControl.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-            make.width.equalTo(1180)
-            make.height.equalTo(32)
-        }
+        configureScrollableSegmentControl(modeControl, in: modeScrollView)
+        configureScrollableSegmentControl(motionControl, in: motionScrollView)
 
         descriptionLabel.numberOfLines = 0
         descriptionLabel.textAlignment = .center
@@ -1827,7 +1822,7 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         widthSlider.accessibilityLabel = "Container width"
         heightSlider.accessibilityLabel = "Container height"
         let stack = UIStackView(arrangedSubviews: [modeScrollView, descriptionLabel, geometryLabel,
-            widthSlider, heightSlider, motionControl, directionControl, actualSizeLabel, previewContainer])
+            widthSlider, heightSlider, motionScrollView, directionControl, actualSizeLabel, previewContainer])
         stack.axis = .vertical
         stack.alignment = .fill
         stack.spacing = 12
@@ -1839,10 +1834,32 @@ private final class PTTabBarInsetsDemoViewController: PTBaseViewController {
         modeScrollView.snp.makeConstraints { make in
             make.height.equalTo(36)
         }
+        motionScrollView.snp.makeConstraints { make in
+            make.height.equalTo(36)
+        }
         previewContainer.snp.makeConstraints { make in
             make.height.equalTo(CGFloat(heightSlider.value))
         }
         rebuildPreview()
+    }
+
+    private func configureScrollableSegmentControl(_ control: UISegmentedControl,
+                                                   in scrollView: UIScrollView) {
+        scrollView.showsHorizontalScrollIndicator = true
+        scrollView.alwaysBounceHorizontal = true
+        scrollView.alwaysBounceVertical = false
+        scrollView.isDirectionalLockEnabled = true
+        scrollView.addSubview(control)
+
+        control.apportionsSegmentWidthsByContent = true
+        control.setContentHuggingPriority(.required, for: .horizontal)
+        control.setContentCompressionResistancePriority(.required, for: .horizontal)
+        control.snp.makeConstraints { make in
+            make.leading.trailing.equalTo(scrollView.contentLayoutGuide)
+            make.top.bottom.equalTo(scrollView.contentLayoutGuide)
+            make.width.greaterThanOrEqualTo(scrollView.frameLayoutGuide.snp.width)
+            make.height.equalTo(32)
+        }
     }
 
     override func viewDidLayoutSubviews() {
@@ -3459,7 +3476,7 @@ private final class PTInputStylesDemoViewController: PTBaseViewController {
 // Español: Ejercicios reales de API para módulos ausentes del catálogo de Example.
 // 中文：为此前缺少 Demo 入口的模块提供独立可操作示例；不会修改库本身的行为。
 @MainActor
-final class PTMissingModuleDemoViewController: UIViewController {
+final class PTMissingModuleDemoViewController: PTBaseViewController {
     static let supportedIDs: Set<String> = [
         "ui.checkbox-lab", "text.pinyin-lab", "ui.half-circle-lab",
         "input.searchbar-lab", "ui.pagecontrol-lab", "device.haptics-lab",
@@ -3498,7 +3515,7 @@ final class PTMissingModuleDemoViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        navigationItem.title = PTDemoRegistry.descriptor(for: PTDemoID(rawValue: demoID))?.titleKey ?? demoID
+        pt_Title = PTDemoRegistry.descriptor(for: PTDemoID(rawValue: demoID))?.titleKey ?? demoID
 
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         stackView.translatesAutoresizingMaskIntoConstraints = false
@@ -3922,7 +3939,7 @@ final class PTMissingModuleDemoViewController: UIViewController {
 // PTTabBarView real y controladores hijos reales, no una captura ni un vídeo.
 // 中文：V7 全模式交互宿主，使用真实 PTTabBarView 和真实子控制器，不使用截图或视频回放。
 @MainActor
-private final class PTTabBarPresentationGalleryViewController: UIViewController {
+private final class PTTabBarPresentationGalleryViewController: PTBaseViewController {
     private let bar = PTTabBarView()
     private let contentHost = UIView()
     private let modeControl = UISegmentedControl(items: PTTabBarPresentationMode.allCases.map { $0.rawValue })
@@ -3946,7 +3963,7 @@ private final class PTTabBarPresentationGalleryViewController: UIViewController 
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "TabBar Presentation Gallery"
+        pt_Title = "TabBar Presentation Gallery"
         view.backgroundColor = .systemBackground
         configureControls()
         configureBar()
@@ -4215,7 +4232,7 @@ private final class PTTabBarPresentationGalleryViewController: UIViewController 
 }
 
 @MainActor
-private final class PTTabBarPresentationGalleryContentViewController: UIViewController {
+private final class PTTabBarPresentationGalleryContentViewController: PTBaseViewController {
     private let index: Int
     private let tabTitle: String
     private let color: UIColor
