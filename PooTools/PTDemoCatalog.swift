@@ -3988,11 +3988,11 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
         statusLabel.textColor = .secondaryLabel
 
         let rows: [(String, UIView)] = [
-            ("Mode", modeControl),
-            ("Tabs", countControl),
-            ("Palette", paletteControl),
-            ("Material", materialControl),
-            ("Drag / physics", fluidControl),
+            ("Mode", makeScrollableSegmentControl(modeControl)),
+            ("Tabs", makeScrollableSegmentControl(countControl)),
+            ("Palette", makeScrollableSegmentControl(paletteControl)),
+            ("Material", makeScrollableSegmentControl(materialControl)),
+            ("Drag / physics", makeScrollableSegmentControl(fluidControl)),
             ("Reduce Motion", reduceMotionSwitch),
             ("Center action", centerSwitch),
             ("Overflow", overflowSwitch),
@@ -4010,7 +4010,6 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
         view.addSubview(controlsScrollView)
         view.addSubview(contentHost)
         view.addSubview(bar)
-        view.addSubview(statusLabel)
 
         for (title, control) in rows {
             let label = UILabel()
@@ -4035,24 +4034,48 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
         intensitySlider.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
         durationSlider.addTarget(self, action: #selector(galleryControlChanged), for: .valueChanged)
 
-        NSLayoutConstraint.activate([
-            controlsScrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            controlsScrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 12),
-            controlsScrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -12),
-            controlsScrollView.heightAnchor.constraint(equalToConstant: 252),
-            stack.topAnchor.constraint(equalTo: controlsScrollView.contentLayoutGuide.topAnchor),
-            stack.bottomAnchor.constraint(equalTo: controlsScrollView.contentLayoutGuide.bottomAnchor),
-            stack.leadingAnchor.constraint(equalTo: controlsScrollView.frameLayoutGuide.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: controlsScrollView.frameLayoutGuide.trailingAnchor),
-            contentHost.topAnchor.constraint(equalTo: controlsScrollView.bottomAnchor, constant: 8),
-            contentHost.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            contentHost.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            contentHost.bottomAnchor.constraint(equalTo: bar.topAnchor),
-            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            bar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            bar.heightAnchor.constraint(greaterThanOrEqualToConstant: 70)
-        ])
+        controlsScrollView.snp.makeConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(8)
+            make.leading.trailing.equalTo(view.safeAreaLayoutGuide).inset(12)
+            make.height.equalTo(252)
+        }
+        stack.snp.makeConstraints { make in
+            make.edges.equalTo(controlsScrollView.contentLayoutGuide)
+            make.width.equalTo(controlsScrollView.frameLayoutGuide)
+        }
+        contentHost.snp.makeConstraints { make in
+            make.top.equalTo(controlsScrollView.snp.bottom).offset(8)
+            make.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(bar.snp.top)
+        }
+        bar.snp.makeConstraints { make in
+            make.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)
+            make.height.greaterThanOrEqualTo(70)
+        }
+    }
+
+    private func makeScrollableSegmentControl(_ control: UISegmentedControl) -> UIScrollView {
+        let scrollView = UIScrollView()
+        scrollView.showsHorizontalScrollIndicator = true
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.alwaysBounceHorizontal = true
+        scrollView.alwaysBounceVertical = false
+        scrollView.isDirectionalLockEnabled = true
+        scrollView.addSubview(control)
+
+        control.apportionsSegmentWidthsByContent = true
+        control.setContentHuggingPriority(.required, for: .horizontal)
+        control.setContentCompressionResistancePriority(.required, for: .horizontal)
+        scrollView.snp.makeConstraints { make in
+            make.height.equalTo(32)
+        }
+        control.snp.makeConstraints { make in
+            make.edges.equalTo(scrollView.contentLayoutGuide)
+            make.width.greaterThanOrEqualTo(scrollView.frameLayoutGuide.snp.width)
+            make.height.equalTo(32)
+        }
+        return scrollView
     }
 
     private func configureBar() {
