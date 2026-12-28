@@ -484,8 +484,9 @@ public final class PTRemoteImageTextAttachment: NSTextAttachment {
 // 中文：使用无依赖绘制占位图，保证 UI Foundation 可以独立编译。
 enum PTRichTextMediaPlaceholder {
     static func image(size: CGSize = CGSize(width: 24, height: 24), video: Bool) -> UIImage {
-        let width = max(1, size.width.isFinite ? size.width : 24)
-        let height = max(1, size.height.isFinite ? size.height : 24)
+        let boundedSize = ptRichTextBoundedDisplaySize(size)
+        let width = boundedSize.width
+        let height = boundedSize.height
         return UIGraphicsImageRenderer(size: CGSize(width: width, height: height)).image { _ in
             let bounds = CGRect(x: 0, y: 0, width: width, height: height)
             UIColor.secondarySystemFill.setFill()
@@ -505,6 +506,49 @@ enum PTRichTextMediaPlaceholder {
             triangle.fill()
         }
     }
+}
+
+private let ptRichTextMaximumPixelCount: CGFloat = 16_777_216
+
+// English: Bound display dimensions before UIKit creates a bitmap context.
+// Español: Limita las dimensiones antes de que UIKit cree un contexto de bitmap.
+// 中文：在 UIKit 创建位图上下文前限制展示尺寸。
+func ptRichTextBoundedDisplaySize(_ size: CGSize, scale: CGFloat = 1) -> CGSize {
+    let safeScale = scale.isFinite && scale > 0 ? min(scale, 3) : 1
+    let width = size.width.isFinite && size.width > 0 ? size.width : 24
+    let height = size.height.isFinite && size.height > 0 ? size.height : 24
+    let pixelWidth = width * safeScale
+    let pixelHeight = height * safeScale
+    let pixelCount = pixelWidth * pixelHeight
+    guard pixelCount.isFinite, pixelCount > ptRichTextMaximumPixelCount else {
+        return CGSize(width: width, height: height)
+    }
+    let factor = sqrt(ptRichTextMaximumPixelCount / pixelCount)
+    return CGSize(width: max(1, width * factor),
+                  height: max(1, height * factor))
+}
+
+func ptRichTextPixelCount(for size: CGSize, scale: CGFloat) -> Int? {
+    let safeScale = scale.isFinite && scale > 0 ? min(scale, 3) : 1
+    guard size.width.isFinite, size.height.isFinite,
+          size.width > 0, size.height > 0 else { return nil }
+    let pixels = size.width * safeScale * size.height * safeScale
+    guard pixels.isFinite, pixels > 0,
+          pixels <= ptRichTextMaximumPixelCount,
+          pixels <= CGFloat(Int.max / 4) else { return nil }
+    return Int(pixels.rounded(.up))
+}
+
+func ptRichTextMediaSourceDigest(_ source: Any) -> String {
+    if let url = source as? URL { return "url:\(url.absoluteString)" }
+    if let string = source as? String { return "string:\(string)" }
+    if let data = source as? Data {
+        return "data:\(data.count):\(data.hashValue)"
+    }
+    if let object = source as AnyObject? {
+        return "object:\(String(reflecting: type(of: object))):\(ObjectIdentifier(object))"
+    }
+    return "value:\(String(reflecting: source))"
 }
 
 // English: Keep every attachment dimension finite and positive before it reaches TextKit.
@@ -804,6 +848,9 @@ public final class PTRichTextMediaLoader {
         imageTasks[key] = task
         do {
             let image = try await task.value
+            guard ptRichTextPixelCount(for: image.size, scale: image.scale) != nil else {
+                throw PTRichTextMediaError.imageLoadFailed
+            }
             imageCache.setObject(image, forKey: key as NSString, cost: imageCost(image))
             imageTasks[key] = nil
             return image
@@ -835,6 +882,9 @@ public final class PTRichTextMediaLoader {
         posterTasks[key] = task
         do {
             let result = try await task.value
+            guard ptRichTextPixelCount(for: result.image.size, scale: result.image.scale) != nil else {
+                throw PTRichTextMediaError.thumbnailGenerationFailed
+            }
             posterCache.setObject(result.image,
                                   forKey: key as NSString,
                                   cost: imageCost(result.image))
@@ -915,9 +965,11 @@ public final class PTRichTextMediaLoader {
     }
 
     private func imageCost(_ image: UIImage) -> Int {
-        let width = max(1, Int(image.size.width * image.scale))
-        let height = max(1, Int(image.size.height * image.scale))
-        return min(Int.max / 4, width * height * 4)
+        guard let pixelCount = ptRichTextPixelCount(for: image.size, scale: image.scale) else {
+            return cachePolicy.costLimit
+        }
+        let boundedPixels = min(pixelCount, Int(ptRichTextMaximumPixelCount))
+        return min(cachePolicy.costLimit, boundedPixels.multipliedReportingOverflow(by: 4).partialValue)
     }
 }
 
@@ -955,16 +1007,22 @@ public enum PTRichTextVideoPosterRenderer {
     public static func render(image: UIImage,
                               metadata: PTRichTextVideoMetadata,
                               configuration: PTRichTextVideoConfiguration,
-                              id: UUID) -> UIImage {
+                              id: UUID,
+                              sourceDigest: String? = nil) -> UIImage {
         _ = memoryWarningObserver
-        let key = "\(id.uuidString):\(image.size.width)x\(image.size.height):\(configuration.cornerRadius):\(configuration.showsPlayIcon):\(configuration.showsDuration):\(metadata.duration ?? -1)"
+        let scale = image.scale.isFinite && image.scale > 0 ? min(image.scale, 3) : 1
+        let size = ptRichTextBoundedDisplaySize(configuration.display.resolvedSize(for: image,
+                                                                                   naturalSize: metadata.naturalSize),
+                                                 scale: scale)
+        let trait = UITraitCollection.current
+        let traitKey = "style:\(trait.userInterfaceStyle.rawValue):gamut:\(trait.displayGamut.rawValue):category:\(trait.preferredContentSizeCategory.rawValue)"
+        let key = "id:\(id.uuidString):source:\(sourceDigest ?? id.uuidString):display:\(size.width)x\(size.height):scale:\(scale):mode:\(configuration.contentMode.rawValue):traits:\(traitKey):radius:\(configuration.cornerRadius):play:\(configuration.showsPlayIcon):duration:\(configuration.showsDuration):time:\(metadata.duration ?? -1)"
         if let cached = cache.object(forKey: key as NSString) {
             return cached
         }
 
-        let size = configuration.display.resolvedSize(for: image, naturalSize: metadata.naturalSize)
         let rendererFormat = UIGraphicsImageRendererFormat.preferred()
-        rendererFormat.scale = max(1, image.scale)
+        rendererFormat.scale = scale
         let rendered = UIGraphicsImageRenderer(size: size, format: rendererFormat).image { context in
             let bounds = CGRect(origin: .zero, size: size)
             let radius = min(configuration.cornerRadius, min(size.width, size.height) / 2)

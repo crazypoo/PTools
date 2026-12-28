@@ -45,12 +45,30 @@ private final class PTUncaughtExceptionHandlerStore: @unchecked Sendable {
     private let lock = NSLock()
     private var handler: NSUncaughtExceptionHandler?
     private var forwardingHandlerInstalled = false
+    private var ownerCount = 0
 
-    func replace(with handler: NSUncaughtExceptionHandler?) {
+    func acquire(previous: NSUncaughtExceptionHandler?) -> Bool {
         lock.lock()
-        self.handler = handler
+        if ownerCount == 0, !forwardingHandlerInstalled {
+            self.handler = previous
+        }
+        ownerCount += 1
         forwardingHandlerInstalled = false
+        let shouldInstall = ownerCount == 1
         lock.unlock()
+        return shouldInstall
+    }
+
+    func release() -> Bool {
+        lock.lock()
+        guard ownerCount > 0 else {
+            lock.unlock()
+            return false
+        }
+        ownerCount -= 1
+        let shouldRestore = ownerCount == 0
+        lock.unlock()
+        return shouldRestore
     }
 
     func current() -> NSUncaughtExceptionHandler? {
@@ -60,18 +78,14 @@ private final class PTUncaughtExceptionHandlerStore: @unchecked Sendable {
         return handler
     }
 
+    func forward(_ exception: NSException) {
+        current()?(exception)
+    }
+
     func markForwardingHandlerInstalled() {
         lock.lock()
         forwardingHandlerInstalled = true
         lock.unlock()
-    }
-
-    func consumeForwardingHandlerMarker() -> Bool {
-        lock.lock()
-        let installed = forwardingHandlerInstalled
-        forwardingHandlerInstalled = false
-        lock.unlock()
-        return installed
     }
 }
 
@@ -86,28 +100,28 @@ public class CrashUncaughtExceptionHandler {
     @MainActor public func prepare() {
         guard !isPrepared else { return }
         isPrepared = true
-        if !preUncaughtExceptionHandlerStore.consumeForwardingHandlerMarker() {
-            let previous = NSGetUncaughtExceptionHandler()
-            preUncaughtExceptionHandlerStore.replace(with: previous)
-        }
-        NSSetUncaughtExceptionHandler { exception in
-            ptoolsUncaughtExceptionHandler(exception: exception)
+        let shouldInstall = preUncaughtExceptionHandlerStore.acquire(previous: NSGetUncaughtExceptionHandler())
+        if shouldInstall {
+            NSSetUncaughtExceptionHandler { exception in
+                ptoolsUncaughtExceptionHandler(exception: exception)
+            }
         }
     }
 
     @MainActor public func restore() {
         guard isPrepared else { return }
         isPrepared = false
-        if preUncaughtExceptionHandlerStore.current() == nil {
-            NSSetUncaughtExceptionHandler(nil)
-        } else {
+        guard preUncaughtExceptionHandlerStore.release() else { return }
+        if preUncaughtExceptionHandlerStore.current() != nil {
             // Swift cannot pass an optional function value variable back into
             // a C function-pointer parameter. Use a non-capturing literal
             // closure that forwards through the lock-protected store instead.
             NSSetUncaughtExceptionHandler { exception in
-                preUncaughtExceptionHandlerStore.current()?(exception)
+                preUncaughtExceptionHandlerStore.forward(exception)
             }
             preUncaughtExceptionHandlerStore.markForwardingHandlerInstalled()
+        } else {
+            NSSetUncaughtExceptionHandler(nil)
         }
     }
 }
@@ -143,15 +157,32 @@ private nonisolated func ptoolsUncaughtExceptionHandler(exception: NSException) 
 public class CrashSignalExceptionHandler {
     /// 接收信号崩溃的闭包回调
     @MainActor public static var exceptionReceiveClosure: ((Int32?, NSException?, String) -> Void)?
+    @MainActor private var isPrepared = false
+    @MainActor private var previousActions: [Int32: sigaction] = [:]
 
     /// 准备并注册信号捕获
     @MainActor public func prepare() {
+        guard !isPrepared else { return }
+        isPrepared = true
         signalNewRegister()
     }
 
-    /// 注册我们自己的信号处理器
-    private nonisolated func signalNewRegister() {
+    @MainActor public func restore() {
+        guard isPrepared else { return }
         for signalType in fatalSignals {
+            guard var action = previousActions[signalType] else { continue }
+            sigaction(signalType, &action, nil)
+        }
+        previousActions.removeAll(keepingCapacity: false)
+        isPrepared = false
+    }
+
+    /// 注册我们自己的信号处理器
+    @MainActor private func signalNewRegister() {
+        for signalType in fatalSignals {
+            var previousAction = sigaction()
+            guard sigaction(signalType, nil, &previousAction) == 0 else { continue }
+            previousActions[signalType] = previousAction
             var action = sigaction()
             action.__sigaction_u.__sa_sigaction = { signal, info, context in
                 // POSIX signal handlers may only perform async-signal-safe
@@ -184,6 +215,7 @@ public class PTCrashHandler {
     private let uncaughtExceptionHandler: CrashUncaughtExceptionHandler
     private let signalExceptionHandler: CrashSignalExceptionHandler
     private var isPrepared = false
+    @MainActor private var didPrepareSignals = false
 
     @MainActor private init() {
         self.uncaughtExceptionHandler = CrashUncaughtExceptionHandler()
@@ -219,6 +251,17 @@ public class PTCrashHandler {
         uncaughtExceptionHandler.prepare()
         if capturesSignals {
             signalExceptionHandler.prepare()
+            didPrepareSignals = true
+        }
+    }
+
+    @MainActor public func restore() {
+        guard isPrepared else { return }
+        isPrepared = false
+        uncaughtExceptionHandler.restore()
+        if didPrepareSignals {
+            signalExceptionHandler.restore()
+            didPrepareSignals = false
         }
     }
 }

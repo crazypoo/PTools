@@ -14,9 +14,11 @@ import os
 import PToolsCore
 #endif
 
-// English: Keep picker tracing in an already exported source file so CocoaPods and SwiftPM compile the same source set.
-// Español: Mantiene el trazado del selector en un archivo ya exportado para que CocoaPods y SwiftPM compilen el mismo conjunto.
-// 中文：将 Picker 追踪放在已被导出的源文件中，确保 CocoaPods 和 SwiftPM 编译相同的源码集合。
+// English: Keep picker tracing in an already exported source file so every
+// supported package layout observes the same lifecycle events.
+// Español: Mantiene el trazado del selector en un archivo exportado para que
+// todas las distribuciones admitidas observen el mismo ciclo de vida.
+// 中文：将 Picker 追踪放在已导出的源文件中，让所有受支持的包布局观察同一生命周期。
 enum PTMediaPickerTrace {
     private static let log = OSLog(subsystem: "com.pootools.photopicker", category: "lifecycle")
 

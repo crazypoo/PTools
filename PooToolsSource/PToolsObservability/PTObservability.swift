@@ -208,10 +208,46 @@ public extension PTObservabilityDeliverySink {
     }
 }
 
+/// Sinks that can deduplicate a retry using the stable buffer record/sink key.
+/// Older custom sinks remain source-compatible and still receive per-sink
+/// durable acknowledgements; they simply do not get a transport idempotency
+/// header.
+public protocol PTObservabilityIdempotentSink: PTObservabilityDeliverySink {
+    func receiveResult(_ record: PTObservabilityRecord, idempotencyKey: String) async -> Bool
+}
+
+public protocol PTObservabilityIdentifiedSink: PTObservabilitySink {
+    var identifier: String { get }
+}
+
 private struct PTStoredObservabilityRecord: Codable, Hashable, Sendable {
     let id: UUID
     let createdAt: Date
     let record: PTObservabilityRecord
+    var acknowledgedSinkIDs: Set<String>
+
+    init(id: UUID = UUID(),
+         createdAt: Date = .now,
+         record: PTObservabilityRecord,
+         acknowledgedSinkIDs: Set<String> = []) {
+        self.id = id
+        self.createdAt = createdAt
+        self.record = record
+        self.acknowledgedSinkIDs = acknowledgedSinkIDs
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, createdAt, record, acknowledgedSinkIDs
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+        record = try container.decode(PTObservabilityRecord.self, forKey: .record)
+        acknowledgedSinkIDs = try container.decodeIfPresent(Set<String>.self,
+                                                            forKey: .acknowledgedSinkIDs) ?? []
+    }
 }
 
 public actor PTPersistentObservabilityBuffer {
@@ -278,21 +314,55 @@ public actor PTPersistentObservabilityBuffer {
     private func performFlush(to sinks: [any PTObservabilitySink]) async -> Int {
         guard !sinks.isEmpty, let snapshot = try? currentRecords(), !snapshot.isEmpty else { return 0 }
         let batch = Array(snapshot.prefix(maximumRecords))
+        let sinkIDs = sinks.map(sinkIdentifier)
+        var acknowledgements = Dictionary(uniqueKeysWithValues: batch.map {
+            ($0.id, $0.acknowledgedSinkIDs)
+        })
         for stored in batch {
-            for sink in sinks {
+            for (index, sink) in sinks.enumerated() {
                 guard !Task.isCancelled else { return 0 }
+                let sinkID = sinkIDs[index]
+                if stored.acknowledgedSinkIDs.contains(sinkID) { continue }
                 let delivered: Bool
-                if let resultSink = sink as? any PTObservabilityDeliverySink {
+                if let idempotentSink = sink as? any PTObservabilityIdempotentSink {
+                    delivered = await idempotentSink.receiveResult(stored.record,
+                                                                    idempotencyKey: "\(stored.id.uuidString):\(sinkID)")
+                } else if let resultSink = sink as? any PTObservabilityDeliverySink {
                     delivered = await resultSink.receiveResult(stored.record)
                 } else {
                     await sink.receive(stored.record)
                     delivered = true
                 }
                 guard delivered else { return 0 }
+                guard acknowledge(recordID: stored.id, sinkID: sinkID) else { return 0 }
+                acknowledgements[stored.id, default: []].insert(sinkID)
                 guard !Task.isCancelled else { return 0 }
             }
         }
-        return acknowledge(Set(batch.map(\.id))) ? batch.count : 0
+        let completed = batch.filter { record in
+            Set(sinkIDs).isSubset(of: acknowledgements[record.id, default: []])
+        }
+        let completedIDs = Set(completed.map(\.id))
+        return acknowledge(completedIDs) ? completedIDs.count : 0
+    }
+
+    private func sinkIdentifier(_ sink: any PTObservabilitySink) -> String {
+        if let identified = sink as? any PTObservabilityIdentifiedSink {
+            return identified.identifier
+        }
+        return String(reflecting: type(of: sink))
+    }
+
+    private func acknowledge(recordID: UUID, sinkID: String) -> Bool {
+        do {
+            var records = try readStoredRecords()
+            guard let index = records.firstIndex(where: { $0.id == recordID }) else { return false }
+            records[index].acknowledgedSinkIDs.insert(sinkID)
+            try writeRecords(records)
+            return true
+        } catch {
+            return false
+        }
     }
 
     private func acknowledge(_ ids: Set<UUID>) -> Bool {
@@ -457,7 +527,7 @@ public actor PTSpanHandle {
 // English: Forward typed observability records to the existing PTools logging pipeline.
 // Español: Reenvía registros tipados de observabilidad al pipeline de logging existente de PTools.
 // 中文：将类型化可观测性记录转发到现有 PTools 日志管线。
-public struct PTLoggingObservabilitySink: PTObservabilityDeliverySink {
+public struct PTLoggingObservabilitySink: PTObservabilityDeliverySink, PTObservabilityIdentifiedSink {
     public let identifier: String
     public init(identifier: String = "ptools.observability.logging") {
         self.identifier = identifier
@@ -473,7 +543,7 @@ public struct PTLoggingObservabilitySink: PTObservabilityDeliverySink {
 // English: Use Apple's native Logger without recreating a second logging configuration.
 // Español: Usa el Logger nativo de Apple sin recrear una segunda configuración de logging.
 // 中文：使用 Apple 原生 Logger，不重复创建第二套日志配置。
-public struct PTOSLogObservabilitySink: PTObservabilityDeliverySink {
+public struct PTOSLogObservabilitySink: PTObservabilityDeliverySink, PTObservabilityIdentifiedSink {
     public let identifier: String
     private let logger: Logger
 
@@ -494,7 +564,7 @@ public struct PTOSLogObservabilitySink: PTObservabilityDeliverySink {
 // English: Bounded JSON-lines persistence keeps observability useful after a relaunch without unbounded disk growth.
 // Español: La persistencia JSONL acotada conserva la observabilidad tras un relanzamiento sin crecimiento ilimitado del disco.
 // 中文：有界 JSON Lines 持久化让重启后仍可查看观测记录，同时避免磁盘无限增长。
-public actor PTFileObservabilitySink: PTObservabilityDeliverySink {
+public actor PTFileObservabilitySink: PTObservabilityDeliverySink, PTObservabilityIdentifiedSink {
     public let identifier: String
     private let fileURL: URL
     private let maximumBytes: Int
@@ -535,7 +605,7 @@ public actor PTFileObservabilitySink: PTObservabilityDeliverySink {
 // English: Sends redacted observability batches through URLSession and never blocks the recorder actor.
 // Español: Envía lotes de observabilidad redactados mediante URLSession sin bloquear el actor registrador.
 // 中文：通过 URLSession 发送已脱敏的观测批次，不阻塞 recorder actor。
-public struct PTHTTPObservabilitySink: PTObservabilityDeliverySink {
+public struct PTHTTPObservabilitySink: PTObservabilityIdempotentSink, PTObservabilityIdentifiedSink {
     public let identifier: String
     public let endpoint: URL
     public let session: URLSession
@@ -549,11 +619,19 @@ public struct PTHTTPObservabilitySink: PTObservabilityDeliverySink {
     }
 
     public func receiveResult(_ record: PTObservabilityRecord) async -> Bool {
+        await receiveResult(record, idempotencyKey: "")
+    }
+
+    public func receiveResult(_ record: PTObservabilityRecord,
+                              idempotencyKey: String) async -> Bool {
         guard let body = try? JSONEncoder().encode(record) else { return false }
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
         request.httpBody = body
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if !idempotencyKey.isEmpty {
+            request.setValue(idempotencyKey, forHTTPHeaderField: "Idempotency-Key")
+        }
         guard let (_, response) = try? await session.data(for: request),
               let httpResponse = response as? HTTPURLResponse else { return false }
         return (200..<300).contains(httpResponse.statusCode)

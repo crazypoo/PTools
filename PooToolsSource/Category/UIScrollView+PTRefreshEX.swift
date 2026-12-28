@@ -487,6 +487,14 @@ open class PTRefreshComponent: UIView {
         guard value.isFinite else { return 1 }
         return min(max(0.01, value), 1)
     }
+
+    /// A custom dimension is caller input and must never be allowed to turn a
+    /// layout calculation into a NaN/Infinity division or an invalid frame.
+    fileprivate func safeDimension(_ value: CGFloat?, fallback: CGFloat) -> CGFloat {
+        let safeFallback = fallback.isFinite && fallback > 0 ? fallback : 1
+        guard let value, value.isFinite, value > 0 else { return safeFallback }
+        return min(value, 10_000)
+    }
     
     open override func layoutSubviews() {
         super.layoutSubviews()
@@ -743,7 +751,9 @@ open class PTRefreshHeader: PTRefreshComponent {
         scrollView.contentInset.top = originalContentInsetTop
     }
 
-    private var componentHeight: CGFloat { customDimension ?? PTRefreshConfig.shared.header.dimension }
+    private var componentHeight: CGFloat {
+        safeDimension(customDimension, fallback: PTRefreshConfig.shared.header.dimension)
+    }
     
     public override func setupUI() {
         super.setupUI()
@@ -826,7 +836,7 @@ open class PTRefreshHeader: PTRefreshComponent {
             self.pullingPercent = 0.0
             return
         }
-        self.pullingPercent = (happenOffsetY - offsetY) / componentHeight
+        self.pullingPercent = (happenOffsetY - offsetY) / max(componentHeight, 1)
         let pullingOffsetY = happenOffsetY - (componentHeight * triggerAutomaticallyRefreshPercent)
         
         if scrollView.isDragging {
@@ -929,7 +939,9 @@ public final class PTRefreshFooter: PTRefreshComponent {
     }
 
     private var originalContentInsetBottom: CGFloat = 0
-    private var componentHeight: CGFloat { customDimension ?? PTRefreshConfig.shared.footer.dimension }
+    private var componentHeight: CGFloat {
+        safeDimension(customDimension, fallback: PTRefreshConfig.shared.footer.dimension)
+    }
 
     public override func restoreScrollViewForRemoval(_ scrollView: UIScrollView) {
         scrollView.contentInset.bottom = originalContentInsetBottom
@@ -1014,7 +1026,7 @@ public final class PTRefreshFooter: PTRefreshComponent {
             self.pullingPercent = 0.0
             return
         }
-        self.pullingPercent = (offsetY - judgeOffsetY) / componentHeight
+        self.pullingPercent = (offsetY - judgeOffsetY) / max(componentHeight, 1)
         let pullingOffsetY = judgeOffsetY + (componentHeight * triggerAutomaticallyRefreshPercent)
         
         if scrollView.isDragging {
@@ -1105,7 +1117,9 @@ public final class PTRefreshTrailer: PTRefreshComponent {
 
     private var originalContentInsetRight: CGFloat = 0
     // 获取当前最终使用的宽度尺寸
-    private var componentWidth: CGFloat { customDimension ?? PTRefreshConfig.shared.trailer.dimension }
+    private var componentWidth: CGFloat {
+        safeDimension(customDimension, fallback: PTRefreshConfig.shared.trailer.dimension)
+    }
 
     public override func restoreScrollViewForRemoval(_ scrollView: UIScrollView) {
         scrollView.contentInset.right = originalContentInsetRight
@@ -1207,7 +1221,7 @@ public final class PTRefreshTrailer: PTRefreshComponent {
             self.pullingPercent = 0.0
             return
         }
-        self.pullingPercent = (offsetX - judgeOffsetX) / componentWidth
+        self.pullingPercent = (offsetX - judgeOffsetX) / max(componentWidth, 1)
         let pullingOffsetX = judgeOffsetX + (componentWidth * triggerAutomaticallyRefreshPercent)
         
         if scrollView.isDragging {
@@ -1299,7 +1313,9 @@ public final class PTRefreshLeftHeader: PTRefreshComponent {
 
     private var originalContentInsetLeft: CGFloat = 0
     // 获取当前最终使用的宽度尺寸
-    private var componentWidth: CGFloat { customDimension ?? PTRefreshConfig.shared.leftHeader.dimension }
+    private var componentWidth: CGFloat {
+        safeDimension(customDimension, fallback: PTRefreshConfig.shared.leftHeader.dimension)
+    }
 
     public override func restoreScrollViewForRemoval(_ scrollView: UIScrollView) {
         scrollView.contentInset.left = originalContentInsetLeft
@@ -1359,7 +1375,7 @@ public final class PTRefreshLeftHeader: PTRefreshComponent {
             self.pullingPercent = 0.0
             return
         }
-        self.pullingPercent = (happenOffsetX - offsetX) / componentWidth
+        self.pullingPercent = (happenOffsetX - offsetX) / max(componentWidth, 1)
         let pullingOffsetX = happenOffsetX - (componentWidth * triggerAutomaticallyRefreshPercent)
         
         if scrollView.isDragging {
@@ -1607,9 +1623,9 @@ public final class PTRefreshGifHeader: PTRefreshHeader {
         guard let images = stateImages[.pulling] ?? stateImages[.idle], !images.isEmpty else { return }
         
         // 核心：将拉动的百分比映射到图片数组的索引上！
-        var index = Int(percent * CGFloat(images.count))
-        if index >= images.count { index = images.count - 1 }
-        if index < 0 { index = 0 }
+        let safePercent = percent.isFinite ? min(max(percent, 0), 1) : 0
+        let scaledIndex = safePercent * CGFloat(images.count)
+        let index = min(images.count - 1, max(0, Int(scaledIndex.rounded(.down))))
         
         gifView.stopAnimating()
         gifView.image = images[index]
@@ -1624,7 +1640,9 @@ public final class PTRefreshAutoFooter: PTRefreshComponent {
     }
     
     private var originalContentInsetBottom: CGFloat = 0
-    private var componentHeight: CGFloat { customDimension ?? PTRefreshConfig.shared.footer.dimension }
+    private var componentHeight: CGFloat {
+        safeDimension(customDimension, fallback: PTRefreshConfig.shared.footer.dimension)
+    }
 
     public override func restoreScrollViewForRemoval(_ scrollView: UIScrollView) {
         scrollView.contentInset.bottom = originalContentInsetBottom

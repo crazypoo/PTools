@@ -29,16 +29,48 @@ public struct PTStorageNamespace: Codable, Hashable, Sendable {
     }
 
     public func scopedKey(_ key: String) -> String {
+        // Versioned length-prefixed components prevent collisions such as
+        // (module: "a.b", feature: "c") and (module: "a", feature: "b.c").
+        // Optional account/environment fields keep their presence bit, so a
+        // nil scope cannot alias an explicitly empty scope.
+        "ptools-storage-v2|" + [
+            Self.encodedComponent(module),
+            Self.encodedComponent(feature),
+            Self.encodedComponent(account),
+            Self.encodedComponent(environment),
+            Self.encodedComponent(key)
+        ].joined()
+    }
+
+    /// The pre-6.0 dotted key is exposed only for explicit migration. It is
+    /// never read automatically because a legacy collision cannot be resolved
+    /// safely from a single backend value.
+    public func legacyScopedKey(_ key: String) -> String {
         [module, feature, account, environment, key]
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
             .joined(separator: ".")
     }
+
+    private static func encodedComponent(_ value: String?) -> String {
+        guard let value else { return "0:0:" }
+        let data = Data(value.utf8)
+        return "1:\(data.count):\(data.base64EncodedString()):"
+    }
+}
+
+public enum PTStorageLegacyKeyPolicy: Sendable, Equatable {
+    /// Do not touch the ambiguous dotted namespace.
+    case disabled
+    /// The caller may inspect `legacyScopedKey` and migrate a known key with
+    /// an explicit collision decision.
+    case explicitOnly
 }
 
 public enum PTStorageError: Error, Sendable, Equatable {
     case invalidKey
     case namespaceAlreadyOwned
+    case legacyKeyCollision
     case encodingFailed
     case decodingFailed
     case unavailable

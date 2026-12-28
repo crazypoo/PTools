@@ -347,6 +347,23 @@ public struct PTTabBarInkDropGeometry: Equatable, Sendable {
     }
 }
 
+@MainActor
+private final class PTTabBarPresentationDisplayProxy: NSObject {
+    weak var renderer: PTTabBarPresentationRenderer?
+
+    init(renderer: PTTabBarPresentationRenderer) {
+        self.renderer = renderer
+    }
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let renderer else {
+            link.invalidate()
+            return
+        }
+        renderer.advanceTransition(link)
+    }
+}
+
 /// The only UIKit owner for V7 decoration layers.  It never owns selection or
 /// controllers; it consumes the stable-ID snapshot and can be discarded at a
 /// generation boundary without touching item/media identity.
@@ -366,13 +383,25 @@ final class PTTabBarPresentationRenderer {
     private var installed = false
     private var currentStyle: PTTabBarPresentationMode = .standard
     private var transformedItems: [PTTabBarItemView] = []
+    private var lastSnapshot = PTTabBarLayoutSnapshot()
+    private var transitionFrame: PTTabBarPresentationTransitionFrame?
+    private var transitionSnapshot: PTTabBarLayoutSnapshot?
+    private var transitionConfiguration = PTTabBarPresentationConfiguration.standard
+    private var transitionPalette = PTTabBarPresentationPalette()
+    private var transitionReduceMotion = false
+    private var transitionItems: [PTTabBarItemView] = []
+    private var transitionItemIDs: [String] = []
+    private var transitionStartTime: CFTimeInterval = 0
+    private var transitionDuration: TimeInterval = 0
+    private var transitionDisplayLink: CADisplayLink?
+    private var transitionDisplayProxy: PTTabBarPresentationDisplayProxy?
 
     init() {
         decorationView.isUserInteractionEnabled = false
         decorationView.backgroundColor = .clear
         for layer in [baseLayer, accentLayer, lensBorderLayer, lineLayer, lineDotLayer, islandLayer, spotlightLayer] {
             layer.isOpaque = false
-            layer.contentsScale = UIScreen.main.scale
+            layer.contentsScale = 1
             decorationView.layer.addSublayer(layer)
         }
         spotlightGradient.colors = [UIColor.white.withAlphaComponent(0.42).cgColor,
@@ -397,6 +426,7 @@ final class PTTabBarPresentationRenderer {
         }
         installed = true
         decorationView.isHidden = false
+        applyScale(for: host)
         if lensView.superview !== decorationView {
             decorationView.addSubview(lensView)
         }
@@ -407,19 +437,70 @@ final class PTTabBarPresentationRenderer {
                 configuration: PTTabBarPresentationConfiguration,
                 palette: PTTabBarPresentationPalette,
                 reduceMotion: Bool,
-                items: [PTTabBarItemView] = []) {
+                items: [PTTabBarItemView] = [],
+                itemIDs: [String] = [],
+                transition: PTTabBarPresentationTransitionFrame? = nil) {
         guard let host else { return }
         install(on: host)
         decorationView.frame = host.bounds
+        applyScale(for: host)
         currentStyle = style
+        let resolved = configuration.resolved
+        let inferred = transition ?? makeTransition(from: lastSnapshot, to: snapshot)
+        transitionSnapshot = snapshot
+        transitionConfiguration = resolved
+        transitionPalette = palette
+        transitionReduceMotion = reduceMotion
+        transitionItems = items
+        transitionItemIDs = itemIDs
+
+        if let inferred,
+           inferred.sourceID != inferred.targetID,
+           !reduceMotion,
+           resolved.animationDuration > 0,
+           !inferred.isInteractive {
+            transitionFrame = inferred
+            transitionStartTime = CACurrentMediaTime()
+            transitionDuration = TimeInterval(resolved.animationDuration)
+            startTransitionDisplayLink()
+            render(snapshot: snapshot, style: style, configuration: resolved,
+                   palette: palette, reduceMotion: reduceMotion, items: items,
+                   itemIDs: itemIDs, transition: inferred)
+        } else {
+            stopTransitionDisplayLink()
+            transitionFrame = inferred
+            render(snapshot: snapshot, style: style, configuration: resolved,
+                   palette: palette, reduceMotion: reduceMotion, items: items,
+                   itemIDs: itemIDs, transition: inferred)
+            transitionFrame = nil
+        }
+        lastSnapshot = snapshot
+    }
+
+    private func render(snapshot: PTTabBarLayoutSnapshot,
+                        style: PTTabBarPresentationMode,
+                        configuration: PTTabBarPresentationConfiguration,
+                        palette: PTTabBarPresentationPalette,
+                        reduceMotion: Bool,
+                        items: [PTTabBarItemView],
+                        itemIDs: [String],
+                        transition: PTTabBarPresentationTransitionFrame?) {
         resetItemTransforms()
         clearLayers(keepInstalled: true)
-        guard style != .standard,
-              let selectedID = snapshot.selectedID,
+        guard style != .standard, let host else { return }
+
+        let selectedID = transition?.targetID ?? snapshot.selectedID
+        guard let selectedID,
               let slot = snapshot.slot(for: selectedID) else { return }
 
-        let slotFrame = slot.presentationFrame
+        let progress = transition?.progress ?? 1
+        let slotFrame = transition?.frame(at: progress) ?? slot.presentationFrame
+        let velocity = transition?.velocity ?? 0
         let resolved = configuration.resolved
+        applyItemTransitionProgress(items: items, itemIDs: itemIDs,
+                                    configuration: resolved, style: style,
+                                    selectedID: selectedID, transition: transition,
+                                    progress: progress)
         baseLayer.fillColor = palette.selectedSurfaceColor.withAlphaComponent(style == .frostedLens ? 0.16 : 0.22).cgColor
         baseLayer.strokeColor = palette.selectedColor.withAlphaComponent(0.28).cgColor
         baseLayer.lineWidth = style == .frostedLens ? 0.75 : 0
@@ -432,8 +513,8 @@ final class PTTabBarPresentationRenderer {
         case .floatingIsland:
             let notch = PTTabBarNotchGeometry.make(base: host.bounds.insetBy(dx: 0, dy: min(4, host.bounds.height / 4)),
                                                    selected: slotFrame,
-                                                   depth: resolved.notchDepth,
-                                                   lift: resolved.maximumLift)
+                                                   depth: resolved.notchDepth * max(0.15, progress),
+                                                   lift: resolved.maximumLift * max(0.15, progress))
             baseLayer.path = notchPath(notch)
             islandLayer.path = UIBezierPath(roundedRect: notch.island,
                                             cornerRadius: min(notch.island.width, notch.island.height) / 2).cgPath
@@ -445,8 +526,8 @@ final class PTTabBarPresentationRenderer {
         case .elasticLine:
             let geometry = PTTabBarElasticLineGeometry.make(bounds: host.bounds,
                                                              selected: slotFrame,
-                                                             progress: 1,
-                                                             velocity: 0)
+                                                             progress: progress,
+                                                             velocity: velocity)
             let path = UIBezierPath()
             path.move(to: geometry.start)
             path.addCurve(to: geometry.end,
@@ -465,10 +546,16 @@ final class PTTabBarPresentationRenderer {
         case .frostedLens:
             let frame = PTTabBarPresentationGeometry.lensFrame(for: slotFrame,
                                                                 maximumDiameter: min(slotFrame.width, slotFrame.height),
-                                                                progress: 1)
+                                                                progress: progress)
             lensView.frame = frame
             lensView.layer.cornerRadius = min(frame.width, frame.height) / 2
-            lensView.effect = reduceMotion ? UIBlurEffect(style: .systemMaterial) : UIBlurEffect(style: .systemThinMaterial)
+            if UIAccessibility.isReduceTransparencyEnabled {
+                lensView.effect = nil
+                lensView.backgroundColor = palette.selectedSurfaceColor.withAlphaComponent(0.82)
+            } else {
+                lensView.backgroundColor = .clear
+                lensView.effect = reduceMotion ? UIBlurEffect(style: .systemMaterial) : UIBlurEffect(style: .systemThinMaterial)
+            }
             lensView.isHidden = false
             lensBorderLayer.path = UIBezierPath(ovalIn: frame).cgPath
             lensBorderLayer.strokeColor = palette.selectedColor.withAlphaComponent(0.65).cgColor
@@ -477,22 +564,15 @@ final class PTTabBarPresentationRenderer {
             baseLayer.path = roundedPath(host.bounds.insetBy(dx: 0, dy: min(4, host.bounds.height / 4)),
                                          radius: min(host.bounds.width, host.bounds.height) / 2)
         case .flippingCard:
-            let flip = PTTabBarFlipGeometry.make(progress: 1, selected: true)
-            if let selectedIndex = snapshot.slots.firstIndex(where: { $0.id == selectedID }),
-               items.indices.contains(selectedIndex) {
-                let item = items[selectedIndex]
-                var transform = CATransform3DIdentity
-                transform.m34 = flip.perspective
-                transform = CATransform3DRotate(transform, flip.angle, 1, 0, 0)
-                item.layer.transform = transform
-                transformedItems.append(item)
-            }
+            applyFlipTransforms(items: items, itemIDs: itemIDs, transition: transition, progress: progress)
             baseLayer.path = roundedPath(slotFrame, radius: min(slotFrame.width, slotFrame.height) / 5)
         case .orbitCentered:
             let projection = PTTabBarOrbitProjection.make(ids: snapshot.slots.map(\.id), selectedID: selectedID)
             let radius = min(slotFrame.width, slotFrame.height) / 2
             baseLayer.path = UIBezierPath(roundedRect: slotFrame.insetBy(dx: 1, dy: 1), cornerRadius: radius).cgPath
             accentLayer.opacity = projection.isFallback ? 0.75 : 1
+            applyOrbitTransforms(items: items, itemIDs: itemIDs, snapshot: snapshot, selectedID: selectedID,
+                                 progress: progress)
         case .drawerBookmark:
             let cards = PTTabBarDrawerCardLayout.make(ids: snapshot.slots.map(\.id),
                                                       bounds: host.bounds,
@@ -503,11 +583,12 @@ final class PTTabBarPresentationRenderer {
             if let card = cards.first(where: { $0.isSelected }) {
                 accentLayer.path = roundedPath(card.selectedFrame, radius: min(10, card.selectedFrame.height / 2))
             }
+            applyDrawerTransforms(items: items, itemIDs: itemIDs, cards: cards, host: host, progress: progress)
         case .spotlight:
             let spotlight = PTTabBarSpotlightGeometry.make(bounds: host.bounds,
                                                             selected: slotFrame,
-                                                            progress: 1,
-                                                            intensity: 1)
+                                                            progress: progress,
+                                                            intensity: max(0.15, progress))
             let half = spotlight.beamWidth / 2
             let path = UIBezierPath()
             path.move(to: CGPoint(x: spotlight.source.x - half / 2, y: spotlight.source.y))
@@ -544,11 +625,14 @@ final class PTTabBarPresentationRenderer {
             baseLayer.path = path.cgPath
             accentLayer.path = UIBezierPath(ovalIn: island).cgPath
             accentLayer.fillColor = palette.selectedColor.cgColor
+            applySplitTransforms(items: items, itemIDs: itemIDs, snapshot: snapshot,
+                                 selectedID: selectedID, island: island, progress: progress)
         case .inkDrop:
-            let source = slotFrame.offsetBy(dx: -min(12, slotFrame.width / 3), dy: 0)
+            let source = transition?.sourceFrame ?? slotFrame.offsetBy(dx: -min(12, slotFrame.width / 3), dy: 0)
+            let target = transition?.targetFrame ?? slotFrame
             let geometry = PTTabBarInkDropGeometry.make(source: source,
-                                                         target: slotFrame,
-                                                         progress: 1)
+                                                         target: target,
+                                                         progress: progress)
             accentLayer.path = inkDropPath(geometry)
             accentLayer.fillColor = palette.selectedColor.cgColor
         default:
@@ -556,11 +640,207 @@ final class PTTabBarPresentationRenderer {
         }
     }
 
+    private func makeTransition(from old: PTTabBarLayoutSnapshot,
+                                to new: PTTabBarLayoutSnapshot) -> PTTabBarPresentationTransitionFrame? {
+        guard let sourceID = old.selectedID,
+              let targetID = new.selectedID,
+              sourceID != targetID,
+              let source = old.slot(for: sourceID)?.presentationFrame,
+              let target = new.slot(for: targetID)?.presentationFrame else { return nil }
+        return PTTabBarPresentationTransitionFrame(sourceID: sourceID, targetID: targetID,
+                                                   sourceFrame: source, targetFrame: target)
+    }
+
+    private func startTransitionDisplayLink() {
+        if let transitionDisplayLink {
+            transitionDisplayLink.isPaused = false
+            return
+        }
+        let proxy = PTTabBarPresentationDisplayProxy(renderer: self)
+        let link = CADisplayLink(target: proxy, selector: #selector(PTTabBarPresentationDisplayProxy.tick(_:)))
+        let maximum = Float(max(1, host?.window?.screen.maximumFramesPerSecond ?? 60))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: min(60, maximum),
+                                                        maximum: maximum,
+                                                        preferred: maximum)
+        transitionDisplayProxy = proxy
+        transitionDisplayLink = link
+        link.add(to: .main, forMode: .common)
+    }
+
+    private func stopTransitionDisplayLink() {
+        transitionDisplayLink?.invalidate()
+        transitionDisplayLink = nil
+        transitionDisplayProxy = nil
+        transitionStartTime = 0
+        transitionDuration = 0
+    }
+
+    func advanceTransition(_ link: CADisplayLink) {
+        guard transitionDisplayLink === link else {
+            link.invalidate()
+            return
+        }
+        guard let frame = transitionFrame,
+              let snapshot = transitionSnapshot,
+              transitionDuration > 0 else {
+            stopTransitionDisplayLink()
+            return
+        }
+        let elapsed = max(0, CACurrentMediaTime() - transitionStartTime)
+        let raw = min(1, elapsed / transitionDuration)
+        // Smooth the decoration without changing the source/target identity.
+        let eased = raw * raw * (3 - 2 * raw)
+        let current = PTTabBarPresentationTransitionFrame(
+            sourceID: frame.sourceID,
+            targetID: frame.targetID,
+            sourceFrame: frame.sourceFrame,
+            targetFrame: frame.targetFrame,
+            progress: CGFloat(eased),
+            velocity: frame.velocity,
+            isInteractive: false
+        )
+        transitionFrame = current
+        render(snapshot: snapshot, style: currentStyle,
+               configuration: transitionConfiguration,
+               palette: transitionPalette,
+               reduceMotion: transitionReduceMotion,
+               items: transitionItems,
+               itemIDs: transitionItemIDs,
+               transition: current)
+        if raw >= 1 {
+            stopTransitionDisplayLink()
+            render(snapshot: snapshot, style: currentStyle,
+                   configuration: transitionConfiguration,
+                   palette: transitionPalette,
+                   reduceMotion: transitionReduceMotion,
+                   items: transitionItems,
+                   itemIDs: transitionItemIDs,
+                   transition: nil)
+            transitionFrame = nil
+        }
+    }
+
+    private func applyScale(for host: UIView) {
+        let scale = host.window?.screen.scale ?? 1
+        for layer in [baseLayer, accentLayer, lensBorderLayer, lineLayer, lineDotLayer,
+                      islandLayer, spotlightLayer, spotlightGradient] {
+            layer.contentsScale = scale > 0 && scale.isFinite ? scale : 1
+        }
+    }
+
+    private func applyItemTransitionProgress(items: [PTTabBarItemView],
+                                             itemIDs: [String],
+                                             configuration: PTTabBarPresentationConfiguration,
+                                             style: PTTabBarPresentationMode,
+                                             selectedID: String,
+                                             transition: PTTabBarPresentationTransitionFrame?,
+                                             progress: CGFloat) {
+        let active = style != .standard
+        for (index, item) in items.enumerated() {
+            let id = itemIDs.indices.contains(index) ? itemIDs[index] : "index:\(index)"
+            if let transition,
+               let sourceID = transition.sourceID,
+               let targetID = transition.targetID,
+               id == sourceID || id == targetID {
+                let value: CGFloat = id == targetID ? progress : 1 - progress
+                item.applyPresentationPolicy(configuration.iconTitlePolicy,
+                                             progress: value,
+                                             isActive: active,
+                                             visualSelected: true)
+            } else {
+                item.applyPresentationPolicy(configuration.iconTitlePolicy,
+                                             progress: id == selectedID ? 1 : 0,
+                                             isActive: active,
+                                             visualSelected: nil)
+            }
+        }
+    }
+
+    private func applyFlipTransforms(items: [PTTabBarItemView],
+                                     itemIDs: [String],
+                                     transition: PTTabBarPresentationTransitionFrame?,
+                                     progress: CGFloat) {
+        let sourceID = transition?.sourceID
+        let targetID = transition?.targetID
+        for (index, item) in items.enumerated() {
+            let id = itemIDs.indices.contains(index) ? itemIDs[index] : "index:\(index)"
+            let angle: CGFloat
+            if id == sourceID {
+                angle = progress * (.pi / 2)
+            } else if id == targetID {
+                angle = (1 - progress) * (-.pi / 2)
+            } else {
+                continue
+            }
+            var transform = CATransform3DIdentity
+            transform.m34 = -1 / 700
+            transform = CATransform3DRotate(transform, angle, 0, 1, 0)
+            item.layer.transform = transform
+            transformedItems.append(item)
+        }
+    }
+
+    private func applyOrbitTransforms(items: [PTTabBarItemView],
+                                      itemIDs: [String],
+                                      snapshot: PTTabBarLayoutSnapshot,
+                                      selectedID: String,
+                                      progress: CGFloat) {
+        guard let selected = snapshot.slot(for: selectedID) else { return }
+        for (index, item) in items.enumerated() {
+            let id = itemIDs.indices.contains(index) ? itemIDs[index] : "index:\(index)"
+            guard let slot = snapshot.slot(for: id), id != selectedID else { continue }
+            let distance = slot.presentationFrame.midX - selected.presentationFrame.midX
+            let shift = -distance * 0.12 * progress
+            let scale = max(0.86, 1 - min(0.14, abs(distance) / max(1, snapshot.contentWidth) * 0.18) * progress)
+            item.transform = CGAffineTransform(translationX: shift, y: 0).scaledBy(x: scale, y: scale)
+            transformedItems.append(item)
+        }
+    }
+
+    private func applyDrawerTransforms(items: [PTTabBarItemView],
+                                      itemIDs: [String],
+                                      cards: [PTTabBarDrawerCardLayout],
+                                      host: UIView,
+                                      progress: CGFloat) {
+        for (index, item) in items.enumerated() {
+            let id = itemIDs.indices.contains(index) ? itemIDs[index] : "index:\(index)"
+            guard let card = cards.first(where: { $0.id == id }), card.isSelected else { continue }
+            let delta = card.selectedFrame.minY - card.frame.minY
+            item.transform = CGAffineTransform(translationX: 0, y: delta * progress)
+            transformedItems.append(item)
+        }
+        _ = host
+    }
+
+    private func applySplitTransforms(items: [PTTabBarItemView],
+                                      itemIDs: [String],
+                                      snapshot: PTTabBarLayoutSnapshot,
+                                      selectedID: String,
+                                      island: CGRect,
+                                      progress: CGFloat) {
+        guard let selectedIndex = itemIDs.firstIndex(of: selectedID) else { return }
+        for (index, item) in items.enumerated() where index != selectedIndex {
+            let direction: CGFloat = index < selectedIndex ? -1 : 1
+            let distance = min(20, max(4, island.width * 0.22)) * progress
+            item.transform = CGAffineTransform(translationX: direction * distance, y: 0)
+            transformedItems.append(item)
+        }
+        _ = snapshot
+    }
+
     func cancel() {
+        stopTransitionDisplayLink()
+        transitionFrame = nil
         clearLayers(keepInstalled: true)
     }
 
     func uninstall() {
+        stopTransitionDisplayLink()
+        transitionFrame = nil
+        transitionSnapshot = nil
+        transitionItems.removeAll(keepingCapacity: true)
+        transitionItemIDs.removeAll(keepingCapacity: true)
+        lastSnapshot = PTTabBarLayoutSnapshot()
         resetItemTransforms()
         clearLayers(keepInstalled: false)
         decorationView.removeFromSuperview()

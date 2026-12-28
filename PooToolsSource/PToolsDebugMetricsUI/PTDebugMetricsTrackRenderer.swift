@@ -26,8 +26,8 @@ public enum PTDebugMetricsTrackRenderer {
     }
     /// PR44: same-package/internal drawing adapters. These are NOT public
     /// APIs; the existing public grid renderer remains source-compatible.
-    /// CocoaPods builds the Debug files in one module, while SwiftPM uses
-    /// package visibility across the isolated Debug and Metrics UI targets.
+    /// Package layouts may place Debug files in one module or isolate the
+    /// Metrics UI target; this renderer keeps the adapter internal in either case.
 #if SWIFT_PACKAGE
     package static func drawSample(x: CGFloat, trackY: CGFloat, context: CGContext?) {
         paintSample(x: x, trackY: trackY, context: context)

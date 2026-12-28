@@ -16,7 +16,7 @@ import PToolsPermissionCore
 // 中文：复用权限 Core 的回调类型，让 SwiftPM 与功能 target 共享同一套契约。
 public typealias PTActionTask = PToolsPermissionCore.PTActionTask
 #elseif !POOTOOLS_EMBED_PERMISSION_CORE
-// English: Keep the legacy callback type available to the CocoaPods/Xcode source set.
+// English: Keep the legacy callback type available to the combined source set.
 // Español: Mantiene disponible el tipo de callback heredado para el conjunto de fuentes combinado.
 // 中文：为未启用独立权限 Core 的旧源码集合保留回调类型。
 public typealias PTActionTask = @Sendable () -> Void

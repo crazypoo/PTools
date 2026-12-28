@@ -89,7 +89,7 @@ extension C7Collector {
         delegate?.captureOutput?(self, pixelBuffer: pixelBuffer)
         // English: Let each Harbeth distribution provide its own shared texture cache.
         // Español: Deja que cada distribución de Harbeth proporcione su caché compartida.
-        // 中文：让 CocoaPods 和 SwiftPM 的 Harbeth 版本分别使用各自的共享纹理缓存。
+        // 中文：让每个 Harbeth 分发版本使用各自的共享纹理缓存。
         guard let texture = pixelBuffer.c7.toMTLTexture() else {
             return nil
         }
@@ -106,9 +106,10 @@ extension C7Collector {
             return
         }
         delegate?.captureOutput?(self, pixelBuffer: pixelBuffer)
-        // English: Use Harbeth's public conversion API so CocoaPods and SwiftPM share one path.
+        // English: Use Harbeth's public conversion API so every supported
+        // distribution shares one conversion path.
         // Español: Usa la API pública de conversión de Harbeth para compartir una sola ruta.
-        // 中文：使用 Harbeth 的公开转换 API，让 CocoaPods 和 SwiftPM 共用同一条路径。
+        // 中文：使用 Harbeth 的公开转换 API，让所有受支持的分发共用一条路径。
         guard let texture = pixelBuffer.c7.toMTLTexture() else {
             return
         }

@@ -63,25 +63,57 @@ private final class PTMapSnapshotController {
         gate.finish(.failure(CancellationError()))
     }
 }
+
 #endif
+
+@MainActor
+private final class PTMapSearchCancellationController {
+    private let search: MKLocalSearch
+
+    init(search: MKLocalSearch) {
+        self.search = search
+    }
+
+    func cancel() {
+        search.cancel()
+    }
+}
+
+@MainActor
+private final class PTMapDirectionsCancellationController {
+    private let directions: MKDirections
+
+    init(directions: MKDirections) {
+        self.directions = directions
+    }
+
+    func cancel() {
+        directions.cancel()
+    }
+}
 
 @MainActor
 public final class PTMapService {
     private let geocoder = CLGeocoder()
-    private var geocodeGeneration: UInt64 = 0
+    private var requestGeneration: UInt64 = 0
+    private var activeSearch: MKLocalSearch?
+    private var activeDirections: MKDirections?
+#if canImport(UIKit)
+    private var activeSnapshotController: PTMapSnapshotController?
+#endif
     public init() {}
 
     public func geocode(address: String) async throws -> [PTMapPlace] {
         guard !address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw PTMapError.failed("Empty address")
         }
-        let generation = beginGeocode()
+        let generation = beginMapRequest()
         let placemarks = try await withTaskCancellationHandler(operation: {
             try await geocoder.geocodeAddressString(address)
         }, onCancel: {
             Task { @MainActor [weak self] in self?.geocoder.cancelGeocode() }
-        })
-        guard generation == geocodeGeneration else { throw CancellationError() }
+        }, isolation: MainActor.shared)
+        guard generation == requestGeneration else { throw CancellationError() }
         return placemarks.compactMap { (placemark: CLPlacemark) -> PTMapPlace? in
             guard let location = placemark.location else { return nil }
             return PTMapPlace(name: placemark.name ?? address,
@@ -93,14 +125,14 @@ public final class PTMapService {
 
     public func reverseGeocode(coordinate: PTMapCoordinate) async throws -> [PTMapPlace] {
         guard coordinate.isValid else { throw PTMapError.failed("Invalid coordinate") }
-        let generation = beginGeocode()
+        let generation = beginMapRequest()
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         let placemarks = try await withTaskCancellationHandler(operation: {
             try await geocoder.reverseGeocodeLocation(location)
         }, onCancel: {
             Task { @MainActor [weak self] in self?.geocoder.cancelGeocode() }
-        })
-        guard generation == geocodeGeneration else { throw CancellationError() }
+        }, isolation: MainActor.shared)
+        guard generation == requestGeneration else { throw CancellationError() }
         return placemarks.map { placemark in
             PTMapPlace(name: placemark.name ?? placemark.locality ?? "",
                        address: placemark.postalAddress?.street,
@@ -118,7 +150,17 @@ public final class PTMapService {
                                                  span: MKCoordinateSpan(latitudeDelta: region.latitudeDelta,
                                                                         longitudeDelta: region.longitudeDelta))
         }
-        let response = try await MKLocalSearch(request: request).start()
+        let generation = beginMapRequest()
+        let search = MKLocalSearch(request: request)
+        let searchCancellation = PTMapSearchCancellationController(search: search)
+        activeSearch = search
+        let response = try await withTaskCancellationHandler(operation: {
+            try await search.start()
+        }, onCancel: {
+            Task { @MainActor in searchCancellation.cancel() }
+        }, isolation: MainActor.shared)
+        guard generation == requestGeneration else { throw CancellationError() }
+        if activeSearch === search { activeSearch = nil }
         return response.mapItems.compactMap { (item: MKMapItem) -> PTMapPlace? in
             guard let coordinate = item.placemark.location?.coordinate else { return nil }
             return PTMapPlace(name: item.name ?? query,
@@ -143,7 +185,17 @@ public final class PTMapService {
         request.source = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: start.latitude, longitude: start.longitude)))
         request.destination = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: end.latitude, longitude: end.longitude)))
         request.transportType = transport
-        let response = try await MKDirections(request: request).calculate()
+        let generation = beginMapRequest()
+        let directions = MKDirections(request: request)
+        let directionsCancellation = PTMapDirectionsCancellationController(directions: directions)
+        activeDirections = directions
+        let response = try await withTaskCancellationHandler(operation: {
+            try await directions.calculate()
+        }, onCancel: {
+            Task { @MainActor in directionsCancellation.cancel() }
+        }, isolation: MainActor.shared)
+        guard generation == requestGeneration else { throw CancellationError() }
+        if activeDirections === directions { activeDirections = nil }
         guard let route = response.routes.first else { throw PTMapError.notFound }
         let points = route.polyline.points()
         let coordinates = (0..<route.polyline.pointCount).map { index -> PTMapCoordinate in
@@ -166,7 +218,17 @@ public final class PTMapService {
                                                                                                    longitude: end.longitude)))
         request.transportType = transport
         request.requestsAlternateRoutes = true
-        let response = try await MKDirections(request: request).calculate()
+        let generation = beginMapRequest()
+        let directions = MKDirections(request: request)
+        let directionsCancellation = PTMapDirectionsCancellationController(directions: directions)
+        activeDirections = directions
+        let response = try await withTaskCancellationHandler(operation: {
+            try await directions.calculate()
+        }, onCancel: {
+            Task { @MainActor in directionsCancellation.cancel() }
+        }, isolation: MainActor.shared)
+        guard generation == requestGeneration else { throw CancellationError() }
+        if activeDirections === directions { activeDirections = nil }
         guard let route = response.routes.first else { throw PTMapError.notFound }
         let coordinates = route.polyline.points()
         let routeCoordinates = (0..<route.polyline.pointCount).map { coordinates[$0].coordinate }
@@ -213,7 +275,13 @@ public final class PTMapService {
 
     #if canImport(UIKit)
     public func snapshot(region: PTMapRegion, size: CGSize) async throws -> UIImage {
-        let displayScale = UIScreen.main.scale
+        let displayScale = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive })?.screen.scale
+            ?? UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first?.screen.scale
+            ?? 1
         let scale = displayScale.isFinite ? min(max(displayScale, 1), 3) : 1
         let pixelWidth = size.width * scale
         let pixelHeight = size.height * scale
@@ -237,23 +305,42 @@ public final class PTMapService {
         options.scale = scale
         let gate = PTMapSnapshotGate()
         let snapshotController = PTMapSnapshotController(options: options, gate: gate)
+        let generation = beginMapRequest()
+        activeSnapshotController = snapshotController
         return try await withTaskCancellationHandler(operation: {
-            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<UIImage, Error>) in
+            try Task.checkCancellation()
+            guard generation == requestGeneration else { throw CancellationError() }
+            return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<UIImage, Error>) in
+                guard !Task.isCancelled, generation == requestGeneration else {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
                 gate.install(continuation)
                 snapshotController.start()
             }
         }, onCancel: {
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 snapshotController.cancel()
+                if self?.activeSnapshotController === snapshotController {
+                    self?.activeSnapshotController = nil
+                }
             }
-        })
+        }, isolation: MainActor.shared)
     }
     #endif
 
-    private func beginGeocode() -> UInt64 {
-        geocodeGeneration &+= 1
+    private func beginMapRequest() -> UInt64 {
+        requestGeneration &+= 1
         geocoder.cancelGeocode()
-        return geocodeGeneration
+        activeSearch?.cancel()
+        activeSearch = nil
+        activeDirections?.cancel()
+        activeDirections = nil
+#if canImport(UIKit)
+        activeSnapshotController?.cancel()
+        activeSnapshotController = nil
+#endif
+        return requestGeneration
     }
 
     public func openInAppleMaps(_ place: PTMapPlace) {

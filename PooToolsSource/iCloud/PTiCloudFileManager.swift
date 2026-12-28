@@ -38,6 +38,10 @@ public final class PTiCloudFileManager {
 
     /// The app's iCloud Documents directory, creating it if necessary.
     public var iCloudDocumentsURL: URL? {
+        guard isICloudAvailable() else {
+            PTNSLogConsole("错误：当前 iCloud 身份不可用，拒绝访问 Documents。")
+            return nil
+        }
         guard let containerURL = fileManager.url(forUbiquityContainerIdentifier: nil) else {
             PTNSLogConsole("错误：无法获取 iCloud 容器路径。请检查 Xcode Capabilities 配置。")
             return nil
@@ -142,21 +146,10 @@ extension PTiCloudFileManager {
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
     }
 
-    /// Legacy raw-copy entry point. New callers should use the snapshot
-    /// overload below so the database owner controls checkpoint consistency.
-    public func backupDatabaseToICloud(dbName: String) {
-        do {
-            let localDBURL = try validatedChildURL(dbName, in: localDocumentsURL)
-            guard fileManager.fileExists(atPath: localDBURL.path) else {
-                throw PTiCloudFileError.sourceNotFound
-            }
-            let data = try Data(contentsOf: localDBURL)
-            try backupDatabaseDataToICloud(data, dbName: dbName)
-            PTNSLogConsole("✅ 成功：数据库已安全备份到 iCloud！")
-        } catch {
-            PTNSLogConsole("❌ 备份到 iCloud 失败: \(error.localizedDescription)")
-        }
-    }
+    /// Raw local-file copying is intentionally unavailable. SQLite/FMDB
+    /// owners must checkpoint and provide an immutable snapshot explicitly.
+    @available(*, unavailable, message: "Provide a checkpointed snapshot to backupDatabaseToICloud(dbName:snapshot:)")
+    public func backupDatabaseToICloud(dbName: String) { }
 
     /// Backs up a host-provided consistent snapshot. The callback is the
     /// canonical contract for SQLite/FMDB callers: checkpoint/serialize in the
@@ -174,29 +167,20 @@ extension PTiCloudFileManager {
         try commit(data: data, to: cloudDBURL)
     }
 
-    /// Legacy restore entry point. It stages and validates the complete cloud
-    /// file before replacing local data, preserving the old local database on
-    /// every read, validation, or replacement failure.
-    public func restoreDatabaseFromICloud(dbName: String) -> Bool {
-        do {
-            try restoreDatabaseDataFromICloud(dbName: dbName, validate: nil)
-            PTNSLogConsole("✅ 成功：数据库已从 iCloud 恢复到本地！")
-            return true
-        } catch {
-            PTNSLogConsole("❌ 恢复失败: \(error.localizedDescription)")
-            return false
-        }
-    }
+    /// Optional validation would allow an unverified database to replace the
+    /// local file, so the old Bool/optional-validator API is removed.
+    @available(*, unavailable, message: "Use restoreDatabaseFromICloud(dbName:validate:) with a mandatory validator")
+    public func restoreDatabaseFromICloud(dbName: String) -> Bool { false }
 
     /// Restores a database and lets its owner validate the staged snapshot
     /// before the local file is replaced.
     public func restoreDatabaseFromICloud(dbName: String,
-                                          validate: PTiCloudDatabaseValidator?) async throws {
+                                          validate: @escaping PTiCloudDatabaseValidator) async throws {
         try restoreDatabaseDataFromICloud(dbName: dbName, validate: validate)
     }
 
     private func restoreDatabaseDataFromICloud(dbName: String,
-                                               validate: PTiCloudDatabaseValidator?) throws {
+                                               validate: PTiCloudDatabaseValidator) throws {
         guard let cloudURL = iCloudDocumentsURL else { throw PTiCloudFileError.unavailable }
         let localDBURL = try validatedChildURL(dbName, in: localDocumentsURL)
         let cloudDBURL = try validatedChildURL(dbName, in: cloudURL)
@@ -204,7 +188,7 @@ extension PTiCloudFileManager {
 
         let data = try Data(contentsOf: cloudDBURL)
         guard !data.isEmpty else { throw PTiCloudFileError.invalidSnapshot }
-        try validate?(data)
+        try validate(data)
         try commit(data: data, to: localDBURL)
     }
 }

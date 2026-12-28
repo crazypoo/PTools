@@ -2003,7 +2003,7 @@ class IconKit: NSObject {
         }
         let format = UIGraphicsImageRendererFormat()
         format.opaque = false
-        format.scale = max(UIScreen.main.scale, 1)
+        format.scale = max(PTSceneContext.activeWindow()?.screen.scale ?? UIScreen.main.scale, 1)
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in
             draw()
         }

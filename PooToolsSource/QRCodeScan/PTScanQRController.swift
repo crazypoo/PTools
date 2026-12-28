@@ -76,10 +76,106 @@ private struct PTScanCGImageBox: @unchecked Sendable {
     let value: CGImage
 }
 
+private final class PTScanSessionResources: @unchecked Sendable {
+    let session = AVCaptureSession()
+    let queue = DispatchQueue(label: "camera.session.collector.metal")
+    private let generationLock = NSLock()
+    private var currentGeneration: UInt64 = 0
+    private var isConfigured = false
+    private var device: AVCaptureDevice?
+    private var metadataOutput: AVCaptureMetadataOutput?
+    private var videoDataOutput: AVCaptureVideoDataOutput?
+    private var scansQRCode = true
+
+    init() {
+        session.sessionPreset = .hd1920x1080
+    }
+
+    func install(device: AVCaptureDevice,
+                 metadataOutput: AVCaptureMetadataOutput,
+                 videoDataOutput: AVCaptureVideoDataOutput,
+                 scansQRCode: Bool) {
+        generationLock.lock()
+        self.device = device
+        self.metadataOutput = metadataOutput
+        self.videoDataOutput = videoDataOutput
+        self.scansQRCode = scansQRCode
+        generationLock.unlock()
+    }
+
+    func setGeneration(_ generation: UInt64) {
+        generationLock.lock()
+        currentGeneration = generation
+        generationLock.unlock()
+    }
+
+    private func owns(_ generation: UInt64) -> Bool {
+        generationLock.lock()
+        let result = currentGeneration == generation
+        generationLock.unlock()
+        return result
+    }
+
+    func configureAndStart(generation: UInt64) {
+        guard owns(generation) else { return }
+        guard let device, let metadataOutput, let videoDataOutput else { return }
+
+        if !isConfigured {
+            do {
+                let input = try AVCaptureDeviceInput(device: device)
+                guard session.canAddInput(input),
+                      session.canAddOutput(metadataOutput),
+                      session.canAddOutput(videoDataOutput) else {
+                    PTNSLogConsole("PT Scan camera session cannot add input/output", levelType: .error, loggerType: .qrCode)
+                    return
+                }
+
+                session.beginConfiguration()
+                session.addInput(input)
+                session.addOutput(metadataOutput)
+                session.addOutput(videoDataOutput)
+                metadataOutput.metadataObjectTypes = scansQRCode
+                    ? [.qr, .ean13, .ean8, .code128]
+                    : [.ean13, .ean8, .code128]
+                session.commitConfiguration()
+                isConfigured = true
+            } catch {
+                PTNSLogConsole(error.localizedDescription, levelType: .error, loggerType: .qrCode)
+                return
+            }
+        }
+
+        guard owns(generation), !session.isRunning else { return }
+        session.startRunning()
+    }
+
+    func stop() {
+        if session.isRunning {
+            session.stopRunning()
+        }
+    }
+}
+
+@MainActor
+private final class PTScanQRRefreshTimerProxy: NSObject {
+    weak var owner: PTScanQRController?
+
+    init(owner: PTScanQRController) {
+        self.owner = owner
+        super.init()
+    }
+
+    @objc func tick(_ timer: Timer) {
+        owner?.beginRefreshUI()
+    }
+}
+
 @objcMembers
+@MainActor
 public class PTScanQRController: PTBaseViewController {
     
-    public let sessionQueue = DispatchQueue(label: "camera.session.collector.metal")
+    private let sessionResources = PTScanSessionResources()
+    public var sessionQueue: DispatchQueue { sessionResources.queue }
     //MARK: 掃描回調
     ///掃描回調
     public var resultBlock:PTQRCodeResultBlock?
@@ -100,8 +196,10 @@ public class PTScanQRController: PTBaseViewController {
     private var isProcessingScanResult = false
     private var hasDeliveredScanResult = false
     private var pendingScanResultTask: Task<Void, Never>?
+    private var pendingImageScanTask: Task<Void, Never>?
     private var scanGeneration: UInt64 = 0
-    private var timer = Timer()
+    private var timer: Timer?
+    private lazy var timerProxy = PTScanQRRefreshTimerProxy(owner: self)
     ///處理掃描線動畫
     private var flag = true
     private var qrCode:Bool = true
@@ -128,9 +226,7 @@ public class PTScanQRController: PTBaseViewController {
     }()
     
     lazy var session : AVCaptureSession = {
-        let cSession = AVCaptureSession()
-        cSession.sessionPreset = .hd1920x1080
-        return cSession
+        sessionResources.session
     }()
     
     lazy var device:AVCaptureDevice = {
@@ -163,11 +259,7 @@ public class PTScanQRController: PTBaseViewController {
     //MARK: 按鈕
     lazy var backBtn : PTLayoutButton = {
         let view = createButton(normalImage: self.viewConfig.backImage) { sender in
-            self.sessionQueue.async {
-                PTGCDManager.shared.runOnMain {
-                    self.removeTimer()
-                }
-            }
+            self.removeTimer()
             self.returnFrontVC()
         }
         return view
@@ -220,6 +312,13 @@ public class PTScanQRController: PTBaseViewController {
         super.viewWillAppear(animated)
         pt_prefersTabBarHidden = true
         configureNavigationBar(hidden: true)
+        guard isViewLoaded else { return }
+        hasDeliveredScanResult = false
+        isProcessingScanResult = false
+        addTimer()
+        startScanAction { [weak self] in
+            self?.scanSession()
+        }
     }
     
     public override func viewDidAppear(_ animated: Bool) {
@@ -233,12 +332,10 @@ public class PTScanQRController: PTBaseViewController {
         advanceScanGeneration()
         pendingScanResultTask?.cancel()
         pendingScanResultTask = nil
+        pendingImageScanTask?.cancel()
+        pendingImageScanTask = nil
         configureNavigationBar(hidden: false)
-        sessionQueue.async {
-            PTGCDManager.shared.runOnMain {
-                self.removeTimer()
-            }
-        }
+        removeTimer()
     }
     
     public override func viewDidDisappear(_ animated: Bool) {
@@ -299,10 +396,8 @@ public class PTScanQRController: PTBaseViewController {
         }
         
         addTimer()
-        startScanAction {
-            Task { @MainActor in
-                self.scanSession()
-            }
+        startScanAction { [weak self] in
+            self?.scanSession()
         }
     }
         
@@ -374,9 +469,12 @@ public class PTScanQRController: PTBaseViewController {
         
         switch PTPermission.photoLibrary.status {
         case .notDetermined:
+            let retry: @MainActor @Sendable () -> Void = { [weak self] in
+                self?.photosAction()
+            }
             PTPermission.photoLibrary.request {
                 Task { @MainActor in
-                    self.photosAction()
+                    retry()
                 }
             }
         case .authorized:
@@ -389,7 +487,10 @@ public class PTScanQRController: PTBaseViewController {
     }
     
     //MARK: 檢測相機模塊
-    func startScanAction(handle: @escaping PTActionTask) {
+    func startScanAction(handle: @escaping @MainActor @Sendable () -> Void) {
+        let failure: @MainActor @Sendable () -> Void = { [weak self] in
+            self?.processResult(result: "", error: NSError(domain: "PT Setting reject camera".localized(), code: 501))
+        }
         
         if let _ = AVCaptureDevice.default(for: .video) {
             switch PTPermission.camera.status {
@@ -397,14 +498,12 @@ public class PTScanQRController: PTBaseViewController {
                 handle()
             case .notDetermined:
                 PTPermission.camera.request {
-                    PTGCDManager.shared.runOnMain {
+                    Task { @MainActor in
                         switch PTPermission.camera.status {
                         case .authorized:
                             handle()
                         default:
-                            Task { @MainActor in
-                                self.processResult(result: "",error: NSError(domain: "PT Setting reject camera".localized(), code: 501))
-                            }
+                            failure()
                         }
                     }
                 }
@@ -420,83 +519,75 @@ public class PTScanQRController: PTBaseViewController {
     
     //MARK: 開始掃描
     func scanSession() {
-        do {
-            let deviceInput = try AVCaptureDeviceInput.init(device: device)
-            session.addOutput(metadataOutput)
-            session.addOutput(videoDataOutput)
-            session.addInput(deviceInput)
-            
-            if qrCode {
-                metadataOutput.metadataObjectTypes = [.qr,.ean13,.ean8,.code128]
-            } else {
-                metadataOutput.metadataObjectTypes = [.ean13,.ean8,.code128]
-            }
-            
+        let generation = scanGeneration
+        sessionResources.install(device: device,
+                                 metadataOutput: metadataOutput,
+                                 videoDataOutput: videoDataOutput,
+                                 scansQRCode: qrCode)
+        sessionResources.queue.async { [sessionResources] in
+            sessionResources.configureAndStart(generation: generation)
+        }
+
+        if videoPreviewLayer.superlayer == nil {
             view.layer.insertSublayer(videoPreviewLayer, at: 0)
-            let generation = scanGeneration
-            Task { @MainActor [weak self] in
-                guard let self, self.scanGeneration == generation else { return }
-                self.session.startRunning()
+        }
+
+        if !qrCode, tipsLabel.superview == nil {
+            view.addSubview(tipsLabel)
+            tipsLabel.snp.makeConstraints { make in
+                make.left.equalTo(self.backBtn.snp.right)
+                make.right.equalTo(self.photosButton.snp.left)
+                make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
             }
-            
-            if !qrCode {
-                view.addSubview(tipsLabel)
-                tipsLabel.snp.makeConstraints { make in
-                    make.left.equalTo(self.backBtn.snp.right)
-                    make.right.equalTo(self.photosButton.snp.left)
-                    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-                }
-            }
-        } catch {
-            PTNSLogConsole(error.localizedDescription,levelType: .error,loggerType: .qrCode)
         }
     }
     
     //MARK: 添加時間控制器
     func addTimer() {
-        if !session.isRunning && hasEntered {
-            let generation = scanGeneration
-            Task { @MainActor [weak self] in
-                guard let self, self.scanGeneration == generation else { return }
-                self.session.startRunning()
+        hasEntered = false
+
+        if scanningLine.superview == nil {
+            view.addSubview(scanningLine)
+            scanningLine.snp.makeConstraints { make in
+                make.left.equalToSuperview().inset(self.scanningLineX)
+                make.top.equalToSuperview().inset(self.scanningLineY)
+                make.width.equalTo(self.scanningLineW)
+                make.height.equalTo(self.scanningLineH)
             }
         }
-        hasEntered = false
-        
-        view.addSubview(scanningLine)
-        scanningLine.snp.makeConstraints { make in
-            make.left.equalToSuperview().inset(self.scanningLineX)
-            make.top.equalToSuperview().inset(self.scanningLineY)
-            make.width.equalTo(self.scanningLineW)
-            make.height.equalTo(self.scanningLineH)
-        }
-        timer = Timer(timeInterval: animationTimeInterval, target: self, selector: #selector(beginRefreshUI), userInfo: nil, repeats: true)
+        timer?.invalidate()
+        let timer = Timer(timeInterval: animationTimeInterval,
+                          target: timerProxy,
+                          selector: #selector(PTScanQRRefreshTimerProxy.tick(_:)),
+                          userInfo: nil,
+                          repeats: true)
+        self.timer = timer
         RunLoop.main.add(timer, forMode: .common)
     }
     
     //MARK: 移除時間控制器
     func removeTimer() {
-        timer.invalidate()
-        Task { @MainActor in
-            self.scanningLine.removeFromSuperview()
-        }
-        if session.isRunning {
-            session.stopRunning()
+        timer?.invalidate()
+        timer = nil
+        scanningLine.removeFromSuperview()
+        sessionResources.queue.async { [sessionResources] in
+            sessionResources.stop()
         }
     }
 
     @discardableResult
     private func advanceScanGeneration() -> UInt64 {
         scanGeneration &+= 1
-        return scanGeneration
+        let generation = scanGeneration
+        sessionResources.setGeneration(generation)
+        sessionResources.queue.async { [sessionResources] in
+            sessionResources.stop()
+        }
+        return generation
     }
     
     //MARK: 刷新掃描線動畫
     func beginRefreshUI() {
-        if !session.isRunning {
-            removeTimer()
-        }
-
         var frame = scanningLine.frame
         if flag {
             frame.origin.y = scanningLineY
@@ -531,6 +622,8 @@ public class PTScanQRController: PTBaseViewController {
         isProcessingScanResult = false
         pendingScanResultTask?.cancel()
         pendingScanResultTask = nil
+        pendingImageScanTask?.cancel()
+        pendingImageScanTask = nil
         advanceScanGeneration()
         PTNSLogConsole(result,levelType: PTLogMode,loggerType: .qrCode)
         resultBlock?(result,error)
@@ -552,17 +645,14 @@ public class PTScanQRController: PTBaseViewController {
     func findQR(inImage image:UIImage) {
         PTAlertTipsViewController.tipsAlertShow(title: "",subtitle: viewConfig.loadingTitle, icon: .Heart,style:.SupportVisionOS)
         let generation = advanceScanGeneration()
-        self.sessionQueue.async {
-            PTGCDManager.shared.runOnMain {
-                self.removeTimer()
-            }
-        }
+        pendingImageScanTask?.cancel()
+        removeTimer()
         guard let cgImage = image.cgImage else {
             processResult(result: "", error: NSError(domain: "PT Scan no code".localized(), code: 500))
             return
         }
         let imageBox = PTScanCGImageBox(value: cgImage)
-        Task.detached(priority: .userInitiated) { [weak self] in
+        let detectionTask = Task.detached(priority: .userInitiated) {
             let result = autoreleasepool {
                 let detector = CIDetector(ofType: CIDetectorTypeQRCode,
                                           context: nil,
@@ -572,11 +662,13 @@ public class PTScanQRController: PTBaseViewController {
                     .compactMap(\.messageString)
                     .first(where: { !$0.isEmpty })
             }
-            await MainActor.run {
-                guard let self, self.scanGeneration == generation else { return }
-                self.processResult(result: result ?? "",
-                                   error: result == nil ? NSError(domain: "PT Scan no code".localized(), code: 500) : nil)
-            }
+            return result
+        }
+        pendingImageScanTask = Task { @MainActor [weak self] in
+            let result = await detectionTask.value
+            guard !Task.isCancelled, let self, self.scanGeneration == generation else { return }
+            self.processResult(result: result ?? "",
+                               error: result == nil ? NSError(domain: "PT Scan no code".localized(), code: 500) : nil)
         }
     }
 }
@@ -590,9 +682,7 @@ extension PTScanQRController:@MainActor AVCaptureMetadataOutputObjectsDelegate {
             cancel.setTitleColor(.white, for: .normal)
             cancel.setTitle(viewConfig.cancelButtonName, for: .normal)
             cancel.addActionHandlers { sender in
-                if self.session.isRunning {
-                    self.session.stopRunning()
-                }
+                self.removeTimer()
                 for layer in self.layerArr {
                     layer.codeView.removeFromSuperview()
                 }
@@ -602,10 +692,8 @@ extension PTScanQRController:@MainActor AVCaptureMetadataOutputObjectsDelegate {
                 self.hasDeliveredScanResult = false
                 self.pendingScanResultTask?.cancel()
                 self.pendingScanResultTask = nil
-                if !self.session.isRunning {
-                    self.hasEntered = true
-                    self.addTimer()
-                }
+                self.hasEntered = true
+                self.addTimer()
                 self.backBtn.isHidden = false
             }
             maskView.addSubview(cancel)

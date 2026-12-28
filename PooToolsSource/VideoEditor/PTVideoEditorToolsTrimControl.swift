@@ -20,6 +20,8 @@ private struct PTSafeMediaBox<T>: @unchecked Sendable {
 class PTVideoEditorToolsTrimControl: PTVideoEditorBaseFloatingViewController {
 
     var trimPosotionsHandler:(((Double, Double))->Void)?
+    private var timelineTask: Task<Void, Never>?
+    private var timelineGeneration: UInt64 = 0
     // MARK: Private Properties
     private lazy var trimmingControlView: PTVideoEditorToolsTrimmingControl = {
         let view = PTVideoEditorToolsTrimmingControl(trimPositions: self.trimPositions)
@@ -48,49 +50,52 @@ class PTVideoEditorToolsTrimControl: PTVideoEditorBaseFloatingViewController {
             make.centerY.equalToSuperview()
         }
         
-        PTGCDManager.shared.delayOnMain(time: 0.1) {
-            Task { @MainActor in
-                do {
-                    let tracks = try await self.asset.loadTracks(withMediaType: .video)
-                    guard let validTrack = tracks.first else { return }
-                    
-                    // 🌟 核心修正：放弃 async let，避免非 Sendable 对象的跨线程传递
-                    // 因为 track 已经加载完毕，这两个顺序 await 也是瞬间完成的
-                    let naturalSize = try await validTrack.load(.naturalSize)
-                    let preferredTransform = try await validTrack.load(.preferredTransform)
-                    
-                    let assetSize = naturalSize.applying(preferredTransform)
-                    
-                    // 增加防御性校验，避免极端情况除以 0
-                    guard assetSize.height != 0 else { return }
-                    let ratio = abs(assetSize.width) / abs(assetSize.height)
-                    
-                    let bounds = self.trimmingControlView.bounds
-                    let frameWidth = bounds.height * ratio
-                    let count = Int(bounds.width / frameWidth) + 1
-                    
-                    let scale = max(self.viewIfLoaded?.window?.windowScene?.screen.scale
-                                    ?? self.traitCollection.displayScale,
-                                    1)
-                    let maxSize = CGSize(width: bounds.width * scale, height: bounds.height * scale)
-                    let newAsset = PTSafeMediaBox(mediaItem: self.asset)
-                    
-                    // 后台去疯狂截帧，主线程在这里暂停等待
-                    let cgImages = try await PTVideoTimelineService.generateVideoTimeline(
-                        for: newAsset.mediaItem,
-                        numberOfFrames: count,
-                        maximumSize: maxSize
-                    )
-                    
-                    // 拿到 cgImages 后，自动恢复在主线程更新 UI
-                    self.updateVideoTimeline(with: cgImages, assetAspectRatio: ratio)
-                    
-                } catch {
-                    // 出错时也同样自动处于主线程，直接弹窗
-                    PTAlertTipsViewController.tipsAlertShow(title: "PT Alert Opps".localized(),
-                                                            subtitle: error.localizedDescription,
-                                                            icon: .Error)
+        timelineGeneration &+= 1
+        let generation = timelineGeneration
+        timelineTask?.cancel()
+        timelineTask = Task { @MainActor [weak self] in
+            defer {
+                if self?.timelineGeneration == generation {
+                    self?.timelineTask = nil
                 }
+            }
+            do {
+                try await Task.sleep(for: .milliseconds(100))
+                guard let self, !Task.isCancelled, self.timelineGeneration == generation else { return }
+                self.view.layoutIfNeeded()
+
+                let tracks = try await self.asset.loadTracks(withMediaType: .video)
+                guard let validTrack = tracks.first else { return }
+                let naturalSize = try await validTrack.load(.naturalSize)
+                let preferredTransform = try await validTrack.load(.preferredTransform)
+                let assetSize = naturalSize.applying(preferredTransform)
+                let ratio = abs(assetSize.width) / max(abs(assetSize.height), 1)
+                guard ratio.isFinite, ratio > 0 else { return }
+
+                let bounds = self.trimmingControlView.bounds
+                let count = PTVideoTimelineRequestBudget.frameCount(for: bounds,
+                                                                     aspectRatio: ratio)
+                let scale = max(self.viewIfLoaded?.window?.windowScene?.screen.scale
+                                ?? self.traitCollection.displayScale,
+                                1)
+                let maximumSize = PTVideoTimelineRequestBudget.maximumSize(for: bounds.size,
+                                                                            scale: scale)
+                let newAsset = PTSafeMediaBox(mediaItem: self.asset)
+                let cgImages = try await PTVideoTimelineService.generateVideoTimeline(
+                    for: newAsset.mediaItem,
+                    numberOfFrames: count,
+                    maximumSize: maximumSize
+                )
+                try Task.checkCancellation()
+                guard self.timelineGeneration == generation else { return }
+                self.updateVideoTimeline(with: cgImages, assetAspectRatio: ratio)
+            } catch is CancellationError {
+                return
+            } catch {
+                guard let self, self.timelineGeneration == generation else { return }
+                PTAlertTipsViewController.tipsAlertShow(title: "PT Alert Opps".localized(),
+                                                        subtitle: error.localizedDescription,
+                                                        icon: .Error)
             }
         }
 
@@ -98,6 +103,13 @@ class PTVideoEditorToolsTrimControl: PTVideoEditorBaseFloatingViewController {
             self.trimPosotionsHandler?(self.trimmingControlView.trimPositions)
             self.returnFrontVC()
         }
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        timelineGeneration &+= 1
+        timelineTask?.cancel()
+        timelineTask = nil
     }
 }
 

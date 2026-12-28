@@ -178,7 +178,12 @@ public class PTSpeedPanel: UIView {
             label.frame = CGRect(x: labelCenter.x - labelSize / 2, y: labelCenter.y - labelSize / 2, width: labelSize, height: labelSize)
             label.font = self.viewConfig.ticksLableFont
             label.textColor = self.viewConfig.ticksLableColor
-            label.text = "\(Int((viewConfig.maxValue / CGFloat(viewConfig.numberOfTicks) * CGFloat(i)).rounded(.towardZero)))"
+            let tickValue = viewConfig.maxValue / CGFloat(viewConfig.numberOfTicks) * CGFloat(i)
+            // Do not bridge an unbounded CGFloat through Int: CGFloat can hold
+            // values outside Int's representable range on 64-bit platforms.
+            label.text = tickValue.isFinite
+                ? String(format: "%.0f", Double(tickValue))
+                : "0"
         }
         
         tickLayer.path = tickPath.cgPath

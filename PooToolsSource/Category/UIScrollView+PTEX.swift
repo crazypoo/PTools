@@ -28,7 +28,9 @@ private func pt_makeLegacyScrollSnapshot(_ scrollView: UIScrollView) -> UIImage?
         return nil
     }
 
-    let scale = max(scrollView.window?.screen.scale ?? UIScreen.main.scale, 1)
+    let scale = max(scrollView.window?.screen.scale
+                    ?? PTSceneContext.activeWindow()?.screen.scale
+                    ?? UIScreen.main.scale, 1)
     let pixelCount = contentSize.width * scale * contentSize.height * scale
     guard scale.isFinite, pixelCount.isFinite, pixelCount <= 20_000_000 else {
         return nil

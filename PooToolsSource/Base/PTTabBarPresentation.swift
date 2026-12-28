@@ -259,6 +259,58 @@ public struct PTTabBarEffectivePresentationStyle: Codable, Equatable, Sendable {
     }
 }
 
+/// A single transition contract shared by tap, interactive drag preview and
+/// committed selection.  The IDs are the logical identity; the rectangles are
+/// the current, host-coordinate frames captured after UIKit layout.
+public struct PTTabBarPresentationTransitionFrame: Equatable, Sendable {
+    public let sourceID: String?
+    public let targetID: String?
+    public let sourceFrame: CGRect
+    public let targetFrame: CGRect
+    public let progress: CGFloat
+    public let velocity: CGFloat
+    public let isInteractive: Bool
+
+    public init(sourceID: String?,
+                targetID: String?,
+                sourceFrame: CGRect,
+                targetFrame: CGRect,
+                progress: CGFloat = 0,
+                velocity: CGFloat = 0,
+                isInteractive: Bool = false) {
+        self.sourceID = sourceID
+        self.targetID = targetID
+        self.sourceFrame = PTTabBarPresentationTransitionFrame.finite(sourceFrame)
+        self.targetFrame = PTTabBarPresentationTransitionFrame.finite(targetFrame)
+        self.progress = Self.clamp(progress, lower: 0, upper: 1, fallback: 0)
+        self.velocity = velocity.isFinite ? velocity : 0
+        self.isInteractive = isInteractive
+    }
+
+    public func frame(at value: CGFloat) -> CGRect {
+        let t = Self.clamp(value, lower: 0, upper: 1, fallback: progress)
+        return CGRect(x: sourceFrame.minX + (targetFrame.minX - sourceFrame.minX) * t,
+                      y: sourceFrame.minY + (targetFrame.minY - sourceFrame.minY) * t,
+                      width: sourceFrame.width + (targetFrame.width - sourceFrame.width) * t,
+                      height: sourceFrame.height + (targetFrame.height - sourceFrame.height) * t)
+    }
+
+    private static func finite(_ rect: CGRect) -> CGRect {
+        CGRect(x: rect.origin.x.isFinite ? rect.origin.x : 0,
+               y: rect.origin.y.isFinite ? rect.origin.y : 0,
+               width: rect.width.isFinite ? max(0, rect.width) : 0,
+               height: rect.height.isFinite ? max(0, rect.height) : 0)
+    }
+
+    private static func clamp(_ value: CGFloat,
+                              lower: CGFloat,
+                              upper: CGFloat,
+                              fallback: CGFloat) -> CGFloat {
+        guard value.isFinite else { return fallback }
+        return min(upper, max(lower, value))
+    }
+}
+
 public struct PTTabBarSlotLayout: Equatable, Sendable {
     public let id: String
     public let modelFrame: CGRect

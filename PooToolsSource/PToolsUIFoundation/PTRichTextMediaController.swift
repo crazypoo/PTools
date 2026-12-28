@@ -92,7 +92,8 @@ final class PTRichTextMediaController: NSObject {
                     displayImage = PTRichTextVideoPosterRenderer.render(image: poster,
                                                                          metadata: metadata,
                                                                          configuration: configuration,
-                                                                         id: media.id)
+                                                                         id: media.id,
+                                                                         sourceDigest: ptRichTextMediaSourceDigest(media.source))
                     result = (displayImage, metadata)
                 }
 
@@ -116,11 +117,12 @@ final class PTRichTextMediaController: NSObject {
                 guard generations[media.id] == generation else { return }
                 media.loadState = .failed
                 tokens[media.id] = nil
-                if let failureImage = media.failureImage {
-                    apply(failureImage,
-                          to: media,
-                          size: media.displayConfiguration.resolvedSize(for: failureImage))
-                }
+                let failureImage = media.failureImage
+                    ?? PTRichTextMediaPlaceholder.image(size: media.displayConfiguration.placeholderSize(),
+                                                        video: media.kind == .video)
+                apply(failureImage,
+                      to: media,
+                      size: media.displayConfiguration.resolvedSize(for: failureImage))
             }
         }
         tokens[media.id] = PTRichTextMediaLoadToken(task: task)

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+env:
+  PT6_EXPECTED_XCODE_VERSION: Xcode 27.3
+  PT6_EXPECTED_IOS_SIMULATOR_SDK: "27.3"
+
 jobs:
   debug-core-manifest:
     name: Debug Core dependency and source ownership smoke
@@ -138,12 +142,13 @@ jobs:
 
   inspector-ios-compat:
     name: iOS 17+ Inspector physical-target compile (Xcode compatibility)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - name: Print Apple SDK and Swift toolchain versions
         run: |
+          bash Scripts/CI/validate_pt6_xcode_toolchain.sh
           xcodebuild -version
           xcodebuild -showsdks
           swift --version
@@ -320,6 +325,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Validate pinned Xcode and iOS Simulator SDK
+        run: bash Scripts/CI/validate_pt6_xcode_toolchain.sh
       - name: Prepare Demo host dependencies
         run: bash Scripts/CI/prepare_demo_host_dependencies.sh
       - name: Xcode Build

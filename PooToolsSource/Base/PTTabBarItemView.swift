@@ -48,6 +48,7 @@ final public class PTTabBarItemView: UIControl {
     private var presentationIconTitlePolicy: PTTabBarIconTitlePolicy = .normalVertical
     private var presentationPolicyActive = false
     private var presentationProgress: CGFloat = 1
+    private var presentationSelectionOverride: Bool?
         
     public class func itemImageSize() -> CGFloat {
         let appearance = PTTabBarAppearance.legacyDefault
@@ -107,10 +108,12 @@ final public class PTTabBarItemView: UIControl {
     // 中文：只对现有视图应用可见性/方向策略，不重建媒体和标题。
     func applyPresentationPolicy(_ policy: PTTabBarIconTitlePolicy,
                                  progress: CGFloat,
-                                 isActive: Bool) {
+                                 isActive: Bool,
+                                 visualSelected: Bool? = nil) {
         presentationIconTitlePolicy = policy
         presentationProgress = progress.isFinite ? min(1, max(0, progress)) : 0
         presentationPolicyActive = isActive
+        presentationSelectionOverride = visualSelected
         updateAdaptiveTitleAndSpacing()
         setNeedsLayout()
     }
@@ -119,7 +122,7 @@ final public class PTTabBarItemView: UIControl {
         let policy = appearance.layout.adaptiveConfiguration
         let narrow = bounds.width > 0 && bounds.width < max(54, policy.touchTarget)
         let short = bounds.height > 0 && bounds.height < 42
-        let visualSelected = selectionPreview ?? isSelectedItem
+        let visualSelected = presentationSelectionOverride ?? selectionPreview ?? isSelectedItem
         let presentationHidden: Bool
         if presentationPolicyActive {
             switch presentationIconTitlePolicy {

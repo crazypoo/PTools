@@ -139,6 +139,9 @@ public actor PTTransferQueue: PTTransferService {
         let generation = UUID()
         transactionGenerations[request.id] = generation
         await resumeStore?.begin(generation, for: request.id)
+        guard transactionGenerations[request.id] == generation else {
+            throw PTTransferError.cancelled
+        }
         terminalResults[request.id] = nil
         terminalResultOrder.removeAll { $0 == request.id }
         requests[request.id] = request
@@ -286,6 +289,9 @@ public actor PTTransferQueue: PTTransferService {
         let generation = UUID()
         transactionGenerations[id] = generation
         await resumeStore?.begin(generation, for: id)
+        guard transactionGenerations[id] == generation else {
+            throw PTTransferError.cancelled
+        }
         states[id] = .resuming
         publish(.stateChanged(id, .resuming))
         let task: Task<URL, Error>
@@ -333,6 +339,9 @@ public actor PTTransferQueue: PTTransferService {
         let generation = UUID()
         transactionGenerations[id] = generation
         await resumeStore?.begin(generation, for: id)
+        guard transactionGenerations[id] == generation else {
+            throw PTTransferError.cancelled
+        }
         states[id] = .retrying(attempt: 1)
         publish(.stateChanged(id, .retrying(attempt: 1)))
         let task: Task<URL, Error>

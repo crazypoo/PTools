@@ -184,6 +184,7 @@ final public class PTTabBarView: UIView {
     private var lastPresentationItemIDs: [String] = []
     private var presentationLayoutRevision: UInt64 = 0
     private var presentationWidthConstraints: [NSLayoutConstraint] = []
+    private var isRefreshingPresentationSnapshot = false
     public private(set) var effectivePresentationStyle = PTTabBarEffectivePresentationStyle()
     public private(set) var presentationLayoutSnapshot = PTTabBarLayoutSnapshot()
     private let presentationLifecycle = PTTabBarPresentationLifecycle()
@@ -417,6 +418,8 @@ final public class PTTabBarView: UIView {
                 items[currentIndex].setSelectionDragPreview(nil, showFallbackSurface: false)
             }
             selectionDebugMetrics.recordPreviewCandidateChange()
+            refreshPresentationSnapshot(visualSelectedIndex: selectionPreviewIndex,
+                                        interactive: selectionPreviewIndex != nil)
         }
     }
     lazy var selectionPanGesture: UIPanGestureRecognizer = {
@@ -754,15 +757,22 @@ final public class PTTabBarView: UIView {
         return dynamicConfigs.map(\.dynamicIdentity)
     }
 
-    func refreshPresentationSnapshot() {
+    func refreshPresentationSnapshot(visualSelectedIndex: Int? = nil,
+                                     transitionVelocity: CGFloat = 0,
+                                     interactive: Bool = false,
+                                     transitionProgress: CGFloat? = nil) {
+        guard !isRefreshingPresentationSnapshot else { return }
+        isRefreshingPresentationSnapshot = true
+        defer { isRefreshingPresentationSnapshot = false }
         let configuration = presentationConfiguration.resolved
         let ids = presentationItemIDs
-        let selectedID = ids.indices.contains(currentIndex) ? ids[currentIndex] : nil
+        let visualIndex = visualSelectedIndex.flatMap { items.indices.contains($0) ? $0 : nil } ?? currentIndex
+        let selectedID = ids.indices.contains(visualIndex) ? ids[visualIndex] : nil
         let intrinsicWidths = items.enumerated().map { index, item in
             let titleWidth = item.titleLabelForLayout?.intrinsicContentSize.width ?? 0
             let contentWidth = item.preferredContentSize.width
             let base = max(effectiveTouchTarget, contentWidth + 16)
-            let selectedExpansion: CGFloat = configuration.iconTitlePolicy == .selectedHorizontal && index == currentIndex
+            let selectedExpansion: CGFloat = configuration.iconTitlePolicy == .selectedHorizontal && index == visualIndex
                 ? titleWidth + max(4, appearanceSnapshot.layout.tabContentSpacing) + 8
                 : 0
             return base + selectedExpansion
@@ -790,12 +800,42 @@ final public class PTTabBarView: UIView {
             centeredSelection: centered,
             revision: presentationLayoutRevision &+ 1
         )
-        let layoutChanged = presentationLayoutSnapshot.slots != nextSnapshot.slots
-            || presentationLayoutSnapshot.selectedID != nextSnapshot.selectedID
-            || presentationLayoutSnapshot.contentWidth != nextSnapshot.contentWidth
+        let previousSnapshot = presentationLayoutSnapshot
         presentationLayoutRevision &+= 1
         presentationLayoutSnapshot = nextSnapshot
         effectivePresentationStyle = effective
+        // Constraints are applied from the deterministic snapshot first.  The
+        // second pass below rebases it to the frames UIKit actually produced,
+        // so renderer, selection mask and hit testing consume one coordinate
+        // source instead of three subtly different layouts.
+        applyPresentationSlotWidths()
+        if effective.effective != .standard,
+           adaptiveAxis == .horizontalClassic,
+           layoutStyle == .normal,
+           !usesScrollableFallback {
+            layoutIfNeeded()
+            presentationLayoutSnapshot = actualPresentationSnapshot(from: nextSnapshot,
+                                                                      minimumHitTarget: configuration.minimumHitTarget)
+        }
+        let resolvedSnapshot = presentationLayoutSnapshot
+        let layoutChanged = previousSnapshot.slots != resolvedSnapshot.slots
+            || previousSnapshot.selectedID != resolvedSnapshot.selectedID
+            || previousSnapshot.contentWidth != resolvedSnapshot.contentWidth
+        let transition: PTTabBarPresentationTransitionFrame? = {
+            guard let sourceID = previousSnapshot.selectedID,
+                  let targetID = resolvedSnapshot.selectedID,
+                  sourceID != targetID,
+                  let source = previousSnapshot.slot(for: sourceID)?.presentationFrame,
+                  let target = resolvedSnapshot.slot(for: targetID)?.presentationFrame else { return nil }
+            let progress = transitionProgress ?? (interactive ? 1 : 0)
+            return PTTabBarPresentationTransitionFrame(sourceID: sourceID,
+                                                       targetID: targetID,
+                                                       sourceFrame: source,
+                                                       targetFrame: target,
+                                                       progress: progress,
+                                                       velocity: transitionVelocity,
+                                                       isInteractive: interactive)
+        }()
 
         if effective.effective != .standard {
             if !presentationLifecycle.isInstalled { _ = presentationLifecycle.install() }
@@ -803,13 +843,15 @@ final public class PTTabBarView: UIView {
                 _ = presentationLifecycle.update()
             }
             presentationRenderer.update(style: effective.effective,
-                                        snapshot: nextSnapshot,
+                                        snapshot: resolvedSnapshot,
                                         configuration: configuration,
                                         palette: PTTabBarPresentationPalette(normalColor: appearanceSnapshot.normalColor,
                                                                              selectedColor: appearanceSnapshot.selectedColor,
                                                                              selectedSurfaceColor: appearanceSnapshot.layout.tabSelectedMetailColor),
                                         reduceMotion: UIAccessibility.isReduceMotionEnabled,
-                                        items: items)
+                                        items: items,
+                                        itemIDs: ids,
+                                        transition: transition)
         } else {
             if presentationLifecycle.isInstalled { presentationLifecycle.uninstall() }
             presentationRenderer.uninstall()
@@ -818,12 +860,46 @@ final public class PTTabBarView: UIView {
         lastPresentationItemIDs = ids
 
         let policy = effective.effective == .standard ? .normalVertical : configuration.iconTitlePolicy
-        for (index, item) in items.enumerated() {
-            item.applyPresentationPolicy(policy,
-                                        progress: index == currentIndex ? 1 : 0,
-                                        isActive: effective.effective != .standard)
+        // The renderer owns source/target progress while a transition exists.
+        // Re-applying the committed state here would collapse the expansion
+        // before the next display-link tick.
+        if transition == nil {
+            for (index, item) in items.enumerated() {
+                item.applyPresentationPolicy(policy,
+                                            progress: index == visualIndex ? 1 : 0,
+                                            isActive: effective.effective != .standard)
+            }
         }
-        applyPresentationSlotWidths()
+    }
+
+    private func actualPresentationSnapshot(from model: PTTabBarLayoutSnapshot,
+                                            minimumHitTarget: CGFloat) -> PTTabBarLayoutSnapshot {
+        let minimum = minimumHitTarget.isFinite ? max(44, minimumHitTarget) : 44
+        let slots = model.slots.compactMap { slot -> PTTabBarSlotLayout? in
+            guard let index = presentationItemIDs.firstIndex(of: slot.id),
+                  items.indices.contains(index) else { return nil }
+            let item = items[index]
+            guard item.isDescendant(of: self), !item.bounds.isEmpty else { return nil }
+            let frame = item.convert(item.bounds, to: self)
+            guard frame.width.isFinite, frame.height.isFinite, !frame.isEmpty else { return nil }
+            let hitHeight = max(minimum, frame.height)
+            let hit = frame.union(CGRect(x: frame.minX,
+                                         y: frame.midY - hitHeight / 2,
+                                         width: frame.width,
+                                         height: hitHeight))
+            return PTTabBarSlotLayout(id: slot.id,
+                                      modelFrame: slot.modelFrame,
+                                      presentationFrame: frame,
+                                      hitFrame: hit,
+                                      order: slot.order)
+        }
+        guard slots.count == model.slots.count else { return model }
+        let maxX = slots.map { $0.presentationFrame.maxX }.max() ?? 0
+        return PTTabBarLayoutSnapshot(slots: slots,
+                                      selectedID: model.selectedID,
+                                      contentWidth: max(model.contentWidth, max(0, maxX)),
+                                      requiresScroll: model.requiresScroll,
+                                      revision: model.revision)
     }
 
     private func applyPresentationSlotWidths() {

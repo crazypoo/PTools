@@ -8,21 +8,26 @@ import PToolsNetworkCore
 import PToolsNetworkModelCore
 import PToolsVariantCore
 
+// PTJSONValue is owned by PToolsModelCore. PToolsCore keeps a compatibility
+// alias for legacy clients, so this fixture must qualify the canonical owner
+// instead of depending on import order.
+private typealias FoundationJSONValue = PToolsModelCore.PTJSONValue
+
 final class FoundationOnlyValidationTests: XCTestCase {
     func testFoundationProductsCanBeBuiltWithoutUIKitGraph() {
         XCTAssertTrue(String(describing: PTDateContext.self).isEmpty == false)
-        XCTAssertTrue(String(describing: PTJSONValue.self).isEmpty == false)
+        XCTAssertTrue(String(describing: FoundationJSONValue.self).isEmpty == false)
         XCTAssertTrue(String(describing: PTNetworkTransportRequest.self).isEmpty == false)
         XCTAssertTrue(String(describing: PTVariant.self).isEmpty == false)
     }
 
     func testFoundationValuesRoundTripAndRejectMalformedInput() throws {
-        let value = try PTJSONValue(jsonString: #"{"count":42,"items":[true,"ok"]}"#)
+        let value = try FoundationJSONValue(jsonString: #"{"count":42,"items":[true,"ok"]}"#)
         XCTAssertEqual(try value.jsonString(), #"{"count":42,"items":[true,"ok"]}"#)
 
-        XCTAssertThrowsError(try PTJSONValue(jsonString: #"{"count":01}"#))
-        XCTAssertThrowsError(try PTJSONValue(data: Data(repeating: 0x20, count: 32),
-                                               limits: PTModelLimits(maxInputBytes: 16)))
+        XCTAssertThrowsError(try FoundationJSONValue(jsonString: #"{"count":01}"#))
+        XCTAssertThrowsError(try FoundationJSONValue(data: Data(repeating: 0x20, count: 32),
+                                                     limits: PTModelLimits(maxInputBytes: 16)))
     }
 
     func testFoundationTransportClampsTimeoutAndPreservesRequestContract() throws {

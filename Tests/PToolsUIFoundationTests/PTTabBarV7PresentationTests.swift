@@ -187,4 +187,23 @@ final class PTTabBarV7PresentationTests: XCTestCase {
         XCTAssertNotEqual(frames[2].sourceCenter, reversed.sourceCenter)
         XCTAssertTrue(reversed.sourceRadius.isFinite && reversed.targetRadius.isFinite)
     }
+
+    func testPresentationTransitionFrameInterpolatesStableFramesAndClampsProgress() {
+        let transition = PTTabBarPresentationTransitionFrame(
+            sourceID: "home",
+            targetID: "profile",
+            sourceFrame: CGRect(x: 0, y: 4, width: 44, height: 41),
+            targetFrame: CGRect(x: 220, y: 2, width: 72, height: 45),
+            progress: 2,
+            velocity: .infinity,
+            isInteractive: true
+        )
+
+        XCTAssertEqual(transition.progress, 1)
+        XCTAssertEqual(transition.velocity, 0)
+        XCTAssertEqual(transition.frame(at: 0), transition.sourceFrame)
+        XCTAssertEqual(transition.frame(at: 0.5),
+                       CGRect(x: 110, y: 3, width: 58, height: 43))
+        XCTAssertEqual(transition.frame(at: -.infinity), transition.targetFrame)
+    }
 }

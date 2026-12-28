@@ -10,7 +10,7 @@ import UIKit
 
 // The progress bar is a separate SwiftPM target from the umbrella `ptools`
 // target. Import the shared scene-context API explicitly for SwiftPM builds;
-// direct source/CocoaPods builds continue to resolve it from the same source target.
+// direct source builds continue to resolve it from the same source target.
 #if SWIFT_PACKAGE
 import ptools
 #endif

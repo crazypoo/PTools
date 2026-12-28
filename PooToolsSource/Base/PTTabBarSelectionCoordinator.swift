@@ -1358,6 +1358,23 @@ extension PTTabBarView {
         } else {
             renderSelectionDrag(frame: target, velocity: speed, lift: 0, delta: 1.0 / 60.0)
         }
+        let sourceIndex = selectionDisplayIndex(for: currentIndex)
+        let sourceCoordinate = sourceIndex.flatMap { index in
+            candidates.first(where: { $0.index == index }).map {
+                vertical ? $0.frame.midY : $0.frame.midX
+            }
+        } ?? coordinate
+        let targetCoordinate = candidates.first(where: { $0.index == previewIndex }).map {
+            vertical ? $0.frame.midY : $0.frame.midX
+        } ?? coordinate
+        let travel = abs(targetCoordinate - sourceCoordinate)
+        let progress = travel > 0.5
+            ? min(1, max(0, abs(visualCoordinate - sourceCoordinate) / travel))
+            : 1
+        refreshPresentationSnapshot(visualSelectedIndex: previewIndex,
+                                    transitionVelocity: speed,
+                                    interactive: true,
+                                    transitionProgress: progress)
         return true
     }
 

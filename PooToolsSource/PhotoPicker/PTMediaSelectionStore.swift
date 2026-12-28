@@ -327,7 +327,14 @@ final class PTMediaSelectionStore {
         guard selectedIndexMapCacheRevision != revision else {
             return selectedIndexMapCache
         }
-        let map = Dictionary(uniqueKeysWithValues: selectedModels.enumerated().map { ($0.element.ident, $0.offset) })
+        // Selection replacement and insertion already deduplicate IDs, but
+        // retain a deterministic first-wins projection if a host injects a
+        // malformed array through a future boundary.
+        let map = selectedModels.enumerated().reduce(into: [String: Int]()) { result, item in
+            if result[item.element.ident] == nil {
+                result[item.element.ident] = item.offset
+            }
+        }
         selectedIndexMapCache = map
         selectedIndexMapCacheRevision = revision
         return map

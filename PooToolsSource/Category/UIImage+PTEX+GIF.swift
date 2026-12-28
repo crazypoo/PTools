@@ -138,7 +138,10 @@ public extension UIImage {
         var displayRefreshRates = displayRefreshFactors.map { maxFramePerSecond / $0 }
 
         // Will be 120 on devices with ProMotion display, 60 otherwise.
-        let maximumFramesPerSecond = UIScreen.main.maximumFramesPerSecond
+        // UIImage has no owning view. Prefer the active scene for GIFs created
+        // during UI work, retaining the main-screen value only for cold start.
+        let maximumFramesPerSecond = PTSceneContext.activeWindow()?.screen.maximumFramesPerSecond
+            ?? UIScreen.main.maximumFramesPerSecond
         if maximumFramesPerSecond == 120 {
             displayRefreshRates.append(maximumFramesPerSecond)
             displayRefreshFactors.insert(maximumFramesPerSecond, at: 0)

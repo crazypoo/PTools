@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single, version-aware PT601 release gate.
 
-The gate runs all historical static contracts and the active V7 contract.  It
+The gate runs all historical static contracts and the active V8 contract.  It
 never creates a commit, tag, release, or external evidence.  Missing toolchains
 are reported as BLOCKED_ENV; only independently captured external evidence can
 complete the gate.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-GOVERNANCE = ROOT / "Data/pt601-v7-release-governance.json"
+GOVERNANCE = ROOT / "Data/pt601-v8-release-governance.json"
 EXTERNAL_KEYS = ("consumerMatrix", "archive", "runtime", "device")
 BLOCKED_CODES = {78}
 
@@ -46,7 +46,9 @@ def main() -> int:
         ("v2-phase-c", [sys.executable, "Scripts/CI/validate_pt601_v2_phase_c.py"]),
         ("v2-phase-d", [sys.executable, "Scripts/CI/validate_pt601_v2_phase_d.py"]),
         ("v2-phase-e", [sys.executable, "Scripts/CI/validate_pt601_v2_phase_e.py"]),
-        ("v2-phase-f", [sys.executable, "Scripts/CI/validate_pt601_v2_phase_f.py"]),
+        # V2 is a closed historical plan. Its ledger remains bound to the old
+        # candidate SHA and must not be re-bound to the current V8 checkout.
+        ("v2-phase-f", [sys.executable, "Scripts/CI/validate_pt601_v2_phase_f.py", "--historical"]),
         ("v4-contract", [sys.executable, "Scripts/CI/validate_pt601_v4_contract.py", "--phase", "all"]),
         ("v5-phase-a", [sys.executable, "Scripts/CI/validate_pt601_v5_phase_a.py"]),
         ("v5-phase-b", [sys.executable, "Scripts/CI/validate_pt601_v5_phase_b.py"]),
@@ -55,6 +57,14 @@ def main() -> int:
         ("v5-phase-e", [sys.executable, "Scripts/CI/validate_pt601_v5_phase_e.py"]),
         ("v5-phase-f", [sys.executable, "Scripts/CI/validate_pt601_v5_phase_f.py"]),
         ("consumer-contract", [sys.executable, "Scripts/CI/validate_pt6_consumer_release_contract.py"]),
+        ("spm-graph", [sys.executable, "Scripts/CI/validate_pt601_spm_graph.py"]),
+        ("foundation-product-registry", [sys.executable, "Scripts/CI/validate_pt601_foundation_product_registry.py"]),
+        ("v8-contract", [sys.executable, "Scripts/CI/validate_pt601_v8_contract.py"]),
+        ("v8-behavior-crosswalk", [sys.executable, "Scripts/CI/validate_pt601_v8_behavior_crosswalk.py"]),
+        ("v8-tabbar-transition", [sys.executable, "Scripts/CI/validate_pt601_v8_tabbar_transition.py"]),
+        ("v8-legacy-runtime", [sys.executable, "Scripts/CI/validate_pt601_v8_legacy_runtime.py"]),
+        ("v8-phase-e", [sys.executable, "Scripts/CI/validate_pt601_v8_phase_e.py"]),
+        ("v8-handoff", [sys.executable, "Scripts/CI/validate_pt601_v8_handoff.py"]),
         ("v7-contract", [sys.executable, "Scripts/CI/validate_pt601_v7_contract.py", "--phase", "all"]),
     ]
     for name, command in commands:
@@ -84,7 +94,7 @@ def main() -> int:
     report = {
         "schema": "PT601-Release-Gate/1",
         "version": version,
-        "plan": "PT601-V7-001..106",
+        "plan": "PT601-V8-001..054",
         "mode": "complete" if args.require_complete else "static",
         "sourceStatic": "PASS" if not failures and not blocked else ("BLOCKED_ENV" if blocked and not failures else "FAIL"),
         "result": result,

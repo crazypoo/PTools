@@ -159,6 +159,8 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
     
     // 记录当前的抽帧任务，以便快速拖动时随时取消旧任务
     private var scrubTask: Task<Void, Never>?
+    private var timelineTask: Task<Void, Never>?
+    private var timelineGeneration: UInt64 = 0
 
     // 导出任务只允许同时存在一个，避免重复写入同一个编辑流程。
     private var exportTask: Task<Void, Never>?
@@ -911,10 +913,17 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
         scrubTask?.cancel()
     }
 
+    private func cancelTimelineTask() {
+        timelineGeneration &+= 1
+        timelineTask?.cancel()
+        timelineTask = nil
+    }
+
     // English: Release playback, observers, scrub work, and export resources in one idempotent operation.
     // Español: Libera reproducción, observadores, tareas de búsqueda y exportación en una operación idempotente.
     // 中文：通过一个幂等入口释放播放、观察者、拖动取帧任务和导出资源。
     public func invalidate() {
+        cancelTimelineTask()
         cancelCurrentExport()
         removeTimeObserver()
         c7Player?.pause()
@@ -1112,8 +1121,17 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
         
         timeLineContentSet()
 
-        Task { @MainActor in
+        timelineGeneration &+= 1
+        let generation = timelineGeneration
+        timelineTask?.cancel()
+        timelineTask = Task { @MainActor [weak self] in
+            defer {
+                if self?.timelineGeneration == generation {
+                    self?.timelineTask = nil
+                }
+            }
             do {
+                guard let self, !Task.isCancelled, self.timelineGeneration == generation else { return }
                 let playerItem = AVPlayerItem(asset: self.videoAVAsset)
                 let player = AVPlayer(playerItem: playerItem)
                 self.avPlayerItem = playerItem
@@ -1129,13 +1147,21 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
 
                 let timeLineViewRect = CGRect(x: 0, y: 0, width: self.timeLineContent.bounds.width, height: 64)
                 let frameCount = await self.numberOfFrames(within: timeLineViewRect)
+                let scale = max(self.viewIfLoaded?.window?.windowScene?.screen.scale
+                                ?? self.traitCollection.displayScale,
+                                1)
+                let maximumSize = PTVideoTimelineRequestBudget.maximumSize(for: timeLineViewRect.size,
+                                                                            scale: scale)
                 
                 let safeAsset = self.videoAVAsset
                 // 【核心修改点】：统一调用封装好的 Service，默认限制了 maximumSize 保护内存
                 let cgImages = try await PTVideoTimelineService.generateVideoTimeline(
                     for: safeAsset,
-                    numberOfFrames: frameCount
+                    numberOfFrames: frameCount,
+                    maximumSize: maximumSize
                 )
+                try Task.checkCancellation()
+                guard self.timelineGeneration == generation else { return }
                 
                 let ratio = await self.assetAspectRatio
                 self.timeLineScroll.contentSize = CGSize(width: self.view.bounds.width, height: 64.0)
@@ -1154,10 +1180,11 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
                 let y = (self.timeLineContent.bounds.height - height) / 2
                 self.currentTimeLine.frame = CGRect(x: x, y: y, width: width, height: height)
                 
+            } catch is CancellationError {
+                return
             } catch {
-                await MainActor.run {
-                    PTAlertTipsViewController.tipsAlertShow(title: "", subtitle: error.localizedDescription, icon: .Error)
-                }
+                guard let self, self.timelineGeneration == generation else { return }
+                PTAlertTipsViewController.tipsAlertShow(title: "", subtitle: error.localizedDescription, icon: .Error)
             }
         }
     }
@@ -1360,7 +1387,18 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
     }
 
     func reloadAsset() {
-        PTGCDManager.shared.delayOnMain(time: 0.35) {
+        timelineGeneration &+= 1
+        let generation = timelineGeneration
+        timelineTask?.cancel()
+        timelineTask = Task { @MainActor [weak self] in
+            defer {
+                if self?.timelineGeneration == generation {
+                    self?.timelineTask = nil
+                }
+            }
+            do {
+                try await Task.sleep(for: .milliseconds(350))
+                guard let self, !Task.isCancelled, self.timelineGeneration == generation else { return }
             self.videoTime = self.avPlayer?.currentItem?.duration.seconds ?? 0.0
             self.videoTime = self.videoTime.isNaN ? 0.0 : self.videoTime
             let formattedDuration = self.videoTime >= 3600 ?
@@ -1369,8 +1407,6 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
             self.videoTimeLabel.text = formattedDuration
             self.currentPlayTime = 0
 
-            Task { @MainActor in
-                do {
                     let timeLineViewRect = CGRect(x: 0, y: 0, width: self.timeLineContent.bounds.width, height: 64)
                     let frameCount = await self.numberOfFrames(within: timeLineViewRect)
                     
@@ -1378,8 +1414,16 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
                     guard let asset = self.avPlayer?.currentItem?.asset else { return }
                     let cgImages = try await PTVideoTimelineService.generateVideoTimeline(
                         for: asset,
-                        numberOfFrames: frameCount
+                        numberOfFrames: frameCount,
+                        maximumSize: PTVideoTimelineRequestBudget.maximumSize(
+                            for: timeLineViewRect.size,
+                            scale: max(self.viewIfLoaded?.window?.windowScene?.screen.scale
+                                       ?? self.traitCollection.displayScale,
+                                       1)
+                        )
                     )
+                    try Task.checkCancellation()
+                    guard self.timelineGeneration == generation else { return }
                     
                     let ratio = await self.assetAspectRatio
                     self.timeLineScroll.contentSize = CGSize(width: self.view.bounds.width, height: 64.0)
@@ -1391,11 +1435,11 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
                     let x = self.timeLineContent.bounds.midX - width / 2
                     let y = (self.timeLineContent.bounds.height - height) / 2
                     self.currentTimeLine.frame = CGRect(x: x, y: y, width: width, height: height)
-                } catch {
-                    await MainActor.run {
-                        PTAlertTipsViewController.tipsAlertShow(title: "", subtitle: error.localizedDescription, icon: .Error)
-                    }
-                }
+            } catch is CancellationError {
+                return
+            } catch {
+                guard let self, self.timelineGeneration == generation else { return }
+                PTAlertTipsViewController.tipsAlertShow(title: "", subtitle: error.localizedDescription, icon: .Error)
             }
         }
     }
@@ -1440,14 +1484,7 @@ extension PTVideoEditorToolsViewController:@MainActor C7CollectorImageDelegate {
 fileprivate extension PTVideoEditorToolsViewController {
     func numberOfFrames(within bounds: CGRect) async -> Int {
         let ratio = await self.assetAspectRatio
-        guard bounds.width > 0,
-              bounds.height > 0,
-              ratio.isFinite,
-              ratio > 0 else {
-            return 1
-        }
-        let frameWidth = bounds.height * ratio
-        return Int(bounds.width / frameWidth) + 1
+        return PTVideoTimelineRequestBudget.frameCount(for: bounds, aspectRatio: ratio)
     }
 }
 

@@ -55,13 +55,14 @@ public extension Double {
     @MainActor func autoWidth(in window: UIWindow?, inch: InchWidth = .TouchIDNormalModel) -> Double {
         guard UIDevice.current.userInterfaceIdiom == .phone else { return self }
         let base = inch.rawValue
-        let bounds = window?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
+        let resolvedWindow = window ?? PTSceneContext.activeWindow()
+        let bounds = resolvedWindow?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
         let screenWidth = Double(bounds.width)
         let screenHeight = Double(bounds.height)
         // English: Keep the legacy screen-based API compatible, but never subtract one safe-area edge from the other.
         // Español: Mantén compatible la API basada en pantalla, pero no restes un borde seguro del otro.
         // 中文：保留旧版屏幕 API 的兼容性，但不能用左边减右边计算安全宽度。
-        let insets = deviceSafeAreaInsets()
+        let insets = resolvedWindow?.safeAreaInsets ?? .zero
         let width = max(0, min(screenWidth, screenHeight) - Double(insets.left + insets.right))
         return (self * (width / base)).rounded(3)
     }
@@ -79,13 +80,14 @@ public extension Double {
     @MainActor func autoHeight(in window: UIWindow?, inch: InchHeight = .TouchIDNormalModel) -> Double {
         guard UIDevice.current.userInterfaceIdiom == .phone else { return self }
         let base = inch.rawValue
-        let bounds = window?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
+        let resolvedWindow = window ?? PTSceneContext.activeWindow()
+        let bounds = resolvedWindow?.bounds ?? UIScreen.main.bounds // cold-start compatibility fallback
         let screenWidth = Double(bounds.width)
         let screenHeight = Double(bounds.height)
         // English: The old overload is retained for source compatibility; use autoHeight(in:) for view-local layout.
         // Español: Se conserva la sobrecarga antigua; usa autoHeight(in:) para el diseño local de una vista.
         // 中文：旧重载仅用于源码兼容；View 布局请使用 autoHeight(in:)。
-        let insets = deviceSafeAreaInsets()
+        let insets = resolvedWindow?.safeAreaInsets ?? .zero
         let height = max(0, max(screenWidth, screenHeight) - Double(insets.top + insets.bottom))
         return (self * (height / base)).rounded(3)
     }

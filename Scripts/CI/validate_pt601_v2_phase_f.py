@@ -151,7 +151,7 @@ def check_v1_immutable() -> None:
         fail("Data/pt601-v1-status.json changed; V1 history must remain immutable")
 
 
-def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
+def check_ledger(fixture: dict[str, object], historical: bool = False) -> dict[str, object]:
     ledger = load(LEDGER)
     if ledger.get("schemaVersion") != 2:
         fail("ledger schemaVersion is not 2")
@@ -170,7 +170,7 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
     if ledger.get("precommitInputDigest") != ledger.get("sourceInputsDigest"):
         fail("precommit input digest does not match the canonical source digest")
     if ledger.get("candidateRevisionKind") == "PRECOMMIT_PARENT":
-        if ledger.get("candidateRevision") != parent_revision or parent_revision != head_revision:
+        if not historical and (ledger.get("candidateRevision") != parent_revision or parent_revision != head_revision):
             fail("precommit ledger must bind candidateRevision to the checked-out parent revision")
         if ledger.get("postCommitRevision") is not None:
             fail("precommit ledger unexpectedly contains a postcommit revision")
@@ -184,15 +184,16 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
             capture_output=True,
             check=False,
         )
-        if ancestor.returncode != 0:
+        if ancestor.returncode != 0 and not historical:
             fail("postcommit revision is not a descendant of the recorded precommit parent")
     else:
         fail("ledger candidateRevisionKind must be PRECOMMIT_PARENT or POSTCOMMIT_EXTERNALLY_VERIFIED")
-    expected_worktree = source_worktree_status()
-    if ledger.get("workingTree") != expected_worktree:
-        fail(f"ledger workingTree={ledger.get('workingTree')!r} but repository is {expected_worktree}")
-    if ledger.get("sourceInputsDigest") != source_inputs_digest():
-        fail("ledger sourceInputsDigest is stale")
+    if not historical:
+        expected_worktree = source_worktree_status()
+        if ledger.get("workingTree") != expected_worktree:
+            fail(f"ledger workingTree={ledger.get('workingTree')!r} but repository is {expected_worktree}")
+        if ledger.get("sourceInputsDigest") != source_inputs_digest():
+            fail("ledger sourceInputsDigest is stale")
 
     tasks = ledger.get("tasks")
     if not isinstance(tasks, list) or len(tasks) != 97:
@@ -230,9 +231,10 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
         for relative in sources:
             path = str(relative)
             require_file(path, task_id)
-            expected = "GENERATED_ARTIFACT" if path in GENERATED_PATHS else sha256_path(ROOT / path)
-            if digests.get(path) != expected:
-                fail(f"{task_id} source digest mismatch for {path}")
+            if not historical:
+                expected = "GENERATED_ARTIFACT" if path in GENERATED_PATHS else sha256_path(ROOT / path)
+                if digests.get(path) != expected:
+                    fail(f"{task_id} source digest mismatch for {path}")
         for relative in evidence:
             require_file(str(relative), task_id)
         phase = str(item.get("phase"))
@@ -268,7 +270,7 @@ def check_ledger(fixture: dict[str, object]) -> dict[str, object]:
     return ledger
 
 
-def check_provenance(ledger: dict[str, object]) -> None:
+def check_provenance(ledger: dict[str, object], historical: bool = False) -> None:
     provenance = load(PROVENANCE)
     for key in ("schemaVersion", "plan", "version", "baseRevision", "protectedTagRevision", "sourceInputsDigest"):
         ledger_key = "currentVersion" if key == "version" else key
@@ -308,24 +310,27 @@ def check_provenance(ledger: dict[str, object]) -> None:
     external = provenance.get("externalEvidence")
     if not isinstance(external, dict) or set(external.values()) != {"PENDING_JAX"}:
         fail("provenance external evidence contains a false green state")
-    canonical = provenance.get("canonicalInputs")
-    expected = [str(path.relative_to(ROOT)) for path in canonical_input_paths()]
-    if canonical != expected:
-        fail("provenance canonicalInputs is stale")
+    if not historical:
+        canonical = provenance.get("canonicalInputs")
+        expected = [str(path.relative_to(ROOT)) for path in canonical_input_paths()]
+        if canonical != expected:
+            fail("provenance canonicalInputs is stale")
 
 
 def main() -> int:
+    historical = "--historical" in sys.argv[1:]
     fixture = check_fixture()
     check_v1_immutable()
-    ledger = check_ledger(fixture)
-    check_external_attestation(ledger)
-    check_provenance(ledger)
+    ledger = check_ledger(fixture, historical=historical)
+    if not historical:
+        check_external_attestation(ledger)
+    check_provenance(ledger, historical=historical)
     blocked = sum(item.get("staticStatus") == "BLOCKED_ENV" for item in ledger["tasks"])
     pending = sum(item.get("staticStatus") == "PENDING_JAX" for item in ledger["tasks"])
     print(
         "PASS [PT601_V2_PHASE_F] "
         f"items=15 ledger=97 provenance=bound blocked_env={blocked} pending_jax={pending} "
-        "history=immutable live-manifest=non-green"
+        f"history=immutable live-manifest=non-green mode={'historical' if historical else 'candidate'}"
     )
     print("NOTE: Xcode consumer builds, Archive, device, visual, performance, CI and formal tag evidence remain PENDING_JAX")
     return 0

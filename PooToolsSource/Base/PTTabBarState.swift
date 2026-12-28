@@ -13,7 +13,7 @@ struct PTTabBarState {
 }
 
 // Dynamic overflow core lives with the existing state source so regenerated or
-// cached CocoaPods/Xcode source lists cannot omit the shared declarations.
+// cached source lists cannot omit the shared declarations.
 // G1: value-only overflow projection and selection transactions.
 // 中文：G1 独立值类型投影及选择事务；不接管 UIKit 容器。
 

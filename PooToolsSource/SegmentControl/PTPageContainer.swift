@@ -45,6 +45,7 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
     private var loadedPages: [AnyHashable: PTLoadedPage] = [:]
     private var isApplyingOffset = false
     private var isApplyingDescriptors = false
+    private var pendingAnimatedSelectionID: AnyHashable?
     private var selectionObservers = [((PTPageSelectionEvent) -> Void)]()
     private var transitionObservers = [((PTPageTransition) -> Void)]()
 
@@ -170,8 +171,13 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
         let point = CGPoint(x: CGFloat(index) * bounds.width, y: 0)
         if bounds.width > 0 {
             isApplyingOffset = animated
+            pendingAnimatedSelectionID = animated ? id : nil
             scrollView.setContentOffset(point, animated: animated)
-            if !animated { isApplyingOffset = false }
+            if !animated {
+                isApplyingOffset = false
+            }
+        } else {
+            pendingAnimatedSelectionID = nil
         }
         currentPage = loadedPages[id]?.page
         if didChange {
@@ -417,14 +423,30 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
 
     public func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
         isApplyingOffset = false
-        commitScrollSelection(origin: .programmatic)
+        let expectedID = pendingAnimatedSelectionID
+        pendingAnimatedSelectionID = nil
+        commitScrollSelection(origin: .programmatic, expectedID: expectedID)
     }
 
-    private func commitScrollSelection(origin: PTSegmentSelectionOrigin) {
-        guard bounds.width > 0,
+    private func commitScrollSelection(origin: PTSegmentSelectionOrigin,
+                                       expectedID: AnyHashable? = nil) {
+        guard bounds.width.isFinite,
+              bounds.width > 0,
+              scrollView.contentOffset.x.isFinite,
               !descriptors.isEmpty else { return }
-        let rawIndex = Int((scrollView.contentOffset.x / bounds.width).rounded())
+        let quotient = scrollView.contentOffset.x / bounds.width
+        guard quotient.isFinite else { return }
+        let upperBound = CGFloat(descriptors.count - 1)
+        let boundedQuotient = min(upperBound, max(0, quotient))
+        guard boundedQuotient.isFinite,
+              boundedQuotient <= CGFloat(Int.max) else { return }
+        let rawIndex = Int(boundedQuotient.rounded())
         guard descriptors.indices.contains(rawIndex) else { return }
+        if let expectedID, descriptors[rawIndex].id != expectedID {
+            // A completion from an interrupted animation must not commit a page
+            // selected by a stale descriptor/offset pair.
+            return
+        }
         let index = rawIndex
         select(id: descriptors[index].id, animated: false, origin: origin, notify: true)
     }

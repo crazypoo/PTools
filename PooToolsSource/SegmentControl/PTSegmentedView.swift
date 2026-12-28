@@ -638,8 +638,16 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
     }
 
     private func updateVisibleCells() {
-        let indexByID = Dictionary(uniqueKeysWithValues: items.enumerated().map { ($0.element.id, $0.offset) })
-        let itemByID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        let indexByID = items.enumerated().reduce(into: [AnyHashable: Int]()) { result, item in
+            if result[item.element.id] == nil {
+                result[item.element.id] = item.offset
+            }
+        }
+        let itemByID = items.reduce(into: [AnyHashable: PTSegmentItem]()) { result, item in
+            if result[item.id] == nil {
+                result[item.id] = item
+            }
+        }
         for cell in collectionView.visibleCells.compactMap({ $0 as? PTMainSegmentCell }) {
             guard let id = cell.representedID,
                   let item = itemByID[id],

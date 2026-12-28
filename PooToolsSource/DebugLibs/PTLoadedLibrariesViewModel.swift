@@ -193,8 +193,18 @@ final class PTLoadedLibrariesViewModel {
 
     private func update(with snapshots: [PTLoadedImageSnapshot]) {
         updateGeneration &+= 1
-        let oldLibraries = Dictionary(uniqueKeysWithValues: allLibraries.map { ($0.id, $0) })
-        snapshotsByID = Dictionary(uniqueKeysWithValues: snapshots.map { ($0.identifier, $0) })
+        // The provider registry is expected to be unique by image identity;
+        // first-wins keeps a malformed diagnostic snapshot from trapping the UI.
+        let oldLibraries = allLibraries.reduce(into: [String: PTLoadedLibrary]()) { result, library in
+            if result[library.id] == nil {
+                result[library.id] = library
+            }
+        }
+        snapshotsByID = snapshots.reduce(into: [String: PTLoadedImageSnapshot]()) { result, snapshot in
+            if result[snapshot.identifier] == nil {
+                result[snapshot.identifier] = snapshot
+            }
+        }
         allLibraries = snapshots.map { snapshot in
             var library = PTLoadedLibrary(snapshot: snapshot)
             if let oldLibrary = oldLibraries[snapshot.identifier] {

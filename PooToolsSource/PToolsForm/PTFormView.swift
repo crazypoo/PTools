@@ -170,7 +170,14 @@ public final class PTFormView: UIView {
         renderedSnapshotRevision = snapshot.revision
         renderedValidationIssues = snapshotIssues
         latestLocations = collectionAdapter.locations(for: snapshot)
-        cachedFields = Dictionary(uniqueKeysWithValues: snapshot.fields.map { ($0.id, $0) })
+        // PTFormEngine rejects duplicate field IDs before publishing a
+        // snapshot. Keep the view boundary fail-closed if a custom engine ever
+        // violates that contract: first field wins deterministically.
+        cachedFields = snapshot.fields.reduce(into: [PTFormFieldID: PTFormField]()) { result, field in
+            if result[field.id] == nil {
+                result[field.id] = field
+            }
+        }
         let sections = collectionAdapter.makeSections(from: snapshot,
                                                        configuration: configuration,
                                                        themeAdapter: formTheme,

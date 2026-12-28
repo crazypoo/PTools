@@ -13,6 +13,47 @@ import UIKit
 import ptools
 #endif
 
+/// Shared bounds for every timeline request. The trim sheet and the full editor
+/// must produce the same frame count and pixel budget or a large video can make
+/// one of the two paths allocate an unbounded thumbnail set.
+enum PTVideoTimelineRequestBudget {
+    static let maximumFrameCount = 240
+    static let maximumPixelCount: CGFloat = 16_777_216
+
+    static func frameCount(for bounds: CGRect, aspectRatio: CGFloat) -> Int {
+        guard bounds.width.isFinite, bounds.height.isFinite,
+              bounds.width > 0, bounds.height > 0,
+              aspectRatio.isFinite, aspectRatio > 0 else {
+            return 1
+        }
+        let frameWidth = bounds.height * aspectRatio
+        guard frameWidth.isFinite, frameWidth > 0 else { return 1 }
+        let rawCount = floor(bounds.width / frameWidth) + 1
+        guard rawCount.isFinite, rawCount > 0 else { return 1 }
+        let boundedCount = min(rawCount, CGFloat(maximumFrameCount))
+        return max(1, Int(boundedCount))
+    }
+
+    static func maximumSize(for bounds: CGSize, scale: CGFloat) -> CGSize {
+        let safeScale = scale.isFinite && scale > 0 ? min(scale, 3) : 1
+        let safeWidth = bounds.width.isFinite && bounds.width > 0 ? bounds.width : 300
+        let safeHeight = bounds.height.isFinite && bounds.height > 0 ? bounds.height : 300
+        let requestedWidth = max(1, safeWidth * safeScale)
+        let requestedHeight = max(1, safeHeight * safeScale)
+        let requestedPixels = requestedWidth * requestedHeight
+        guard requestedPixels.isFinite, requestedPixels > maximumPixelCount else {
+            return CGSize(width: requestedWidth, height: requestedHeight)
+        }
+        let factor = sqrt(maximumPixelCount / requestedPixels)
+        return CGSize(width: max(1, floor(requestedWidth * factor)),
+                      height: max(1, floor(requestedHeight * factor)))
+    }
+
+    static func boundedMaximumSize(_ size: CGSize) -> CGSize {
+        maximumSize(for: size, scale: 1)
+    }
+}
+
 public class PTVideoFrameTimeLineFunction {
     public static func frameTimes(for asset: AVAsset,
                                   numberOfFrames: Int) async -> [CMTime] {
@@ -57,7 +98,7 @@ public final class PTVideoTimelineService:Sendable {
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
         // 限制尺寸，避免 OOM 内存溢出
-        generator.maximumSize = maximumSize
+        generator.maximumSize = PTVideoTimelineRequestBudget.boundedMaximumSize(maximumSize)
         
         // 🌟 唯一修正点：因为 frameTimes 是异步函数，这里必须加上 await
         // (注意：因为当前方法是 static，请确保你的 frameTimes 方法也是 static 的)

@@ -45,6 +45,9 @@ GENERATED_PATHS = {
     "docs/PT601/PT601_V7_PHASE_F_STATUS.md",
     "docs/PT601/PT601_V7_PHASE_K_STATUS.md",
     "report/pt601-v7/release-gate-static.json",
+    "report/pt601-v8/release-gate-static.json",
+    "report/pt601-v8/manifest.json",
+    "report/pt601-v8/manifest.provenance.json",
     "docs/PT601/PT601_V2_TRACKING.md",
     "docs/PT601/PT601_V2_PHASE_F_STATUS.md",
     "docs/PT601/PT601_V5_TRACKING.md",
@@ -88,6 +91,8 @@ CANONICAL_ROOTS = (
     "Data/pt601-v4-",
     "Data/pt601-v5-",
     "report/pt601-v7",
+    "Data/pt601-v8-",
+    "report/pt601-v8",
 )
 
 
@@ -131,6 +136,8 @@ def _is_canonical_path(path: str) -> bool:
     if path.startswith("Data/pt601-v4-") or path.startswith("Data/pt601-v5-"):
         return True
     if path.startswith("Data/pt601-v7-"):
+        return True
+    if path.startswith("Data/pt601-v8-"):
         return True
     return any(path == root or path.startswith(root + "/") for root in CANONICAL_ROOTS)
 

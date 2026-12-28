@@ -1,0 +1,108 @@
+{
+  "schema": "PT601-V8-Dictionary-Ownership/1",
+  "plan": "PT601-V8-051",
+  "sourceRoot": "PooToolsSource",
+  "baselineHitCount": 17,
+  "policy": "Every baseline site has an explicit owner and either rejects duplicates before construction, deterministically keeps the first source-order value, or is backed by a validated internal invariant. This registry is static evidence only; runtime tests remain external.",
+  "entries": [
+    {
+      "path": "PooToolsSource/SegmentControl/PTSegmentedView.swift",
+      "baselineOccurrences": 2,
+      "currentOccurrences": 0,
+      "owner": "PTSegmentedView.apply(items:)",
+      "duplicatePolicy": "dropLater_then_firstWins_projection",
+      "status": "CODE_DONE",
+      "negativeFixture": "duplicate business IDs are reported and later items are dropped before visible-cell maps are built"
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibListModel.swift",
+      "baselineOccurrences": 5,
+      "currentOccurrences": 0,
+      "owner": "PTMediaLibListModel refresh boundary",
+      "duplicatePolicy": "firstWins_sourceOrder",
+      "status": "CODE_DONE",
+      "negativeFixture": "duplicated PhotoKit/model projections cannot trap refresh or reuse maps"
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaSelectionStore.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 0,
+      "owner": "PTMediaSelectionStore.selectedIndexMap",
+      "duplicatePolicy": "firstWins_sourceOrder",
+      "status": "CODE_DONE",
+      "negativeFixture": "malformed injected selection arrays keep one deterministic visible order"
+    },
+    {
+      "path": "PooToolsSource/PToolsForm/PTFormView.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 0,
+      "owner": "PTFormEngine snapshot contract",
+      "duplicatePolicy": "reject_engine_then_firstWins_view_boundary",
+      "status": "CODE_DONE",
+      "negativeFixture": "duplicate field IDs are rejected by the engine and cannot trap the renderer boundary"
+    },
+    {
+      "path": "PooToolsSource/DebugLibs/PTLoadedLibrariesViewModel.swift",
+      "baselineOccurrences": 2,
+      "currentOccurrences": 0,
+      "owner": "PTLoadedImageRegistry identity",
+      "duplicatePolicy": "firstWins_sourceOrder",
+      "status": "CODE_DONE",
+      "negativeFixture": "duplicate diagnostic image snapshots do not crash the MainActor view model"
+    },
+    {
+      "path": "PooToolsSource/PToolsAcknowledgementsCore/PTLicenseManifest.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTLicenseManifest.init/validateEntries",
+      "duplicatePolicy": "reject_duplicateIdentity_before_merge",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "public manifest construction already rejects duplicate IDs; merge policy handles incoming conflicts"
+    },
+    {
+      "path": "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTLayoutEngine.resolve",
+      "duplicatePolicy": "enumerated_draftID_invariant",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "draft IDs are generated from one transaction enumeration and duplicate signatures are rejected separately"
+    },
+    {
+      "path": "PooToolsSource/PToolsObservability/PTObservability.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTPersistentObservabilityBuffer.performFlush",
+      "duplicatePolicy": "recordUUID_owner",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "persistent records carry one UUID identity and sink acknowledgements are updated by that owner"
+    },
+    {
+      "path": "PooToolsSource/DebugNetwork/PTNetworkViewModel.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTNetworkCaptureStore",
+      "duplicatePolicy": "captureUUID_owner",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "capture summaries originate from the store registry and are keyed by their immutable UUID"
+    },
+    {
+      "path": "PooToolsSource/Base/PTTabBarView.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTTabBarView dynamic selection preflight",
+      "duplicatePolicy": "reject_duplicate_dynamicIdentity_before_map",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "dynamic identity validation rejects empty or duplicate IDs before the map is constructed"
+    },
+    {
+      "path": "PooToolsSource/Font/PTFontCatalog.swift",
+      "baselineOccurrences": 1,
+      "currentOccurrences": 1,
+      "owner": "PTFontCatalogGenerated",
+      "duplicatePolicy": "generated_postScriptName_invariant",
+      "status": "NO_CHANGE_VERIFIED",
+      "rationale": "the generated immutable catalog owns postScriptName uniqueness; lookup is read-only"
+    }
+  ]
+}

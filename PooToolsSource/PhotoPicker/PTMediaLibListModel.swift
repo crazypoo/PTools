@@ -126,7 +126,7 @@ public class PTMediaLibListModel: NSObject {
             PTMediaPickerTrace.event("modeling", details: "changed=false,reason=version,count=\(models.count)")
             return false
         }
-        let existingModels = Dictionary(uniqueKeysWithValues: models.map { ($0.ident, $0) })
+        let existingModels = Self.firstModelByID(models)
         let models = PTMediaLibManager.fetchPhoto(
             in: result,
             ascending: selectionOptions.sortAscending,
@@ -189,14 +189,8 @@ public class PTMediaLibListModel: NSObject {
         let newIDs = Self.assetIdentifiers(for: nextResult)
         let oldIDSet = Set(oldIDs)
         let newIDSet = Set(newIDs)
-        let oldRevisionMap = Dictionary(uniqueKeysWithValues: (0..<result.count).map {
-            let asset = result.object(at: $0)
-            return (asset.localIdentifier, PTMediaModel.sourceRevisionKey(for: asset))
-        })
-        let newRevisionMap = Dictionary(uniqueKeysWithValues: (0..<nextResult.count).map {
-            let asset = nextResult.object(at: $0)
-            return (asset.localIdentifier, PTMediaModel.sourceRevisionKey(for: asset))
-        })
+        let oldRevisionMap = Self.firstRevisionByID(result)
+        let newRevisionMap = Self.firstRevisionByID(nextResult)
 
         result = nextResult
         if knownChanged {
@@ -208,7 +202,7 @@ public class PTMediaLibListModel: NSObject {
         nextResultOffset = 0
         modeledResultSignature = nil
 
-        let oldIndexMap = Dictionary(uniqueKeysWithValues: oldIDs.enumerated().map { ($0.element, $0.offset) })
+        let oldIndexMap = Self.firstIndexByID(oldIDs)
         var movedIDs: [String] = []
         movedIDs.reserveCapacity(newIDs.count)
         for (index, identifier) in newIDs.enumerated() {
@@ -244,7 +238,7 @@ public class PTMediaLibListModel: NSObject {
     func applyChangeTransaction(_ transaction: PTMediaAlbumChangeTransaction) -> PTMediaModelProjectionMetrics? {
         guard transaction.albumIdentifier == collection.localIdentifier else { return nil }
         let started = CFAbsoluteTimeGetCurrent()
-        let previousByID = Dictionary(uniqueKeysWithValues: models.map { ($0.ident, $0) })
+        let previousByID = Self.firstModelByID(models)
         let affectedIDs = Set(transaction.insertedIDs).union(transaction.changedIDs)
         let modeledRawCount: Int
         if transaction.oldWasFullyModeled {
@@ -363,6 +357,37 @@ public class PTMediaLibListModel: NSObject {
             values.append(PTMediaModel.sourceRevisionKey(for: result.object(at: index)))
         }
         return signature(for: values)
+    }
+
+    // PhotoKit normally provides unique local identifiers, but these maps sit
+    // on a refresh boundary and must not trap if a host supplies a malformed
+    // or duplicated projection. Keep the first source-order value deterministic.
+    private static func firstModelByID(_ models: [PTMediaModel]) -> [String: PTMediaModel] {
+        models.reduce(into: [String: PTMediaModel]()) { result, model in
+            if result[model.ident] == nil {
+                result[model.ident] = model
+            }
+        }
+    }
+
+    private static func firstRevisionByID(_ result: PHFetchResult<PHAsset>) -> [String: String] {
+        var revisions: [String: String] = [:]
+        revisions.reserveCapacity(result.count)
+        for index in 0..<result.count {
+            let asset = result.object(at: index)
+            if revisions[asset.localIdentifier] == nil {
+                revisions[asset.localIdentifier] = PTMediaModel.sourceRevisionKey(for: asset)
+            }
+        }
+        return revisions
+    }
+
+    private static func firstIndexByID(_ identifiers: [String]) -> [String: Int] {
+        identifiers.enumerated().reduce(into: [String: Int]()) { result, item in
+            if result[item.element] == nil {
+                result[item.element] = item.offset
+            }
+        }
     }
 
     private static func boundarySignature(for result: PHFetchResult<PHAsset>) -> String {

@@ -10,9 +10,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -21,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def digest_inputs() -> str:
     hasher = hashlib.sha256()
-    for relative in ("Package.swift", "Package.resolved"):
+    for relative in ("Package.swift", "Package.resolved", "PooTools.xcodeproj/project.pbxproj"):
         path = ROOT / relative
         if path.is_file():
             hasher.update(relative.encode())
@@ -33,6 +35,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="report/pt601-v7/manifest.json")
     parser.add_argument("--provenance-output", default="report/pt601-v7/manifest.provenance.json")
+    parser.add_argument("--plan", default="PT601-V7-001..106")
     args = parser.parse_args()
 
     swift = shutil.which("swift")
@@ -40,8 +43,14 @@ def main() -> int:
         print("BLOCKED_ENV [PT601_V7_MANIFEST] swift executable is unavailable", file=sys.stderr)
         return 78
 
-    command = [swift, "package", "dump-package", "--package-path", str(ROOT)]
-    completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+    command = [swift, "package", "--disable-sandbox", "dump-package", "--package-path", str(ROOT)]
+    with tempfile.TemporaryDirectory(prefix="pt601-manifest-") as cache:
+        env = os.environ.copy()
+        env["CLANG_MODULE_CACHE_PATH"] = str(Path(cache) / "clang")
+        env["SWIFT_MODULECACHE_PATH"] = str(Path(cache) / "swift")
+        Path(env["CLANG_MODULE_CACHE_PATH"]).mkdir()
+        Path(env["SWIFT_MODULECACHE_PATH"]).mkdir()
+        completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False, env=env)
     if completed.returncode != 0:
         detail = (completed.stderr or completed.stdout).strip()
         print(f"BLOCKED_ENV [PT601_V7_MANIFEST] dump-package failed: {detail}", file=sys.stderr)
@@ -69,15 +78,20 @@ def main() -> int:
     payload = json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     output.write_text(payload, encoding="utf-8")
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip()
+    working_tree = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=False).stdout)
+    tree = subprocess.run(["git", "write-tree"], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip()
     provenance = {
-        "schema": "PT601-V7-Live-Manifest-Provenance/1",
+        "schema": "PT601-Live-Manifest-Provenance/2",
+        "plan": args.plan,
         "generator": "swift package dump-package",
         "candidateRevision": revision,
+        "candidateRevisionKind": "WORKTREE_SNAPSHOT" if working_tree else "COMMIT",
+        "candidateTree": tree,
         "sourceInputsDigest": digest_inputs(),
         "manifestSHA256": hashlib.sha256(payload.encode()).hexdigest(),
         "productCount": len(products),
         "targetCount": len(targets),
-        "workingTree": "DIRTY" if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=False).stdout else "CLEAN",
+        "workingTree": "DIRTY" if working_tree else "CLEAN",
     }
     provenance_output.write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"PASS [PT601_V7_MANIFEST] products={len(products)} targets={len(targets)} revision={revision or 'UNKNOWN'}")

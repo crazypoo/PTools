@@ -260,28 +260,61 @@ private final class PTStorageChangedKeyLog: @unchecked Sendable {
 // Español: Un único propietario por namespace serializa las instancias de
 // PTStorage; una segunda instancia se rechaza en vez de fingir atomicidad.
 // 中文：每个 namespace 只有一个进程内 owner；第二个实例会被类型化拒绝。
+private struct PTStorageGateKey: Hashable, Sendable {
+    let namespace: PTStorageNamespace
+    let backendIdentity: ObjectIdentifier
+}
+
 private actor PTStorageNamespaceGate {
     static let shared = PTStorageNamespaceGate()
-    private var owners: [PTStorageNamespace: UUID] = [:]
+    private var owners: [PTStorageGateKey: UUID] = [:]
 
-    func acquire(_ namespace: PTStorageNamespace, owner: UUID) throws {
-        if let existing = owners[namespace], existing != owner {
+    func acquire(_ key: PTStorageGateKey, owner: UUID) throws {
+        if let existing = owners[key], existing != owner {
             throw PTStorageError.namespaceAlreadyOwned
         }
-        owners[namespace] = owner
+        owners[key] = owner
     }
 
-    func release(_ namespace: PTStorageNamespace, owner: UUID) {
-        guard owners[namespace] == owner else { return }
-        owners[namespace] = nil
+    func release(_ key: PTStorageGateKey, owner: UUID) {
+        guard owners[key] == owner else { return }
+        owners[key] = nil
+    }
+}
+
+private enum PTStoragePublishedValue {
+    case missing
+    case data(Data)
+
+    init(_ value: Data?) {
+        if let value {
+            self = .data(value)
+        } else {
+            self = .missing
+        }
+    }
+
+    var optionalData: Data? {
+        switch self {
+        case .missing:
+            return nil
+        case .data(let value):
+            return value
+        }
     }
 }
 
 public actor PTStorage {
     private static let schemaVersionKey = "__ptools_storage_schema_version"
     private let backend: any PTStorageBackend
+    private let backendIdentity: ObjectIdentifier
     public let namespace: PTStorageNamespace
+    public let legacyKeyPolicy: PTStorageLegacyKeyPolicy
     private var observers: [String: [UUID: AsyncStream<Data?>.Continuation]] = [:]
+    // Observation is a state stream, not an append-only event log. Retain one
+    // committed value per key and keep each subscriber's buffer bounded so a
+    // slow consumer cannot retain every Data payload ever written.
+    private var lastPublishedValues: [String: PTStoragePublishedValue] = [:]
     // Per-key revisions keep an unrelated write from suppressing a key's
     // initial snapshot. Mutation tickets also keep notifications ordered when
     // the backend suspends and the actor is re-entered by another write.
@@ -292,22 +325,39 @@ public actor PTStorage {
     // A cancelled waiter still owns a ticket in the per-key FIFO. Keep the
     // ticket as a tombstone so later mutations cannot remain blocked forever.
     private var skippedMutationTickets: [String: Set<UInt64>] = [:]
+    private var mutationCompletionWaiters: [String: [UInt64: [UUID: CheckedContinuation<Void, Error>]]] = [:]
     private var activeOperations = 0
     private var migrationInFlight = false
     private var migrationRequested = false
+    private var migrationAccessWaiters: [UUID: CheckedContinuation<Void, Error>] = [:]
+    private var migrationDrainWaiters: [UUID: CheckedContinuation<Void, Error>] = [:]
     private let ownerID = UUID()
     private var ownsNamespace = false
 
     public init(namespace: PTStorageNamespace,
-                backend: any PTStorageBackend = PTMemoryStorage()) {
+                backend: any PTStorageBackend = PTMemoryStorage(),
+                legacyKeyPolicy: PTStorageLegacyKeyPolicy = .disabled) {
         self.namespace = namespace
         self.backend = backend
+        self.backendIdentity = ObjectIdentifier(backend as AnyObject)
+        self.legacyKeyPolicy = legacyKeyPolicy
     }
 
     deinit {
-        let namespace = self.namespace
+        let gateKey = PTStorageGateKey(namespace: self.namespace, backendIdentity: self.backendIdentity)
         let ownerID = self.ownerID
-        Task { await PTStorageNamespaceGate.shared.release(namespace, owner: ownerID) }
+        Task { await PTStorageNamespaceGate.shared.release(gateKey, owner: ownerID) }
+    }
+
+    /// Release the namespace token deterministically when a host no longer
+    /// owns this storage. Deinit remains a best-effort fallback.
+    public func close() async {
+        observers.values.forEach { $0.values.forEach { $0.finish() } }
+        observers.removeAll()
+        lastPublishedValues.removeAll(keepingCapacity: false)
+        let gateKey = PTStorageGateKey(namespace: namespace, backendIdentity: backendIdentity)
+        await PTStorageNamespaceGate.shared.release(gateKey, owner: ownerID)
+        ownsNamespace = false
     }
 
     public func value<Value: Codable & Sendable>(for key: PTStorageKey<Value>) async throws -> Value? {
@@ -317,6 +367,28 @@ public actor PTStorage {
         } catch {
             throw PTStorageError.decodingFailed
         }
+    }
+
+    /// Migrate one known dotted key only when the caller has made the legacy
+    /// collision decision. Automatic fallback is intentionally absent: two
+    /// old namespaces can legally resolve to the same dotted key.
+    @discardableResult
+    public func migrateLegacyValue(for key: String) async throws -> Bool {
+        guard legacyKeyPolicy == .explicitOnly else { return false }
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
+        try await ensureNamespaceOwnership()
+        try await beginOperation()
+        defer { endOperation() }
+        let canonical = namespace.scopedKey(key)
+        guard try await backend.data(for: canonical) == nil else {
+            throw PTStorageError.legacyKeyCollision
+        }
+        let legacy = namespace.legacyScopedKey(key)
+        guard legacy != canonical, let data = try await backend.data(for: legacy) else { return false }
+        try await backend.set(data, for: canonical)
+        try await backend.removeValue(for: legacy)
+        commitMutation(key: key, value: data)
+        return true
     }
 
     public func set<Value: Codable & Sendable>(_ value: Value,
@@ -335,6 +407,7 @@ public actor PTStorage {
     }
 
     public func data(for key: String) async throws -> Data? {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         try await ensureNamespaceOwnership()
         try await beginOperation()
         defer { endOperation() }
@@ -344,45 +417,60 @@ public actor PTStorage {
     }
 
     public func set(_ data: Data, for key: String) async throws {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         try await ensureNamespaceOwnership()
         try await beginOperation()
         let ticket = reserveMutation(for: key)
+        var operationEnded = false
+        var durable = false
         do {
             try await waitForMutationTurn(key: key, ticket: ticket)
             try Task.checkCancellation()
             try await backend.set(data, for: namespace.scopedKey(key))
-            try Task.checkCancellation()
-            keyRevisions[key, default: 0] &+= 1
-            notify(key: key, value: data)
+            durable = true
+            commitMutation(key: key, value: data)
             finishMutationTurn(key: key, ticket: ticket)
             endOperation()
+            operationEnded = true
+            // A cancellation observed after the backend write is reported to
+            // the caller, but the durable value and its notification remain
+            // committed.
+            if Task.isCancelled { throw CancellationError() }
         } catch {
             // A failed backend call must still release its ticket so a later
             // same-key mutation cannot remain suspended forever.
-            try? await waitForMutationTurn(key: key, ticket: ticket)
-            finishMutationTurn(key: key, ticket: ticket)
-            endOperation()
+            if !operationEnded {
+                if !durable { try? await waitForMutationTurn(key: key, ticket: ticket) }
+                if !durable { finishMutationTurn(key: key, ticket: ticket) }
+                endOperation()
+            }
             throw error
         }
     }
 
     public func remove(for key: String) async throws {
+        guard !key.isEmpty else { throw PTStorageError.invalidKey }
         try await ensureNamespaceOwnership()
         try await beginOperation()
         let ticket = reserveMutation(for: key)
+        var operationEnded = false
+        var durable = false
         do {
             try await waitForMutationTurn(key: key, ticket: ticket)
             try Task.checkCancellation()
             try await backend.removeValue(for: namespace.scopedKey(key))
-            try Task.checkCancellation()
-            keyRevisions[key, default: 0] &+= 1
-            notify(key: key, value: nil)
+            durable = true
+            commitMutation(key: key, value: nil)
             finishMutationTurn(key: key, ticket: ticket)
             endOperation()
+            operationEnded = true
+            if Task.isCancelled { throw CancellationError() }
         } catch {
-            try? await waitForMutationTurn(key: key, ticket: ticket)
-            finishMutationTurn(key: key, ticket: ticket)
-            endOperation()
+            if !operationEnded {
+                if !durable { try? await waitForMutationTurn(key: key, ticket: ticket) }
+                if !durable { finishMutationTurn(key: key, ticket: ticket) }
+                endOperation()
+            }
             throw error
         }
     }
@@ -392,7 +480,7 @@ public actor PTStorage {
         try await beginOperation()
         let id = UUID()
         var streamContinuation: AsyncStream<Data?>.Continuation?
-        let stream = AsyncStream<Data?> { continuation in
+        let stream = AsyncStream<Data?>(bufferingPolicy: .bufferingNewest(1)) { continuation in
             streamContinuation = continuation
         }
         guard let streamContinuation else {
@@ -407,7 +495,18 @@ public actor PTStorage {
         do {
             try await waitForLatestMutation(key: key)
             try Task.checkCancellation()
+            if let lastPublished = lastPublishedValues[key] {
+                // If a mutation raced with subscription, its bounded stream
+                // yield is already the newest value. Otherwise replay the
+                // retained committed value as the initial state snapshot.
+                if revisionBeforeRead == keyRevisions[key, default: 0] {
+                    streamContinuation.yield(lastPublished.optionalData)
+                }
+                endOperation()
+                return stream
+            }
             let current = try await backend.data(for: namespace.scopedKey(key))
+            lastPublishedValues[key] = PTStoragePublishedValue(current)
             if revisionBeforeRead == keyRevisions[key, default: 0] {
                 streamContinuation.yield(current)
             }
@@ -520,13 +619,14 @@ public actor PTStorage {
 
     private func ensureNamespaceOwnership() async throws {
         guard !ownsNamespace else { return }
-        try await PTStorageNamespaceGate.shared.acquire(namespace, owner: ownerID)
+        let gateKey = PTStorageGateKey(namespace: namespace, backendIdentity: backendIdentity)
+        try await PTStorageNamespaceGate.shared.acquire(gateKey, owner: ownerID)
         ownsNamespace = true
     }
 
     private func beginOperation() async throws {
         while migrationInFlight || migrationRequested {
-            try await Task.sleep(for: .milliseconds(10))
+            try await waitForMigrationAccess()
         }
         try Task.checkCancellation()
         activeOperations += 1
@@ -534,11 +634,16 @@ public actor PTStorage {
 
     private func endOperation() {
         activeOperations = max(0, activeOperations - 1)
+        if activeOperations == 0 {
+            let waiters = Array(migrationDrainWaiters.values)
+            migrationDrainWaiters.removeAll()
+            waiters.forEach { $0.resume() }
+        }
     }
 
     private func waitForOperationsToDrain() async throws {
         while activeOperations > 0 {
-            try await Task.sleep(for: .milliseconds(10))
+            try await waitForMigrationDrain()
         }
         try Task.checkCancellation()
     }
@@ -571,13 +676,42 @@ public actor PTStorage {
     private func waitForLatestMutation(key: String) async throws {
         let latest = nextMutationTicket[key, default: 0]
         guard latest > 0, nextTicketToPublish[key, default: 1] <= latest else { return }
-        try await waitForMutationTurn(key: key, ticket: latest)
+        // Waiting for a turn is not enough: the current ticket may have
+        // entered the backend but not committed its revision/notification.
+        try await waitForMutationCompletion(key: key, ticket: latest)
+    }
+
+    private func waitForMutationCompletion(key: String, ticket: UInt64) async throws {
+        guard nextTicketToPublish[key, default: 1] <= ticket else { return }
+        let waiterID = UUID()
+        try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                if nextTicketToPublish[key, default: 1] > ticket {
+                    continuation.resume()
+                    return
+                }
+                mutationCompletionWaiters[key, default: [:]][ticket, default: [:]][waiterID] = continuation
+            }
+        }, onCancel: {
+            Task { await self.cancelMutationCompletionWaiter(key: key, ticket: ticket, id: waiterID) }
+        })
     }
 
     private func cancelMutationWaiter(key: String, ticket: UInt64, id: UUID) {
         guard let continuation = mutationTurnWaiters[key]?[ticket]?.removeValue(forKey: id) else { return }
         if mutationTurnWaiters[key]?[ticket]?.isEmpty == true { mutationTurnWaiters[key]?[ticket] = nil }
         if mutationTurnWaiters[key]?.isEmpty == true { mutationTurnWaiters[key] = nil }
+        continuation.resume(throwing: CancellationError())
+    }
+
+    private func cancelMutationCompletionWaiter(key: String, ticket: UInt64, id: UUID) {
+        guard let continuation = mutationCompletionWaiters[key]?[ticket]?.removeValue(forKey: id) else { return }
+        if mutationCompletionWaiters[key]?[ticket]?.isEmpty == true { mutationCompletionWaiters[key]?[ticket] = nil }
+        if mutationCompletionWaiters[key]?.isEmpty == true { mutationCompletionWaiters[key] = nil }
         continuation.resume(throwing: CancellationError())
     }
 
@@ -604,11 +738,22 @@ public actor PTStorage {
             skippedMutationTickets[key] = nil
         }
         waiters.forEach { $0.resume() }
+
+        let completed = mutationCompletionWaiters[key] ?? [:]
+        var remaining: [UInt64: [UUID: CheckedContinuation<Void, Error>]] = [:]
+        for (ticket, continuations) in completed {
+            if ticket < next {
+                continuations.values.forEach { $0.resume() }
+            } else {
+                remaining[ticket] = continuations
+            }
+        }
+        mutationCompletionWaiters[key] = remaining.isEmpty ? nil : remaining
     }
 
     private func acquireMigrationSlot() async throws {
         while migrationInFlight || migrationRequested {
-            try await Task.sleep(for: .milliseconds(10))
+            try await waitForMigrationAccess()
         }
         try Task.checkCancellation()
         migrationRequested = true
@@ -617,9 +762,66 @@ public actor PTStorage {
     private func finishMigration() {
         migrationInFlight = false
         migrationRequested = false
+        let waiters = Array(migrationAccessWaiters.values)
+        migrationAccessWaiters.removeAll()
+        waiters.forEach { $0.resume() }
+    }
+
+    private func waitForMigrationAccess() async throws {
+        let waiterID = UUID()
+        try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                if !migrationInFlight && !migrationRequested {
+                    continuation.resume()
+                    return
+                }
+                migrationAccessWaiters[waiterID] = continuation
+            }
+        }, onCancel: {
+            Task { await self.cancelMigrationAccessWaiter(waiterID) }
+        })
+    }
+
+    private func cancelMigrationAccessWaiter(_ id: UUID) {
+        guard let continuation = migrationAccessWaiters.removeValue(forKey: id) else { return }
+        continuation.resume(throwing: CancellationError())
+    }
+
+    private func waitForMigrationDrain() async throws {
+        let waiterID = UUID()
+        try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                if activeOperations == 0 {
+                    continuation.resume()
+                    return
+                }
+                migrationDrainWaiters[waiterID] = continuation
+            }
+        }, onCancel: {
+            Task { await self.cancelMigrationDrainWaiter(waiterID) }
+        })
+    }
+
+    private func cancelMigrationDrainWaiter(_ id: UUID) {
+        guard let continuation = migrationDrainWaiters.removeValue(forKey: id) else { return }
+        continuation.resume(throwing: CancellationError())
+    }
+
+    private func commitMutation(key: String, value: Data?) {
+        keyRevisions[key, default: 0] &+= 1
+        notify(key: key, value: value)
     }
 
     private func notify(key: String, value: Data?) {
+        lastPublishedValues[key] = PTStoragePublishedValue(value)
         if let continuations = observers[key]?.values {
             for continuation in continuations {
                 continuation.yield(value)

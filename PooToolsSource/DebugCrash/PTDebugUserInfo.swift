@@ -69,7 +69,9 @@ enum PTDebugUserInfo {
     }
 
     @MainActor static func getScreenResolution() -> Info {
-        let screen = UIScreen.main
+        // This is diagnostic metadata: use the active scene when available and
+        // make the cold-start fallback explicit.
+        let screen = PTSceneContext.activeWindow()?.screen ?? UIScreen.main
         let bounds = screen.bounds
         let scale = screen.scale
 
