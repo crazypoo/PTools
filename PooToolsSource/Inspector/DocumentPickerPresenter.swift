@@ -43,6 +43,9 @@ final class DocumentPickerPresenter: NSObject, UIDocumentPickerDelegate {
     }
 
     deinit {
-        releaseAllSecurityScopedURLs()
+        // `UIDocumentPickerDelegate` is main-actor isolated in Swift 6, but
+        // deinit is nonisolated. Release the stored security-scope leases
+        // directly instead of calling the actor-isolated helper here.
+        activeSecurityScopedURLs.forEach { $0.stopAccessingSecurityScopedResource() }
     }
 }

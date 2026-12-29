@@ -123,18 +123,18 @@ public struct PTStudioPairingView: View {
             }
             Section("Optional Studio diagnostics") {
                 Toggle("Allow Inspector, Storage, Console and Performance", isOn: $diagnosticsEnabled)
-                    .onChange(of: diagnosticsEnabled) { enabled in
-                        if !enabled {
-                            // A fresh diagnostics opt-in must not silently restore editing
-                            // or on-screen previews after the user switched diagnostics off.
-                            editingEnabled = false
-                            previewEnabled = false
-                        }
-                        Task {
-                            if enabled { await PTStudioDiagnosticAgent.shared.startIfAuthorized() }
-                            else { await PTStudioDiagnosticAgent.shared.stop() }
-                        }
+                    .onChange(of: diagnosticsEnabled) { oldValue, enabled in
+                    if !enabled {
+                        // A fresh diagnostics opt-in must not silently restore editing
+                        // or on-screen previews after the user switched diagnostics off.
+                        editingEnabled = false
+                        previewEnabled = false
                     }
+                    Task {
+                        if enabled { await PTStudioDiagnosticAgent.shared.startIfAuthorized() }
+                        else { await PTStudioDiagnosticAgent.shared.stop() }
+                    }
+                }
                 Text("Diagnostics is off by default. The Mac can request read-only view hierarchy, file names, UserDefaults keys, explicit logs and basic performance measurements only while this Debug permission is enabled.")
                     .font(.caption).foregroundStyle(.secondary)
                 Toggle("Allow live view property editing and Undo", isOn: $editingEnabled)

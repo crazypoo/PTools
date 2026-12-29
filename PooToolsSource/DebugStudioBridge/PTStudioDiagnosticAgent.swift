@@ -79,23 +79,23 @@ public final class PTStudioDiagnosticAgent {
                 guard let self else { return }
                 var failures = 0
                 while !Task.isCancelled {
-                    guard await self.isCurrent(generation: generation, peerID: peer.id,
-                                               sessionID: sessionID, client: client) else { return }
+                    guard self.isCurrent(generation: generation, peerID: peer.id,
+                                        sessionID: sessionID, client: client) else { return }
                     if UIApplication.shared.applicationState != .active {
                         do { try await Task.sleep(for: .seconds(2)) } catch { return }
                         continue
                     }
                     do {
                         let commands = try await client.poll(sessionID: sessionID)
-                        guard await self.isCurrent(generation: generation, peerID: peer.id,
-                                                   sessionID: sessionID, client: client) else { return }
+                        guard self.isCurrent(generation: generation, peerID: peer.id,
+                                            sessionID: sessionID, client: client) else { return }
                         failures = 0
                         for command in commands {
                             if Task.isCancelled { return }
                             let response = await self.execute(command, sessionID: sessionID,
                                                               generation: generation)
-                            guard await self.isCurrent(generation: generation, peerID: peer.id,
-                                                       sessionID: sessionID, client: client) else { return }
+                            guard self.isCurrent(generation: generation, peerID: peer.id,
+                                                sessionID: sessionID, client: client) else { return }
                             try await client.reply(response)
                         }
                     } catch {

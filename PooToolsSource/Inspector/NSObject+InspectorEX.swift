@@ -196,6 +196,7 @@ extension NSObject {
         return propertyNames.uniqueValues()
     }
 
+    @MainActor
     func safeValue(forKey key: String) -> Any? {
         let fullName = "\(_classNameWithoutQualifiers).\(key)"
 
@@ -210,6 +211,7 @@ extension NSObject {
         return inspectorTypedValue(forKey: key)
     }
 
+    @MainActor
     private func inspectorTypedValue(forKey key: String) -> Any? {
         if let textField = self as? UITextField {
             guard !textField.isSecureTextEntry else { return nil }
@@ -288,7 +290,15 @@ extension NSObject {
             case "contentSize": return scrollView.contentSize
             case "contentOffset": return scrollView.contentOffset
             case "contentInset": return scrollView.contentInset
-            case "scrollIndicatorInsets": return scrollView.scrollIndicatorInsets
+            case "scrollIndicatorInsets":
+                let vertical = scrollView.verticalScrollIndicatorInsets
+                let horizontal = scrollView.horizontalScrollIndicatorInsets
+                return UIEdgeInsets(
+                    top: vertical.top,
+                    left: horizontal.left,
+                    bottom: vertical.bottom,
+                    right: horizontal.right
+                )
             case "isScrollEnabled": return scrollView.isScrollEnabled
             case "bounces": return scrollView.bounces
             case "alwaysBounceVertical": return scrollView.alwaysBounceVertical

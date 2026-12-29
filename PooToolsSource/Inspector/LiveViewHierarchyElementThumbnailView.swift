@@ -13,8 +13,11 @@ private final class PTLiveViewHierarchyDisplayLinkProxy: NSObject {
         super.init()
     }
 
-    @objc func tick() {
-        owner?.refresh()
+    @MainActor @objc func tick() {
+        // CADisplayLink is installed on the main run loop. Re-enter the main
+        // actor explicitly because Objective-C selector callbacks are
+        // nonisolated to Swift 6's concurrency checker.
+        self.owner?.refresh()
     }
 }
 

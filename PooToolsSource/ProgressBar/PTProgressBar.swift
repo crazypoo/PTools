@@ -24,7 +24,7 @@ private final class PTProgressBarDisplayLinkProxy: NSObject {
         super.init()
     }
 
-    @objc func tick() {
+    @MainActor @objc func tick() {
         progressBar?.updateProgressFromPresentationLayer()
     }
 }
@@ -97,7 +97,9 @@ public class PTProgressBar: UIView {
     // MARK: - 生命周期管理
     
     deinit {
-        stopDisplayLink()
+        MainActor.gcdRunUnsafely {
+            stopDisplayLink()
+        }
     }
 
     public override func didMoveToWindow() {

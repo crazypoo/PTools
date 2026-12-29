@@ -79,7 +79,7 @@ actor PTLogFileWriter {
                 }
             }
         }
-        flush()
+        let _ = flush()
         closeCurrentFile()
     }
 

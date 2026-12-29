@@ -71,7 +71,14 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
     }
 
     deinit {
-        stopObservingSize()
+        // `deinit` is nonisolated in Swift 6. The object is already being
+        // destroyed, so only remove the KVO registration that is still active
+        // instead of calling the main-actor-isolated helper.
+        MainActor.assumeIsolated {
+            if isObservingSize {
+                backgroundGestureView.removeObserver(self, forKeyPath: .bounds, context: nil)
+            }
+        }
     }
 
     private lazy var shadowView = DropShadowView()

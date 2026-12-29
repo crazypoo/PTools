@@ -222,7 +222,7 @@ public extension PHAsset {
         
         PHImageManager.default().requestExportSession(forVideo: self, options: options, exportPreset: AVAssetExportPresetHighestQuality) { [weak self] exportSession, _ in
             Task { @MainActor [weak self] in
-                guard let self, let current = registry.operation(for: operation.id), !current.didFinish else {
+                guard let _ = self, let current = registry.operation(for: operation.id), !current.didFinish else {
                     exportSession?.cancelExport()
                     return
                 }

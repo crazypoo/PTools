@@ -11,7 +11,7 @@ import UIKit
 private final class PTWaterWaveDisplayLinkProxy: NSObject {
     weak var owner: PTWaterWaveView?
 
-    @objc func tick(_ link: CADisplayLink) {
+    @MainActor @objc func tick(_ link: CADisplayLink) {
         guard let owner else {
             link.invalidate()
             return

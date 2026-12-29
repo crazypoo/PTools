@@ -155,8 +155,8 @@ public class PTMediaLibViewController: PTBaseViewController {
         MainActor.gcdRunUnsafely {
             self.submissionCoordinator.cancelAll()
         }
-        if isViewLoaded {
-            MainActor.gcdRunUnsafely {
+        MainActor.gcdRunUnsafely {
+            if isViewLoaded {
                 self.mediaListView.cancelPendingDownloads()
             }
         }

@@ -541,7 +541,7 @@ private actor PTHTTPConnection {
                 }
             } catch let parserError as PTHTTPParserError {
                 let response = PTHTTPResponse.error(parserError.status, message: parserError.message)
-                try? await write(response, headOnly: false, keepAlive: false)
+                _ = try? await write(response, headOnly: false, keepAlive: false)
                 cleanupParserFiles()
                 await server.removeConnection(id, bytesSent: sentBytes, parseError: true)
                 closeTransportOnly()

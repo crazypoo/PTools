@@ -35,6 +35,7 @@ let loadingHudSpace: CGFloat = 5
     case Waiting
 }
 
+@MainActor
 private final class PTLoadingHudDisplayLinkProxy: NSObject {
     weak var owner: PTLoadingHud?
 
@@ -234,7 +235,9 @@ public class PTLoadingHud: UIView {
     }
 
     deinit {
-        invalidateDisplayLink()
+        // `deinit` is nonisolated in Swift 6; invalidating the owned link is
+        // sufficient and avoids calling the main-actor-isolated helper here.
+        displayLink?.invalidate()
     }
     
     func degressToRadian(angle: CGFloat) -> CGFloat {

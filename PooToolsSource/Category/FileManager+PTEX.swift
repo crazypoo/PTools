@@ -153,7 +153,7 @@ private enum PTFileTransactionService {
                                overwrite: Bool) throws {
         if manager.fileExists(atPath: destination.path) {
             guard overwrite else { throw CocoaError(.fileWriteFileExists) }
-            try manager.replaceItemAt(destination,
+            let _ = try manager.replaceItemAt(destination,
                                       withItemAt: staging,
                                       backupItemName: nil,
                                       options: .usingNewMetadataOnly)

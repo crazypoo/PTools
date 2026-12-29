@@ -118,7 +118,7 @@ final class PTStudioCertificatePinDelegate: NSObject, URLSessionDelegate, @unche
         }
         guard let trust = challenge.protectionSpace.serverTrust,
               SecTrustEvaluateWithError(trust, nil),
-              let leaf = SecTrustGetCertificateAtIndex(trust, 0) else {
+              let leaf = (SecTrustCopyCertificateChain(trust) as? [SecCertificate])?.first else {
             record(.trust)
             completionHandler(.cancelAuthenticationChallenge, nil)
             return

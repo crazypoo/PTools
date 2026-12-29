@@ -120,7 +120,7 @@ public extension UIView {
                     .offset(constant)
             } else {
                 let rhs: ConstraintRelatableTarget = constant
-                pt_relation(lhs, rhs: rhs, relation: relatedBy)
+                let _ = pt_relation(lhs, rhs: rhs, relation: relatedBy)
             }
         }
 

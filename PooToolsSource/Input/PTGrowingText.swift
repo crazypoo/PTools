@@ -59,6 +59,7 @@ open class PTGrowingTextView: UITextView {
     private var currentHeight: CGFloat = 0
     private var isCalculatingHeight = false   // 防止重入
     private var lastMeasuredWidth: CGFloat = 0
+    private var traitChangeRegistration: (any UITraitChangeRegistration)?
 
     private var effectiveMinHeight: CGFloat {
         minHeight.isFinite ? max(0, minHeight) : 44
@@ -89,6 +90,10 @@ open class PTGrowingTextView: UITextView {
         // contentMode = .redraw 会在 bounds size 改变时自动调用 drawRect
         contentMode = .redraw
         setupObservers()
+        traitChangeRegistration = registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) {
+            [weak self] (_: PTGrowingTextView, _: UITraitCollection) in
+            self?.recalcHeightAsync()
+        }
         currentHeight = effectiveMinHeight
     }
 
@@ -120,12 +125,6 @@ open class PTGrowingTextView: UITextView {
             lastMeasuredWidth = width
             recalcHeightAsync()
         }
-    }
-
-    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        guard previousTraitCollection?.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory else { return }
-        recalcHeightAsync()
     }
 
     // MARK: - Height
